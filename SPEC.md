@@ -1,0 +1,243 @@
+# PARTY TUNNEL — build spec (shared contract for every agent)
+
+A mobile-browser rhythm game in the style of Beat Saber (the VR game), played with **two thumbs on a
+touch screen** instead of two sabers. Target device: **iPhone Safari** (iOS 17+), held in landscape
+(portrait must still work). Also playable on desktop with the mouse (for testing).
+Public deployment: GitHub Pages (static files only, no build step).
+
+This project starts **from zero**. Do not fetch, copy or look at code from any other repository or
+earlier attempt. Use only this folder, the vendored Three.js and your own work.
+
+## The game in one paragraph
+Notes — glowing cubes with an arrow — fly toward the player down a dark, psychedelic tunnel, in time
+with the music. Each note sits in one of 12 slots (4 lanes × 3 rows). When a note reaches the cut
+plane the player swipes a thumb **through it in the direction of the arrow**. Left-side notes
+(magenta) are meant for the left thumb, right-side notes (cyan) for the right thumb (not enforced —
+any thumb may cut any note, generosity first). Dot notes (no arrow) accept any direction. Some notes
+come in **chains**: 2–4 notes very close together (in time and space) laid out along the arrow
+direction, cut with ONE swipe. Notes change color late in their approach — slowly at first, then
+fast — so the color change itself tells the player "cut now". Combo, multiplier (×1/×2/×4/×8),
+accuracy %, energy bar, final rank. Two songs × two difficulties (Facile, Difficile).
+
+## UX rules from the client (non-negotiable)
+- Perspective similar to Beat Saber: camera at "head height" looking down a corridor; notes visible
+  from far away, arriving at the right speed (approach time 2.0 s Facile, 1.55 s Difficile).
+- Notes are cubes with arrows in the cut direction. Very colorful. Arena (tunnel) dark.
+- Psychedelic style; strong saturated palette (see `js/config.js` COLORS).
+- Cutting is generous: wide blade, wide timing window, wide angle tolerance — but not a free-for-all.
+- Color change of notes: late, gradual then fast, completes exactly at the perfect time (`colorShiftMix`).
+- Combo + multiplier that depends on streak **and** cut accuracy. Accuracy shown.
+- Interface NOT verbose. Menus with minimal text. Italian UI strings.
+- All the usual screens: loading, title ("PARTY TUNNEL"), song + difficulty select, settings, HUD,
+  pause, results, fail.
+
+## Tech
+- Vanilla ES modules, no bundler, no framework. Three.js r187 vendored:
+  `vendor/three/three.module.min.js` (single bundled file) and addons in `vendor/three/addons/`
+  (`postprocessing/`, `shaders/`, `geometries/`, `lines/`, `utils/BufferGeometryUtils.js`).
+  `index.html` declares an import map: `"three": "./vendor/three/three.module.min.js"`,
+  `"three/addons/": "./vendor/three/addons/"`. Always `import * as THREE from 'three'`.
+- Web Audio API for playback and the master clock (`AudioContext.currentTime`).
+- All paths relative (site will live at `https://<user>.github.io/party-tunnel/`).
+- Shared constants: **`js/config.js`** (already written — read it; do not change existing names or
+  semantics; you may ADD exports if needed and say so in your report).
+- No `git` commands (the orchestrator commits). Do not delete files you don't own.
+
+## File layout and ownership
+| Path | Owner |
+|---|---|
+| `SPEC.md`, `js/config.js`, `vendor/`, `assets/audio/track{1,2}.mp3` | orchestrator (read-only for agents) |
+| `tools/analyze.py`, `analysis/` | analysis agent |
+| `tools/generate_maps.py`, `tools/validate_maps.py`, `maps/`, `songs.json` (fill fields) | map agent |
+| `js/main.js`, `js/audio.js`, `js/input.js`, `js/storage.js`, `js/game/*.js`, `tests/` , `dev/test-map.json` | core agent |
+| `js/render/*.js`, `dev/render-demo.html` | render agent |
+| `index.html`, `css/`, `js/ui/*.js`, `assets/fonts/`, `assets/icons/`, `manifest.webmanifest`, `dev/ui-demo.html` | UI agent |
+
+Audio files: never modify or re-encode them. Times in maps refer to the decoded file from t = 0.
+
+## Data formats
+
+### `songs.json` (catalog)
+```json
+{ "version": 1, "songs": [ {
+  "id": "track1", "title": "Acid Bloom", "artist": "", "audio": "assets/audio/track1.mp3",
+  "bpm": 126.0, "duration": 179.1, "musicEnd": 178.4,
+  "preview": { "start": 60.0, "duration": 12 },
+  "theme": { "hueA": 300, "hueB": 185 },
+  "difficulties": [ { "id": "easy", "label": "Facile", "map": "maps/track1.easy.json", "noteCount": 230 },
+                    { "id": "hard", "label": "Difficile", "map": "maps/track1.hard.json", "noteCount": 610 } ] } ] }
+```
+
+### Map file `maps/<song>.<diff>.json`
+```json
+{
+  "version": 1, "song": "track1", "difficulty": "easy",
+  "bpm": 126.0, "leadTime": 2.0, "duration": 179.1, "musicEnd": 178.4,
+  "beats": [0.512, 0.988, ...],            // every beat (s), for visuals
+  "downbeats": [0.512, 2.416, ...],        // bar starts
+  "sections": [ { "t0": 0, "t1": 15.2, "energy": 0.25, "kind": "intro" }, ... ], // kind: intro|build|drop|break|outro|verse
+  "events": [ { "t": 45.7, "type": "drop" }, { "t": 30.2, "type": "build" } ],
+  "notes": [
+    { "id": 0, "t": 2.416, "lane": 1, "row": 0, "hand": "L", "dir": "D", "chain": null },
+    { "id": 1, "t": 2.892, "lane": 2, "row": 1, "hand": "R", "dir": "UR",
+      "chain": { "id": 4, "index": 0, "count": 3 } }
+  ]
+}
+```
+- `notes` sorted by `t`, `id` = index. `dir` ∈ `U D L R UL UR DL DR ANY` (see `DIRS`: screen space,
+  y down; "D" = swipe downward, arrow points down).
+- `hand`: `L` notes in lanes 0–1, `R` notes in lanes 2–3 (Difficile may occasionally use lane 1/2
+  for the other hand, never crossing a simultaneous note of the other hand).
+- Chain: all elements share `chain.id`, same `hand` and same `dir`; `index` 0 is the head (shows the
+  big arrow), others are links. Elements are 0.03–0.07 s apart and placed in adjacent slots along
+  the direction of the arrow so one swipe passes through all of them in order.
+
+## Runtime contracts (exact APIs)
+
+### Runtime note object (created by the session from map notes)
+`{ id, t, lane, row, hand, dir, chain, state: 'incoming'|'cut'|'missed'|'bad', judgedAt: number|null,
+   score: number|null, quality: string|null }`
+
+### Blade (a touch / mouse trail)
+`{ id, side: 'L'|'R', active: boolean, points: [ { x, y, t } ] }` — x,y CSS px relative to the stage
+(top-left of viewport), `t` in **song seconds**. `side` = which half of the screen the touch started
+in. Keep ~250 ms of points.
+
+### Swipe segment (input → session)
+`{ bladeId, side, x0, y0, t0, x1, y1, t1, dirX, dirY, speed }` — consecutive pointer samples (use
+coalesced events when available), times in song seconds, `dirX/dirY` = unit vector of the blade
+displacement over the last `HIT.DIR_SMOOTH_MS`, `speed` px/s over the same span.
+
+### Projector (renderer → session; CSS px; valid after `resize`)
+```js
+projector = {
+  slot(lane, row) -> { x, y },          // screen center of the slot ON THE HIT PLANE
+  project(lane, row, z) -> { x, y, scale }, // screen center of a note at world z (scale 1 at hit plane)
+  radius,                                // hit-circle radius px = max(HIT.MIN_RADIUS_PX, HIT.RADIUS_FACTOR * min(laneSpacingPx,rowSpacingPx))
+  laneSpacingPx, rowSpacingPx,
+}
+```
+
+### Renderer — `js/render/index.js`
+```js
+export function createRenderer({ glCanvas, fxCanvas, settings }) // returns renderer
+renderer.resize(cssW, cssH, dpr)
+renderer.setQuality('high' | 'low')
+renderer.setTheme(theme | null)          // song theme {hueA,hueB}; null = menu theme
+renderer.setScene('menu' | 'game')       // menu = attract-mode tunnel behind the UI
+renderer.loadMap(map)                    // beats/downbeats/sections/events for env sync; clears notes/fx
+renderer.getProjector()                  // see above
+renderer.frame(fs)                       // once per animation frame: update + draw WebGL + fx canvas
+renderer.noteCut(note, info)             // info { dirX, dirY, x, y, score, quality }
+renderer.noteMissed(note)
+renderer.noteBadCut(note, info)
+renderer.flash(kind)                     // 'fail' | 'finish' | 'start' (optional visual pulses)
+renderer.getStats()                      // { fps, quality }
+```
+`fs` (FrameState) = `{ now (performance ms), dt (s), songTime (s, may be negative during lead-in),
+leadTime, notes: Note[] (incoming + just judged), blades: Blade[], levels: { bass, mid, high, rms }
+(0..1, live from an AnalyserNode, zeros in menu if silent), combo, multiplier, energy, paused }`.
+In `menu` scene `notes` is empty and `songTime` is a free-running clock.
+
+### UI — `js/ui/index.js`
+```js
+export function createUI(root, handlers) // returns ui
+// handlers (all optional): onTitleTap(), onSelectSong(songId), onSelectDifficulty(diffId),
+//   onPlay(songId, diffId), onPause(), onResume(), onRestart(), onMenu(), onSettings(patch),
+//   onTutorialDone()
+ui.showLoading(progress)                 // 0..1
+ui.showTitle()
+ui.showSelect({ songs, selectedSongId, selectedDiff, best, settings })
+//   best: { 'track1:easy': { score, accuracy, rank, fullCombo } , ... }
+ui.setPreparing(bool)                    // song audio is decoding: spinner on the play button
+ui.showGame({ song, diffId, showTutorial })
+ui.updateHUD({ score, combo, multiplier, multProgress, accuracy, energy, progress }) // every frame; diff before touching the DOM
+ui.showPause() / ui.hidePause()
+ui.showResults({ song, diffId, score, accuracy, rank, maxCombo, hits, misses, badCuts, total, fullCombo, newRecord })
+ui.showFail({ song, diffId, progress })
+ui.showSettings(settings)
+ui.getHUDInsets()                        // { top, bottom } px the HUD occupies (renderer keeps the grid clear of them)
+```
+
+### Core
+- `js/audio.js` — `AudioEngine`: `unlock()` (inside a user gesture: create/resume context, play a
+  silent buffer, `navigator.audioSession.type = 'playback'` when available so the iPhone silent
+  switch does not mute the game), `fetchSong(url, onProgress)`, `decode(arrayBuffer)` (with Safari
+  callback-form fallback), `play(buffer, { leadIn })`, `pause()`, `resume()`, `stop()`,
+  `songTime()` (smooth, monotonic, compensated by `outputLatency|baseLatency` and the user offset),
+  `perfToSongTime(perfMs)`, `levels()` (AnalyserNode → bass/mid/high/rms 0..1),
+  `playPreview(buffer, start, dur)`, `failEffect()` (pitch/rate ramp down + fade).
+- `js/input.js` — pointer events on the stage (touch-action none, preventDefault), blades + segments.
+- `js/game/session.js` — **pure logic, no DOM, no Three.js** (unit-testable in Node).
+- `js/game/autoplay.js` — `?autoplay=1` bot that injects synthetic swipes into the real input
+  pipeline (so hit detection, trails and fx are exercised).
+- `js/storage.js` — localStorage (try/catch everywhere; Safari private mode).
+- `js/main.js` — boot, state machine, game loop, wiring of renderer + UI + audio + input + session.
+- Debug: `?debug=1` overlay (fps, songTime, latency); `window.__pt` handle for automated tests:
+  `{ state(), screen, startSong(songId, diffId), session, renderer, audio }`.
+
+## Gameplay rules (numbers live in `js/config.js`)
+- Note z: `noteZ(t - songTime, leadTime)` (constant speed; z = 0 on the hit plane at its time).
+- Judging window: `[t - windowEarly, t + windowLate]`. A note still `incoming` after `t + windowLate`
+  is a **miss**.
+- A segment cuts a note when (all true):
+  1. segment intersects the hit circle (radius `projector.radius`) around the slot center on the hit
+     plane **or** around the note's current projected center;
+  2. the time at the intersection (interpolated between t0 and t1) is inside the window;
+  3. blade speed ≥ `HIT.MIN_SWIPE_SPEED`;
+  4. angle between swipe direction and `DIRS[dir]` ≤ `HIT.DIR_TOLERANCE_DEG` (ANY: always).
+  One segment may cut several notes (chains, stacks, doubles touched by the same thumb).
+- **Bad cut**: inside the window, the segment passes within `BAD_CUT_CORE × radius` of the center
+  with angle error ≥ `BAD_CUT_MIN_DEG` → note state `bad`. Angles in between are ignored (no
+  penalty; the note can still be cut correctly).
+- Swiping on empty space never costs anything. Swipes before the window are ignored.
+- Cut score (0–100) = timing (60) + angle (25) + centering (15) per `SCORING`.
+- Multiplier: levels ×1/×2/×4/×8, step thresholds `MULT_STEP`; a cut adds `PROGRESS_GOOD_CUT` if
+  score ≥ `GOOD_CUT_SCORE` else `PROGRESS_WEAK_CUT`. Miss / bad cut → combo = 0, multiplier drops one
+  level, progress = 0. Points = cutScore × multiplier.
+- Accuracy % = Σ cut scores / (100 × judged notes). Rank from final accuracy (`SCORING.RANKS`).
+- Energy: `ENERGY` constants; 0 → fail (unless settings.noFail).
+- Song ends at `max(lastNote.t + windowLate, musicEnd) + PLAY.END_PAD` → results.
+- Lead-in: notes are already flying for `PLAY.LEAD_IN` s before audio starts (songTime negative).
+
+## Visual direction
+- Dark arena (background average luminance low) so notes POP. Psychedelic: hue-cycling neon tunnel
+  rings/frames that rush toward the player in sync with the beat, kaleidoscopic/vortex portal at the
+  far end (dim), lasers and color bursts on drops, levels-driven pulses. Bloom on bright things only.
+- Notes: cubes with slightly rounded edges, dark glossy body with saturated glowing edges/faces in
+  the hand color; white arrow (chevron) on the face toward the camera; dot notes show a white circle.
+  Color shift base → hot with `colorShiftMix(timeUntilHit)`, glow intensity ramps with it. At the
+  perfect moment a quick bright rim flash. Notes must be readable (arrow direction recognizable)
+  ≥ 0.8 s before the hit on Facile and ≥ 0.6 s on Difficile on an 844×390 screen — a non-physical
+  size boost for far notes is allowed.
+- Chains: head has the big arrow, links are smaller with small chevrons, connected by a glowing
+  ribbon so they read as one gesture.
+- Cut: note splits into two halves along the swipe line, halves fly apart and spin, sparks in the hot
+  color, small floating cut score (number only) colored by quality. Miss: note dims to gray-red and
+  passes. Bad cut: shatter + small ✕.
+- Trails: glowing additive ribbons on the fx canvas, pink (left) / cyan (right), ~140 ms long.
+- Screen layout of the hit grid (outer edges of the note boxes at the hit plane):
+  landscape — ≈ 50–60 % of viewport width, ≈ 58–64 % of height, centered horizontally, vertically
+  centered a little below the middle, clear of the HUD insets; portrait — ≈ 90 % of width, lower
+  half. Lane/row spacing may differ (cells don't have to be square); note box ≈ 0.8 × min spacing.
+  A very subtle frame/brackets marks the hit plane region.
+- 60 fps on iPhone: pooled objects, few draw calls, DPR ≤ 2 (high) / 1.25 (low), bloom at reduced
+  resolution, `auto` quality downgrades if frames are slow.
+
+## UI text (Italian, minimal)
+Title "PARTY TUNNEL" + "tocca per iniziare". Select: song cards (title, BPM, duration), difficulty
+toggle "FACILE / DIFFICILE", best rank + score, "GIOCA", gear icon. Settings: "Ritardo audio" (ms
+slider −300…+300 with a tap-test optional), "Grafica" (Auto/Alta/Bassa), "Senza fallimento",
+"Volume". Pause: "PAUSA" · "Riprendi" · "Ricomincia" · "Menu". Results: big rank letter, score,
+"Precisione", "Combo max", "Note x/y", "NUOVO RECORD", "FULL COMBO", "Riprova" · "Menu". Fail:
+"FALLITO" · "Riprova" · "Menu". First-play hint (once): animated thumb swiping through an arrow
+note + "Taglia nel verso della freccia". Portrait hint on title: rotate icon (not blocking).
+
+## Testing conventions
+- Serve with `python3 -m http.server <port>` from the project root. Ports: integration 8100, core
+  8101, render 8102, UI 8103, map/analysis 8104.
+- Playwright (preinstalled, `require('playwright')`, don't reinstall): Chromium with
+  `args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']`,
+  iPhone-like context `{ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true,
+  deviceScaleFactor: 1 }`. Screenshots you only inspect yourself: deviceScaleFactor 1.
+- Put scratch files in `/tmp/claude-0/s/680184979152/scratchpad/<your-agent-name>/`, not the repo.

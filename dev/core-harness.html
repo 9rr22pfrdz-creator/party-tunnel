@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <!-- Core-engine test harness: the real main.js + real UI, with a tiny 2D-canvas stand-in for the
+       WebGL renderer (dev/core-harness/fake-render.js); ?realrender=1 uses the real renderer. All main.js flags work (autoplay, debug…). -->
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Party Tunnel — core harness</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var imports = { three: './vendor/three/three.module.min.js', 'three/addons/': './vendor/three/addons/' };
+      if (q.get('realrender') !== '1') imports['./js/render/index.js'] = './dev/core-harness/fake-render.js';
+      var s = document.createElement('script');
+      s.type = 'importmap';
+      s.textContent = JSON.stringify({ imports: imports });
+      document.currentScript.after(s);
+    })();
+  </script>
+</head>
+<body>
+  <div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div>
+  <div id="ui"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

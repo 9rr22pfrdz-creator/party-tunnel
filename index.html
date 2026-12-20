@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Party Tunnel</title>
+  <meta name="description" content="Party Tunnel — taglia le note a ritmo di musica.">
+  <meta name="theme-color" content="#05010d">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Party Tunnel">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/unbounded-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="fx"></canvas>
+  </div>
+  <div id="ui">
+    <!-- Static boot splash: replaced by the UI module as soon as it starts. -->
+    <div class="boot" id="boot">
+      <div class="boot-logo" aria-label="Party Tunnel"><span>PARTY</span><span>TUNNEL</span></div>
+      <div class="boot-bar"><i></i></div>
+      <noscript><p class="boot-msg">Per giocare attiva JavaScript.</p></noscript>
+      <p class="boot-msg" id="boot-msg" hidden></p>
+    </div>
+  </div>
+  <script>
+    // Old-browser / failed-boot fallback. The game needs ES modules + import maps (iOS 16.4+).
+    (function () {
+      var msg = document.getElementById('boot-msg');
+      function fail(text) {
+        var boot = document.getElementById('boot');
+        if (!boot || !boot.isConnected || !msg) return; // UI already took over
+        msg.textContent = text;
+        msg.hidden = false;
+        boot.classList.add('is-error');
+      }
+      var ok = 'noModule' in HTMLScriptElement.prototype &&
+        (!HTMLScriptElement.supports || HTMLScriptElement.supports('importmap'));
+      if (!ok) { fail('Browser non supportato. Aggiorna iOS o usa un browser recente.'); return; }
+      window.addEventListener('error', function (e) {
+        // Module load / syntax errors before the UI exists.
+        if (e && (e.target && e.target.tagName === 'SCRIPT')) fail('Errore di caricamento. Ricarica la pagina.');
+      }, true);
+      window.__ptBootFail = fail;
+      setTimeout(function () { fail('Caricamento lento… controlla la connessione e ricarica.'); }, 20000);
+    })();
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

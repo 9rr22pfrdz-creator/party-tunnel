@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Party Tunnel — UI demo</title>
+  <meta name="theme-color" content="#05010d">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/screens.css">
+  <link rel="stylesheet" href="../css/game.css">
+  <style>
+    /* Fake animated tunnel standing in for the WebGL renderer. */
+    #stage { background: radial-gradient(circle at 50% 46%, #1a0633 0%, #05010d 62%); }
+    .fake-tunnel { position: absolute; inset: 0; overflow: hidden; }
+    .fake-tunnel span {
+      position: absolute; left: 50%; top: 46%; width: 34vmax; height: 34vmax;
+      margin: -17vmax 0 0 -17vmax; border-radius: 18%;
+      border: 2px solid hsl(var(--h) 100% 60%);
+      box-shadow: 0 0 18px hsl(var(--h) 100% 55%), inset 0 0 18px hsl(var(--h) 100% 55%);
+      opacity: 0; animation: rush 4s linear infinite; animation-delay: var(--d);
+    }
+    @keyframes rush {
+      0% { transform: scale(0.05) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.55; }
+      100% { transform: scale(3.2) rotate(70deg); opacity: 0.12; }
+    }
+    .fake-grid { position: absolute; display: none; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+    .fake-grid i { margin: 12%; border-radius: 14%; border: 1px dashed rgba(255,255,255,0.22); }
+    .fake-grid b { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; }
+    body[data-scr="game"] .fake-grid { display: grid; }
+    .fake-note { position: absolute; width: 58px; height: 58px; border-radius: 12px; border: 3px solid #12c8ff;
+      background: #08121d; box-shadow: 0 0 18px #12c8ff, inset 0 0 14px #12c8ff; display: none; }
+    body[data-scr="game"] .fake-note { display: block; }
+    .fake-note.l { border-color: #ff1fb4; box-shadow: 0 0 18px #ff1fb4, inset 0 0 14px #ff1fb4; }
+    #devnav {
+      position: fixed; right: 8px; bottom: 8px; z-index: 100; display: flex; flex-wrap: wrap; gap: 4px;
+      max-width: 70vw; justify-content: flex-end; font: 600 11px/1 system-ui, sans-serif;
+    }
+    #devnav a { padding: 6px 8px; border-radius: 6px; color: #fff; background: rgba(255,255,255,0.14); text-decoration: none; }
+    #devnav a.on { background: #ff1fb4; }
+    body.shot #devnav { display: none; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="fake-tunnel" id="tunnel"></div>
+    <div class="fake-grid" id="grid"><b></b></div>
+    <div class="fake-note l" id="n1"></div><div class="fake-note" id="n2"></div>
+  </div>
+  <div id="ui"></div>
+  <nav id="devnav"></nav>
+  <script type="module">
+    import { createUI } from '../js/ui/index.js';
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('shot')) document.body.classList.add('shot');
+    // Simulated notch (?sa=1): landscape → left/right insets; portrait → top/bottom.
+    if (params.has('sa')) {
+      const land = innerWidth > innerHeight;
+      const r = document.documentElement.style;
+      r.setProperty('--sa-l', land ? '47px' : '0px');
+      r.setProperty('--sa-r', land ? '47px' : '0px');
+      r.setProperty('--sa-t', land ? '0px' : '47px');
+      r.setProperty('--sa-b', land ? '21px' : '34px');
+    }
+
+    const tunnel = document.getElementById('tunnel');
+    const hues = [270, 320, 190, 80, 30, 55];
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement('span');
+      s.style.setProperty('--h', hues[i % hues.length]);
+      s.style.setProperty('--d', (-i * 0.5) + 's');
+      tunnel.appendChild(s);
+    }
+
+    const songs = [
+      { id: 'track1', title: 'Acid Bloom', bpm: 126, duration: 179.1, theme: { hueA: 300, hueB: 185 },
+        difficulties: [{ id: 'easy', label: 'Facile' }, { id: 'hard', label: 'Difficile' }] },
+      { id: 'track2', title: 'Neon Vortex', bpm: 128, duration: 179.6, theme: { hueA: 25, hueB: 265 },
+        difficulties: [{ id: 'easy', label: 'Facile' }, { id: 'hard', label: 'Difficile' }] },
+    ];
+    const best = {
+      'track1:easy': { score: 184520, accuracy: 91.4, rank: 'S', fullCombo: true },
+      'track1:hard': { score: 402315, accuracy: 79.2, rank: 'A', fullCombo: false },
+    };
+    let settings = { audioOffsetMs: -40, quality: 'auto', noFail: false, volume: 0.85 };
+    let sel = { songId: 'track1', diff: 'easy' };
+    const log = (...a) => console.log('[demo]', ...a);
+
+    const ui = createUI(document.getElementById('ui'), {
+      onTitleTap: () => { log('title tap'); go('select'); },
+      onSelectSong: (id) => { sel.songId = id; log('song', id); },
+      onSelectDifficulty: (d) => { sel.diff = d; log('diff', d); },
+      onPlay: (s, d) => { log('play', s, d); ui.setPreparing(true); setTimeout(() => go('game'), 1200); },
+      onPause: () => log('pause'),
+      onResume: () => log('resume'),
+      onRestart: () => { log('restart'); go('game'); },
+      onMenu: () => { log('menu'); go('select'); },
+      onSettings: (p) => { settings = { ...settings, ...p }; log('settings', p); },
+      onTutorialDone: () => log('tutorial done'),
+    });
+    window.__ui = ui;
+
+    let hudTimer = 0;
+    function placeGrid() {
+      const ins = ui.getHUDInsets();
+      const W = innerWidth, H = innerHeight, land = W > H;
+      const gw = land ? W * 0.55 : W * 0.9;
+      const availTop = ins.top, availH = H - ins.top - ins.bottom;
+      const gh = land ? Math.min(H * 0.6, availH - 16) : H * 0.34;
+      const top = land ? availTop + (availH - gh) / 2 + 8 : H * 0.55;
+      const g = document.getElementById('grid');
+      Object.assign(g.style, { left: (W - gw) / 2 + 'px', top: top + 'px', width: gw + 'px', height: gh + 'px' });
+      g.querySelectorAll('i').forEach((n) => n.remove());
+      for (let i = 0; i < 12; i++) g.appendChild(document.createElement('i'));
+      const n1 = document.getElementById('n1'), n2 = document.getElementById('n2');
+      Object.assign(n1.style, { left: (W - gw) / 2 + gw * 0.375 - 29 + 'px', top: top + gh * 0.5 - 29 + 'px' });
+      Object.assign(n2.style, { left: (W - gw) / 2 + gw * 0.875 - 29 + 'px', top: top + gh * 0.17 - 29 + 'px' });
+    }
+
+    function go(name) {
+      clearInterval(hudTimer);
+      document.body.dataset.scr = name;
+      const v = params.get('v');
+      switch (name) {
+        case 'loading': ui.showLoading(v === 'indet' ? null : 0.62); break;
+        case 'title': ui.showTitle(); break;
+        case 'select': ui.showSelect({ songs, selectedSongId: sel.songId, selectedDiff: sel.diff, best, settings }); break;
+        case 'preparing':
+          ui.showSelect({ songs, selectedSongId: 'track2', selectedDiff: 'hard', best, settings }); ui.setPreparing(true); break;
+        case 'settings':
+          ui.showSelect({ songs, selectedSongId: sel.songId, selectedDiff: sel.diff, best, settings }); ui.showSettings(settings); break;
+        case 'game': case 'tutorial': case 'pause': {
+          document.body.dataset.scr = 'game';
+          ui.showGame({ song: songs[0], diffId: 'hard', showTutorial: name === 'tutorial' });
+          const st = { score: 128460, combo: 87, multiplier: 8, multProgress: 1, accuracy: 88.43, energy: 0.78, progress: 0.42 };
+          if (v === 'low') Object.assign(st, { score: 5230, combo: 0, multiplier: 2, multProgress: 0.25, accuracy: 61.2, energy: 0.18, progress: 0.12 });
+          if (v === 'mid') Object.assign(st, { score: 48210, combo: 14, multiplier: 4, multProgress: 0.6, accuracy: 79.9, energy: 0.4, progress: 0.3 });
+          ui.updateHUD(st);
+          if (name === 'pause') ui.showPause();
+          if (params.has('live')) {
+            let t = 0;
+            hudTimer = setInterval(() => {
+              t++;
+              const miss = t % 37 === 0;
+              st.combo = miss ? 0 : st.combo + 1;
+              st.multiplier = miss ? Math.max(1, st.multiplier / 2) : st.multiplier;
+              st.multProgress = (t % 8) / 8;
+              if (st.multProgress === 0 && !miss) st.multiplier = Math.min(8, st.multiplier * 2);
+              st.score += 100 * st.multiplier;
+              st.energy = Math.max(0, Math.min(1, st.energy + (miss ? -0.1 : 0.015)));
+              st.progress = (t % 400) / 400;
+              ui.updateHUD(st);
+            }, 120);
+          }
+          requestAnimationFrame(placeGrid);
+          break;
+        }
+        case 'results': case 'results-ss': case 'results-d': {
+          const r = name === 'results-ss'
+            ? { rank: 'SS', score: 612480, accuracy: 95.12, maxCombo: 412, hits: 412, misses: 0, badCuts: 0, total: 412, fullCombo: true, newRecord: true }
+            : name === 'results-d'
+              ? { rank: 'D', score: 18240, accuracy: 41.3, maxCombo: 9, hits: 88, misses: 140, badCuts: 12, total: 240, fullCombo: false, newRecord: false }
+              : { rank: 'A', score: 245731, accuracy: 81.7, maxCombo: 143, hits: 219, misses: 9, badCuts: 2, total: 230, fullCombo: false, newRecord: true };
+          ui.showResults({ song: name === 'results-d' ? songs[1] : songs[0], diffId: name === 'results-d' ? 'easy' : 'hard', ...r });
+          break;
+        }
+        case 'fail': ui.showFail({ song: songs[1], diffId: 'hard', progress: 0.47 }); break;
+      }
+      document.querySelectorAll('#devnav a').forEach((a) => a.classList.toggle('on', a.hash === '#' + name));
+    }
+
+    const names = ['loading', 'title', 'select', 'preparing', 'settings', 'game', 'tutorial', 'pause', 'results', 'results-ss', 'results-d', 'fail'];
+    const nav = document.getElementById('devnav');
+    for (const n of names) {
+      const a = document.createElement('a');
+      a.href = location.search + '#' + n; a.hash = n; a.textContent = n;
+      nav.appendChild(a);
+    }
+    const route = () => go(names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'title');
+    addEventListener('hashchange', route);
+    addEventListener('resize', () => { if (document.body.dataset.scr === 'game') placeGrid(); });
+    route();
+  </script>
+</body>
+</html>

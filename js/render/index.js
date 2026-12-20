@@ -1,0 +1,217 @@
+// Party Tunnel — renderer entry point (SPEC "Renderer").
+// Owns the WebGL renderer, camera/layout + projector, the psychedelic
+// environment, the notes and the 2D fx overlay, plus quality and stats.
+
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { COLORS } from '../config.js';
+import { computeLayout, makeProjector, applyCamera } from './layout.js';
+import { createEnvironment } from './environment.js';
+import { createNotes } from './notes.js';
+import { createFx2D } from './fx2d.js';
+
+const DPR_CAP = { high: 2, low: 1.25 };
+const BLOOM = { strength: 0.6, radius: 0.25, threshold: 1.0, scale: 0.5 };
+const DEFAULT_INSETS = { top: 60, bottom: 0 };
+
+const EMPTY_FS = {
+  now: 0, dt: 0, songTime: 0, leadTime: 2, notes: [], blades: [],
+  levels: { bass: 0, mid: 0, high: 0, rms: 0 }, combo: 0, multiplier: 1, energy: 0.5, paused: false,
+};
+
+export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220);
+  const env = createEnvironment(scene);
+  const notes = createNotes(scene);
+  const fx = fxCanvas ? createFx2D(fxCanvas) : null;
+  notes.setFx(fx);
+
+  let gl = null, composer = null, bloom = null, bloomOK = false;
+  let quality = settings && settings.quality === 'low' ? 'low' : 'high';
+  let insets = { ...DEFAULT_INSETS };
+  let cssW = 0, cssH = 0, dprIn = 1, pr = 1;
+  let layout = null, projector = null;
+  let sceneKind = 'menu';
+  let lost = false;
+  let frames = 0, winStart = 0, fps = 60, lastNow = 0;
+  let drawCalls = 0, triangles = 0;
+
+  // ---- WebGL setup (guarded: a device without WebGL still gets a working projector + fx)
+  function createGL() {
+    try {
+      gl = new THREE.WebGLRenderer({
+        canvas: glCanvas, antialias: true, alpha: false, depth: true, stencil: false,
+        powerPreference: 'high-performance', preserveDrawingBuffer: false,
+      });
+    } catch (e) {
+      console.warn('[render] WebGL unavailable', e);
+      gl = null;
+      return;
+    }
+    gl.setClearColor(new THREE.Color(COLORS.BG), 1);
+    gl.outputColorSpace = THREE.SRGBColorSpace;
+    gl.toneMapping = THREE.NoToneMapping;
+    gl.info.autoReset = false;
+    const ext = gl.extensions;
+    bloomOK = !!(ext.has('EXT_color_buffer_float') || ext.has('EXT_color_buffer_half_float'));
+  }
+  function buildComposer() {
+    disposeComposer();
+    if (!gl || quality !== 'high' || !bloomOK) return;
+    try {
+      composer = new EffectComposer(gl);
+      composer.addPass(new RenderPass(scene, camera));
+      bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), BLOOM.strength, BLOOM.radius, BLOOM.threshold);
+      const origSetSize = bloom.setSize.bind(bloom);
+      bloom.setSize = (w, h) => origSetSize(Math.max(2, Math.round(w * BLOOM.scale)), Math.max(2, Math.round(h * BLOOM.scale)));
+      composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+      if (cssW > 0) { composer.setPixelRatio(pr); composer.setSize(cssW, cssH); }
+    } catch (e) {
+      console.warn('[render] bloom disabled', e);
+      disposeComposer();
+      bloomOK = false;
+    }
+  }
+  function disposeComposer() {
+    if (composer) {
+      try { for (const p of composer.passes) if (p.dispose) p.dispose(); composer.dispose(); } catch (e) { /* ignore */ }
+    }
+    composer = null; bloom = null;
+  }
+
+  function onLost(e) { e.preventDefault(); lost = true; }
+  function onRestored() {
+    lost = false;
+    // Three re-initialises its GL state and re-uploads buffers/programs lazily;
+    // our render targets are rebuilt explicitly to be safe.
+    buildComposer();
+    if (cssW > 0) applySize();
+  }
+  if (glCanvas) {
+    glCanvas.addEventListener('webglcontextlost', onLost, false);
+    glCanvas.addEventListener('webglcontextrestored', onRestored, false);
+  }
+  createGL();
+
+  // ---- sizing / layout -------------------------------------------------------
+  function relayout() {
+    layout = computeLayout(cssW, cssH, insets);
+    projector = makeProjector(layout);
+    applyCamera(camera, layout);
+    env.setLayout(layout);
+    notes.setLayout(layout);
+  }
+  function applySize() {
+    pr = Math.max(0.75, Math.min(dprIn || 1, DPR_CAP[quality]));
+    if (gl) {
+      gl.setPixelRatio(pr);
+      gl.setSize(cssW, cssH, true);
+      if (composer) { composer.setPixelRatio(pr); composer.setSize(cssW, cssH); }
+    }
+    env.setPixelInfo(pr);
+    if (fx) { fx.setQuality(quality); fx.resize(cssW, cssH, dprIn); }
+  }
+  function resize(w, h, dpr) {
+    cssW = Math.max(1, Math.round(w || 0)); cssH = Math.max(1, Math.round(h || 0));
+    dprIn = dpr || 1;
+    relayout();
+    applySize();
+  }
+  function ensureSized() {
+    if (layout) return;
+    const w = (typeof window !== 'undefined' && window.innerWidth) || 844;
+    const h = (typeof window !== 'undefined' && window.innerHeight) || 390;
+    resize(w, h, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+  }
+
+  function setQuality(q) {
+    const nq = q === 'low' ? 'low' : 'high';
+    if (nq === quality && (nq === 'low' || composer || !bloomOK || !gl)) return;
+    quality = nq;
+    notes.setQuality(quality);
+    env.setQuality(quality);
+    buildComposer();
+    if (cssW > 0) applySize();
+  }
+  notes.setQuality(quality);
+  env.setQuality(quality);
+  buildComposer();
+
+  // ---- frame -------------------------------------------------------------------
+  function frame(fsIn) {
+    const fs = fsIn || EMPTY_FS;
+    ensureSized();
+    const now = Number.isFinite(fs.now) ? fs.now : performance.now();
+    if (!winStart) winStart = now;
+    frames++;
+    if (now - winStart >= 500) { fps = frames * 1000 / (now - winStart); frames = 0; winStart = now; }
+    if (lastNow && now - lastNow > 1000) { frames = 0; winStart = now; } // resumed after a long stall
+    lastNow = now;
+    let dt = Number.isFinite(fs.dt) ? fs.dt : 1 / 60;
+    dt = Math.max(0, Math.min(0.1, dt));
+    const dtSim = fs.paused ? 0 : dt;
+
+    env.update(fs, dtSim);
+    notes.update(fs, sceneKind, dtSim);
+    if (gl && !lost) {
+      try {
+        gl.info.reset();
+        if (composer) composer.render(dtSim);
+        else gl.render(scene, camera);
+        drawCalls = gl.info.render.calls; triangles = gl.info.render.triangles;
+      } catch (e) {
+        console.warn('[render] frame failed', e);
+      }
+    }
+    if (fx) fx.draw(fs, dt, !!fs.paused);
+  }
+
+  return {
+    resize,
+    setQuality,
+    setInsets(ins) {
+      insets = {
+        top: Math.max(0, Number(ins && ins.top) || 0),
+        bottom: Math.max(0, Number(ins && ins.bottom) || 0),
+      };
+      if (cssW > 0) { relayout(); applySize(); }
+    },
+    setTheme(theme) { env.setTheme(theme || null); },
+    setScene(s) {
+      sceneKind = s === 'game' ? 'game' : 'menu';
+      env.setScene(sceneKind);
+      notes.clear();
+      if (fx) fx.clear();
+    },
+    loadMap(map) {
+      env.loadMap(map || null);
+      notes.clear();
+      if (fx) fx.clear();
+    },
+    getProjector() { ensureSized(); return projector; },
+    frame,
+    noteCut(note, info) { notes.noteCut(note, info); },
+    noteMissed(note) { notes.noteMissed(note); },
+    noteBadCut(note, info) { notes.noteBadCut(note, info); },
+    flash(kind) { env.flash(kind); if (fx) fx.flash(kind); },
+    getStats() {
+      return { fps: Math.round(fps * 10) / 10, quality, drawCalls, triangles, webgl: !!gl, contextLost: lost, bloom: !!composer };
+    },
+    dispose() {
+      disposeComposer();
+      if (glCanvas) {
+        glCanvas.removeEventListener('webglcontextlost', onLost);
+        glCanvas.removeEventListener('webglcontextrestored', onRestored);
+      }
+      if (gl) gl.dispose();
+      gl = null;
+    },
+    // debugging / self-tests (not part of SPEC)
+    get _debug() { return { THREE, gl, scene, camera, layout, notes, env, composer }; },
+  };
+}

@@ -1,0 +1,164 @@
+// Party Tunnel UI — in-game HUD. A slim top band only; the center of the screen stays
+// free for the note grid. update() runs every frame: it caches what is displayed and
+// only touches the DOM when a visible value actually changes (bars use transforms).
+import { h, svg, onTap, clamp01, fmtInt, fmtPct, toPercent, animate, reducedMotion, createDigits } from './dom.js';
+import { ICONS } from './icons.js';
+
+const RING_R = 19;
+const RING_C = 2 * Math.PI * RING_R;
+
+export function createHUD({ onPause }) {
+  const progFill = h('i');
+  const prog = h('div', { class: 'hud-prog', 'aria-hidden': 'true' }, [progFill]);
+
+  const pauseBtn = h('button', { type: 'button', class: 'hud-pause', 'aria-label': 'Pausa' }, [svg(ICONS.pause)]);
+  onTap(pauseBtn, () => onPause && onPause(), { guardMs: 400 });
+
+  const ringFg = svgEl('circle', { class: 'ring-fg', cx: 22, cy: 22, r: RING_R, 'stroke-dasharray': RING_C.toFixed(2), 'stroke-dashoffset': RING_C.toFixed(2) });
+  const ring = svgEl('svg', { class: 'ring', viewBox: '0 0 44 44', 'aria-hidden': 'true' }, [
+    svgEl('circle', { class: 'ring-bg', cx: 22, cy: 22, r: RING_R }),
+    ringFg,
+  ]);
+  const multTxt = h('span', { class: 'mult-txt' }, '×1');
+  const mult = h('div', { class: 'hud-mult m1' }, [ring, multTxt]);
+
+  const comboNum = h('b', { class: 'combo-num' }, '0');
+  const comboDigits = createDigits(comboNum);
+  const combo = h('div', { class: 'hud-combo is-zero' }, [comboNum, h('small', null, 'combo')]);
+
+  const scoreEl = h('div', { class: 'hud-score' });
+  const scoreDigits = createDigits(scoreEl);
+  const accEl = h('div', { class: 'hud-acc' }, '—');
+
+  const energyFill = h('i');
+  const energy = h('div', { class: 'hud-energy e-hi', 'aria-hidden': 'true' }, [
+    svg(ICONS.bolt, 'energy-ico'),
+    h('div', { class: 'energy-bar' }, [energyFill]),
+  ]);
+
+  const band = h('div', { class: 'hud-band' }, [
+    h('div', { class: 'hud-left' }, [pauseBtn, mult, combo]),
+    h('div', { class: 'hud-center' }, [scoreEl, accEl]),
+    h('div', { class: 'hud-right' }, [energy]),
+  ]);
+
+  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true' }), prog, band]);
+
+  // ---- per-frame cache ------------------------------------------------------
+  const last = {};
+  let comboAnim = null, multAnim = null;
+  let breakTimer = 0;
+  let insetsCache = null;
+
+  function reset() {
+    for (const k of Object.keys(last)) delete last[k];
+    combo.classList.remove('is-broken');
+    update({ score: 0, combo: 0, multiplier: 1, multProgress: 0, accuracy: null, energy: 0.5, progress: 0 }, true);
+  }
+
+  function update(d, silent = false) {
+    if (!d) return;
+    // Score
+    const score = Math.max(0, Math.round(d.score || 0));
+    if (score !== last.score) { last.score = score; scoreDigits.set(fmtInt(score)); }
+
+    // Accuracy (string compare → DOM only when the shown text changes)
+    const accTxt = fmtPct(toPercent(d.accuracy), 1);
+    if (accTxt !== last.acc) { last.acc = accTxt; accEl.textContent = accTxt; }
+
+    // Combo
+    const c = Math.max(0, d.combo | 0);
+    if (c !== last.combo) {
+      const prev = last.combo;
+      last.combo = c;
+      comboDigits.set(String(c));
+      combo.classList.toggle('is-zero', c === 0);
+      if (!silent && prev !== undefined) {
+        if (c > prev) popCombo();
+        else if (c === 0 && prev > 0) breakCombo();
+      }
+    }
+
+    // Multiplier level + ring
+    const m = d.multiplier === 8 || d.multiplier === 4 || d.multiplier === 2 ? d.multiplier : 1;
+    if (m !== last.mult) {
+      const prev = last.mult;
+      last.mult = m;
+      multTxt.textContent = '×' + m;
+      mult.className = 'hud-mult m' + m;
+      if (!silent && prev !== undefined) pulseMult(m > prev);
+    }
+    const mp = m === 8 ? 1 : Math.round(clamp01(d.multProgress) * 120) / 120;
+    if (mp !== last.mp) {
+      last.mp = mp;
+      ringFg.setAttribute('stroke-dashoffset', (RING_C * (1 - mp)).toFixed(2));
+    }
+
+    // Energy
+    const e = Math.round(clamp01(d.energy ?? 0.5) * 300) / 300;
+    if (e !== last.energy) {
+      last.energy = e;
+      energyFill.style.transform = `scaleX(${e})`;
+      const state = e >= 0.5 ? 'e-hi' : e >= 0.25 ? 'e-mid' : 'e-low';
+      if (state !== last.eState) {
+        if (last.eState) energy.classList.remove(last.eState);
+        energy.classList.add(state);
+        last.eState = state;
+      }
+    }
+
+    // Song progress (top edge line)
+    const p = Math.round(clamp01(d.progress) * 1500) / 1500;
+    if (p !== last.progress) { last.progress = p; progFill.style.transform = `scaleX(${p})`; }
+  }
+
+  function popCombo() {
+    if (reducedMotion()) return;
+    if (comboAnim) comboAnim.cancel();
+    comboAnim = animate(comboNum, [{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }], { duration: 150, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+
+  function breakCombo() {
+    combo.classList.add('is-broken');
+    clearTimeout(breakTimer);
+    breakTimer = setTimeout(() => combo.classList.remove('is-broken'), 520);
+    if (!reducedMotion()) {
+      animate(combo, [
+        { transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' },
+        { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' },
+      ], { duration: 260, easing: 'ease-out' });
+    }
+  }
+
+  function pulseMult(up) {
+    if (multAnim) multAnim.cancel();
+    if (reducedMotion()) return;
+    multAnim = animate(mult, up
+      ? [{ transform: 'scale(1.35)', filter: 'brightness(1.8)' }, { transform: 'scale(1)', filter: 'brightness(1)' }]
+      : [{ transform: 'scale(.82)' }, { transform: 'scale(1)' }],
+    { duration: up ? 320 : 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+
+  /** px the HUD occupies at the top / bottom of the viewport (cached until invalidate()). */
+  function insets() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (insetsCache && insetsCache.vw === vw && insetsCache.vh === vh) return insetsCache.v;
+    const r = band.getBoundingClientRect();
+    // the combo can sit below the band (portrait layout)
+    const bottom = Math.max(r.bottom, combo.getBoundingClientRect().bottom);
+    const top = r.height > 0 ? Math.ceil(bottom + 4) : 64;
+    insetsCache = { vw, vh, v: { top, bottom: 0 } };
+    return insetsCache.v;
+  }
+
+  function setNoFail(on) { energy.classList.toggle('is-nofail', !!on); }
+
+  return { el, update, reset, insets, invalidate() { insetsCache = null; }, setNoFail, pauseBtn };
+}
+
+function svgEl(tag, attrs, children) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) el.setAttribute(k, String(attrs[k]));
+  if (children) for (const c of children) el.appendChild(c);
+  return el;
+}

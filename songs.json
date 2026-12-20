@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "track1",
+      "title": "Acid Bloom",
+      "artist": "",
+      "audio": "assets/audio/track1.mp3",
+      "bpm": 94,
+      "duration": 179.06,
+      "musicEnd": 178.5,
+      "preview": {
+        "start": 154.02,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 300,
+        "hueB": 185
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/track1.easy.json",
+          "noteCount": 242
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/track1.hard.json",
+          "noteCount": 522
+        }
+      ]
+    },
+    {
+      "id": "track2",
+      "title": "Neon Vortex",
+      "artist": "",
+      "audio": "assets/audio/track2.mp3",
+      "bpm": 94,
+      "duration": 179.53,
+      "musicEnd": 179.32,
+      "preview": {
+        "start": 124.75,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 25,
+        "hueB": 265
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/track2.easy.json",
+          "noteCount": 249
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/track2.hard.json",
+          "noteCount": 521
+        }
+      ]
+    }
+  ]
+}
