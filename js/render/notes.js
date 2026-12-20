@@ -184,6 +184,17 @@ function dirAngle(dir) {
   return d ? Math.atan2(-d.y, d.x) : 0;
 }
 
+// Diagonal notes: the whole cube is rolled 45° (diamond), so the arrow sits
+// exactly like on a straight note (pointing at the middle of an edge).
+const DIAG_ROLL = Math.PI / 4;
+function bodyRoll(dir) {
+  return dir === 'UL' || dir === 'UR' || dir === 'DL' || dir === 'DR' ? DIAG_ROLL : 0;
+}
+/** Arrow angle in the cube's local frame (the cube already carries bodyRoll). */
+function arrowAngle(dir) {
+  return dirAngle(dir) - bodyRoll(dir);
+}
+
 export function createNotes(scene) {
   // ---- bodies -----------------------------------------------------------
   const bodyGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 3, 0.09);
@@ -371,7 +382,7 @@ export function createNotes(scene) {
     // Subtle: at most ~20° of roll, fully settled 1.0 s (Facile) / 0.78 s (Difficile) before the hit.
     const k = smooth(0.5, 1.0, u);
     const h1 = hash(note.id * 1.37 + 0.5) - 0.5, h2 = hash(note.id * 2.11 + 1.7) - 0.5;
-    E.set(h1 * 0.5 * k, h2 * 0.5 * k, (h1 > 0 ? 1 : -1) * (0.6 + 0.8 * Math.abs(h2)) * 0.36 * k);
+    E.set(h1 * 0.5 * k, h2 * 0.5 * k, (h1 > 0 ? 1 : -1) * (0.6 + 0.8 * Math.abs(h2)) * 0.36 * k + bodyRoll(note.dir));
     Q.setFromEuler(E);
     const link = note.chain && note.chain.index > 0;
     return sizeBoost(z) * (link ? LINK_SCALE : 1);
@@ -411,7 +422,7 @@ export function createNotes(scene) {
         pushBody(P, Q, scale, col[0], col[1], col[2], glow, b, fl, 0, 0, 0, 0, 0);
         const link = note.chain && note.chain.index > 0;
         const isDot = !DIRS[note.dir];
-        pushArrow(dirAngle(note.dir), (isDot ? 0.62 : link ? 0.78 : 0.86) * NOTE_SIZE,
+        pushArrow(arrowAngle(note.dir), (isDot ? 0.62 : link ? 0.78 : 0.86) * NOTE_SIZE,
           isDot ? 1 : 0, b, col[0], col[1], col[2], 0, 0, 0, 0);
         const hs = NOTE_SIZE * scale * (2.0 + 0.5 * mix);
         pushHalo(P.x, P.y, P.z - 0.05, hs, haloGain * b * (0.24 + 0.22 * mix + 0.35 * fl), col[0], col[1], col[2]);
@@ -446,12 +457,12 @@ export function createNotes(scene) {
       if (age > GHOST_LIFE || age < -0.5) { g.alive = false; continue; }
       const z = noteZ(g.t - st, lead);
       P.set(L.laneX[g.lane] || 0, (L.rowY[g.row] || 0) - 1.2 * age * age, drawZ(z));
-      E.set(-age * 1.4, 0, 0); Q.setFromEuler(E);
+      E.set(-age * 1.4, 0, bodyRoll(g.dir)); Q.setFromEuler(E);
       const k = 1 - age / GHOST_LIFE;
       sampleRamp(ramps[g.hand === 'R' ? 'R' : 'L'], 1, col);
       const sc = (g.link ? LINK_SCALE : 1) * (0.35 + 0.65 * k);
       pushBody(P, Q, sc, col[0], col[1], col[2], 0, 0.5 + 0.4 * k, 0, 0.92, 0, 0, 0, 0);
-      pushArrow(dirAngle(g.dir), (DIRS[g.dir] ? 0.86 : 0.62) * NOTE_SIZE, DIRS[g.dir] ? 0 : 1, 0.35 * k,
+      pushArrow(arrowAngle(g.dir), (DIRS[g.dir] ? 0.86 : 0.62) * NOTE_SIZE, DIRS[g.dir] ? 0 : 1, 0.35 * k,
         missCol[0], missCol[1], missCol[2], 0, 0, 0, 0);
     }
 
@@ -515,7 +526,7 @@ export function createNotes(scene) {
       sampleRamp(ramps[hand], 0.5 + 0.5 * Math.sin(t * 0.4 + i), col);
       const fade = smooth(0, 0.2, ph) * smooth(1, 0.75, ph);
       pushBody(P, Q, 1, col[0], col[1], col[2], 0.6, 0.75 * fade, 0, 0, 0, 0, 0, 0);
-      pushArrow(dirAngle(DECOR_DIRS[i % 8]), 0.86 * NOTE_SIZE, 0, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0);
+      pushArrow(arrowAngle(DECOR_DIRS[i % 8]), 0.86 * NOTE_SIZE, 0, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0);
       pushHalo(P.x, P.y, P.z, NOTE_SIZE * 2.4, haloGain * 0.6 * fade, col[0], col[1], col[2]);
     }
   }
@@ -594,7 +605,7 @@ export function createNotes(scene) {
         pc.scale = scale; pc.clipOn = 1; pc.clip.copy(V1).multiplyScalar(s);
         pc.color[0] = col[0]; pc.color[1] = col[1]; pc.color[2] = col[2];
         pc.glow = 1.0; pc.miss = 0;
-        pc.hasArrow = true; pc.arrowAngle = dirAngle(note.dir); pc.arrowKind = isDot ? 1 : 0;
+        pc.hasArrow = true; pc.arrowAngle = arrowAngle(note.dir); pc.arrowKind = isDot ? 1 : 0;
         pc.arrowSize = (isDot ? 0.62 : link ? 0.78 : 0.86) * NOTE_SIZE;
       }
       // sparks along the swipe, hot color → white
