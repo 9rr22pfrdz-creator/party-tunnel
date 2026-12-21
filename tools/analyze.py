@@ -44,7 +44,9 @@ import librosa
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "assets" / "audio"
 OUT_DIR = ROOT / "analysis"
-TRACKS = ["track1", "track2"]
+TRACKS = ["track1", "track2", "track3", "track4"]
+# Expected 16th-note period (s) where the coarse estimate picks the wrong octave.
+PULSE_HINT = {"track4": 60.0 / 143.6 / 4}
 
 SR = 44100
 HOP = 128                     # 2.9 ms analysis hop for onset envelopes
@@ -758,6 +760,11 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
     ac = librosa.autocorrelate(oenv - oenv.mean(), max_size=int(FPS * 1.0))
     lo_lag = int(0.09 * FPS)
     P0 = (lo_lag + int(np.argmax(ac[lo_lag:int(0.25 * FPS)]))) / FPS
+    if track in PULSE_HINT:
+        # the autocorrelation locks onto the 8th on this song: search around the known 16th instead
+        h = PULSE_HINT[track]
+        a0, a1 = int(0.92 * h * FPS), int(1.08 * h * FPS) + 1
+        P0 = (a0 + int(np.argmax(ac[a0:a1]))) / FPS
     G, cal, latency = build_grid_and_calibrate(f, raw, ms, me, P0)
     g, K = G["g"], G["k"]
     log(f"pulse P0 {P0 * 1000:.1f} ms; grid fit sigma {G['sigma'] * 1000:.2f} ms; attack shift "

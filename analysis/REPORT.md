@@ -74,6 +74,51 @@ Events: 11.85 build, 17.03 impact, 22.22 drop, 40.34 fill, 42.92 impact, 50.64 f
 
 Biggest bursts: 75.99-76.32 high x5 (32nd), 50.48-50.84 low x4 (32nd), 21.81-22.31 low x6 (16t), 152.88-153.37 low x6 (free), 119.17-119.67 mid x5 (32nd), 19.32-19.65 low x4 (16t), 10.22-10.39 high x3 (32nd), 133.31-133.47 mid x3 (32nd)
 
+## track3
+
+- duration 60.589 s, music 0.63 .. 60.58 s, preview starts 44.2438 s
+- **tempo 88.0 BPM** (mean over the song; smoothed range 87.96-88.06, start 87.97, end 88.01); 4/4, beat = 4 sixteenths; 88 beats, 22 bars
+- feel: 4/4, 16th-note pulse. Kick/bass accents on 16th steps 0,5,13 of the bar; strongest mid-band (snare/clap/synth) steps 2,6,8,10,14. Snare on beat 3 (step 8): half-time feel - the perceived pulse is half the beat tempo.
+- constant-tempo least-squares fit would be 88.005 BPM but drifts up to **2 ms** -> piecewise/spline grid used; its worst 4 s window drift is 1.6 ms
+- **grid confidence 84.2 %** of strong full-band onsets within +-25 ms of a 16th (all onsets 67.0 %; strong mid 78.9 %, high 84.2 %, low 42.2 %); fit sigma 3.0 ms; bar phase margin 4.64
+- cross-checks: librosa beat_track 88.34 BPM (= 4/3 x tempo, dotted-8th lock), tempogram peaks [88.3, 175.2, 117.5, 58.7], onset-ACF first peak 2.7283 s (= one 16th); librosa beat tracker seeded at our tempo: 100.0 % of its beats on our 16th grid, 0.0 % on our beats
+- onsets: low 374, mid 473, high 480, full 482; **bursts 42** (low 17, high 24, mid 1)
+
+| t0 | t1 | bars | kind | energy |
+|---:|---:|---:|---|---:|
+| 0.00 | 3.34 | 1 | intro | 0.42 |
+| 3.34 | 22.43 | 7 | break | 0.55 |
+| 22.43 | 38.79 | 6 | drop | 1.00 |
+| 38.79 | 44.24 | 2 | verse | 0.71 |
+| 44.24 | 60.59 | 6 | drop | 0.99 |
+
+Events: 3.34 break, 22.43 drop, 38.79 fill, 44.24 drop
+
+Biggest bursts: 43.40-43.94 low x7 (32nd), 42.45-42.90 low x6 (32nd), 41.94-42.30 low x5 (32nd), 22.26-22.42 high x3 (32nd), 15.44-16.00 low x6 (16t), 39.20-39.47 low x4 (32nd), 31.81-31.97 high x3 (32nd), 26.35-26.52 high x3 (32nd)
+
+## track4
+
+- duration 60.9692 s, music 0.77 .. 60.79 s, preview starts 27.5922 s
+- **tempo 143.14 BPM** (mean over the song; smoothed range 142.91-143.82, start 142.92, end 143.8); 4/4, beat = 4 sixteenths; 144 beats, 36 bars
+- feel: 4/4, 16th-note pulse. Kick/bass accents on 16th steps 0,4,8,12 of the bar; strongest mid-band (snare/clap/synth) steps 0,4,8,12.
+- constant-tempo least-squares fit would be 143.106 BPM but drifts up to **25 ms** -> piecewise/spline grid used; its worst 4 s window drift is 1.2 ms
+- **grid confidence 100.0 %** of strong full-band onsets within +-25 ms of a 16th (all onsets 99.8 %; strong mid 99.6 %, high 100.0 %, low 93.1 %); fit sigma 3.0 ms; bar phase margin 1.68
+- cross-checks: librosa beat_track 143.55 BPM (= 4/3 x tempo, dotted-8th lock), tempogram peaks [143.6, 287.1, 191.4, 71.8], onset-ACF first peak 0.418 s (= one 16th); librosa beat tracker seeded at our tempo: 100.0 % of its beats on our 16th grid, 100.0 % on our beats
+- onsets: low 494, mid 565, high 545, full 554; **bursts 9** (mid 8, low 1)
+
+| t0 | t1 | bars | kind | energy |
+|---:|---:|---:|---|---:|
+| 0.00 | 14.17 | 8 | break | 0.48 |
+| 14.17 | 27.59 | 8 | verse | 0.58 |
+| 27.59 | 41.01 | 8 | drop | 0.96 |
+| 41.01 | 51.07 | 6 | drop | 1.00 |
+| 51.07 | 54.42 | 2 | build | 0.53 |
+| 54.42 | 60.97 | 4 | drop | 0.97 |
+
+Events: 0.74 break, 27.59 drop, 51.07 build, 54.42 drop
+
+Biggest bursts: 27.27-39.76 mid x117 (16th), 54.42-60.77 mid x62 (16th), 0.76-26.63 mid x59 (16th), 47.72-52.54 mid x46 (16th), 41.22-47.51 low x35 (16th), 52.65-54.20 mid x13 (16th), 26.75-27.07 mid x4 (16th), 39.96-40.18 mid x3 (16th)
+
 ## Caveats
 
 - The songs speed up slowly (see per-track ranges). Never assume a fixed period: use `grid.pulses` / `beats` / `downbeats` from the JSON for all quantisation. `tempo.bpm` is a display average.
@@ -109,4 +154,26 @@ sections: 0.0 intro 0.25 | 11.8 build 0.54 | 22.2 drop 0.85 | 53.2 verse 0.75 | 
 events: 11.8 build, 17.0 impact, 22.2 drop, 40.3 fill, 42.9 impact, 50.6 fill, 60.9 fill, 63.5 impact, 73.8 build, 84.0 drop, 114.6 build, 124.7 drop, 160.2 fill, 167.8 build, 175.1 impact
 bursts: 32; preview 124.75; cross-check {'librosaBeatTrackBpm': 124.53, 'tempogramPeaksBpm': [187.9, 124.5, 94.0, 74.9], 'onsetAutocorrFirstPeakS': 0.3193, 'seededBeatTrackOnOurBeatsPct': 100.0, 'seededBeatTrackOnOurPulsesPct': 100.0}
 wrote analysis/track2.json (233 KB)
+
+=== track3 ===
+duration 60.5890s  music 0.630..60.580s  decoded samples 2671973
+pulse P0 171.2 ms; grid fit sigma 3.00 ms; attack shift +5.52 ms; band latency (ms) low -8.1, mid +5.5, high +5.3, full +5.4
+constant-tempo fit: 88.005 BPM, max 8 s window drift 2 ms -> piecewise (spline) grid; its max 4 s window drift 1.6 ms
+bar phase: pulse 12 (mod 16), margin 4.64; evidence {'score': [-1.14, 0.6, -1.5, -1.77, -0.42, -0.63, -1.13, -1.35, 0.01, 1.79, 0.01, -0.72, 6.44, 1.47, -0.1, -1.55], 'margin': 4.6447983196250195, 'chromaArgmax': 13, 'jumpArgmax': 12, 'lowArgmax': 9}
+tempo 88.0 BPM (start 87.97, end 88.01), grid confidence 84.2% (strong onsets within +-25 ms of a 16th)
+sections: 0.0 intro 0.42 | 3.3 break 0.55 | 22.4 drop 1.0 | 38.8 verse 0.71 | 44.2 drop 0.99
+events: 3.3 break, 22.4 drop, 38.8 fill, 44.2 drop
+bursts: 42; preview 44.24; cross-check {'librosaBeatTrackBpm': 88.34, 'tempogramPeaksBpm': [88.3, 175.2, 117.5, 58.7], 'onsetAutocorrFirstPeakS': 2.7283, 'seededBeatTrackOnOurBeatsPct': 0.0, 'seededBeatTrackOnOurPulsesPct': 100.0}
+wrote analysis/track3.json (93 KB)
+
+=== track4 ===
+duration 60.9692s  music 0.770..60.790s  decoded samples 2688742
+pulse P0 104.5 ms; grid fit sigma 3.00 ms; attack shift +6.08 ms; band latency (ms) low -13.2, mid +2.6, high +6.4, full +6.2
+constant-tempo fit: 143.106 BPM, max 8 s window drift 25 ms -> piecewise (spline) grid; its max 4 s window drift 1.2 ms
+bar phase: pulse 3 (mod 16), margin 1.68; evidence {'score': [1.57, 1.56, 0.27, 4.09, -1.99, -1.42, -1.22, -0.62, -1.91, -0.34, -1.56, 0.16, -0.63, -0.15, -0.24, 2.41], 'margin': 1.6804375939244944, 'chromaArgmax': 1, 'jumpArgmax': 3, 'lowArgmax': 3}
+tempo 143.14 BPM (start 142.92, end 143.8), grid confidence 100.0% (strong onsets within +-25 ms of a 16th)
+sections: 0.0 break 0.48 | 14.2 verse 0.58 | 27.6 drop 0.96 | 41.0 drop 1.0 | 51.1 build 0.53 | 54.4 drop 0.97
+events: 0.7 break, 27.6 drop, 51.1 build, 54.4 drop
+bursts: 9; preview 27.59; cross-check {'librosaBeatTrackBpm': 143.55, 'tempogramPeaksBpm': [143.6, 287.1, 191.4, 71.8], 'onsetAutocorrFirstPeakS': 0.418, 'seededBeatTrackOnOurBeatsPct': 100.0, 'seededBeatTrackOnOurPulsesPct': 100.0}
+wrote analysis/track4.json (103 KB)
 ```

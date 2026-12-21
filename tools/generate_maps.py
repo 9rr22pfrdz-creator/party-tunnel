@@ -45,9 +45,10 @@ import validate_maps as V  # noqa: E402  (shared rules + validator)
 
 ROOT = V.ROOT
 SEED = 940_2026
-TRACKS = ('track1', 'track2')
+TRACKS = ('track1', 'track2', 'track3', 'track4')
 DIFFS = ('easy', 'hard')
-DISPLAY_BPM = 94          # both songs are ~94 BPM (see analysis/REPORT.md)
+# BPM shown in the menu (the analysis grid of track3 runs at half time, so it reads 88).
+DISPLAY_BPM = {'track1': 94, 'track2': 94, 'track3': 176, 'track4': 143}
 INF = 1e9
 
 # ---------------------------------------------------------------------------
@@ -1053,7 +1054,15 @@ def to_notes(sw, diff, P, song, rng):
 
 def build_map(track, diff, leadtimes):
     song = Song(track)
-    P = PARAMS[diff]
+    P = dict(PARAMS[diff])
+    # Accent quotas were tuned on ~3-minute songs: scale them to shorter songs.
+    span = float(song.a['musicEnd']) - float(song.a['musicStart'])
+    f = min(1.0, span / 170.0)
+    if f < 1.0:
+        P['chainTarget'] = max(2, int(round(P['chainTarget'] * f)))
+        if P.get('stacksTarget'):
+            P['stacksTarget'] = max(1, int(round(P['stacksTarget'] * f)))
+        P['chainMinSep'] = P['chainMinSep'] * max(0.5, f)
     rng = random.Random('%s:%s:%d' % (track, diff, SEED))
     nrng = np.random.default_rng(abs(hash_str('%s/%s' % (track, diff))) % (2 ** 32) + SEED)
     evs = build_events(song, diff, P, rng)
@@ -1110,7 +1119,7 @@ def update_songs(counts):
         cat = json.load(f)
     for s in cat['songs']:
         a = V.load_analysis(s['id'])
-        s['bpm'] = DISPLAY_BPM
+        s['bpm'] = DISPLAY_BPM.get(s['id'], round(a['tempo']['bpm']))
         s['duration'] = round(a['duration'], 2)
         s['musicEnd'] = round(a['musicEnd'], 2)
         s.setdefault('preview', {})

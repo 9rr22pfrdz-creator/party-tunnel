@@ -140,6 +140,7 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
       cardsWrap.appendChild(card);
     });
     cardsWrap.style.setProperty('--count', String(Math.max(1, songs.length)));
+    cardsWrap.classList.toggle('is-many', songs.length > 2);   // 3+ songs: 2-column grid
   }
 
   function buildDiff(song) {

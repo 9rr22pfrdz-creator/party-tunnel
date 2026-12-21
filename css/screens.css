@@ -399,12 +399,30 @@
 .btn-play.is-busy .spinner { display: block; }
 .btn-play.is-busy .play-sheen { animation: none; opacity: 0; }
 
+/* 3+ songs: a 2-column grid of compact cards */
+.sel-songs.is-many {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1.6vw, 14px);
+}
+.sel-songs.is-many .song-card { border-radius: 16px; }
+.sel-songs.is-many .song-meta { padding: 8px 12px 9px; gap: 2px; }
+.sel-songs.is-many .song-title {
+  display: block;
+  font-size: clamp(14px, 0.9vw + 9px, 18px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sel-songs.is-many .song-sub { font-size: 11px; }
+.sel-songs.is-many .sel-tick { transform: scale(0.85); }
+
 /* portrait: covers on top, controls under them */
 @media (orientation: portrait) {
   .sel-head { margin-bottom: 14px; }
   .sel-body { flex-direction: column; justify-content: center; gap: 18px; max-height: none; max-width: 560px; }
   .sel-songs { flex: 0 1 auto; }
   .song-card { height: auto; aspect-ratio: 3 / 4; max-height: 44svh; }
+  .sel-songs.is-many .song-card { aspect-ratio: 4 / 3; max-height: 23svh; }
   .sel-side { flex: none; justify-content: flex-start; }
 }
 

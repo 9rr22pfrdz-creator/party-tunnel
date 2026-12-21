@@ -62,6 +62,68 @@
           "noteCount": 521
         }
       ]
+    },
+    {
+      "id": "track3",
+      "title": "Liquid Voltage",
+      "artist": "",
+      "audio": "assets/audio/track3.mp3",
+      "bpm": 176,
+      "duration": 60.59,
+      "musicEnd": 60.58,
+      "preview": {
+        "start": 44.24,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 200,
+        "hueB": 320
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/track3.easy.json",
+          "noteCount": 73
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/track3.hard.json",
+          "noteCount": 159
+        }
+      ]
+    },
+    {
+      "id": "track4",
+      "title": "Mandala Drive",
+      "artist": "",
+      "audio": "assets/audio/track4.mp3",
+      "bpm": 143,
+      "duration": 60.97,
+      "musicEnd": 60.79,
+      "preview": {
+        "start": 27.59,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 95,
+        "hueB": 280
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/track4.easy.json",
+          "noteCount": 91
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/track4.hard.json",
+          "noteCount": 202
+        }
+      ]
     }
   ]
 }
