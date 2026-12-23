@@ -154,16 +154,21 @@ def _js(*path):
         return f.read()
 
 
-def read_config_leadtimes():
-    """leadTime per difficulty, parsed from js/config.js (single source)."""
+def read_config(name):
+    """A number of DIFFICULTY per difficulty, parsed from js/config.js (single source)."""
     src = _js('config.js')
     out = {}
     for diff in DIFFS:
-        m = re.search(r'\b' + diff + r'\s*:\s*\{[^}]*?leadTime\s*:\s*([0-9.]+)', src, re.S)
+        m = re.search(r'\b' + diff + r'\s*:\s*\{[^}]*?\b' + name + r'\s*:\s*([0-9.]+)', src, re.S)
         if not m:
-            raise SystemExit('cannot read %s.leadTime from js/config.js' % diff)
+            raise SystemExit('cannot read %s.%s from js/config.js' % (diff, name))
         out[diff] = float(m.group(1))
     return out
+
+
+def read_config_leadtimes():
+    """leadTime per difficulty."""
+    return read_config('leadTime')
 
 
 def _num(src, name, where):
@@ -248,8 +253,57 @@ def project_notes(lay, lane, row, tu, lead):
     return x, y, lay['CAM_DIST'] / d * (1 + lay['BOOST'] * u * u * (3 - 2 * u))
 
 
-VIEWS = {'landscape': (844, 390), 'portrait': (390, 844)}
+VIEWS = {'landscape': (844, 390), 'portrait': (390, 844), 'small': (667, 375)}
 VIEW_DT = 0.02
+
+
+_HIT = {}
+STROKE = (-75.0, 95.0, 1300.0)      # a clean swipe: px before and after the slot, px/s
+
+
+def hit_constants():
+    """The hit test of js/config.js: circle radius factors, tolerated angle."""
+    if not _HIT:
+        src = _js('config.js')
+        _HIT.update({k: _num(src, k, 'js/config.js') for k in ('RADIUS_FACTOR', 'MIN_RADIUS_PX', 'DIR_TOLERANCE_DEG')})
+        _HIT['early'] = read_config('windowEarly')
+    return _HIT
+
+
+def cut_too_early(swings, diff, lead):
+    """§4.3 on the glass: a clean swipe crosses the circle of a note the other thumb should cut next, more than 0.1 s
+    before its time and inside its window, with an arrow that counts. The game would give it away as an early cut.
+    Returns [(swing, note, seconds between the two)]."""
+    import numpy as np
+    c, out = hit_constants(), []
+    early = c['early'][diff]
+    d = np.arange(STROKE[0], STROKE[1] + 1, 10.0)
+    for i, s in enumerate(swings):
+        if s['eff'] not in GV:
+            continue
+        ux, uy = GV[s['eff']][0], -GV[s['eff']][1]
+        k = math.hypot(ux, uy)
+        for o in swings[i + 1:]:
+            gap = o['t0'] - s['t1']
+            if gap > early + 0.10:
+                break
+            if o['hand'] == s['hand'] or gap < SIMUL:
+                continue
+            n = o['notes'][0]
+            if n['dir'] != 'ANY' and turn_angle(n['dir'], s['eff']) > c['DIR_TOLERANCE_DEG']:
+                continue
+            for size in VIEWS.values():
+                lay = screen_layout(*size)
+                r = max(c['MIN_RADIUS_PX'], c['RADIUS_FACTOR'] * min(lay['laneStep'], lay['rowStep']))
+                (sx, nx), (sy, ny), _ = project_notes(lay, np.array([tail_slot(s)[0], n['lane']]), np.array([tail_slot(s)[1], n['row']]), 0.0, lead)
+                left = gap - d / STROKE[2]                      # seconds the note still has, along the swipe
+                x, y = sx + d * ux / k, sy + d * uy / k
+                px, py, _ = project_notes(lay, n['lane'], n['row'], left, lead)
+                near_ = np.minimum(np.hypot(x - nx, y - ny), np.hypot(x - px, y - py)) <= r
+                if (near_ & (left <= early) & (left > 0.10)).any():
+                    out.append((s, n, gap))
+                    break
+    return out
 
 
 def clear_views(notes, lead, view='landscape', only=None):
@@ -989,6 +1043,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
                     if (n['lane'], n['row']) in ((l, r), (l + dl, r + dr)) and (n['dir'] == 'ANY' or turn_angle(n['dir'], s['eff']) <= 67.5):
                         E('eaten', 'the %s stroke at %.3f runs into this %s note %.3f s later (min %.2f or a chain)' % (s['eff'], s['t0'], 'dot' if n['dir'] == 'ANY' else n['dir'], gap, R['eatGap']), t=o['t0'], hand=o['hand'], notes=[n])
                         break
+    for s, n, gap in cut_too_early(swings, diff, m['leadTime']):
+        W('eaten-early', 'a clean %s swipe at %.2f also cuts this %s note, %.2f s too early' % (s['eff'], s['t0'], 'dot' if n['dir'] == 'ANY' else n['dir'], gap),
+          t=n['t'], hand=n['hand'], notes=[n])
     st['closeOuterPct'] = round(pct(outer, close), 0) if close else 100
     if close and st['closeOuterPct'] < 90 - PCT_TOL:
         W('glance', 'only %.0f %% of the close pairs of both thumbs have a note on an outer lane (aim 90)' % st['closeOuterPct'])
@@ -1061,9 +1118,10 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
             n = notes[i]
             E('view', 'the arrow (%d,%d)%s is in clear view for %.2f s only (min %.2f)' % (n['lane'], n['row'], n['dir'], c, R['view']), t=n['t'], hand=n['hand'], notes=[n])
     if portrait:
-        low = [i for i, c in clear_views(notes, m['leadTime'], 'portrait').items() if c < R['view'] - 0.011]
-        if low:
-            W('view-portrait', '%d arrows hidden too long with the phone upright' % len(low), t=notes[low[0]]['t'], notes=[notes[i] for i in low])
+        for view, what in (('portrait', 'with the phone upright'), ('small', 'on a small screen (667 x 375)')):
+            low = [i for i, c in clear_views(notes, m['leadTime'], view).items() if c < R['view'] - 0.011]
+            if low:
+                W('view-' + view, '%d arrows hidden too long %s' % (len(low), what), t=notes[low[0]]['t'], notes=[notes[i] for i in low])
     hid = []
     for h, sw in by.items():
         for p, s in zip(sw, sw[1:]):
@@ -1107,6 +1165,10 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         E('end', 'last hit %.2f s before the end of the music (max %.0f)' % (end - last['t'], END_WITHIN), t=last['t'])
     if notes[-1]['t'] > m['duration'] - FADE_OUT + GAP_TOL:
         E('end', 'note inside the final %.1f s fade' % FADE_OUT, t=notes[-1]['t'])
+    after = [p for p in range(last['p'] + 5, len(strength)) if p % 2 == 0 and strength[p] >= 0.7
+             and min(env_at(ana, k, g.time(p)) / max(0.1, env_at(ana, k, last['t'])) for k in ('rms', 'low')) >= 0.5]
+    if len(after) >= 2:
+        W('end-early', '%d strong sounds after the last hit, up to %.2f s, drums and bass still on: the song goes on without the player' % (len(after), g.time(after[-1])), t=last['t'])
     k = bisect.bisect_right(ts, last['t'] - 10.0 + 1e-6)
     early = max([bisect.bisect_left(ts, ts[i] + 4.0 - 1e-6) - i for i in range(k)] or [0])
     if early < peak:
@@ -1306,6 +1368,30 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     if bad:
         W('balance', 'one thumb has %.0f %% of the swings of 8 s (max 65)' % (100 * bad[0]), t=bad[1])
 
+    beats, own = {}, (0, 0, 'L')
+    for h in hits:
+        if h['p'] % 4 == 0 and not (h['L'] and h['R']):
+            beats.setdefault(h['p'] // 16, []).append('L' if h['L'] else 'R')
+    for x in 'LR':
+        b0 = hits[0]['p'] // 16
+        for b in range(b0, hits[-1]['p'] // 16 + 2):
+            if OTHER[x] in beats.get(b, ()) or b > hits[-1]['p'] // 16:
+                n = b - b0
+                if n > 4 and sum(len(beats.get(q, ())) for q in range(b0, b)) >= 2 * n:
+                    own = max(own, (n, g.time(16 * b0), x))
+                b0 = b + 1
+    if own[0]:
+        W('beat-owner', 'one thumb plays every beat for %d bars (aim <= 4)' % own[0], t=own[1], hand=own[2])
+    loop, run = (0, 0), 0
+    for b in range(hits[0]['p'] // 16 + 2, hits[-1]['p'] // 16, 2):         # two bars like the two before
+        a = [s for s in swings if 16 * b <= s['p'] < 16 * b + 32]
+        same = sum(any(same_or_mirror(s, o) for o in at_p.get(s['p'] - 32, [])) for s in a)
+        n0 = sum(1 for s in swings if 16 * b - 32 <= s['p'] < 16 * b)
+        run = run + 1 if len(a) >= 4 and same >= 0.7 * max(len(a), n0) else 0
+        loop = max(loop, (run + 1, g.time(16 * (b - 2 * run))))
+    if loop[0] > 4:
+        W('loop', 'the same two bars %d times in a row, mirrored or not (aim <= 4)' % loop[0], t=loop[1])
+
     # §3.5 positions
     rows, outer = [0, 0, 0], 0
     for n in notes:
@@ -1359,7 +1445,7 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
         after = hits[i0 + 1]['t'] - hits[i0]['end'] if i0 + 1 < len(hits) else 9.0
         late = s['t0'] > 0.35 * m['musicEnd']
         if late or min(before, after) < 0.6 - GAP_TOL:
-            W('new-figure', 'first %s %s' % (name, 'comes after 35 %% of the song' if late else 'has only %.2f s free around it (aim 0.6)' % min(before, after)), t=s['t0'], hand=s['hand'])
+            W('new-figure', 'first %s %s' % (name, 'comes after 35 % of the song' if late else 'has only %.2f s free around it (aim 0.6)' % min(before, after)), t=s['t0'], hand=s['hand'])
 
     # §3.7 emphasis
     if R['twoSlot'] and not R['twoSlot'][0] - PCT_TOL <= st['twoSlotPct'] <= R['twoSlot'][1] + PCT_TOL:
@@ -1379,6 +1465,8 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
             continue                                                    # §5 checks that the hit exists
         if not (hits[i]['L'] and hits[i]['R']):
             W('drop', 'the first hit of the drop is not a double', t=hits[i]['t'])
+        elif any(GV[hits[i][x]['eff']][1] > -0.1 for x in 'LR'):
+            W('drop', 'the double on the drop does not go down', t=hits[i]['t'])
         if i and hits[i]['t'] - hits[i - 1]['end'] < g.beat(hits[i - 1]['t']) - GAP_TOL:
             W('drop', '%.2f s of silence before the drop (aim one empty beat)' % (hits[i]['t'] - hits[i - 1]['end']), t=hits[i]['t'])
 
@@ -1452,6 +1540,30 @@ def validate_set(maps, ana=None, results=None):
         if st[hi]['level'] < st[lo]['level'] + 1:
             R_.E('set-level', '%s: level %d -> %d (loads %.2f, %.2f), must rise by 1 or more' % (
                 name, st[lo]['level'], st[hi]['level'], st[lo]['load'], st[hi]['load']))
+    # a step up in every part of the song, and most of all in the drops
+    strength = pulse_strength(ana, g)
+    ps = {d: {g.pulse(t) for t in hit_ts[d]} for d in order}
+    inside = lambda d, a, b: sum(1 for p in ps[d] if a <= p < b)
+    for lo, hi in zip(order, order[1:]):
+        run, worst = 0, (0, 0)
+        for b in range(min(ps[lo]) // 16, max(ps[lo]) // 16 + 1):
+            a = 16 * b
+            run = run + 1 if 0 < inside(hi, a, a + 16) <= inside(lo, a, a + 16) else 0
+            free = sum(1 for p in range(a + 16 - 16 * run, min(a + 16, len(strength)), 2) if strength[p] >= 0.45 and p not in ps[hi])
+            if run >= 4 and free >= run:
+                worst = max(worst, (run, a + 16 - 16 * run))
+        if worst[0]:
+            R_.W('set-flat', '%s: no more hits than the level below for %d bars, with sounds left to play' % (hi, worst[0]), t=g.time(worst[1]))
+    if 'hard' in ps and 'expert' in ps:
+        sw = {d: sorted(s['t0'] for v in group_swings(maps[d]['notes']).values() for s in v) for d in ('hard', 'expert')}
+        for s in maps['hard']['sections']:
+            a, b = g.pulse(s['t0']), g.pulse(s['t1'])
+            if s['kind'] != 'drop' or not inside('hard', a, b):
+                continue
+            q = inside('expert', a, b) / inside('hard', a, b)
+            n = {d: bisect.bisect_left(sw[d], s['t1'] - 0.03) - bisect.bisect_left(sw[d], s['t0'] - 0.03) for d in sw}
+            if q < 1.15 and n['expert'] < 1.25 * n['hard']:
+                R_.W('set-drop', 'expert has %.2f x the hits and %.2f x the swings of hard in this drop (aim 1.15 or 1.25)' % (q, n['expert'] / n['hard']), t=s['t0'])
     # drop downbeats, impacts and the final hit are in all charts
     for e in maps[order[0]]['events']:
         if e['type'] in ('drop', 'impact') and g.off(e['t']) < 0.03 and g.pulse(e['t']) % 2 == 0:

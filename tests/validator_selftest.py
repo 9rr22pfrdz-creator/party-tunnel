@@ -499,6 +499,21 @@ def test_warnings():
     for rule in ('diagonals', 'left-right', 'dots', 'position', 'vertical-run', 'chains', 'two-slot'):
         check('warning %s: the clean chart is too plain' % rule, rule in rules(b, 'warning'))
         tested.add(rule)
+    # the song that goes on, the thumb that owns the beat, the same two bars for ever: the plain charts have them all
+    warns = lambda m, rule, ana=None: rule in rules(V.validate(m, ana or ANA, LEAD), 'warning')
+    quiet = copy.deepcopy(ANA)
+    for k in range(int((LAST * U16 + 0.3) * 20), len(quiet['envelope']['low'])):
+        quiet['envelope']['low'][k] = 0.0
+    check('warning end-early: strong sounds after the last hit', warns(pack('hard', hard), 'end-early') and not warns(pack('hard', hard), 'end-early', quiet))
+    check('warning beat-owner: one thumb has every beat on expert, not on hard', warns(pack('expert', BASE['expert']), 'beat-owner') and not warns(pack('hard', hard), 'beat-owner'))
+    check('warning loop: two bars that never change', warns(pack('hard', hard), 'loop') and not warns(pack('easy', BASE['easy']), 'loop'))
+    expect_warning('warning eaten-early: a swipe up and in, the other thumb one row up', scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'U')), 'eaten-early')
+    check('warning eaten-early: not when the arrows disagree', not warns(scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'D')), 'eaten-early'))
+    check('warning view-small: visible on 844 x 390, late on 667 x 375', warns(scene('hard', (0, 'L', 1, 1, 'D'), (5, 'L', 1, 0, 'U')), 'view-small')
+          and not warns(scene('hard', (0, 'L', 1, 1, 'D'), (6, 'L', 1, 0, 'U')), 'view-small'))
+    up = [dict(n, dir='U', row=1) if abs(n['t'] - 48.0) < 0.01 else n for n in hard]
+    check('warning drop: its double goes up', warns(pack('hard', up), 'drop') and not warns(pack('hard', hard), 'drop'))
+    tested.update(('end-early', 'beat-owner', 'loop', 'view-small', 'drop'))
     check('data and text agree', len(b['issues']) == len(b['errors']) + len(b['warnings']) and all(i['msg'] in b['warnings'][k] for k, i in enumerate(b['issues']) if not b['errors']))
 
 
@@ -516,6 +531,11 @@ def test_set():
     run('no hit on the drop', 'set-accents', lambda m: m.update(easy=pack('easy', [n for n in BASE['easy'] if abs(n['t'] - 48.0) > 0.01])))
     run('another ending', 'set-accents', lambda m: m.update(easy=pack('easy', [n for n in BASE['easy'] if n['t'] < 92.0])))
     run('a chart that cannot be read', 'set', lambda m: m.update(easy=pack('easy', [])))
+    part = lambda a, b: pack('expert', [n for n in BASE['expert'] if not a <= n['t'] < b] + [n for n in BASE['hard'] if a <= n['t'] < b])
+    r = V.validate_set(full, ANA)
+    check('set: the clean set is a step up everywhere', not {'set-flat', 'set-drop'} & set(rules(r, 'warning')), str(r['warnings']))
+    run('expert is as thin as hard for 6 bars', 'set-flat', lambda m: m.update(expert=part(16.0, 28.0)))
+    run('the drop of expert is the one of hard', 'set-drop', lambda m: m.update(expert=part(48.0, 88.0)))
     run('hits that hard does not have', 'set-shared', lambda m: m.update(normal=pack('normal', [dict(n, t=round(n['t'] + (0.25 if 20 < n['t'] < 60 else 0), 4)) for n in BASE['normal']])))
 
 

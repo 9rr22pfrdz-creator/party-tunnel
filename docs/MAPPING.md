@@ -67,6 +67,10 @@ Validator ERROR unless marked W (warning). Allow **15 ms of tolerance on gaps**:
 - Average density = min(SPEC target, 0.85 × the song's 16ths per second that carry an onset of strength ≥ 0.45). From the analysis files [M]: moombahton expert ≈ 3.2, dubstep ≈ 3.3, the other four reach 3.7. Never lower the onset threshold to reach a number.
 - Density by section, × the song's average [J]: intro 0.5 · break 0.6 · verse 0.85 · build 0.7 rising to 1.1 · drop 1.15–1.3 · outro 0.5. The densest 8 s belong to the last drop that starts ≥ 14 s before the final hit (in phonk1 and phonk2 the very last drop is too short for that and for the wind-down of §5). From one 4 s window to the next, at most × 1.5, except on a drop line, where a section starts with clearly more energy (+0.15), and in the thin first 8 beats.
 - Rolls faster than 16ths become chains, not single notes. No triplets off the grid.
+- **A step up in every part**: each phrase of a level has ≥ 1.2 × the hits of the level below, each drop of expert ≥ 1.25 × those of hard, as long as there are sounds. W: 4 bars in a row without more hits than the level below while strong sounds stay unplayed; a drop of expert with < 1.15 × the hits **and** < 1.25 × the swings of hard. Where a drop has few sounds (dubstep, half-time) the step comes from bigger strokes: doubles and stacks on kick and snare.
+- **Nothing before a drop is denser than the drop.** The bars before it keep or raise their density; the last thing before it is the empty beat of §3.7.
+- **Loud bars lead.** When a loud bar has its own accents (cosine with the phrase's mask < 0.91: a drum fill), its rhythm follows them, not the mask. A chain never starts on a 16th if the next one is > 1.5 × as loud, and never takes away a hit that the level below plays. An off-beat 16th that only the bass has (mid, high and full band < 0.3) is not a sound to hit.
+- **No holes** on easy and normal: once the song is going, nobody waits > 2 s (1.4 s in a drop). The strongest hit of the level above steps in, if there is one.
 
 ### 3.2 Distance against time
 `d` = distance from where the thumb leaves the last note to where it must start the next stroke (stroke = slot centre ± 50 px along the arrow; use the last link of a chain, the first cube along the arrow of a stack; a dot counts as the exact reverse):
@@ -90,6 +94,7 @@ What one thumb can do on two consecutive **8ths** [M]:
 
 ### 3.3 Hands and fast runs
 - Default: strict alternation L R L R. Old hard charts alternate on 92–95 % of swings; keep it. Expert 80–92 %, the rest being short one-thumb pairs/triples on a recurring sound. Each thumb 45–55 % of the song, never above 65 % in any 8 s.
+- No thumb plays every beat for more than 4 bars in a row (W): the parts are swapped, or a new motif starts.
 - Runs of 16ths exist only on expert, always alternating, one thumb on the 8ths and the other on the off 16ths. Allowed shapes [M]:
 
 | hits in the run | shape | simulated hit rate at 141 BPM, average / good player |
@@ -130,16 +135,17 @@ Same scale as the present `trans_costs` / `node_costs`. Hard keeps its present c
 5. **Sweep**: chain D over three rows, then U from the exit slot. Fills, risers.
 6. **Open door**: double D+D, then UL+UR or L+R outward. Phrase starts and drops.
 - Phrase plan over 8 bars: **A A′ A B**, 2 bars each. A′ = A mirrored; B = the fill (new ending, chain or double). At most 3 motifs per 8 bars on hard/expert, 2 on easy/normal. Swings equal to, or the mirror of, the swing at the same step 2 or 4 bars earlier (of those that have one there): ≥ 50 % (W; old 25–49 %).
+- The same two bars at most 4 times in a row, mirrored or not (W): a section longer than 8 bars gets a new motif after the fill.
 - A new or special figure (one-thumb triple, 3-link chain, U+D double, reset) first appears alone, ≥ 0.6 s free around it, in the first 35 % of the song. [S principle, J numbers]
 
 ### 3.7 Emphasis ladder
 Rank the hits of a section by onset strength: bottom 70 % plain singles, 0–1 slot · next 15 % single with a 2-slot move or a change of axis · next 8–10 % chain or stack · top 5–8 % double. Doubles on phrase downbeats and impacts. In the old hard charts 97–98 % of moves are one slot and every double goes down; aim for 5–10 % two-slot moves on hard, 8–15 % on expert, and 15–30 % of doubles going up or out.
-- **Drop**: build ramps, last chain on beat 3 or 4, then ≥ 1 empty beat for both thumbs, then a double on the drop's first kick. On the first 2 bars of a drop use the section's plainest motif at full size. Save runs for bars 3–8.
+- **Drop**: build ramps, last chain on beat 3 or 4, then ≥ 1 empty beat for both thumbs, then a double on the drop's first kick. That double and the last one of the song go **down** (D+D, or DL+DR; W): the strokes before them are chosen so that both thumbs arrive from below. Doubles that go up belong inside a phrase. On the first 2 bars of a drop use the section's plainest motif at full size. Save runs for bars 3–8.
 - **After the peak**: the 4 s after any window above 1.35 × average stay below 1.2 × average (a drop runs at 1.15–1.3, so it can go on, but it must breathe) (W). Break and verse breathe.
 
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
-Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait.
+Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
 
 | A → B | easy | normal | hard | expert |
 |---|---|---|---|---|
@@ -179,6 +185,7 @@ Check singles, stacks and chain heads, not links. In the old hard charts 32 of 1
 
 ### 4.3 One swipe must not eat the next note
 The hit code accepts any arrow within 67.5° as soon as its window opens. If B sits in A's slot, or one step along A's arrow, and B is a dot or points within 67.5° of A, then A's follow-through cuts B early and B loses 15–30 points. So: gap ≥ **0.37 / 0.35 / 0.33 / 0.30 s** (easy … expert), or make it a chain. Applies across thumbs too. The exact reverse is safe at any legal gap [M].
+A real swipe is longer than the arrow. An inward stroke that ends on an inner lane also reaches the other thumb's inner lane, one row up or down included, while that note's window is already open. So the search never puts there a note whose arrow (± 45°) agrees with the stroke before `windowEarly` + 0.10 s (**0.34 / 0.32 / 0.30 / 0.265 s**), and avoids the same with one lane more in between. The validator swipes from 75 px before to 95 px after the slot at 1300 px/s, against both hit circles of the game (slot and flying note), on 844 × 390, 390 × 844 and 667 × 375: a note cut > 0.10 s early that way is a W. [M: 78 → 13 notes in the 24 charts that longer and faster strokes could steal]
 
 ## 5. The four difficulties of one song
 - **Order of work**: (1) build `hard` with the present rhythm code and weights; (2) `expert` = all hits of hard + more real sounds (off 16ths, second layer, runs); (3) `normal` = a subset of hard on 8ths; (4) `easy` = a subset of normal. Rank by onset strength × metric weight × phrase role. ≥ 92 % of a level's hits exist in the next one up (W; old charts 79–96 %). Drop downbeats, impacts and the final hit are in all four.
@@ -187,7 +194,7 @@ The hit code accepts any arrow within 67.5° as soon as its window opens. If B s
 - **One new skill per level.** *Easy*: swipe where the arrow points (U/D, some L/R, 2-link chains, simple doubles). *Normal*: diagonals, mirrored doubles, steady 8ths. *Hard*: syncopation (16th pairs), 3-link chains, stacks, turns at 135°. *Expert*: endurance and independent thumbs (runs, one-thumb pairs and triples, U+D doubles, chains inside flowing passages).
 - **What changes on hard, and nothing else**: §4.1 pairs, §4.2 pauses, no crossed lanes (0–5 notes per song today), chains 2–3 links inside one half, one breather per 8 bars (the old charts run up to 30 s without one), some doubles going up or out, §8 variation.
 - **Start** (all levels): first hit between 2.0 and 5.0 s; the first 4 hits are single, vertical, on outer lanes, alternating, at least one beat apart; the first 8 beats at most 60 % of the average density.
-- **End**: a double on the last strong hit (easy: D+D), within 3.5 s of `musicEnd` (dubstep: the last strong hit is 3.2 s before it), no note inside the final 0.9 s fade. The densest window ends ≥ 6 s before the last hit.
+- **End**: a double that goes down (easy: always D+D) on the **last** strong hit: the song must not go on at full level without the player (W: two or more strong 8ths, ≥ 0.7, after it with drums and bass still on). Normal rhythm up to it, one empty beat before it, within 3.5 s of `musicEnd` (dubstep: the last strong hit is 3.2 s before it), no note inside the final 0.9 s fade. The densest window ends ≥ 6 s before the last hit.
 
 ## 6. Level 1–10
 Load per swing = reading + moving; the level uses the song's average and its busy part. All swings in time order, both thumbs:
@@ -219,12 +226,16 @@ All four must pass for every chart, before it is committed:
 3. **Simulated people**: `simulateHuman(map, diff, { skill, runs: 10, projector })`, both orientations, table below. Also no entry of `worstSpots` with `failRate ≥ 0.6` for skill `good`, unless its reason is `lapse`.
 4. **Bot**: `node tests/bot-check.mjs` cuts 100 %.
 
+`node tests/playable.mjs` does 2 and 3 for all the charts (exit status 1 if one fails). `node tests/run.mjs` tests the game logic and checks that the catalogue and the maps can be loaded.
+
 | hit rate | novice | average | good | expert preset | seen on test charts [M] |
 |---|---|---|---|---|---|
 | easy | ≥ 97 % | ≥ 99 % | ≥ 99.5 % | ≥ 99.8 % | novice 98–99, average 99.8–100 |
 | normal | ≥ 95 % | ≥ 99 % | ≥ 99.5 % | ≥ 99.8 % | novice 97–98, average 99.9 |
 | hard | ≥ 82 % W | ≥ 99 % | ≥ 99.5 % | ≥ 99.8 % | novice 84–95, average 99.4–99.9 |
 | expert | not required (fails, about 70 %) | **≥ 92 %** and survives; W above 98.5 %: too soft | **≥ 99.5 %** | ≥ 99.8 % | average 94–98, good 99.8–99.9 |
+
+"Too soft" is accepted where the song has no more sounds to play (moombahton: every 8th of the drops is already a hit). There expert gets more one-thumb pairs and two-slot moves instead; hits without a sound are never the answer.
 
 As a test of the limits themselves: 400 charts of random notes on our songs' tempos, obeying the gap, turn and hidden-pair rules, at 1–1.15 × the target density (82,000 swings, all levels), were all possible with nothing tight. At 4.0 swings/s the average player drops to 91–95 % and sometimes fails: 3.7 is about the right ceiling for a song's average.
 If a chart fails: shorten the move, then drop the weakest hit of the spot. Never widen the windows.
@@ -246,19 +257,23 @@ The songs were lengthened by repeating bars (`tools/song_edits.json`), and they 
 - Check: swings with the same thumb, direction and slot at the same step in both passes ≤ 35 % (W), > 50 % ERROR. All levels. The ERROR is only for copied audio (≥ 4 bars in a row at cosine ≥ 0.99: exactly the five edits above); passages that merely sound alike (moombahton 42–46) get the W, and only if ≥ 16 bars apart, because closer ones are the loop of one passage (next line).
 - Inside a pass the loop repeats every 2 bars: there §3.6 applies (A A′ A B), copying is welcome.
 
-## 9. Renderer and UI recommendations, by value
-Suggestions for the owners, not done here. Colour distances are ΔE2000 (bigger = easier to tell apart).
-1. **Hot colours must still say left or right.** Gold vs lime at the cut: 26 with normal vision, 6 / 2 for the two red-green types of colour blindness. In `config.js`: `NOTE_L_HOT #ffc21f`, `NOTE_R_BASE #12a8ff`, `NOTE_R_HOT #3dffe8` → 44 / 28 / 36, never below 16 on the way (today 4), and cyan stays cyan. Price: the right hand's own change drops from 58 to 36, so keep the brightness ramp strong. Calculated, not rendered. Rendered by the researcher: `#1e9cff → #3df2ff` (46 / 42 / 48, own change 31).
-2. **Do not bleach the cube at the hit.** Edge glow + flash + bloom turn both hands almost white (ΔE 4 at 20 ms before the hit). Flash in the hand's hue: `mix(col, white, 0.35) * edge * flash * 1.6`, `uEdgeGain` 1.35 → 0.9. Accept when L/R ΔE ≥ 15 with bloom (not rendered).
-3. **Spread the queue**: `CAM_DIST` 5.6 → 9.5 and `BOOST` 1.15 → 0.5 in `layout.js`. Hiding pairs drop from 9 to 4 on expert and from 7 to 4 on hard [M]; the hit plane does not move. Look at the "rush" first: it must still feel like flying down a corridor.
-4. **A left/right cue without colour**: a thick bright bar on the outer edge of the cube (left edge for L), ~14 % wide, not rotating with diagonals. Dots and links too.
-5. **Link the two notes of a double** with a thin white-violet line, 1.0 → 0.15 s before the hit, behind the cubes.
-6. **Show the order**: waiting notes at 45 % body brightness ≥ 1.0 s before the hit, full at 0.45 s; 1.5–2 px dark outline on each cube.
-7. **Keep the reading zone clean** (x 322–522, y 95–205): dimmer rings, cut halves 0.28 s and thrown outward, score number on the outer side. Drop the tunnel accent `#b6ff00`: ΔE 3.5 from the right hand's hot colour.
-8. **Chains**: this file never asks for more than 3 links (a comment in `notes.js` expects 5).
+## 9. Renderer and UI recommendations
+Colour distances are ΔE2000 (bigger = easier to tell apart).
+
+**Done** (values as they are in `js/config.js`, `js/render/`):
+1. **Hot colours still say left or right**: `NOTE_L_BASE #e8007e` → `NOTE_L_HOT #ffbe1f`, `NOTE_R_BASE #1488ff` → `NOTE_R_HOT #66ffe8`. Left stays warm and right cool all the way, also for red-green colour-blind eyes (before: gold vs lime, 6 / 2).
+2. **The cube is not bleached at the hit**: `uEdgeGain` 1.35 → 0.9, the flash keeps the hue of the hand.
+3. **The queue is spread**: `CAM_DIST` 5.6 → 9.5, `BOOST` 1.15 → 0.5 in `layout.js`. Hiding pairs drop from 9 to 4 on expert and from 7 to 4 on hard [M]; the hit plane did not move.
+4. **A left/right cue without colour**: a bright bar (cubes) or arc (dots) on the outer side, upright on diagonals too.
+5. **The two notes of a double are linked** by a thin line behind the cubes.
+6. **The order can be seen**: waiting notes at 50 % body brightness until ~1 s before the hit, full at 0.45 s; dark outline on each cube.
+7. **The reading zone is kept clean**: cut halves live 0.28 s. The tunnel accent `#b6ff00` stays: the right hand's hot colour is aqua now, no longer lime.
+8. **Chains**: 2–3 links, here and in `notes.js`.
+
+**Open**, suggestions for the owners:
 9. **Audio delay test** in the settings: 16 clicks, median of the taps; offer "Correggi ritardo" after a song if |median error| > 35 ms. Bluetooth delay makes a fair chart feel broken.
 10. **Hit code, optional** (`session.js`): when a note was cut more than 0.10 s early, forgive that thumb's next stroke through the same slot (today it finds nothing and can bad-cut the note behind).
 11. **Later**: fail screen with a progress bar, the fail point and "Riprova da qui" (no record saved); colour presets with a small L/R preview; "Effetti ridotti" (no flashes).
 
 ## 10. Sources
-Read directly: BSMG wiki [basic](https://bsmg.wiki/mapping/basic-mapping), [intermediate](https://bsmg.wiki/mapping/intermediate-mapping), [downmapping](https://bsmg.wiki/mapping/downmapping), [play-testing](https://bsmg.wiki/mapping/how-to-testplay), [glossary](https://bsmg.wiki/mapping/glossary) (parity, vision blocks, handclaps, emphasis, spread) · [Beat Saber Map Check](https://github.com/KivalEvan/BeatSaber-MapCheck) (automatic checks) · osu! ranking criteria [osu!](https://osu.ppy.sh/wiki/Ranking_criteria/osu!), [taiko](https://osu.ppy.sh/wiki/Ranking_criteria/osu!taiko) (rest moments), [mania](https://osu.ppy.sh/wiki/Ranking_criteria/osu!mania) · osu! [flow](https://osu.ppy.sh/wiki/Beatmapping/Mapping_techniques/Flow), [time-distance](https://osu.ppy.sh/wiki/Beatmapping/Mapping_techniques/Time-distance_equality). Seen only as search extracts: [finger slowing after 7–9 s](https://pmc.ncbi.nlm.nih.gov/articles/PMC6746551), [ScoreSaber limits](https://wiki.scoresaber.com/ranking/criteria/technical-limitations-criteria.html), [Cytoid charting guide](https://cytoid.wiki/en/guide/charting/charting-and-you), [Xbox accessibility 103](https://learn.microsoft.com/en-gb/gaming/accessibility/xbox-accessibility-guidelines/103). Not verified: real thumbs and grips, real reaction times, any chart of the six new songs (none existed when this was written).
+Read directly: BSMG wiki [basic](https://bsmg.wiki/mapping/basic-mapping), [intermediate](https://bsmg.wiki/mapping/intermediate-mapping), [downmapping](https://bsmg.wiki/mapping/downmapping), [play-testing](https://bsmg.wiki/mapping/how-to-testplay), [glossary](https://bsmg.wiki/mapping/glossary) (parity, vision blocks, handclaps, emphasis, spread) · [Beat Saber Map Check](https://github.com/KivalEvan/BeatSaber-MapCheck) (automatic checks) · osu! ranking criteria [osu!](https://osu.ppy.sh/wiki/Ranking_criteria/osu!), [taiko](https://osu.ppy.sh/wiki/Ranking_criteria/osu!taiko) (rest moments), [mania](https://osu.ppy.sh/wiki/Ranking_criteria/osu!mania) · osu! [flow](https://osu.ppy.sh/wiki/Beatmapping/Mapping_techniques/Flow), [time-distance](https://osu.ppy.sh/wiki/Beatmapping/Mapping_techniques/Time-distance_equality). Seen only as search extracts: [finger slowing after 7–9 s](https://pmc.ncbi.nlm.nih.gov/articles/PMC6746551), [ScoreSaber limits](https://wiki.scoresaber.com/ranking/criteria/technical-limitations-criteria.html), [Cytoid charting guide](https://cytoid.wiki/en/guide/charting/charting-and-you), [Xbox accessibility 103](https://learn.microsoft.com/en-gb/gaming/accessibility/xbox-accessibility-guidelines/103). Not verified: real thumbs and grips, real reaction times. The 24 charts of the six songs exist now and were checked with the validator, the simulated players and the bot, not yet by people.

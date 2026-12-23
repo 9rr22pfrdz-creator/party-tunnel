@@ -50,7 +50,11 @@ La generazione è deterministica: gli stessi file di analisi producono sempre le
 - `js/render/` — grafica WebGL (Three.js) del tunnel e delle note
 - `js/main.js`, `js/audio.js`, `js/input.js`, `js/game/` — motore di gioco, audio, input touch
 - `maps/`, `songs.json` — mappe dei livelli e catalogo brani
-- `tools/` — analisi audio e generazione delle mappe
+- `analysis/` — analisi dei brani (battiti, sezioni, suoni) da cui nascono le mappe
+- `tools/` — analisi audio, generazione e controllo delle mappe
+- `tests/` — test della logica di gioco, delle regole delle mappe e pollici simulati
+- `docs/` — regole delle mappe (`MAPPING.md`) e altre note di progetto
+- `legacy/` — i quattro brani vecchi con le loro mappe (provvisorio)
 - `dev/` — pagine di prova per lo sviluppo (non usate dal gioco)
 
 ## Crediti

@@ -46,7 +46,9 @@ LEVELS = ('hard', 'expert', 'normal', 'easy')       # order of work
 BASE_OF = {'expert': 'hard', 'normal': 'hard', 'easy': 'normal'}
 # BPM shown in the menu where it differs from the rounded average of the analysis.
 DISPLAY_BPM = {'phonk1': 130, 'phonk2': 130}
+STEP_UP = 1.2                       # a level has at least this many times the hits of the level below, phrase by phrase
 LEADS = V.read_config_leadtimes()    # seconds a cube is visible, from js/config.js
+EARLY = V.read_config('windowEarly')  # seconds before its time from which a cube can be cut
 BIG = 1e6                           # "forbidden" in the search
 
 # ---------------------------------------------------------------------------
@@ -69,6 +71,8 @@ METRIC_ANSWER = {
 SYNCOPATION = np.array([0, .10, .10, .32, 0, .10, .30, .16, 0, .16, .12, .30, 0, .16, .26, .16])
 # Density of a section, x the average of the song.
 SECTION_DENSITY = {'intro': 0.62, 'break': 0.68, 'verse': 0.88, 'outro': 0.50}
+CALM_MIN = {'easy': 0.72, 'hard': 0.75}
+HOLE = {'easy': 2.0, 'normal': 1.6, 'hard': 1.25, 'expert': 1.0}    # s without a hit that thinning out must not leave
 
 TASTE = {
     'easy': dict(
@@ -130,9 +134,13 @@ class Song:
         low = self.band['low']
         lowc = np.where(low >= 0.4, low, 0.5 * low)
         acc = np.maximum.reduce([self.band['full'], self.band['mid'], 0.8 * self.band['high'], lowc])
+        # an off-beat 16th that moves only in the bass is wobble, not an attack
+        attack = np.maximum.reduce([self.band[b] for b in ('full', 'mid', 'high')])
+        acc = np.where((np.arange(self.N) % 2 == 1) & (attack < 0.3), np.minimum(acc, 0.2), acc)
         real = np.array([V.near(onsets, t, V.ONSET_TOL - 0.002) for t in P])
         rms = np.array([V.env_at(a, 'rms', t) for t in P])
         self.acc = np.where(real & (rms >= V.SILENCE_RMS + 0.04), acc, 0.0)      # strength of the sound on a pulse
+        self.vol = np.where(self.acc > 0, sum(self.band.values()), 0.0)          # how loud next to its neighbours
         wl, wm, wh = np.where(low >= 0.4, low, 0.0), self.band['mid'], self.band['high']
         tot = wl + wm + wh
         self.pitchRow = np.where(tot > 0.1, (wm + 2.0 * wh) / np.maximum(tot, 1e-9), 1.0)   # low sounds down
@@ -196,7 +204,7 @@ class Phrase:
 # ---------------------------------------------------------------------------
 # 2. Rhythm
 # ---------------------------------------------------------------------------
-def density_curve(song):
+def density_curve(song, level):
     """Relative density per bar (1 = the average of the song): by section, a little by how much is played."""
     f = np.zeros(song.nbars)
     strong = lambda a, b: float((song.acc[16 * a:16 * b] >= 0.45).mean())
@@ -212,6 +220,11 @@ def density_curve(song):
             else:
                 f[b] = SECTION_DENSITY[ph.kind] + (0.15 * clamp((ph.energy - 0.65) / 0.3) if ph.kind == 'verse' else 0)
             f[b] *= min(busy, 1.0) if ph.kind == 'build' else busy
+            if level == 'hard' and ph.kind == 'drop' and ph.lastDrop and ph.index and i < 2:
+                f[b] *= 0.80                                    # a long last drop takes breath in the middle
+        if ph.before == 'drop' and ph.kind != 'drop':           # whatever leads into a drop rises
+            for b in ph.bars[-2:]:
+                f[b] = max(f[b], 0.95, 1.1 * f[max(0, ph.bars[-1] - 2)])
     return f
 
 
@@ -282,9 +295,10 @@ class Breaths:
 
 def mirror_size(n, opened):
     """The number of hits of a 2-bar block nearest to n that brings both thumbs back to where they can play
-    the mirror image: an even number of singles; after an opening double better 2, 6, 10 ... of them."""
+    the mirror image: an even number of singles; after an opening double 2, 6, 10 ... of them (else the next
+    double finds one thumb up and one down, and the thumbs cannot exchange their parts)."""
     if opened:
-        return min(range(3, 40, 2), key=lambda k: abs(k - n) + (0.9 if k % 4 == 1 else 0))
+        return min(range(3, 40, 4), key=lambda k: abs(k - n))
     return min(range(2, 40, 2), key=lambda k: abs(k - n))
 
 
@@ -301,18 +315,34 @@ class Rhythm:
         self.first = next(p for p in range(song.N) if song.P[p] >= V.FIRST_NOTE_MIN + 0.01)
         self.last = max(p for p in range(song.N) if song.P[p] <= song.musicEnd - V.FADE_OUT - 0.005)
         self.final = self.final_hit()
-        strong = float((song.acc >= 0.45).sum()) / (song.musicEnd - song.musicStart)
+        strong = sum(1 for x in V.pulse_strength(song.a) if x >= 0.45) / song.musicEnd
         self.wanted = self.target = min(self.R['sps'], 0.85 * strong) * self.T.get('push', 1.0)
-        self.curve = density_curve(song)
-        if level == 'easy':                               # a beginner's calm parts are not empty
-            self.curve = np.maximum(self.curve, 0.72)
+        self.curve = density_curve(song, level)
+        self.ceiling = {}                                 # phrase number -> most hits per bar (builds stay under their drop)
+        if level in CALM_MIN:                             # the calm parts are calm, not empty
+            self.curve = np.maximum(self.curve, CALM_MIN[level])
+        self.asked = {}                                   # bar -> hits it was meant to get
 
     def final_hit(self):
-        s = self.song
+        """The LAST strong sound: the song must not go on at full volume without the player."""
+        s, full = self.song, self.song.band['full']
         c = [p for p in range(s.N) if s.P[p] >= s.musicEnd - V.END_WITHIN + 0.05 and p <= self.last and p % 2 == 0]
-        return max(c, key=lambda p: s.acc[p] * (1.0 + 0.3 * (p % 8 == 0) + 0.2 * (p % 16 == 0)))
+        top = max(full[p] for p in c)
+        strong = [p for p in c if s.acc[p] >= 0.6 and full[p] >= 0.5 * top]
+        if not strong:
+            return max(c, key=lambda p: s.acc[p] * (1.0 + 0.3 * (p % 8 == 0) + 0.2 * (p % 16 == 0)))
+        p = strong[-1]
+        return p - 2 if p % 4 and p - 2 in strong and full[p] <= 1.2 * full[p - 2] else p      # on the beat, if as loud
 
     # -- what may stand next to what ------------------------------------------------
+    def usable(self, p):
+        """Is there a sound to hit on pulse p, and is it not a moment of rest?"""
+        s = self.song
+        if p % self.res or not self.first <= p < s.N or p in self.breaths.blocked or self.final - 4 < p != self.final:
+            return False                                  # (one beat of rest before the last hit)
+        return s.acc[p] >= (self.T['onset'] if p % 2 == 0 else
+                            0.35 if self.level == 'expert' and s.kind[p // 16] == 'drop' else 0.45)
+
     def fits(self, p, has, acc, ctx):
         """May p be added to the hits `has` (a predicate)? acc(p) = strength."""
         lv = self.level
@@ -386,9 +416,15 @@ class Rhythm:
             G[k], XG[k] = A[js].mean(0), X[js].mean(0)
         G = G / max(1e-9, G.max())
         S = np.zeros((n, 16))
+        self.loose = set()                                # loud bars with accents of their own: they do not follow the mask
         for j in range(n):
-            lam = 0.25 if ph.bars[j] == ph.fill_bar() or ph.bars[j] in s.fills else 0.6
-            S[j] = (lam * G[j % 2] + (1 - lam) * A[j]) * self.W2[j % 2] + X[j]
+            lam, W = 0.25 if ph.bars[j] == ph.fill_bar() or ph.bars[j] in s.fills else 0.6, self.W2[j % 2]
+            like = A[[i for i in body if i % 2 == j % 2 and i != j] or [j]].mean(0)
+            cos = A[j] @ like / (np.linalg.norm(A[j]) * np.linalg.norm(like) + 1e-9)
+            if cos < 0.91 and A[j].mean() >= 0.9 * like.mean() and ph.kind in ('drop', 'verse', 'build'):
+                lam, W = 0.25, np.where(W > 0, 0.5 + 0.5 * W, 0)
+                self.loose.add(ph.bars[j])
+            S[j] = (lam * G[j % 2] + (1 - lam) * A[j]) * W + X[j]
         hook = np.zeros((2, 16))                          # regular off-beat hits: of the lead layer, or loud ones
         catchy = {'drop': 1.0, 'verse': 0.7}.get(ph.kind, 0.4) * (1.6 if s.feel == 'dembow' else 1.0)
         for k in (0, 1):
@@ -425,8 +461,10 @@ class Rhythm:
     def build(self):
         """Choose the hits; the quota is scaled until the song's average density is right."""
         scale, best = 1.0, None
+        self.set_ceilings(self.select(scale))
         for _ in range(6):
             hits = self.select(scale)
+            self.set_ceilings(hits)
             span = self.song.P[max(hits)] - self.song.P[min(hits)]
             swings = len(hits) * (1 + self.T['doubles'] * 0.62)
             got = swings / span
@@ -439,15 +477,35 @@ class Rhythm:
         self.hits = best[1]
         return self
 
+    def set_ceilings(self, hits):
+        """What leads to a drop is never denser than the drop itself (where the music of the drop is sparse)."""
+        top = None
+        for i in range(len(self.song.phrases) - 1, -1, -1):
+            ph = self.song.phrases[i]
+            if ph.kind == 'drop':
+                n = sum(1 for p in hits if ph.bars[0] <= p // 16 <= ph.bars[-1]) / len(ph.bars)
+                top = n if top is None or ph.before != 'same' else max(top, n)
+            self.ceiling[i] = top if ph.kind != 'drop' else None
+
+    def wanted_hits(self, i, ph, per_bar):
+        """Hits per bar for a phrase, kept between the level below and the level above."""
+        w = np.array([per_bar[b] for b in ph.bars])
+        w[-1] += 0.6 if ph.fill_bar() is not None and ph.kind == 'drop' else 0
+        lo, hi = 0.0, 1e9
+        if self.base:
+            own = sum(1 for p in self.base if ph.bars[0] <= p // 16 <= ph.bars[-1])
+            lo, hi = (own * (1.25 if ph.kind == 'drop' else 1.2), hi) if self.level == 'expert' else (0, own / STEP_UP)
+        if self.ceiling.get(i):
+            w = np.minimum(w, self.ceiling[i])
+        return w * clamp(1.0, lo / w.sum(), max(lo, hi) / w.sum())
+
     def select(self, scale):
         s, lv = self.song, self.level
         base = self.base
         per_bar = self.target * scale * s.barDur * self.curve / (1 + self.T['doubles'] * 0.62)
         chosen = set()
 
-        def usable(p):
-            return self.first <= p <= self.last and p < s.N and p not in self.breaths.blocked and s.acc[p] >= (
-                self.T['onset'] if p % 2 == 0 else 0.45) and p % self.res == 0 and p <= self.final
+        usable = self.usable
 
         def add(p, ctx):
             if p in chosen or not usable(p) or not self.fits(p, chosen.__contains__, s.strength, ctx):
@@ -467,7 +525,7 @@ class Rhythm:
             if usable(p) and s.acc[p] >= 0.35:
                 add(p, {'pairs': 0, 'run': 1, 'eighths': 1})
         chosen.add(self.final)
-        for ph in s.phrases:
+        for i, ph in enumerate(s.phrases):
             S, M, G = self.scores(ph)
             if lv == 'easy' or lv == 'normal':          # only what the level above plays (normal: almost only)
                 pen = 0.9 if lv == 'normal' else 9.0
@@ -475,11 +533,11 @@ class Rhythm:
                     for k in range(16):
                         if 16 * b + k not in base:
                             S[j, k] -= pen
-                for i in (0, 1):
-                    js = [j for j in range(len(ph.bars)) if j % 2 == i and ph.bars[j] != ph.fill_bar()] or [0]
+                for h in (0, 1):
+                    js = [j for j in range(len(ph.bars)) if j % 2 == h and ph.bars[j] != ph.fill_bar()] or [0]
                     share = np.mean([[16 * ph.bars[j] + k in base for k in range(16)] for j in js], axis=0)
-                    M[i] -= pen * (1 - share)
-                    G[i] = np.where(share > 0.3, G[i], 0 if lv == 'easy' else G[i] * 0.5)
+                    M[h] -= pen * (1 - share)
+                    G[h] = np.where(share > 0.3, G[h], 0 if lv == 'easy' else G[h] * 0.5)
             have = []
             if lv == 'expert':                           # the mask starts from what hard plays in this phrase
                 for k in range(32):
@@ -492,35 +550,68 @@ class Rhythm:
                 order = self.mask_order(M, G, ph, have)
             self.order, self.groove = order, G
             opened = lv in ('hard', 'expert') and ph.kind == 'drop'         # its blocks open with a double
-            for j, b in enumerate(ph.bars):
-                self.fill_bar(ph, j, b, S, order, per_bar, chosen, add, opened)
+            want = self.wanted_hits(i, ph, per_bar)
+            self.asked.update(zip(ph.bars, want))
+            carry, size = 0.0, 0
+            for j, b in enumerate(ph.bars):              # what one bar could not take goes on to the next ones
+                if j % 2 == 0:
+                    size, got = mirror_size(2 * want[j] + carry, opened), 0
+                n = self.fill_bar(ph, j, b, S, order, want[j], size, chosen, add)
+                got += n
+                if j % 2 and b != ph.fill_bar() and b not in s.lag:      # the mask had no sound in one of the two bars
+                    n += self.top_up(ph, S, size - got, chosen, add, (j - 1, j))
+                carry += want[j] - n
+            self.top_up(ph, S, int(round(carry)), chosen, add)
         if lv == 'expert':
             self.add_runs(chosen, usable)
         return self.shape_start(chosen)
 
-    def fill_bar(self, ph, j, b, S, order, per_bar, chosen, add, opened):
-        s = self.song
+    def fill_bar(self, ph, j, b, S, order, want, size, chosen, add):
+        """Choose the hits of one bar; returns how many it has. size: hits of the 2-bar block."""
         ctx = self.context(ph, b)
-        lag = s.lag.get(b)
-        fill = b == ph.fill_bar()
-        want = per_bar[b] + (0.6 if fill and ph.kind == 'drop' else 0)
+        lag = self.song.lag.get(b)
+        fill = b == ph.fill_bar() or b in self.loose
         if lag:                                          # second pass: the same rhythm, denser ending
-            want = max(want, per_bar[b - lag])
-            for p in sorted(q for q in chosen if (b - lag) * 16 <= q < (b - lag + 1) * 16):
+            first = sorted(q for q in chosen if (b - lag) * 16 <= q < (b - lag + 1) * 16)
+            want = max(want, len(first))
+            for p in first:
                 add(p + 16 * lag, ctx)
             if fill:
                 want += 0.7
-        cnt = sum(1 for q in range(16 * b, 16 * b + 16) if q in chosen)
+        here = lambda: sum(1 for q in range(16 * b, 16 * b + 16) if q in chosen)
         if not fill and not lag:
-            quota2 = mirror_size(2 * want, opened)       # 2-bar quota, so that bars of a pair share it
-            for k in order[:quota2]:
+            for k in order[:size]:                       # the bars of a pair share the 2-bar quota
                 if k // 16 == j % 2:
-                    cnt += add(16 * b + k % 16, ctx)
+                    add(16 * b + k % 16, ctx)
+        cnt = here()
         quota = int(round(want)) if fill or lag else int(want - 0.9)       # the mask is the figure; few extras
         for k in sorted(range(16), key=lambda k: (-S[j, k], k)):
             if cnt >= quota or S[j, k] <= 0.12:
                 break
             cnt += add(16 * b + k, ctx)
+        return cnt
+
+    def top_up(self, ph, S, need, chosen, add, bars=None):
+        """Add the next strongest sounds of the phrase (or of some of its bars), a step of the 2-bar mask at a time,
+        until it is full enough. Returns how many were added."""
+        tried, wanted = set(), need
+        while need > 0:
+            best = None
+            for k in range(0, 32, self.res):
+                js = [j for j in bars or range(len(ph.bars)) if j % 2 == k // 16 and 16 * ph.bars[j] + k % 16 not in chosen
+                      and S[j, k % 16] > 0.12]
+                if js and k not in tried:
+                    v = float(np.mean([S[j, k % 16] for j in js])) * (1 + 0.1 * len(js))
+                    if best is None or v > best[0]:
+                        best = (v, k, js)
+            if best is None:
+                break
+            _, k, js = best
+            tried.add(k)
+            for j in sorted(js, key=lambda j: -S[j, k % 16]):
+                if need > 0 and add(16 * ph.bars[j] + k % 16, self.context(ph, ph.bars[j])):
+                    need -= 1
+        return max(0, wanted - need)
 
     def add_runs(self, chosen, usable):
         """Expert: bars where the music plays sixteenths end in a run of 5-8 hits, then at least a beat of rest."""
@@ -682,12 +773,22 @@ def choose_accents(song, level, rhythm, ranks, base):
         i = ks.index(p)
         return (hits[ks[i - 1]] if i else None), (hits[ks[i + 1]] if i + 1 < len(ks) else None)
 
+    # a drop with few sounds (half-time): expert has no more hits than hard, so more of them are big
+    thin = set()
+    if level == 'expert':
+        for ph in song.phrases:
+            n = [sum(1 for p in ps if ph.bars[0] <= p // 16 <= ph.bars[-1]) for ps in (hits, rhythm.base)]
+            if ph.kind == 'drop' and n[0] < 1.25 * n[1]:
+                thin.update(ph.bars)
+    big = {p for b in thin for p in (16 * b, 16 * b + 8)}       # kick and snare
+
     # -- doubles
     free = max(R['doubleFree'], R['handGap']) - 0.008
     n_extra = 1.6 * T['chains'] * per90 + T['stacks'] * per90
-    want = int(round(T['doubles'] * (len(hits) + n_extra) / (2 - T['doubles'])))
+    share = min(R['doublePct'][1] / 100.0, T['doubles'] + 0.10 * len(thin) / song.nbars)
+    want = int(round(share * (len(hits) + n_extra) / (2 - share)))
     sep = {'easy': 4.0, 'normal': 2.4, 'hard': 1.2, 'expert': 0.9}[level]
-    rank = {p: v for p, v in ranks['double'].items() if p in hits and p not in opening}
+    rank = {p: v + (1.5 if p in big else 0) for p, v in ranks['double'].items() if p in hits and p not in opening}
     rank[rhythm.final] = 99.0
     taken = []
     while rank and len(taken) < want:
@@ -696,13 +797,13 @@ def choose_accents(song, level, rhythm, ranks, base):
             if any(q in protected or q in taken or q in opening for q in near) or (level == 'easy' and len(near) > 1):
                 return -9
             lag = 16 * song.lag.get(p // 16, 999)
-            return rank[p] - 1.1 * sum(hits[q].acc for q in near) + (1.5 if base.get(p) == 'double' else 0) \
+            return rank[p] - (2.5 if p in big else 1.1) * sum(hits[q].acc for q in near) + (1.5 if base.get(p) == 'double' else 0) \
                 - (0.5 if p - lag in taken and rank[p] < 3 else 0)
         p = max(sorted(rank), key=score)
         if score(p) < 0:
             break
         rank.pop(p)
-        if p not in protected and any(abs(hits[p].t - hits[q].t) < sep for q in taken):
+        if p not in protected and any(abs(hits[p].t - hits[q].t) < (min(sep, 0.8) if p in big else sep) for q in taken):
             continue
         for q in [q for q in hits if q != p and abs(hits[q].t - hits[p].t) < free]:
             del hits[q]
@@ -710,11 +811,11 @@ def choose_accents(song, level, rhythm, ranks, base):
         hits[p].kind = 'double'
         taken.append(p)
     for p in taken:
-        if p == rhythm.final or song.kind[p // 16] == 'drop' and (p // 16 == 0 or song.kind[p // 16 - 1] != 'drop'):
-            hits[p].down = 4.0 if p != rhythm.final else 9.0
+        if p == rhythm.final or p in protected and p % 16 == 0 and song.kind[p // 16] == 'drop':
+            hits[p].down = 12.0                             # the heaviest hits: the strokes before them fit in
 
     # -- chains
-    want = int(round(T['chains'] * per90))
+    want = int(round(min(R['chains90'][1] - 1, T['chains'] + 12 * len(thin) / song.nbars) * per90))
     first = sorted(hits)[R['chainFirst'] + 2]
     rank = {p: v for p, v in ranks['chain'].items() if p in hits and p > first}
     for e in ends:                                       # the gesture that closes a phrase
@@ -760,8 +861,10 @@ def choose_accents(song, level, rhythm, ranks, base):
         rank.pop(p)
         if any(abs(hits[p].t - hits[q].t) < sep for q in chains) or p in opening:
             continue
+        if p + 1 < song.N and song.vol[p + 1] > 1.5 * song.vol[p]:      # the louder of two neighbours carries the figure
+            continue
         if p + 1 in hits and level in ('hard', 'expert'):
-            if p + 1 in protected or hits[p + 1].kind != 'single' or p + 2 in hits and p - 1 in hits:
+            if p + 1 in protected or p + 1 in base or hits[p + 1].kind != 'single' or p + 2 in hits and p - 1 in hits:
                 continue
             dropped = hits.pop(p + 1)
             n = links_at(p)
@@ -776,8 +879,8 @@ def choose_accents(song, level, rhythm, ranks, base):
     introduce_long_chain(song, hits, chains, first, protected | opening)
 
     # -- stacks
-    want = int(math.floor(T['stacks'] * per90))
-    rank = {p: v for p, v in ranks['stack'].items() if p in hits and p > first and hits[p].kind == 'single'
+    want = int(math.floor(min(R['stacks90'], T['stacks'] + 12.0 * len(thin) / song.nbars) * per90))
+    rank = {p: v + (0.8 if p in big else 0) for p, v in ranks['stack'].items() if p in hits and p > first and hits[p].kind == 'single'
             and p - 1 not in hits and p + 1 not in hits}
     stacks = []
     for p in sorted(rank, key=lambda p: (-(rank[p] + (1.0 if base.get(p) == 'stack' else 0)), p)):
@@ -785,12 +888,18 @@ def choose_accents(song, level, rhythm, ranks, base):
             hits[p].kind = 'stack'
             stacks.append(p)
 
-    settle_blocks(song, level, hits, protected | opening)
+    if level == 'expert':
+        refill_drops(song, hits, rhythm)
+    settle_blocks(song, level, hits, protected | opening, rhythm)
     out = [hits[p] for p in sorted(hits)]
+    if level in ('easy', 'normal'):
+        close_holes(song, level, out, rhythm)
+    limit_density(song, out, level, protected | opening, rhythm)
+    never_easier(song, out, protected | opening)
+    if level in ('easy', 'normal'):
+        close_holes(song, level, out, rhythm)
     for h in out[:4]:
         h.opening = True
-    limit_density(song, out, level, protected)
-    never_easier(song, out, protected)
     mark_runs(out, level)
     singles = [h for h in out if h.kind == 'single' and not h.opening and not h.run]
     W = METRIC[level]
@@ -800,10 +909,52 @@ def choose_accents(song, level, rhythm, ranks, base):
     return out
 
 
-def settle_blocks(song, level, hits, protected):
+def free_places(song, level, hits, rhythm, a, b):
+    """Pulses in [a, b) where one more single would be legal and stands on a good sound. hits: {pulse: Hit}."""
+    W, R, out = METRIC[level], V.RULES[level], []
+    for p in range(a, b):
+        if p in hits or not rhythm.usable(p) or song.acc[p] * W[p % 16] < (0.18 if level == 'expert' else 0.30) \
+                or level in ('easy', 'normal') and p not in rhythm.base:
+            continue
+        ctx = rhythm.context(next(ph for ph in song.phrases if p // 16 in ph.bars), p // 16)
+        if any(all(p - k - i in hits for i in range(5)) for k in (1, 2, 3)) or not rhythm.fits(p, hits.__contains__, song.strength, ctx):
+            continue                                        # (rest after a run)
+        for h in (hits[q] for q in range(p - 8, p + 9) if q in hits):
+            need = max(R['doubleFree'], R['hitGap']) if h.kind == 'double' else R['hitGap']
+            gap = h.t - song.P[p] if h.p > p else song.P[p] - h.end() - (R['chainGap'] - R['handGap'] if h.kind == 'chain' else 0)
+            if gap < need - 0.008:
+                break
+        else:
+            out.append(p)
+    return out
+
+
+def echoes(p, hits):
+    """How many of the bars two before and two after have a hit at the same step."""
+    return (p - 32 in hits) + (p + 32 in hits)
+
+
+def refill_drops(song, hits, rhythm):
+    """Expert: big accents push out their neighbours; a drop still gets its 1.25 x the hits of hard, if there are sounds."""
+    for ph in song.phrases:
+        if ph.kind != 'drop':
+            continue
+        a, b = 16 * ph.bars[0], 16 * ph.bars[-1] + 16
+        need = 1.25 * sum(1 for p in rhythm.base if a <= p < b) - sum(1 for p in hits if a <= p < b)
+        while need >= 0.5:
+            free = free_places(song, 'expert', hits, rhythm, a + 4, b)
+            if not free:
+                break
+            bar = lambda p: sum(1 for q in range(p - p % 16, p - p % 16 + 16) if q in hits)
+            p = max(free, key=lambda p: (song.acc[p] * METRIC['expert'][p % 16] + 0.15 * echoes(p, hits) - 0.08 * bar(p), -p))
+            hits[p] = Hit(song, p)
+            need -= 1
+
+
+def settle_blocks(song, level, hits, protected, rhythm):
     """Blocks that will be mirrored need an even number of single swings (see mirror_size): where the accents
-    changed the count, the weakest step leaves the whole phrase."""
-    W = METRIC[level]
+    changed the count, one more sound joins if the block has too few hits, else the weakest step leaves."""
+    W, start = METRIC[level], sorted(hits)[3] + 4            # (the opening stays as it is)
     for ph in song.phrases:
         blocks = [ph.bars[i:i + 2] for i in range(0, len(ph.bars), 2)]
         blocks = [bl for bl in blocks if len(bl) == 2 and ph.fill_bar() not in bl]
@@ -815,14 +966,30 @@ def settle_blocks(song, level, hits, protected):
             if len(own) % 2:
                 odd.append((bl, own))
         for bl, own in odd:
-            loose = [h for h in own if h.kind == 'single' and h.p not in protected and h.p % 16]
+            here = sum(1 for p in hits if p // 16 in bl)
+            if here < sum(rhythm.asked.get(b, 0) for b in bl) + 0.5:
+                free = [p for p in free_places(song, level, hits, rhythm, 16 * bl[0], 16 * bl[1] + 16) if p > start]
+                if free:
+                    p = max(free, key=lambda p: (song.acc[p] * W[p % 16] + 0.15 * echoes(p, hits), -p))
+                    hits[p] = Hit(song, p)
+                    continue
+            ks = sorted(hits)
+            loose = [h for h in own if h.kind == 'single' and h.p not in protected and h.p % 16 and not leaves_hole(level, [hits[k] for k in ks], h)]
             if len(own) < 4 or not loose:
                 continue
+            if level == 'expert' and ph.kind == 'drop' and here - 1 < 1.25 * sum(1 for p in rhythm.base if p // 16 in bl):
+                continue                                    # a thin drop needs every hit it has
 
             def loss(h):
                 others = sum(1 for b2, o2 in odd if any(x.p - 16 * b2[0] == h.p - 16 * bl[0] for x in o2))
-                return h.acc * W[h.p % 16] - 0.12 * others
+                return h.acc * W[h.p % 16] - 0.12 * others + 0.1 * echoes(h.p, hits) + (1.0 if level == 'expert' and h.p in rhythm.base else 0.0)
             del hits[min(loose, key=loss).p]
+
+
+def leaves_hole(level, hits, h):
+    """Would the player wait too long without hit h?"""
+    i = hits.index(h)
+    return 0 < i < len(hits) - 1 and hits[i + 1].t - hits[i - 1].t > HOLE[level]
 
 
 def introduce_long_chain(song, hits, chains, first, keep):
@@ -838,7 +1005,8 @@ def introduce_long_chain(song, hits, chains, first, keep):
     good = [p for p in sorted(chains) if hits[p].links == 3 and alone(p) and hits[p].t < limit]
     if not good and any(hits[p].links == 3 for p in chains):
         near = lambda p: [q for q in ks if q != p and -0.61 < hits[q].t - hits[p].t < 0.73]
-        free = [p for p in ks[1:] if first < p and hits[p].t < limit and hits[p].kind in ('single', 'chain')
+        lead_in = {b - k for b in range(1, song.nbars) if song.kind[b] == 'drop' != song.kind[b - 1] for k in (1, 2)}
+        free = [p for p in ks[1:] if first < p and hits[p].t < limit and hits[p].kind in ('single', 'chain') and p // 16 not in lead_in
                 and all(hits[q].kind != 'double' and q not in keep and q % 16 for q in near(p))]
         if free:                                            # make room around the best place
             p = max(free, key=lambda p: (hits[p].acc + 0.5 * (hits[p].kind == 'chain') - 0.6 * len(near(p)), -p))
@@ -910,23 +1078,24 @@ class Effort:
         return out
 
 
-def limit_density(song, hits, level, protected):
+def limit_density(song, hits, level, protected, rhythm):
     """Shape the curve of effort by taking out the weakest plain singles where it is too high."""
     W = METRIC['hard']
 
-    def weakest(hits, t0, t1):
+    def weakest(hits, t0, t1, must=False):
         pulses = {h.p for h in hits}
 
         def worth(h):                       # hits that belong to no repetition go first; second passes stay full
             keep = 1.0 + 0.35 * ((h.p - 32 in pulses) + (h.p + 32 in pulses)) + 0.5 * (h.p // 16 in song.lag) \
-                + 0.4 * (h.t >= song.lastDropT)
+                + 0.4 * (h.t >= song.lastDropT) + 0.5 * (level == 'expert' and h.p in rhythm.base)
             return h.acc * W[h.p % 16] * keep
-        win = [h for h in hits if t0 - 1e-6 <= h.t < t1 and h.kind == 'single' and not h.opening and h.p not in protected]
+        win = [h for h in hits if t0 - 1e-6 <= h.t < t1 and h.kind == 'single' and h.p not in protected]
+        win = [h for h in win if not leaves_hole(level, hits, h)] or (win if must else [])
         return min(win, key=lambda h: (worth(h), -h.t)) if win else None
 
     while True:
         spot = Effort(song, level, hits).limits()
-        h = weakest(hits, *spot) if spot else None
+        h = weakest(hits, *spot, must=True) if spot else None
         if h is None:
             break
         hits.remove(h)
@@ -937,6 +1106,15 @@ def limit_density(song, hits, level, protected):
         if not spots:
             return
         rule, t, t0, t1 = spots[0]
+        if rule == 'jump':                                      # a thin moment before it: rather fill that one
+            at = {h.p: h for h in hits}
+            free = [p for p in free_places(song, level, at, rhythm, song.pulse(t0 - 4.0), song.pulse(t0)) if p > hits[3].p + 4]
+            if free:
+                p = max(free, key=lambda p: (song.acc[p] * W[p % 16], -p))
+                trial = sorted(hits + [Hit(song, p)], key=lambda h: h.p)
+                if len(Effort(song, level, trial).wishes()) < len(spots) + len(given_up) and Effort(song, level, trial).limits() is None:
+                    hits[:] = trial
+                    continue
         trial, solved = list(hits), False
         for _ in range(3):
             h = weakest(trial, t0, t1)
@@ -965,6 +1143,22 @@ def never_easier(song, hits, protected):
             if size(later) >= size(first) or not loose:
                 break
             hits.remove(min(loose, key=lambda h: (h.acc, h.p)))
+
+
+def close_holes(song, level, hits, rhythm):
+    """Easy and normal: nobody waits more than 2 s (1.4 s in a drop) once the song is going: the strongest hit of
+    the level above steps in."""
+    W, i = METRIC[level], 0
+    while i + 1 < len(hits):
+        a, b = hits[i], hits[i + 1]
+        lim = 1.45 if song.kind[a.p // 16] == 'drop' and song.kind[b.p // 16] == 'drop' else 2.05
+        free = [p for p in rhythm.base if p % 2 == 0 and song.P[p] - a.end() >= 0.62 and b.t - song.P[p] >= 0.62
+                and p not in rhythm.breaths.blocked]
+        if b.t - a.t > lim and free:
+            mid = (a.t + b.t) / 2
+            hits.insert(i + 1, Hit(song, max(free, key=lambda p: (song.acc[p] * W[p % 16] - 0.2 * abs(song.P[p] - mid), -p))))
+        else:
+            i += 1
 
 
 def mark_runs(hits, level):
@@ -1074,8 +1268,8 @@ def passages(song):
 
 def figure_plan(song, level, seed=0):
     """One Bar per bar. A passage goes A A' A B (A' = the thumbs swap parts, B = half echo, half fill); the next
-    passage of the same section brings A back once, then something new. A second pass (the audio repeats) has the
-    parts swapped and the arrows turned; a third pass has a new motif."""
+    passage, of the same section too, has a new motif: nobody hears one figure more than four times in a row.
+    A second pass (the audio repeats) has the parts swapped and the arrows turned; a third pass has a new motif."""
     pairs, fills = MOTIFS[level][song.feel], FILL_MOTIFS[level]
     plan = [None] * song.nbars
     used, fill_no = seed, seed
@@ -1092,7 +1286,6 @@ def figure_plan(song, level, seed=0):
         else:
             used = used % (len(pairs) - 1) + 1
             motif = pairs[used]
-        back = ph.index > 0 and ph.kind == song.kind[bars[0] - 1]       # the section goes on
         for j, b in enumerate(bars):
             i, step = j // 2, j % 2
             lag = song.lag.get(b, 0)
@@ -1108,11 +1301,9 @@ def figure_plan(song, level, seed=0):
                     plan[b] = Bar('echo', src=b - lag, swap=True, turn=turned(step), weight=0.9)
             elif song.lag.get(b) == 4:                                  # the 4-bar loop itself is copied
                 plan[b] = Bar('echo', src=b - 4, swap=True, turn=turned(step) * (-1) ** i, weight=0.9)
-            elif back and i == 0 and bars[0] >= 4:
-                plan[b] = Bar('echo', src=b - 4)
-            elif i == 0 or (back and i == 1):
+            elif i == 0:
                 plan[b] = Bar('new', motif, step=step)
-            elif i % 2 == 1 or (back and i == 2):
+            elif i % 2 == 1:
                 plan[b] = Bar('echo', src=b - 2, swap=True)
             else:
                 plan[b] = Bar('echo', src=b - 4)
@@ -1132,10 +1323,12 @@ class Hands:
     whether a figure can come back. So the search keeps both parities: an echo wants the parity of its source,
     a double wants both thumbs on the same one."""
 
-    def __init__(self, level, hits, plan):
-        self.R, self.T, self.level, self.plan = V.RULES[level], TASTE[level], level, plan
+    def __init__(self, level, hits, plan, pairs=1.0):
+        self.R, self.T, self.level, self.plan = V.RULES[level], dict(TASTE[level]), level, plan
+        self.T['repeatHand'] *= pairs                       # < 1: one thumb plays two hits in a row more often
         self.max_streak = min(2 if level != 'expert' else 3, self.R['streak'])
         self.done, self.count = {}, {'L': 0, 'R': 0}        # done: pulse -> {thumb: parity}
+        self.owner, self.owned = None, 0                    # the thumb that plays every beat, and for how many bars
         self.bars = {}
         for h in hits:
             self.bars.setdefault(h.p // 16, []).append(h)
@@ -1158,8 +1351,10 @@ class Hands:
             if pl.src is not None and b - pl.src < 8 and pl.turn == 0:
                 swaps.append(not pl.swap)                   # the other way round, if that flows much better
             best = None
+            ahead = self.bars[order[j]][0] if j < len(order) else None
+            tired = self.owner if self.owned >= 3 else None     # this thumb had every beat for three bars
             for k, swap in enumerate(swaps):
-                r = self.solve([h for q in block for h in self.bars[q]], state, swap)
+                r = self.solve([h for q in block for h in self.bars[q]], state, swap, ahead if ahead and ahead.down else None, tired)
                 if best is None or r[0] + 1.5 * k < best[0]:
                     best = (r[0] + 1.5 * k, swap) + r[1:]
             _, swap, state, hands, parity, kept = best
@@ -1171,10 +1366,17 @@ class Hands:
                 for y in x:
                     self.count[y] += 1
                 out.append(h)
+            for q in block:
+                on = {h.hands for h in self.bars[q] if h.p % 4 == 0 and len(h.hands) == 1}
+                if len(on) > 1:
+                    self.owner, self.owned = None, 0
+                elif on:
+                    self.owner, self.owned = *on, self.owned + 1 if on == {self.owner} else 1
         return out
 
-    def solve(self, hits, state, swap):
-        """Best assignment of a few bars: (cost, end state, hands, parities, hits kept)."""
+    def solve(self, hits, state, swap, ahead=None, tired=None):
+        """Best assignment of a few bars: (cost, end state, hands, parities, hits kept). ahead: the next hit, a
+        double that must go down: both thumbs should come to it from below. tired: the beats should leave this thumb."""
         hits, dropped = list(hits), 0
         planned = {}
         for h in hits:
@@ -1190,6 +1392,8 @@ class Hands:
                 new = {}
                 for st, (c, path, pars) in front.items():
                     for dc, x, st2, pr in self.options(h, st, planned.get(h.p)):
+                        if x == tired and h.p % 4 == 0:
+                            dc += 1.2
                         if st2 not in new or new[st2][0] > c + dc:
                             new[st2] = (c + dc, path + (x,), pars + (pr,))
                 if not new:
@@ -1205,8 +1409,9 @@ class Hands:
                 victims.append(dead)
             hits.remove(min(victims, key=lambda x: x.acc))
             dropped += 1
-        end, (cost, path, pars) = min(front.items(), key=lambda kv: (kv[1][0], kv[0]))
-        return cost + 3 * dropped, end, path, pars, hits
+        after = {st: min((c for c, _, _, _ in self.options(ahead, st, None)), default=12.0) if ahead else 0.0 for st in front}
+        end, (cost, path, pars) = min(front.items(), key=lambda kv: (kv[1][0] + after[kv[0]], kv[0]))
+        return cost + after[end] + 3 * dropped, end, path, pars, hits
 
     def options(self, h, state, planned):
         """[(cost, hands, new state, {thumb: parity})] for one hit."""
@@ -1229,7 +1434,7 @@ class Hands:
             if min(h.t - free['L'], h.t - free['R']) >= need:
                 for l in {1 - par['L'], *((0, 1) if turnable['L'] else ())}:
                     for r in {1 - par['R'], *((0, 1) if turnable['R'] else ())}:
-                        add((1.2 if l != r else 0.0) + ((3.0 if h.down else 0.5) if l + r else 0.0), 'LR', 1, {'L': l, 'R': r})
+                        add((1.2 if l != r else 0.0) + ((6.0 if h.down else 0.5) if l + r else 0.0), 'LR', 1, {'L': l, 'R': r})
             return res
         for x in 'LR':
             own = h.t - free[x]
@@ -1398,12 +1603,19 @@ class Rules:
         inward = UX > 0.1
         bad |= (g < 0.21) & (inward & (O['lx'] == 1))[None, :] & N['inner'][:, None]        # strokes that run into the other thumb
         bad |= (g < 0.21) & (inward & (N['lx'] == 1))[:, None] & O['inner'][None, :]
-        # the follow-through of the other thumb must not eat this note
+        # the follow-through of the other thumb must not eat this note: neither where it will be cut nor on its way there
         target = O['lr'] + STEP[SD, 1]
-        hit = (inward & (O['lx'] == 1))[None, :] & (SX == 1)[:, None] & (SR[:, None] == target[None, :])
+        across = (inward & (O['lx'] == 1))[None, :]
         diff = np.minimum((FLIP[SD][:, None] - SD[None, :]) % 8, (SD[None, :] - FLIP[SD][:, None]) % 8) * 45
-        bad |= hit & (diff <= 45) & (g < self.R['eatGap'])
+        early = EARLY[self.level] + 0.10
         c = np.where((dt < 0.26) & ~N['outer'][:, None] & ~O['outer'][None, :], 2.5, 0.0)
+        for j in range(2 if kn == 'stack' else 1):          # each cube of a stack, the first of a chain
+            nx, off = N['xs'][:, j][:, None], np.abs(N['rs'][:, j][:, None] - target[None, :])
+            here = (j < N['n'])[:, None] & (diff <= 45)
+            bad |= here & across & (nx == 1) & (off == 0) & (g < self.R['eatGap'])
+            bad |= here & across & (nx == 1) & (off <= 1) & (g < early)
+            reach = inward[None, :] & ((nx == 1) | (O['lx'] == 1)[None, :])             # long swipes go one lane further
+            c = c + np.where(here & reach & (off <= 1) & (g < early), 1.6, 0.0)
         m = self.crosses[key] = np.where(bad, BIG, c).astype(np.float32)
         return m
 
@@ -1429,6 +1641,8 @@ class Rules:
                 c = base[REL[da]] + (self.tune['upout'] if da != 4 else 0.0)
                 if da == 4:
                     c -= down
+                elif da == 5:
+                    c -= 0.6 * down
                 if xa == xb == 1:
                     if not self.R['innerPair']:
                         continue
@@ -1679,12 +1893,14 @@ class Composer:
             for i, sec in V.clear_views(notes, self.lead, view, only=idx).items():
                 if sec < need:
                     return owner[i]
-        for i, h in enumerate(recent):                      # a stroke of the hit before that runs into a double
-            if h.kind == 'double' and id(h) in mine:
+        for i, h in enumerate(recent):                      # strokes that run into a double, or into a note two hits later
+            if id(h) in mine:
                 for x in h.hands:
-                    o = next((q for q in reversed(recent[:i]) if OTHER[x] in q.hands), None)
-                    if o and h.t - o.t < 0.6 and self.rules.cross(h.t - o.t, o.shape(), h.shape())[h.state[x], o.state[OTHER[x]]] >= BIG / 2:
-                        return h, x
+                    for o in reversed(recent[:i]):
+                        if h.t - o.t >= 0.6:
+                            break
+                        if OTHER[x] in o.hands and self.rules.cross(h.t - o.t, o.shape(), h.shape())[h.state[x], o.state[OTHER[x]]] >= BIG / 2:
+                            return h, x
         run = {'L': 0, 'R': 0}
         for h in placed[-40:] + here:                       # endless up-down of one thumb
             for x in h.hands:
@@ -1725,9 +1941,9 @@ def choose_dots(song, level, hits):
             ok = h.kind == 'single' and not h.opening and p and h.t - p.end() >= R['dotGap'] + 0.012 \
                 and ANGLE[p.state[x], s] == 180
             o = last.get(OTHER[x])
-            if ok and o and h.t - o.end() < R['eatGap'] + 0.01 and o.kind != 'double':
+            if ok and o and h.t - o.end() < max(R['eatGap'], EARLY[level] + 0.10) + 0.01 and o.kind != 'double':
                 so = o.state[OTHER[x]]                      # the other thumb's stroke may run into it
-                if UX[so] > 0.1 and SHAPES[o.shape()]['lx'][so] == 1 and SX[s] == 1:
+                if UX[so] > 0.1 and (SHAPES[o.shape()]['lx'][so] == 1 or SX[s] == 1):
                     ok = False
             if ok:
                 kind = song.kind[h.p // 16]
@@ -1810,11 +2026,11 @@ def cost_of(res):
         (row[0], 12, 22), (row[1],) + R['midRow'], (row[2], 18, 28), (st['outerPct'], 48, 60), (st['echo4Pct'], 55, 100),
         (st['diagonalPct'],) + R['diag'], (st['lrPct'],) + R['lr'], (st['doubleUpOutPct'], 10, 40),
         (st['twoSlotPct'],) + (R['twoSlot'] or (0, 100))))
-    return 100 * len(res['errors']) + 0.08 * miss + sum(
+    return 100 * len(res['errors']) + 0.12 * miss + sum(
         WARNING_COST.get(i['rule'], 1.0) for i in res['issues'] if i['sev'] == 'warning')
 
 
-def build_chart(song, level, rhythm, ranks, base_kinds, rounds=14):
+def build_chart(song, level, rhythm, ranks, base_kinds, rounds=18):
     """Returns (map, validation, {pulse: kind})."""
     tries = []
     for i in range(5):                                      # accents take hits away: aim again
@@ -1836,17 +2052,20 @@ def build_chart(song, level, rhythm, ranks, base_kinds, rounds=14):
         res = V.validate(m, song.a)
         return cost_of(res) + 0.2 * comp.dropped, m, res, {h.p: h.kind for h in placed}, tune
 
+    # expert on a slow or sparse song: fewer swings, so more of them are pairs for one thumb and long moves
+    lean = level == 'expert' and rhythm.wanted < 0.97 * V.RULES[level]['sps']
+    pairs, tune0 = (0.25, dict(TUNE0, two=-0.8)) if lean else (1.0, TUNE0)
     best = None
     for seed in range(3):                                   # three orders of the motifs, two attempts each
         plan = figure_plan(song, level, seed)
-        played = Hands(level, hits, plan).run()
+        played = Hands(level, hits, plan, pairs).run()
         mark_runs(played, level)
-        r = attempt(played, plan, TUNE0, seed)
-        for r in (r, attempt(played, plan, steer(TUNE0, r[2]['stats'], level, 0.45, TUNE0), seed)):
+        r = attempt(played, plan, tune0, seed)
+        for r in (r, attempt(played, plan, steer(tune0, r[2]['stats'], level, 0.45, TUNE0), seed)):
             if best is None or r[0] < best[0]:
                 best, setup = r, (played, plan, seed)
     played, plan, seed = setup
-    played = Hands(level, hits, plan).run()           # (the hits carry the hands of the last plan)
+    played = Hands(level, hits, plan, pairs).run()           # (the hits carry the hands of the last plan)
     mark_runs(played, level)
     step, rng = 0.45, seeded(song.id, level, 'steer')
     for i in range(rounds - 6):                             # steer the best one towards the shares
