@@ -8,35 +8,42 @@
 #               growing. Bar 11 = drums alone: toms on 0 3 6 9 12, a kick just before each; one beat of silence, drop
 #   bars 12-19  drop: long notes, E (12:06) D# (12:14) B (13:06) C# (13:14, held for two bars), then E F# D# B C#;
 #               bar 19 is a quick run, E G#, D#-C#, D#-C#-B
-#   bars 20-25  the tune in threes: E on 3 6 9 15 (20, 24), D# on 3 6 9 (21, 25), E E D# on 6 9 11 (22, 23), B-C# on 14 15
+#   bars 20-25  the tune in threes: E on 0 6 9 (20) and 3 6 9 (24), D# on 3 6 9 (21, 25), E E D# on 6 9 11 (22, 23), B-C# on 14 15
 #   bars 26-27  everything stops on three hits (0 3 6); the arpeggio swells; drums call from 27:12
-#   bars 28-39  hook, the same in every bar: G# E D# E-B on 2 5 8 10; each 4th bar (31 35 39) falls: A G# F# (E) D# . E
-#               on 2 5 8 11 14. Bars 34-37 are a copy of 30-33: same steps, the other way round. From 39:08 toms in threes
-#   bars 40-41  last drum hit on 40:00, then the low riff fades: E on 5, D# on 8
+#   bars 28-39  hook, the same in every bar: G# E D# E-B on 2 5 8 10; each 4th bar (31 35 39) falls: A G# F# E-D# . E
+#               on 2 5 8 10 14. Bars 34-37 are a copy of 30-33: same steps, the other way round. From 39:07 the drums
+#               hit almost every 16th
+#   bars 40-41  last drum hit on 40:00, then the arpeggio and the end of the low riff: E on 5, D# on 8 11, B on 14
 # The parts: verse 1 the thumbs share the riff, each answers the other; verse 2 left = riff, right = pulse; bars 12-19 left =
-# beat, right = tune; 20-25 swapped; from 28 they swap every 4 bars, and in the falling bars 31 and 35 the beat thumb rests,
-# because it is about to take the tune. Steps up: long notes, threes, hook. No thumb ever cuts the same way twice in a row:
-# the strokes out or in (O I) and the bars with an odd number of strokes turn a thumb round for the double that follows.
+# beat, right = tune; 20-25 swapped; from 28 they swap every 4 bars: in the falling bars 31 and 35 the beat thumb stops after
+# the kick on 8, so it is down and ready to go up when it takes the tune. Steps up: long notes, threes, hook; the hook comes
+# back mirrored, then on a lower path that follows its pitch (36-38), then the drum thumb doubles its speed (39).
+# Down+down only where a loop, a section or the quick run begins (4 8 12 16 19 20 26 28) and on the very last note.
+# No thumb ever cuts the same way twice in a row: the strokes out or in (O I) and the bars with an odd number of strokes
+# turn a thumb round for the double that follows.
 # Same sound, same cut: E of the drop = sweep up; D# down and in, B out, C# up and in; hook up, down, out, in.
+# Warnings kept: queue 10:13 = the drum fill before the silence, dense on purpose. New figure 12:06 = the long sweep belongs
+# where the lead comes in, there is no long note before. New figure 39:14 = the only roll of the song, on its only long fill.
+# Phone upright, 31:10 35:10 39:12 40:00: two 8ths in the same column, the lower arrow is clear for 0.36 s (0.46 s lying down).
 
 kick4  = 0 D00, 4 U01, 8 D00, 12 U01
 kick4a = 0 D01, 4 U01, 8 D00, 12 U01
 kick4s = 0 DI00, 4 UO01, 8 D10, 12 UO01
 kick4v = 0 DI00, 4 UO01, 8 D00, 12 UO01
-kick1  = 0 D00
 
 # intro: the arpeggio; high E and D# up, the low notes down
  1 | 2 U02, 12 D01         | 6 D00
  2 | 4 U02, 14 D01         | 2 U02, 10 DI01
- 3 | 4 U01, 7 D00, 13 U01  | 2 UO02, 6 DI01, 10 U02
-# verse 1: the riff goes from thumb to thumb and comes down the lanes; both thumbs on the first beat of each loop
+ 3 | 4 U01, 7 D00, 13 U01  | 2 UO02, 6 DI01, 10 U00
+# verse 1: the riff goes from thumb to thumb and comes down the lanes; both thumbs on the impact of bar 4. In the thin loops
+# (6, 10: no bass, hats growing) the pulse comes on every beat, one thumb after the other
 openA  = 0 D00, 8 U01, 13 D11
 answA  = 2 UO02, 8 DI01, 14 UO10
 openB  = 0 D00, 15 UO02
 answB  = 5 DI01, 11 UO11
  4 | openB                 | openA
  5 | answB                 | answA
- 6 | openA                 | openB
+ 6 | openA                 | 4 D00, 15 UO02
  7 | answA                 | answB
 # verse 2: left = the whole riff, right = the pulse
 riff1  = 0 D00, 13 UI01, 15 D11
@@ -44,7 +51,7 @@ riff2  = 2 U02, 5 D11, 8 U01, 11 D10, 14 U00
 pulse  = 0 D00, 8 U01
  8 | riff1                 | pulse
  9 | riff2                 | pulse
-10 | 0 D01, 15 UO02        | 0 D01, 8 U02, 13 DI01
+10 | 0 D01, 15 UO02        | 4 D01, 8 U02, 13 DI01
 # the drums alone: right = toms, left = the kick before each; both on the last one, then silence
 11 | 2 D00, 5 U01, 8 D00, 12 U01+ | 0 UO02, 3 D11, 6 U01, 9 D00, 12 U01+
 # drop 1: left = beat, right = the long notes; while C# is held it claps along with the snare
@@ -54,17 +61,18 @@ clap2  = 4 DO02, 12 UI01
 12 | kick4a                | 0 D01, voice
 13 | kick4s                | sigh
 14 | kick4                 | clap2
-15 | kick4s                | 4 DO02
-16 | kick4                 | 6 U00*3, 10 D01, 14 UO02
+15 | 0 DI00, 4 UO01, 8 D10, 12 U01 | clap2
+16 | kick4                 | 0 D01, 6 U00*3, 10 D01, 14 UO02
 17 | kick4s                | 6 DI01, 12 O00, 14 UI01*2
 18 | kick4                 | clap2
 19 | 0 D00, 4 U01, 9 D02*3, 14 U01 | 0 D01, 3 U02, 6 D11*2, 12 U01
-# drop 1, second half: right = beat, left = the threes; three and four meet on the snare of 12 (20, 24)
+# drop 1, second half: right = beat, left = the threes. Both down on the line where the parts swap; three and four
+# meet on the snare of step 12 (20, 24)
 mi     = 3 D02, 6 U01, 9 D02, 12 U01
 re     = 3 DO11, 6 UI01, 9 DO11, 14 U00*2
 turnA  = 6 DO11, 9 UI01, 11 DO02, 14 UI00*2
 turnB  = 6 D11, 9 U01, 11 D02, 14 U00*2
-20 | mi                    | kick4
+20 | 0 D02, 6 U01, 9 D02, 12 U01 | kick4
 21 | re                    | kick4v
 22 | turnA                 | kick4
 23 | turnB                 | kick4v
@@ -76,19 +84,21 @@ turnB  = 6 D11, 9 U01, 11 D02, 14 U00*2
 # drop 2: the hook over the full beat, both thumbs on 8; the parts swap every 4 bars
 hook   = 2 UO02, 5 DI11, 8 O01, 10 I02
 hook2  = 2 UO02, 5 DI11, 8 O01, 10 I02*2
-fall   = 2 U02, 5 DI11, 8 O01, 11 I00*2, 14 UO11
-28 | kick4a                | 0 D01, hook
+fall   = 2 U02, 5 DI11, 8 O01, 10 I00*2, 14 UO11
+low    = 2 UO02, 5 DI01, 8 O00, 10 I01
+low2   = 2 UO02, 5 DI01, 8 O00, 10 I01*2
+28 | kick4a                | 0 D01, 2 U02, 5 DI11, 8 O01, 10 I02
 29 | kick4                 | hook2
 30 | kick4v                | hook
-31 | kick1                 | fall
+31 | 0 D00, 4 U01, 8 D00   | fall
 32 | hook2                 | kick4a
 33 | hook                  | kick4v
 34 | hook2                 | kick4
-35 | fall                  | kick1
-36 | kick4a                | hook
-37 | kick4                 | hook2
-38 | kick4v                | hook
-39 | 0 D00, 4 U01, 8 D00, 14 UO11 | fall
-# the last drum hit, and the riff that fades
-40 | 0 D01, 12 U01         | 0 D01
-41 | 8 D01                 | 5 U02, 8 D01
+35 | fall                  | 0 D00, 4 U01, 8 D00
+36 | kick4a                | low
+37 | kick4                 | low2
+38 | 0 D00, 4 UO01, 8 D00, 12 UO01 | 0 DO01, 2 U02, 5 DI01, 8 O00, 10 I01
+39 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D00, 14 U01 | 2 U02, 5 DI11, 8 O01, 10 I02*2
+# the last drum hit opens; then the thumbs let go one note at a time, a silent beat, and both go down on the last B
+40 | 0 D00                 | 0 DO01, 9 U02
+41 | 5 U02, 14 D00         | 2 D01, 8 U01, 14 D00

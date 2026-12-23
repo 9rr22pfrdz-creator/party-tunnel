@@ -1,28 +1,33 @@
-# Moombahton, Difficile. Read from the separate tracks and checked on the spectrum of the audio, 16th by 16th.
+# Moombahton, Difficile. Read from the separate tracks and checked on the spectrum and the attacks of the audio, 16th by 16th.
 #   drums    kick 0 4 8 12, snare 3 6 11 14 = the dembow, the same from bar 6 to bar 51 (many odd bars add a light 9).
-#            Bars 34-37 have another beat: toms 0 3 6 . 10 11 12 14. Rolls 8 9 10 11 12 (14) in 21, 29, 37, 47; hits 12 13 14 in 17.
-#            No drums in 1-5, 13, 30-33, 38-39 and at the end of 25 and 51.
-#   tune     1-2    a siren: glide up on 4 and 12, down on 6 and 14 | 3 riser
+#            Bars 34-37 have another beat: low drum 0 10 (14), claps 3 4 6 8 12, the one on 8 the loudest of the bar.
+#            Rolls 8 9 10 11 12 (14) in 21, 29, 37, 47; hits 12 13 14 in 17. Percussion joins in 40-43.
+#            No drums in 1-5, 13, 30-33, 38-39, nor after step 8 of 25 and 51.
+#   tune     0-2    the synth alone already plays the dembow: C# C# F# E D# F on 0 3 6 8 11 14; a chord on 12 in bar 1 | 3 riser, 8ths
 #            4-5, 38-39  chopped voice alone, "ta ta TAA": the long note falls on every beat (4 8 12 0)
 #            6-9    the voice in pairs 2-3 6-7 10-11 14-15 | 10-12 pluck C#5 A4 F#4 G#4 on 2 6 10 14 | 13 chords in 8ths
 #            14-17  drop A: stab on 3, then glides up on 6 10 14; bars 15 and 17 stabs on 9 10 11 13
 #            18-21  drop B: stabs on 3 6 11 14, on the snares (again in 44-46)
 #            22-25  drop C: C# on 2 and 10, the higher D# on 6 and 14; 25 ends with stabs 9 10 11 12 14 without drums
-#            26-29  drop D: stabs 4 6 10, a growl from 14
+#            26-29  drop D: stabs 4 6 10, a growl from 14; the kick on 12 is the loudest hit of the second half
 #            30-33  break: G# G# A F# F# | G# D D C# B, twice | 34-37 arpeggio with a high E on 6
 #            40-43  the same G# on every off-beat, 2 6 10 14; 43 stabs 9 10 11, 13 14 15
-#            48-51  only drums and bass; the bass jumps an octave, 4 to 6 and 12 to 14 | 52 last kick
+#            48-51  drums and bass, the bass jumps an octave, 4 to 6 and 12 to 14; a voice calls on 6-7 and shouts in 51;
+#                   51 ends like 25, the same stabs 9 10 11 12 14 without drums | 52 last kick
 # One thumb dances the dembow: 0 kick down, 3 snare up, 8 kick down, 11 snare up. The other one plays the tune.
-# The beat is left in 6-9, 14-21, 40-43, 48-51 and right in 10-12, 22-29, 34-37, 44-47. Every part of a drop has its own
-# tune figure and starts with a double. The drum rolls are always the same fill, 8-9 and 11-12, then a beat of silence before that double.
-# Doubles: at the start of a part, and on the snares when the tune strikes with them (18, 20-21, 44-46).
+# The beat is left in 6-9, 14-21, 40-43, 48-51 and right in 10-13, 22-29, 34-37, 44-47. It changes where the drums do: only the
+# kicks, two a bar then all four, in 10-12; kick on 12 in drop D; every kick and snare of the 3-3-2 in 41 (percussion) and 45 (the top).
+# Every part of a drop has its own tune figure and starts with a double. The fills have one shape, 8-9 and 11-12, then a beat of
+# silence before the next part. Where the drums leave the stabs alone (25, 51): 8-9, both thumbs open on 12, silence, double.
+# Doubles: at the start of a part, and on the snares when tune or percussion strike with them (18, 20-21, 41, 44-46).
 
 # --- the beat
 dem    = 0 D00, 3 U01, 8 D00, 11 U01
 demo   = 0 D00, 3 UO01, 8 D00, 11 UO01
 demi   = 0 D00, 3 UO01, 8 D10, 11 U11
 demx   = 0 DI00, 3 UO01, 8 D10, 11 U11
-toms   = 0 D00, 3 U01, 10 D00, 14 U01
+demk   = 0 DI00, 3 UO01, 8 D00, 12 UO01
+toms   = 0 D00, 3 U01, 6 D11, 10 UO01
 # --- the tune
 pluck  = 2 D02, 6 UO01, 10 DI00, 14 U11
 snares = 3 UO01, 6 DI11, 11 UO01, 14 DI11
@@ -32,29 +37,29 @@ skank  = 2 I01, 6 O01, 10 I01, 14 O01
 octave = 4 DI00, 6 UO01, 12 DI00, 14 UO01
 roll   = 6 U01, 9 D11, 12 U02
 
-# intro: the siren goes up and down, then the riser
- 1 | 0 D01, 8 U01               | 4 U01, 12 D00
- 2 | 0 D01                      | 4 U01, 6 D02, 12 U01, 14 D02
- 3 | 0 U01, 8 D01, 12 U02       | 4 U01
-# the voice alone: right = the long note, left = the one that pushes it
- 4 | 0 D00, 3 U01               | 0 D01, 4 U02, 8 D01, 12 U02
+# intro: the synth riff shared by two thumbs, one hit every six steps, then the riff, then the riser on every beat
+ 1 | 0 D01, 12 U01              | 6 D01
+ 2 | 3 D01, 11 U02              | 0 U01, 6 D02, 14 U02
+ 3 | 0 D01, 8 U01               | 4 D01, 12 U02
+# the voice alone: right = the long note, left = the push before it, on 3 and 11
+ 4 | 3 D01, 11 U01              | 0 D01, 4 U02, 8 D01, 12 U02
  5 | 3 D01, 11 U01              | 0 D01, 4 U02, 8 D01, 12 U01*2
-# verse: the dembow comes in, two bars bare, then the voice adds its pairs
+# verse: the dembow comes in with two calls of the voice, then the whole call: 2-3, 6, 10-11, 14
  6 | dem                        | 0 D00, 6 U01, 14 D02
  7 | demo                       | 6 UO01, 14 DI11
- 8 | dem                        | 2 UO02, 6 DI11, 14 UO02
- 9 | demo                       | 6 DI11, 10 UO02
-# the drums go under water: the pluck leads (left), the beat rests on its second half (right)
-10 | pluck                      | 0 D00, 3 U01
-11 | pluck                      | 0 D00, 3 U01
-12 | 2 D02, 6 UO01, 10 DI00, 14 U01 | 0 D00, 3 U01
+ 8 | dem                        | 2 UO02, 6 DI11, 10 UO02, 14 DI11
+ 9 | demo                       | 2 UO02, 6 DI11, 10 UO02
+# the drums go under water: the pluck leads (left), falling with its notes; only the kicks are left (right), 2 a bar, then 4
+10 | pluck                      | 0 D00, 8 U01
+11 | pluck                      | 0 D00, 8 U01
+12 | 2 D02, 6 UO01, 10 DI00, 14 U01 | 0 D00, 4 U01, 8 D00, 12 U01
 # chords in 8ths, climbing; both thumbs up on 12, silence
 13 | 2 D00, 6 U01, 10 D01, 12 U02 | 0 D00, 4 U01, 8 D11, 12 U02
 # drop A: left = dembow, right = the glides (chains upwards)
 14 | demi                       | 0 D00, 6 U01*2, 10 D02, 14 UO11*2
 15 | demo                       | 2 D02, 6 U01*2, 9 D11, 13 UO11
 16 | demx                       | 2 D01, 6 U01*2, 10 D02, 14 UO11*2
-17 | 0 D00, 3 UO01, 8 D00, 12 UO01 | 2 D02, 6 U01*2, 9 D11, 14 UO11
+17 | 0 D00, 3 UO01, 8 D00, 12 UO01 | 2 D02, 6 U01*2, 10 D02, 13 U01
 # drop B: the stabs are the snares, so they become doubles: opening, then all the kicks, then one up one down
 18 | demo                       | 0 D00, snares
 19 | 0 D00, 4 U01, 8 D00, 14 U01 | 3 UO01, 6 DI11, 11 UO01
@@ -64,38 +69,39 @@ roll   = 6 U01, 9 D11, 12 U02
 22 | 0 D00, 6 UO02, 10 DI11, 14 UO02 | dem
 23 | rock                       | dem
 24 | 2 D01, 6 UO02, 10 D01, 14 U02 | dem
-25 | 2 DI11, 6 UO02, 9 DI11, 12 UO01 | 0 D00, 3 U01, 8 D00, 14 U01
-# drop D: two quick stabs, one more, the growl (chain downwards)
-26 | 0 DI00, growl              | demx
-27 | growl                      | demx
-28 | growl                      | demx
+25 | 2 DI11, 6 UO02, 9 DI11, 12 UO01 | 0 D00, 3 U01, 8 D00, 12 UO01
+# drop D: two quick stabs, one more, the growl (chain downwards); the beat goes long-long, then straight: 8 10 12 14
+26 | 0 DI00, growl              | demk
+27 | growl                      | demk
+28 | growl                      | demk
 29 | roll                       | dem
 # break: one tune for two thumbs; the second time the sides are swapped and the arrows turn inwards
 30 | 0 D00, 6 UO02, 10 DI01     | 0 D00, 3 UO02, 8 I02, 14 O01
 31 | 0 UO02, 6 DI11, 12 U00     | 3 DI11, 8 U00
 32 | 0 DO01, 3 UI02, 8 O02, 14 I01 | 0 DO01, 6 UI02, 10 DO01
 33 | 3 DO11, 8 UI00             | 0 UI02, 6 DO11, 12 UI01
-# the other beat: 0 3 6, then the toms 10 12 14; the high E is the only stroke on top
-34 | 0 D00, 6 UO02, 12 D00      | toms
-35 | 6 UO02, 12 D00             | toms
-36 | 6 UO02, 12 DI00            | 0 D00, 3 UO01, 10 D10, 14 U01
+# the other beat: right 0 3 6 10, left the claps 8 (the big one, on top) and 12; the bar breathes on 14
+34 | 0 D00, 8 UO02, 12 D00      | toms
+35 | 8 UO02, 12 D00             | toms
+36 | 8 UO02, 12 D00             | toms
 37 | roll                       | dem
 # the voice alone, thumbs swapped; both up on two cubes, silence
-38 | 0 D00, 4 U01, 8 D01, 12 U02 | 0 D00, 3 U01
+38 | 0 D00, 4 U01, 8 D01, 12 U02 | 3 D01, 11 U01
 39 | 0 D01, 4 U02, 8 D01, 12 U01+ | 3 D01, 12 U01+
-# last drop, part 1: one note on every off-beat = the right thumb goes side to side on it
+# last drop, part 1: one note on every off-beat = the right thumb goes side to side on it. The percussion joins: in 41 the left
+# plays every kick and snare, and the snares 6 and 14 open both thumbs; 43 goes straight, then the fill
 40 | demx                       | 0 DI00, 6 O01, 10 I01, 14 O01
-41 | demi                       | skank
+41 | 0 D00, 3 U01, 6 DO11, 8 U01, 11 D00, 14 UO01 | skank
 42 | demx                       | 2 I02, 6 O02, 10 I02, 14 O02
-43 | demo                       | 2 I01, 6 O01, 9 DI11, 13 UO02
+43 | 0 D00, 4 UO01, 8 D00, 11 UO01 | 2 I01, 6 O01, 9 DI11, 12 UO02
 # part 2, the top of the song: drop B with the thumbs swapped; in 45 the beat plays every kick and snare of the 3-3-2
 44 | 0 D00, snares              | demo
 45 | 3 U01, 6 D00, 11 U01       | 0 D00, 3 U01, 6 D00, 8 U01, 11 D00, 14 U01
 46 | 0 D00, snares              | demo
 47 | roll                       | dem
-# part 3: drums and bass alone, the bare dembow; right = the octave jumps of the bass, low down, high up
+# part 3: the bare dembow; right = the octave jumps of the bass, low down, high up. 51: the shout (chain), then the end of bar 25
 48 | dem                        | 0 D00, 6 UO01, 12 DI00, 14 UO01
 49 | dem                        | octave
-50 | dem                        | 4 DI00, 6 UO01, 14 DI00
-51 | dem                        | roll
+50 | dem                        | octave
+51 | 0 D00, 3 U01, 8 D00, 12 UO01 | 4 DI00, 6 U01*2, 9 DI11, 12 UO01
 52 | 0 D00                      | 0 D00
