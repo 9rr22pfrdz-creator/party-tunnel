@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Party Tunnel - audio analysis of the two songs.
+"""Party Tunnel - audio analysis of the songs.
 
 Usage (from the project root):
-    python3 tools/analyze.py [--scratch DIR] [--plots] [--only track1]
+    python3 tools/analyze.py [--scratch DIR] [--plots] [--only synthwave,nudisco]
 
-Writes analysis/track1.json, analysis/track2.json and analysis/REPORT.md.
+Writes analysis/<song>.json for every song of tools/song_edits.json, and analysis/REPORT.md.
+Songs are analysed in parallel processes.
 
 Pipeline (all times in seconds from the first DECODED sample, i.e. what
 AudioContext.decodeAudioData returns for the MP3):
@@ -32,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -44,9 +46,12 @@ import librosa
 ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "assets" / "audio"
 OUT_DIR = ROOT / "analysis"
-TRACKS = ["track1", "track2", "track3", "track4"]
-# Expected 16th-note period (s) where the coarse estimate picks the wrong octave.
-PULSE_HINT = {"track4": 60.0 / 143.6 / 4}
+# The catalogue of source songs. Their tempo is known, which avoids octave / dotted-note mistakes,
+# and generated songs start exactly on bar 1 beat 1, which settles the bar phase.
+EDITS = json.loads((ROOT / "tools" / "song_edits.json").read_text())["songs"]
+TRACKS = list(EDITS)
+PULSE_HINT = {k: 60.0 / v["bpm"] / 4 for k, v in EDITS.items()}
+STARTS_ON_DOWNBEAT = set(TRACKS)
 
 SR = 44100
 HOP = 128                     # 2.9 ms analysis hop for onset envelopes
@@ -763,8 +768,9 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
     if track in PULSE_HINT:
         # the autocorrelation locks onto the 8th on this song: search around the known 16th instead
         h = PULSE_HINT[track]
-        a0, a1 = int(0.92 * h * FPS), int(1.08 * h * FPS) + 1
-        P0 = (a0 + int(np.argmax(ac[a0:a1]))) / FPS
+        a0, a1 = int(0.97 * h * FPS), int(math.ceil(1.03 * h * FPS)) + 1
+        i = int(np.argmax(ac[a0:a1]))
+        P0 = (a0 + i) / FPS if 0 < i < a1 - a0 - 1 else h   # no peak inside the range: trust the hint
     G, cal, latency = build_grid_and_calibrate(f, raw, ms, me, P0)
     g, K = G["g"], G["k"]
     log(f"pulse P0 {P0 * 1000:.1f} ms; grid fit sigma {G['sigma'] * 1000:.2f} ms; attack shift "
@@ -783,6 +789,11 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
         f"-> piecewise (spline) grid; its max 4 s window drift {model_drift:.1f} ms")
     # bar phase
     d, bev = estimate_bar_phase(f, G, cal)
+    if track in STARTS_ON_DOWNBEAT:
+        k0 = int(np.argmin(np.abs(g)))
+        if abs(g[k0]) < 0.06:
+            bev["estimated"] = d
+            d = int(K[k0]) % 16
     log(f"bar phase: pulse {d} (mod 16), margin {bev['margin']:.2f}; evidence {bev}")
     in_music = (g >= ms - 0.05) & (g <= me)
     pulses = g[in_music]
@@ -1059,12 +1070,10 @@ def write_report(results: dict, path: Path):
              "All times are seconds from the first decoded sample.\n")
     L.append("## Method\n")
     L.append(
-        "- **Decoding**: `ffmpeg -i trackN.mp3 -c:a pcm_f32le` (44.1 kHz stereo float). Both MP3s were written by "
-        "ffmpeg/LAME (ReplayKit screen recordings re-encoded, 128 kb/s) and carry a LAME/Info header declaring "
-        "the 1105-sample (25.06 ms) encoder delay (ffprobe `start_time` 0.025057). ffmpeg drops it, as Chrome and "
-        "Firefox `decodeAudioData` do; Safari/WebKit also honours the gapless header on current iOS. If a "
-        "decoder kept the padding, everything would be 25 ms late, well inside the hit windows and coverable "
-        "with the audio offset setting.")
+        "- **Decoding**: `ffmpeg -i <song>.mp3 -c:a pcm_f32le` (44.1 kHz stereo float). The MP3s are encoded by "
+        "`tools/extend_songs.py` (LAME, 192 kb/s) and carry a LAME/Info header with the encoder delay; ffmpeg "
+        "drops it, as browsers' `decodeAudioData` do. A decoder that kept it would be ~25 ms late, inside the "
+        "hit windows and coverable with the audio offset setting.")
     L.append(
         "- **Onsets**: SuperFlux-style spectral flux (log magnitude, 2048-pt STFT, 2.9 ms hop, 3-bin max "
         "filter, lag 2) per band: low 25-150 Hz, mid 150-2000 Hz, high 2-16 kHz, full. Adaptive peak picking. "
@@ -1075,8 +1084,9 @@ def write_report(results: dict, path: Path):
         "^0.75, clipped to 0..1. Each onset also carries `p` = index into `grid.pulses` of the 16th it sits on "
         "(within 30 ms) or -1 when off-grid.")
     L.append(
-        "- **Tempo / grid**: neither song is constant tempo, so a single `t0 + k*period` grid is wrong by "
-        "hundreds of ms after a minute (see constant-fit drift below). Instead: local pulse period tracked "
+        "- **Tempo / grid**: generated songs drift, so a single `t0 + k*period` grid can be tens of ms wrong "
+        "(see constant-fit drift below). Instead: local pulse period tracked around the known tempo "
+        "(`bpm` in tools/song_edits.json) "
         "with a windowed comb (Fourier) fit over strong onsets, phase-locked iteratively, then a robust "
         "(Huber-IRLS) penalised cubic smoothing spline t = g(k) over the 16th-note index (the curvature "
         "penalty limits how fast the tempo may change; lambda 1e3, chosen by comparing fit residuals and "
@@ -1084,12 +1094,8 @@ def write_report(results: dict, path: Path):
         "windows (must stay < 15 ms), and the grid was tested for phase jumps (none) and for odd bars "
         "(local 3-bar pattern matched against the song's mean 16-step pattern: the bar phase never moves).")
     L.append(
-        "- **Octave / meter**: pulse-synchronous autocorrelation of the per-16th onset strengths peaks at "
-        "16, 32, 48, 64 pulses and is low/negative at 12 and 24 in every band, so the 16-pulse cycle is the "
-        "bar and the beat is 4 pulses. The kick/bass pattern is syncopated in dotted 8ths, which is why "
-        "plain `librosa.beat.beat_track` reports ~126 BPM (4/3 of the real tempo) and the tempogram shows "
-        "188/126/94/63 BPM peaks. Downbeat = the 16th phase maximising harmonic-change novelty (chroma), "
-        "sharp low/full-band entrances (drops), a kick on the one and snare/clap on beats 2 and 4.")
+        "- **Meter**: 4/4, 16 pulses per bar. The songs start on bar 1 beat 1 at t = 0, so the downbeat phase is "
+        "taken from there; the estimate from harmony, bass entrances and backbeat is logged as a cross-check.")
     L.append(
         "- **Sections**: per-bar descriptors (bass presence, low/mid/high levels, onset density, risers) -> "
         "optimal partition by dynamic programming (within-segment scatter + per-segment penalty, cheaper on "
@@ -1125,9 +1131,9 @@ def write_report(results: dict, path: Path):
                  f"high {gc['high']['strongPct']} %, low {gc['low']['strongPct']} %); fit sigma "
                  f"{r['grid']['fitSigmaMs']} ms; bar phase margin {r['grid']['barPhase']['margin']}")
         xc = tp["crossCheck"]
-        L.append(f"- cross-checks: librosa beat_track {xc.get('librosaBeatTrackBpm')} BPM (= 4/3 x tempo, "
-                 f"dotted-8th lock), tempogram peaks {xc.get('tempogramPeaksBpm')}, onset-ACF first peak "
-                 f"{xc.get('onsetAutocorrFirstPeakS')} s (= one 16th); librosa beat tracker seeded at our tempo: "
+        L.append(f"- cross-checks: librosa beat_track {xc.get('librosaBeatTrackBpm')} BPM, "
+                 f"tempogram peaks {xc.get('tempogramPeaksBpm')}, onset-ACF first peak "
+                 f"{xc.get('onsetAutocorrFirstPeakS')} s; librosa beat tracker seeded at our tempo: "
                  f"{xc.get('seededBeatTrackOnOurPulsesPct')} % of its beats on our 16th grid, "
                  f"{xc.get('seededBeatTrackOnOurBeatsPct')} % on our beats")
         L.append(f"- onsets: low {len(r['onsets']['low'])}, mid {len(r['onsets']['mid'])}, high "
@@ -1143,7 +1149,7 @@ def write_report(results: dict, path: Path):
         L.append("Biggest bursts: " + ", ".join(f"{b['t0']:.2f}-{b['t1']:.2f} {b['band']} x{b['count']} "
                                                f"({b['grid']})" for b in big) + "\n")
     L.append("## Caveats\n")
-    L.append("- The songs speed up slowly (see per-track ranges). Never assume a fixed period: use "
+    L.append("- Never assume a fixed period: use "
              "`grid.pulses` / `beats` / `downbeats` from the JSON for all quantisation. `tempo.bpm` is a "
              "display average.")
     L.append("- The low band (< 150 Hz) is dominated by sustained, modulated bass; many weak low onsets are "
@@ -1152,12 +1158,8 @@ def write_report(results: dict, path: Path):
              "`free` are usually wobble.")
     L.append("- Section labels are heuristic (the masters are heavily limited, so loudness barely changes; "
              "bass presence and density carry most of the structure). Drops are the reliable part.")
-    L.append("- The sources are iPhone screen recordings (ReplayKit) re-encoded to 128 kb/s MP3. The grid shows "
-             "no phase jumps, so there are no audible dropouts; any UI sound would only show up as an "
-             "off-grid onset.")
     L.append("- Low-band onsets: the strength is a good reliability cue (s >= 0.4 -> 76-89 % on the 16th grid, "
              "s >= 0.6 -> 90-96 %).")
-    L.append("- For songs.json, display BPM 94 for both songs (true means in `tempo.bpm`).")
     L.append("- Times assume the decoder drops the 25 ms MP3 encoder delay (see Decoding).\n")
     L.append("## Run log\n")
     L.append("```")
@@ -1178,21 +1180,26 @@ def main():
     ap.add_argument("--scratch", default=os.environ.get("PT_SCRATCH",
                                                         os.path.join(tempfile.gettempdir(), "party-tunnel-analysis")))
     ap.add_argument("--plots", action="store_true", help="write <scratch>/<track>_analysis.png (needs matplotlib)")
-    ap.add_argument("--only", choices=TRACKS)
+    ap.add_argument("--only", help="comma-separated song ids")
     a = ap.parse_args()
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg not found on PATH")
     scratch = Path(a.scratch)
     scratch.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    tracks = a.only.split(",") if a.only else TRACKS
+    bad = [t for t in tracks if t not in TRACKS]
+    if bad:
+        sys.exit(f"unknown song: {', '.join(bad)}")
     results = {}
-    tracks = [a.only] if a.only else TRACKS
-    for tr in tracks:
-        res = analyze_track(tr, scratch, a.plots)
-        out = OUT_DIR / f"{tr}.json"
-        out.write_text(json.dumps(res, separators=(",", ":")))
-        log(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
-        results[tr] = res
+    with ProcessPoolExecutor(max_workers=max(1, min(len(tracks), (os.cpu_count() or 2)))) as ex:
+        jobs = {tr: ex.submit(analyze_track, tr, scratch, a.plots) for tr in tracks}
+        for tr, job in jobs.items():
+            res = job.result()
+            out = OUT_DIR / f"{tr}.json"
+            out.write_text(json.dumps(res, separators=(",", ":")))
+            log(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+            results[tr] = res
     if not a.only:
         write_report(results, OUT_DIR / "REPORT.md")
         log("wrote analysis/REPORT.md")

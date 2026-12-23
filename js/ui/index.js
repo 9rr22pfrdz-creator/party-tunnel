@@ -26,11 +26,12 @@ function installGuards() {
   document.addEventListener('gesturestart', prevent, { passive: false });
   document.addEventListener('gesturechange', prevent, { passive: false });
   document.addEventListener('dblclick', prevent, { passive: false });
-  // Rubber-band / scroll: nothing in the game scrolls (opt-out with [data-scroll]).
+  // Rubber-band / scroll: nothing scrolls except [data-scroll] boxes that have something to scroll.
   document.addEventListener('touchmove', (e) => {
     if (e.touches && e.touches.length > 1) { prevent(e); return; }
     const t = e.target;
-    if (!(t instanceof Element) || !t.closest('[data-scroll]')) prevent(e);
+    const box = t instanceof Element ? t.closest('[data-scroll]') : null;
+    if (!box || box.scrollHeight <= box.clientHeight + 1) prevent(e);
   }, { passive: false });
   // Long-press callout / context menu, text selection.
   document.addEventListener('contextmenu', prevent);
@@ -45,7 +46,8 @@ function installGuards() {
 /**
  * @param {HTMLElement} root     usually #ui
  * @param {object} handlers      onTitleTap, onSelectSong, onSelectDifficulty, onPlay, onPause, onResume,
- *                               onRestart, onMenu, onSettings, onTutorialDone (all optional)
+ *                               onRestart, onMenu, onSettings, onTutorialDone (all optional);
+ *                               LEGACY-SHELF: onShelf(open) → answer with showSelect() of that list
  */
 export function createUI(root, handlers = {}) {
   installGuards();
@@ -70,6 +72,7 @@ export function createUI(root, handlers = {}) {
     onSelectDifficulty: (id) => call('onSelectDifficulty', id),
     onPlay: (songId, diffId) => call('onPlay', songId, diffId),
     onOpenSettings: () => ui.showSettings(settings),
+    onShelf: (open) => call('onShelf', open),            // LEGACY-SHELF
   });
   const settingsView = createSettings({
     onChange: (patch) => {
@@ -136,8 +139,9 @@ export function createUI(root, handlers = {}) {
 
   // ---- keyboard (desktop testing convenience) -------------------------------------
   document.addEventListener('keydown', (e) => {
-    if (e.repeat) return;
     const k = e.key;
+    if (screen === 'select' && !settingsOpen && k.startsWith('Arrow')) { select.arrow(k); e.preventDefault(); return; }
+    if (e.repeat) return;
     if (settingsOpen) { if (k === 'Escape') { closeSettings(); e.preventDefault(); } return; }
     if (screen === 'title' && (k === 'Enter' || k === ' ')) { title.hit.click(); e.preventDefault(); }
     else if (screen === 'game' && !pauseOpen && (k === 'Escape' || k === 'p' || k === 'P')) { hud.pauseBtn.click(); e.preventDefault(); }
@@ -158,11 +162,11 @@ export function createUI(root, handlers = {}) {
       go('title');
     },
 
-    /** { songs, selectedSongId, selectedDiff, best, settings } — repeat calls update in place. */
+    /** { songs, selectedSongId, selectedDiff, best, settings, shelf (LEGACY-SHELF) } — repeat calls update in place. */
     showSelect(data = {}) {
       if (data.settings) settings = { ...settings, ...data.settings };
       const entering = screen !== 'select';
-      select.set(data);
+      select.set(data, entering);
       if (entering) select.setPreparing(false);
       go('select');
     },

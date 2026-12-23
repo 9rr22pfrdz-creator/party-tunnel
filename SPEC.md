@@ -17,7 +17,31 @@ any thumb may cut any note, generosity first). Dot notes (no arrow) accept any d
 come in **chains**: 2–4 notes very close together (in time and space) laid out along the arrow
 direction, cut with ONE swipe. Notes change color late in their approach — slowly at first, then
 fast — so the color change itself tells the player "cut now". Combo, multiplier (×1/×2/×4/×8),
-accuracy %, energy bar, final rank. Two songs × two difficulties (Facile, Difficile).
+accuracy %, energy bar, final rank. Six songs (more will follow, up to ~25) × four difficulties
+(Facile, Medio, Difficile, Esperto; ids `easy`, `normal`, `hard`, `expert`).
+
+**v1.1 addendum (overrides anything below that disagrees)**
+- Song ids: `synthwave moombahton nudisco phonk1 phonk2 dubstep` (the only songs of `songs.json`).
+- **"Vecchie" shelf (TEMPORARY, wanted by the client, keep it working)**: the four old test songs `track1`…`track4`
+  live in `legacy/` (`legacy/catalog.json`, same format as `songs.json`, plus `legacy/audio`, `legacy/maps`) and are
+  reached from a small icon button on the song screen. They have only `easy` and `hard`, and their charts stay exactly
+  as they are: `tools/*`, `docs/MAPPING.md` and `tests/playable.mjs` do not apply to them. All code for the shelf is
+  marked `LEGACY-SHELF`; how to remove it one day is in `docs/TODO.md`.
+- `js/config.js`: `DIFFICULTY` has four entries, each with `colorShift`; `DIFFICULTY_ORDER` gives their order;
+  `colorShiftMix(timeUntilHit, start)` takes the start from the difficulty. FrameState gains
+  `colorShift` (s) next to `leadTime`; the renderer passes it to `colorShiftMix`.
+- `songs.json`: songs gain `genre` (string); each difficulty gains `level` (integer 1–10, how hard the
+  chart really is, comparable between songs). Difficulties are listed in `DIFFICULTY_ORDER`.
+- Swings, not notes, measure density: a chain or a stack is ONE swing. Average swings/s targets
+  (±15 %, sparse songs may go lower): easy 1.4, normal 2.0, hard 2.7, expert 3.7. Shortest rest of one
+  thumb: easy 0.55 s, normal 0.38 s, hard 0.27 s, expert 0.18 s.
+- Songs are lengthened by `tools/extend_songs.py` from the downloaded WAVs (not in the repo).
+- **Charts follow `docs/MAPPING.md`** (house rules, distilled from public mapping guides and from measurements of
+  this engine). It replaces the older chart rules below: chains have 2-3 links, straight, inside one half; no note
+  ever sits in the other thumb's half; no arrow may be hidden behind the note before it.
+- One swing = one mistake: the first lost note of a chain/stack costs full energy and one multiplier level,
+  each other note of the same swing 20 % of the energy and nothing else (`REPEAT_ERROR_COST`).
+- Left and right must stay distinguishable at the very moment of the cut, also for colour-blind players.
 
 ## UX rules from the client (non-negotiable)
 - Perspective similar to Beat Saber: camera at "head height" looking down a corridor; notes visible
@@ -60,18 +84,18 @@ Audio files: never modify or re-encode them. Times in maps refer to the decoded 
 ### `songs.json` (catalog)
 ```json
 { "version": 1, "songs": [ {
-  "id": "track1", "title": "Acid Bloom", "artist": "", "audio": "assets/audio/track1.mp3",
+  "id": "synthwave", "title": "Neon Horizon", "genre": "Synthwave", "artist": "", "audio": "assets/audio/synthwave.mp3",
   "bpm": 126.0, "duration": 179.1, "musicEnd": 178.4,
   "preview": { "start": 60.0, "duration": 12 },
   "theme": { "hueA": 300, "hueB": 185 },
-  "difficulties": [ { "id": "easy", "label": "Facile", "map": "maps/track1.easy.json", "noteCount": 230 },
-                    { "id": "hard", "label": "Difficile", "map": "maps/track1.hard.json", "noteCount": 610 } ] } ] }
+  "difficulties": [ { "id": "easy", "label": "Facile", "map": "maps/synthwave.easy.json", "noteCount": 140, "level": 2 },
+                    { "id": "hard", "label": "Difficile", "map": "maps/synthwave.hard.json", "noteCount": 290, "level": 6 } ] } ] }
 ```
 
 ### Map file `maps/<song>.<diff>.json`
 ```json
 {
-  "version": 1, "song": "track1", "difficulty": "easy",
+  "version": 1, "song": "synthwave", "difficulty": "easy",
   "bpm": 126.0, "leadTime": 2.0, "duration": 179.1, "musicEnd": 178.4,
   "beats": [0.512, 0.988, ...],            // every beat (s), for visuals
   "downbeats": [0.512, 2.416, ...],        // bar starts
@@ -148,7 +172,7 @@ export function createUI(root, handlers) // returns ui
 ui.showLoading(progress)                 // 0..1
 ui.showTitle()
 ui.showSelect({ songs, selectedSongId, selectedDiff, best, settings })
-//   best: { 'track1:easy': { score, accuracy, rank, fullCombo } , ... }
+//   best: { 'synthwave:easy': { score, accuracy, rank, fullCombo } , ... }
 ui.setPreparing(bool)                    // song audio is decoding: spinner on the play button
 ui.showGame({ song, diffId, showTutorial })
 ui.updateHUD({ score, combo, multiplier, multProgress, accuracy, energy, progress }) // every frame; diff before touching the DOM

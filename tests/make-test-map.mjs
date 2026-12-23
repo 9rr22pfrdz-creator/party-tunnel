@@ -1,12 +1,13 @@
-// Generates dev/test-map.json: a hand-made ~40 s chart at 120 BPM that covers all
+// Generates dev/test-map.json: a hand-made ~47 s chart at 120 BPM that covers all
 // 9 directions for both hands, dots, doubles, stacks, chains in all 8
-// orientations (incl. mirrored double chains) and a fast alternating stream.
+// orientations (incl. mirrored double chains), a fast alternating stream and
+// 5-link chains. It is playable on every difficulty (?map=dev/test-map.json&diff=…).
 //   node tests/make-test-map.mjs
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const BPM = 120, BEAT = 60 / BPM, DURATION = 42, MUSIC_END = 41.5;
+const BPM = 120, BEAT = 60 / BPM, DURATION = 48, MUSIC_END = 47.5;
 const notes = [];
 let chainId = 0;
 const r3 = (t) => Math.round(t * 1000) / 1000;
@@ -75,6 +76,18 @@ for (let i = 0; i < 22; i++) {
   const lane = hand === 'L' ? (k % 3 === 2 ? 0 : 1) : (k % 3 === 2 ? 3 : 2);
   add(t + i * BEAT / 2, lane, dir === 'U' ? 0 : 1, hand, dir);
 }
+// F: 41–46 s — 5-link chains. The grid is 4 × 3, so five links never fit in a straight line: the
+// rest piles up in the last slot, or the path drifts to the next lane within one slanted swipe.
+const path = (t0, hand, dir, slots, gap = 0.045) => {
+  const id = chainId++;
+  slots.forEach(([l, r], i) => add(t0 + i * gap, l, r, hand, dir, { id, index: i, count: slots.length }));
+};
+path(41, 'L', 'D', [[0, 2], [0, 1], [0, 0], [0, 0], [0, 0]]);
+path(42, 'R', 'U', [[3, 0], [3, 1], [3, 2], [3, 2], [3, 2]]);
+path(43, 'R', 'L', [[3, 1], [2, 1], [1, 1], [0, 1], [0, 1]]);
+path(44, 'L', 'DR', [[0, 2], [0, 1], [1, 1], [1, 0], [1, 0]]);
+path(45, 'L', 'D', [[0, 2], [0, 1], [0, 0], [0, 0], [0, 0]]);
+path(45, 'R', 'D', [[3, 2], [3, 1], [3, 0], [3, 0], [3, 0]]);
 
 notes.sort((a, b) => a.t - b.t || a.lane - b.lane || a.row - b.row);
 notes.forEach((n, i) => { n.id = i; });
@@ -91,7 +104,8 @@ const map = {
     { t0: 8, t1: 16, energy: 0.55, kind: 'build' },
     { t0: 16, t1: 32, energy: 0.9, kind: 'drop' },
     { t0: 32, t1: 36, energy: 0.35, kind: 'break' },
-    { t0: 36, t1: DURATION, energy: 0.45, kind: 'outro' },
+    { t0: 36, t1: 41, energy: 0.45, kind: 'verse' },
+    { t0: 41, t1: DURATION, energy: 0.6, kind: 'outro' },
   ],
   events: [{ t: 8, type: 'build' }, { t: 16, type: 'drop' }, { t: 32, type: 'break' }],
   notes: out,

@@ -5,10 +5,12 @@
 //
 //   const store = createStorage();
 //   store.getSettings() / store.saveSettings(settings)
-//   store.getBest() -> { 'track1:easy': { score, accuracy, rank, fullCombo, maxCombo, date } }
+//   store.getBest() -> { 'synthwave:easy': { score, accuracy, rank, fullCombo, maxCombo, date } }
+//   store.pruneBest(songIds, diffIds)   // forget results of songs that are no longer in the catalog
 //   store.recordResult(songId, diffId, results) -> { newRecord, best }
 //   store.isTutorialSeen() / store.setTutorialSeen()
 //   store.getLast() -> { songId, diffId } | null ; store.setLast(songId, diffId)
+//     LEGACY-SHELF: + main: { songId, diffId }, the main list's selection, when the song is an old one
 
 import { STORAGE_KEY, DEFAULT_SETTINGS } from './config.js';
 
@@ -73,6 +75,8 @@ export function createStorage(key = STORAGE_KEY) {
           data.tutorialSeen = !!parsed.tutorialSeen;
           if (parsed.last && typeof parsed.last === 'object' && typeof parsed.last.songId === 'string') {
             data.last = { songId: parsed.last.songId, diffId: typeof parsed.last.diffId === 'string' ? parsed.last.diffId : 'easy' };
+            const m = parsed.last.main;                 // LEGACY-SHELF
+            if (m && typeof m === 'object') data.last.main = { songId: String(m.songId), diffId: String(m.diffId) };
           }
         }
       }
@@ -129,11 +133,33 @@ export function createStorage(key = STORAGE_KEY) {
       return { newRecord, best: { ...data.best[k] } };
     },
 
+    /**
+     * Drop results that can never be shown again: songs (or difficulty ids) that no longer exist.
+     * Settings, tutorial flag and last selection are untouched. Call it once the catalog is known;
+     * an empty list is ignored (a failed download must not wipe the records).
+     * @returns {number} how many results were removed
+     */
+    pruneBest(songIds, diffIds) {
+      if (!Array.isArray(songIds) || !songIds.length || !Array.isArray(diffIds) || !diffIds.length) return 0;
+      let removed = 0;
+      for (const k of Object.keys(data.best)) {
+        const [songId, diffId] = k.split(':');
+        if (songIds.includes(songId) && diffIds.includes(diffId)) continue;
+        delete data.best[k];
+        removed++;
+      }
+      if (removed) persist();
+      return removed;
+    },
+
     isTutorialSeen() { return !!data.tutorialSeen; },
     setTutorialSeen(v = true) { data.tutorialSeen = !!v; persist(); },
 
     getLast() { return data.last ? { ...data.last } : null; },
-    setLast(songId, diffId) { data.last = { songId, diffId }; persist(); },
+    setLast(songId, diffId, main = null) {              // LEGACY-SHELF: main
+      data.last = main ? { songId, diffId, main } : { songId, diffId };
+      persist();
+    },
 
     /** Wipe everything (debug). */
     reset() { data = emptyData(); persist(); },

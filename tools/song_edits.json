@@ -1,0 +1,58 @@
+{
+  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool).",
+  "songs": {
+    "nudisco": {
+      "file": "nu-disco__french_house__120_bpm.wav",
+      "sha256": "4f2d1bb3faadf58143c20d1796e7d09b32ea09788932f32d589e8a0f31267a43",
+      "bpm": 123.05,
+      "jump": {
+        "from": 20,
+        "to": 12
+      }
+    },
+    "phonk1": {
+      "file": "drift_phonk__130_bpm.wav",
+      "sha256": "32ec68d278c65eb155d99454ae50d2956d4564ccb42c1721c212dc9967ab2db6",
+      "bpm": 130.32,
+      "jump": {
+        "from": 28,
+        "to": 12,
+        "pulse": 4,
+        "nudgeMs": -2.8
+      }
+    },
+    "phonk2": {
+      "file": "drift_phonk__130_bpm_2.wav",
+      "sha256": "1451c1b925abb2a7e79ad61b718f0e81ef7147d89860961394522ba31680adb3",
+      "bpm": 130.39,
+      "jump": {
+        "from": 33,
+        "to": 21
+      }
+    },
+    "dubstep": {
+      "file": "melodic_dubstep__140_bpm_half-time.wav",
+      "sha256": "ff15db7d27366d2a200fa9aabb7b65487050950422157e86f905b9370c1194f0",
+      "bpm": 140.8,
+      "jump": {
+        "from": 33,
+        "to": 21
+      }
+    },
+    "synthwave": {
+      "file": "synthwave__outrun__108_bpm.wav",
+      "sha256": "dcf1f57603821f334a0eb340cad75b19eb5bcf95e67e97719c41006dff03eb3b",
+      "bpm": 110.28,
+      "jump": {
+        "from": 34,
+        "to": 30
+      }
+    },
+    "moombahton": {
+      "file": "moombahton__105_bpm___Extended.wav",
+      "sha256": "4587c0360c5f56f49f29c9b1ad289f0c5b4083d55e82eba47f24e305d4ea5952",
+      "bpm": 103.6,
+      "jump": null
+    }
+  }
+}

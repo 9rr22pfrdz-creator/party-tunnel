@@ -51,6 +51,8 @@
   <nav id="devnav"></nav>
   <script type="module">
     import { createUI } from '../js/ui/index.js';
+    import { LEGACY_CATALOG } from '../js/config.js';                      // LEGACY-SHELF
+    import { createShelf, legacySongs } from '../js/game/shelf.js';        // LEGACY-SHELF
 
     const params = new URLSearchParams(location.search);
     if (params.has('shot')) document.body.classList.add('shot');
@@ -73,24 +75,55 @@
       tunnel.appendChild(s);
     }
 
-    const songs = [
-      { id: 'track1', title: 'Acid Bloom', bpm: 126, duration: 179.1, theme: { hueA: 300, hueB: 185 },
-        difficulties: [{ id: 'easy', label: 'Facile' }, { id: 'hard', label: 'Difficile' }] },
-      { id: 'track2', title: 'Neon Vortex', bpm: 128, duration: 179.6, theme: { hueA: 25, hueB: 265 },
-        difficulties: [{ id: 'easy', label: 'Facile' }, { id: 'hard', label: 'Difficile' }] },
-    ];
+    // The real catalog. ?n=25 → padded with invented songs (long titles too), ?n=2 → cut;
+    // ?levels=real keeps songs.json levels even while they are placeholders (all equal).
+    const catalog = (await (await fetch('../songs.json')).json()).songs;
+    const EXTRA = [
+      ['Acid Bloom', 'Psytrance', 142, 118], ['Hyperlane', 'Eurobeat', 155, 97], ['Velvet Static', 'Deep house', 122, 104],
+      ['Kaleidoscope Heart', 'Future bass', 150, 91], ['Lost In The Neon Rain Tonight', 'Synthpop', 116, 133], ['OK', 'UK garage', 132, 88],
+      ['Mercurio', 'Techno', 128, 141], ['Laser Tag Champion', 'Big room', 128, 90], ['Sugar Glitch', 'Hyperpop', 170, 84],
+      ['Notte Elettrica', 'Italo disco', 120, 126], ['Supermassive', 'Drum and bass', 174, 95], ['Pixel Carnival', 'Chiptune', 140, 79],
+      ['Obsidian', 'Hardstyle', 150, 102], ['Cobalt Tide', 'Progressive house', 126, 149], ['Paper Tigers', 'Breakbeat', 135, 93],
+      ['Zero Gravity Disco', 'Funk', 112, 87], ['Afterglow', 'Trance', 138, 137], ['Ultraviolet', 'Electro swing', 125, 99],
+      ['Sunset Overdrive', 'Reggaeton', 95, 108],
+    ].map(([title, genre, bpm, duration], i) => ({
+      id: 'x' + i, title, genre, bpm, duration, theme: { hueA: (i * 67 + 20) % 360, hueB: (i * 67 + 170) % 360 },
+      difficulties: catalog[0].difficulties.map((d) => ({ ...d })),
+    }));
+    const count = Number(params.get('n')) || catalog.length;
+    const songs = [...catalog, ...EXTRA].slice(0, count);
+    const allLevels = songs.flatMap((s) => s.difficulties.map((d) => d.level));
+    if (params.get('levels') !== 'real' && (count > catalog.length || allLevels.every((l) => l === allLevels[0]))) {
+      songs.forEach((s, i) => s.difficulties.forEach((d, j) => { d.level = Math.min(10, 1 + j * 2 + ((i * 5 + j) % 4)); }));
+    }
     const best = {
-      'track1:easy': { score: 184520, accuracy: 91.4, rank: 'S', fullCombo: true },
-      'track1:hard': { score: 402315, accuracy: 79.2, rank: 'A', fullCombo: false },
+      'synthwave:easy': { score: 184520, accuracy: 91.4, rank: 'S', fullCombo: true },
+      'synthwave:hard': { score: 402315, accuracy: 79.2, rank: 'A', fullCombo: false },
+      'nudisco:easy': { score: 151200, accuracy: 95.1, rank: 'SS', fullCombo: true },
+      'nudisco:expert': { score: 1284315, accuracy: 66.0, rank: 'B', fullCombo: false },
+      'phonk2:hard': { score: 90315, accuracy: 55.0, rank: 'C', fullCombo: false },
+      'dubstep:easy': { score: 20315, accuracy: 41.0, rank: 'D', fullCombo: false },
+      'x4:easy': { score: 120315, accuracy: 81.0, rank: 'A', fullCombo: false },
+      'track1:hard': { score: 512480, accuracy: 88.0, rank: 'S', fullCombo: false },   // LEGACY-SHELF
     };
     let settings = { audioOffsetMs: -40, quality: 'auto', noFail: false, volume: 0.85 };
-    let sel = { songId: 'track1', diff: 'easy' };
+    let sel = { songId: params.get('song') || songs[0].id, diff: params.get('diff') || 'easy' };
     const log = (...a) => console.log('[demo]', ...a);
+
+    // LEGACY-SHELF: the button next to the gear and the list behind it (#shelf opens it; ?legacy=0 = no button)
+    const oldSongs = !LEGACY_CATALOG || params.get('legacy') === '0' ? []
+      : legacySongs(await fetch('../' + LEGACY_CATALOG).then((r) => r.json()).catch(() => null), songs);
+    const shelf = createShelf(songs, oldSongs);
+    function showShelf(open) {
+      if (shelf) { const s = shelf.show(open, { songId: sel.songId, diffId: sel.diff }); sel = { songId: s.songId, diff: s.diffId }; }
+    }
+    const showSelect = () => ui.showSelect({ songs: shelf ? shelf.songs : songs, shelf: shelf && { open: shelf.open }, selectedSongId: sel.songId, selectedDiff: sel.diff, best, settings });
 
     const ui = createUI(document.getElementById('ui'), {
       onTitleTap: () => { log('title tap'); go('select'); },
       onSelectSong: (id) => { sel.songId = id; log('song', id); },
       onSelectDifficulty: (d) => { sel.diff = d; log('diff', d); },
+      onShelf: (open) => { showShelf(open); log('shelf', open, sel.songId, sel.diff); showSelect(); },   // LEGACY-SHELF
       onPlay: (s, d) => { log('play', s, d); ui.setPreparing(true); setTimeout(() => go('game'), 1200); },
       onPause: () => log('pause'),
       onResume: () => log('resume'),
@@ -125,17 +158,19 @@
       switch (name) {
         case 'loading': ui.showLoading(v === 'indet' ? null : 0.62); break;
         case 'title': ui.showTitle(); break;
-        case 'select': ui.showSelect({ songs, selectedSongId: sel.songId, selectedDiff: sel.diff, best, settings }); break;
+        case 'select': showSelect(); break;
+        case 'shelf': showShelf(true); showSelect(); break;               // LEGACY-SHELF
         case 'preparing':
-          ui.showSelect({ songs, selectedSongId: 'track2', selectedDiff: 'hard', best, settings }); ui.setPreparing(true); break;
+          ui.showSelect({ songs, selectedSongId: songs[1].id, selectedDiff: 'hard', best, settings }); ui.setPreparing(true); break;
         case 'settings':
-          ui.showSelect({ songs, selectedSongId: sel.songId, selectedDiff: sel.diff, best, settings }); ui.showSettings(settings); break;
+          showSelect(); ui.showSettings(settings); break;
         case 'game': case 'tutorial': case 'pause': {
           document.body.dataset.scr = 'game';
-          ui.showGame({ song: songs[0], diffId: 'hard', showTutorial: name === 'tutorial' });
+          ui.showGame({ song: songs[0], diffId: sel.diff, showTutorial: name === 'tutorial' });
           const st = { score: 128460, combo: 87, multiplier: 8, multProgress: 1, accuracy: 88.43, energy: 0.78, progress: 0.42 };
           if (v === 'low') Object.assign(st, { score: 5230, combo: 0, multiplier: 2, multProgress: 0.25, accuracy: 61.2, energy: 0.18, progress: 0.12 });
           if (v === 'mid') Object.assign(st, { score: 48210, combo: 14, multiplier: 4, multProgress: 0.6, accuracy: 79.9, energy: 0.4, progress: 0.3 });
+          if (v === 'big') Object.assign(st, { score: 1284315, combo: 1024, accuracy: 100, energy: 1 });
           ui.updateHUD(st);
           if (name === 'pause') ui.showPause();
           if (params.has('live')) {
@@ -162,15 +197,17 @@
             : name === 'results-d'
               ? { rank: 'D', score: 18240, accuracy: 41.3, maxCombo: 9, hits: 88, misses: 140, badCuts: 12, total: 240, fullCombo: false, newRecord: false }
               : { rank: 'A', score: 245731, accuracy: 81.7, maxCombo: 143, hits: 219, misses: 9, badCuts: 2, total: 230, fullCombo: false, newRecord: true };
-          ui.showResults({ song: name === 'results-d' ? songs[1] : songs[0], diffId: name === 'results-d' ? 'easy' : 'hard', ...r });
+          if (v === 'big') Object.assign(r, { score: 1284315, accuracy: 100, maxCombo: 1024, hits: 1024, total: 1024, fullCombo: true, newRecord: true });
+          ui.showResults({ song: name === 'results-d' ? songs[1] : songs[0], diffId: sel.diff, ...r });
           break;
         }
-        case 'fail': ui.showFail({ song: songs[1], diffId: 'hard', progress: 0.47 }); break;
+        case 'fail': ui.showFail({ song: songs[1], diffId: sel.diff, progress: 0.47 }); break;
       }
       document.querySelectorAll('#devnav a').forEach((a) => a.classList.toggle('on', a.hash === '#' + name));
     }
 
-    const names = ['loading', 'title', 'select', 'preparing', 'settings', 'game', 'tutorial', 'pause', 'results', 'results-ss', 'results-d', 'fail'];
+    // LEGACY-SHELF: 'shelf'
+    const names = ['loading', 'title', 'select', 'shelf', 'preparing', 'settings', 'game', 'tutorial', 'pause', 'results', 'results-ss', 'results-d', 'fail'];
     const nav = document.getElementById('devnav');
     for (const n of names) {
       const a = document.createElement('a');

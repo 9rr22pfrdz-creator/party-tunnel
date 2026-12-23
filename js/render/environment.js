@@ -14,6 +14,10 @@ const MAX_RINGS = 40;            // per side (real + mirrored = 2×)
 const RING_FAR = 78;             // frames appear this far down the corridor
 const MENU_BPM = 100;
 const MENU_SPEED = 13;           // m/s in the attract mode
+// The scenery that is not tied to the beat runs faster than the notes: with the long lens of
+// layout.js (CAM_DIST) true speed would look slow at the edges of the screen, where speed is felt.
+const RUSH = 1.7;
+const STREAKS_HIGH = 26, STREAKS_LOW = 14, STREAK_LEN = 96;
 const PARTICLES_HIGH = 520, PARTICLES_LOW = 200;
 const BG = hexToLinear(COLORS.BG);
 
@@ -49,23 +53,25 @@ void main() {
   float s1 = sin(lr * 6.0 + ka * 5.0 - t * 1.6);
   float s2 = sin(lr * 10.5 - ka * 8.0 - t * 2.4 + s1 * 1.3);
   float pat = pow(0.5 + 0.5 * s1, 3.0) * 0.7 + pow(0.5 + 0.5 * s2, 6.0) * 0.6;
-  float fall = exp(-r * 2.6) * smoothstep(0.015, 0.09, r);
+  // A wreath around the middle: the middle itself is where the arrows are read.
+  float fall = exp(-r * 2.2) * smoothstep(0.02, 0.36, r) * 1.25;
   vec3 hue = mix(uColA, uColB, 0.5 + 0.5 * sin(lr * 2.2 - t * 0.5 + ka * 3.0));
-  float amt = 0.2 + 0.2 * uEnergy + 0.14 * uBass + 0.3 * uDrop;
+  float amt = 0.24 + 0.22 * uEnergy + 0.14 * uBass + 0.3 * uDrop;
   vec3 c = uBG + hue * pat * fall * amt;
   // Portal rim at the end of the tunnel.
   float pr = 0.11 * (1.0 + 0.08 * uPulse + 0.2 * uDrop);
   float rim = exp(-pow((r - pr) / (0.018 + 0.01 * uPulse + 0.02 * uDrop), 2.0));
-  c += mix(uColB, uColC, 0.5 + 0.5 * sin(a * 3.0 + t * 1.3)) * rim * (0.16 + 0.22 * uPulse + 0.4 * uDrop);
+  c += mix(uColB, uColC, 0.5 + 0.5 * sin(a * 3.0 + t * 1.3)) * rim * (0.09 + 0.12 * uPulse + 0.35 * uDrop);
   // Soft inner glow and faint rotating rays.
-  c += uColA * exp(-r * r * 160.0) * (0.07 + 0.12 * uDrop);
+  c += uColA * exp(-r * r * 160.0) * (0.05 + 0.12 * uDrop);
   float rays = pow(0.5 + 0.5 * sin(a * 10.0 + t * 0.35 + sin(lr * 3.0 - t) * 0.6), 10.0);
-  c += uColC * rays * exp(-r * 1.6) * (0.025 + 0.05 * uEnergy + 0.12 * uDrop);
+  c += uColC * rays * exp(-r * 1.6) * smoothstep(0.04, 0.4, r) * (0.025 + 0.05 * uEnergy + 0.12 * uDrop);
   // Slow aurora wash across the sky (very low intensity, psychedelic hue drift).
   float sky = smoothstep(-0.05, 0.45, p.y);
   float au = 0.5 + 0.5 * sin(p.x * 2.3 + t * 0.21 + sin(p.y * 3.1 - t * 0.17) * 1.8);
   float band = 0.5 + 0.5 * sin(r * 5.0 - t * 0.6 + a * 2.0);
-  c += mix(uColA, uColC, au) * sky * band * (0.025 + 0.03 * uEnergy + 0.04 * uDrop);
+  // Two pure hues with dark between them (a plain mix of opposite hues is mud).
+  c += (uColA * smoothstep(0.55, 1.0, au) + uColC * smoothstep(0.45, 0.0, au)) * sky * band * (0.04 + 0.045 * uEnergy + 0.05 * uDrop);
   // Vignette keeps the edges deep.
   vec2 q = gl_FragCoord.xy / uRes - 0.5;
   q.x *= uRes.x / uRes.y;
@@ -174,9 +180,10 @@ void main() {
   float core = exp(-v * v * vRing.x);
   float glow = exp(-v * v * 2.2) * 0.3;
   float g = 0.5 + 0.5 * sin(vAng * 2.0 + vRing.w);
-  vec3 base = mix(vCol.rgb, vCol2, g * g);
+  vec3 base = mix(vCol.rgb, vCol2, smoothstep(0.45, 0.8, g));
   float chase = pow(0.5 + 0.5 * sin(vAng * 4.0 - uTime * 3.0 + vRing.w * 2.0), 12.0);
-  vec3 c = base * (core + glow) * (1.0 + 0.6 * chase) + vec3(core * core) * (vRing.z + 0.25 * chase);
+  vec3 c = base * (core + glow) * (1.0 + 0.6 * chase) + mix(base, vec3(1.0), 0.45) * core * core * (vRing.z + 0.25 * chase);
+  c *= min(1.0, 1.1 / max(1e-4, max(c.r, max(c.g, c.b)) * vCol.a));     // saturated neon, never a white tube
   float k = vCol.a;
   if (mirrored > 0.5) k *= 0.2 * exp(vY * 0.9);   // dim, fading reflection in the glass floor
   float gray = dot(c, vec3(0.3, 0.55, 0.15));
@@ -368,8 +375,8 @@ export function createEnvironment(scene) {
   particles.renderOrder = 1;
   scene.add(particles);
 
-  // ---- lasers + hit-plane brackets (one beams draw call) ------------------
-  const beams = createBeams(48, { core: 22, glow: 0.35, white: 0.6, renderOrder: 5 });
+  // ---- lasers + speed streaks + hit-plane brackets (one beams draw call) --
+  const beams = createBeams(80, { core: 22, glow: 0.35, white: 0.35, peak: 1.2, renderOrder: 5 });
   scene.add(beams.mesh);
 
   // ---- state -------------------------------------------------------------------
@@ -557,7 +564,7 @@ export function createEnvironment(scene) {
     samplePalette(palette, ph + 4.0, c3); colC.set(c3[0], c3[1], c3[2]);
 
     const slow = 1 - 0.75 * fail;
-    travel += speed * (game ? 0.55 : 0.6) * (1 + 0.9 * drop + 0.3 * build) * slow * dt;
+    travel += speed * (game ? 0.55 : 0.6) * RUSH * (1 + 0.9 * drop + 0.3 * build) * slow * dt;
 
     // ---- background
     const bu = bgMat.uniforms;
@@ -619,12 +626,13 @@ export function createEnvironment(scene) {
     pu.uTime.value = hueT;
     pu.uBright.value = (0.35 + 0.35 * energy + 0.5 * lvHigh + 0.6 * drop) * (1 - 0.6 * fail);
     pu.uSize.value = quality === 'low' ? 0.075 : 0.06;
-    for (let i = 0; i < 6; i++) palUniform[i].set(palette[i * 3], palette[i * 3 + 1], palette[i * 3 + 2]);
+    for (let i = 0; i < 6; i++) { samplePalette(palette, i, c3); palUniform[i].set(c3[0], c3[1], c3[2]); }
 
     // ---- lasers + brackets
     beams.begin();
     const laser = game ? Math.max(smooth(0.62, 0.95, energy) * 0.7, drop, finish) * (1 - fail) : 0;
     if (laser > 0.02) addLasers(st, laser);
+    addStreaks((0.3 + 0.35 * energy + 0.5 * drop + 0.25 * build) * (1 - fail) * (game ? 1 : 0.6));
     addBrackets(pulse, downPulse);
     beams.commit();
   }
@@ -639,6 +647,8 @@ export function createEnvironment(scene) {
     const farDim = far * far * far * far;
     const near = 0.15 + 0.85 * smooth(2.5, -6, z);
     const gone = smooth(CAM_DIST - 0.4, CAM_DIST - 2.5, z);
+    // While a frame is still small it crosses the zone where the next arrows are read: keep it faint.
+    const read = 0.3 + 0.7 * smooth(0.8, 2.0, L.f * ringRX / (CAM_DIST - z) / L.laneSpacingPx);
     const onBeat = Math.exp(-z * z / 6);                        // flares as it crosses the hit plane
     samplePalette(palette, k * 0.5 + hueT * 0.12, c4);
     samplePalette(palette, k * 0.5 + hueT * 0.12 + 1.6, c5);
@@ -647,10 +657,10 @@ export function createEnvironment(scene) {
     P.set(0, ringCY, z);
     Q.setFromAxisAngle(Z, rot * (kind === 2 ? 0.2 : 1));
     let inten, sharp, wc;
-    if (kind === 2) { inten = bright * 1.3 * (1 + 0.8 * onBeat); sharp = 16; wc = 0.5; }
-    else if (kind === 1) { inten = bright * 0.95 * (1 + 0.6 * onBeat); sharp = 22; wc = 0.3; }
+    if (kind === 2) { inten = bright * 1.3 * (1 + 0.8 * onBeat); sharp = 16; wc = 0.35; }
+    else if (kind === 1) { inten = bright * 0.95 * (1 + 0.6 * onBeat); sharp = 22; wc = 0.2; }
     else { inten = bright * 0.4; sharp = 40; wc = 0.1; }
-    inten = Math.min(inten * farDim * near * gone, 1.15) * (1 + flashWhite * 1.5);
+    inten = Math.min(inten * farDim * near * gone * read, 1.15) * (1 + flashWhite * 1.5);
     if (flashWhite > 0.05) { c4[0] += (1 - c4[0]) * flashWhite; c4[1] += (1 - c4[1]) * flashWhite; c4[2] += (1 - c4[2]) * flashWhite; }
     const scale = kind === 2 ? 1.0 + 0.03 * downPulse : 1.0;
     return writeRing(n, P, Q, scale, c4[0], c4[1], c4[2], inten, sharp, wc, c5, k * 1.7);
@@ -676,7 +686,7 @@ export function createEnvironment(scene) {
       samplePalette(palette, i * 1.3 + hueT * 0.4, c3);
       const flick = 0.8 + 0.2 * Math.sin(t * 23 + i * 7.1);
       const a = i / NF * Math.PI * 2 + t * 0.45 * (i % 2 ? 1 : -1);
-      const x0 = Math.cos(a) * ringRX * 0.12, y0 = ringCY + Math.sin(a) * ringRY * 0.12;
+      const x0 = Math.cos(a) * ringRX * 0.6, y0 = ringCY + Math.sin(a) * ringRY * 0.6;
       const x1 = Math.cos(a) * ringRX * 2.6, y1 = ringCY + Math.sin(a) * ringRY * 2.6;
       if (y1 < 0.2) continue;                                  // keep them off the floor
       beams.push(x0, y0, zFar, x1, y1, -8, c3[0], c3[1], c3[2], 1.1 * amt * flick, 0.035, 0.09, 0.9, 0.0);
@@ -694,6 +704,23 @@ export function createEnvironment(scene) {
       samplePalette(palette, row * 1.1 + 3 + hueT * 0.3, c3);
       const flick = 0.75 + 0.25 * Math.sin(t * 17 + i * 3.3);
       beams.push(x0, 0.0, z0, x1, y1, z0 - 6, c3[0], c3[1], c3[2], 1.25 * amt * flick, 0.07, 0.12, 1.0, 0.0);
+    }
+  }
+
+  /** Thin lines of light flying along the walls and the ceiling (never across the middle). */
+  function addStreaks(amt) {
+    if (amt < 0.02) return;
+    const n = quality === 'low' ? STREAKS_LOW : STREAKS_HIGH;
+    for (let i = 0; i < n; i++) {
+      const a = -0.35 + (Math.PI + 0.7) * hash(i * 4.7 + 1);
+      const rr = 1.0 + 0.75 * hash(i * 6.1 + 3);
+      const x = Math.cos(a) * ringRX * rr, y = ringCY + Math.sin(a) * ringRY * rr;
+      const u = (((travel * 1.5) / STREAK_LEN + hash(i * 8.3)) % 1 + 1) % 1;
+      const z = CAM_DIST - STREAK_LEN * (1 - u);
+      const len = 5 + 7 * hash(i * 2.9);
+      samplePalette(palette, i * 0.61 + hueT * 0.15, c3);
+      beams.push(x, Math.max(0.1, y), z - len, x, Math.max(0.1, y), z, c3[0], c3[1], c3[2],
+        amt * smooth(0.12, 0.45, u), 0.012, 0.03, 0.0, 1.0);
     }
   }
 

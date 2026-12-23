@@ -28,12 +28,12 @@
 <div id="hud"></div>
 <script type="module">
 import { createRenderer } from '../js/render/index.js';
-import { DIRS, DIR_KEYS, DIFFICULTY, noteZ, WORLD } from '../js/config.js';
+import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, noteZ } from '../js/config.js';
 
 // ?t=12.3 start time · freeze=1 (clock stopped; drive with __demo.seek) · scene=menu · quality=low
-// diff=hard · theme=2 · insets=1 (show a fake 56px HUD band) · selftest=1 · stats=1
+// diff=easy|normal|hard|expert · chart=<url of a map JSON> (real density) · theme=2 · insets=1 (show a fake 56px HUD band) · selftest=1 · stats=1
 const Q = new URLSearchParams(location.search);
-const diff = DIFFICULTY[Q.get('diff') === 'hard' ? 'hard' : 'easy'];
+const diff = DIFFICULTY[DIFFICULTY_ORDER.includes(Q.get('diff')) ? Q.get('diff') : 'easy'];
 const lead = diff.leadTime;
 const sceneKind = Q.get('scene') === 'menu' ? 'menu' : 'game';
 const freeze = Q.get('freeze') === '1';
@@ -59,14 +59,14 @@ for (let b = 2; b < 170; b++) {
   if (!t) break;
   const k = b % 16;
   if (k === 7 || k === 15) {
-    // chain of 3 along its arrow
+    // chain along its arrow: 3 links vertical, 2 horizontal (docs/MAPPING.md: straight, inside one half)
     const hand = k === 7 ? 'L' : 'R';
     const dir = k === 7 ? 'D' : 'R';
-    const cid = chainId++;
-    for (let j = 0; j < 3; j++) {
-      const lane = dir === 'D' ? (hand === 'L' ? 1 : 2) : 1 + j;
-      const row = dir === 'D' ? 2 - j : 1;
-      add(t + j * 0.05, Math.min(3, lane), row, hand, dir, { id: cid, index: j, count: 3 });
+    const cid = chainId++, count = dir === 'D' ? 3 : 2;
+    for (let j = 0; j < count; j++) {
+      const lane = dir === 'D' ? 1 : 2 + j;
+      const row = dir === 'D' ? Math.max(0, 2 - j) : 1;
+      add(t + j * 0.05, Math.min(3, lane), row, hand, dir, { id: cid, index: j, count });
     }
   } else if (k % 4 === 0) {
     add(t, 1, 0, 'L', 'D'); add(t, 2, 0, 'R', 'D');                 // double
@@ -87,6 +87,14 @@ if (Q.get('showcase') === '1') {
   const tus = [1.6, 1.2, 0.8, 0.6, 0.45, 0.32, 0.2, 0.1, 0.03, 0.0, -0.06];
   const slots = [[0,2],[1,2],[2,2],[3,2],[0,1],[3,1],[0,0],[1,0],[2,0],[3,0],[1,1]];
   tus.forEach((tu, i) => add(T0 + tu, slots[i][0], slots[i][1], slots[i][0] < 2 ? 'L' : 'R', dirs8[i % 8], null, 'hold'));
+}
+
+// chart=<url>: replace the demo chart with a real / synthetic map (every note is cut)
+if (Q.get('chart')) {
+  const m = await (await fetch(new URL(Q.get('chart'), location.href))).json();
+  notes.length = 0;
+  for (const n of m.notes) notes.push({ ...n, plan: 'cut', state: 'incoming', judgedAt: null, score: null, quality: null });
+  for (const k of ['beats', 'downbeats', 'sections', 'events', 'duration', 'musicEnd']) if (m[k] !== undefined) map[k] = m[k];
 }
 
 // ---------------------------------------------------------------- renderer
@@ -162,7 +170,7 @@ function fakeLevels(st) {
   levels.high = st < 0 ? 0 : 0.2 + 0.4 * e * ((Math.sin(st * 17) + 1) / 2);
   levels.rms = (levels.bass + levels.mid) / 2;
 }
-const fs = { now: 0, dt: 0, songTime: 0, leadTime: lead, notes: [], blades, levels, combo: 0, multiplier: 1, energy: 0.6, paused: false };
+const fs = { now: 0, dt: 0, songTime: 0, leadTime: lead, colorShift: diff.colorShift, notes: [], blades, levels, combo: 0, multiplier: 1, energy: 0.6, paused: false };
 function step(dt, draw = true) {
   songTime += dt; nowMs += dt * 1000;
   if (sceneKind === 'game') judge(songTime);

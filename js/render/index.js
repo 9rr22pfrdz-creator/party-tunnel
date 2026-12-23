@@ -7,18 +7,30 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { COLORS } from '../config.js';
+import { COLORS, COLOR_SHIFT } from '../config.js';
 import { computeLayout, makeProjector, applyCamera } from './layout.js';
 import { createEnvironment } from './environment.js';
 import { createNotes } from './notes.js';
 import { createFx2D } from './fx2d.js';
 
 const DPR_CAP = { high: 2, low: 1.25 };
-const BLOOM = { strength: 0.6, radius: 0.25, threshold: 1.0, scale: 0.5 };
+const BLOOM = { strength: 0.47, radius: 0.05, threshold: 1.0, smooth: 0.25, scale: 0.5 };
+// What glows: the brightest channel decides, not the luminance. With luminance (Three's default) gold
+// and aqua bloom long before pink and blue do, and the two hands would shine differently.
+const BLOOM_PICK = /* glsl */`
+uniform sampler2D tDiffuse;
+uniform float luminosityThreshold;
+uniform float smoothWidth;
+varying vec2 vUv;
+void main() {
+  vec3 c = texture2D(tDiffuse, vUv).rgb;
+  float v = max(c.r, max(c.g, c.b));
+  gl_FragColor = vec4(c * smoothstep(luminosityThreshold, luminosityThreshold + smoothWidth, v), 1.0);
+}`;
 const DEFAULT_INSETS = { top: 60, bottom: 0 };
 
 const EMPTY_FS = {
-  now: 0, dt: 0, songTime: 0, leadTime: 2, notes: [], blades: [],
+  now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: [], blades: [],
   levels: { bass: 0, mid: 0, high: 0, rms: 0 }, combo: 0, multiplier: 1, energy: 0.5, paused: false,
 };
 
@@ -66,6 +78,8 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
       composer = new EffectComposer(gl);
       composer.addPass(new RenderPass(scene, camera));
       bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), BLOOM.strength, BLOOM.radius, BLOOM.threshold);
+      bloom.materialHighPassFilter.fragmentShader = BLOOM_PICK;
+      bloom.highPassUniforms.smoothWidth.value = BLOOM.smooth;
       const origSetSize = bloom.setSize.bind(bloom);
       bloom.setSize = (w, h) => origSetSize(Math.max(2, Math.round(w * BLOOM.scale)), Math.max(2, Math.round(h * BLOOM.scale)));
       composer.addPass(bloom);

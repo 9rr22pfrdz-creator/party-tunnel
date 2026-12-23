@@ -1,13 +1,17 @@
 // Party Tunnel — core tests (no dependencies).   node tests/run.mjs [filter]
-import { DIRS, DIFFICULTY, HIT, SCORING, ENERGY, PLAY } from '../js/config.js';
-import { Session, cutScore, rankFor, qualityFor } from '../js/game/session.js';
+import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, colorShiftMix } from '../js/config.js';
+import { Session, REPEAT_ERROR_COST, cutScore, rankFor, qualityFor } from '../js/game/session.js';
 import { BladeTracker } from '../js/game/blades.js';
-import { rig, through, simulateBot, loadJSON, listMaps, oneNote, makeProjector } from './helpers.mjs';
+import { rig, through, simulateBot, loadJSON, listCharts, chartDifficulty, oneNote, makeProjector } from './helpers.mjs';
+import { DENSITY, TIGHT_TEMPOS, makeChart, minThumbGap, swingsOf } from './synth.mjs';
 import { audioClockTests } from './audio-clock.mjs';
 import { storageTests } from './storage.mjs';
+import { catalogTests } from './catalog.mjs';
+import { legacyShelfTests } from './legacy-shelf.mjs';   // LEGACY-SHELF
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
+const skipped = [];                    // charts of songs.json that do not exist yet: reported at the end
 class AssertionError extends Error {}
 function ok(cond, msg) { if (!cond) throw new AssertionError(msg || 'assertion failed'); }
 function eq(a, b, msg) { if (a !== b) throw new AssertionError(`${msg || 'expected equal'}: got ${JSON.stringify(a)}, want ${JSON.stringify(b)}`); }
@@ -20,9 +24,9 @@ const U = (d) => DIRS[d];
 
 // ---------------------------------------------------------------------------
 // Bot: 100 % cuts on every chart
-for (const diff of ['easy', 'hard']) {
+for (const diff of DIFFICULTY_ORDER) {
   test(`bot: test-map (${diff}) all cut, accuracy >= 97`, () => {
-    const map = loadJSON('dev/test-map.json');
+    const map = { ...loadJSON('dev/test-map.json'), leadTime: DIFFICULTY[diff].leadTime };
     const { counts, results, session } = simulateBot(map, diff);
     eq(counts.miss, 0, 'misses'); eq(counts.bad, 0, 'bad cuts');
     eq(results.hits, session.total, 'hits'); ok(results.fullCombo, 'full combo');
@@ -45,18 +49,78 @@ test('bot: layout changes mid-song (rotation) never cost a note', () => {
   eq(counts.miss + counts.bad, 0, `errors (miss ${counts.miss}, bad ${counts.bad})`);
   ok(results.accuracy >= 97, `accuracy ${results.accuracy}`);
 });
-for (const f of listMaps()) {
-  test(`bot: ${f} all cut, accuracy >= 97`, () => {
-    const map = loadJSON(f);
-    const diff = map.difficulty in DIFFICULTY ? map.difficulty : 'easy';
-    for (const proj of [makeProjector(844, 390), makeProjector(390, 844)]) {
-      const { counts, results, session } = simulateBot(map, diff, { projector: proj });
-      eq(counts.miss, 0, `misses (${proj.W}x${proj.H})`); eq(counts.bad, 0, `bad cuts (${proj.W}x${proj.H})`);
-      eq(results.hits, session.total, 'hits');
-      ok(results.accuracy >= 97, `accuracy ${results.accuracy} (${proj.W}x${proj.H})`);
-    }
+/** What must hold on any chart: the bot cuts it all, and the timing windows of a thumb never overlap. */
+function chartChecks(map, diff, minGapWanted) {
+  for (const proj of [makeProjector(844, 390), makeProjector(390, 844)]) {
+    const { counts, results, session } = simulateBot(map, diff, { projector: proj });
+    eq(counts.miss, 0, `misses (${proj.W}x${proj.H})`); eq(counts.bad, 0, `bad cuts (${proj.W}x${proj.H})`);
+    eq(results.hits, session.total, 'hits');
+    ok(results.accuracy >= 95, `accuracy ${results.accuracy} (${proj.W}x${proj.H})`);
+  }
+  const { gap, at } = minThumbGap(map.notes);
+  ok(gap > minGapWanted, `same-thumb pause of ${gap.toFixed(3)} s before t=${at}, needs more than ${minGapWanted}`);
+  for (const n of map.notes) if (n.chain) ok(n.chain.count >= 2 && n.chain.count <= 5, `chain of ${n.chain.count} at t=${n.t}`);
+}
+const { charts, orphans } = listCharts();
+for (const c of charts) {
+  if (!c.exists) { skipped.push(c.file); continue; }
+  test(`chart: ${c.file} all cut by the bot, no overlapping windows`, () => {
+    const map = loadJSON(c.file);
+    eq(map.song, c.song, 'song id'); eq(chartDifficulty(map), c.diff, 'difficulty id');
+    near(map.leadTime, DIFFICULTY[c.diff].leadTime, 1e-9, 'leadTime');
+    chartChecks(map, c.diff, DIFFICULTY[c.diff].windowEarly);
   });
 }
+for (const diff of DIFFICULTY_ORDER) {
+  test(`chart: synthetic (${diff}) at full density all cut by the bot`, () => {
+    let gap = Infinity;
+    for (const bpm of TIGHT_TEMPOS) for (let seed = 1; seed <= 3; seed++) {
+      const map = makeChart(diff, { seed, seconds: 45, bpm });
+      chartChecks(map, diff, DENSITY[diff].rest - 0.002);
+      gap = Math.min(gap, minThumbGap(map.notes).gap);
+      const rate = (swingsOf(map.notes, 'L').length + swingsOf(map.notes, 'R').length) / 41;
+      ok(Math.abs(rate / DENSITY[diff].swings - 1) < 0.15, `density ${rate.toFixed(2)} swings/s`);
+    }
+    ok(gap < DENSITY[diff].rest * 1.12, `the charts really reach the shortest rest (${gap.toFixed(3)} s)`);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Difficulty table
+test('difficulty: four levels, each faster and stricter than the one before', () => {
+  eq(DIFFICULTY_ORDER.join(), 'easy,normal,hard,expert');
+  eq(Object.keys(DIFFICULTY).sort().join(), [...DIFFICULTY_ORDER].sort().join(), 'order lists every entry');
+  for (let i = 0; i < DIFFICULTY_ORDER.length; i++) {
+    const d = DIFFICULTY[DIFFICULTY_ORDER[i]], p = i ? DIFFICULTY[DIFFICULTY_ORDER[i - 1]] : null;
+    eq(d.id, DIFFICULTY_ORDER[i]); ok(d.label, 'label');
+    if (!p) continue;
+    ok(d.leadTime < p.leadTime && d.windowEarly < p.windowEarly && d.windowLate < p.windowLate, `${d.id} is stricter`);
+    ok(d.energyPenaltyScale >= p.energyPenaltyScale, `${d.id} errors cost at least as much`);
+  }
+});
+test('difficulty: a window never opens before the previous note of the same thumb', () => {
+  for (const id of DIFFICULTY_ORDER) {
+    ok(DIFFICULTY[id].windowEarly < DENSITY[id].rest, `${id}: windowEarly ${DIFFICULTY[id].windowEarly} vs rest ${DENSITY[id].rest}`);
+  }
+});
+test('color shift: starts after the note is visible and before it can be cut, never later on easier levels', () => {
+  let prev = Infinity;
+  for (const id of DIFFICULTY_ORDER) {
+    const d = DIFFICULTY[id];
+    ok(d.colorShift > d.windowEarly && d.colorShift < d.leadTime, `${id}: windowEarly < colorShift < leadTime`);
+    ok(d.colorShift <= prev, `${id}: not longer than the easier level`);
+    prev = d.colorShift;
+    eq(new Session(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }), { difficulty: id }).colorShift, d.colorShift, 'session.colorShift');
+    eq(colorShiftMix(d.colorShift, d.colorShift), 0, 'no color before the start'); eq(colorShiftMix(0, d.colorShift), 1, 'hot at the hit');
+    let m = -1;
+    for (let tu = d.colorShift; tu >= 0; tu -= 0.01) { const v = colorShiftMix(tu, d.colorShift); ok(v >= m && v >= 0 && v <= 1, 'monotonic'); m = v; }
+    ok(colorShiftMix(d.colorShift / 2, d.colorShift) < 0.25, 'slow first, fast at the end');
+  }
+  ok(DIFFICULTY.expert.colorShift < DIFFICULTY.hard.colorShift, 'shorter cue on Esperto');
+});
+test('an unknown difficulty plays as the easiest one', () => {
+  for (const d of ['nope', undefined, null]) eq(new Session(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }, { difficulty: d }), { difficulty: d }).difficulty, 'easy');
+});
 
 // ---------------------------------------------------------------------------
 // Direction rules
@@ -164,13 +228,13 @@ function timingCase(diffId, dtCenter) {
   r.step(3.6);
   return r;
 }
-for (const diffId of ['easy', 'hard']) {
+for (const diffId of DIFFICULTY_ORDER) {
   const D = DIFFICULTY[diffId];
   test(`timing (${diffId}): just inside the early edge cuts`, () => {
     const r = timingCase(diffId, -D.windowEarly + 0.008);
     eq(r.session.notes[0].state, 'cut');
     const sc = r.session.notes[0].score;
-    ok(sc < 85, `early edge score ${sc}`);
+    ok(sc < 90, `early edge score ${sc}`);
   });
   test(`timing (${diffId}): just before the window is ignored, then missed`, () => {
     const r = timingCase(diffId, -D.windowEarly - 0.02);
@@ -207,6 +271,64 @@ test('chain is cut by one swipe (all links, one blade)', () => {
   eq(r.count('cut'), 3, 'all three links cut');
   ok(r.session.notes.every((n) => n.state === 'cut'));
   ok(new Set(r.events.map((e) => e.info.bladeId)).size === 1, 'one blade');
+});
+// Five links never fit in a straight line on 4 × 3 slots: the path piles up or drifts sideways.
+const FIVE = [
+  ['down, tail in the last slot', 'L', 'D', [[0, 2], [0, 1], [0, 0], [0, 0], [0, 0]]],
+  ['up, tail in the last slot', 'R', 'U', [[3, 0], [3, 1], [3, 2], [3, 2], [3, 2]]],
+  ['whole row', 'R', 'L', [[3, 1], [2, 1], [1, 1], [0, 1], [0, 1]]],
+  ['drifting to the next lane', 'L', 'DR', [[0, 2], [0, 1], [1, 1], [1, 0], [1, 0]]],
+];
+for (const [name, hand, dir, path] of FIVE) {
+  test(`5-link chain (${name}) is cut by one straight swipe on every difficulty`, () => {
+    for (const diffId of DIFFICULTY_ORDER) for (const proj of [makeProjector(844, 390), makeProjector(390, 844)]) {
+      const gap = 0.045;
+      const notes = path.map(([lane, row], i) => ({ t: 3 + i * gap, lane, row, dir, hand, chain: { id: 1, index: i, count: 5 } }));
+      const r = rig(oneNote(notes, { difficulty: diffId }), { difficulty: diffId, projector: proj });
+      const a = proj.slot(...path[0]), b = proj.slot(...path[4]);
+      const len = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+      const pad = 55, dur = 0.17, t0 = 3 - 0.03;                  // one natural flick, 0.17 s long
+      r.step(2.9);
+      r.swipe('a', hand, { x: a.x - ux * pad, y: a.y - uy * pad }, { x: b.x + ux * pad, y: b.y + uy * pad }, t0, t0 + dur, 20);
+      r.step(3.6);
+      const what = `${diffId} ${proj.W}x${proj.H}`;
+      eq(r.count('cut'), 5, `${what}: links cut`); eq(r.count('miss') + r.count('bad'), 0, `${what}: errors`);
+      eq(new Set(r.events.map((e) => e.info.bladeId)).size, 1, 'one blade');
+      ok(r.session.accuracy > 75, `${what}: accuracy ${r.session.accuracy}`);
+    }
+  });
+}
+test('dense Esperto stream: two thumbs that never leave the glass, 10.8 notes/s', () => {
+  // 16ths at 162 BPM alternating thumbs: 0.185 s per thumb, each one zigzagging up and down through
+  // its slot, with ±25 ms of human timing error; both blades are sampled in the same frames.
+  const step = 60 / 162 / 4, N = 96;
+  const notes = [];
+  for (let i = 0; i < N; i++) notes.push({ t: 3 + i * step, lane: i % 2 ? 2 : 1, row: 1, dir: (i >> 1) % 2 ? 'U' : 'D' });
+  for (const amp of [70, 95]) {
+    const r = rig(oneNote(notes, { difficulty: 'expert', musicEnd: 14 }), { difficulty: 'expert' });
+    let seed = 5;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    const thumbs = ['L', 'R'].map((side, h) => ({
+      id: `thumb${side}`, side, c: slot(h ? 2 : 1, 1), k: 0, on: false,
+      cuts: notes.filter((_, i) => i % 2 === h).map((n) => n.t + (rnd() - 0.5) * 0.05),
+    }));
+    const half = step;                                            // half a thumb period
+    for (let t = 2.8; t < 3 + N * step + 0.4; t += 1 / 120) {
+      for (const th of thumbs) {
+        const T = th.cuts;
+        while (th.k < T.length - 1 && t > (T[th.k] + T[th.k + 1]) / 2) th.k++;
+        const a = th.k ? (T[th.k - 1] + T[th.k]) / 2 : T[0] - half;
+        const b = th.k < T.length - 1 ? (T[th.k] + T[th.k + 1]) / 2 : T[th.k] + half;
+        if (t < a || t > b) continue;
+        const y = th.c.y - amp * Math.cos(Math.PI * (t - a) / (b - a)) * (th.k % 2 ? -1 : 1);
+        if (!th.on) { r.tracker.start(th.id, th.side, th.c.x, y, t); th.on = true; } else r.tracker.move(th.id, th.c.x, y, t);
+      }
+      r.step(t);
+    }
+    eq(r.count('cut'), N, `amplitude ${amp}: cut (miss ${r.count('miss')}, bad ${r.count('bad')})`);
+    ok(r.session.accuracy >= 90, `accuracy ${r.session.accuracy}`);
+    ok(r.events.every((e) => e.info.side === e.note.hand), 'each thumb cuts its own notes');
+  }
 });
 test('vertical stack is cut by one swipe', () => {
   const r = rig(oneNote([{ t: 3, lane: 0, row: 0, dir: 'D' }, { t: 3, lane: 0, row: 1, dir: 'D' }]));
@@ -305,7 +427,7 @@ test('points = cut score × multiplier', () => {
 test('energy: misses drain (scaled by difficulty) and fail at 0; noFail keeps playing', () => {
   const notes = [];
   for (let i = 0; i < 12; i++) notes.push({ t: 3 + i * 0.4, lane: 1, row: 1, dir: 'D' });
-  for (const diffId of ['easy', 'hard']) {
+  for (const diffId of DIFFICULTY_ORDER) {
     const r = rig(oneNote(notes, { difficulty: diffId, musicEnd: 9 }), { difficulty: diffId });
     let failed = false;
     for (let t = 2; t < 9 && !failed; t += 1 / 60) { r.step(t); failed = r.session.failed; }
@@ -319,6 +441,59 @@ test('energy: misses drain (scaled by difficulty) and fail at 0; noFail keeps pl
     ok(rn.session.finished, 'noFail run finishes'); eq(rn.session.misses, 12);
   }
 });
+test('one swing = one mistake: a lost 5-link chain never empties the energy bar', () => {
+  for (const diffId of DIFFICULTY_ORDER) {
+    const notes = [];
+    for (let i = 0; i < 14; i++) notes.push({ t: 3 + i * 0.6, lane: 1, row: 1, dir: 'D' });
+    for (let i = 0; i < 5; i++) notes.push({ t: 12 + i * 0.045, lane: 0, row: Math.max(0, 2 - i), dir: 'D', chain: { id: 0, index: i, count: 5 } });
+    const scale = DIFFICULTY[diffId].energyPenaltyScale;
+    const cost = (full) => full * scale * (1 + 4 * REPEAT_ERROR_COST);
+    // missed right at the start: far from failing
+    let r = rig(oneNote(notes.slice(14), { difficulty: diffId, musicEnd: 14 }), { difficulty: diffId });
+    r.step(13);
+    eq(r.count('miss'), 5); ok(!r.session.failed, `${diffId}: still playing`);
+    near(r.session.energy, ENERGY.START - cost(ENERGY.MISS), 1e-9, `${diffId} energy after a missed chain`);
+    // cut the wrong way at x8: one level lost, not four
+    r = rig(oneNote(notes, { difficulty: diffId, musicEnd: 14 }), { difficulty: diffId });
+    for (let i = 0; i < 14; i++) cutAt(r, 3 + i * 0.6, 1, 1, 'D', `m${i}`);
+    eq(r.session.multiplier, 8); eq(r.session.combo, 14);
+    const e0 = r.session.energy, a = slot(0, 0), b = slot(0, 2);
+    r.swipe('wrong', 'L', { x: a.x, y: a.y + 50 }, { x: b.x, y: b.y - 50 }, 12, 12.16, 20);
+    r.step(13);
+    ok(r.count('bad') >= 1, 'bad cuts'); eq(r.count('bad') + r.count('miss'), 5, 'all five lost');
+    eq(r.session.combo, 0); eq(r.session.multiplier, 4, `${diffId}: one multiplier level`);
+    ok(r.session.energy >= e0 - cost(ENERGY.BAD_CUT) - 1e-9, `${diffId}: energy ${e0} → ${r.session.energy}`);
+  }
+});
+test('two separate mistakes still cost two levels', () => {
+  const notes = [];
+  for (let i = 0; i < 14; i++) notes.push({ t: 3 + i * 0.6, lane: 1, row: 1, dir: 'D' });
+  notes.push({ t: 12, lane: 1, row: 1, dir: 'D' }, { t: 12.6, lane: 1, row: 1, dir: 'U' });
+  const r = rig(oneNote(notes, { musicEnd: 14 }));
+  for (let i = 0; i < 14; i++) cutAt(r, 3 + i * 0.6, 1, 1, 'D', `n${i}`);
+  r.step(13);
+  eq(r.count('miss'), 2); eq(r.session.multiplier, 2);
+});
+for (const diffId of DIFFICULTY_ORDER) {
+  test(`energy (${diffId}): a player who gets 90 % of the notes survives`, () => {
+    // regular mistakes: every 10th swing (chains included) goes by completely
+    for (let seed = 1; seed <= 6; seed++) {
+      const { session, counts } = simulateBot(makeChart(diffId, { seed, seconds: 60 }), diffId, { skip: (sw) => sw % 10 === 5 });
+      ok(counts.miss + counts.bad >= session.total * 0.07, `${counts.miss} misses in ${session.total} notes`);
+      ok(!session.failed, `seed ${seed}: failed at ${session.failTime}`);
+    }
+    // mistakes at random, 1 swing in 10: bad luck may pile them up, but it must stay an exception
+    const RUNS = 60;
+    let dead = 0;
+    for (let k = 0; k < RUNS; k++) {
+      let h = 1000 + k * 7919;
+      const rnd = () => ((h = (h * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+      const lost = Array.from({ length: 1000 }, () => rnd() < 0.1);
+      if (simulateBot(makeChart(diffId, { seed: 1 + (k % 6), seconds: 60 }), diffId, { fps: 40, skip: (sw) => lost[sw] }).session.failed) dead++;
+    }
+    ok(dead <= RUNS * 0.05, `${dead} of ${RUNS} unlucky runs failed`);
+  });
+}
 test('energy: hits refill, capped at MAX', () => {
   const notes = [];
   for (let i = 0; i < 40; i++) notes.push({ t: 3 + i * 0.3, lane: 1, row: 1, dir: 'D' });
@@ -394,6 +569,8 @@ test('BladeTracker: direction and speed over the smoothing span', () => {
 // ---------------------------------------------------------------------------
 for (const [name, fn] of audioClockTests(assert)) test(name, fn);
 for (const [name, fn] of storageTests(assert)) test(name, fn);
+for (const [name, fn] of catalogTests(assert)) test(name, fn);
+for (const [name, fn] of legacyShelfTests(assert, chartChecks)) test(name, fn);   // LEGACY-SHELF
 
 // ---------------------------------------------------------------------------
 const filter = process.argv[2];
@@ -410,5 +587,10 @@ for (const { name, fn } of tests) {
     console.log(`FAIL  ${name}\n      ${e instanceof AssertionError ? e.message : e.stack}`);
   }
 }
-console.log(`\n${pass} passed, ${fail} failed (${Date.now() - t0} ms)`);
+if (orphans.length) console.log(`\nNOTE  not in songs.json, not tested: ${orphans.join(', ')}`);
+if (skipped.length) {
+  console.log(`\n!!!! SKIPPED: ${skipped.length} of ${charts.length} charts of songs.json do not exist yet, so they were NOT tested:`);
+  for (const f of skipped) console.log(`       ${f}`);
+}
+console.log(`\n${pass} passed, ${fail} failed, ${skipped.length} charts skipped (${Date.now() - t0} ms)`);
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "track1",
+      "title": "Acid Bloom",
+      "genre": "Vecchia",
+      "artist": "",
+      "audio": "legacy/audio/track1.mp3",
+      "bpm": 94,
+      "duration": 179.06,
+      "musicEnd": 178.5,
+      "preview": {
+        "start": 154.02,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 300,
+        "hueB": 185
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "legacy/maps/track1.easy.json",
+          "noteCount": 242,
+          "level": 2
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "legacy/maps/track1.hard.json",
+          "noteCount": 522,
+          "level": 6
+        }
+      ]
+    },
+    {
+      "id": "track2",
+      "title": "Neon Vortex",
+      "genre": "Vecchia",
+      "artist": "",
+      "audio": "legacy/audio/track2.mp3",
+      "bpm": 94,
+      "duration": 179.53,
+      "musicEnd": 179.32,
+      "preview": {
+        "start": 124.75,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 25,
+        "hueB": 265
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "legacy/maps/track2.easy.json",
+          "noteCount": 249,
+          "level": 2
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "legacy/maps/track2.hard.json",
+          "noteCount": 521,
+          "level": 6
+        }
+      ]
+    },
+    {
+      "id": "track3",
+      "title": "Liquid Voltage",
+      "genre": "Vecchia",
+      "artist": "",
+      "audio": "legacy/audio/track3.mp3",
+      "bpm": 176,
+      "duration": 60.59,
+      "musicEnd": 60.58,
+      "preview": {
+        "start": 44.24,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 200,
+        "hueB": 320
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "legacy/maps/track3.easy.json",
+          "noteCount": 73,
+          "level": 1
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "legacy/maps/track3.hard.json",
+          "noteCount": 159,
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "track4",
+      "title": "Mandala Drive",
+      "genre": "Vecchia",
+      "artist": "",
+      "audio": "legacy/audio/track4.mp3",
+      "bpm": 143,
+      "duration": 60.97,
+      "musicEnd": 60.79,
+      "preview": {
+        "start": 27.59,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 95,
+        "hueB": 280
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "legacy/maps/track4.easy.json",
+          "noteCount": 91,
+          "level": 2
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "legacy/maps/track4.hard.json",
+          "noteCount": 202,
+          "level": 7
+        }
+      ]
+    }
+  ]
+}

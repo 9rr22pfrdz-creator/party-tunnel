@@ -1,8 +1,10 @@
 // Party Tunnel UI — menu screens: loading, title, song select, settings.
-import { h, svg, onTap, clamp01, fmtInt, fmtTime, fmtMs } from './dom.js';
+import { h, svg, onTap, clamp01, fmtInt, fmtMs, animate, reducedMotion } from './dom.js';   // LEGACY-SHELF: animate, reducedMotion
+import { DIFFICULTY_ORDER } from '../config.js';
 import { ICONS } from './icons.js';
-import { createCover } from './covers.js';
-import { createSlider, createSegmented, createSwitch, iconButton } from './controls.js';
+import { createSlider, createSegmented, createSwitch, createDiffPicker, iconButton } from './controls.js';
+import { createSongList } from './songlist.js';
+import { diffsOf, diffLabel, diffClass, closestDiff, withMissing } from './diff.js';   // LEGACY-SHELF: withMissing
 
 // ---------------------------------------------------------------------------
 // Shared bits
@@ -67,22 +69,39 @@ export function createTitle({ onTap: tap }) {
 // ---------------------------------------------------------------------------
 // Song select
 
-export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenSettings }) {
+export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenSettings, onShelf }) {   // LEGACY-SHELF: onShelf
   let songs = [];
   let songId = null;
-  let diffId = 'easy';
+  let diffId = DIFFICULTY_ORDER[0];
   let best = {};
   let preparing = false;
   let launchLockUntil = 0;
-  let songsKey = '';
 
   const gear = iconButton('gear', 'Impostazioni', 'btn-gear');
   onTap(gear, () => onOpenSettings && onOpenSettings());
 
-  const cardsWrap = h('div', { class: 'sel-songs', role: 'radiogroup', 'aria-label': 'Canzone' });
-  const diffHost = h('div', { class: 'sel-diff' });
-  let diffSeg = null;
-  let diffKey = '';
+  // LEGACY-SHELF: small button next to the gear; in the old songs' list an arrow + title replaces the logo
+  let shelfOpen = false;
+  const logo = createLogo('xs');
+  const shelfBtn = iconButton('cassette', 'Canzoni vecchie', 'icon-btn--sm btn-shelf');
+  const shelfBack = h('button', { type: 'button', class: 'shelf-back', 'aria-label': 'Vecchie, torna indietro', hidden: true },
+    [h('span', { class: 'icon-btn' }, [svg(ICONS.back)]), 'VECCHIE']);
+  onTap(shelfBtn, () => onShelf && onShelf(true));
+  onTap(shelfBack, () => onShelf && onShelf(false));
+  /** @returns {boolean} true when the other list is now shown */
+  function setShelf(s) {
+    const open = !!(s && s.open), swapped = open !== shelfOpen;
+    shelfOpen = open;
+    shelfBtn.hidden = !s || open;
+    shelfBack.hidden = !open;
+    logo.hidden = open;
+    return swapped;
+  }
+
+  const list = createSongList({ onSelect: (id) => selectSong(id) });
+  const picker = createDiffPicker({
+    onChange: (id) => { diffId = id; paint(); onSelectDifficulty && onSelectDifficulty(id); },
+  });
 
   const bestRank = h('span', { class: 'rk rk-none' }, '—');
   const bestScore = h('span', { class: 'best-score' }, '');
@@ -103,85 +122,48 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
   }, { guardMs: 600 });
 
   const el = h('section', { class: 'screen scr-select' }, [
-    h('header', { class: 'sel-head' }, [createLogo('xs'), gear]),
+    h('header', { class: 'sel-head' }, [logo, shelfBack, shelfBtn, gear]),     // LEGACY-SHELF: just createLogo('xs'), gear
     h('div', { class: 'sel-body' }, [
-      cardsWrap,
-      h('div', { class: 'sel-side' }, [diffHost, bestEl, playBtn]),
+      list.el,
+      h('div', { class: 'sel-side' }, [picker.el, bestEl, playBtn]),
     ]),
   ]);
 
-  function buildCards() {
-    cardsWrap.textContent = '';
-    songs.forEach((s, i) => {
-      const meta = [s.bpm ? Math.round(s.bpm) + ' BPM' : null, fmtTime(s.duration) || null].filter(Boolean).join(' · ');
-      const card = h('button', {
-        type: 'button', class: 'song-card', role: 'radio', 'data-id': s.id,
-        style: `--ha:${s.theme?.hueA ?? 300};--hb:${s.theme?.hueB ?? 185}`,
-      }, [
-        createCover(s, i),
-        h('span', { class: 'sel-tick', 'aria-hidden': 'true' }, [svg(ICONS.check)]),
-        h('span', { class: 'song-meta' }, [
-          h('span', { class: 'song-title' }, s.title || s.id),
-          meta ? h('span', { class: 'song-sub' }, meta) : null,
-        ]),
-      ]);
-      onTap(card, () => {
-        if (s.id === songId) return;
-        songId = s.id;
-        // keep the difficulty if the new song has it, else its first one
-        const d = s.difficulties || [];
-        if (d.length && !d.some((x) => x.id === diffId)) {
-          diffId = d[0].id;
-          onSelectDifficulty && onSelectDifficulty(diffId);
-        }
-        paint();
-        onSelectSong && onSelectSong(s.id);
-      }, { guardMs: 150 });
-      cardsWrap.appendChild(card);
-    });
-    cardsWrap.style.setProperty('--count', String(Math.max(1, songs.length)));
-    cardsWrap.classList.toggle('is-many', songs.length > 2);   // 3+ songs: 2-column grid
+  const songById = (id) => songs.find((s) => s.id === id);
+
+  function selectSong(id) {
+    if (!id || id === songId || !songById(id)) return;
+    songId = id;
+    const d = closestDiff(songById(id), diffId);   // keep the difficulty if the new song has it
+    const diffChanged = d !== diffId;
+    diffId = d;
+    paint();
+    list.reveal();
+    if (diffChanged && onSelectDifficulty) onSelectDifficulty(diffId);
+    onSelectSong && onSelectSong(id);
   }
 
-  function buildDiff(song) {
-    const diffs = (song?.difficulties?.length ? song.difficulties : [{ id: 'easy', label: 'Facile' }, { id: 'hard', label: 'Difficile' }]);
-    const key = diffs.map((d) => d.id + d.label).join('|');
-    if (key === diffKey && diffSeg) { diffSeg.set(diffId); return; }
-    diffKey = key;
-    diffSeg = createSegmented({
-      options: diffs.map((d) => ({ id: d.id, label: String(d.label || d.id).toUpperCase() })),
-      value: diffId,
-      label: 'Difficoltà',
-      cls: 'seg--diff',
-      onChange: (id) => { diffId = id; paint(); onSelectDifficulty && onSelectDifficulty(id); },
-    });
-    diffHost.textContent = '';
-    diffHost.appendChild(diffSeg.el);
-  }
-
+  let diffCls = '';
   function paint() {
-    const song = songs.find((s) => s.id === songId) || songs[0];
-    if (song && songId !== song.id) songId = song.id;
-    for (const c of cardsWrap.children) {
-      const on = c.dataset.id === songId;
-      c.classList.toggle('is-sel', on);
-      c.setAttribute('aria-checked', on ? 'true' : 'false');
-    }
-    if (song) {
-      el.style.setProperty('--ha', String(song.theme?.hueA ?? 300));
-      el.style.setProperty('--hb', String(song.theme?.hueB ?? 185));
-    }
-    buildDiff(song);
-    el.dataset.diff = diffId;
+    const song = songById(songId) || songs[0];
+    if (!song) return;
+    songId = song.id;
+    diffId = closestDiff(song, diffId);
+    el.style.setProperty('--ha', String(song.theme?.hueA ?? 300));
+    el.style.setProperty('--hb', String(song.theme?.hueB ?? 185));
+    const cls = diffClass(diffId);                 // sets the accent for the levels on the cards
+    if (cls !== diffCls) { if (diffCls) list.el.classList.remove(diffCls); list.el.classList.add(cls); diffCls = cls; }
+    list.update({ songId, diffId, best });
+    picker.set(shelfOpen ? withMissing(diffsOf(song)) : diffsOf(song), diffId);     // LEGACY-SHELF: just diffsOf(song)
 
-    const rec = best && best[`${songId}:${diffId}`];
+    const rec = best[`${songId}:${diffId}`];
     const hasRec = !!(rec && (rec.score > 0 || rec.rank));
     bestEl.classList.toggle('is-empty', !hasRec);
     bestRank.className = rankClass(hasRec ? rec.rank : null);
     bestRank.textContent = hasRec && rec.rank ? rec.rank : '—';
     bestScore.textContent = hasRec ? fmtInt(rec.score) : '';
     bestFC.hidden = !(hasRec && rec.fullCombo);
-    playBtn.setAttribute('aria-label', `Gioca ${song?.title || ''} ${diffId === 'hard' ? 'difficile' : 'facile'}`.trim());
+    playBtn.setAttribute('aria-label', `Gioca ${song.title || ''}, ${diffLabel(song, diffId)}`);
   }
 
   function setPreparing(on) {
@@ -193,17 +175,30 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
 
   return {
     el,
-    /** data: { songs, selectedSongId, selectedDiff, best } — safe to call repeatedly. */
-    set(data = {}) {
-      if (Array.isArray(data.songs)) {
-        songs = data.songs;
-        const key = songs.map((s) => [s.id, s.title, s.bpm, s.duration, s.theme?.hueA, s.theme?.hueB].join('~')).join('|');
-        if (key !== songsKey) { songsKey = key; buildCards(); }
-      }
+    /** data: { songs, selectedSongId, selectedDiff, best, shelf } — safe to call repeatedly.
+     *  shelf (LEGACY-SHELF): null = no button, { open } = is `songs` the list of the old ones?
+     *  entering: the screen is about to open → the selected card is placed in view at once. */
+    set(data = {}, entering = false) {
+      const before = songId;
+      const swapped = setShelf(data.shelf);                // LEGACY-SHELF
       if (data.selectedSongId) songId = data.selectedSongId;
       if (data.selectedDiff) diffId = data.selectedDiff;
       if (data.best) best = data.best;
+      if (Array.isArray(data.songs)) { songs = data.songs; list.setSongs(songs); }
       paint();
+      if (swapped && !entering && !reducedMotion()) {      // LEGACY-SHELF
+        animate(list.el, [{ opacity: 0, transform: `translateX(${shelfOpen ? 18 : -18}px)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
+      }
+      if (entering || swapped) { list.layout(); list.reveal(true); } else if (songId !== before) list.reveal();
+    },
+    /** Arrow keys (desktop): the difficulty when it has the focus, otherwise the songs. */
+    arrow(key) {
+      const dx = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0;
+      const dy = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0;
+      if (picker.el.contains(document.activeElement)) { picker.step(dx || dy); return; }
+      const inList = list.el.contains(document.activeElement);
+      selectSong(list.neighbour(dx, dy));
+      if (inList) list.focusSelected();
     },
     setPreparing,
     isPreparing: () => preparing,

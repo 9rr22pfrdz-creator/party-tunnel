@@ -1,16 +1,16 @@
 # PARTY TUNNEL
 
-Gioco ritmico in stile Beat Saber per il browser dello smartphone (pensato per iPhone + Safari, in orizzontale).
+Gioco ritmico a due pollici per il browser dello smartphone (pensato per iPhone + Safari, in orizzontale).
 Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedelico a tempo di musica: si tagliano con i **pollici**, strisciando sullo schermo.
 
-**Gioca subito:** https://<user>.github.io/party-tunnel/
+**Gioca subito:** https://9rr22pfrdz-creator.github.io/party-tunnel/
 
 ## Come si gioca
 
 - Striscia il pollice **attraverso la nota, nel verso della freccia** (le note con il pallino accettano qualsiasi verso). Pollice sinistro per le note magenta, destro per quelle azzurre.
-- Taglia quando la nota **cambia colore** (diventa oro / lime): è il momento giusto. Le catene di note ravvicinate si tagliano con un solo gesto.
+- Taglia quando la nota **cambia colore**: è il momento giusto. Le catene di note ravvicinate si tagliano con un solo gesto.
 
-Due brani, due livelli di difficoltà (Facile / Difficile). Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
+Sei brani, quattro difficoltà (Facile / Medio / Difficile / Esperto); ogni mappa ha un livello da 1 a 10. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Nelle impostazioni: ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 
 Consiglio: su iPhone gira il telefono in orizzontale e, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.
@@ -26,19 +26,22 @@ python3 -m http.server 8100
 poi apri http://localhost:8100/ (con il mouse si gioca trascinando).
 
 Parametri utili per i test: `?debug=1` (fps, tempo, latenza), `?autoplay=1` (gioca da solo),
-`?song=track1&diff=hard&autostart=1`.
+`?song=synthwave&diff=hard&autostart=1`.
 
-## Rigenerare le mappe
+## Aggiungere o rigenerare un brano
 
-Servono Python 3 con `numpy`, `scipy`, `librosa` e `soundfile`, più `ffmpeg` nel PATH per decodificare gli MP3.
+Servono Python 3 con `numpy`, `scipy`, `librosa` e `soundfile`, più `ffmpeg` nel PATH.
 
 ```sh
-python3 tools/analyze.py          # analisi dei brani → analysis/track*.json (+ REPORT.md)
-python3 tools/generate_maps.py    # mappe → maps/*.json e aggiornamento di songs.json
-python3 tools/validate_maps.py    # controlli sulle mappe
-node tests/run.mjs                # test della logica di gioco (Node 18+)
+python3 tools/extend_songs.py --src CARTELLA_WAV   # tagli e allungamenti (tools/song_edits.json) → assets/audio/*.mp3
+python3 tools/analyze.py                           # analisi dei brani → analysis/*.json (+ REPORT.md)
+python3 tools/generate_maps.py                     # mappe → maps/*.json e aggiornamento di songs.json
+python3 tools/validate_maps.py                     # regole delle mappe (docs/MAPPING.md)
+node tests/playable.mjs                            # pollici simulati: nessuna mappa deve essere impossibile
+node tests/run.mjs                                 # test della logica di gioco (Node 18+)
 ```
 
+I WAV originali non sono nel repository. Le regole con cui nascono le mappe sono in `docs/MAPPING.md`.
 La generazione è deterministica: gli stessi file di analisi producono sempre le stesse mappe.
 
 ## Struttura

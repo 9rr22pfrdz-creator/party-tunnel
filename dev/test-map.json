@@ -4,10 +4,10 @@
   "difficulty": "easy",
   "bpm": 120,
   "leadTime": 2,
-  "duration": 42,
-  "musicEnd": 41.5,
-  "beats": [0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36,36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42],
-  "downbeats": [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42],
+  "duration": 48,
+  "musicEnd": 47.5,
+  "beats": [0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36,36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42,42.5,43,43.5,44,44.5,45,45.5,46,46.5,47,47.5,48],
+  "downbeats": [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48],
   "sections": [
     {
       "t0": 0,
@@ -35,8 +35,14 @@
     },
     {
       "t0": 36,
-      "t1": 42,
+      "t1": 41,
       "energy": 0.45,
+      "kind": "verse"
+    },
+    {
+      "t0": 41,
+      "t1": 48,
+      "energy": 0.6,
       "kind": "outro"
     }
   ],
@@ -160,6 +166,36 @@
     {"id":102,"t":38.5,"lane":1,"row":0,"hand":"L","dir":"U","chain":null},
     {"id":103,"t":38.75,"lane":2,"row":0,"hand":"R","dir":"U","chain":null},
     {"id":104,"t":39,"lane":1,"row":1,"hand":"L","dir":"D","chain":null},
-    {"id":105,"t":39.25,"lane":2,"row":1,"hand":"R","dir":"D","chain":null}
+    {"id":105,"t":39.25,"lane":2,"row":1,"hand":"R","dir":"D","chain":null},
+    {"id":106,"t":41,"lane":0,"row":2,"hand":"L","dir":"D","chain":{"id":12,"index":0,"count":5}},
+    {"id":107,"t":41.045,"lane":0,"row":1,"hand":"L","dir":"D","chain":{"id":12,"index":1,"count":5}},
+    {"id":108,"t":41.09,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":12,"index":2,"count":5}},
+    {"id":109,"t":41.135,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":12,"index":3,"count":5}},
+    {"id":110,"t":41.18,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":12,"index":4,"count":5}},
+    {"id":111,"t":42,"lane":3,"row":0,"hand":"R","dir":"U","chain":{"id":13,"index":0,"count":5}},
+    {"id":112,"t":42.045,"lane":3,"row":1,"hand":"R","dir":"U","chain":{"id":13,"index":1,"count":5}},
+    {"id":113,"t":42.09,"lane":3,"row":2,"hand":"R","dir":"U","chain":{"id":13,"index":2,"count":5}},
+    {"id":114,"t":42.135,"lane":3,"row":2,"hand":"R","dir":"U","chain":{"id":13,"index":3,"count":5}},
+    {"id":115,"t":42.18,"lane":3,"row":2,"hand":"R","dir":"U","chain":{"id":13,"index":4,"count":5}},
+    {"id":116,"t":43,"lane":3,"row":1,"hand":"R","dir":"L","chain":{"id":14,"index":0,"count":5}},
+    {"id":117,"t":43.045,"lane":2,"row":1,"hand":"R","dir":"L","chain":{"id":14,"index":1,"count":5}},
+    {"id":118,"t":43.09,"lane":1,"row":1,"hand":"R","dir":"L","chain":{"id":14,"index":2,"count":5}},
+    {"id":119,"t":43.135,"lane":0,"row":1,"hand":"R","dir":"L","chain":{"id":14,"index":3,"count":5}},
+    {"id":120,"t":43.18,"lane":0,"row":1,"hand":"R","dir":"L","chain":{"id":14,"index":4,"count":5}},
+    {"id":121,"t":44,"lane":0,"row":2,"hand":"L","dir":"DR","chain":{"id":15,"index":0,"count":5}},
+    {"id":122,"t":44.045,"lane":0,"row":1,"hand":"L","dir":"DR","chain":{"id":15,"index":1,"count":5}},
+    {"id":123,"t":44.09,"lane":1,"row":1,"hand":"L","dir":"DR","chain":{"id":15,"index":2,"count":5}},
+    {"id":124,"t":44.135,"lane":1,"row":0,"hand":"L","dir":"DR","chain":{"id":15,"index":3,"count":5}},
+    {"id":125,"t":44.18,"lane":1,"row":0,"hand":"L","dir":"DR","chain":{"id":15,"index":4,"count":5}},
+    {"id":126,"t":45,"lane":0,"row":2,"hand":"L","dir":"D","chain":{"id":16,"index":0,"count":5}},
+    {"id":127,"t":45,"lane":3,"row":2,"hand":"R","dir":"D","chain":{"id":17,"index":0,"count":5}},
+    {"id":128,"t":45.045,"lane":0,"row":1,"hand":"L","dir":"D","chain":{"id":16,"index":1,"count":5}},
+    {"id":129,"t":45.045,"lane":3,"row":1,"hand":"R","dir":"D","chain":{"id":17,"index":1,"count":5}},
+    {"id":130,"t":45.09,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":16,"index":2,"count":5}},
+    {"id":131,"t":45.09,"lane":3,"row":0,"hand":"R","dir":"D","chain":{"id":17,"index":2,"count":5}},
+    {"id":132,"t":45.135,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":16,"index":3,"count":5}},
+    {"id":133,"t":45.135,"lane":3,"row":0,"hand":"R","dir":"D","chain":{"id":17,"index":3,"count":5}},
+    {"id":134,"t":45.18,"lane":0,"row":0,"hand":"L","dir":"D","chain":{"id":16,"index":4,"count":5}},
+    {"id":135,"t":45.18,"lane":3,"row":0,"hand":"R","dir":"D","chain":{"id":17,"index":4,"count":5}}
   ]
 }

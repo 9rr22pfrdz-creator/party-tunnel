@@ -2,6 +2,7 @@
 // iOS Safari and desktop: whole-track dragging, big hit areas, keyboard support).
 import { h, svg, onTap, clamp } from './dom.js';
 import { ICONS } from './icons.js';
+import { diffClass } from './diff.js';
 
 /**
  * Horizontal slider.
@@ -122,6 +123,88 @@ export function createSegmented(opts) {
   }
   paint();
   return { el, set(v) { value = v; paint(); }, get: () => value };
+}
+
+/**
+ * Chart level 1–10: a number plus ten rising bars, in the accent of the difficulty in scope
+ * (--dc). The bars are one masked strip whose fill is scaled, so changing level is a transform.
+ */
+export function createLevel({ number = true } = {}) {
+  const fill = h('i');
+  const num = number ? h('b', { class: 'lv-n' }) : null;
+  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true }, [h('span', { class: 'lv-bars' }, [fill]), num]);
+  let shown = -1;
+  return {
+    el,
+    set(level) {
+      if (level === shown) return;
+      shown = level;
+      el.hidden = !(level > 0);
+      fill.style.transform = `scaleX(${level / 10})`;
+      if (num) num.textContent = level > 0 ? String(level) : '';
+    },
+  };
+}
+
+/**
+ * Difficulty selector: one button per difficulty, each with its own accent and the level of
+ * the current song at that difficulty. set([{ id, label, level }], value) — safe to repeat.
+ * LEGACY-SHELF: { off: true } = dimmed, cannot be picked.
+ */
+export function createDiffPicker({ onChange }) {
+  const el = h('div', { class: 'diffs', role: 'radiogroup', 'aria-label': 'Difficoltà' });
+  let key = '';
+  let items = [];
+  let value = null;
+
+  function paint() {
+    for (const it of items) {
+      const on = it.id === value;
+      it.btn.classList.toggle('is-on', on);
+      it.btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      it.btn.tabIndex = on ? 0 : -1;
+    }
+  }
+  function pick(id) {
+    if (id === value) return;
+    value = id;
+    paint();
+    if (onChange) onChange(id);
+  }
+
+  return {
+    el,
+    set(options, v) {
+      const k = options.map((o) => o.id + o.label).join('|');
+      if (k !== key) {
+        key = k;
+        el.textContent = '';
+        el.dataset.n = String(options.length);
+        items = options.map((o) => {
+          const level = createLevel({ number: false });
+          const btn = h('button', { type: 'button', class: `diff-btn ${diffClass(o.id)}`, role: 'radio', 'data-id': o.id }, [
+            h('span', { class: 'diff-label' }, o.label), level.el,
+          ]);
+          onTap(btn, () => pick(o.id), { guardMs: 120 });
+          el.appendChild(btn);
+          return { id: o.id, btn, level };
+        });
+      }
+      options.forEach((o, i) => {
+        items[i].level.set(o.level);
+        items[i].btn.disabled = !!o.off;           // LEGACY-SHELF
+        items[i].btn.setAttribute('aria-label', o.level ? `${o.label}, livello ${o.level} su 10` : o.label);
+      });
+      value = v;
+      paint();
+    },
+    /** Next / previous difficulty (keyboard). */
+    step(d) {
+      const it = items[items.findIndex((x) => x.id === value) + d];
+      if (it && it.btn.disabled) { this.step(d + Math.sign(d)); return; }   // LEGACY-SHELF
+      if (it) { pick(it.id); it.btn.focus({ preventScroll: true }); }
+    },
+  };
 }
 
 /** On/off switch. opts: { value, label (aria), onChange(bool) } */

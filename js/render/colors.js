@@ -109,36 +109,56 @@ export function hueColor(deg, L = 0.7, C = 0.25, out = [0, 0, 0]) {
   return oklchToLinear(L, C, lch[2], out);
 }
 
+// Hue bands the notes travel through. Scenery of those hues turns toward the nearest free hue (violet
+// or green) and gets a little darker, so that nothing around looks like a note.
+const NOTE_BANDS = [[COLORS.NOTE_L_BASE, COLORS.NOTE_L_HOT], [COLORS.NOTE_R_BASE, COLORS.NOTE_R_HOT]].map(([a, b]) => {
+  const h0 = linearToOklch(hexToLinear(a))[2], h1 = linearToOklch(hexToLinear(b))[2];
+  const half = Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0)) / 2;
+  return { mid: h0 + half, half: Math.abs(half) };
+});
+function yieldToNotes(rgb) {
+  const c = linearToOklch(rgb);
+  for (const b of NOTE_BANDS) {
+    const d = Math.atan2(Math.sin(c[2] - b.mid), Math.cos(c[2] - b.mid));
+    const inside = b.half + 0.45 - Math.abs(d);                               // 26° of margin
+    if (inside <= 0) continue;
+    return oklchToLinear(c[0] * (1 - 0.16 * Math.min(1, inside / 0.3)), c[1], c[2] + 0.9 * inside * (d < 0 ? -1 : 1), rgb);
+  }
+  return rgb;
+}
+
+const PAL_STEPS = 16;          // entries from one accent to the next
 /**
- * Environment palette: COLORS.ACCENTS, optionally pulled toward the song theme
- * hues (alternating A / B) so each song has its own mood. Returns a
- * Float32Array of 6 × rgb (linear).
+ * Environment palette: COLORS.ACCENTS, optionally pulled toward the song theme hues (alternating
+ * A / B) so each song has its own mood. Returns a closed loop of linear rgb entries, PAL_STEPS per
+ * accent, blended in OKLCH: every color on the way is vivid (an RGB blend of violet and green is
+ * grey) and off the hues of the notes.
  */
 export function makePalette(theme) {
   const n = COLORS.ACCENTS.length;
-  const pal = new Float32Array(n * 3);
-  const tmp = [0, 0, 0];
+  const themed = theme && Number.isFinite(theme.hueA) && Number.isFinite(theme.hueB);
+  const key = [];
   for (let i = 0; i < n; i++) {
     const acc = hexToLinear(COLORS.ACCENTS[i]);
-    if (theme && Number.isFinite(theme.hueA) && Number.isFinite(theme.hueB)) {
-      const th = hueColor(i % 2 === 0 ? theme.hueA : theme.hueB, 0.68, 0.26);
-      mixOklch(acc, th, 0.5, tmp);
-    } else {
-      tmp[0] = acc[0]; tmp[1] = acc[1]; tmp[2] = acc[2];
-    }
+    key.push(themed ? mixOklch(acc, hueColor(i % 2 === 0 ? theme.hueA : theme.hueB, 0.68, 0.26), 0.5) : acc);
+  }
+  const pal = new Float32Array(n * PAL_STEPS * 3);
+  const tmp = [0, 0, 0];
+  for (let i = 0; i < n * PAL_STEPS; i++) {
+    const a = (i / PAL_STEPS) | 0, f = (i % PAL_STEPS) / PAL_STEPS;
+    yieldToNotes(mixOklch(key[a], key[(a + 1) % n], f * f * (3 - 2 * f), tmp));
     pal[i * 3] = tmp[0]; pal[i * 3 + 1] = tmp[1]; pal[i * 3 + 2] = tmp[2];
   }
   return pal;
 }
 
-/** Smoothly cycle through a palette: position p (any real), wraps around. */
+/** Smoothly cycle through a palette: position p (any real, 1 = one accent further), wraps around. */
 export function samplePalette(pal, p, out, off = 0) {
   const n = pal.length / 3;
-  let x = p % n; if (x < 0) x += n;
-  const i = x | 0, f = x - i, j = ((i + 1) % n) * 3, k = i * 3;
-  const s = f * f * (3 - 2 * f);
-  out[off] = pal[k] + (pal[j] - pal[k]) * s;
-  out[off + 1] = pal[k + 1] + (pal[j + 1] - pal[k + 1]) * s;
-  out[off + 2] = pal[k + 2] + (pal[j + 2] - pal[k + 2]) * s;
+  let x = (p * PAL_STEPS) % n; if (x < 0) x += n;
+  const i = Math.min(n - 1, x | 0), f = x - i, j = ((i + 1) % n) * 3, k = i * 3;
+  out[off] = pal[k] + (pal[j] - pal[k]) * f;
+  out[off + 1] = pal[k + 1] + (pal[j + 1] - pal[k + 1]) * f;
+  out[off + 2] = pal[k + 2] + (pal[j + 2] - pal[k + 2]) * f;
   return out;
 }

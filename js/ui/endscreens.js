@@ -2,18 +2,14 @@
 import { h, onTap, fmtInt, fmtPct, toPercent, clamp01, reducedMotion, createDigits } from './dom.js';
 import { textButton } from './controls.js';
 import { rankClass } from './menus.js';
+import { diffLabel, diffClass } from './diff.js';
 
 const ARM_MS = 750;   // buttons ignore taps right after the screen appears (thumbs are mid-swipe)
-
-function diffLabel(song, diffId) {
-  const d = song?.difficulties?.find((x) => x.id === diffId);
-  return String(d?.label || (diffId === 'hard' ? 'Difficile' : 'Facile')).toUpperCase();
-}
 
 function songLine(song, diffId) {
   return h('div', { class: 'song-line' }, [
     h('span', { class: 'sl-title' }, song?.title || ''),
-    h('span', { class: 'sl-diff diff-' + (diffId || 'easy') }, diffLabel(song, diffId)),
+    diffId ? h('span', { class: `sl-diff ${diffClass(diffId)}` }, diffLabel(song, diffId)) : null,
   ]);
 }
 

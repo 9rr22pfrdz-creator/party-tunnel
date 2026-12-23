@@ -8,7 +8,9 @@ const TRAIL_S = 0.14;            // trail length in seconds
 const MAXP = 96;                 // max resampled points per trail
 const POPUPS = 28;
 const CROSSES = 10;
-const POPUP_LIFE = 0.62, CROSS_LIFE = 0.55;
+const POPUP_LIFE = 0.5, CROSS_LIFE = 0.55;
+const POPUP_SIDE = 50;           // px: a score starts beside its note, on the outer side ...
+const POPUP_DRIFT = 28;          // ... and slides further out, away from where the next arrows are read
 const WHITE = [255, 255, 255];
 
 function hexRgb(hex) {
@@ -36,7 +38,7 @@ export function createFx2D(canvas) {
   const lx = new Float32Array(MAXP), ly = new Float32Array(MAXP), rx = new Float32Array(MAXP), ry = new Float32Array(MAXP);
 
   const popups = [];
-  for (let i = 0; i < POPUPS; i++) popups.push({ alive: false, x: 0, y: 0, age: 0, text: '', rgb: [255, 255, 255] });
+  for (let i = 0; i < POPUPS; i++) popups.push({ alive: false, x: 0, y: 0, drift: 0, age: 0, life: 1, text: '', rgb: [255, 255, 255] });
   let popCursor = 0;
   const crosses = [];
   for (let i = 0; i < CROSSES; i++) crosses.push({ alive: false, x: 0, y: 0, age: 0 });
@@ -52,14 +54,18 @@ export function createFx2D(canvas) {
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     scaleUI = Math.max(0.75, Math.min(1.6, Math.min(w, h) / 390));
-    popupFont = `700 ${Math.round(17 * scaleUI)}px Unbounded, Outfit, system-ui, sans-serif`;
+    popupFont = `700 ${Math.round(15 * scaleUI)}px Unbounded, Outfit, system-ui, sans-serif`;
     dirty = true;
   }
   function setQuality(q) { quality = q; }
 
-  function popup(x, y, score, color) {
+  /** Floating score. pace (0..1] shortens its life on fast charts. */
+  function popup(x, y, score, color, pace = 1) {
     const p = popups[popCursor]; popCursor = (popCursor + 1) % POPUPS;
-    p.alive = true; p.x = x; p.y = y; p.age = 0;
+    const margin = 26 * scaleUI;               // the number stays on screen (portrait outer lanes)
+    const out = (x < w / 2 ? -1 : 1) * scaleUI, keep = (v) => Math.max(margin, Math.min(w - margin, v));
+    p.alive = true; p.x = keep(x + POPUP_SIDE * out); p.y = y; p.age = 0; p.life = POPUP_LIFE * pace;
+    p.drift = keep(p.x + POPUP_DRIFT * out) - p.x;
     let t = textCache.get(score);
     if (t === undefined) { t = String(score); textCache.set(score, t); }
     p.text = t;
@@ -231,22 +237,24 @@ export function createFx2D(canvas) {
       const p = popups[pi];
       if (!p.alive) continue;
       p.age += adv;
-      if (p.age >= POPUP_LIFE) { p.alive = false; continue; }
+      if (p.age >= p.life) { p.alive = false; continue; }
       if (!fontSet) {
         ctx.font = popupFont;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         fontSet = true;
       }
-      const k = p.age / POPUP_LIFE;
-      const rise = 34 * scaleUI * (1 - (1 - k) * (1 - k));
+      const k = p.age / p.life;
+      const ease = 1 - (1 - k) * (1 - k);
+      const rise = 34 * scaleUI * ease;
+      const x = p.x + p.drift * ease;
       const a = k < 0.1 ? k / 0.1 : 1 - Math.pow((k - 0.1) / 0.9, 2);
       const y = p.y - 26 * scaleUI - rise;
       ctx.globalAlpha = a * 0.9;
       ctx.fillStyle = 'rgba(5,1,13,0.75)';
-      ctx.fillText(p.text, p.x + 1.5, y + 2);
+      ctx.fillText(p.text, x + 1.5, y + 2);
       ctx.globalAlpha = a;
       ctx.fillStyle = rgba(p.rgb, 1);
-      ctx.fillText(p.text, p.x, y);
+      ctx.fillText(p.text, x, y);
       ctx.globalAlpha = 1;
       dirty = true;
     }

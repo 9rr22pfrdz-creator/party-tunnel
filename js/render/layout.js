@@ -13,7 +13,7 @@
 
 import { LANES, ROWS, WORLD, HIT } from '../config.js';
 
-export const CAM_DIST = 5.6;      // camera → hit plane (m): sets how strong the perspective rush is
+export const CAM_DIST = 9.5;      // camera → hit plane (m): sets how strong the perspective rush is
 export const NOTE_SIZE = 0.5;     // note cube edge (m) — constant; the grid spacing adapts instead
 export const GRID_FLOOR_GAP = 0.5; // floor (y = 0) → bottom edge of the lowest row (m)
 export const PAST_COMPRESS = 1.1; // m: notes past the hit plane ease out toward this drawn z
@@ -21,7 +21,7 @@ export const NEAR = 0.05;
 export const FAR = 220;
 
 // Far notes get a non-physical size boost so the arrow is readable early.
-const BOOST = 1.15;               // extra scale at full distance
+const BOOST = 0.5;                // extra scale at full distance
 const BOOST_U0 = 0.035, BOOST_U1 = 0.6; // ramp (fraction of SPAWN_DIST)
 
 /** Drawn z for a physical note z: identity in front of the plane, eased once past it. */

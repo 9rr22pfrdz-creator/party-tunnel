@@ -37,6 +37,7 @@ uniform float uGlow;     // amount of soft outer glow
 uniform float uWhite;    // how much the core goes toward white
 uniform float uFlowAmt;  // flowing pulse along the beam (0 = none)
 uniform float uFlow;
+uniform float uPeak;     // brightest channel allowed: more light, same hue
 varying vec2 vUv;
 varying vec4 vCol;
 varying float vAlpha;
@@ -48,14 +49,16 @@ void main() {
   float flow = 1.0 + uFlowAmt * (0.5 + 0.5 * sin(vUv.x * 18.0 - uFlow * 14.0));
   vec3 c = vCol.rgb * (core + glow) + vec3(core * core) * uWhite;
   float k = vCol.a * vAlpha * ends * flow;
-  gl_FragColor = vec4(c * k, 1.0);
+  c *= k;
+  c *= min(1.0, uPeak / max(1e-4, max(c.r, max(c.g, c.b))));
+  gl_FragColor = vec4(c, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
 /**
  * @param {number} max   capacity
- * @param {object} o     { core, glow, white, flow, renderOrder }
+ * @param {object} o     { core, glow, white, flow, peak, renderOrder }
  */
 export function createBeams(max, o = {}) {
   const geo = new THREE.InstancedBufferGeometry();
@@ -76,6 +79,7 @@ export function createBeams(max, o = {}) {
     uniforms: {
       uCore: { value: o.core ?? 14 }, uGlow: { value: o.glow ?? 0.4 },
       uWhite: { value: o.white ?? 0.5 }, uFlowAmt: { value: o.flow ?? 0 }, uFlow: { value: 0 },
+      uPeak: { value: o.peak ?? 1.6 },
     },
     transparent: true, depthWrite: false, depthTest: true,
     blending: THREE.AdditiveBlending, side: THREE.DoubleSide,

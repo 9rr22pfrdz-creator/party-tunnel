@@ -2,126 +2,290 @@
   "version": 1,
   "songs": [
     {
-      "id": "track1",
-      "title": "Acid Bloom",
+      "id": "synthwave",
+      "title": "Neon Horizon",
+      "genre": "Synthwave",
       "artist": "",
-      "audio": "assets/audio/track1.mp3",
-      "bpm": 94,
-      "duration": 179.06,
-      "musicEnd": 178.5,
+      "audio": "assets/audio/synthwave.mp3",
+      "bpm": 110,
+      "duration": 92.72,
+      "musicEnd": 92.53,
       "preview": {
-        "start": 154.02,
+        "start": 26.27,
         "duration": 12
       },
       "theme": {
-        "hueA": 300,
-        "hueB": 185
+        "hueA": 325,
+        "hueB": 190
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/track1.easy.json",
-          "noteCount": 242
+          "map": "maps/synthwave.easy.json",
+          "noteCount": 126,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/synthwave.normal.json",
+          "noteCount": 184,
+          "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/track1.hard.json",
-          "noteCount": 522
+          "map": "maps/synthwave.hard.json",
+          "noteCount": 262,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/synthwave.expert.json",
+          "noteCount": 397,
+          "level": 9
         }
       ]
     },
     {
-      "id": "track2",
-      "title": "Neon Vortex",
+      "id": "moombahton",
+      "title": "Tropic Voltage",
+      "genre": "Moombahton",
       "artist": "",
-      "audio": "assets/audio/track2.mp3",
-      "bpm": 94,
-      "duration": 179.53,
-      "musicEnd": 179.32,
+      "audio": "assets/audio/moombahton.mp3",
+      "bpm": 104,
+      "duration": 121.56,
+      "musicEnd": 121.32,
       "preview": {
-        "start": 124.75,
+        "start": 32.46,
         "duration": 12
       },
       "theme": {
-        "hueA": 25,
-        "hueB": 265
+        "hueA": 28,
+        "hueB": 150
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/track2.easy.json",
-          "noteCount": 249
+          "map": "maps/moombahton.easy.json",
+          "noteCount": 156,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/moombahton.normal.json",
+          "noteCount": 253,
+          "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/track2.hard.json",
-          "noteCount": 521
+          "map": "maps/moombahton.hard.json",
+          "noteCount": 338,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/moombahton.expert.json",
+          "noteCount": 461,
+          "level": 8
         }
       ]
     },
     {
-      "id": "track3",
-      "title": "Liquid Voltage",
+      "id": "nudisco",
+      "title": "Mirrorball Fever",
+      "genre": "Nu-disco",
       "artist": "",
-      "audio": "assets/audio/track3.mp3",
-      "bpm": 176,
-      "duration": 60.59,
-      "musicEnd": 60.58,
+      "audio": "assets/audio/nudisco.mp3",
+      "bpm": 123,
+      "duration": 88.81,
+      "musicEnd": 88.69,
       "preview": {
-        "start": 44.24,
+        "start": 15.59,
         "duration": 12
       },
       "theme": {
-        "hueA": 200,
-        "hueB": 320
+        "hueA": 48,
+        "hueB": 300
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/track3.easy.json",
-          "noteCount": 73
+          "map": "maps/nudisco.easy.json",
+          "noteCount": 110,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/nudisco.normal.json",
+          "noteCount": 176,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/track3.hard.json",
-          "noteCount": 159
+          "map": "maps/nudisco.hard.json",
+          "noteCount": 241,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/nudisco.expert.json",
+          "noteCount": 364,
+          "level": 9
         }
       ]
     },
     {
-      "id": "track4",
-      "title": "Mandala Drive",
+      "id": "phonk1",
+      "title": "Midnight Cowbell",
+      "genre": "Drift phonk",
       "artist": "",
-      "audio": "assets/audio/track4.mp3",
-      "bpm": 143,
-      "duration": 60.97,
-      "musicEnd": 60.79,
+      "audio": "assets/audio/phonk1.mp3",
+      "bpm": 130,
+      "duration": 89.45,
+      "musicEnd": 89.28,
       "preview": {
-        "start": 27.59,
+        "start": 22.08,
         "duration": 12
       },
       "theme": {
-        "hueA": 95,
+        "hueA": 0,
         "hueB": 280
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/track4.easy.json",
-          "noteCount": 91
+          "map": "maps/phonk1.easy.json",
+          "noteCount": 117,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/phonk1.normal.json",
+          "noteCount": 178,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/track4.hard.json",
-          "noteCount": 202
+          "map": "maps/phonk1.hard.json",
+          "noteCount": 239,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/phonk1.expert.json",
+          "noteCount": 380,
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "phonk2",
+      "title": "Ghost Drift",
+      "genre": "Drift phonk",
+      "artist": "",
+      "audio": "assets/audio/phonk2.mp3",
+      "bpm": 130,
+      "duration": 90.03,
+      "musicEnd": 89.66,
+      "preview": {
+        "start": 14.72,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 265,
+        "hueB": 170
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/phonk2.easy.json",
+          "noteCount": 118,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/phonk2.normal.json",
+          "noteCount": 171,
+          "level": 3
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/phonk2.hard.json",
+          "noteCount": 245,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/phonk2.expert.json",
+          "noteCount": 374,
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "dubstep",
+      "title": "Gravity Bloom",
+      "genre": "Melodic dubstep",
+      "artist": "",
+      "audio": "assets/audio/dubstep.mp3",
+      "bpm": 141,
+      "duration": 95.34,
+      "musicEnd": 95.15,
+      "preview": {
+        "start": 27.34,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 205,
+        "hueB": 320
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/dubstep.easy.json",
+          "noteCount": 129,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/dubstep.normal.json",
+          "noteCount": 184,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/dubstep.hard.json",
+          "noteCount": 260,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/dubstep.expert.json",
+          "noteCount": 362,
+          "level": 9
         }
       ]
     }

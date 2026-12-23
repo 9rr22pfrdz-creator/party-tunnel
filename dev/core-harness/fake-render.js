@@ -112,7 +112,7 @@ export function createRenderer({ glCanvas, fxCanvas }) {
         const size = Math.min(P.laneSpacingPx, P.rowSpacingPx) * 0.8 * p.scale * boost * (nt.chain && nt.chain.index > 0 ? 0.7 : 1);
         const base = nt.hand === 'L' ? COLORS.NOTE_L_BASE : COLORS.NOTE_R_BASE;
         const hot = nt.hand === 'L' ? COLORS.NOTE_L_HOT : COLORS.NOTE_R_HOT;
-        let col = mix(base, hot, colorShiftMix(tu));
+        let col = mix(base, hot, colorShiftMix(tu, fs.colorShift));
         g.globalAlpha = Math.min(1, 0.25 + p.scale);
         if (nt.state === 'missed') { col = COLORS.MISS; g.globalAlpha = 0.35; }
         if (nt.state === 'bad') { col = '#888'; g.globalAlpha = 0.5; }

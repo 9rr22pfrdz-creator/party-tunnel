@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -41,6 +41,9 @@ export function noteZ(timeUntilHit, leadTime) {
 // ---- Difficulty -----------------------------------------------------------
 // leadTime: seconds a note is on screen before its hit time (approach time).
 // windowEarly / windowLate: how long before / after the perfect time a cut counts.
+// windowEarly must stay below the shortest gap between two cuts of the same thumb, so a
+// swipe can never reach the next note before the current one is due.
+// colorShift: seconds before the hit at which the note starts changing color (see colorShiftMix).
 export const DIFFICULTY = {
   easy: {
     id: 'easy', label: 'Facile',
@@ -48,6 +51,15 @@ export const DIFFICULTY = {
     windowEarly: 0.24,
     windowLate: 0.20,
     energyPenaltyScale: 0.6,
+    colorShift: 0.65,
+  },
+  normal: {
+    id: 'normal', label: 'Medio',
+    leadTime: 1.75,
+    windowEarly: 0.22,
+    windowLate: 0.185,
+    energyPenaltyScale: 0.75,
+    colorShift: 0.65,
   },
   hard: {
     id: 'hard', label: 'Difficile',
@@ -55,8 +67,18 @@ export const DIFFICULTY = {
     windowEarly: 0.20,
     windowLate: 0.17,
     energyPenaltyScale: 1.0,
+    colorShift: 0.65,
+  },
+  expert: {
+    id: 'expert', label: 'Esperto',
+    leadTime: 1.25,
+    windowEarly: 0.165,
+    windowLate: 0.145,
+    energyPenaltyScale: 1.0,    // not harsher than hard: errors already come faster here
+    colorShift: 0.45,           // shorter cue, or too many notes would be changing color at once
   },
 };
+export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert'];
 
 // ---- Hit detection (all generous on purpose) -------------------------------
 export const HIT = {
@@ -120,34 +142,41 @@ export const PLAY = {
 export const COLORS = {
   BG: '#05010d',
   // Notes: saturated base color far away → "hot" color at the cut moment.
-  NOTE_L_BASE: '#ff1fb4',       // hot magenta  (left thumb)
-  NOTE_L_HOT:  '#ffd21f',       // molten gold
-  NOTE_R_BASE: '#12c8ff',       // electric cyan (right thumb)
-  NOTE_R_HOT:  '#9dff1f',       // acid lime
+  // Left stays warm, right stays cool, all the way: ΔE2000 between the hands is ≥ 25 at every step
+  // of the change, also for red-green colour-blind eyes. A lighter or more violet left base would
+  // turn blue for them; a greener right hot color would turn gold.
+  NOTE_L_BASE: '#e8007e',       // hot magenta  (left thumb)
+  NOTE_L_HOT:  '#ffbe1f',       // molten gold
+  NOTE_R_BASE: '#1488ff',       // electric blue (right thumb)
+  NOTE_R_HOT:  '#66ffe8',       // aqua mint
   ARROW: '#ffffff',
-  TRAIL_L: '#ff4fd8',
-  TRAIL_R: '#3df2ff',
+  TRAIL_L: '#ff4fa8',
+  TRAIL_R: '#3d9dff',
   MISS: '#ff3355',
-  // Environment accents, cycled by the tunnel
-  ACCENTS: ['#7b2cff', '#ff2ec4', '#00e5ff', '#b6ff00', '#ff7a00', '#ffe600'],
+  // Environment accents, cycled by the tunnel: violet, fuchsia, green, lime, purple, orange. The notes
+  // own pink → gold and blue → aqua, so no cyan, yellow or pink here (orange: one touch of warmth).
+  ACCENTS: ['#7b2cff', '#e61fff', '#1fff8a', '#b6ff00', '#a81fff', '#ff6a00'],
   QUALITY: { perfect: '#ffffff', great: '#ffe14d', good: '#7dffb0', ok: '#9aa3ff' },
 };
 
 // The color change is a timing cue: it starts LATE and accelerates.
-// mix = 0 until COLOR_SHIFT.START seconds before the hit, then
-// mix = ((START - timeUntilHit) / START) ^ EXPONENT, reaching 1 at the hit time.
+// mix = 0 until `start` seconds before the hit (DIFFICULTY[..].colorShift, default START), then
+// mix = ((start - timeUntilHit) / start) ^ EXPONENT, reaching 1 at the hit time.
 export const COLOR_SHIFT = {
   START: 0.65,
   EXPONENT: 2.6,
 };
-export function colorShiftMix(timeUntilHit) {
-  if (timeUntilHit >= COLOR_SHIFT.START) return 0;
+export function colorShiftMix(timeUntilHit, start = COLOR_SHIFT.START) {
+  if (timeUntilHit >= start) return 0;
   if (timeUntilHit <= 0) return 1;
-  return Math.pow((COLOR_SHIFT.START - timeUntilHit) / COLOR_SHIFT.START, COLOR_SHIFT.EXPONENT);
+  return Math.pow((start - timeUntilHit) / start, COLOR_SHIFT.EXPONENT);
 }
 
 // ---- Misc -------------------------------------------------------------------
 export const STORAGE_KEY = 'partytunnel.v1';
+// LEGACY-SHELF (temporary, see docs/TODO.md): catalog of the four old songs, reached from a small button
+// on the song screen. null = no button, nothing fetched, their saved results are forgotten.
+export const LEGACY_CATALOG = 'legacy/catalog.json';
 export const DEFAULT_SETTINGS = {
   audioOffsetMs: 0,             // + = notes later (use with Bluetooth headphones)
   quality: 'auto',              // 'auto' | 'high' | 'low'

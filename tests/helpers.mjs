@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { HIT, LANES, ROWS, PLAY } from '../js/config.js';
+import { DIFFICULTY, DIFFICULTY_ORDER, HIT, LANES, ROWS, PLAY } from '../js/config.js';
 import { Session } from '../js/game/session.js';
 import { BladeTracker } from '../js/game/blades.js';
 import { createAutoplay } from '../js/game/autoplay.js';
@@ -75,7 +75,7 @@ export function through(c, u, half = 70, speed = 1400) {
 }
 
 /** Play a whole map with the autoplay bot at a given frame rate. */
-export function simulateBot(map, difficulty, { fps = 60, projector = makeProjector(), jitter = 0, layoutChanges = [] } = {}) {
+export function simulateBot(map, difficulty, { fps = 60, projector = makeProjector(), jitter = 0, layoutChanges = [], skip = null } = {}) {
   const session = new Session(map, { difficulty });
   const tracker = new BladeTracker();
   const inject = {
@@ -85,7 +85,12 @@ export function simulateBot(map, difficulty, { fps = 60, projector = makeProject
   };
   let proj = projector;
   const changes = layoutChanges.slice().sort((a, b) => a[0] - b[0]);   // [[songTime, projector], ...]
-  const bot = createAutoplay({ session, inject, getProjector: () => proj });
+  // skip(swingIndex) → true: the player lets that whole swing (chain / stack / note) go by
+  const played = !skip ? session : {
+    notes: session.notes.filter((n) => !skip(n.swing)),
+    windowEarly: session.windowEarly, windowLate: session.windowLate, leadTime: session.leadTime,
+  };
+  const bot = createAutoplay({ session: played, inject, getProjector: () => proj });
   const counts = { cut: 0, miss: 0, bad: 0 };
   let seed = 12345;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -106,11 +111,24 @@ export function simulateBot(map, difficulty, { fps = 60, projector = makeProject
 
 export function loadJSON(rel) { return JSON.parse(readFileSync(join(ROOT, rel), 'utf8')); }
 
-export function listMaps() {
+/**
+ * Every chart the catalog promises: [{ song, diff, file, exists }], plus the files in maps/ that no
+ * song uses (left over from an older release). songs.json is the reference, so a chart that has not
+ * been produced yet shows up as missing instead of silently not being tested.
+ */
+export function listCharts() {
+  const charts = [];
+  for (const s of loadJSON('songs.json').songs) {
+    for (const d of s.difficulties || []) charts.push({ song: s.id, diff: d.id, file: d.map, exists: existsSync(join(ROOT, d.map)) });
+  }
   const dir = join(ROOT, 'maps');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => /\.json$/.test(f)).map((f) => `maps/${f}`);
+  const used = new Set(charts.map((c) => c.file));
+  const orphans = (existsSync(dir) ? readdirSync(dir) : []).filter((f) => /\.json$/.test(f)).map((f) => `maps/${f}`).filter((f) => !used.has(f));
+  return { charts, orphans };
 }
+
+/** Difficulty a chart declares (the easiest when it is unknown). */
+export function chartDifficulty(map) { return map.difficulty in DIFFICULTY ? map.difficulty : DIFFICULTY_ORDER[0]; }
 
 /** Single-note map helper. */
 export function oneNote(note, extra = {}) {

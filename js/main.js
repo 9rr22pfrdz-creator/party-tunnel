@@ -3,18 +3,22 @@
 // Query flags (testing):
 //   ?debug=1                 overlay with fps, song time, latency, judged notes
 //   ?autoplay=1              bot plays through the real input pipeline (scores are not saved)
-//   ?song=track1&diff=hard&autostart=1   skip title/select (needs an autoplay-allowed browser,
-//                            otherwise the first tap on the title starts the song)
+//   ?song=synthwave&diff=expert&autostart=1   skip title/select (needs an autoplay-allowed
+//                            browser, otherwise the first tap on the title starts the song);
+//                            diff = easy | normal | hard | expert
 //   ?map=dev/test-map.json   use this chart for whatever song is started
 //   ?nopreview=1             no music on the select screen
 // window.__pt = { state(), screen, startSong(songId, diffId), session, renderer, audio, ... }
 
-import { PLAY, DIFFICULTY, VERSION } from './config.js';
+import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, LEGACY_CATALOG, VERSION } from './config.js';   // LEGACY-SHELF: LEGACY_CATALOG
 import { AudioEngine } from './audio.js';
 import { createInput } from './input.js';
 import { createStorage } from './storage.js';
 import { Session } from './game/session.js';
 import { createAutoplay } from './game/autoplay.js';
+import { createAssets } from './game/assets.js';
+import { cleanCatalog, checkMap, pickDifficulty, pickSong } from './game/catalog.js';
+import { createShelf, knownSongIds, legacySongs } from './game/shelf.js';   // LEGACY-SHELF
 
 const Q = new URLSearchParams(location.search);
 const FLAGS = {
@@ -31,7 +35,8 @@ const RESUME_COUNTDOWN_S = 1.5;      // 3-2-1 after "Riprendi"
 const FAIL_SCREEN_DELAY_MS = 1750;   // fail effect before the fail screen
 const RESULTS_DELAY_MS = 900;        // finish flash before the results
 const TUTORIAL_MAX_MS = 6500;        // the tutorial never holds the song longer than this
-const MAX_DECODED = 2;               // decoded songs kept in memory (≈ 65 MB each)
+const BOOT_MAPS_MAX_MS = 5000;       // the title never waits longer than this for the first charts
+const BOOT_LEGACY_MAX_MS = 2500;     // LEGACY-SHELF: nor longer than this, after songs.json, for the old catalog
 const EMPTY = Object.freeze([]);
 
 // ---- singletons -------------------------------------------------------------------
@@ -44,8 +49,10 @@ let renderer = null;
 let input = null;
 let stage = null;
 let catalog = [];                    // songs.json songs
+let oldSongs = [];                   // LEGACY-SHELF: legacy/catalog.json songs ([] = not available)
+let shelf = null;                    // LEGACY-SHELF: which of the two lists is shown (null = no button)
 let selSong = null;
-let selDiff = 'easy';
+let selDiff = DIFFICULTY_ORDER[0];
 let phase = 'boot';                  // boot | title | select | starting | tutorial | playing | paused |
                                      // countdown | failing | finishing | results | fail | error
 let game = null;                     // { song, diffId, map, buffer, session, autoplay, songTime, started }
@@ -89,7 +96,12 @@ async function fetchJSON(url, timeoutMs = 12000) {
   }
 }
 
-function songById(id) { return catalog.find((s) => s.id === id) || null; }
+function songById(id) { return catalog.find((s) => s.id === id) || oldSongs.find((s) => s.id === id) || null; }   // LEGACY-SHELF: oldSongs
+
+/** A difficulty that can really be played on this song (?map= replaces the chart of any). */
+function playableDiff(song, wanted) {
+  return FLAGS.map && DIFFICULTY[wanted] ? wanted : pickDifficulty(song, wanted);
+}
 
 // ---- DOM: stage, overlays owned by main (error, toast, countdown, debug) -----------
 function el(tag, style, text) {
@@ -209,83 +221,22 @@ function updateDebug(now, songTime) {
   ].join('\n');
 }
 
-// ---- song assets: download, decode, LRU ---------------------------------------------
-const assets = new Map();            // songId -> { bytes: Promise<ArrayBuffer>|null, buffer, decoding, used }
-let decodeChain = Promise.resolve();
-
-function asset(id) {
-  let a = assets.get(id);
-  if (!a) { a = { bytes: null, buffer: null, decoding: null, used: 0 }; assets.set(id, a); }
-  return a;
-}
-
-function fetchBytes(song) {
-  const a = asset(song.id);
-  if (!a.bytes) {
-    a.bytes = audio.fetchSong(song.audio).catch((e) => { a.bytes = null; throw e; });
-  }
-  return a.bytes;
-}
-
-/** Decoded AudioBuffer for a song (downloads if needed; decodes one song at a time). */
-function getBuffer(songId) {
-  const song = songById(songId);
-  if (!song) return Promise.reject(new Error(`unknown song ${songId}`));
-  const a = asset(songId);
-  a.used = performance.now();
-  if (a.buffer) return Promise.resolve(a.buffer);
-  if (a.decoding) return a.decoding;
-  a.decoding = fetchBytes(song).then((bytes) => {
-    const job = decodeChain.then(() => audio.decode(bytes.slice(0)));   // keep the compressed bytes
-    decodeChain = job.catch(() => {});
-    return job;
-  }).then((buf) => {
-    a.buffer = buf;
-    a.decoding = null;
-    evictDecoded(songId);
-    return buf;
-  }, (e) => { a.decoding = null; throw e; });
-  return a.decoding;
-}
-
-function evictDecoded(keepId) {
-  const decoded = [...assets.entries()].filter(([, a]) => a.buffer).sort((x, y) => x[1].used - y[1].used);
-  let n = decoded.length;
-  for (const [id, a] of decoded) {
-    if (n <= MAX_DECODED) break;
-    if (id === keepId || (game && game.song.id === id)) continue;
-    a.buffer = null;
-    n--;
-  }
-}
-
-// ---- maps -------------------------------------------------------------------------
-const maps = new Map();              // 'song:diff' -> Promise<map>
-
-function validateMap(m, diffId) {
-  if (!m || typeof m !== 'object' || !Array.isArray(m.notes)) throw new Error('mappa non valida');
-  const d = DIFFICULTY[diffId] || DIFFICULTY.easy;
-  if (!(Number.isFinite(m.leadTime) && m.leadTime > 0.3)) m.leadTime = d.leadTime;
-  if (!Array.isArray(m.beats)) m.beats = [];
-  if (!Array.isArray(m.downbeats)) m.downbeats = [];
-  if (!Array.isArray(m.sections)) m.sections = [];
-  if (!Array.isArray(m.events)) m.events = [];
-  return m;
-}
-
-function loadMap(song, diffId) {
-  const key = `${song.id}:${diffId}`;
-  let p = maps.get(key);
-  if (!p) {
-    const d = (song.difficulties || []).find((x) => x.id === diffId);
+// ---- song assets (policy in game/assets.js) --------------------------------------------
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const assets = createAssets({
+  fetchBytes: (url, { signal, onProgress }) => audio.fetchSong(url, onProgress, { signal }),
+  decode: (bytes) => audio.decode(bytes),
+  fetchMap(song, diffId) {
+    const d = song.difficulties.find((x) => x.id === diffId);
     const url = FLAGS.map || (d && d.map);
-    if (!url) return Promise.reject(new Error(`no map for ${key}`));
-    p = fetchJSON(url).then((m) => validateMap(m, diffId));
-    p.catch(() => maps.delete(key));          // allow a retry later
-    maps.set(key, p);
-  }
-  return p;
-}
+    if (!url) return Promise.reject(new Error(`no map for ${song.id}:${diffId}`));
+    return fetchJSON(url).then((m) => checkMap(m, diffId));
+  },
+  canWarm: () => phase === 'select',         // never decode the neighbours while a song is played
+  isPinned: (id) => !!game && game.song.id === id,
+  onBackgroundError: (id, what, e) => console.warn('[preload]', id, what, String((e && e.message) || e)),
+  preload: saveData || FLAGS.map ? { allUpTo: 0, radius: 0 } : {},
+});
 
 // ---- quality / resize ---------------------------------------------------------------
 function dprCap() { return effectiveQuality === 'low' ? 1.25 : 2; }
@@ -372,7 +323,15 @@ function releaseWakeLock() {
 
 // ---- screens -------------------------------------------------------------------------
 function selectData() {
-  return { songs: catalog, selectedSongId: selSong, selectedDiff: selDiff, best: storage.getBest(), settings: { ...settings } };
+  return {
+    songs: shelf ? shelf.songs : catalog, shelf: shelf && { open: shelf.open },     // LEGACY-SHELF: just `songs: catalog`
+    selectedSongId: selSong, selectedDiff: selDiff, best: storage.getBest(), settings: { ...settings },
+  };
+}
+
+/** LEGACY-SHELF: show the old songs or the main list, with the song and difficulty that belong to it. */
+function showShelf(open) {
+  if (shelf) ({ songId: selSong, diffId: selDiff } = shelf.show(open, { songId: selSong, diffId: selDiff }));
 }
 
 function goTitle() {
@@ -399,20 +358,15 @@ function startPreview(songId) {
   const token = ++previewToken;
   const song = songById(songId);
   if (!song) return;
-  const a = asset(songId);
-  ui.setPreparing(!a.buffer);
-  getBuffer(songId).then((buf) => {
+  ui.setPreparing(!assets.hasBuffer(songId));
+  assets.focus(songId, selDiff);             // this song first, its neighbours in the background
+  assets.getBuffer(songId).then((buf) => {
     if (token !== previewToken || phase !== 'select') return;
     ui.setPreparing(false);
     if (!FLAGS.noPreview) {
       const pv = song.preview || {};
       audio.playPreview(buf, Number.isFinite(pv.start) ? pv.start : buf.duration * 0.33, Number.isFinite(pv.duration) ? pv.duration : 12);
     }
-    // warm up the other songs (one decode at a time, after a breath)
-    setTimeout(() => {
-      if (phase !== 'select') return;
-      for (const s of catalog) if (s.id !== songId) getBuffer(s.id).catch(() => {});
-    }, 1500);
   }, (e) => {
     if (token !== previewToken) return;
     console.error(e);
@@ -432,19 +386,21 @@ function safe(fn) { try { return fn(); } catch (e) { console.error(e); return un
 async function startSong(songId, diffId) {
   const song = songById(songId);
   if (!song) { showToast('Brano non trovato'); return false; }
-  if (!(song.difficulties || []).some((d) => d.id === diffId) && !FLAGS.map) diffId = (song.difficulties && song.difficulties[0] && song.difficulties[0].id) || 'easy';
+  diffId = playableDiff(song, diffId);
   const token = ++startToken;
   clearTimers();
   hideCountdown();
   previewToken++;
   stopGame();
+  showShelf(!!shelf && shelf.has(song.id));       // LEGACY-SHELF: "Menu" goes back to the list of this song
   selSong = song.id; selDiff = diffId;
-  storage.setLast(selSong, selDiff);
+  storage.setLast(selSong, selDiff, shelf && shelf.main);   // LEGACY-SHELF: shelf.main
   phase = 'starting';
   if (ui.screen === 'select') ui.setPreparing(true);
   let map, buffer;
+  assets.focus(song.id, diffId);
   try {
-    [map, buffer] = await withTimeout(Promise.all([loadMap(song, diffId), getBuffer(song.id)]), 45000, 'song');
+    [map, buffer] = await withTimeout(Promise.all([assets.loadMap(song.id, diffId), assets.getBuffer(song.id)]), 45000, 'song');
   } catch (e) {
     if (token !== startToken) return false;
     console.error(e);
@@ -613,8 +569,8 @@ function handleEvent(ev) {
 }
 
 // ---- main loop ------------------------------------------------------------------------
-const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
-const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
+const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
+const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
 const GAME_PHASES = new Set(['tutorial', 'playing', 'paused', 'countdown', 'failing', 'finishing']);
 
 function frame() {
@@ -656,6 +612,7 @@ function gameFrame(now, dt) {
   fs.dt = dt;
   fs.songTime = g.songTime;
   fs.leadTime = s.leadTime;
+  fs.colorShift = s.colorShift;
   fs.notes = s.visibleNotes(g.songTime);
   fs.blades = input.blades(g.songTime);
   fs.levels = audio.levels();
@@ -710,21 +667,30 @@ const handlers = {
   onTitleTap() {
     audio.unlock();
     if (phase !== 'title') return;
-    if (autostartPending) { autostartPending = false; startSong(FLAGS.song, FLAGS.diff || 'easy'); return; }
+    if (autostartPending) { autostartPending = false; startSong(selSong, selDiff); return; }
     enterSelect();
   },
   onSelectSong(id) {
-    if (!songById(id)) return;
+    const song = songById(id);
+    if (!song) return;
     audio.unlock();
     selSong = id;
-    storage.setLast(selSong, selDiff);
-    const song = songById(id);
+    selDiff = playableDiff(song, selDiff);
+    if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF: old songs count once played
     safe(() => renderer.setTheme(song.theme || null));
     if (phase === 'select') startPreview(id);
   },
   onSelectDifficulty(id) {
+    if (!DIFFICULTY[id]) return;
     selDiff = id;
-    storage.setLast(selSong, selDiff);
+    if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF
+    if (songById(selSong)) assets.loadMap(selSong, id).catch(() => {});   // reported when it is played
+  },
+  onShelf(open) {                            // LEGACY-SHELF
+    if (phase !== 'select' || !shelf) return;
+    audio.unlock();
+    showShelf(open);
+    enterSelect();
   },
   onPlay(songId, diffId) {
     audio.unlock();                          // in the gesture: the song itself starts after loading
@@ -800,44 +766,56 @@ async function boot() {
   requestAnimationFrame(frame);
   ui.showLoading(0.35);
 
+  // LEGACY-SHELF: asked for together with songs.json; missing, broken or late = a game without the button
+  const legacyJson = LEGACY_CATALOG ? fetchJSON(LEGACY_CATALOG).catch((e) => { console.warn('[legacy]', String(e && e.message || e)); return null; }) : null;
   try {
     const cat = await fetchJSON('songs.json');
-    catalog = (cat && Array.isArray(cat.songs) ? cat.songs : []).filter((s) => s && s.id && s.audio);
+    catalog = cleanCatalog(cat, { keepUnplayable: !!FLAGS.map });
     if (!catalog.length) throw new Error('catalogo vuoto');
   } catch (e) {
+    console.error('[catalog]', e);
     showFatal('Impossibile caricare i brani', 'Controlla la connessione e riprova.');
     return;
   }
-  ui.showLoading(0.45);
+  oldSongs = legacySongs(await withTimeout(Promise.resolve(legacyJson), BOOT_LEGACY_MAX_MS, 'legacy').catch(() => null), catalog);   // LEGACY-SHELF
+  ui.showLoading(0.5);
 
+  // Saves may name songs / difficulties of an older release: old results are forgotten, the last
+  // selection falls back to something playable.
+  storage.pruneBest(knownSongIds(catalog, oldSongs, !!LEGACY_CATALOG), DIFFICULTY_ORDER);   // LEGACY-SHELF: catalog.map((s) => s.id)
   const last = storage.getLast();
-  selSong = (FLAGS.song && songById(FLAGS.song) && FLAGS.song) || (last && songById(last.songId) && last.songId) || catalog[0].id;
-  selDiff = FLAGS.diff || (last && last.diffId) || 'easy';
+  const lastMain = (last && last.main) || last;                    // LEGACY-SHELF: just `last`
+  selSong = pickSong(catalog, FLAGS.song, lastMain && lastMain.songId);
+  selDiff = playableDiff(songById(selSong), DIFFICULTY[FLAGS.diff] ? FLAGS.diff : lastMain && lastMain.diffId);
+  // LEGACY-SHELF: ?song=track1, or the last song played was an old one → its list opens by itself
+  shelf = createShelf(catalog, oldSongs, last && last.songId);
+  const old = shelf && shelf.boot(last, { songId: FLAGS.song, diffId: DIFFICULTY[FLAGS.diff] ? FLAGS.diff : null });
+  if (old) ({ songId: selSong, diffId: selDiff } = old);
+  if (FLAGS.song && selSong !== FLAGS.song) { console.warn('[flags] unknown song', FLAGS.song); autostartPending = false; }
 
-  // Charts are small: preload them all (failures are reported when that chart is played).
-  const jobs = [];
-  for (const s of catalog) for (const d of s.difficulties || []) jobs.push([s, d.id]);
-  let done = 0;
-  await Promise.all(jobs.map(([s, d]) => loadMap(s, d).catch((e) => console.warn('[map]', s.id, d, e.message)).finally(() => {
+  // Only the selected song is needed to start: its charts are awaited here (its audio downloads
+  // at the same time), everything else loads later in the background — see game/assets.js.
+  assets.setCatalog(catalog, oldSongs);                            // LEGACY-SHELF: oldSongs
+  assets.focus(selSong, selDiff);
+  const wanted = FLAGS.map ? [selDiff] : songById(selSong).difficulties.map((d) => d.id);
+  let done = 0, waiting = true;
+  await withTimeout(Promise.all(wanted.map((d) => assets.loadMap(selSong, d).catch(() => {}).then(() => {
     done++;
-    ui.showLoading(0.45 + 0.4 * (done / jobs.length));
-  })));
+    if (waiting) ui.showLoading(0.5 + 0.4 * (done / wanted.length));   // a late chart must not reopen this screen
+  }))), BOOT_MAPS_MAX_MS, 'maps').catch((e) => console.warn('[boot]', e.message));
+  waiting = false;
 
   try { await withTimeout(document.fonts ? document.fonts.ready : Promise.resolve(), 2500, 'fonts'); } catch (e) { /* go on */ }
   ui.showLoading(1);
   try { audio.ensureContext(); } catch (e) { console.warn('[audio]', e); }
   await sleep(220);
 
-  // Download songs in the background (selected one first); decoding happens after the first tap.
-  const order = [songById(selSong), ...catalog.filter((s) => s.id !== selSong)].filter(Boolean);
-  (async () => { for (const s of order) { try { await fetchBytes(s); } catch (e) { console.warn('[audio] download', s.id, e.message); } } })();
-
   if (autostartPending) {
     const running = await withTimeout(audio.unlock(), 1500, 'unlock').catch(() => false);
     if (running) {
       autostartPending = false;
       phase = 'select';                        // startSong falls back here on errors
-      startSong(FLAGS.song, FLAGS.diff || 'easy');
+      startSong(selSong, selDiff);
       return;
     }
   }
@@ -856,11 +834,13 @@ window.__pt = {
       screen: ui ? ui.screen : null,
       songId: g ? g.song.id : selSong,
       diffId: g ? g.diffId : selDiff,
+      shelf: shelf ? shelf.open : null,        // LEGACY-SHELF
       songTime: g ? g.songTime : null,
       audio: audio.state,
       context: audio.contextState,
       quality: effectiveQuality,
       fps,
+      assets: assets.stats(),
       session: s ? {
         score: s.score, combo: s.combo, maxCombo: s.maxCombo, multiplier: s.multiplier, accuracy: s.accuracy,
         energy: s.energy, hits: s.hits, misses: s.misses, badCuts: s.badCuts, judged: s.judged, total: s.total,

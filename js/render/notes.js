@@ -1,23 +1,41 @@
-// Party Tunnel — notes: instanced rounded cubes with glowing edges, white
-// arrow / dot faces, soft halos, chain ribbons, cut halves, shatter debris,
-// sparks, miss ghosts and the drifting cubes of the menu attract mode.
+// Party Tunnel — notes: instanced rounded cubes with glowing edges and a dark
+// outline, white arrow / dot faces with a light bar on the hand's outer side,
+// soft halos, chain ribbons, double links, cut halves, shatter debris, sparks,
+// miss ghosts and the drifting cubes of the menu attract mode.
 // Every visual is pooled and drawn with a handful of instanced draw calls.
+//
+// Which hand: hue (warm = left, cool = right) all the way to the cut, plus the bar, which needs
+// no colour vision. Nothing here may push a cube toward white: that would erase the hue exactly
+// when it matters (uPeak keeps every channel ratio intact).
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { COLORS, DIRS, WORLD, colorShiftMix, noteZ } from '../config.js';
+import { COLORS, COLOR_SHIFT, DIRS, WORLD, colorShiftMix, noteZ } from '../config.js';
 import { NOTE_SIZE, drawZ, sizeBoost, projectWorld } from './layout.js';
 import { makeRamp, sampleRamp, hexToLinear } from './colors.js';
 import { createBeams } from './beams.js';
 
 const MAX_BODIES = 220;
 const MAX_HALOS = 140;
+const CH = 96;                 // chain notes in flight (charts use 2-3 links; roomy on purpose)
+const MAX_LINKS = 12;          // double links in flight
+const RIBBONS = CH + MAX_LINKS;
 const LINK_SCALE = 0.64;       // chain links are smaller cubes
 const HALF = NOTE_SIZE / 2;
-const HALF_LIFE = 0.4;         // s, cut halves
+const HALF_LIFE = 0.28;        // s, cut halves
 const DEBRIS_LIFE = 0.55;
 const GHOST_LIFE = 0.5;        // s, missed note fade
+// Effects get out of the way faster on fast charts: what is left of a cut must not hide the next
+// note of the same slot (Esperto: as little as 0.18 s later). 1 down to Difficile, 0.7 on Esperto.
+const FX_FULL_LEAD = 1.55, FX_MIN_PACE = 0.6;
 const TAU = Math.PI * 2;
+// Order cue: notes wait dim and light up as their turn comes (seconds before the hit).
+const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
+// Double link: a thin line between two notes of different hands due together.
+const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
+const LINK_COL = [0.72, 0.56, 1.0];
+const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
+const CUE_R = 0.745;                                                  // cube center → light bar, in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
 const BODY_VERT = /* glsl */`
@@ -44,6 +62,7 @@ const BODY_FRAG = /* glsl */`
 uniform float uHalf;
 uniform vec3 uMiss;
 uniform float uEdgeGain;
+uniform float uPeak;      // brightest channel allowed (> 1 feeds the bloom)
 varying vec3 vLocal;
 varying vec3 vN;
 varying vec3 vV;
@@ -65,44 +84,74 @@ void main() {
   float fres = pow(1.0 - ndv, 2.0);
   // Glassy colored face: deep in the middle (white arrow contrast), luminous toward the rim.
   float inner = smoothstep(0.05, 0.98, mid);
-  vec3 c = col * (0.17 + 0.45 * inner * inner);
+  vec3 c = col * (0.22 + 0.42 * inner * inner);
   // Glossy sheen: fake reflection of a bright ceiling + a soft diagonal streak.
   float up = clamp(n.y * 0.5 + 0.5, 0.0, 1.0);
   float streak = smoothstep(0.75, 0.95, 1.0 - abs(vLocal.x + vLocal.y - 0.12) / uHalf * 0.9);
-  c += mix(col, vec3(1.0), 0.55) * (pow(up, 5.0) * 0.16 + streak * 0.05 * (1.0 - miss));
+  c += mix(col, vec3(1.0), 0.3) * (pow(up, 5.0) * 0.16 + streak * 0.05 * (1.0 - miss));
   c += col * fres * 0.45;
   // Glowing edges — HDR so the bloom pass picks them up; ramps with the color shift.
-  c += col * edge * (0.6 + uEdgeGain * glow);
-  c += vec3(1.0, 0.97, 0.92) * edge * flash * 2.6 + col * flash * 0.35;
-  if (!gl_FrontFacing) c = mix(col, vec3(1.0), 0.3) * (0.75 + 0.45 * glow);   // molten interior of a cut half
+  c += col * (edge * (0.6 + uEdgeGain * glow) + 0.22 * glow * inner);
+  // Perfect-time flash, in the hand's own hue.
+  c += mix(col, vec3(1.0), 0.35) * edge * flash * 1.6 + col * flash * 0.35;
+  if (!gl_FrontFacing) c = mix(col, vec3(1.0), 0.15) * (0.75 + 0.45 * glow);  // molten interior of a cut half
+  c *= min(1.0, uPeak / max(1e-4, max(c.r, max(c.g, c.b))));   // brighter, never whiter
   gl_FragColor = vec4(c * bright, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
+// Dark outline: the same cubes, back faces only, pushed outward by a fixed number of pixels, so a
+// cube stays separate from the one behind it and from the rings.
+const OUTLINE_VERT = /* glsl */`
+uniform vec2 uPx;         // outline width in clip units (x, y)
+void main() {
+  mat4 m = modelViewMatrix * instanceMatrix;
+  vec4 p = projectionMatrix * m * vec4(position, 1.0);
+  vec2 n = (mat3(m) * normal).xy;
+  p.xy += n / max(1e-4, length(n)) * uPx * p.w;
+  gl_Position = p;
+}`;
+const OUTLINE_FRAG = /* glsl */`
+uniform vec3 uCol;
+void main() {
+  gl_FragColor = vec4(uCol, 1.0);
+  #include <colorspace_fragment>
+}`;
+
+// Arrow (or dot) and the hand's light bar, one quad per cube. The quad undoes the 45° roll of the
+// diagonal cubes: the bar always stands upright on the outer side.
 const ARROW_VERT = /* glsl */`
-attribute vec4 aArrow;    // angle, size (m), kind (0 chevron, 1 dot), alpha
+attribute vec4 aArrow;    // angle on screen, size (cube edges), kind (0 chevron, 1 dot), alpha
+attribute vec4 aHand;     // side of the bar (-1 left, 1 right, 0 none), its distance (cube edges), cube roll, brightness
 attribute vec3 aColor;
 attribute vec4 aClip;
 uniform float uHalf;
 varying vec2 vUv;
+varying vec2 vS;
+varying vec4 vHand;
 varying float vKind;
 varying float vAlpha;
 varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
 void main() {
-  float c = cos(aArrow.x), s = sin(aArrow.x);
-  vec2 q = position.xy * aArrow.y;
-  vec3 local = vec3(c * q.x - s * q.y, s * q.x + c * q.y, uHalf + 0.004);
+  vec2 s = position.xy;
+  if (s.x * aHand.x > 0.0) s.x = aHand.x * (aHand.y + 0.11);
+  float c = cos(aHand.z), sn = sin(aHand.z);
+  vec3 local = vec3(vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) * uHalf * 2.0, uHalf + 0.004);
+  c = cos(aArrow.x); sn = sin(aArrow.x);
+  vUv = vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) / aArrow.y;
+  vS = s; vHand = aHand;
   vLocal = local;
-  vUv = position.xy;
   vKind = aArrow.z; vAlpha = aArrow.w; vColor = aColor; vClip = aClip;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(local, 1.0);
 }`;
 
 const ARROW_FRAG = /* glsl */`
 varying vec2 vUv;
+varying vec2 vS;
+varying vec4 vHand;
 varying float vKind;
 varying float vAlpha;
 varying vec3 vColor;
@@ -126,11 +175,20 @@ void main() {
   }
   float aa = max(fwidth(d) * 0.8, 0.004);
   float fill = 1.0 - smoothstep(-aa, aa, d);
-  float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill);
-  vec3 c = vec3(1.0) * fill + vColor * halo * 0.9;
-  float al = max(fill, halo * 0.8) * vAlpha;
-  if (al < 0.003) discard;
-  gl_FragColor = vec4(c * vAlpha, al);
+  float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * step(max(abs(vUv.x), abs(vUv.y)), 0.62);
+  vec4 o = vec4(vec3(1.0) * fill + vColor * halo * 0.9, max(fill, halo * 0.8)) * vAlpha;
+  if (vHand.x != 0.0) {
+    vec2 q = vec2(vS.x * vHand.x, abs(vS.y));               // a short arc around the outer side
+    float th = min(atan(q.y, q.x), 0.6);
+    float b = length(q - vHand.y * vec2(cos(th), sin(th))) - 0.058;
+    float ab = max(fwidth(b) * 0.8, 0.004);
+    float bar = 1.0 - smoothstep(-ab, ab, b);
+    float rim = 1.0 - smoothstep(-ab, ab, b - 0.035);        // dark seam around the bar
+    o = mix(o, vec4(0.0, 0.0, 0.0, 0.85), rim * vAlpha);
+    o = mix(o, vec4(mix(vColor, vec3(1.0), 0.35) * vHand.w, 1.0), bar);
+  }
+  if (o.a < 0.003) discard;
+  gl_FragColor = o;
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -190,9 +248,8 @@ const DIAG_ROLL = Math.PI / 4;
 function bodyRoll(dir) {
   return dir === 'UL' || dir === 'UR' || dir === 'DL' || dir === 'DR' ? DIAG_ROLL : 0;
 }
-/** Arrow angle in the cube's local frame (the cube already carries bodyRoll). */
-function arrowAngle(dir) {
-  return dirAngle(dir) - bodyRoll(dir);
+function arrowSize(dir, link) {
+  return !DIRS[dir] ? DOT_SIZE : link ? ARROW_SIZE_LINK : ARROW_SIZE;
 }
 
 export function createNotes(scene) {
@@ -206,7 +263,8 @@ export function createNotes(scene) {
     uniforms: {
       uHalf: { value: HALF },
       uMiss: { value: new THREE.Vector3(...hexToLinear('#5a2a33')) },
-      uEdgeGain: { value: 1.35 },
+      uEdgeGain: { value: 0.9 },
+      uPeak: { value: 1.16 },
     },
     side: THREE.DoubleSide,
   });
@@ -217,9 +275,24 @@ export function createNotes(scene) {
   bodies.renderOrder = 2;
   scene.add(bodies);
 
+  // ---- outlines (live notes only: they are always the first bodies) ------
+  const outMat = new THREE.ShaderMaterial({
+    vertexShader: OUTLINE_VERT, fragmentShader: OUTLINE_FRAG,
+    uniforms: { uPx: { value: new THREE.Vector2() }, uCol: { value: new THREE.Vector3(...hexToLinear(COLORS.BG)) } },
+    side: THREE.BackSide,
+  });
+  const outGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 1, 0.09);   // a silhouette needs few triangles
+  const outlines = new THREE.InstancedMesh(outGeo, outMat, 1);
+  outlines.instanceMatrix = bodies.instanceMatrix;                // same cubes, no second upload
+  outlines.frustumCulled = false;
+  outlines.count = 0;
+  outlines.renderOrder = 2;
+  scene.add(outlines);
+
   // ---- arrows / dots ----------------------------------------------------
   const arrowGeo = new THREE.PlaneGeometry(1, 1);
   const aArrow = dynAttr(arrowGeo, 'aArrow', 4, MAX_BODIES);
+  const aHand = dynAttr(arrowGeo, 'aHand', 4, MAX_BODIES);
   const aColor = dynAttr(arrowGeo, 'aColor', 3, MAX_BODIES);
   const aClip = dynAttr(arrowGeo, 'aClip', 4, MAX_BODIES);
   const arrowMat = new THREE.ShaderMaterial({
@@ -254,10 +327,10 @@ export function createNotes(scene) {
   halos.renderOrder = 4;
   scene.add(halos);
 
-  // ---- chain ribbons + sparks (beams) -----------------------------------
-  const ribbons = createBeams(64, { core: 9, glow: 0.55, white: 0.25, flow: 0.6, renderOrder: 1 });
+  // ---- chain ribbons + double links, sparks (beams) ---------------------
+  const ribbons = createBeams(RIBBONS, { core: 9, glow: 0.55, white: 0.1, flow: 0.6, peak: 1.1, renderOrder: 1 });
   scene.add(ribbons.mesh);
-  const sparks = createBeams(480, { core: 6, glow: 0.3, white: 0.9, renderOrder: 6 });
+  const sparks = createBeams(480, { core: 6, glow: 0.3, white: 0.5, renderOrder: 6 });
   scene.add(sparks.mesh);
 
   // ---- colors -----------------------------------------------------------
@@ -277,7 +350,7 @@ export function createNotes(scene) {
       p: new THREE.Vector3(), v: new THREE.Vector3(), q: new THREE.Quaternion(),
       axis: new THREE.Vector3(1, 0, 0), spin: 0, scale: 1,
       clip: new THREE.Vector3(), clipOn: 0, color: [0, 0, 0], glow: 1, miss: 0,
-      arrowAngle: 0, arrowKind: 0, arrowSize: 0, hasArrow: false,
+      dir: 'D', link: false, hasArrow: false,
     });
   }
   let pieceCursor = 0;
@@ -315,7 +388,6 @@ export function createNotes(scene) {
   let evN = 0;
 
   // Chain scratch
-  const CH = 48;
   const chId = new Int32Array(CH), chIdx = new Int32Array(CH);
   const chPos = new Float32Array(CH * 3), chCol = new Float32Array(CH * 3), chBright = new Float32Array(CH);
   let chN = 0;
@@ -329,13 +401,17 @@ export function createNotes(scene) {
   const scr = { x: 0, y: 0 };
 
   let L = null;              // layout
-  let nb = 0, na = 0, nh = 0;
+  let nb = 0, na = 0, nh = 0, nLive = 0;
   let quality = 'high';
   let haloGain = 0.55;
-  let lastSongTime = 0, lastLead = 2;
   let fx = null;             // 2D fx (popups, ✕ marks)
+  let pace = 1;              // life of cut effects (see FX_FULL_LEAD)
 
-  function setLayout(layout) { L = layout; }
+  function setLayout(layout) {
+    L = layout;
+    const px = 1.25 + 0.75 * Math.min(1, L.boxPx / 68);        // css px
+    outMat.uniforms.uPx.value.set(2 * px / L.w, 2 * px / L.h);
+  }
   function setQuality(q) { quality = q; haloGain = q === 'low' ? 1.0 : 0.55; }
   function setFx(f) { fx = f; }
 
@@ -351,11 +427,13 @@ export function createNotes(scene) {
     bClip.array[i] = cx; bClip.array[i + 1] = cy; bClip.array[i + 2] = cz; bClip.array[i + 3] = clipOn;
     return nb++;
   }
-  function pushArrow(angle, size, kind, alpha, r, g, b, clipOn, cx, cy, cz) {
-    // uses M (the matrix of the body just pushed)
+  /** Arrow of the body just pushed (its matrix is still in M). side: -1 / 1 adds the hand's light bar. */
+  function pushArrow(dir, link, alpha, r, g, b, side, cue, clipOn, cx, cy, cz) {
     if (na >= MAX_BODIES) return;
+    const roll = bodyRoll(dir), angle = dirAngle(dir), size = arrowSize(dir, link), kind = DIRS[dir] ? 0 : 1;
     arrows.setMatrixAt(na, M);
     let i = na * 4;
+    aHand.array[i] = side; aHand.array[i + 1] = CUE_R; aHand.array[i + 2] = roll; aHand.array[i + 3] = cue;
     aArrow.array[i] = angle; aArrow.array[i + 1] = size; aArrow.array[i + 2] = kind; aArrow.array[i + 3] = alpha;
     aClip.array[i] = cx; aClip.array[i + 1] = cy; aClip.array[i + 2] = cz; aClip.array[i + 3] = clipOn;
     i = na * 3;
@@ -379,7 +457,8 @@ export function createNotes(scene) {
     P.set(L.laneX[note.lane] || 0, L.rowY[note.row] || 0, drawZ(z));
     // Spin-in: arrives slightly rotated / tilted and settles well before it must be read.
     const u = tu / lead;
-    // Subtle: at most ~20° of roll, fully settled 1.0 s (Facile) / 0.78 s (Difficile) before the hit.
+    // Subtle: at most ~20° of roll, fully settled half a lead time before the hit (1.0 s on
+    // Facile, 0.63 s on Esperto).
     const k = smooth(0.5, 1.0, u);
     const h1 = hash(note.id * 1.37 + 0.5) - 0.5, h2 = hash(note.id * 2.11 + 1.7) - 0.5;
     E.set(h1 * 0.5 * k, h2 * 0.5 * k, (h1 > 0 ? 1 : -1) * (0.6 + 0.8 * Math.abs(h2)) * 0.36 * k + bodyRoll(note.dir));
@@ -389,15 +468,17 @@ export function createNotes(scene) {
   }
 
   function update(fs, scene, dtSim) {
-    nb = 0; na = 0; nh = 0; chN = 0;
+    nb = 0; na = 0; nh = 0; nLive = 0; chN = 0;
     ribbons.begin(); sparks.begin();
     if (!L) { commit(); return; }
     const st = fs.songTime;
     const lead = fs.leadTime > 0 ? fs.leadTime : 2;
-    lastSongTime = st; lastLead = lead;
+    const shift = fs.colorShift > 0 ? fs.colorShift : COLOR_SHIFT.START;   // color cue length (difficulty)
+    const waitFrom = Math.min(WAIT_FROM, 0.85 * lead);
+    pace = Math.max(FX_MIN_PACE, Math.min(1, 1 - (FX_FULL_LEAD - lead)));
 
     // 1) queued judgement events → pieces / sparks / popups
-    for (let i = 0; i < evN; i++) applyEvent(events[i], st, lead);
+    for (let i = 0; i < evN; i++) applyEvent(events[i], st, lead, shift);
     evN = 0;
 
     // 2) live notes
@@ -410,30 +491,33 @@ export function createNotes(scene) {
         if (tu > lead + 0.02) continue;
         const z = noteZ(tu, lead);
         if (z > WORLD.DESPAWN_Z) continue;
-        const scale = noteTransform(note, st, lead);
-        const mix = colorShiftMix(tu);
+        let scale = noteTransform(note, st, lead);
+        const mix = colorShiftMix(tu, shift);
         sampleRamp(ramps[note.hand === 'R' ? 'R' : 'L'], mix, col);
         const u = tu / lead;
-        const bright = smooth(1.0, 0.88, u);                       // fog fade-in at spawn
+        const bright = smooth(1.0, 0.88, u);                       // light up and grow out of the portal
+        scale *= smooth(1.0, 0.92, u);
         const fl = Math.exp(-(tu * tu) / (0.04 * 0.04));            // rim flash at the perfect time
         const late = tu < 0 ? smooth(0, -0.2, tu) : 0;             // passed the plane: start dimming
         const b = bright * (1 - 0.45 * late);
-        const glow = mix;
-        pushBody(P, Q, scale, col[0], col[1], col[2], glow, b, fl, 0, 0, 0, 0, 0);
-        const link = note.chain && note.chain.index > 0;
-        const isDot = !DIRS[note.dir];
-        pushArrow(arrowAngle(note.dir), (isDot ? 0.62 : link ? 0.78 : 0.86) * NOTE_SIZE,
-          isDot ? 1 : 0, b, col[0], col[1], col[2], 0, 0, 0, 0);
+        const ready = 1 - smooth(READY_AT, waitFrom, tu);          // 0 waiting its turn → 1 next to be cut
+        const body = b * (WAIT_BODY + (1 - WAIT_BODY) * ready);
+        pushBody(P, Q, scale, col[0], col[1], col[2], mix, body, fl, 0, 0, 0, 0, 0);
+        const link = !!(note.chain && note.chain.index > 0);
+        pushArrow(note.dir, link, b * (WAIT_ARROW + (1 - WAIT_ARROW) * ready), col[0], col[1], col[2],
+          note.hand === 'R' ? 1 : -1, b * (0.5 + 0.5 * ready), 0, 0, 0, 0);
         const hs = NOTE_SIZE * scale * (2.0 + 0.5 * mix);
-        pushHalo(P.x, P.y, P.z - 0.05, hs, haloGain * b * (0.24 + 0.22 * mix + 0.35 * fl), col[0], col[1], col[2]);
+        pushHalo(P.x, P.y, P.z - 0.05, hs, haloGain * body * (0.24 + 0.22 * mix + 0.35 * fl), col[0], col[1], col[2]);
         if (note.chain && chN < CH) {
           chId[chN] = note.chain.id; chIdx[chN] = note.chain.index;
           chPos[chN * 3] = P.x; chPos[chN * 3 + 1] = P.y; chPos[chN * 3 + 2] = P.z;
           chCol[chN * 3] = col[0]; chCol[chN * 3 + 1] = col[1]; chCol[chN * 3 + 2] = col[2];
-          chBright[chN] = b * (0.55 + 0.9 * mix);
+          chBright[chN] = body * (0.55 + 0.45 * mix);
           chN++;
         }
+        if (!link && tu < LINK_FROM && tu > LINK_TO) linkDouble(notes, i, tu, lead, b);
       }
+      nLive = nb;
       // chain ribbons: element k-1 → k
       for (let i = 0; i < chN; i++) {
         if (chIdx[i] === 0) continue;
@@ -442,7 +526,7 @@ export function createNotes(scene) {
           const a = j * 3, c = i * 3;
           const br = Math.min(chBright[i], chBright[j]);
           ribbons.push(chPos[a], chPos[a + 1], chPos[a + 2], chPos[c], chPos[c + 1], chPos[c + 2],
-            chCol[c], chCol[c + 1], chCol[c + 2], 1.6 * br, 0.13, 0.1, 1, 1);
+            chCol[c], chCol[c + 1], chCol[c + 2], 1.4 * br, 0.13, 0.1, 1, 1);
           break;
         }
       }
@@ -459,11 +543,10 @@ export function createNotes(scene) {
       P.set(L.laneX[g.lane] || 0, (L.rowY[g.row] || 0) - 1.2 * age * age, drawZ(z));
       E.set(-age * 1.4, 0, bodyRoll(g.dir)); Q.setFromEuler(E);
       const k = 1 - age / GHOST_LIFE;
-      sampleRamp(ramps[g.hand === 'R' ? 'R' : 'L'], 1, col);
+      sampleRamp(ramps[g.hand === 'R' ? 'R' : 'L'], colorShiftMix(g.t - st, shift), col);
       const sc = (g.link ? LINK_SCALE : 1) * (0.35 + 0.65 * k);
       pushBody(P, Q, sc, col[0], col[1], col[2], 0, 0.5 + 0.4 * k, 0, 0.92, 0, 0, 0, 0);
-      pushArrow(arrowAngle(g.dir), (DIRS[g.dir] ? 0.86 : 0.62) * NOTE_SIZE, DIRS[g.dir] ? 0 : 1, 0.35 * k,
-        missCol[0], missCol[1], missCol[2], 0, 0, 0, 0);
+      pushArrow(g.dir, g.link, 0.35 * k, missCol[0], missCol[1], missCol[2], 0, 0, 0, 0, 0, 0);
     }
 
     // 4) flying pieces
@@ -479,12 +562,12 @@ export function createNotes(scene) {
       pc.q.premultiply(Q2);
       const k = 1 - pc.age / pc.life;
       // pieces burn away (shrink while staying lit) instead of turning into dark occluders
-      const bright = 0.55 + 0.45 * k;
+      const bright = 0.8 + 0.35 * k;
       const sc = pc.scale * Math.pow(k, pc.kind === 0 ? 0.65 : 0.5);
       pushBody(pc.p, pc.q, sc, pc.color[0], pc.color[1], pc.color[2], pc.glow * (0.4 + 0.6 * k), bright, 0, pc.miss,
         pc.clipOn, pc.clip.x, pc.clip.y, pc.clip.z);
       if (pc.hasArrow) {
-        pushArrow(pc.arrowAngle, pc.arrowSize, pc.arrowKind, bright, pc.color[0], pc.color[1], pc.color[2],
+        pushArrow(pc.dir, pc.link, bright, pc.color[0], pc.color[1], pc.color[2], 0, 0,
           pc.clipOn, pc.clip.x, pc.clip.y, pc.clip.z);
       }
     }
@@ -512,6 +595,27 @@ export function createNotes(scene) {
     commit();
   }
 
+  /** notes[i] (left hand) due together with a right-hand note → line between them, behind the cubes. */
+  function linkDouble(notes, i, tu, lead, bright) {
+    const a = notes[i];
+    if (a.hand === 'R') return;
+    let best = null, bd = 1e9;
+    for (let s = -1; s <= 1; s += 2) {
+      for (let j = i + s; j >= 0 && j < notes.length; j += s) {
+        const o = notes[j];
+        if (!o || Math.abs(o.t - a.t) > SAME_TIME) break;       // sorted by time
+        if (o.state !== 'incoming' || (o.chain && o.chain.index > 0)) continue;
+        const d = Math.abs(o.lane - a.lane) + Math.abs(o.row - a.row);
+        if (o.hand === 'R') { if (d < bd) { bd = d; best = o; } } else if (o.id < a.id) return;   // stack: one line
+      }
+    }
+    if (!best) return;
+    const z = drawZ(noteZ(tu, lead)) - NOTE_SIZE * 0.3;
+    const k = bright * smooth(LINK_FROM, LINK_FROM - 0.2, tu) * smooth(LINK_TO, LINK_TO + 0.12, tu);
+    ribbons.push(L.laneX[a.lane], L.rowY[a.row], z, L.laneX[best.lane], L.rowY[best.row], z,
+      LINK_COL[0], LINK_COL[1], LINK_COL[2], 0.75 * k, 0.05, 0.05, 1, 1);
+  }
+
   function drawDecor(t) {
     const N = 7;
     for (let i = 0; i < N; i++) {
@@ -526,7 +630,7 @@ export function createNotes(scene) {
       sampleRamp(ramps[hand], 0.5 + 0.5 * Math.sin(t * 0.4 + i), col);
       const fade = smooth(0, 0.2, ph) * smooth(1, 0.75, ph);
       pushBody(P, Q, 1, col[0], col[1], col[2], 0.6, 0.75 * fade, 0, 0, 0, 0, 0, 0);
-      pushArrow(arrowAngle(DECOR_DIRS[i % 8]), 0.86 * NOTE_SIZE, 0, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0);
+      pushArrow(DECOR_DIRS[i % 8], false, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0, 0, 0);
       pushHalo(P.x, P.y, P.z, NOTE_SIZE * 2.4, haloGain * 0.6 * fade, col[0], col[1], col[2]);
     }
   }
@@ -535,13 +639,13 @@ export function createNotes(scene) {
     a.clearUpdateRanges(); a.addUpdateRange(0, count * n); a.needsUpdate = true;
   }
   function commit() {
-    bodies.count = nb; arrows.count = na; haloGeo.instanceCount = nh;
-    bodies.visible = nb > 0; arrows.visible = na > 0; halos.visible = nh > 0;
+    bodies.count = nb; outlines.count = nLive; arrows.count = na; haloGeo.instanceCount = nh;
+    bodies.visible = nb > 0; outlines.visible = nLive > 0; arrows.visible = na > 0; halos.visible = nh > 0;
     if (nb > 0) {
       mark(bodies.instanceMatrix, nb, 16); mark(bColor, nb, 3); mark(bParams, nb, 4); mark(bClip, nb, 4);
     }
     if (na > 0) {
-      mark(arrows.instanceMatrix, na, 16); mark(aArrow, na, 4); mark(aColor, na, 3); mark(aClip, na, 4);
+      mark(arrows.instanceMatrix, na, 16); mark(aArrow, na, 4); mark(aHand, na, 4); mark(aColor, na, 3); mark(aClip, na, 4);
     }
     if (nh > 0) { mark(hPos, nh, 3); mark(hHalo, nh, 4); mark(hColor, nh, 3); }
     ribbons.commit(); sparks.commit();
@@ -561,7 +665,7 @@ export function createNotes(scene) {
     e.quality = (info && info.quality) || '';
   }
 
-  function applyEvent(e, st, lead) {
+  function applyEvent(e, st, lead, shift) {
     const note = e.note;
     e.note = null;
     if (!note || !L || !(note.lane >= 0 && note.row >= 0)) return;
@@ -573,7 +677,7 @@ export function createNotes(scene) {
     }
     const scale = noteTransform(note, st, lead);   // fills P (position) and Q (rotation)
     const tu = note.t - st;
-    sampleRamp(ramps[note.hand === 'R' ? 'R' : 'L'], Math.max(colorShiftMix(tu), 0.85), col);
+    sampleRamp(ramps[note.hand === 'R' ? 'R' : 'L'], Math.max(colorShiftMix(tu, shift), 0.85), col);
     // Swipe direction in world (screen y is down).
     let sx = e.dirX, sy = -e.dirY;
     if (!Number.isFinite(sx) || !Number.isFinite(sy) || sx * sx + sy * sy < 1e-4) {
@@ -587,7 +691,7 @@ export function createNotes(scene) {
       projectWorld(L, P.x, P.y, P.z, scr); px = scr.x; py = scr.y;
     }
     const link = !!(note.chain && note.chain.index > 0);
-    const isDot = !DIRS[note.dir];
+    const out = note.lane < 2 ? -1 : 1;              // away from the middle
 
     if (e.type === 1) {
       // ---- clean cut: two halves -----------------------------------------
@@ -595,21 +699,23 @@ export function createNotes(scene) {
       V1.set(nx, ny, 0).applyQuaternion(Q2);         // clip normal in note-local space
       for (let s = -1; s <= 1; s += 2) {
         const pc = allocPiece();
-        pc.alive = true; pc.kind = 0; pc.age = 0; pc.life = HALF_LIFE;
+        pc.alive = true; pc.kind = 0; pc.age = 0; pc.life = HALF_LIFE * pace;
         pc.p.copy(P); pc.q.copy(Q);
         const sp0 = 3.0 + 0.8 * Math.random();
         // fly apart along the cut normal + follow the swipe; never shoot up into the incoming notes
         pc.v.set(nx * s * sp0 + sx * 1.8, ny * s * sp0 + sy * (sy > 0 ? 0.6 : 1.8), 0.4 + Math.random() * 0.4);
         if (pc.v.y > 1.2) pc.v.y = 1.2;
+        // ... nor toward the middle, where the next arrows are read
+        if (pc.v.x * out < 0) pc.v.x *= 0.3;
+        pc.v.x += 1.5 * out;
         pc.axis.set(sx, sy, 0); pc.spin = s * (5 + 3 * Math.random());
         pc.scale = scale; pc.clipOn = 1; pc.clip.copy(V1).multiplyScalar(s);
         pc.color[0] = col[0]; pc.color[1] = col[1]; pc.color[2] = col[2];
         pc.glow = 1.0; pc.miss = 0;
-        pc.hasArrow = true; pc.arrowAngle = arrowAngle(note.dir); pc.arrowKind = isDot ? 1 : 0;
-        pc.arrowSize = (isDot ? 0.62 : link ? 0.78 : 0.86) * NOTE_SIZE;
+        pc.hasArrow = true; pc.dir = note.dir; pc.link = link;
       }
       // sparks along the swipe, hot color → white
-      const nS = quality === 'low' ? 12 : 22;
+      const nS = (quality === 'low' ? 12 : 22) >> (link ? 1 : 0);
       for (let i = 0; i < nS; i++) {
         const a = (Math.random() - 0.5) * 1.6;
         const sp1 = 4 + Math.random() * 6;
@@ -618,10 +724,11 @@ export function createNotes(scene) {
         const w = Math.random();
         spawnSpark(P.x, P.y, P.z + 0.1,
           dx * sp1 + nx * side, dy * sp1 + ny * side + 1.0, (Math.random() - 0.5) * 1.5,
-          col[0] + (1 - col[0]) * w * 0.6, col[1] + (1 - col[1]) * w * 0.6, col[2] + (1 - col[2]) * w * 0.6,
+          col[0] + (1 - col[0]) * w * 0.35, col[1] + (1 - col[1]) * w * 0.35, col[2] + (1 - col[2]) * w * 0.35,
           0.22 + Math.random() * 0.3);
       }
-      if (fx && Number.isFinite(e.score)) fx.popup(px, py, Math.round(e.score), COLORS.QUALITY[e.quality] || '#ffffff');
+      // one number per swing: the links of a chain would pile them up on the same spot
+      if (fx && !link && Number.isFinite(e.score)) fx.popup(px, py, Math.round(e.score), COLORS.QUALITY[e.quality] || '#ffffff', pace);
     } else if (e.type === 3) {
       // ---- bad cut: shatter into debris + ✕ -------------------------------
       const nD = quality === 'low' ? 6 : 9;
@@ -653,7 +760,7 @@ export function createNotes(scene) {
     sp.alive.fill(0);
     for (const g of ghosts) g.alive = false;
     evN = 0;
-    nb = na = nh = 0;
+    nb = na = nh = nLive = 0;
     ribbons.begin(); sparks.begin();
     commit();
   }

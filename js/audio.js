@@ -206,11 +206,17 @@ export class AudioEngine {
 
   // ---- loading ----------------------------------------------------------------
   /**
-   * Download a file with progress. Aborts when no data arrives for idleTimeoutMs.
+   * Download a file with progress. Aborts when no data arrives for idleTimeoutMs or when the
+   * optional AbortSignal fires.
    * @returns {Promise<ArrayBuffer>}
    */
-  async fetchSong(url, onProgress, { idleTimeoutMs = 20000 } = {}) {
+  async fetchSong(url, onProgress, { idleTimeoutMs = 20000, signal } = {}) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const onAbort = () => { if (ctrl) ctrl.abort(); };
+    if (signal) {
+      if (signal.aborted) onAbort();
+      else signal.addEventListener('abort', onAbort, { once: true });
+    }
     let timer = 0;
     const arm = () => {
       clearTimeout(timer);
@@ -247,6 +253,7 @@ export class AudioEngine {
       return loaded === buf.length ? buf.buffer : buf.slice(0, loaded).buffer;
     } finally {
       clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', onAbort);
     }
   }
 

@@ -15,12 +15,18 @@
 //   - a segment that cut a note in this pass cannot also bad-cut another note;
 //   - follow-through grace: a blade that cut a note in the last BAD_GRACE_S seconds cannot
 //     bad-cut (the tail / recovery of a good swing never punishes the next note);
-//   - ENERGY.BAD_CUT is scaled by difficulty.energyPenaltyScale like ENERGY.MISS.
+//   - ENERGY.BAD_CUT is scaled by difficulty.energyPenaltyScale like ENERGY.MISS;
+//   - one swing = one mistake: a chain (up to 5 notes) or a stack is a single gesture, so only its
+//     first miss / bad cut pays in full (energy + one multiplier level). The other notes of the
+//     same swing cost REPEAT_ERROR_COST of the energy and no further level; otherwise skipping one
+//     5-link chain would empty half the energy bar and drop ×8 to ×1.
 
-import { DIFFICULTY, DIRS, DIR_KEYS, HIT, SCORING, ENERGY, PLAY, LANES, ROWS, noteZ } from '../config.js';
+import { COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, DIRS, DIR_KEYS, HIT, SCORING, ENERGY, PLAY, LANES, ROWS, noteZ } from '../config.js';
 
 const RAD2DEG = 180 / Math.PI;
 export const BAD_GRACE_S = 0.22;     // follow-through grace after a good cut (per blade)
+export const REPEAT_ERROR_COST = 0.2;  // energy cost of the 2nd, 3rd… lost note of the same swing
+const SWING_EPS_S = 0.015;           // same-thumb notes this close in time are one swing (stack)
 const SPAWN_PAD_S = 0.15;            // notes enter visibleNotes() this much before leadTime
 const KEEP_JUDGED_S = 0.6;           // judged notes stay in visibleNotes() this long (fx)
 const TIME_EXTRAP_S = 0.05;          // max extrapolation of the center-pass time outside a segment
@@ -32,7 +38,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 /** Resolve a difficulty id or object to the config entry. */
 export function resolveDifficulty(d) {
   if (d && typeof d === 'object') return d;
-  return DIFFICULTY[d] || DIFFICULTY.easy;
+  return DIFFICULTY[d] || DIFFICULTY[DIFFICULTY_ORDER[0]];
 }
 
 /** Quality id for a cut score (0..100). */
@@ -98,11 +104,30 @@ export function buildNotes(mapNotes) {
     }
     out.push({
       id: Number.isFinite(m.id) ? m.id : i, t: +m.t, lane, row, hand, dir, chain,
-      state: 'incoming', judgedAt: null, score: null, quality: null,
+      swing: 0, state: 'incoming', judgedAt: null, score: null, quality: null,
     });
   }
   out.sort((a, b) => a.t - b.t || a.id - b.id);
+  assignSwings(out);
   return out;
+}
+
+/** note.swing = index of the gesture the note belongs to (a whole chain, or a same-thumb stack). */
+function assignSwings(notes) {
+  let next = 0;
+  const chains = new Map();
+  const lastSingle = { L: null, R: null };
+  for (const n of notes) {
+    if (n.chain) {
+      const key = `${n.hand}:${n.chain.id}`;
+      if (!chains.has(key)) chains.set(key, next++);
+      n.swing = chains.get(key);
+      continue;
+    }
+    const p = lastSingle[n.hand];
+    n.swing = p && n.t - p.t <= SWING_EPS_S ? p.swing : next++;
+    if (!p || p.swing !== n.swing) lastSingle[n.hand] = n;
+  }
 }
 
 export class Session {
@@ -117,6 +142,8 @@ export class Session {
     this.leadTime = Number.isFinite(map?.leadTime) && map.leadTime > 0.3 ? map.leadTime : diff.leadTime;
     this.windowEarly = diff.windowEarly;
     this.windowLate = diff.windowLate;
+    /** Seconds before the hit at which notes start changing color (FrameState.colorShift). */
+    this.colorShift = diff.colorShift > 0 ? diff.colorShift : COLOR_SHIFT.START;
     this.noFail = !!opts.noFail;
 
     this.notes = buildNotes(map?.notes);
@@ -148,6 +175,7 @@ export class Session {
 
     this._spawnIdx = 0;
     this._active = [];            // spawned notes (incoming + recently judged), time-ordered
+    this._lostSwings = new Set(); // swings that already paid for a mistake
     this._bladeLastCut = new Map(); // bladeId -> song time of its last good cut
     this._slotCache = new Array(LANES * ROWS);
     this._slotCacheProj = null;
@@ -436,10 +464,14 @@ export class Session {
     });
   }
 
-  _breakStreak() {
+  /** Combo, multiplier and energy cost of losing note n (`amount` = full energy cost). */
+  _penalize(n, amount, atTime) {
+    const first = !this._lostSwings.has(n.swing);
+    this._lostSwings.add(n.swing);
     this.combo = 0;
-    if (this.multLevel > 0) this.multLevel--;
     this.multProgressRaw = 0;
+    if (first && this.multLevel > 0) this.multLevel--;
+    this._drain(first ? amount : amount * REPEAT_ERROR_COST, atTime);
   }
 
   _drain(amount, atTime) {
@@ -458,8 +490,7 @@ export class Session {
     n.quality = 'miss';
     this.misses++;
     this.judged++;
-    this._breakStreak();
-    this._drain(ENERGY.MISS, atTime);
+    this._penalize(n, ENERGY.MISS, atTime);
   }
 
   _judgeBad(n, seg, h, angleErr, dirX, dirY, push) {
@@ -469,8 +500,7 @@ export class Session {
     n.quality = 'bad';
     this.badCuts++;
     this.judged++;
-    this._breakStreak();
-    this._drain(ENERGY.BAD_CUT, n.judgedAt);
+    this._penalize(n, ENERGY.BAD_CUT, n.judgedAt);
     push({
       type: 'bad', note: n,
       info: { dirX, dirY, x: h.fx, y: h.fy, score: 0, quality: 'bad', cx: h.cx, cy: h.cy,
