@@ -1,4 +1,5 @@
 # Moombahton, Facile: the Medio with things taken away (one hit comes from the Difficile: the snare on 14 of bar 48), only 8ths.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The snares on 3 and 11 cannot be here. The sway of the dembow is in the other pair, the snare that runs into the next kick:
 # 6 into 8, or 14 into 0. "dum . ka-dum": a long step, then a short one shared by two thumbs. One such pair in a bar.
 #   verse   (6-9)    0 6, then 0 6 14    the voice calls; the call on 14 falls on the next one: ka-DUM over the bar line
@@ -14,7 +15,7 @@
 # The gesture to remember, four times: both thumbs up on 12, a beat of silence, both down (14, 26, 40, 48).
 
 kick   = 0 D00, 8 U01
-growl  = 6 U11, 12 D01*2
+growl  = 6 U11, 12 D01
 pluck  = 6 O02, 10 I01
 boom   = 0 D00, 10 U01
 
@@ -36,9 +37,9 @@ boom   = 0 D00, 10 U01
 12 | pluck                 | 0 U01
 13 | 8 D01, 12 U02         | 0 D00, 12 U02
 # drop A
-14 | 0 D01, 8 U01          | 0 D01, 14 U01*2
+14 | 0 D01, 8 U01          | 0 D01, 14 U01
 15 | kick                  | 14 DI11
-16 | kick                  | 14 U01*2
+16 | kick                  | 14 U01
 17 | kick                  | 6 D11, 12 U02
 # drop B
 18 | kick                  | 0 D00, 6 U11
@@ -82,5 +83,5 @@ boom   = 0 D00, 10 U01
 48 | 0 D01, 8 U01          | 0 D01, 14 U11
 49 | kick                  | 14 D11
 50 | kick                  | 14 U11
-51 | kick                  | 6 D02*2, 12 U01
+51 | kick                  | 6 D02, 12 U01
 52 | 0 D00                 | 0 D00

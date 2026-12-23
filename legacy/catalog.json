@@ -23,14 +23,14 @@
           "id": "easy",
           "label": "Facile",
           "map": "legacy/maps/track1.easy.json",
-          "noteCount": 242,
+          "noteCount": 236,
           "level": 2
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "legacy/maps/track1.hard.json",
-          "noteCount": 522,
+          "noteCount": 457,
           "level": 6
         }
       ]
@@ -57,14 +57,14 @@
           "id": "easy",
           "label": "Facile",
           "map": "legacy/maps/track2.easy.json",
-          "noteCount": 249,
+          "noteCount": 244,
           "level": 2
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "legacy/maps/track2.hard.json",
-          "noteCount": 521,
+          "noteCount": 461,
           "level": 6
         }
       ]
@@ -91,14 +91,14 @@
           "id": "easy",
           "label": "Facile",
           "map": "legacy/maps/track3.easy.json",
-          "noteCount": 73,
+          "noteCount": 71,
           "level": 1
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "legacy/maps/track3.hard.json",
-          "noteCount": 159,
+          "noteCount": 138,
           "level": 5
         }
       ]
@@ -125,14 +125,14 @@
           "id": "easy",
           "label": "Facile",
           "map": "legacy/maps/track4.easy.json",
-          "noteCount": 91,
+          "noteCount": 89,
           "level": 2
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "legacy/maps/track4.hard.json",
-          "noteCount": 202,
+          "noteCount": 178,
           "level": 7
         }
       ]

@@ -23,28 +23,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/synthwave.easy.json",
-          "noteCount": 138,
+          "noteCount": 136,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/synthwave.normal.json",
-          "noteCount": 199,
+          "noteCount": 194,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/synthwave.hard.json",
-          "noteCount": 303,
+          "noteCount": 281,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/synthwave.expert.json",
-          "noteCount": 369,
+          "noteCount": 349,
           "level": 9
         }
       ]
@@ -71,28 +71,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/moombahton.easy.json",
-          "noteCount": 181,
+          "noteCount": 175,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/moombahton.normal.json",
-          "noteCount": 279,
+          "noteCount": 268,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/moombahton.hard.json",
-          "noteCount": 385,
+          "noteCount": 372,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/moombahton.expert.json",
-          "noteCount": 480,
+          "noteCount": 459,
           "level": 8
         }
       ]
@@ -119,28 +119,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/nudisco.easy.json",
-          "noteCount": 138,
+          "noteCount": 133,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/nudisco.normal.json",
-          "noteCount": 199,
+          "noteCount": 191,
           "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/nudisco.hard.json",
-          "noteCount": 295,
+          "noteCount": 267,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/nudisco.expert.json",
-          "noteCount": 373,
+          "noteCount": 350,
           "level": 8
         }
       ]
@@ -167,28 +167,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/phonk1.easy.json",
-          "noteCount": 134,
+          "noteCount": 130,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/phonk1.normal.json",
-          "noteCount": 194,
+          "noteCount": 190,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/phonk1.hard.json",
-          "noteCount": 281,
+          "noteCount": 268,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/phonk1.expert.json",
-          "noteCount": 400,
+          "noteCount": 374,
           "level": 9
         }
       ]
@@ -215,28 +215,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/phonk2.easy.json",
-          "noteCount": 136,
+          "noteCount": 133,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/phonk2.normal.json",
-          "noteCount": 203,
+          "noteCount": 193,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/phonk2.hard.json",
-          "noteCount": 307,
+          "noteCount": 274,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/phonk2.expert.json",
-          "noteCount": 391,
+          "noteCount": 362,
           "level": 9
         }
       ]
@@ -263,28 +263,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/dubstep.easy.json",
-          "noteCount": 139,
-          "level": 1
+          "noteCount": 133,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/dubstep.normal.json",
-          "noteCount": 208,
+          "noteCount": 197,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/dubstep.hard.json",
-          "noteCount": 295,
+          "noteCount": 262,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/dubstep.expert.json",
-          "noteCount": 397,
+          "noteCount": 338,
           "level": 9
         }
       ]

@@ -1,4 +1,5 @@
 # Midnight Cowbell, Esperto. The Difficile chart (same thumb on the cowbell, same thumb on the drums, same swap in the
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # second drop) + the sounds it leaves out. The cowbell keeps its steps 3 6 10 14 (it joins the claps only at the end of a
 # drop: 23, 38, 39). What grows is the thumb on the drums:
 #   verse          kick on 1 and 3; in the fill of bar 11 it keeps the four beats, the other thumb taps in between
@@ -24,7 +25,7 @@ gals    = 0 D01, 2 UO01, 4 DI01, 8 UO10, 12 DI01
 gals14  = 0 D01, 2 UO01, 4 DI01, 8 UO10, 12 DI01, 14 UO01
 galu    = 0 U00, 2 D01, 4 U01, 8 D10, 12 U01
 galus   = 0 UO00, 2 DI01, 4 UO01, 8 D00, 12 UO01
-galus+  = 0 UO00, 2 DI01, 4 UO01, 8 D00, 12 U01+
+galus+  = 0 UO00, 2 DI01, 4 UO01, 8 D00, 12 U01
 roll    = 0 D00, 2 U01, 4 D01, 8 U00, 10 D01, 12 U01, 14 D01
 
 # the thumb on the cowbell (after = with the double that opens a phrase, solo = the drums are silent)
@@ -35,7 +36,7 @@ mixed   = 3 UO01, 6 D11, 10 U02, 14 D00
 after   = 0 D01, 3 U11, 6 D01, 10 U02, 14 D00
 afters  = 0 D01, 3 UO11, 6 DI01, 10 UO02, 14 DI10
 wave    = 3 UO01, 6 DI11, 10 O02, 14 I00
-solo    = 3 U11, 6 D01, 8 U01, 10 D01, 12 U01+
+solo    = 3 U11, 6 D01, 8 U01, 10 D01, 12 U01
 high    = 3 U02, 6 D11, 10 U02, 14 D01
 highs   = 3 UO02, 6 D11, 10 UO02, 14 DI01
 peak    = 3 UO02, 6 DI11, 10 U12, 14 D11
@@ -47,7 +48,7 @@ peak    = 3 UO02, 6 DI11, 10 U12, 14 D11
  4 | 0 U01, 6 D01, 12 U02          | 3 U01, 9 D01, 14 U00
  5 | 0 D01, 6 UO02, 12 DI11, 15 UO02 | 3 D01, 10 UO01, 14 DI02
  6 | 3 D01, 9 U00, 14 DI02         | 0 UO02, 6 DI11, 12 U02, 15 D01
- 7 | 0 UO02, 6 D01, 10 U00*3       | 3 U02, 8 D01, 12 U01+
+ 7 | 0 UO02, 6 D01, 10 U00       | 3 U02, 8 D01, 12 U01
 # verse: left = kick, right = cowbell. The drum fill: left on the beats, right on the taps, together on the last clap
  8 | 0 D01, 8 U01                  | 0 D01, 3 U11, 6 D01, 9 U02, 14 D00
  9 | kick2                         | riffs
@@ -62,15 +63,15 @@ peak    = 3 UO02, 6 DI11, 10 U12, 14 D11
 17 | 0 D01, 4 UO01, 8 D00, 12 UO01 | wave
 18 | gals14                        | mixed
 19 | 0 D01, 4 U01                  | solo
-20 | 0 D01+, 2 U01, 4 D01, 8 U10, 12 D01 | 0 D01+, high
+20 | 0 D01, 2 U01, 4 D01, 8 U10, 12 D01 | 0 D01, high
 21 | galus+                        | peak
 22 | roll                          | high
 23 | 0 U01, 4 D01, 8 U01, 12 D02   | 3 U01, 6 D11, 10 U02, 12 D02
 # breakdown: the thumbs share the melody, thin at first, then every 8th; 26 = kick on the beats, bells between; 27 = run up
 24 | 0 UO01, 6 DI01                | 0 UO01, 3 DI11, 10 UO02, 14 D00
-25 | 0 U01, 6 D01, 10 UO02         | 3 U01, 8 D02*3, 12 UO01
+25 | 0 U01, 6 D01, 10 UO02         | 3 U01, 8 D02, 12 UO01
 26 | 0 I01, 4 DO01, 8 U01, 12 D00  | 0 I01, 2 O01, 6 DI01, 10 U02, 14 D01
-27 | 0 U01, 6 D01, 10 U00*3        | 4 U01, 8 D00, 12 U01+
+27 | 0 U01, 6 D01, 10 U00        | 4 U01, 8 D00, 12 U01
 # drop 2: right = drums, left = cowbell. The gallop is there from the second bar, the drums are slanted
 28 | afters                        | 0 D01, 4 UO01, 8 DI10, 12 UO01
 29 | riff                          | gals
@@ -80,17 +81,17 @@ peak    = 3 UO02, 6 DI11, 10 U12, 14 D11
 33 | wave                          | galus
 34 | mixed                         | gals14
 35 | solo                          | 0 D01, 4 U01
-36 | 0 D01+, highs                 | 0 D01+, 2 U01, 4 DI01, 8 UO10, 12 DI01
+36 | 0 D01, highs                 | 0 D01, 2 U01, 4 DI01, 8 UO10, 12 DI01
 37 | peak                          | galus+
 # the top of the song: both thumbs on the claps 10, 12, 14 as a see-saw, then together, down and up
 38 | 3 U02, 6 D11, 10 U01, 12 D01, 14 U01 | roll
 39 | 3 D02, 6 U11, 10 D02, 12 U02  | 0 U01, 4 D01, 8 U01, 10 D02, 12 U02
 40 | 0 DO01, 3 UI11, 10 DO02       | 0 DO01, 6 UI01, 14 D00
-41 | 3 UI01, 8 D02*3, 12 UO01      | 0 U01, 6 D01, 10 UO02
+41 | 3 UI01, 8 D02, 12 UO01      | 0 U01, 6 D01, 10 UO02
 42 | 0 I01, 2 O01, 6 DI01, 10 U02, 14 D01 | 0 I01, 4 DO01, 8 U01, 12 D00
-43 | 4 U01, 8 D00, 12 U01+         | 0 U01, 6 D01, 10 U00*3
+43 | 4 U01, 8 D00, 12 U01         | 0 U01, 6 D01, 10 U00
 # last drop: the parts go back home, the gallop in every bar. The end: both up, one empty beat, both down in one long cut
 44 | gals                          | afters
 45 | galus+                        | riffs
 46 | roll                          | mixed
-47 | 0 U01, 2 D01, 4 U01, 8 D00, 10 U01, 14 D02*3 | 3 U01, 6 D11, 10 U02, 14 D02*3
+47 | 0 U01, 2 D01, 4 U01, 8 D00, 10 U01, 14 D02 | 3 U01, 6 D11, 10 U02, 14 D02

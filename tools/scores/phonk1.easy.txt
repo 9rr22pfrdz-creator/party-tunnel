@@ -1,4 +1,5 @@
 # Midnight Cowbell, Facile: the Medio with things taken away (every hit exists there), only 8ths, at least a beat between hits.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 #   layer 1 (12-15, 28-31)  0 6 10, the Medio without its do: one thumb DUM (down) and RE# (up, on top), the other re
 #   layer 2 (16-19, 32-35)  the cowbell alone, 6 10 14: re (up) and do (down) by one thumb, always the same; RE# by the other,
 #                           up, then out and back in. 19, 35: the drums stop, one sweep upwards, silence, the impact
@@ -34,7 +35,7 @@ re_do  = 6 U01, 14 D00
 16 | beat                  | 0 D00, re_do
 17 | 10 O02                | re_do
 18 | 10 I02                | re_do
-19 | -                     | 8 U01*2
+19 | -                     | 8 U01
 20 | kick28                | 0 D00, 12 U01
 21 | beat                  | 6 D11
 22 | kick28                | 4 U01, 12 D01
@@ -43,7 +44,7 @@ re_do  = 6 U01, 14 D00
 24 | 0 DO01                | 0 DO01, 10 I01
 25 | 6 I01                 | -
 26 | 0 O01                 | 0 O01, 10 I01
-27 | 4 U01                 | 8 U01*2
+27 | 4 U01                 | 8 U01
 # drop 2: right = kick
 28 | 0 D00, 6 U11          | beat
 29 | 6 D11                 | beat
@@ -52,7 +53,7 @@ re_do  = 6 U01, 14 D00
 32 | 0 D00, re_do          | beat
 33 | re_do                 | 10 O02
 34 | re_do                 | 10 I02
-35 | 8 U01*2               | -
+35 | 8 U01               | -
 36 | 0 D00, 12 U01         | kick28
 37 | 6 D11                 | beat
 38 | 4 U01, 12 D01         | kick28
@@ -60,7 +61,7 @@ re_do  = 6 U01, 14 D00
 40 | 0 DO01, 10 I01        | 0 DO01
 41 | -                     | 6 I01
 42 | 0 O01, 10 I01         | 0 O01
-43 | 8 U01*2               | 4 U01
+43 | 8 U01               | 4 U01
 # last drop: the parts go back home
 44 | kick28                | 0 D00, 12 U01
 45 | beat                  | 6 D11

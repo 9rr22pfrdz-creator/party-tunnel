@@ -1,4 +1,5 @@
 # Dubstep, Esperto. The Difficile chart (same drum thumb, same tune thumb, same swaps: every hit of it is here) + the sounds
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # it leaves out. Checked on the separate tracks and their spectrograms:
 #   the pick-ups   14 15 | 0 : the lead into 5 and 6, the plucked tune into 23, the kicks into 24 and 36
 #   the climb      strings of 24-30: F# G A on 10 12 14 up to the high B on the next 0 (and again on 2 4 6 up to 8);
@@ -46,8 +47,8 @@
 
 # verse: growl, swoop; from 10 the chords in 8ths
  7 | 0 D00, 8 U01                                       | 4 D00, 6 U01, 12 D11
- 8 | 0 D00, 8 U01                                       | 8 U00*3, 14 D02
- 9 | 0 D00, 8 U01                                       | 8 U00*3, 14 D02*3
+ 8 | 0 D00, 8 U01                                       | 8 U00, 14 D02
+ 9 | 0 D00, 8 U01                                       | 8 U00, 14 D02
 10 | 0 D00                                              | 8 U00, 10 D01, 12 U02
 11 | 0 U10, 2 D11, 4 U12                                | 8 D00, 10 U01, 12 D02, 14 U02
 12 | 0 D00, 8 UO02                                      | -
@@ -58,13 +59,13 @@
 15 | 0 U02, 4 D02, 8 U00, 10 D01, 12 U02                | 2 D02, 6 U02, 9 D02, 12 U02
 
 # drop 1, A. Left = drums
-16 | 0 D02+, 8 U01                                      | 0 D02+, 4 U00*3, 8 D11, 12 U02
+16 | 0 D02, 8 U01                                      | 0 D02, 4 U00, 8 D11, 12 U02
 17 | 0 D00, 8 U01                                       | 0 D01, 4 UO01, 8 DI11, 12 UO02
 18 | 0 D00, 8 U01, 12 DO02                              | 0 D01, 4 U11, 10 DO11, 14 I01
 19 | 0 I01, 4 O11, 8 UI01                               | 2 O11, 6 UI01, 12 D00, 14 U01
 
 # thumbs swap: right = drums
-20 | 0 D01, 4 U00*3, 8 D11, 12 U02                      | 0 D01, 8 U01
+20 | 0 D01, 4 U00, 8 D11, 12 U02                      | 0 D01, 8 U01
 21 | 0 DI01, 4 UO01, 8 DI11, 12 U02                     | 0 D00, 8 U01
 
 # brass and plucked tune
@@ -72,7 +73,7 @@
 23 | 4 UO01, 7 DI01, 15 UO01                            | 0 U01, 6 D00, 8 U01, 10 D00, 14 U01
 
 # drop 1, B
-24 | 3 D02, 8 U02, 12 D01, 14 U02                       | 0 D02*2, 3 U01, 6 D00, 8 U01
+24 | 3 D02, 8 U02, 12 D01, 14 U02                       | 0 D02, 3 U01, 6 D00, 8 U01
 25 | 0 D02, 10 U00, 12 D01, 14 U02                      | 0 D00, 3 U10, 6 D00, 8 U01
 26 | 0 D02, 2 U01, 4 D02, 10 U00, 12 D01, 14 U02        | 0 DI00, 3 UO10, 6 DI00, 8 UO01
 27 | 2 D02, 4 U01, 8 D02, 12 U01                        | 0 D02, 3 U01, 6 D00, 8 U01, 10 D00, 12 U01, 14 D00
@@ -81,10 +82,10 @@
 28 | 0 D00, 8 U01                                       | 4 U11, 12 D11
 29 | 0 DI00, 4 UO01, 8 D10, 12 U01                      | 14 U11
 30 | 0 DI00, 3 UO01, 8 D10, 11 UO01                     | 2 DI01, 4 UO02, 10 DI01, 12 UO02
-31 | 0 D02*3, 8 U00*3                                   | 0 D02*3, 8 U00*3
+31 | 0 D02, 8 U00                                   | 0 D02, 8 U00
 
 # drop 2, A
-32 | 0 D02+, 8 U01                                      | 0 D02+, 4 U00*3, 8 D11, 12 U02
+32 | 0 D02, 8 U01                                      | 0 D02, 4 U00, 8 D11, 12 U02
 33 | 0 D00, 8 U01                                       | 0 D01, 4 UO11, 8 DI01, 12 U11
 
 # brass and plucked tune, mirrored
@@ -92,7 +93,7 @@
 35 | 0 U01, 6 D00, 8 U01, 10 D00, 14 U01                | 4 UO01, 7 DI01, 12 U02, 15 D02
 
 # drop 2, B: the fastest bars
-36 | 0 D02*2, 3 U01, 6 D00, 8 U01                       | 3 U01, 8 D02, 12 UO01, 14 DI02
+36 | 0 D02, 3 U01, 6 D00, 8 U01                       | 3 U01, 8 D02, 12 UO01, 14 DI02
 37 | 0 D00, 3 U10, 6 D00, 8 U01                         | 0 UO02, 4 DI01, 10 UO00, 12 DI01, 14 UO02
 38 | 0 DI00, 3 UO10, 6 DI00, 8 UO01                     | 0 DI02, 2 UO01, 4 DI02, 10 UO00, 12 DI01, 14 UO02
 39 | 0 D02, 3 U01, 6 D00, 8 U01, 10 D00, 12 U01, 14 D00 | 2 D02, 4 U01, 8 D02, 12 U01
@@ -101,21 +102,21 @@
 40 | 4 U11, 12 D11                                      | 0 D00, 8 U01
 41 | 14 U11                                             | 0 D00, 4 U01, 8 D10, 12 U01
 42 | 2 D01, 4 U02, 10 D01, 12 U02                       | 0 D00, 3 U01, 8 D10, 11 U01
-43 | 0 D02*3, 8 U00*3                                   | 0 D02*3, 8 U00*3
+43 | 0 D02, 8 U00                                   | 0 D02, 8 U00
 
 # drop 3, A
-44 | 0 D02+, 4 U00*3, 8 D11, 12 U02                     | 0 D02+, 8 U01
+44 | 0 D02, 4 U00, 8 D11, 12 U02                     | 0 D02, 8 U01
 45 | 0 DI01, 4 UO11, 8 DI01, 12 UO11                    | 0 D00, 8 U01
-46 | 0 D01, 4 U00*3, 8 D02*3, 12 U00*3                  | 0 DI00, 8 UO01
-47 | 0 D02*3, 4 U00*3, 8 D11, 12 UO02                   | 0 D00, 4 U11, 8 D01, 12 U11
+46 | 0 D01, 4 U00, 8 D02, 12 U00                  | 0 DI00, 8 UO01
+47 | 0 D02, 4 U00, 8 D11, 12 UO02                   | 0 D00, 4 U11, 8 D01, 12 U11
 
 # left = drums, on every beat
-48 | 0 D00, 4 U11, 8 D02+, 12 U01                       | 0 D01, 4 U00*3, 8 D11
+48 | 0 D00, 4 U11, 8 D02, 12 U01                       | 0 D01, 4 U00, 8 D11
 49 | 0 D00, 4 U01, 8 D02, 12 U01                        | 0 UO01, 4 DI11, 8 UO01, 12 DI11
-50 | 0 D00, 4 U11, 8 D02, 12 U01                        | 0 UO01, 8 D02*3, 12 U00*3
+50 | 0 D00, 4 U11, 8 D02, 12 U01                        | 0 UO01, 8 D02, 12 U00
 
 # the last fill: both hands, two cubes, on the two big kicks
-51 | 0 D01+, 4 U00+, 8 DI00, 10 UO01, 12 DI02, 14 UO01  | 0 D01+, 4 U00+, 8 DI00, 12 U01
+51 | 0 D01, 4 U00, 8 DI00, 10 UO01, 12 DI02, 14 UO01  | 0 D01, 4 U00, 8 DI00, 12 U01
 
 # outro
 52 | 0 D00, 4 U11, 10 D10, 12 U11                       | 0 D00, 8 U02, 14 D01

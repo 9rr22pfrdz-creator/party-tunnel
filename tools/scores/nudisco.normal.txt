@@ -1,4 +1,5 @@
 # nu-disco, Medio: the Difficile with things taken away (every hit exists there, except the clap on 4 of bar 8).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The song asks (even bars: 3 7 10, from bar 16 also la-si on 14) and answers (odd bars: 0 3 6 10 13) over a clap on 4 and 12.
 # A stab on 3 and a clap on 4 are too close for two thumbs here: every bar plays one of them. Which one makes the layers:
 #   drop 1 (8-13)      the clap. One thumb has the clock of the Difficile, three strokes a bar: question 0 4 12, down up down (the
@@ -30,7 +31,7 @@ run    = 3 D01, 7 UI02, 13 D11
  4 | 4 D01, 12 U01           | 10 D11
  5 | 4 D01, 12 U01           | arc
 # the filter closes: a long sweep, one hand opens, both clap
- 6 | 4 D02*2                 | 12 UO01
+ 6 | 4 D02                 | 12 UO01
  7 | 4 I01                   | 4 I01
 # drop 1: left = kick and clap, right = chords. In bar 8 the low chord goes to the left (there 7-10 is a hair too short for one thumb)
  8 | 0 DO01, 4 U01, 10 D00   | 0 DO01, 7 U02, 12 D01
@@ -57,11 +58,11 @@ run    = 3 D01, 7 UI02, 13 D11
 25 | 0 DI00, 12 UO01         | tellO
 26 | 0 DI00, 4 UO01          | arcO, 14 UO11
 27 | 0 DI00, 12 UO01         | tellO
-28 | 0 DI00, 4 UO01          | arcO, 14 UO11*2
+28 | 0 DI00, 4 UO01          | arcO, 14 UO11
 29 | 0 DI00, 8 UO01          | tellO, 13 UO01
 # held chord that swells after the kicks: long sweeps, both hands down, both hands up
-30 | 0 D02*2                 | 8 D02*2
-31 | 0 U00*2                 | 4 U00*2, 12 D02
+30 | 0 D02                 | 8 D02
+31 | 0 U00                 | 4 U00, 12 D02
 # verse: kick and stabs, 0 6 9 14, one thumb the first two, the other the last two; in place, across, from the top
 32 | 0 D01, 6 U01            | 9 U02, 14 D01
 33 | 0 DI01, 6 UO11          | 9 UO02, 14 DI01
@@ -69,11 +70,11 @@ run    = 3 D01, 7 UI02, 13 D11
 # build: the left hand climbs on the beats, the right comes in between when the kick runs; both end on top, one empty beat
 35 | 0 D00, 4 U01, 8 D01, 12 U02 | 6 U02
 # last drop: from the top both hands fall to the floor. Right = drums, left = chords; from 40 on the other way round
-36 | 0 D00, arc, 14 U01*2    | 0 D00, 3 U01, 12 D01
+36 | 0 D00, arc, 14 U01    | 0 D00, 3 U01, 12 D01
 37 | run                     | 0 U01, 5 D11
 38 | arcO, 14 UO11           | 0 U02, 4 D11, 12 U01
 39 | 3 DI01, 7 UO02          | 0 D01, 5 U01
-40 | 0 D01, 3 U02, 12 D01    | 0 D00, arc, 14 U01*2
+40 | 0 D01, 3 U02, 12 D01    | 0 D00, arc, 14 U01
 41 | 0 U01, 5 D11            | run
 # held chord, then the last clap
 42 | 0 UO02                  | 9 UO01

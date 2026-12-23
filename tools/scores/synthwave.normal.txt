@@ -1,4 +1,5 @@
 # Synthwave, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # What must stay is the THREE over a straight beat. It comes slowly, one thumb after the other, before the drop needs it: the end
 # of the intro (3: 4 7 10 13, then the impact), the low riff (2 5 8, then 14), the toms (11: 0 3 6 9 12). Hits off the 8ths: 35
 # of 181, always notes of the tune, kicks or toms.
@@ -44,13 +45,13 @@ pulse  = 0 D00, 8 U01
 11 | 3 U01, 9 D00, 12 U01  | 0 UO02, 6 D00, 12 U01
 # drop 1: left = kick, right = the long notes, then the claps
 kick2  = 0 D00, 8 U01
-12 | kick2                 | 0 D00, 6 U01*2, 14 DI01
+12 | kick2                 | 0 D00, 6 U01, 14 DI01
 13 | kick2                 | 6 UO00, 14 DI11
 14 | kick2                 | 4 U01, 12 D01
 15 | kick2                 | 4 U01
 # + the snare
 kick4s = 0 DI00, 4 UO01, 8 D10, 12 UO01
-16 | kick4s                | 0 DI00, 6 U01*2, 14 DI01
+16 | kick4s                | 0 DI00, 6 U01, 14 DI01
 17 | kick4s                | 6 UO00, 14 DI11
 18 | kick4s                | 4 UO01
 19 | 0 D01, 12 U01         | 0 D01, 3 U02, 6 D01, 9 U00
@@ -72,7 +73,7 @@ hook   = 2 U02, 5 DI11, 10 O01
 30 | kick2                 | hook
 31 | 0 DI00, 8 O01         | 2 U02, 5 DI11, 10 UO01
 # left = the hook, right = kick and the second snare
-hookc  = 2 U02, 5 DI11, 10 O11*2
+hookc  = 2 U02, 5 DI11, 10 O11
 down3  = 0 D00, 8 U01, 12 D00
 up3    = 0 U01, 8 D00, 12 U01
 32 | hook                  | down3

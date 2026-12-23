@@ -1,4 +1,5 @@
 # Drift Phonk 2, Esperto. The Difficile chart (same thumb on the hook, same thumb on the drums, same swaps, all its hits) + the
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # sounds it leaves out. The reading of the song is at the top of phonk2.hard.txt.
 #
 # One idea, "ta-ka-BOOM". Every time the drums hurry they do the same thing: two quick strokes on the 16ths just before a
@@ -35,8 +36,8 @@ askx   = 3 I01, 6 UO02, 10 DI01
 askx2  = 3 I01, 6 UO02, 10 D01, 12 UO01
 askx+  = 3 I01, 6 UO02, 10 DI01, 14 O01
 # the answers (2 + = after a question of that kind)
-tell   = 3 U11, 6 D01, 10 UO02, 14 DI01*2
-tell2  = 3 DO11, 6 I01, 10 UO02, 14 DI01*2
+tell   = 3 U11, 6 D01, 10 UO02, 14 DI01
+tell2  = 3 DO11, 6 I01, 10 UO02, 14 DI01
 run    = 3 U11, 6 D01, 10 UO02, 15 DI01
 run2   = 3 DO11, 6 I01, 10 UO02, 15 DI01
 run+   = 3 UO11, 6 D01, 10 UO02, 15 DI01
@@ -49,20 +50,20 @@ topx   = 3 UI01, 6 D01, 10 UI02, 12 D02
 four   = 0 D00, 4 U01, 8 D00, 12 U01
 fours  = 0 D00, 4 UO01, 8 DI00, 12 UO01
 fourw  = 0 D00, 4 U01, 8 D10, 12 U01
-four+  = 0 D00, 4 U01, 8 D00, 12 U01+
+four+  = 0 D00, 4 U01, 8 D00, 12 U01
 wind   = 0 D00, 4 UO01, 8 DI00, 12 O01, 14 UI01
-round  = 0 DI01, 2 O01, 4 UI01, 8 D00, 12 U01+
-roundx = 0 DO01, 2 I01, 4 UO01, 8 D00, 12 U01+
+round  = 0 DI01, 2 O01, 4 UI01, 8 D00, 12 U01
+roundx = 0 DO01, 2 I01, 4 UO01, 8 D00, 12 U01
 both   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
 
 # intro: the tune of the pad; 12 = the snare that starts to roll
  2 | 0 D01, 10 U02                   | 6 D01
  3 | 3 D00, 8 U01                    | 0 U00, 6 DI00, 12 O01
 # snares, no kick: right = snare on 4 and 12, left = the strokes between and the roll; the first ta-ka-BOOM on 2 3 4
- 4 | 0 D01, 6 U01, 10 D01, 14 U00*3  | 4 UI01, 12 D01
+ 4 | 0 D01, 6 U01, 10 D01, 14 U00  | 4 UI01, 12 D01
  5 | 3 D01, 6 U01, 10 D01, 14 U01    | 2 U01, 4 D01, 12 U01
- 6 | 3 D01, 6 U01, 10 D01, 14 U00*3  | 2 D01, 4 U01, 12 D01
- 7 | 4 D02*3, 12 U01                 | 0 U00*3, 8 D02*3, 12 U11
+ 6 | 3 D01, 6 U01, 10 D01, 14 U00  | 2 D01, 4 U01, 12 D01
+ 7 | 4 D02, 12 U01                 | 0 U00, 8 D02, 12 U11
 # drop 1: left = kick, right = hook
  8 | 0 DI02, 4 UO01, 8 DI00, 12 UO01 | 0 DI02, ask
  9 | fourw                           | tell
@@ -70,9 +71,9 @@ both   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
 11 | fourw                           | tell2
 # the kick stops: the thumbs share the whole hook, one note each; then the roll and the chords coming down
 12 | 0 D00, 6 UO02, 10 DI01          | 3 O11, 8 DI01, 12 UO01
-13 | 0 O11, 6 I01, 10 UO02, 14 DI01*2 | 3 DI01, 8 UO02, 12 DI01
-14 | 4 U00*3, 10 D01, 12 U00*3       | 0 U00*3, 6 D01, 8 U00*3, 14 D01
-15 | 4 DO02, 8 I01, 12 UO10          | 0 U00*3, 6 DI02, 10 UO00
+13 | 0 O11, 6 I01, 10 UO02, 14 DI01 | 3 DI01, 8 UO02, 12 DI01
+14 | 4 U00, 10 D01, 12 U00       | 0 U00, 6 D01, 8 U00, 14 D01
+15 | 4 DO02, 8 I01, 12 UO10          | 0 U00, 6 DI02, 10 UO00
 # drop 2: right = drums, left = hook
 16 | 0 DI02, askw                    | 0 DI02, 4 UO01, 8 DI00, 12 UO01
 17 | run                             | wind
@@ -83,7 +84,7 @@ both   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
 22 | askw2                           | 0 D00, 4 U01, 8 D00, 12 UI01
 # the clap bar: the left thumb takes the drums
 23 | 0 DO01, 4 I01, 8 O01, 10 I01, 12 O01 | 2 O01, 6 I01, 12 O01
-24 | 0 DI02, 2 O01, 4 UI01, 8 D00, 12 U01+ | 0 DI02, askw
+24 | 0 DI02, 2 O01, 4 UI01, 8 D00, 12 U01 | 0 DI02, askw
 25 | both                            | runtop
 26 | round                           | askw+
 27 | both                            | top
@@ -97,7 +98,7 @@ both   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
 33 | wind                            | runx+
 34 | 0 D00, 4 U01, 8 D00, 12 UO01    | askx2
 35 | 2 I01, 6 O01, 8 I01, 10 O01, 12 I01 | 0 DI01, 4 O01, 8 I01, 10 O01, 12 I01
-36 | 0 DO02, askx                    | 0 DO02, 2 I01, 4 UO01, 8 D00, 12 U01+
+36 | 0 DO02, askx                    | 0 DO02, 2 I01, 4 UO01, 8 D00, 12 U01
 37 | runx                            | both
 38 | askx+                           | roundx
 39 | topx                            | both

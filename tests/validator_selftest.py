@@ -158,6 +158,11 @@ def test_score():
     check('not a score: one up, one down on hard is still an error', 'double-dirs' in got, ', '.join(got))
     twice = scene('hard', (0, 'L', 0, 1, 'U'), (4, 'R', 3, 1, 'U'), (8, 'L', 0, 2, 'U'))
     tested.add('repeat-dir')
+    tested.add('one-swipe')
+    for name, items in (('chain', [(0, 'L', 0, 2, 'D', 3)]), ('stack', [(0, 'L', 0, 2, 'D'), (0, 'L', 0, 1, 'D')])):
+        m = scene('hard', *items)
+        check('score: a %s is an error' % name, 'one-swipe' in rules(V.validate(both(m), ANA, LEAD, portrait=False)))
+        check('not a score: a %s is not' % name, 'one-swipe' not in rules(V.validate(m, ANA, LEAD, portrait=False)))
     check('score: the same way twice is an error', 'repeat-dir' in rules(V.validate(both(twice), ANA, LEAD, portrait=False)))
     check('not a score: the same way twice after 1 s is not', 'repeat-dir' not in rules(V.validate(twice, ANA, LEAD, portrait=False)))
     for a, b, want in (('D', 'D', 'down'), ('U', 'U', 'up'), ('U', 'D', 'split'), ('UL', 'DR', 'split'), ('L', 'R', 'open'), ('DL', 'DR', 'open'),

@@ -120,12 +120,12 @@ RULES['expert']['slotGap_'] = {'outer': 0.21, (1, 0): 0.23}      # inner (1,1) a
 # §3.8, §3.9: charts written as a score ("made": "score" in the map) play the instruments, so the aims tuned on the
 # generated charts give way to the ranges seen in well-loved Beat Saber maps. Only what is listed here differs.
 SCORE = {
-    'easy': {'doublePct': (4, 20), 'diag': (0, 15), 'lr': (0, 25), 'dots': (0, 0), 'chains90': (0, 6), 'midRow': (30, 80), 'splitFree': 0.80},
-    'normal': {'doublePct': (6, 25), 'diag': (5, 40), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 10), 'midRow': (30, 75), 'splitFree': 0.38,
+    'easy': {'doublePct': (4, 20), 'diag': (0, 15), 'lr': (0, 25), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 80), 'splitFree': 0.80},
+    'normal': {'doublePct': (6, 25), 'diag': (5, 40), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 75), 'splitFree': 0.38,
                'grid': 1, 'offGrid': 25},
-    'hard': {'doublePct': (8, 25), 'diag': (15, 50), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (2, 16), 'midRow': (30, 75), 'splitFree': 0.33,
+    'hard': {'doublePct': (8, 25), 'diag': (15, 50), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 75), 'splitFree': 0.33,
              'alternate': (72, 100), 'twoSlot': (0, 20)},
-    'expert': {'doublePct': (10, 32), 'diag': (18, 58), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (2, 24), 'midRow': (30, 75), 'splitFree': 0.21,
+    'expert': {'doublePct': (10, 32), 'diag': (18, 58), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 75), 'splitFree': 0.21,
                'alternate': (65, 100), 'twoSlot': (0, 25)},
 }
 for _d, _r in SCORE.items():
@@ -886,6 +886,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
             E('overlap', 'two notes in one slot', t=h['t'])
     chain_sw = [s for s in swings if s['kind'] == 'chain']
     stacks = [s for s in swings if s['kind'] == 'stack']
+    if score:                                              # client: pairs cut with one swipe only confuse
+        for s in chain_sw + stacks:
+            E('one-swipe', '%d cubes for one swipe (one swipe = one cube)' % len(s['notes']), t=s['t0'], hand=s['hand'], notes=s['notes'])
     for i, h in enumerate(hits[:R['chainFirst']]):
         for s in (h['L'], h['R']):
             if s and s['kind'] == 'chain':

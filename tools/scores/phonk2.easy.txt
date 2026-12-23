@@ -1,4 +1,5 @@
 # Drift Phonk 2, Facile: the Medio with things taken away, only 8ths, at least a beat between two hits.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The kick is straight, the hook lives between the kicks. With a beat between the hits both do not fit in one bar, so they take
 # turns, and the player feels first the one, then the other:
 #   hook bar   0 6 10       DUM . . da . da     the kick on the one, then the two notes of the hook between the beats, left right left.
@@ -35,11 +36,11 @@ beat   = 0 D00, 8 U01
 # the kick stops: the kick thumb leaves its place, the hook goes on, slanted; the roll falls, twice; the chords lift both thumbs
 12 | 0 DI01, 10 UO01        | 6 UO02
 13 | -                      | 0 D01, 10 U02
-14 | 0 D02*2                | 8 D02*2
+14 | 0 D02                | 8 D02
 15 | 0 U01                  | 8 U01
 # drop 2: right = kick (the left thumb takes the one of 19, after the tumble has turned the parts)
 16 | 0 D02, 6 U02           | 0 D02, 10 U01
-17 | 14 D01*2               | tell
+17 | 14 D01               | tell
 18 | 6 U02                  | 10 D11
 19 | 0 D01, 12 O11          | 8 U01
 20 | 6 UI02                 | hook

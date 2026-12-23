@@ -1,4 +1,5 @@
 # Moombahton, Esperto. The Difficile chart (same thumb on the dembow, same thumb on the tune, same swaps) + the sounds it
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # leaves out. The reading of the song is at the top of moombahton.hard.txt.
 # THE IDEA: in the dembow a kick follows the snare a 16th later, on 3-4 and on 11-12: ka-BOOM. Difficile plays only the "ka".
 # Here one thumb throws the snare up and the other one catches the kick: always one note each. It grows part by part:
@@ -30,7 +31,7 @@
 # --- the beat (i = 8 and 11 on the inner lane, x = starts with the closing double)
 dem    = 0 D00, 3 U01, 8 D00, 11 U01
 demo   = 0 D00, 3 UO01, 8 D00, 11 UO01
-demi   = 0 D01+, 3 UO01, 8 D10, 11 U11
+demi   = 0 D01, 3 UO01, 8 D10, 11 U11
 demx   = 0 DI00, 3 UO01, 8 D10, 11 U11
 toms   = 0 D00, 3 U01, 6 D11, 10 UO01
 # every kick low, every snare in the middle row; s = the snares slanted
@@ -44,8 +45,8 @@ rollb  = 0 D00, 3 U01, 6 D01, 8 U00, 10 D01, 12 UO02
 rollt  = 4 DI00, 6 UO01, 9 DI01, 11 UO02
 # --- the tune
 pluck  = 2 D02, 6 UO01, 10 DI00, 14 U11
-runup  = 0 D01, 2 UI01, 4 DO01, 6 U01*2
-growl  = 4 U01, 6 D11, 10 UO02, 12 D01, 14 U01*2
+runup  = 0 D01, 2 UI01, 4 DO01, 6 U01
+growl  = 4 U01, 6 D11, 10 UO02, 12 D01, 14 U01
 octave = 4 DI00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
 
 # intro: the synth riff, whole in bar 2; the riser gets shorter steps
@@ -54,7 +55,7 @@ octave = 4 DI00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
  3 | 0 U01, 8 D01, 12 U02       | 4 D01, 10 U02
 # the voice alone: right = the long note on every beat, left = the short one before it
  4 | 3 D01, 11 U01              | 0 D01, 4 U02, 8 D01, 12 U02
- 5 | 3 D01, 11 U01              | 0 D01, 4 U02, 8 D01, 12 U01*2
+ 5 | 3 D01, 11 U01              | 0 D01, 4 U02, 8 D01, 12 U01
 # verse: ka-BOOM once, twice; then the call of the voice, 2-3 and 10-11
  6 | dem                        | 0 D00, 6 UO01, 12 DI00, 14 U11
  7 | demo                       | 4 DI00, 6 U11, 12 DI00, 14 U11
@@ -64,11 +65,11 @@ octave = 4 DI00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
 10 | pluck                      | 0 D00, 8 U01
 11 | pluck                      | 0 D00, 4 U01, 8 D00, 12 U01
 12 | 2 D02, 6 UO01, 10 DI00, 14 U01 | 0 D00, 4 U01, 8 D00, 12 U01
-13 | 2 D00, 6 U01, 10 D02, 12 U01+ | 0 D00, 4 U01, 8 D01, 12 U01+
+13 | 2 D00, 6 U01, 10 D02, 12 U01 | 0 D00, 4 U01, 8 D01, 12 U01
 # drop A: left = dembow, right = the glides. 14 lands on two cubes; 17: the beat runs too, and the drums fill 11 12 13 14
-14 | demi                       | 0 D01+, 6 U01*2, 10 D02, 14 UO11*2
+14 | demi                       | 0 D01, 6 U01, 10 D02, 14 UO11
 15 | demo                       | runup, 9 D11, 13 UO11
-16 | demx                       | runup, 10 D02, 14 UO11*2
+16 | demx                       | runup, 10 D02, 14 UO11
 17 | 0 D00, 3 U01, 6 D01, 8 U00, 11 DI01, 13 UO01 | runup, 12 DI02, 14 UO01
 # drop B: right = stabs and snares, left = kicks. In the roll the right thumb takes the beat, and keeps it
 18 | kicks                      | 0 D00, 3 UO01, 6 DI11, 11 UO01, 14 DI11
@@ -91,13 +92,13 @@ octave = 4 DI00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
 32 | 0 DO01, 3 UI02, 8 O02, 14 I01 | 0 DO01, 2 UI01, 6 DO02, 10 UI01
 33 | 3 DO11, 8 UI00             | 0 DO02, 2 UI02, 6 DO11, 12 UI01
 # the other beat: right = low drum, left = the claps 4 and 8 (the big one, two cubes), then 12 14. 36: the low drum gallops
-34 | 0 D00, 8 UO11+, 12 D01, 14 U01 | toms
-35 | 4 D01, 8 UO11+, 12 D01, 14 U01 | toms
-36 | 4 D01, 8 UO11+, 11 D01, 14 UO01 | toms, 12 D01, 14 UO01
-37 | 4 D01, 8 UO11+, 10 D01, 12 U01 | 0 D00, 3 U01, 6 D01, 8 U00, 10 D01, 12 U01
+34 | 0 D00, 8 UO11, 12 D01, 14 U01 | toms
+35 | 4 D01, 8 UO11, 12 D01, 14 U01 | toms
+36 | 4 D01, 8 UO11, 11 D01, 14 UO01 | toms, 12 D01, 14 UO01
+37 | 4 D01, 8 UO11, 10 D01, 12 U01 | 0 D00, 3 U01, 6 D01, 8 U00, 10 D01, 12 U01
 # the voice alone, thumbs swapped; both up through two cubes, silence
 38 | 0 D00, 4 U01, 8 D11, 12 UO02 | 3 D01, 7 U01, 11 D01
-39 | 0 D01, 4 U02, 8 D01, 12 U01+ | 3 U01, 7 D01, 12 U01+
+39 | 0 D01, 4 U02, 8 D01, 12 U01 | 3 U01, 7 D01, 12 U01
 # last drop, part 1: right goes side to side on the off-beats 2 6 10 14 and catches the kick 12, then 4 too; 42 = higher, with
 # every snare; 43 = the stabs 2 6 9 11 against every kick and snare
 40 | demx                       | 0 DI00, 2 O01, 6 I01, 10 O01, 12 I01, 14 O01
@@ -113,5 +114,5 @@ octave = 4 DI00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
 48 | 0 I01, 3 UO01, 8 D00, 11 UO01 | 0 I01, 4 DO00, 6 U11, 8 D01, 10 UO01, 12 DI00, 14 U11
 49 | demo                       | octave
 50 | dem                        | octave
-51 | 0 D00, 3 U01, 6 D01, 8 U00, 10 D01, 12 UO01 | 4 DI00, 6 U01*2, 9 DI11, 12 UO01
+51 | 0 D00, 3 U01, 6 D01, 8 U00, 10 D01, 12 UO01 | 4 DI00, 6 U01, 9 DI11, 12 UO01
 52 | 0 D00                      | 0 D00

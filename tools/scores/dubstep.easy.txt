@@ -1,4 +1,5 @@
 # Dubstep, Facile: the Medio with things taken away (every hit exists there). A beat between two hits, always: at this speed an 8th is
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # too fast. The song is described at the top of the hard score.
 # One thumb is the drums: DUM (0, down), TSCHAK (8, up), in the verse and in the drops. The other answers, and WHERE it answers tells the
 # parts apart:
@@ -16,7 +17,7 @@
 
 drum   = 0 D00, 8 U01
 slam   = 0 D02, 8 U01
-sweep  = 0 U00*2
+sweep  = 0 U00
 
 # intro: the tune, one note for each thumb
  1 | -                      | 4 D01
@@ -39,7 +40,7 @@ sweep  = 0 U00*2
 15 | 0 U01                  | 4 U01
 # ...drop 1 A, the slam: left = drums
 16 | slam                   | 0 D02
-17 | drum                   | 4 U11*2
+17 | drum                   | 4 U11
 18 | drum                   | 12 O11
 19 | drum                   | 4 I01
 # right = drums
@@ -59,7 +60,7 @@ sweep  = 0 U00*2
 31 | sweep                  | sweep
 # drop 2 A
 32 | slam                   | 0 D02
-33 | drum                   | 4 U11*2
+33 | drum                   | 4 U11
 34 | 0 DO01, 8 U01          | 0 DO01, 12 U02
 35 | 0 D00, 10 U01          | -
 # drop 2 B: right = drums

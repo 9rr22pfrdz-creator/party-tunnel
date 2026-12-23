@@ -23,7 +23,9 @@ Where a number comes from: **[M]** measured here (real layout and hit code, simu
 ## 2. Hard limits
 Validator ERROR unless marked W (warning). Allow **15 ms of tolerance on gaps**: the beat at 110 BPM is 0.539–0.552 s, the 8th 0.269–0.276 s [M]. Only the distance formula has none (3 ms for rounding): the table in §3.2 was made without it.
 
-**For a chart written as a score (all of them since December 2026) §3.8–3.10 win where they differ from this table**: density borders, shares of doubles, chains, diagonals and dots, the arrows allowed in a double (closing and opening ones too), stacks on normal. The rows on gaps, travel, breathers and clear view hold as they are.
+**One swipe = one cube (client, 23 December 2026, version 1.2.0): no chains and no stacks in any chart.** «Non aggiungono nulla al gameplay e confondono un pochino il giocatore». `validate_maps.py` refuses them in a score (`one-swipe`). What this document says about chains, links, sweeps and stacks below is history: it is about the generated charts and the engine, which still knows how to play them. A drum roll faster than 16ths is one cut on its first stroke; a big hit gets its weight from a double, from the row it falls from and from the silence before it.
+
+**For a chart written as a score (all of them since December 2026) §3.8–3.10 win where they differ from this table**: density borders, shares of doubles, diagonals and dots, the arrows allowed in a double (closing and opening ones too). The rows on gaps, travel, breathers and clear view hold as they are.
 
 | | easy | normal | hard | expert | |
 |---|---|---|---|---|---|
@@ -68,7 +70,7 @@ Validator ERROR unless marked W (warning). Allow **15 ms of tolerance on gaps**:
 - Rhythm mask of 2 bars, repeated; free changes only in the 4th/8th bar (fill) or where the audio changes. Hits shared with 2 bars earlier in the same section: ≥ 70 % (W). Today 53–74 %.
 - Average density = min(SPEC target, 0.85 × the song's 16ths per second that carry an onset of strength ≥ 0.45). From the analysis files [M]: moombahton expert ≈ 3.2, dubstep ≈ 3.3, the other four reach 3.7. Never lower the onset threshold to reach a number.
 - Density by section, × the song's average [J]: intro 0.5 · break 0.6 · verse 0.85 · build 0.7 rising to 1.1 · drop 1.15–1.3 · outro 0.5. The densest 8 s belong to the last drop that starts ≥ 14 s before the final hit (in phonk1 and phonk2 the very last drop is too short for that and for the wind-down of §5). From one 4 s window to the next, at most × 1.5, except on a drop line, where a section starts with clearly more energy (+0.15), and in the thin first 8 beats.
-- Rolls faster than 16ths become chains, not single notes. No triplets off the grid.
+- A roll faster than 16ths is one cut, on its first stroke. No triplets off the grid.
 - **A step up in every part**: each phrase of a level has ≥ 1.2 × the hits of the level below, each drop of expert ≥ 1.25 × those of hard, as long as there are sounds. W: 4 bars in a row without more hits than the level below while strong sounds stay unplayed; a drop of expert with < 1.15 × the hits **and** < 1.25 × the swings of hard. Where a drop has few sounds (dubstep, half-time) the step comes from bigger strokes: doubles and stacks on kick and snare.
 - **Nothing before a drop is denser than the drop.** The bars before it keep or raise their density; the last thing before it is the empty beat of §3.7.
 - **Loud bars lead.** When a loud bar has its own accents (cosine with the phrase's mask < 0.91: a drum fill), its rhythm follows them, not the mask. A chain never starts on a 16th if the next one is > 1.5 × as loud, and never takes away a hit that the level below plays. An off-beat 16th that only the bass has (mid, high and full band < 0.3) is not a sound to hit.

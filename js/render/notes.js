@@ -33,6 +33,7 @@ const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
 // Double link: a thin line between two notes of different hands due together.
 const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
 const LINK_COL = [0.72, 0.56, 1.0];
+// Trial (?cubo=1|2|3, docs/TODO.md): the arrow sits on the side where the cut starts. 0 = chevron in the middle.
 const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
@@ -124,6 +125,7 @@ attribute float aRoll;    // cube roll
 attribute vec3 aColor;
 attribute vec4 aClip;
 uniform float uHalf;
+uniform float uMark;
 varying vec2 vUv;
 varying float vKind;
 varying float vAlpha;
@@ -131,7 +133,7 @@ varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
 void main() {
-  vec2 s = position.xy;
+  vec2 s = position.xy * (uMark > 0.5 ? 1.45 : 1.0);       // an arrow on the side reaches the corners of a rolled cube
   float c = cos(aRoll), sn = sin(aRoll);
   vec3 local = vec3(vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) * uHalf * 2.0, uHalf + 0.004);
   c = cos(aArrow.x); sn = sin(aArrow.x);
@@ -148,10 +150,26 @@ varying float vAlpha;
 varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
+uniform float uMark;
 float sdSeg(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a, ba = b - a;
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
   return length(pa - ba * h);
+}
+float roundFace(vec2 p) { return length(max(abs(p) - 0.29, 0.0)) - 0.17; }     // < 0 inside the round corners of the cube
+// Arrows on the entry side (x = -0.5), pointing +x, in cube edges.
+float entryArrow(vec2 p, float kind) {
+  p.y = abs(p.y);
+  if (kind < 1.5) return sdSeg(p, vec2(-0.06, 0.0), vec2(-0.36, 0.36)) - 0.08;             // 1 the chevron, moved and wider
+  if (kind < 2.5) {                                                                        // 2 full triangle, round corners
+    vec2 a = vec2(-0.365, 0.33), b = vec2(-0.03, 0.0);
+    float side = dot(p - b, normalize(vec2(a.y - b.y, b.x - a.x)));
+    float inside = max(side, a.x - p.x);
+    return (inside < 0.0 ? inside : min(sdSeg(p, a, b), sdSeg(p, vec2(a.x, 0.0), a))) - 0.035;
+  }
+  float u = clamp((p.x + 0.46) / 0.67, 0.0, 1.0);                                          // 3 blade: the whole side, hollow flanks
+  float d = (p.y - 0.44 * pow(1.0 - u, 1.7) - 0.02) * mix(0.6, 1.0, u);
+  return max(d, max(roundFace(p), p.x - 0.2));
 }
 void main() {
   if (vClip.w > 0.5 && dot(vLocal, vClip.xyz) < 0.0) discard;
@@ -164,10 +182,12 @@ void main() {
     vec2 apex = vec2(0.2, 0.0);
     d = min(sdSeg(p, apex, vec2(-0.09, 0.33)), sdSeg(p, apex, vec2(-0.09, -0.33))) - 0.085;
   }
+  if (uMark > 0.5 && vKind < 0.5) d = entryArrow(p * 0.86, uMark);
   float aa = max(fwidth(d) * 0.8, 0.004);
   float fill = 1.0 - smoothstep(-aa, aa, d);
   float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * step(max(abs(vUv.x), abs(vUv.y)), 0.62);
   vec4 o = vec4(vec3(1.0) * fill + vColor * halo * 0.9, max(fill, halo * 0.8)) * vAlpha;
+  if (uMark > 0.5) o *= max(fill, 1.0 - smoothstep(0.0, 0.03, roundFace(p * 0.86)));     // no glow past the cube
   if (o.a < 0.003) discard;
   gl_FragColor = o;
   #include <tonemapping_fragment>
@@ -233,7 +253,7 @@ function arrowSize(dir, link) {
   return !DIRS[dir] ? DOT_SIZE : link ? ARROW_SIZE_LINK : ARROW_SIZE;
 }
 
-export function createNotes(scene) {
+export function createNotes(scene, arrowKind = 0) {
   // ---- bodies -----------------------------------------------------------
   const bodyGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 3, 0.09);
   const bColor = dynAttr(bodyGeo, 'aColor', 3, MAX_BODIES);
@@ -278,7 +298,7 @@ export function createNotes(scene) {
   const aClip = dynAttr(arrowGeo, 'aClip', 4, MAX_BODIES);
   const arrowMat = new THREE.ShaderMaterial({
     vertexShader: ARROW_VERT, fragmentShader: ARROW_FRAG,
-    uniforms: { uHalf: { value: HALF } },
+    uniforms: { uHalf: { value: HALF }, uMark: { value: arrowKind } },
     transparent: true, depthWrite: false,
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,

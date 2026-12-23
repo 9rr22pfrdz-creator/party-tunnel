@@ -1,4 +1,5 @@
 # Drift Phonk 2, Difficile. Read from the separate tracks and checked on the audio (steps = 16ths of the bar, 0-15).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 #   kick     0 4 8 12, always the same. It ducks everything else: the music swells back one 16th later. So in
 #            analysis/parts the strokes on 1 5 9 13 (bass, lead) are NOT hits, only the swell; the tune is where the kick is not
 #            in the way (bars 12-13): the same riff on 0 3 6 8 10 12 14
@@ -33,10 +34,10 @@
 # No thumb ever cuts the same way twice in a row.
 
 ask    = 3 O01, 6 UI02, 10 DO11
-tell   = 3 U11, 6 D01, 10 UO02, 14 DI01*2
+tell   = 3 U11, 6 D01, 10 UO02, 14 DI01
 end    = 3 U11, 6 D01, 10 UO02
 askx   = 3 I01, 6 UO02, 10 DI01
-tellx  = 3 U11, 6 D01, 10 UI02, 14 DO11*2
+tellx  = 3 U11, 6 D01, 10 UI02, 14 DO11
 endx   = 3 U11, 6 D01, 10 UI02
 half   = 0 D00, 8 U01
 halfs  = 0 DI00, 8 UO01
@@ -45,7 +46,7 @@ threex = 0 D00, 4 UI01, 8 DO00
 four   = 0 D00, 4 U01, 8 D00, 12 U01
 fours  = 0 D00, 4 UO01, 8 DI00, 12 UO01
 fouru  = 0 U01, 4 D00, 8 U01, 12 D00
-peak   = 0 U01, 4 D00, 8 U01, 12 D01+
+peak   = 0 U01, 4 D00, 8 U01, 12 D01
 clap   = 4 O01, 8 I01, 12 O01
 clapx  = 4 I01, 8 O01, 12 I01
 
@@ -53,10 +54,10 @@ clapx  = 4 I01, 8 O01, 12 I01
  2 | 0 D01, 10 U02          | 6 D01
  3 | 3 D00, 8 U01           | 0 U00, 6 D00
 # snares, no kick: right = snare on 4 and 12, left = the stroke on 6 and the roll; 7 = one sweep per triplet, both on the last clap
- 4 | 0 D01, 6 U01, 14 D02*3 | 4 U01, 12 D01
+ 4 | 0 D01, 6 U01, 14 D02 | 4 U01, 12 D01
  5 | 6 U01                  | 4 U01, 12 D01
- 6 | 6 D01, 14 U00*3        | 4 U01, 12 D01
- 7 | 4 D02*3, 12 U01        | 0 U00*3, 8 D02*3, 12 U11
+ 6 | 6 D01, 14 U00        | 4 U01, 12 D01
+ 7 | 4 D02, 12 U01        | 0 U00, 8 D02, 12 U11
 # drop 1: left = kick, right = hook
  8 | 0 DI02, 8 U01          | 0 DI02, ask
  9 | half                   | tell
@@ -65,8 +66,8 @@ clapx  = 4 I01, 8 O01, 12 I01
 # the kick stops: the thumbs share the hook, then the roll (one sweep per beat, until the first beat of 15) and the chords coming down
 12 | 0 D00, 6 UO02, 10 DI01 | 3 O01, 8 DI01
 13 | 3 O01, 8 UI02          | 0 UO01, 6 I01, 10 DO01
-14 | 4 D02*3, 12 U00*3      | 0 U00*3, 8 D02*3
-15 | 4 D02, 8 U01           | 0 U00*3, 6 D02, 10 U01
+14 | 4 D02, 12 U00      | 0 U00, 8 D02
+15 | 4 D02, 8 U01           | 0 U00, 6 D02, 10 U01
 # drop 2: right = kick, left = hook; from 20 the snare
 16 | 0 DI02, ask            | 0 DI02, 8 U01, 12 D00
 17 | tell                   | 0 U01, 8 D00
@@ -77,7 +78,7 @@ clapx  = 4 I01, 8 O01, 12 I01
 22 | ask                    | 0 U01, 4 D00, 8 UI01
 # the clap bar: the left thumb takes the kick
 23 | 0 UI01, clap           | clap
-24 | 0 DI02, 4 UO01, 8 D00, 12 U01+ | 0 DI02, ask
+24 | 0 DI02, 4 UO01, 8 D00, 12 U01 | 0 DI02, ask
 25 | three                  | tell
 26 | peak                   | ask
 27 | fouru                  | end
@@ -91,7 +92,7 @@ clapx  = 4 I01, 8 O01, 12 I01
 33 | three                  | tellx
 34 | 0 UO01, 4 D00, 8 UO01  | askx
 35 | 2 I01, 6 O01, 10 I01   | 0 UO01, clapx
-36 | 0 DO02, askx           | 0 DO02, 4 UI01, 8 D00, 12 U01+
+36 | 0 DO02, askx           | 0 DO02, 4 UI01, 8 D00, 12 U01
 37 | tellx                  | threex
 38 | askx                   | peak
 39 | endx                   | fouru
@@ -101,7 +102,7 @@ clapx  = 4 I01, 8 O01, 12 I01
 # last drop: right = kick, now with the snare to the end; in the answers kick and hook fall together on the one
 43 | 0 D02, 6 U11, 10 D01, 14 UO02 | 0 D02, 4 U01, 8 D00, 12 U01
 44 | askx                   | four
-45 | 0 U11, 3 DI01, 6 O11, 10 UI02, 14 DO11*2 | three
+45 | 0 U11, 3 DI01, 6 O11, 10 UI02, 14 DO11 | three
 46 | askx                   | fouru
 47 | 0 U11, 3 DI01, 6 O11, 10 UI02 | 0 U01, 4 D00, 8 U01
 48 | 0 D00                  | 0 D00

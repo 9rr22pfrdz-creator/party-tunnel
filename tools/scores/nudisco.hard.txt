@@ -1,4 +1,5 @@
 # nu-disco, Difficile. Read from the ten separate tracks and checked on the sound (attacks, pitches, bars that come back).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 #   drums    four kicks on the floor (0 4 8 12), clap on 4 and 12, hats on 2 6 10 14. Never a fill: the only change is bar 35,
 #            where the kick doubles its speed (0 2 4 6 8 10) up to the clap on 12; then the bass alone, 13 and 15, calls the
 #            last drop. Bar 7 ends in the same way. Those two notes stay free: one empty beat before a drop.
@@ -34,10 +35,10 @@ slapA  = 0 D01, 5 U11, 9 D01, 13 U11
 # ask+ ends with the two high notes, and then the answer starts on 3, because the thumb has just played them
 ask    = 3 D01, 7 U02, 10 D11
 tell   = 0 U01, 3 D11, 6 U02, 10 D00, 15 U01
-ask+   = 3 D01, 7 U02, 10 D11, 14 U01*2
+ask+   = 3 D01, 7 U02, 10 D11, 14 U01
 close  = 3 D11, 6 U02, 10 D00, 13 U01
 dask   = 3 DI01, 7 UO02, 10 DI01
-dask+  = 3 DI01, 7 UO02, 10 DI01, 14 UO11*2
+dask+  = 3 DI01, 7 UO02, 10 DI01, 14 UO11
 dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 
 # intro: left claps, right finds the chords of the drop
@@ -47,7 +48,7 @@ dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
  4 | 4 D01, 12 U01           | 6 U01, 10 D11, 14 U02
  5 | 4 D11, 12 U01           | ask, 15 U01
 # the filter closes: a long sweep down on each clap, then the hands open one by one and clap together
- 6 | 4 D02*3                 | 12 D02*3
+ 6 | 4 D02                 | 12 D02
  7 | 4 UO01, 12 I01          | 8 UO01, 12 I01
 # drop 1: left = drums, right = chords
  8 | 0 DO01, 3 U11, 12 D00   | 0 DO01, 7 U02, 10 D11
@@ -77,23 +78,23 @@ dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 28 | 0 DI00, 4 UO01, 8 DI00, 12 UO01 | dask+
 29 | 0 DI00, 4 UO01, 8 DI00, 13 UO11 | 3 D11, 6 U02, 10 D00, 15 U11
 # held chord that swells after every kick: a long sweep for each kick, one hand after the other
-30 | 0 D02*3, 8 U00*3        | 4 D02*3, 12 U00*3
-31 | 0 D02*3, 9 U02          | 4 D02*2, 12 U01
+30 | 0 D02, 8 U00        | 4 D02, 12 U00
+31 | 0 D02, 9 U02          | 4 D02, 12 U01
 # verse: the two thumbs roll round the stabs 3 6 9 14 like two pedals, in place, then across, then from the top
 32 | 0 D01, 6 U01            | 3 D01, 9 U01, 14 D01
 33 | 0 DI01, 6 UO11          | 3 UO11, 9 DI01, 14 UO11
 34 | 0 DI02, 6 UO11          | 3 DI02, 9 UO11, 14 DI02
 # build: the kick runs, the hands climb after it
-35 | 0 D00, 4 U10, 8 D11, 12 U01+ | 2 U00, 6 D01, 10 U01
+35 | 0 D00, 4 U10, 8 D11, 12 U01 | 2 U00, 6 D01, 10 U01
 # last drop: right = drums and the slap of the bass, left = chords; a double at the start of every question
-36 | 0 D02+, 7 U02, 10 DI01, 14 UO11*2 | 0 D02+, 3 U11, 9 D01, 12 U02
+36 | 0 D02, 7 U02, 10 DI01, 14 UO11 | 0 D02, 3 U11, 9 D01, 12 U02
 37 | 3 DI01, 7 UO02, 10 DI01 | slapA
 38 | 0 UO11, dask+           | slapQ
 39 | 3 DI02, 7 UO01          | slapA
-40 | 0 D01, 3 U11, 9 D01, 12 U02 | 0 D01, 7 U02, 10 DI01, 14 UO11*2
+40 | 0 D01, 3 U11, 9 D01, 12 U02 | 0 D01, 7 U02, 10 DI01, 14 UO11
 41 | slapA                   | 3 D01, 7 U02, 10 D01, 15 UO01
 # held chord, then the last clap
 42 | 0 D02, 9 UO01           | 4 D02, 13 UO01
 43 | 4 I01, 8 UO01           | 4 I01, 12 UO01
 # the question of the drop once more, and both thumbs close it
-44 | 0 D01, 7 U02, 10 D01+   | 0 D01, 3 U11, 10 D01+
+44 | 0 D01, 7 U02, 10 D01   | 0 D01, 3 U11, 10 D01

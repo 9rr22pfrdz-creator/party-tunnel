@@ -1,4 +1,5 @@
 # Dubstep, Medio: the Difficile with things taken away (every hit exists there). The song is described at the top of the hard score.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # One big kick (0) and one big snare (8) in a long bar, and something that sings in between. The gesture to remember: DUM, wow,
 # TSCHAK, wow: down on the kick and up on the snare with one thumb, the growl (4) and the voice (12) with the other.
 #   verse   kick down, clap up; on the clap the other thumb sweeps up with the synth and comes down with it on 14. Then the chords,
@@ -20,13 +21,13 @@
 
 drum   = 0 D00, 8 U01
 slam   = 0 D02, 8 U01
-slamG  = 0 D02, 4 U11*2
+slamG  = 0 D02, 4 U11
 kicks  = 0 D00, 6 U01
 fillA  = 3 D02, 8 U01, 12 D02
 fillB  = 3 U01, 8 D01, 12 U02
 fillAd = 3 DI02, 8 UO01, 12 DI11
 fillBd = 3 UO01, 8 DI11, 12 UO02
-swoop  = 0 DI02, 8 U00*2
+swoop  = 0 DI02, 8 U00
 
 # intro: the high notes of the tune, two in a bar
  1 | 8 D02                  | 4 D01
@@ -38,8 +39,8 @@ swoop  = 0 DI02, 8 U00*2
  6 | 8 UO01, 14 DI01        | 0 DI02, 12 UO02
  7 | 8 U01                  | 0 D01
 # verse: left = kick and clap, right = the synth
- 8 | drum                   | 8 U00*2, 14 D02
- 9 | drum                   | 8 U00*2, 14 D02
+ 8 | drum                   | 8 U00, 14 D02
+ 9 | drum                   | 8 U00, 14 D02
 # the chords, right and left in turn, down to the next kick; then the bars empty: 0 8, then only the kick
 10 | 0 D00, 12 UI01         | 8 UI01
 11 | 4 DO11, 12 UI01        | 0 DO11, 8 UI01
@@ -84,7 +85,7 @@ swoop  = 0 DI02, 8 U00*2
 42 | 0 D02, 8 U01           | 4 DI11, 12 UO01
 43 | swoop                  | swoop
 # last drop: two cubes for each thumb on the slam; right = drums, then (48) the parts swap
-44 | 0 D02+, 4 U11*2        | 0 D02+, 8 U01
+44 | 0 D02, 4 U11        | 0 D02, 8 U01
 45 | 4 D11, 8 U01, 12 D02   | drum
 46 | 4 U01, 8 D11           | drum
 47 | 4 U01, 8 D11, 12 U01   | drum

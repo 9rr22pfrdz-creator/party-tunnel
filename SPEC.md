@@ -13,8 +13,8 @@ Notes — glowing cubes with an arrow — fly toward the player down a dark, psy
 with the music. Each note sits in one of 12 slots (4 lanes × 3 rows). When a note reaches the cut
 plane the player swipes a thumb **through it in the direction of the arrow**. Left-side notes
 (magenta) are meant for the left thumb, right-side notes (cyan) for the right thumb (not enforced —
-any thumb may cut any note, generosity first). Dot notes (no arrow) accept any direction. Some notes
-come in **chains**: 2–4 notes very close together (in time and space) laid out along the arrow
+any thumb may cut any note, generosity first). Dot notes (no arrow) accept any direction. The engine also knows
+**chains** and stacks, but since 1.2.0 no chart uses them (client: one swipe = one cube): 2–4 notes very close together (in time and space) laid out along the arrow
 direction, cut with ONE swipe. Notes change color late in their approach — slowly at first, then
 fast — so the color change itself tells the player "cut now". Combo, multiplier (×1/×2/×4/×8),
 accuracy %, energy bar, final rank. Six songs (more will follow, up to ~25) × four difficulties

@@ -15,9 +15,9 @@ riff   = 3 U01, 6 D11, 10 U02, 14 D00
 riffs  = 3 UO01, 6 DI11, 10 UO02, 14 DI10
 after  = 3 U11, 6 D01, 10 U02, 14 D00
 close  = 3 U01, 6 D11, 10 U02
-sweep  = 3 U11, 6 D01, 10 U00*3
+sweep  = 3 U11, 6 D01, 10 U00
 wave   = 3 UO01, 6 DI11, 10 O02, 14 I00
-kick4c = 0 D00, 4 U01, 8 D00, 12 U01+
+kick4c = 0 D00, 4 U01, 8 D00, 12 U01
 
 # intro: the pad
  2 | 0 D01, 12 U01         | 6 D01
@@ -26,7 +26,7 @@ kick4c = 0 D00, 4 U01, 8 D00, 12 U01+
  4 | 0 U01, 6 D01, 12 U02  | 3 U01, 9 D01, 14 U00
  5 | 6 D01, 12 U02         | 3 D01, 10 U02, 14 D00
  6 | 6 D01, 12 U02         | 3 U01, 9 D01, 14 U00
- 7 | 6 D01                 | 3 D01, 10 U00*3
+ 7 | 6 D01                 | 3 D01, 10 U00
 # verse: the kick marks the one
  8 | 0 U01                 | 0 D01, 3 U11, 6 D01, 9 U02, 14 D00
  9 | 0 D01                 | riff
@@ -49,7 +49,7 @@ kick4c = 0 D00, 4 U01, 8 D00, 12 U01+
 24 | 0 DO01, 6 UI01, 14 D00 | 0 DO01, 3 UI11, 10 DO02
 25 | 6 UO01                | 3 UI01, 10 DO02
 26 | 0 I01, 4 DO01         | 0 I01, 6 DO01, 10 U02
-27 | 8 U00*3               | 4 D01, 10 U01
+27 | 8 U00               | 4 D01, 10 U01
 # drop 2: right = kick, left = cowbell
 28 | 0 D01, after          | 0 D01, 8 U01
 29 | riff                  | kick2
@@ -66,7 +66,7 @@ kick4c = 0 D00, 4 U01, 8 D00, 12 U01+
 40 | 0 DO01, 3 UI11, 10 DO02 | 0 DO01, 6 UI01, 14 D00
 41 | 3 UI01, 10 DO02       | 6 UO01
 42 | 0 I01, 6 DO01, 10 U02 | 0 I01, 4 DO01
-43 | 4 D01, 10 U01         | 8 U00*3
+43 | 4 D01, 10 U01         | 8 U00
 # last drop: the parts go back home, all four kicks
 44 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, after
 45 | kick4c                | riffs

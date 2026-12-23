@@ -1,4 +1,5 @@
 # Synthwave, Esperto. The Difficile chart (same tune, same beat, same swaps: every hit of it is here) + the sounds it leaves
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # out. Checked on the separate tracks:
 #   the C# pedal   no note of the tune stands alone, a C# strikes right behind it: D#-C#-E at the head of the low riff
 #                  (13 14 15), D#-C#, D#-C# further on (8 9, 11 12); in the hook E-B-C# (10 11 13)
@@ -51,7 +52,7 @@ bodyB  = 5 DI01, 11 UO11
  9 | 2 U02, 5 D11, 8 U01, 11 D10, 14 U00 | 0 U01, 9 D01, 12 U01
 10 | 0 D01, 13 UI01, 15 D11 | 4 D01, 8 U02, 14 D01
 # the drums alone: right = toms, left = the kick before each, faster and faster; the last one through two cubes, then silence
-11 | 2 U01, 5 D01, 8 U00, 10 D01, 12 U00+ | 0 UO02, 3 D11, 6 U01, 9 D01, 11 U01
+11 | 2 U01, 5 D01, 8 U00, 10 D01, 12 U00 | 0 UO02, 3 D11, 6 U01, 9 D01, 11 U01
 
 # drop 1: left = drums, right = the long notes; while C# is held (14 15 18) it claps along
 oneu   = 0 UO00, 4 DI01, 8 UO00, 10 DI01, 12 UO01
@@ -59,24 +60,24 @@ twos   = 0 DI00, 2 UO01, 4 DI01, 8 UO00, 10 DI01, 12 UO01
 late   = 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
 two    = 0 D00, 2 U01, 4 D01, 8 U00, 10 D01, 12 U01
 wide   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
-12 | 0 D01, 4 U01, 8 D00, 10 U01, 12 D01 | 0 D01, 6 U00*3, 14 DI01
-13 | oneu                  | 6 O00, 14 UI01*2
+12 | 0 D01, 4 U01, 8 D00, 10 U01, 12 D01 | 0 D01, 6 U00, 14 DI01
+13 | oneu                  | 6 O00, 14 UI01
 14 | late                  | 4 D02, 12 UO01
 15 | two                   | 4 DI01, 12 O01, 14 UI01
-16 | wide                  | 0 D01, 6 U00*3, 10 D01, 14 UO02
-17 | twos                  | 6 DI01, 12 O00, 14 UI01*2
+16 | wide                  | 0 D01, 6 U00, 10 D01, 14 UO02
+17 | twos                  | 6 DI01, 12 O00, 14 UI01
 18 | late                  | 4 DO02, 12 UI01
-19 | 0 D00, 4 U01, 9 D02*3, 13 U01 | 0 D01, 3 U02, 6 DI01*2, 12 O01, 14 UI01
+19 | 0 D00, 4 U01, 9 D02, 13 U01 | 0 D01, 3 U02, 6 DI01, 12 O01, 14 UI01
 # second half: right = drums, left = the threes
 wides  = 0 DI00, 2 UO01, 4 DI01, 8 UO00, 12 DI01, 14 UO01
 20 | 0 D02, 6 U01, 9 D02, 12 U01 | late
-21 | 3 DO11, 6 UI01, 9 DO11, 14 U00*2 | twos
-22 | 6 DO11, 9 UI01, 11 DO02, 14 UI00*2 | wide
-23 | 6 D11, 9 U01, 11 D02, 14 U00*2 | wides
+21 | 3 DO11, 6 UI01, 9 DO11, 14 U00 | twos
+22 | 6 DO11, 9 UI01, 11 DO02, 14 UI00 | wide
+23 | 6 D11, 9 U01, 11 D02, 14 U00 | wides
 24 | 3 D02, 6 U01, 9 D02, 12 U01 | late
 25 | 3 DO11, 6 UI01, 9 D11, 14 U11 | 0 D00, 2 UO01, 4 DI01, 8 O00, 10 UI01, 12 DO01, 14 U01
 # the stop: three hits of both thumbs, almost nothing, then the drums call
-26 | 0 D01, 3 UO02, 6 DI01, 11 UO01 | 0 D01, 3 UO02, 6 DI01, 14 U00*2
+26 | 0 D01, 3 UO02, 6 DI01, 11 UO01 | 0 D01, 3 UO02, 6 DI01, 14 U00
 27 | 2 DI01, 5 UO02, 12 D01, 14 U01 | 11 D01, 13 U01
 
 # drop 2: the hook. roll1 = one roll per bar, roll2 = two, turn = the 4th bar (its last cut belongs to the tune)
@@ -85,21 +86,21 @@ roll2  = 0 D01, 4 U01, 6 D01, 8 U00, 12 D01, 14 U01
 roll2s = 0 DI00, 4 UO01, 6 DI01, 8 UO00, 12 DI01, 14 UO01
 turn   = 0 D00, 4 UO01, 6 DI01, 8 O00, 12 UI01, 15 D01
 hook   = 2 UO02, 5 DI11, 8 O01, 10 I02
-hookb  = 2 UO02, 5 DI11, 8 O01, 10 I02*2
+hookb  = 2 UO02, 5 DI11, 8 O01, 10 I02
 hookc  = 2 U02, 5 DI11, 8 O11, 10 I02, 13 DO11
-fall   = 2 UO02, 5 DI11, 8 O01, 10 I00*2, 14 UO11
+fall   = 2 UO02, 5 DI11, 8 O01, 10 I00, 14 UO11
 28 | 0 D01, 4 UO01, 6 DI01, 8 O00, 12 UI01 | 0 D01, hook
 29 | roll1                 | hookb
 30 | roll1                 | hook
 31 | turn                  | fall
 32 | hookc                 | roll2
 33 | hookc                 | roll2s
-34 | 2 U02, 5 DI11, 8 O11, 10 I02*2 | roll1
+34 | 2 U02, 5 DI11, 8 O11, 10 I02 | roll1
 35 | fall                  | turn
 36 | roll2                 | 2 UO02, 5 DI01, 8 O00, 10 I01, 13 DO01
-37 | roll1                 | 2 U02, 5 DI01, 8 O00, 10 I01*2
+37 | roll1                 | 2 U02, 5 DI01, 8 O00, 10 I01
 38 | 0 D00, 4 UO01, 6 DI01, 8 O01, 10 I01, 12 DO01, 14 UI01 | 2 UO02, 5 DI01, 8 O01, 10 I01, 13 DO01
 39 | 0 D00, 4 U01, 7 D01, 9 U01, 11 D01, 13 U01, 15 D01 | 2 U02, 5 DI11, 8 O01, 10 UI01, 12 DO01, 14 UI01
 # the last drum hit; then left = the end of the riff, right = the C# behind it, a silent beat, both down on the last B
-40 | -                     | 0 D01+, 9 U02
+40 | -                     | 0 D01, 9 U02
 41 | 2 U01, 5 D02, 8 U01, 14 D00 | 6 D01, 9 UO01, 14 D00

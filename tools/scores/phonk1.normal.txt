@@ -1,4 +1,5 @@
 # Midnight Cowbell, Medio: the Difficile with things taken away (every hit exists there).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The riff is 3 6 10 14: re re RE# do, over a kick on 0 4 8 12. The layers come in one after the other:
 #   layer 1 (12-15, 28-31)  0 6 10 14, the same strokes in every bar: one thumb DUM (down) and RE# (up, on top),
 #                           the other re (up) and do (down)
@@ -18,7 +19,7 @@ beatd  = 0 DI00, 10 UO02
 kick2  = 0 D00, 6 U11
 kick28 = 0 D00, 8 U01
 kick4  = 0 D00, 4 U01, 8 D00, 12 U01
-sweep  = 0 D00, 8 U01*2
+sweep  = 0 D00, 8 U01
 re_do  = 6 U11, 14 D00
 re_dod = 6 UO11, 14 DI00
 hookA  = 3 U11, 10 D02, 14 U01
@@ -59,7 +60,7 @@ RE_doA = 10 D02, 14 U01
 24 | 0 DO01, 6 UI01        | 0 DO01, 10 UI01
 25 | 6 DO01                | 10 DO01
 26 | 0 I01, 4 DO00         | 0 I01, 10 DO01
-27 | 4 U01                 | 8 U01*2
+27 | 4 U01                 | 8 U01
 # drop 2: right = kick
 28 | 0 D00, re_do          | beat
 29 | re_dod                | beatd
@@ -76,7 +77,7 @@ RE_doA = 10 D02, 14 U01
 40 | 0 DO01, 10 UI01       | 0 DO01, 6 UI01
 41 | 10 DO01               | 6 DO01
 42 | 0 I01, 10 DO01        | 0 I01, 4 DO00
-43 | 8 U01*2               | 4 U01
+43 | 8 U01               | 4 U01
 # last drop: the parts go back home
 44 | kick4                 | 0 D00, RE_do
 45 | kick2                 | hookA

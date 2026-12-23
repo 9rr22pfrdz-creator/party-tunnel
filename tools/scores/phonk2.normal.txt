@@ -1,4 +1,5 @@
 # Drift Phonk 2, Medio: the Difficile with things taken away (every hit exists there). The song is described at the top of the hard score.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The kick is straight (0 4 8 12), the hook lives between the kicks: here one thumb keeps the kick, the other sings the hook around it.
 #   hook    one thumb cannot cut 3, 6 and 10, so it sings the notes that make the tune. Question: 6 up on the high F#, 10 down on D.
 #           Answer: 10 up on the high E, 14 down with the tumble D-C# (one swipe through two cubes). The C# that repeats is flat.
@@ -36,20 +37,20 @@ full   = 0 D00, 4 U01, 8 D00, 12 U01
 # the kick stops: the whole hook, left and right in turn; the roll; the chords lift both thumbs, then silence
 12 | 0 D00, 6 UO02          | 3 O01, 10 DI01
 13 | 3 I01, 10 UO02         | 0 O01, 6 I01
-14 | 8 D02*2                | 0 U01*2
-15 | 4 U01                  | 0 D02*2, 8 U01
+14 | 8 D02                | 0 U01
+15 | 4 U01                  | 0 D02, 8 U01
 # drop 2: right = kick, left = hook, now with the tumble; from 20 the snare
 16 | 0 DI02, 6 UO02, 10 DI01 | 0 DI02, 8 U01
-17 | 10 UO02, 14 DI01*2     | half
+17 | 10 UO02, 14 DI01     | half
 18 | 6 UO02, 10 DI01        | half
-19 | 3 O11, 10 UI02, 14 DO11*2 | half
+19 | 3 O11, 10 UI02, 14 DO11 | half
 20 | 6 UI02, 10 DO11        | snare
-21 | 3 I01, 10 UO02, 14 DI01*2 | half
+21 | 3 I01, 10 UO02, 14 DI01 | half
 22 | 6 UO02, 10 DI01        | snare
 23 | 4 O01                  | 0 D00, 8 O01
 # its full part: left = kick; in the answers three notes in a row between the beats
 24 | 0 DI02, 4 U11          | 0 DI02, 6 UO02, 10 DI01
-25 | half                   | 6 O11, 10 UI02, 14 DO11*2
+25 | half                   | 6 O11, 10 UI02, 14 DO11
 26 | full                   | 6 U02, 10 D11
 27 | half                   | 6 I01, 10 UO02
 # the drums stop: chords, up on the high ones (E on 10 of 29); 30 climbs, then silence
@@ -59,11 +60,11 @@ full   = 0 D00, 4 U01, 8 D00, 12 U01
 # drop 3: the kick is back (left) on all four beats, the chord answers on the right; then the hook
 31 | 0 D02, 4 U01, 8 D00, 12 U01 | 0 D02, 6 U02, 10 D01
 32 | snare                  | 6 UO02, 10 DI01
-33 | half                   | 3 O11, 10 UI02, 14 DO11*2
+33 | half                   | 3 O11, 10 UI02, 14 DO11
 34 | snare                  | 6 UI02, 10 DO11
 35 | 0 D00, 8 I01           | 4 I01
 36 | 0 DO02, 6 UI02, 10 DO11 | 0 DO02, 4 U01
-37 | 6 I01, 10 UO02, 14 DI01*2 | half
+37 | 6 I01, 10 UO02, 14 DI01 | half
 38 | 6 U02, 10 D11          | full
 39 | 6 O01, 10 UI02         | half
 40 | 0 DO01, 6 UI02         | 0 DO01, 10 UI02
@@ -72,7 +73,7 @@ full   = 0 D00, 4 U01, 8 D00, 12 U01
 # last drop: right = kick; the chord whole, then all four beats every second bar; the last bar lifts one thumb, then the other
 43 | 0 D02, 6 U02, 10 DO01, 14 I00 | 0 D02, 8 U01
 44 | 6 UO02, 10 DI01        | full
-45 | 6 O11, 10 UI02, 14 DO11*2 | half
+45 | 6 O11, 10 UI02, 14 DO11 | half
 46 | 6 U02, 10 D11          | full
 47 | 6 O11, 10 UI02         | half
 48 | 0 D00                  | 0 D00

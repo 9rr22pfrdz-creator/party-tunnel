@@ -17,7 +17,7 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 3. Nelle doppie le due frecce seguono il flusso dei pollici: giù+giù, su+su, una su e una giù, aperte, chiuse. Mai tutte e due
    a sinistra o tutte e due a destra.
 4. Ogni nota sta su un suono che si sente. Facile ⊂ Medio ⊂ Difficile ⊂ Esperto.
-5. Sulle note c'è solo la freccia: nessun altro segno.
+5. Un gesto, un cubo: niente catene né cubi impilati da tagliare con un solo swipe. Sulle note c'è solo la freccia: nessun altro segno.
 6. I confini servono a non sbagliare, non a fare mappe tutte uguali. Se il cliente dà una regola nuova, scrivila in
    `docs/MAPPING.md` con le sue parole e, se si può, falla controllare a `tools/validate_maps.py`.
 

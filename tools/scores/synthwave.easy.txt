@@ -34,11 +34,11 @@ kick2  = 0 D00, 8 U01
 11 | 6 D00, 12 U01         | 0 D01, 12 U01
 # drop 1: left = kick, right = the long note, then the snare
 kick2s = 0 DI00, 8 UO01
-12 | kick2                 | 0 D00, 6 U01*2
+12 | kick2                 | 0 D00, 6 U01
 13 | kick2                 | 6 D10
 14 | kick2                 | 4 U11, 12 D11
 15 | kick2                 | 4 U11
-16 | 0 D00, 8 UO01         | 0 D00, 6 U01*2, 12 DI01
+16 | 0 D00, 8 UO01         | 0 D00, 6 U01, 12 DI01
 17 | kick2s                | 6 UO00, 12 DI01
 18 | kick2s                | 4 UO01, 12 DI01
 19 | 0 D00, 12 U01         | 6 U02

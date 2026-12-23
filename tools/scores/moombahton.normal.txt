@@ -1,4 +1,5 @@
 # Moombahton, Medio: the Difficile with things taken away (one hit is not there: bar 15 keeps its glide on 14, like 14 and 16).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The dembow is 0 3 (6) 8 11 (14). It comes in piece by piece, and every part has one rhythm that stays the same:
 #   verse   (6-9)    0 3 6 14          half of it, dum-tak, under the two calls of the voice
 #   drop A  (14-17)  0 3 6 8 14        one thumb sways: down, up and out, in; the other has the glides (chains upwards)
@@ -28,10 +29,10 @@ low    = 0 D00, 10 U01
 claps  = 3 I01, 8 UO02, 12 D00
 # --- the tune
 pluck  = 2 D02, 6 UO01, 10 DI00, 14 U11
-glide  = 6 U01*2, 14 D02
+glide  = 6 U01, 14 D02
 stabs  = 3 UO01, 6 DI11
 rock   = 2 DI11, 6 UO02, 10 DI11, 14 UO02
-growl  = 6 U01, 14 D01*2
+growl  = 6 U01, 14 D01
 octave = 6 I01, 14 O01
 roll   = 6 U01, 9 D11, 12 U02
 
@@ -41,7 +42,7 @@ roll   = 6 U01, 9 D11, 12 U02
  3 | 0 U01, 8 D02               | 4 U01, 12 D02
 # the voice alone: its rhythm is already the dembow, 0 3 8 11, one cut each
  4 | 3 U01, 11 D01              | 0 U02, 8 D01
- 5 | 3 U01                      | 0 U02, 8 D01, 12 U01*2
+ 5 | 3 U01                      | 0 U02, 8 D01, 12 U01
 # verse: left = dum-tak, right = the calls of the voice
  6 | half                       | 0 D00, 6 U01, 14 D02
  7 | halfo                      | 6 UO11, 14 DI11
@@ -55,8 +56,8 @@ roll   = 6 U01, 9 D11, 12 U02
 # drop A
 14 | 0 D02, 3 UO01, 8 I01       | 0 D02, glide
 15 | sway                       | glide
-16 | sway                       | 6 UO11*2, 14 DI11
-17 | demk                       | 6 U01*2, 10 D02
+16 | sway                       | 6 UO11, 14 DI11
+17 | demk                       | 6 U01, 10 D02
 # drop B
 18 | demo                       | stabs
 19 | demo                       | stabs, 14 UO01
@@ -84,7 +85,7 @@ roll   = 6 U01, 9 D11, 12 U02
 37 | 6 U11                      | dem
 # the voice alone: the thumbs take turns, 0 3 8, then every beat; both up on two cubes
 38 | 0 D00, 8 U01               | 3 D01
-39 | 4 D01, 12 U01+             | 0 U02, 8 D01, 12 U01+
+39 | 4 D01, 12 U01             | 0 U02, 8 D01, 12 U01
 # last drop, part 1: side to side on the off-beats; 43 the fill, both thumbs up and inwards
 40 | 0 D02, 8 U01               | 0 D02, 6 UO01, 10 I01, 14 O01
 41 | kicks                      | 2 I01, 6 O01, 10 I01, 14 O01
@@ -100,5 +101,5 @@ roll   = 6 U01, 9 D11, 12 U02
 48 | 0 DI00, 8 UO01             | 0 DI00, 6 UO01
 49 | demo                       | octave
 50 | dem                        | octave
-51 | demk                       | 6 D02*2, 12 UO01
+51 | demk                       | 6 D02, 12 UO01
 52 | 0 D00                      | 0 D00

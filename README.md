@@ -8,7 +8,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 ## Come si gioca
 
 - Striscia il pollice **attraverso la nota, nel verso della freccia** (le note con il pallino accettano qualsiasi verso). Pollice sinistro per le note magenta, destro per quelle azzurre.
-- Taglia quando la nota **cambia colore**: è il momento giusto. Le catene di note ravvicinate si tagliano con un solo gesto.
+- Taglia quando la nota **cambia colore**: è il momento giusto.
 
 Sei brani, quattro difficoltà (Facile / Medio / Difficile / Esperto); ogni mappa ha un livello da 1 a 10. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Nelle impostazioni: ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.

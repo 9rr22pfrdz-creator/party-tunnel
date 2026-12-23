@@ -1,4 +1,5 @@
 # Synthwave, Difficile. Read from the separate tracks (the row `lead` of analysis/parts/synthwave.json has the tune):
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 #   drums   from bar 12 kick on 0 4 8 12, snare on 4 12, hats on every 16th -> one thumb: kick down and low, snare up
 #   bass    the root on the three 16ths after every kick (0 is ducked): a carpet, not played
 #   synth   an arpeggio on every 16th (C sharp again and again) and, inside it, the tune -> the other thumb
@@ -53,25 +54,25 @@ pulse  = 0 D00, 8 U01
  9 | riff2                 | pulse
 10 | 0 D01, 15 UO02        | 4 D01, 8 U02, 13 DI01
 # the drums alone: right = toms, left = the kick before each; both on the last one, then silence
-11 | 2 D00, 5 U01, 8 D00, 12 U01+ | 0 UO02, 3 D11, 6 U01, 9 D00, 12 U01+
+11 | 2 D00, 5 U01, 8 D00, 12 U01 | 0 UO02, 3 D11, 6 U01, 9 D00, 12 U01
 # drop 1: left = beat, right = the long notes; while C# is held it claps along with the snare
-voice  = 6 U00*3, 14 DI01
-sigh   = 6 O00, 14 UI01*2
+voice  = 6 U00, 14 DI01
+sigh   = 6 O00, 14 UI01
 clap2  = 4 DO02, 12 UI01
 12 | kick4a                | 0 D01, voice
 13 | kick4s                | sigh
 14 | kick4                 | clap2
 15 | 0 DI00, 4 UO01, 8 D10, 12 U01 | clap2
-16 | kick4                 | 0 D01, 6 U00*3, 10 D01, 14 UO02
-17 | kick4s                | 6 DI01, 12 O00, 14 UI01*2
+16 | kick4                 | 0 D01, 6 U00, 10 D01, 14 UO02
+17 | kick4s                | 6 DI01, 12 O00, 14 UI01
 18 | kick4                 | clap2
-19 | 0 D00, 4 U01, 9 D02*3, 14 U01 | 0 D01, 3 U02, 6 D11*2, 12 U01
+19 | 0 D00, 4 U01, 9 D02, 14 U01 | 0 D01, 3 U02, 6 D11, 12 U01
 # drop 1, second half: right = beat, left = the threes. Both down on the line where the parts swap; three and four
 # meet on the snare of step 12 (20, 24)
 mi     = 3 D02, 6 U01, 9 D02, 12 U01
-re     = 3 DO11, 6 UI01, 9 DO11, 14 U00*2
-turnA  = 6 DO11, 9 UI01, 11 DO02, 14 UI00*2
-turnB  = 6 D11, 9 U01, 11 D02, 14 U00*2
+re     = 3 DO11, 6 UI01, 9 DO11, 14 U00
+turnA  = 6 DO11, 9 UI01, 11 DO02, 14 UI00
+turnB  = 6 D11, 9 U01, 11 D02, 14 U00
 20 | 0 D02, 6 U01, 9 D02, 12 U01 | kick4
 21 | re                    | kick4v
 22 | turnA                 | kick4
@@ -79,14 +80,14 @@ turnB  = 6 D11, 9 U01, 11 D02, 14 U00*2
 24 | mi                    | kick4
 25 | 3 DO11, 6 UI01, 9 D11, 14 UO11 | kick4v
 # the stop: three hits of both thumbs (down, open, close), then almost nothing
-26 | 0 D01, 3 UO02, 6 DI01, 11 UO01 | 0 D01, 3 UO02, 6 DI01, 14 U00*2
+26 | 0 D01, 3 UO02, 6 DI01, 11 UO01 | 0 D01, 3 UO02, 6 DI01, 14 U00
 27 | 5 DI01, 12 U01        | 11 D01, 14 UO11
 # drop 2: the hook over the full beat, both thumbs on 8; the parts swap every 4 bars
 hook   = 2 UO02, 5 DI11, 8 O01, 10 I02
-hook2  = 2 UO02, 5 DI11, 8 O01, 10 I02*2
-fall   = 2 U02, 5 DI11, 8 O01, 10 I00*2, 14 UO11
+hook2  = 2 UO02, 5 DI11, 8 O01, 10 I02
+fall   = 2 U02, 5 DI11, 8 O01, 10 I00, 14 UO11
 low    = 2 UO02, 5 DI01, 8 O00, 10 I01
-low2   = 2 UO02, 5 DI01, 8 O00, 10 I01*2
+low2   = 2 UO02, 5 DI01, 8 O00, 10 I01
 28 | kick4a                | 0 D01, 2 U02, 5 DI11, 8 O01, 10 I02
 29 | kick4                 | hook2
 30 | kick4v                | hook
@@ -98,7 +99,7 @@ low2   = 2 UO02, 5 DI01, 8 O00, 10 I01*2
 36 | kick4a                | low
 37 | kick4                 | low2
 38 | 0 D00, 4 UO01, 8 D00, 12 UO01 | 0 DO01, 2 U02, 5 DI01, 8 O00, 10 I01
-39 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D00, 14 U01 | 2 U02, 5 DI11, 8 O01, 10 I02*2
+39 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D00, 14 U01 | 2 U02, 5 DI11, 8 O01, 10 I02
 # the last drum hit opens; then the thumbs let go one note at a time, a silent beat, and both go down on the last B
 40 | 0 D00                 | 0 DO01, 9 U02
 41 | 5 U02, 14 D00         | 2 D01, 8 U01, 14 D00

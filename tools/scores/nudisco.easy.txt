@@ -1,4 +1,5 @@
 # nu-disco, Facile: the Medio with things taken away, only 8ths, at least a beat and a half between two hits of one thumb.
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The stabs on 3 and 7 are off the 8ths, so question and answer are heard by WHERE the chord falls after the kick:
 #   question (even bars)   the low chord on 10, late: just before the clap on 12 (drop 1) or before la-si on 14 (from drop 2)
 #   answer (odd bars)      the high chord on 6, soon, and always up on top
@@ -58,8 +59,8 @@ beat   = 0 D01, 8 U01
 28 | 4 O11, 14 U02           | 0 D01, 10 U11
 29 | 8 D01                   | circle
 # held chord: three long sweeps, then the right hand opens on the kick that leads into the verse
-30 | 0 U00*2                 | 8 D02*2
-31 | 0 D02*2                 | 12 O01
+30 | 0 U00                 | 8 D02
+31 | 0 D02                 | 12 O01
 # verse: left the kick, right the stabs, 6 down, 14 up
 32 | 0 U01                   | 6 D01, 14 U01
 33 | 0 D01                   | 6 D01, 14 U01
@@ -67,11 +68,11 @@ beat   = 0 D01, 8 U01
 # build: from the floor, left, right, left-right, up to the top
 35 | 0 D00, 8 U01            | 4 D00, 10 U02
 # last drop: right = claps and la-si, left = kick and chord; swapped from 40 on
-36 | 0 D00, 10 U11           | 0 D00, 14 U01*2
+36 | 0 D00, 10 U11           | 0 D00, 14 U01
 37 | beat                    | 4 D01
 38 | 0 D00, 10 U11           | 4 O01, 12 I01
 39 | beat                    | 4 O01
-40 | 0 D01, 14 U01*2         | 0 D01, 10 U11
+40 | 0 D01, 14 U01         | 0 D01, 10 U11
 41 | 4 D01, 12 U01           | beat
 # held chord, the last clap
 42 | 4 D01                   | 0 D01

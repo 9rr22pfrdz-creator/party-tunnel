@@ -1,4 +1,5 @@
 # nu-disco, Esperto. The Difficile chart (same thumb on the chords, same thumb on the clock, same swaps; what each instrument
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # does is written at the top of nudisco.hard.txt) + the sounds it leaves free: kick on 8, hats, slaps of the bass, stabs.
 # One idea: the pair one 16th apart of Difficile gets a third step, ta-ka-ta, the thumbs in turns, like a cha-cha-cha:
 #   3-4-5         stab, clap, slap of the bass        the questions of drops 1 and 4, and 20, 26, 28
@@ -44,10 +45,10 @@ drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
  1 | 4 D01, 12 U01           | 8 U01
  2 | 4 D01, 12 U01           | 0 D01, 6 U02, 10 D11, 14 U01
  3 | 4 D01, 12 U01           | 3 D01, 5 U01, 7 D02, 13 U01
- 4 | 4 D11, 12 U01           | 0 D01, 6 U02, 10 D11, 14 U01*2
+ 4 | 4 D11, 12 U01           | 0 D01, 6 U02, 10 D11, 14 U01
  5 | 4 D11, 12 U01           | 3 D01, 5 U01, 7 D02, 10 U11, 13 D01, 15 U01
 # the filter closes: the long sweep on each clap, back up on the hat before the next one; then the hands clap
- 6 | 4 D02*3, 10 U00         | 12 D02*3
+ 6 | 4 D02, 10 U00         | 12 D02
  7 | 4 DI01, 10 UO01, 12 I01 | 2 U00, 8 DO01, 12 I01
 # drop 1: left = clock, right = chords. All four kicks from the first bar
  8 | 0 DO01, 4 U01, 8 D00, 12 U01 | 0 DO01, ask3
@@ -63,7 +64,7 @@ drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
 16 | 0 UO01, 3 DI01, 7 UO02, 10 DI01, 15 UO02 | 0 DO01, 4 U11, 8 D01, 12 U11, 14 D01
 17 | dtell                   | slapA+
 18 | askhi                   | floorQ+
-19 | tell                    | 0 U01, 4 D00, 12 U01+
+19 | tell                    | 0 U01, 4 D00, 12 U01
 20 | 0 DO01, 3 U01, 5 DI01, 7 UO02, 10 D11 | 0 DO01, 4 U11, 8 D01, 12 U01
 21 | 0 U01, tell, 15 DO01    | last+
 # second break, fuller
@@ -73,21 +74,21 @@ drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
 24 | 0 DO01, 4 U11, 8 DI01, 12 UO01, 14 DI01 | 0 UO01, askhi
 25 | swayA+                  | tell
 26 | swayQ+                  | 0 D01, 3 UO01, 5 DI01, 7 UO02, 10 DI01, 15 UO02
-27 | 0 UO01, 4 DI00, 12 UO11+ | dtell
+27 | 0 UO01, 4 DI00, 12 UO11 | dtell
 28 | floorQ+                 | 0 D01, ask3, 15 U02
 29 | 0 U01, 4 D00, 8 U01, 10 D01, 12 U01, 14 D01 | 3 D11, 6 U02, 9 D00, 13 U01, 15 D02
 # held chord that swells after every kick: both thumbs come from a cut down and go up with it, a big circle each, up on the
 # outer lane, down on the inner one
-30 | 0 U00*3, 8 D12*3        | 4 U00*3, 12 D12*3
-31 | 0 U00*3, 8 D02, 12 U01  | 4 U00*2, 9 D01, 15 U02
+30 | 0 U00, 8 D12        | 4 U00, 12 D12
+31 | 0 U00, 8 D02, 12 U01  | 4 U00, 9 D01, 15 U02
 # verse: right = the stabs 3 6 9 14, in place, then across, then from the top; left = the kick, on 0 8, then on all four
 32 | 0 D00, 8 U01            | 3 D01, 6 U01, 9 D01, 14 U01
 33 | 0 D00, 4 U01, 8 D00, 12 U01 | 3 DI01, 6 UO11, 9 DI01, 14 UO11
 34 | 0 D00, 4 UO01, 8 DI00, 12 UO01 | 3 DI02, 6 UO11, 9 DI02, 14 UO11
 # build: the kick on every 8th
-35 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D02, 10 U02 | 0 D01, 4 U01, 8 D02, 12 U01+
+35 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D02, 10 U02 | 0 D01, 4 U01, 8 D02, 12 U01
 # last drop: right = clock, left = chords. The parts swap in 40; the stab on 13 of 39 is already of the thumb that takes over
-36 | 0 D02+, ask3, 15 U02    | 0 D02+, 4 U11, 9 D01, 12 U01, 14 D01
+36 | 0 D02, ask3, 15 U02    | 0 D02, 4 U11, 9 D01, 12 U01, 14 D01
 37 | run, 13 D01             | 0 U01, 4 D00, 8 U11, 12 D01
 38 | dask3, 15 UO02          | 0 U01, 4 D11, 9 U01, 12 D01, 14 U01
 39 | drun                    | 0 D01, 4 U11, 8 D01, 13 U11
@@ -97,4 +98,4 @@ drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
 42 | 0 D02, 9 U01, 12 DO01   | 4 D02, 8 U01, 13 DO01
 43 | 4 I01, 8 UO01           | 4 I01, 10 UO01, 12 DI01, 15 UO02
 # the question of the drop once more, as it was in Difficile, and both thumbs close it
-44 | 0 D00, 4 U01, 10 D01+   | 3 D01, 7 U02, 10 D01+
+44 | 0 D00, 4 U01, 10 D01   | 3 D01, 7 U02, 10 D01

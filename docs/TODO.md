@@ -16,6 +16,19 @@ Per toglierlo:
 
 I record salvati di quelle canzoni si cancellano da soli all'avvio successivo.
 
+## In attesa del cliente: dove sta la freccia sul cubo (versione 1.2.0)
+
+Il cliente vuole la freccia dal lato da cui comincia il taglio, perché si legge meglio, senza copiare Beat Saber (là è un triangolo
+pieno, piatto e largo, staccato dal bordo). Tre prove si vedono aggiungendo all'indirizzo del gioco `?cubo=1` (la nostra freccia
+spostata sul bordo), `?cubo=2` (triangolo pieno), `?cubo=3` (la «lama»: tutto il lato d'ingresso bianco che si stringe in una punta;
+consigliata). Senza niente resta la freccia di prima, al centro.
+
+Quando ha scelto: tenere solo quella in `js/render/notes.js` (`entryArrow`), togliere `mark` da `js/main.js` e `js/render/index.js`,
+rifare la stessa forma nel tutorial (`js/ui/tutorial.js`) e togliere questa voce.
+
+Tolte nella 1.2.0, su sua richiesta: catene e cubi impilati, in tutte le mappe, anche nelle «Vecchie». Idea da proporre solo se sente
+la mancanza di qualcosa: la nota lunga (si taglia e si tiene il pollice sulla scia finché suona la melodia).
+
 ## Stato della versione 1.1 (23 dicembre 2026)
 
 Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin main:gh-pages`, solo a controlli finiti.

@@ -1,4 +1,5 @@
 # Dubstep, Difficile. Read from the separate tracks and checked on their spectrograms (steps = 16ths of the bar, 0-15).
+# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
 # The song is in half time: in one long bar there is ONE kick (0) and ONE big snare (8). Few, large gestures.
 #   intro 0-7    synth in 8ths over a pad: a high tune on 0 4 8 12 (B F# B D) and a low B in between; no drums, one hit at 4:0
 #   verse 8-13   kick 0 and a growl held to 8, then clap + synth that SWOOPS UP on 8 and slides back down from 14 (8, 9);
@@ -28,13 +29,13 @@
 # No thumb ever cuts the same way twice in a row.
 
 drum   = 0 D00, 8 U01
-growl  = 0 D00, 4 U01*2, 8 D11
-drumS  = 0 D02+, 8 U01
-growlS = 0 D02+, 4 U00*2, 8 D11
+growl  = 0 D00, 4 U01, 8 D11
+drumS  = 0 D02, 8 U01
+growlS = 0 D02, 4 U00, 8 D11
 voice  = 4 UO01, 8 DI11, 12 U02
 chords = 0 UO01, 4 DI11, 8 UO01, 12 DI11
-swoop  = 8 U00*3, 14 D02
-fall   = 0 D02*3, 8 U00*3
+swoop  = 8 U00, 14 D02
+fall   = 0 D02, 8 U00
 stompA = 0 D02, 6 U01, 12 DI11
 stompB = 0 U02, 6 D01, 12 UO01
 clapA  = 3 D02, 8 U01, 14 DI01
@@ -48,7 +49,7 @@ slam   = 0 D00, 4 UO01, 8 I02, 12 UO01
  2 | 4 U01                      | 0 U02, 8 D02
  3 | 0 D00, 8 U01               | 4 U00
 # the first kick and growl, then the lead sings; at the end it steps down G F# E: top, middle, bottom
- 4 | 0 D00, 8 U02, 14 DI02      | 0 D00, 4 U01*2, 12 DI11
+ 4 | 0 D00, 8 U02, 14 DI02      | 0 D00, 4 U01, 12 DI11
  5 | 4 UO01                     | 0 UO02, 8 DI02
  6 | 6 DI02, 12 UO02            | 0 UO01, 8 DI11, 14 UO01
  7 | 0 D00, 8 U01               | 4 D01
@@ -101,7 +102,7 @@ slam   = 0 D00, 4 UO01, 8 I02, 12 UO01
 45 | chords                     | drum
 46 | 4 U01, 8 D11, 12 UO01      | drum
 47 | 0 D00, voice               | drum
-48 | 0 D00, 8 U01+              | growl
+48 | 0 D00, 8 U01              | growl
 49 | drum                       | chords
 50 | drum                       | 4 U01, 8 D11, 12 UO01
 # the fill: both thumbs on the four big hits of the drums, and the last kick

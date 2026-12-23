@@ -13,11 +13,11 @@ Rules and method: docs/MAPPING.md §3.8-3.10. A score (tools/scores/<song>.<leve
     riff = 3 U01, 6 D11, 10 U02, 14 D00             a named figure
     12 | kick2 | riff                               bar 12: left thumb | right thumb (figures or strokes; - = rests)
 
-Bars count from 0, as in tools/stems.py. A stroke is: 16th of the bar (0-15), arrow, lane, row, extra.
+Bars count from 0, as in tools/stems.py. A stroke is: 16th of the bar (0-15), arrow, lane, row.
+One stroke = one cube: no chains, no stacks (docs/MAPPING.md §3.8).
     arrow  U D, I = inward, O = outward (to the edge of the screen), UI UO DI DO. The same text works for both
            thumbs: for the right one it is mirrored.
     lane   0 = outer, 1 = inner        row   0 = low, 1 = middle, 2 = high
-    extra  *2 *3 = chain of that many links, + = stack of two cubes
 Two strokes on the same 16th are a double. generate_maps.py leaves the levels that have a score to this tool.
 """
 import argparse
@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCORES = os.path.join(ROOT, 'tools', 'scores')
 LEFT = dict(U='U', UI='UR', I='R', DI='DR', D='D', DO='DL', O='L', UO='UL')
 ARROW = {'L': LEFT, 'R': {k: V.MIRROR_X[v] for k, v in LEFT.items()}}
-STROKE = re.compile(r'^(\d+)\s+(UI|UO|DI|DO|U|D|I|O)([01])([012])(\*2|\*3|\+)?$')
+STROKE = re.compile(r'^(\d+)\s+(UI|UO|DI|DO|U|D|I|O)([01])([012])$')
 
 
 def score_path(song, level):
@@ -43,7 +43,7 @@ def score_path(song, level):
 
 
 def parse(text):
-    """{bar: {'L': [strokes], 'R': [strokes]}}, a stroke = (step, arrow, lane, row, extra)."""
+    """{bar: {'L': [strokes], 'R': [strokes]}}, a stroke = (step, arrow, lane, row)."""
     figures, bars = {}, {}
 
     def strokes(txt, where):
@@ -57,7 +57,7 @@ def parse(text):
             m = STROKE.match(word)
             if not m or int(m[1]) > 15:
                 raise SystemExit('score, line %d: cannot read "%s"' % (where, word))
-            out.append((int(m[1]), m[2], int(m[3]), int(m[4]), m[5] or ''))
+            out.append((int(m[1]), m[2], int(m[3]), int(m[4])))
         return sorted(out)
     for i, line in enumerate(text.splitlines(), 1):
         line = line.split('#')[0].strip()
@@ -77,25 +77,12 @@ def chart(song, level, text):
     a = V.load_analysis(song)
     P = np.array(a['grid']['pulses'])
     P = P[int(np.argmin(np.abs(P - a['downbeats'][0]))):]
-    notes, chain = [], 0
+    notes = []
     swings = sorted((16 * b + s[0], x, s) for b, thumbs in parse(text).items() for x in 'LR' for s in thumbs[x])
-    for p, x, (_, arrow, lane, row, extra) in swings:
-        d = ARROW[x][arrow]
-        dx, dy = V.GSTEP[LEFT[arrow]]
-        n = int(extra[1]) if extra.startswith('*') else 2 if extra else 1
-        dt = 0.0 if not extra.startswith('*') else 0.06 if dx == 0 else 0.07
-        for i in range(n):
-            l, r = lane + i * dx, row + i * dy
-            if not (0 <= l <= 1 and 0 <= r <= 2):
-                raise SystemExit('bar %d: a chain or a stack leaves the half of its thumb' % (p // 16))
-            notes.append({'t': round(float(P[p]) + i * dt, 4), 'lane': l if x == 'L' else 3 - l, 'row': r, 'hand': x, 'dir': d,
-                          'chain': {'id': chain, 'index': i, 'count': n} if dt else None})
-        chain += bool(dt)
+    for p, x, (_, arrow, lane, row) in swings:
+        notes.append({'t': round(float(P[p]), 4), 'lane': lane if x == 'L' else 3 - lane, 'row': row, 'hand': x,
+                      'dir': ARROW[x][arrow], 'chain': None})
     notes.sort(key=lambda n: (n['t'], n['lane'], n['row']))
-    ids = {}
-    for n in notes:                                         # chains numbered in the order they are met
-        if n['chain']:
-            n['chain']['id'] = ids.setdefault(n['chain']['id'], len(ids))
     r4 = lambda v: round(v, 4)
     return {
         'version': 1, 'made': 'score', 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
