@@ -264,7 +264,7 @@ Colour distances are ΔE2000 (bigger = easier to tell apart).
 1. **Hot colours still say left or right**: `NOTE_L_BASE #e8007e` → `NOTE_L_HOT #ffbe1f`, `NOTE_R_BASE #1488ff` → `NOTE_R_HOT #66ffe8`. Left stays warm and right cool all the way, also for red-green colour-blind eyes (before: gold vs lime, 6 / 2).
 2. **The cube is not bleached at the hit**: `uEdgeGain` 1.35 → 0.9, the flash keeps the hue of the hand.
 3. **The queue is spread**: `CAM_DIST` 5.6 → 9.5, `BOOST` 1.15 → 0.5 in `layout.js`. Hiding pairs drop from 9 to 4 on expert and from 7 to 4 on hard [M]; the hit plane did not move.
-4. **A left/right cue without colour**: a bright bar (cubes) or arc (dots) on the outer side, upright on diagonals too.
+4. **No marks around the cubes.** A light arc on the outer side (a left/right cue without colour) was tried and removed: the client confused it with the arrow. The arrow must be the only sign on a note; hue and side of the screen tell the hand.
 5. **The two notes of a double are linked** by a thin line behind the cubes.
 6. **The order can be seen**: waiting notes at 50 % body brightness until ~1 s before the hit, full at 0.45 s; dark outline on each cube.
 7. **The reading zone is kept clean**: cut halves live 0.28 s. The tunnel accent `#b6ff00` stays: the right hand's hot colour is aqua now, no longer lime.

@@ -1,11 +1,10 @@
 // Party Tunnel — notes: instanced rounded cubes with glowing edges and a dark
-// outline, white arrow / dot faces with a light bar on the hand's outer side,
-// soft halos, chain ribbons, double links, cut halves, shatter debris, sparks,
+// outline, white arrow / dot faces, soft halos, chain ribbons, double links, cut halves, shatter debris, sparks,
 // miss ghosts and the drifting cubes of the menu attract mode.
 // Every visual is pooled and drawn with a handful of instanced draw calls.
 //
-// Which hand: hue (warm = left, cool = right) all the way to the cut, plus the bar, which needs
-// no colour vision. Nothing here may push a cube toward white: that would erase the hue exactly
+// Which hand: hue (warm = left, cool = right) all the way to the cut. No extra marks around the
+// cube: the client found them confusing next to the arrow. Nothing here may push a cube toward white: that would erase the hue exactly
 // when it matters (uPeak keeps every channel ratio intact).
 
 import * as THREE from 'three';
@@ -35,7 +34,6 @@ const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
 const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
 const LINK_COL = [0.72, 0.56, 1.0];
 const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
-const CUE_R = 0.745;                                                  // cube center → light bar, in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
 const BODY_VERT = /* glsl */`
@@ -119,17 +117,14 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-// Arrow (or dot) and the hand's light bar, one quad per cube. The quad undoes the 45° roll of the
-// diagonal cubes: the bar always stands upright on the outer side.
+// Arrow (or dot), one quad per cube. The quad undoes the 45° roll of the diagonal cubes.
 const ARROW_VERT = /* glsl */`
 attribute vec4 aArrow;    // angle on screen, size (cube edges), kind (0 chevron, 1 dot), alpha
-attribute vec4 aHand;     // side of the bar (-1 left, 1 right, 0 none), its distance (cube edges), cube roll, brightness
+attribute float aRoll;    // cube roll
 attribute vec3 aColor;
 attribute vec4 aClip;
 uniform float uHalf;
 varying vec2 vUv;
-varying vec2 vS;
-varying vec4 vHand;
 varying float vKind;
 varying float vAlpha;
 varying vec3 vColor;
@@ -137,12 +132,10 @@ varying vec3 vLocal;
 varying vec4 vClip;
 void main() {
   vec2 s = position.xy;
-  if (s.x * aHand.x > 0.0) s.x = aHand.x * (aHand.y + 0.11);
-  float c = cos(aHand.z), sn = sin(aHand.z);
+  float c = cos(aRoll), sn = sin(aRoll);
   vec3 local = vec3(vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) * uHalf * 2.0, uHalf + 0.004);
   c = cos(aArrow.x); sn = sin(aArrow.x);
   vUv = vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) / aArrow.y;
-  vS = s; vHand = aHand;
   vLocal = local;
   vKind = aArrow.z; vAlpha = aArrow.w; vColor = aColor; vClip = aClip;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(local, 1.0);
@@ -150,8 +143,6 @@ void main() {
 
 const ARROW_FRAG = /* glsl */`
 varying vec2 vUv;
-varying vec2 vS;
-varying vec4 vHand;
 varying float vKind;
 varying float vAlpha;
 varying vec3 vColor;
@@ -177,16 +168,6 @@ void main() {
   float fill = 1.0 - smoothstep(-aa, aa, d);
   float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * step(max(abs(vUv.x), abs(vUv.y)), 0.62);
   vec4 o = vec4(vec3(1.0) * fill + vColor * halo * 0.9, max(fill, halo * 0.8)) * vAlpha;
-  if (vHand.x != 0.0) {
-    vec2 q = vec2(vS.x * vHand.x, abs(vS.y));               // a short arc around the outer side
-    float th = min(atan(q.y, q.x), 0.6);
-    float b = length(q - vHand.y * vec2(cos(th), sin(th))) - 0.058;
-    float ab = max(fwidth(b) * 0.8, 0.004);
-    float bar = 1.0 - smoothstep(-ab, ab, b);
-    float rim = 1.0 - smoothstep(-ab, ab, b - 0.035);        // dark seam around the bar
-    o = mix(o, vec4(0.0, 0.0, 0.0, 0.85), rim * vAlpha);
-    o = mix(o, vec4(mix(vColor, vec3(1.0), 0.35) * vHand.w, 1.0), bar);
-  }
   if (o.a < 0.003) discard;
   gl_FragColor = o;
   #include <tonemapping_fragment>
@@ -292,7 +273,7 @@ export function createNotes(scene) {
   // ---- arrows / dots ----------------------------------------------------
   const arrowGeo = new THREE.PlaneGeometry(1, 1);
   const aArrow = dynAttr(arrowGeo, 'aArrow', 4, MAX_BODIES);
-  const aHand = dynAttr(arrowGeo, 'aHand', 4, MAX_BODIES);
+  const aRoll = dynAttr(arrowGeo, 'aRoll', 1, MAX_BODIES);
   const aColor = dynAttr(arrowGeo, 'aColor', 3, MAX_BODIES);
   const aClip = dynAttr(arrowGeo, 'aClip', 4, MAX_BODIES);
   const arrowMat = new THREE.ShaderMaterial({
@@ -427,13 +408,13 @@ export function createNotes(scene) {
     bClip.array[i] = cx; bClip.array[i + 1] = cy; bClip.array[i + 2] = cz; bClip.array[i + 3] = clipOn;
     return nb++;
   }
-  /** Arrow of the body just pushed (its matrix is still in M). side: -1 / 1 adds the hand's light bar. */
-  function pushArrow(dir, link, alpha, r, g, b, side, cue, clipOn, cx, cy, cz) {
+  /** Arrow of the body just pushed (its matrix is still in M). */
+  function pushArrow(dir, link, alpha, r, g, b, clipOn, cx, cy, cz) {
     if (na >= MAX_BODIES) return;
-    const roll = bodyRoll(dir), angle = dirAngle(dir), size = arrowSize(dir, link), kind = DIRS[dir] ? 0 : 1;
+    const angle = dirAngle(dir), size = arrowSize(dir, link), kind = DIRS[dir] ? 0 : 1;
     arrows.setMatrixAt(na, M);
     let i = na * 4;
-    aHand.array[i] = side; aHand.array[i + 1] = CUE_R; aHand.array[i + 2] = roll; aHand.array[i + 3] = cue;
+    aRoll.array[na] = bodyRoll(dir);
     aArrow.array[i] = angle; aArrow.array[i + 1] = size; aArrow.array[i + 2] = kind; aArrow.array[i + 3] = alpha;
     aClip.array[i] = cx; aClip.array[i + 1] = cy; aClip.array[i + 2] = cz; aClip.array[i + 3] = clipOn;
     i = na * 3;
@@ -504,8 +485,7 @@ export function createNotes(scene) {
         const body = b * (WAIT_BODY + (1 - WAIT_BODY) * ready);
         pushBody(P, Q, scale, col[0], col[1], col[2], mix, body, fl, 0, 0, 0, 0, 0);
         const link = !!(note.chain && note.chain.index > 0);
-        pushArrow(note.dir, link, b * (WAIT_ARROW + (1 - WAIT_ARROW) * ready), col[0], col[1], col[2],
-          note.hand === 'R' ? 1 : -1, b * (0.5 + 0.5 * ready), 0, 0, 0, 0);
+        pushArrow(note.dir, link, b * (WAIT_ARROW + (1 - WAIT_ARROW) * ready), col[0], col[1], col[2], 0, 0, 0, 0);
         const hs = NOTE_SIZE * scale * (2.0 + 0.5 * mix);
         pushHalo(P.x, P.y, P.z - 0.05, hs, haloGain * body * (0.24 + 0.22 * mix + 0.35 * fl), col[0], col[1], col[2]);
         if (note.chain && chN < CH) {
@@ -546,7 +526,7 @@ export function createNotes(scene) {
       sampleRamp(ramps[g.hand === 'R' ? 'R' : 'L'], colorShiftMix(g.t - st, shift), col);
       const sc = (g.link ? LINK_SCALE : 1) * (0.35 + 0.65 * k);
       pushBody(P, Q, sc, col[0], col[1], col[2], 0, 0.5 + 0.4 * k, 0, 0.92, 0, 0, 0, 0);
-      pushArrow(g.dir, g.link, 0.35 * k, missCol[0], missCol[1], missCol[2], 0, 0, 0, 0, 0, 0);
+      pushArrow(g.dir, g.link, 0.35 * k, missCol[0], missCol[1], missCol[2], 0, 0, 0, 0);
     }
 
     // 4) flying pieces
@@ -567,7 +547,7 @@ export function createNotes(scene) {
       pushBody(pc.p, pc.q, sc, pc.color[0], pc.color[1], pc.color[2], pc.glow * (0.4 + 0.6 * k), bright, 0, pc.miss,
         pc.clipOn, pc.clip.x, pc.clip.y, pc.clip.z);
       if (pc.hasArrow) {
-        pushArrow(pc.dir, pc.link, bright, pc.color[0], pc.color[1], pc.color[2], 0, 0,
+        pushArrow(pc.dir, pc.link, bright, pc.color[0], pc.color[1], pc.color[2],
           pc.clipOn, pc.clip.x, pc.clip.y, pc.clip.z);
       }
     }
@@ -630,7 +610,7 @@ export function createNotes(scene) {
       sampleRamp(ramps[hand], 0.5 + 0.5 * Math.sin(t * 0.4 + i), col);
       const fade = smooth(0, 0.2, ph) * smooth(1, 0.75, ph);
       pushBody(P, Q, 1, col[0], col[1], col[2], 0.6, 0.75 * fade, 0, 0, 0, 0, 0, 0);
-      pushArrow(DECOR_DIRS[i % 8], false, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0, 0, 0);
+      pushArrow(DECOR_DIRS[i % 8], false, 0.8 * fade, col[0], col[1], col[2], 0, 0, 0, 0);
       pushHalo(P.x, P.y, P.z, NOTE_SIZE * 2.4, haloGain * 0.6 * fade, col[0], col[1], col[2]);
     }
   }
@@ -645,7 +625,7 @@ export function createNotes(scene) {
       mark(bodies.instanceMatrix, nb, 16); mark(bColor, nb, 3); mark(bParams, nb, 4); mark(bClip, nb, 4);
     }
     if (na > 0) {
-      mark(arrows.instanceMatrix, na, 16); mark(aArrow, na, 4); mark(aHand, na, 4); mark(aColor, na, 3); mark(aClip, na, 4);
+      mark(arrows.instanceMatrix, na, 16); mark(aArrow, na, 4); mark(aRoll, na, 1); mark(aColor, na, 3); mark(aClip, na, 4);
     }
     if (nh > 0) { mark(hPos, nh, 3); mark(hHalo, nh, 4); mark(hColor, nh, 3); }
     ribbons.commit(); sparks.commit();

@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
