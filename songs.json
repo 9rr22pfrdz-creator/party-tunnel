@@ -181,8 +181,8 @@
           "id": "hard",
           "label": "Difficile",
           "map": "maps/phonk1.hard.json",
-          "noteCount": 249,
-          "level": 6
+          "noteCount": 275,
+          "level": 7
         },
         {
           "id": "expert",

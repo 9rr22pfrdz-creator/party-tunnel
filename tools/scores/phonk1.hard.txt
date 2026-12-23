@@ -1,0 +1,70 @@
+# Midnight Cowbell, Difficile. Read from the separate tracks of the song:
+#   kick     steps 0 4 8 12, always                                        -> one thumb, straight up and down, low
+#   cowbell  steps 3 6 10 14: re re RE# do, the same in every drop bar     -> the other thumb: high note up, low note down
+# The two thumbs swap parts in the second drop. The kick comes in little by little: 1, 2, then 4 beats per bar.
+
+kick1  = 0 D00
+kick2  = 0 D00, 8 U01
+kick4  = 0 D00, 4 U01, 8 D00, 12 U01
+kick4s = 0 D00, 4 UO01, 8 DI10, 12 UO01
+riff   = 3 U01, 6 D11, 10 U02, 14 D00
+riffs  = 3 UO01, 6 DI11, 10 UO02, 14 DI10
+after  = 3 U11, 6 D01, 10 U02, 14 D00
+close  = 3 U01, 6 D11, 10 U02
+sweep  = 3 U11, 6 D01, 10 U00*3
+wave   = 3 UO01, 6 DI11, 10 O02, 14 I00
+kick4c = 0 D00, 4 U01, 8 D00, 12 U01+
+
+# intro: the pad
+ 2 | 0 D01, 12 U01         | 6 D01
+ 3 | 6 D01                 | 0 U01, 10 D01
+# the cowbell alone: both thumbs play it, one note each
+ 4 | 0 U01, 6 D01, 12 U02  | 3 U01, 9 D01, 14 U00
+ 5 | 6 D01, 12 U02         | 3 D01, 10 U02, 14 D00
+ 6 | 6 D01, 12 U02         | 3 U01, 9 D01, 14 U00
+ 7 | 6 D01                 | 3 D01, 10 U00*3
+# verse: the kick marks the one
+ 8 | 0 D01                 | 0 D01, 3 U11, 6 D01, 9 U02, 14 D00
+ 9 | 0 U01                 | riff
+10 | 0 D01                 | 3 U01, 6 D11, 9 U02, 14 D00
+11 | 0 U01, 4 D01, 12 U01  | 3 U01, 8 D01
+# drop 1: left = kick, right = cowbell
+12 | 0 D01, 8 U01          | 0 D01, after
+13 | kick2                 | riff
+14 | kick2                 | riffs
+15 | kick1                 | close
+16 | 0 DO01, 8 U01         | 0 DO01, after
+17 | kick2                 | wave
+18 | kick2                 | 3 UO01, 6 D11, 10 U02, 14 D00
+19 | kick1                 | sweep
+20 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, after
+21 | kick4c                | riffs
+22 | kick4s                | wave
+23 | kick1                 | 3 UO01, 6 D11, 10 U02
+# the drums stop: the thumbs share the melody again
+24 | 0 DO01, 6 UI01, 14 D00 | 0 DO01, 3 UI11, 10 DO02
+25 | 6 UO01, 14 DI00       | 3 UI01, 10 DO02
+26 | 4 UO01                | 0 UI01, 6 D01, 10 U02
+27 | 8 U00*3               | 4 D01, 10 U01
+# drop 2: right = kick, left = cowbell
+28 | 0 D01, after          | 0 D01, 8 U01
+29 | riff                  | kick2
+30 | riffs                 | kick2
+31 | close                 | kick1
+32 | 0 DO01, after         | 0 DO01, 8 U01
+33 | wave                  | kick2
+34 | 3 UO01, 6 D11, 10 U02, 14 D00 | kick2
+35 | sweep                 | kick1
+36 | 0 D01, after          | 0 D01, 4 U01, 8 D00, 12 U01
+37 | riffs                 | kick4c
+38 | wave                  | kick4s
+39 | 3 UO01, 6 D11, 10 U02 | kick1
+40 | 0 DO01, 3 UI11, 10 DO02 | 0 DO01, 6 UI01, 14 D00
+41 | 3 UI01, 10 DO02       | 6 UO01, 14 DI00
+42 | 0 UI01, 6 D01, 10 U02 | 4 UO01
+43 | 4 D01, 10 U01         | 8 U00*3
+# last drop: the parts go back home, all four kicks
+44 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, after
+45 | kick4c                | riffs
+46 | kick4s                | 3 UO01, 6 D11, 10 U02, 14 D00
+47 | 0 D00, 4 U01, 14 D01  | 3 U01, 6 D11, 10 U02, 14 D01

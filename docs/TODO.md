@@ -29,6 +29,16 @@ Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin 
 - [x] pubblicazione su `gh-pages` (23 dicembre 2026)
 - [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
 
+## Prova in corso: mappe scritte come partitura (23 dicembre 2026)
+
+Il cliente: le posizioni vanno bene, ma tagliando non sembra di tenere il tempo o di seguire la melodia.
+Prova su una sola mappa, **Midnight Cowbell (phonk1) Difficile**, dalle tracce separate di Suno: un pollice fa la cassa,
+l'altro il campanaccio (`tools/scores/phonk1.hard.txt`, `docs/MAPPING.md` §3.8). Le altre 23 mappe non sono cambiate.
+
+- [ ] parere del cliente sulla prova
+- [ ] se piace: gli altri tre livelli di phonk1 (oggi Medio ha solo il 79 % dei colpi in comune con il nuovo Difficile, ed
+      Esperto è poco più fitto nell'ultimo drop), poi le altre canzoni, una alla volta, con le loro tracce separate
+
 Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
 
 - moombahton: l'ultimo colpo di cassa (120,48 s) non ha una nota; la chiusura è a 119,32 s (`final_hit()`)

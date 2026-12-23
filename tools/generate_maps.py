@@ -2090,6 +2090,13 @@ def build_song(sid):
         rhythm[level] = Rhythm(song, level, set(kinds[base]) if base else None)
         m, res, kinds[level] = build_chart(song, level, rhythm[level], ranks, kinds.get(base))
         out[level] = (m, res)
+    import arrange                                          # levels written as a score win over the search
+    for level in V.DIFFS:
+        path = arrange.score_path(sid, level)
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as f:
+                m = arrange.chart(sid, level, f.read())
+            out[level] = (m, V.validate(m, song.a))
     return song.feel, {d: out[d] for d in V.DIFFS}
 
 

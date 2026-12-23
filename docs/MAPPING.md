@@ -143,6 +143,28 @@ Rank the hits of a section by onset strength: bottom 70 % plain singles, 0–1 s
 - **Drop**: build ramps, last chain on beat 3 or 4, then ≥ 1 empty beat for both thumbs, then a double on the drop's first kick. That double and the last one of the song go **down** (D+D, or DL+DR; W): the strokes before them are chosen so that both thumbs arrive from below. Doubles that go up belong inside a phrase. On the first 2 bars of a drop use the section's plainest motif at full size. Save runs for bars 3–8.
 - **After the peak**: the 4 s after any window above 1.35 × average stay below 1.2 × average (a drop runs at 1.15–1.3, so it can go on, but it must breathe) (W). Break and verse breathe.
 
+### 3.8 Charts written as a score: playing the instruments
+The client on the generated charts: positions fine, but cutting "does not feel like keeping the beat or following the melody". Measured: where the music of phonk1 came back unchanged, the rhythm of the cuts never did. The search picks the loudest sounds one by one; it does not know what a riff is. So a chart can now be written as a score, `tools/scores/<song>.<level>.txt`, and `tools/arrange.py` turns it into a map (first: phonk1 hard).
+
+What ten Beat Saber maps do at Hard (BeatSaver, nine rated ≥ 0.98 and one 0.87 that the BSMG wiki gives as an example, 105–141 BPM; only the note files were read) [M]:
+
+| median | those maps | our generated hard | phonk1 hard, score |
+|---|---|---|---|
+| swings per second | 2.7 | 2.7 | 3.1 |
+| bars with exactly the rhythm of the bar 1, 2, 4 or 8 before | 51 % | 23 % | 51 % |
+| cuts straight up or down | 63 % | 41 % | 71 % |
+| two bars where one hand keeps the beat and the other does not | 17 % | 36 % | 71 % |
+| changes of hand | 82 % | 96 % | 79 % |
+
+1. **Separate the tracks first** (Suno "Get Stems"), align them, and write down on which 16ths each instrument strikes. The names of the tracks are not reliable: in phonk1 part of the cowbell is inside "Drums".
+2. **One instrument for each thumb, for a whole section** [S: "pedal point", one hand on the bass, the other on the lead]. Not always the same thumb: the maps above have no fixed side. Swap at a section line.
+3. **The rhythm of a riff never changes while the riff does not.** Arrows and slots may: A, A, B, end.
+4. **Sections differ by layers, not by new rhythms**: kick on 1, then on 1 and 3, then on all four. Where the drums stop, both thumbs share the melody.
+5. **Kick and snare: up and down; bass low; a melody goes where its pitch goes** [S: Freeek, level designer of Beat Saber]. In phonk1 the high note is a cut upwards on top, the low note a cut downwards at the bottom.
+6. The shares of §2 marked W (diagonals, dots, outer lanes, alternation, vertical runs) were tuned on the generated charts. A score may leave them; it may not leave an ERROR.
+
+Sources: GalaxyMaster, [On representation](https://docs.google.com/document/d/19YrYY4dl_dKfk--7bMpWNqKW2bZx93kvzegP6h7XN8M) and [What makes for a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [Freeek, PlayStation blog](https://blog.playstation.com/2019/06/27/how-the-beat-saber-devs-make-their-game-feel-so-fun/) · [Cytoid patterns](https://sites.google.com/site/cytoidcommunity/charting/extra-information-on-charting/patterns) · BSMG wiki, [Representation](https://bsmg.wiki/mapping/intermediate-mapping.html).
+
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
 Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
