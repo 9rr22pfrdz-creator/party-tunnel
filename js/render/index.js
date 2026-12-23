@@ -114,7 +114,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
 
   // ---- sizing / layout -------------------------------------------------------
   function relayout() {
-    layout = computeLayout(cssW, cssH, insets);
+    layout = computeLayout(cssW, cssH, insets, settings && settings.trial);
     projector = makeProjector(layout);
     applyCamera(camera, layout);
     env.setLayout(layout);

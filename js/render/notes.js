@@ -445,7 +445,8 @@ export function createNotes(scene) {
     E.set(h1 * 0.5 * k, h2 * 0.5 * k, (h1 > 0 ? 1 : -1) * (0.6 + 0.8 * Math.abs(h2)) * 0.36 * k + bodyRoll(note.dir));
     Q.setFromEuler(E);
     const link = note.chain && note.chain.index > 0;
-    return sizeBoost(z) * (link ? LINK_SCALE : 1);
+    const grow = L.grow ? 1 + L.grow * (1 - smooth(0.15, 0.4, tu)) : 1;      // trial (layout.js)
+    return sizeBoost(z) * (link ? LINK_SCALE : 1) * grow;
   }
 
   function update(fs, scene, dtSim) {
