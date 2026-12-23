@@ -361,7 +361,7 @@ Colour distances are ΔE2000 (bigger = easier to tell apart).
 2. **The cube is not bleached at the hit**: `uEdgeGain` 1.35 → 0.9, the flash keeps the hue of the hand.
 3. **The queue is spread**: `CAM_DIST` 5.6 → 9.5, `BOOST` 1.15 → 0.5 in `layout.js`. Hiding pairs drop from 9 to 4 on expert and from 7 to 4 on hard [M]; the hit plane did not move.
 4. **No marks around the cubes.** A light arc on the outer side (a left/right cue without colour) was tried and removed: the client confused it with the arrow. The arrow must be the only sign on a note; hue and side of the screen tell the hand.
-5. **The two notes of a double are linked** by a thin line behind the cubes.
+5. **No line between the two notes of a double.** There was a thin one behind the cubes; the client had it removed.
 6. **The order can be seen**: waiting notes at 50 % body brightness until ~1 s before the hit, full at 0.45 s; dark outline on each cube.
 7. **The reading zone is kept clean**: cut halves live 0.28 s. The tunnel accent `#b6ff00` stays: the right hand's hot colour is aqua now, no longer lime.
 8. **Chains**: 2–3 links, here and in `notes.js`.

@@ -32,19 +32,14 @@ Misurato sulle sei canzoni: in verticale chi arriva dopo sta più in alto sullo 
 sopra la griglia: cubi, zone da colpire e mappe non cambiano. Scartato per ora: avvicinare le colonne (i pollici arrivano dai lati e
 si allungano di più). Da fargli decidere: togliere l'icona «gira il telefono» dalla schermata iniziale in verticale.
 
-## In attesa del cliente: cubi in verticale (versione 1.2.5)
+## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 
-«In verticale forse sono leggermente piccoli i cubi alle volte, un po' difficili da prendere perché bisogna essere molto precisi, però ho
-paura che ingrandendoli si compromette la visibilità. Non agire su questo, però facci delle prove». Il gioco normale non è cambiato; le
-prove si aprono con `?presa=1|2|3`, solo in verticale (`TRIAL` in `js/render/layout.js`):
+In verticale i cubi erano «un po' difficili da prendere». Provati cubi più grandi e zona del taglio più larga (prove nella 1.2.5, commit
+`8e4cffc`). Il cliente ha scelto solo la zona, meno del +20 % proposto: «magari proviamo 15 %», «e sì, anche in orizzontale». I cubi non
+cambiano. Il centro che fa scattare il taglio sbagliato è rimasto della misura di prima (`BAD_CUT_CORE`). Limite: non oltre il +20 %,
+poi vale troppo spesso un taglio nella colonna accanto. Cubi più grandi: non oltre +10 %, da +15 % coprono le frecce dietro.
 
-- `1` zona del taglio +20 % (64 → 77 px), cubi uguali. Chi mira male perde circa un terzo delle note che perde oggi. **Consigliata.**
-- `2` come la 1, e cubi +8 %: quasi nessuna freccia nascosta in più.
-- `3` come la 1, e il cubo cresce del 15 % solo negli ultimi 0,4 s: non nasconde niente, da vedere se piace.
-
-Limiti trovati: zona non oltre 77 px (a 84 vale anche un taglio nella colonna accanto); il centro che fa scattare il taglio sbagliato resta
-di 38 px (`core`); cubi sempre più grandi non oltre +10 % (da +15 % coprono le frecce dietro ed escono dallo schermo).
-Quando ha scelto: mettere i valori in `computeLayout`, togliere `TRIAL`, `trial` e `?presa`, e questa voce.
+Tolta anche la linea che univa le due note di una doppia: non rimetterla.
 
 ## Stato della versione 1.1 (23 dicembre 2026)
 

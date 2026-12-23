@@ -405,7 +405,7 @@ export class Session {
       const angleErr = v ? Math.acos(clamp(dirX * v.x + dirY * v.y, -1, 1)) * RAD2DEG : 0;
       if (fast && angleErr <= HIT.DIR_TOLERANCE_DEG) {
         (cuts || (cuts = [])).push([n, h, angleErr]);
-      } else if (fast && v && angleErr >= HIT.BAD_CUT_MIN_DEG && h.dist <= (projector.core || HIT.BAD_CUT_CORE * r)) {
+      } else if (fast && v && angleErr >= HIT.BAD_CUT_MIN_DEG && h.dist <= HIT.BAD_CUT_CORE * r) {
         (bads || (bads = [])).push([n, h, angleErr]);
       }
       // otherwise: ignored (too slow, or angle in the neutral zone)

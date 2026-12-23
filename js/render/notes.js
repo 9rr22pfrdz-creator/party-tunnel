@@ -1,5 +1,5 @@
 // Party Tunnel — notes: instanced rounded cubes with glowing edges and a dark
-// outline, white arrow / dot faces, soft halos, chain ribbons, double links, cut halves, shatter debris, sparks,
+// outline, white arrow / dot faces, soft halos, chain ribbons, cut halves, shatter debris, sparks,
 // miss ghosts and the drifting cubes of the menu attract mode.
 // Every visual is pooled and drawn with a handful of instanced draw calls.
 //
@@ -17,8 +17,6 @@ import { createBeams } from './beams.js';
 const MAX_BODIES = 220;
 const MAX_HALOS = 140;
 const CH = 96;                 // chain notes in flight (charts use 2-3 links; roomy on purpose)
-const MAX_LINKS = 12;          // double links in flight
-const RIBBONS = CH + MAX_LINKS;
 const LINK_SCALE = 0.64;       // chain links are smaller cubes
 const HALF = NOTE_SIZE / 2;
 const HALF_LIFE = 0.28;        // s, cut halves
@@ -30,9 +28,6 @@ const FX_FULL_LEAD = 1.55, FX_MIN_PACE = 0.6;
 const TAU = Math.PI * 2;
 // Order cue: notes wait dim and light up as their turn comes (seconds before the hit).
 const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
-// Double link: a thin line between two notes of different hands due together.
-const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
-const LINK_COL = [0.72, 0.56, 1.0];
 const ARROW_SIZE = 1, ARROW_SIZE_LINK = 0.9, DOT_SIZE = 0.76;   // in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
@@ -308,8 +303,8 @@ export function createNotes(scene) {
   halos.renderOrder = 4;
   scene.add(halos);
 
-  // ---- chain ribbons + double links, sparks (beams) ---------------------
-  const ribbons = createBeams(RIBBONS, { core: 9, glow: 0.55, white: 0.1, flow: 0.6, peak: 1.1, renderOrder: 1 });
+  // ---- chain ribbons, sparks (beams) ---------------------
+  const ribbons = createBeams(CH, { core: 9, glow: 0.55, white: 0.1, flow: 0.6, peak: 1.1, renderOrder: 1 });
   scene.add(ribbons.mesh);
   const sparks = createBeams(480, { core: 6, glow: 0.3, white: 0.5, renderOrder: 6 });
   scene.add(sparks.mesh);
@@ -445,8 +440,7 @@ export function createNotes(scene) {
     E.set(h1 * 0.5 * k, h2 * 0.5 * k, (h1 > 0 ? 1 : -1) * (0.6 + 0.8 * Math.abs(h2)) * 0.36 * k + bodyRoll(note.dir));
     Q.setFromEuler(E);
     const link = note.chain && note.chain.index > 0;
-    const grow = L.grow ? 1 + L.grow * (1 - smooth(0.15, 0.4, tu)) : 1;      // trial (layout.js)
-    return sizeBoost(z) * (link ? LINK_SCALE : 1) * grow;
+    return sizeBoost(z) * (link ? LINK_SCALE : 1);
   }
 
   function update(fs, scene, dtSim) {
@@ -496,7 +490,6 @@ export function createNotes(scene) {
           chBright[chN] = body * (0.55 + 0.45 * mix);
           chN++;
         }
-        if (!link && tu < LINK_FROM && tu > LINK_TO) linkDouble(notes, i, tu, lead, b);
       }
       nLive = nb;
       // chain ribbons: element k-1 → k
@@ -574,27 +567,6 @@ export function createNotes(scene) {
     if (scene === 'menu') drawDecor(st);
 
     commit();
-  }
-
-  /** notes[i] (left hand) due together with a right-hand note → line between them, behind the cubes. */
-  function linkDouble(notes, i, tu, lead, bright) {
-    const a = notes[i];
-    if (a.hand === 'R') return;
-    let best = null, bd = 1e9;
-    for (let s = -1; s <= 1; s += 2) {
-      for (let j = i + s; j >= 0 && j < notes.length; j += s) {
-        const o = notes[j];
-        if (!o || Math.abs(o.t - a.t) > SAME_TIME) break;       // sorted by time
-        if (o.state !== 'incoming' || (o.chain && o.chain.index > 0)) continue;
-        const d = Math.abs(o.lane - a.lane) + Math.abs(o.row - a.row);
-        if (o.hand === 'R') { if (d < bd) { bd = d; best = o; } } else if (o.id < a.id) return;   // stack: one line
-      }
-    }
-    if (!best) return;
-    const z = drawZ(noteZ(tu, lead)) - NOTE_SIZE * 0.3;
-    const k = bright * smooth(LINK_FROM, LINK_FROM - 0.2, tu) * smooth(LINK_TO, LINK_TO + 0.12, tu);
-    ribbons.push(L.laneX[a.lane], L.rowY[a.row], z, L.laneX[best.lane], L.rowY[best.row], z,
-      LINK_COL[0], LINK_COL[1], LINK_COL[2], 0.75 * k, 0.05, 0.05, 1, 1);
   }
 
   function drawDecor(t) {

@@ -38,18 +38,13 @@ export function sizeBoost(z) {
   return 1 + BOOST * u * u * (3 - 2 * u);
 }
 
-// Trial, not in the normal game: touch zone and cube edge in portrait, as multiples of today's; `grow` = extra size
-// the cube gains only in the last instants of its flight (js/render/notes.js).
-const TRIAL = [{ zone: 1, cube: 1, grow: 0 }, { zone: 1.2, cube: 1, grow: 0 }, { zone: 1.2, cube: 1.08, grow: 0 }, { zone: 1.2, cube: 1, grow: 0.15 }];
-
 /**
  * Compute the layout for a viewport.
  * @param {number} w css px
  * @param {number} h css px
  * @param {{top:number,bottom:number}} insets px occupied by the HUD
- * @param {string} [trial] ?presa=1|2|3, portrait only (docs/TODO.md)
  */
-export function computeLayout(w, h, insets, trial) {
+export function computeLayout(w, h, insets) {
   w = Math.max(64, w || 0); h = Math.max(64, h || 0);
   const insTop = Math.max(0, (insets && insets.top) || 0);
   const insBot = Math.max(0, (insets && insets.bottom) || 0);
@@ -78,8 +73,6 @@ export function computeLayout(w, h, insets, trial) {
     gc = clamp(0.665 * h, Math.max(topSafe, h * 0.5) + Hpx / 2, botSafe - Hpx / 2);
     cy = Math.max(topSafe + 0.05 * h, gc - Hpx / 2 - 0.13 * h); // corridor above the grid
   }
-  const T = (portrait && TRIAL[+trial]) || TRIAL[0];
-  b *= T.cube; Wpx = 3 * ls + b; Hpx = 2 * rs + b;
   const cx = w / 2;
   const f = b * CAM_DIST / NOTE_SIZE;          // focal length (px) so a note box at z = 0 is b px
   const lsW = ls * NOTE_SIZE / b, rsW = rs * NOTE_SIZE / b;   // world spacing (m)
@@ -89,11 +82,11 @@ export function computeLayout(w, h, insets, trial) {
   for (let j = 0; j < ROWS; j++) rowY[j] = row0 + j * rsW;
   const Yc = row0 + (ROWS - 1) / 2 * rsW;
   const eyeY = Yc + (gc - cy) * CAM_DIST / f;  // makes the grid center land on gc
-  const radius = T.zone * Math.max(HIT.MIN_RADIUS_PX, HIT.RADIUS_FACTOR * Math.min(ls, rs));
+  const radius = Math.max(HIT.MIN_RADIUS_PX, HIT.RADIUS_FACTOR * Math.min(ls, rs));
   return {
     w, h, portrait, f, cx, cy, eyeY, laneX, rowY,
     laneSpacing: lsW, rowSpacing: rsW,
-    laneSpacingPx: ls, rowSpacingPx: rs, boxPx: b, radius, core: HIT.BAD_CUT_CORE * radius / T.zone, grow: T.grow,
+    laneSpacingPx: ls, rowSpacingPx: rs, boxPx: b, radius,
     grid: { x0: cx - Wpx / 2, x1: cx + Wpx / 2, y0: gc - Hpx / 2, y1: gc + Hpx / 2 },
     gridW: (LANES - 1) * lsW + NOTE_SIZE, gridH: (ROWS - 1) * rsW + NOTE_SIZE, gridCY: Yc,
     insets: { top: insTop, bottom: insBot },
@@ -133,7 +126,6 @@ export function makeProjector(L) {
       return projectNote(L, lane, row, z, { x: 0, y: 0, scale: 1 });
     },
     radius: L.radius,
-    core: L.core,                    // a wrong-way cut counts only this close to the center (px)
     laneSpacingPx: L.laneSpacingPx,
     rowSpacingPx: L.rowSpacingPx,
     // extras (not in SPEC, harmless): grid rect in px and the vanishing point
