@@ -23,28 +23,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/synthwave.easy.json",
-          "noteCount": 126,
-          "level": 1
+          "noteCount": 138,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/synthwave.normal.json",
-          "noteCount": 180,
-          "level": 3
+          "noteCount": 199,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/synthwave.hard.json",
-          "noteCount": 256,
-          "level": 6
+          "noteCount": 303,
+          "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/synthwave.expert.json",
-          "noteCount": 408,
+          "noteCount": 369,
           "level": 9
         }
       ]

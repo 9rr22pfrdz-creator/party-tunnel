@@ -1,18 +1,21 @@
-# Synthwave, Facile: the Medio with things taken away (every hit exists there), only 8ths, at most one quick pair in a bar.
-# One thumb keeps the beat, up and down; the other plays the tune, sometimes sideways. In the drops the scheme is always one
-# thumb, the other, one, the other, with one quick pair, and the place of the pair tells the parts apart:
-#   drop (12-19)     0 6 14-0: the one, then the long notes, E on 6, D# on 14; the 14 runs into the next one. Under the held C#
-#                    (14 15 18) a cut on every beat, left right. The second time the B goes out and the C# comes in (17)
+# Synthwave, Facile: the Medio with things taken away, only 8ths, at most one quick pair in a bar. Every hit exists there but the
+# snare on 4 of bars 28-31, which is in the Difficile (the Medio cuts the E on 5 instead, and that is not an 8th).
+# One thumb keeps the beat, up and down; the other plays the tune, sometimes sideways. In the drops there is one quick pair in a
+# bar, one thumb after the other, and its place tells the parts apart:
+#   drop (12-19)     0 6-8: the kick on 0 and 8 and, just before the 8, the long note, high E up, low B at the bottom. Under the
+#                    held C# (14 15 18) a cut on every beat, left right. The second time the snare on 12 joins and the cuts slant
 #   swap (20-25)     0 4-6 12: right = kick and snare, left = the tune; 24-25 without the 4: the threes at half speed, 0 6 12
-#   drop 2 (28-31)   0 4 8-10: DUM, tack, DUM-da, the end of the hook (D#-E). Left down, right down, left up, right up
+#   drop 2 (28-31)   0 4 8-10: DUM, tack, DUM-da, the end of the hook (D#-E). Left down, right up, left up, right down
 #   (32-35)          0-2 8 12: DUM-da, DUM, tack, the start of the hook (G#), thumbs swapped, the tune sideways
-#   (36-38)          the same rhythm, thumbs swapped again, all up and down
-# The gesture to remember: one down, the other down, both up, both down: 11 -> the drop, 26 -> 28, 39 -> 40.
+#   (36-39)          the same rhythm, thumbs swapped again, up and down. 38 leaves out the 12, a breath; in 39 both thumbs are on
+#                    the 12, and then on the last drum hit
+# The gesture to remember: both up, then both down: 11 -> the drop, 26 -> 28 (the right thumb fills the silence), 39 -> 40.
 # Verse 1: left = the ends of the riff (E on 2, B on 14), right = the note on 8 of every bar. Verse 2: the pulse on 0 8, right,
 # then left (10), and the first E of the riff. Doubles only on section starts, on the last hit before a stop, at the end.
-# The few diagonals turn a thumb from up and down to sideways and back (16 18), call the drop (27), close the drums (39 40).
-# Warnings kept: accents = the doubles stand on section starts. queue and density-jump 13:14 = from the long notes to the cut on
-# every beat: single notes, a beat apart, left right left right.
+# The snare on 4 is always a cut up. The diagonals belong to the second phrase of the drop (16-18), call the last drop (27) and
+# close the drums (39 40).
+# Warnings kept: accents = the doubles stand on section starts. queue 17:06 = the bars where the snare joins: single notes, left
+# and right in turn.
 
 # the arpeggio: the high E up on top, the low notes at the bottom
  1 | 2 U02                 | 12 D01
@@ -29,14 +32,15 @@ kick2  = 0 D00, 8 U01
  9 | 2 U02                 | kick2
 10 | kick2                 | -
 11 | 6 D00, 12 U01         | 0 D01, 12 U01
-# drop 1: left = beat, right = the long notes, then the snare
-12 | 0 D00                 | 0 D00, 6 U01*2, 14 D01
-13 | 0 U01                 | 6 U00, 14 D11
+# drop 1: left = kick, right = the long note, then the snare
+kick2s = 0 DI00, 8 UO01
+12 | kick2                 | 0 D00, 6 U01*2
+13 | kick2                 | 6 D10
 14 | kick2                 | 4 U11, 12 D11
 15 | kick2                 | 4 U11
-16 | 0 D00                 | 0 D00, 6 U01*2, 14 DI01
-17 | 0 O01                 | 6 O10, 14 I01
-18 | kick2                 | 4 UO01, 12 DI01
+16 | 0 D00, 8 UO01         | 0 D00, 6 U01*2, 12 DI01
+17 | kick2s                | 6 UO00, 12 DI01
+18 | kick2s                | 4 UO01, 12 DI01
 19 | 0 D00, 12 U01         | 6 U02
 # the parts swap: right = beat, left = the tune
 dumtack = 0 D00, 4 U01
@@ -50,11 +54,11 @@ dumtack = 0 D00, 4 U01
 26 | 6 U01                 | 0 D00, 6 U01, 14 D11
 27 | -                     | 12 UO01
 # drop 2: left = kick, right = snare and the end of the hook
-tackda = 4 D11, 10 U02
-28 | 0 D00, 8 U01          | 0 D00, 10 U02
+tackda = 4 U11, 10 D02
+28 | 0 D00, 8 U01          | 0 D00, tackda
 29 | kick2                 | tackda
 30 | kick2                 | tackda
-31 | kick2                 | tackda
+31 | kick2                 | 4 U11
 # left = the start of the hook and the snare, right = kick
 32 | 2 O02, 12 I01         | kick2
 33 | 2 O02, 12 I01         | kick2
@@ -63,8 +67,8 @@ tackda = 4 D11, 10 U02
 # the other way round
 36 | kick2                 | 2 D02, 12 U11
 37 | kick2                 | 2 D02, 12 U11
-38 | kick2                 | 2 D02, 12 U11
-39 | 0 DO00, 12 UI01       | 8 DO00, 12 UI01
+38 | kick2                 | 2 D02
+39 | 0 DO00, 12 UI01       | 2 U02, 8 DO00, 12 UI01
 # the last drum hit; the last three notes of the riff
 40 | 0 DO00                | 0 DO00
 41 | 8 U01, 14 D00         | 2 U01, 14 D00

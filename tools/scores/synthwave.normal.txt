@@ -1,22 +1,27 @@
 # Synthwave, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
 # What must stay is the THREE over a straight beat. It comes slowly, one thumb after the other, before the drop needs it: the end
-# of the intro (3: 4 7 10 13, then the impact), the low riff (2 5 8, then 14), the toms (11: 0 3 6 9 12). Hits off the 8ths: 31
-# of 185, always notes of the tune, kicks or toms.
-# The hook is G# E D# E-B on 2 5 8 10 over a beat on 0 4 8 12. A novice gets it in three steps, 4 bars each:
-#   28-31  the frame: the whole beat, 0 4 8 12, with the first and the last note of the hook, 2 and 10. All on the 8ths
-#   32-35  the whole hook: the E on 5 comes in, the beat leaves out its 4. The D# on 8 falls on the kick: the beat thumb cuts it
-#   36-38  thumbs swapped, and the last note gets its tail (E-B, a chain)
-#   39     the hook breaks off and both thumbs play the drums: 8, 12 and the last hit on 40: down and out, up and in, down and out
+# of the intro (3: 4 7 10 13, then the impact), the low riff (2 5 8, then 14), the toms (11: 0 3 6 9 12). Hits off the 8ths: 35
+# of 181, always notes of the tune, kicks or toms.
+# The hook is G# E D# E-B on 2 5 8 10. It is there from the first bar of the last drop and keeps its rhythm until the drums break it
+# in 39 (the D# on 8 falls on the kick: the beat thumb cuts it). What grows, every 4 bars, is the beat under it:
+#   28-31  kick on 0 8. In 28 the double on the one takes the place of the G#
+#   32-35  thumbs swapped, and the snare on 12 comes in. The snare on 4 is one 16th before the E on 5: here only one of the two
+#          can be cut, and it is the E, the loudest note of the first bars of the hook
+#   36-38  thumbs swapped back, and the last note gets its tail (E-B, a chain). 38 leaves out the 12: a breath before the fill
+#   39     the drums take over: all four beats, and both thumbs on 8, 12 and the last hit on 40: down and out, up and in, down
+#          and out
 # Before it:
 #   verse 1 (4-7)     the thumbs answer each other: one has 8 13 and 5 14, the other 2 8. The second loop is the mirror of the first
 #   verse 2 (8-11)    left = riff, right = pulse on 0 8. Bar 11: up, up, down, down, BOTH up, silence
 #   drop 1 (12-15)    left = kick on 0 8, right = the long notes, E D# B C#; while C# is held the right thumb claps the snare
 #   (16-19)           the left thumb adds the snare: all four beats. 19: the quick run is all in the right thumb
-#   swap (20-25)      right = kick 0, snare 4 12, the same three cuts in every bar (down, out, up); left = the tune, 6 9, then
-#                     6 9 14, then all the threes, 3 6 9, up to the stop: one down, the other down, both up (26: 0 3 6)
-# Strokes: a thumb with 2 or 4 in a bar repeats the same cuts; the beat thumb with 3 (32-39) swings like a pendulum, down up
-# down, up down up; the hook is always up, down and in, out. No thumb ever cuts the same way twice in a row.
-# Rests at the end of the phrases: 15, 23, 27, 35.
+#   swap (20-25)      right = kick 0, snare 4 and, in 21 22, 12 (down, out, up); left = the tune in threes: 6 9 12 in the first bar,
+#                     where three and four meet on the snare, then 6 9 14, 6 9 and a breath, and 3 6 9 (24 25) up to the stop: one
+#                     down, the other down, both up (26: 0 3 6), then almost nothing until the drums call (27)
+# Strokes: a thumb with 2 or 4 in a bar repeats the same cuts; the beat thumb with 3 (32-37) swings like a pendulum, down up
+# down, up down up, and with the 2 of bar 38 it is back to down on the one for the fill. The hook is up, down and in, out; at the
+# end of 31 and 35 up and out, which turns the thumb round for the swap. No thumb ever cuts the same way twice in a row.
+# Rests at the end of the phrases: 15, 23, 26-27, 31, 35, 38.
 # Warning kept: density-jump 16:00 = the bar where the snare joins the kick, at the start of a phrase.
 
 # the arpeggio; then three kicks in threes and the impact
@@ -34,7 +39,7 @@ answer = 2 UO02, 8 I01
 # verse 2: left = riff, right = pulse
 pulse  = 0 D00, 8 U01
  8 | 13 I01                | pulse
- 9 | 2 UO02, 5 DI11, 14 O01 | pulse
+ 9 | 2 UO02, 5 DI01, 14 O11 | pulse
 10 | 13 DI11               | 0 D00, 8 I01
 11 | 3 U01, 9 D00, 12 U01  | 0 UO02, 6 D00, 12 U01
 # drop 1: left = kick, right = the long notes, then the claps
@@ -51,24 +56,22 @@ kick4s = 0 DI00, 4 UO01, 8 D10, 12 UO01
 19 | 0 D01, 12 U01         | 0 D01, 3 U02, 6 D01, 9 U00
 # the parts swap: right = beat, left = the tune
 beat3  = 0 DI00, 4 O01, 12 U01
-20 | 0 DI00, 6 U01, 9 DI02 | beat3
-21 | 6 U01, 9 DI02, 14 U01 | beat3
-22 | 6 DI02, 9 U01, 14 DO02 | beat3
-23 | 6 U01                 | beat3
+20 | 0 DI00, 6 U01, 9 DI02, 12 U01 | 0 DI00, 4 UO01
+21 | 6 DI02, 9 U01, 14 DO02 | beat3
+22 | 6 U01, 9 DI02, 14 U01 | beat3
+23 | 6 DI02, 9 U01         | 0 DI00, 4 UO01
 24 | 3 D02, 6 U01, 9 D02   | 0 D00, 12 U01
 25 | 3 UO02, 6 DI01, 9 UO02 | 0 D00, 12 U01
 # the stop, the arpeggio alone, the call of the drums
 26 | 3 D01, 6 U02          | 0 D01, 6 U02, 14 D01
-27 | 5 O01                 | 12 U01
-# drop 2: left = the whole beat, right = the frame of the hook
-kick4  = 0 D00, 4 U01, 8 D10, 12 U01
-frame  = 2 UO02, 10 I01
-28 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, 10 I01
-29 | kick4                 | frame
-30 | kick4                 | frame
-31 | 0 D00, 4 U01, 8 D00   | 2 DO02, 10 UI01
-# left = the whole hook, right = beat
+27 | -                     | 12 U01
+# drop 2: left = kick, right = the hook
 hook   = 2 U02, 5 DI11, 10 O01
+28 | 0 D01, 8 U01          | 0 D01, 5 U02, 10 DI11
+29 | kick2                 | hook
+30 | kick2                 | hook
+31 | 0 DI00, 8 O01         | 2 U02, 5 DI11, 10 UO01
+# left = the hook, right = kick and the second snare
 hookc  = 2 U02, 5 DI11, 10 O11*2
 down3  = 0 D00, 8 U01, 12 D00
 up3    = 0 U01, 8 D00, 12 U01
@@ -79,8 +82,8 @@ up3    = 0 U01, 8 D00, 12 U01
 # left = beat, right = the hook with its tail; then both on the drums
 36 | down3                 | hookc
 37 | up3                   | hookc
-38 | down3                 | hookc
-39 | 0 U01, 8 DO01, 12 UI01 | 2 U02, 8 DO01, 12 UI01
+38 | 0 D00, 8 U01          | hookc
+39 | 0 D00, 4 U01, 8 DO01, 12 UI01 | 2 U02, 8 DO01, 12 UI01
 # the last drum hit; the end of the low riff, as in the verse, 2 5 8 14
 40 | 0 DO01                | 0 DO01, 9 U02
 41 | 5 U02, 14 D00         | 2 D01, 8 U01, 14 D00

@@ -42,7 +42,7 @@ In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quell
 | canzone | Difficile | Esperto | Medio | Facile |
 |---|---|---|---|---|
 | phonk1 · Midnight Cowbell | fatta, piace | fatta | fatta | fatta |
-| synthwave | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| synthwave | fatta | fatta | fatta | fatta |
 | moombahton | fatta | fatta | fatta | fatta |
 | nudisco | fatta, da pubblicare | in revisione | in revisione | in revisione |
 | dubstep | fatta, da pubblicare | in revisione | in revisione | in revisione |
