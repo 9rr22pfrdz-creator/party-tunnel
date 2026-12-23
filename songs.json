@@ -263,29 +263,29 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/dubstep.easy.json",
-          "noteCount": 126,
+          "noteCount": 139,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/dubstep.normal.json",
-          "noteCount": 182,
+          "noteCount": 208,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/dubstep.hard.json",
-          "noteCount": 261,
+          "noteCount": 295,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/dubstep.expert.json",
-          "noteCount": 359,
-          "level": 8
+          "noteCount": 397,
+          "level": 9
         }
       ]
     }

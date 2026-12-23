@@ -1,15 +1,18 @@
 # Dubstep, Facile: the Medio with things taken away (every hit exists there). A beat between two hits, always: at this speed an 8th is
 # too fast. The song is described at the top of the hard score.
-# In the drops one thumb is the drums: DUM (0, down), TSCHAK (8, up). The other answers, and WHERE it answers tells the parts apart:
+# One thumb is the drums: DUM (0, down), TSCHAK (8, up), in the verse and in the drops. The other answers, and WHERE it answers tells the
+# parts apart:
+#   verse   nobody answers yet: one thumb shows DUM TSCHAK, the other comes in with the chords (10)
 #   drop A  before the snare, on 4: the growl. The first one (17, 33) is two links up. The wub (18-19) goes out and in, sideways.
 #           In 20 the thumbs swap
-#   drop B  after the snare, on 12: the note that leads to the next kick, out and in; the second time also down and up
-#   last    on 4 and on 12: a cut on every beat in 45 and 47. Then only the growl, then only the drums (50), then both thumbs
-#           together on the kick and the snare of the fill (51). The parts do not swap in 48: 47 is worth more
+#   drop B  after the snare, on 12: the note that leads to the next kick, down and up; the second time out and in
+#   last    on 4 again, and in every second bar (45, 49, 51) on 12 too: a cut on every beat. The thumbs swap in 48, half way. The fill
+#           (51) is the four big hits of the drums, left and right in turn
 #   slam    first kick of the three drops: both thumbs from the top. The snare follows, alone
-#   builds  one cut, then two, then three; both thumbs sweep up when the drums stop, and wait up there for the slam
-# Doubles: section starts, brass (open), sweeps, the fill, the end. Arrows up and down, sideways where the thumb has a long time.
-# Rests: 13, the end of 15, 23, 28, 31, 35, 40, 43, 52. Bar 23 (35) keeps the kick on 10, the one that leads to drop B.
+#   builds  one cut, then two, then three (13-15: one, two, two). In 31 and 43 both thumbs sweep up on the one, where the drums stop, and
+#           wait up there for the slam while the synth rises
+# Doubles: the first kick, the slams, the brass (open), the sweeps, the end. Arrows up and down, sideways where the thumb has a long time.
+# Rests: 12, 13, the end of 15, 23, 28, 31, 35, 40, 43, 52, 53. Bar 23 (35) keeps the kick on 10, the one that leads to drop B.
 
 drum   = 0 D00, 8 U01
 slam   = 0 D02, 8 U01
@@ -24,9 +27,9 @@ sweep  = 0 U00*2
  5 | 0 D01                  | -
  6 | 8 U01                  | 0 U02
  7 | -                      | 0 D01
-# verse: down with the kick, up with the synth; left and right change places
- 8 | 0 D00                  | 8 U02
- 9 | 8 U02                  | 0 D00
+# verse: left = drums; then the right thumb comes in with the chords
+ 8 | drum                   | -
+ 9 | drum                   | -
 10 | 0 D00                  | 8 U01
 11 | 12 O01                 | 0 D11, 8 U01
 12 | -                      | 0 D00
@@ -45,10 +48,10 @@ sweep  = 0 U00*2
 22 | 0 DO01, 12 U02         | 0 DO01, 8 U01
 23 | -                      | 0 D00, 10 U01
 # drop 1 B: left = drums
-24 | drum                   | 12 O11
-25 | drum                   | 12 I01
-26 | drum                   | 12 O11
-27 | drum                   | 12 I01
+24 | drum                   | 12 D11
+25 | drum                   | 12 U02
+26 | drum                   | 12 D11
+27 | drum                   | 12 U02
 # build
 28 | 0 D01                  | -
 29 | 8 O11                  | 0 D02
@@ -62,8 +65,8 @@ sweep  = 0 U00*2
 # drop 2 B: right = drums
 36 | 12 O11                 | drum
 37 | 12 I01                 | drum
-38 | 12 D02                 | drum
-39 | 12 U02                 | drum
+38 | 12 O11                 | drum
+39 | 12 I01                 | drum
 40 | -                      | 0 D01
 41 | 0 D02                  | 8 O11
 42 | 0 U01, 8 D01           | 4 I01
@@ -72,12 +75,13 @@ sweep  = 0 U00*2
 44 | 0 D02                  | slam
 45 | 4 U11, 12 D02          | drum
 46 | 4 U11                  | drum
-47 | 4 D11, 12 U02          | drum
-48 | 4 D11                  | drum
-49 | 4 U01                  | drum
-50 | -                      | drum
-51 | drum                   | drum
+47 | 4 O11                  | drum
+# the parts swap
+48 | drum                   | 4 D11
+49 | drum                   | 4 U01, 12 D02
+50 | drum                   | 4 U11
+51 | drum                   | 4 D11, 12 U01
 # the last kick, the piano, the end
-52 | -                      | 0 D00
-53 | -                      | 0 U02
+52 | 0 D00                  | -
+53 | 0 U02                  | -
 54 | 0 D02                  | 0 D02

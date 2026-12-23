@@ -45,7 +45,7 @@ In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quell
 | synthwave | fatta | fatta | fatta | fatta |
 | moombahton | fatta | fatta | fatta | fatta |
 | nudisco | fatta | fatta | fatta | fatta |
-| dubstep | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| dubstep | fatta | fatta | fatta | fatta |
 | phonk2 | fatta, da pubblicare | in corso | in corso | in corso |
 
 - [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)

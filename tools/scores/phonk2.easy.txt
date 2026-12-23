@@ -1,0 +1,76 @@
+# Drift Phonk 2, Facile: the Medio with things taken away, only 8ths, at least a beat between two hits.
+# The kick is straight, the hook lives between the kicks. With a beat between the hits both do not fit in one bar, so they take
+# turns, and the player feels first the one, then the other:
+#   hook bar   0 6 10       DUM . . da . da     the kick on the one, then the two notes of the hook between the beats, left right left;
+#                                               the first of the two is up on top where the hook asks (its high F#)
+#   beat bar   0 8, 0 8 12  DUM . . . DUM . clap     straight on the beat, the clap inside
+#   both thumbs on the four beats, 0 4 8 12: only at the peaks (26, 38) and twice in the last drop (44, 46). One hand is the kick,
+#              down and up, the other claps, out and in
+# Drop 1: hook, beat, hook, beat. Drop 2: hook twice, and between them the tumble that ends the answer (17: one swipe through two
+# cubes); from 20 the snare on 4. Drop 3 (32-34): the snare again, and the tumble falls on it. Every cut on the one of a drop goes
+# down; only after a tumble (18, 34) the one is left out.
+# Cuts go up and down. Sideways: the bars where the claps are alone (5 6, 23, 35), the claps of the peaks and the slow chords, flat
+# until the high one (29-30, 41-42); also the snare of 32 and the low note of 45. After 23 and 35, one hand and then the other,
+# BOTH thumbs open the next part.
+# Parts: kick left in drop 1, right in 16-22, left in 24-34, right to the end, as in the Medio.
+# Doubles only where a part begins, and at the end. Four hits are not in the Medio: the clap on 12 in 9, 11 and 21, the 6 of 45 (a
+# note of the hook, it is in the Difficile). Without them one thumb would wait too long, and the high F# would not come up on top.
+
+hook   = 0 D00, 10 U01
+beat   = 0 D00, 8 U01
+
+# intro: the pad; the snares, left and right in turn, sideways; the triplets of 7 lift both thumbs, then silence
+ 2 | 0 D01, 10 U02          | 6 D01
+ 3 | -                      | 0 U01
+ 4 | 0 D01                  | 4 D01
+ 5 | 4 O11                  | 12 O11
+ 6 | 4 I01                  | 12 I01
+ 7 | 0 D02, 8 U01           | 4 UO01
+# drop 1: left = kick
+ 8 | 0 D02, 10 U01          | 0 D02, 6 U02
+ 9 | beat                   | 12 D11
+10 | hook                   | 6 U02
+11 | beat                   | 12 D11
+# the kick stops: the hook goes on from hand to hand; the roll falls, twice; the chords lift both thumbs
+12 | hook                   | 6 U02
+13 | -                      | 0 D01, 10 U02
+14 | 0 D02*2                | 8 D02*2
+15 | 0 U01                  | 8 U01
+# drop 2: right = kick
+16 | 0 D02, 6 U02           | 0 D02, 10 U01
+17 | 14 D01*2               | hook
+18 | 6 U02                  | 10 D01
+19 | 0 D01                  | 8 U01
+20 | 4 U11                  | hook
+21 | 12 D11                 | beat
+22 | 4 U11                  | hook
+23 | 4 O01                  | 8 O01
+# its full part: left = kick
+24 | 0 DI02, 10 U01         | 0 DI02, 6 U02
+25 | hook                   | 6 D11
+26 | beat                   | 4 O11, 12 I01
+27 | hook                   | 6 UO02
+# the drums stop: the chords
+28 | 0 D01                  | 0 D01
+29 | 0 I01                  | 6 I01
+30 | 6 U02                  | 0 O01
+# drop 3: the kick is back
+31 | 0 D02, 10 U01          | 0 D02, 6 U02
+32 | hook                   | 4 O11
+33 | hook                   | 14 D01*2
+34 | 4 D11                  | 10 U02
+35 | 4 I01                  | 8 I01
+36 | 0 DO02, 6 U02          | 0 DO02, 10 U01
+37 | 6 D11                  | hook
+38 | 4 I01, 12 O11          | beat
+39 | 6 UI02                 | hook
+40 | 0 DO01                 | 0 DO01
+41 | 6 I01                  | 0 I01
+42 | 0 O01                  | 6 U02
+# last drop: right = kick, all four beats every second bar
+43 | 0 D02, 6 U02           | 0 D02, 10 U01
+44 | 4 O11, 12 I01          | beat
+45 | 6 O11                  | hook
+46 | 4 I01, 12 O11          | beat
+47 | 6 UI02                 | hook
+48 | 0 D00                  | 0 D00

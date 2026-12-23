@@ -1,25 +1,26 @@
 # Dubstep, Medio: the Difficile with things taken away (every hit exists there). The song is described at the top of the hard score.
 # One big kick (0) and one big snare (8) in a long bar, and something that sings in between. The gesture to remember: DUM, wow,
-# TSCHAK: kick down with one thumb, the growl with the other, and the snare, up, with both.
+# TSCHAK, wow: down on the kick and up on the snare with one thumb, the growl (4) and the voice (12) with the other.
 #   verse   kick down, clap up; on the clap the other thumb sweeps up with the synth and comes down with it on 14. Then the chords,
 #           on every beat (hard: 8ths)
-#   slam    first kick of the three drops, and only that: both thumbs from the top, after half a bar of silence. Then the long growl
-#           (two links up) and the snare by one hand; from the next bar the snare takes both
-#   drop A  0 4 8 and rest: two bars, the wub, then the same two bars with the parts swapped. The wub (once): 12 14 | 0 4, sideways.
-#           Second time (33) the voice answers on 4 and 12: a cut on every beat
+#   slam    first kick of the three drops, and only that: both thumbs from the top, after half a bar of silence. Then the long growl,
+#           two links up
+#   drop A  0 4 8 12, the two thumbs in turn (17, 21, 33; the second time the growl is a diagonal). The wub (18:12-19:4, once): sideways,
+#           the thumbs in turn. The parts swap in 20, and there both thumbs cut the kick
 #   drop B  the drums double: one thumb on the kicks 0 6, always down and up; the other fills in 3 8 and takes the tune on 12.
 #           Three strokes in a bar turn that thumb round every time: the arrows change, the rhythm does not. In the second B its
 #           strokes are diagonal. The fill (27, 39) runs on to 14
-#   builds  one cut and a breath, then every half bar, then every beat; the stutter closes both hands, the swoop opens them upwards
-#   last    the fullest: after the slam the snare always takes both hands, and every second bar has a cut on every beat. In the fill
-#           (51) one thumb plays all the four hits of the drums, the other joins it on 0 and 8
-# No thumb cuts the same way twice. Doubles: down on the slams, up or crossed on the snares, open on the brass, closed on the stutter.
+#   builds  one cut, then two, then every beat (13-15, 28-30). The first ends with one thumb up after the other; in the others the
+#           stutter closes both hands and the swoop lifts them
+#   last    the fullest: now the snare takes both hands (not right after the slam), and every second bar has a cut on every beat. The
+#           parts swap in 48. In the fill (51) one thumb plays all the four hits of the drums, the other joins it on 0 and 8
+# No thumb cuts the same way twice. Doubles: down on the first kick (4), on the slams, on the kick where the parts swap and on the fill; up
+# or crossed on the snares of the last drop; open on the brass and at the end, closed on the stutter.
 # At most one kick thumb and one singing thumb at a time: four doubles in a row, or five 8ths in a row, a beginner cannot read.
 
 drum   = 0 D00, 8 U01
 slam   = 0 D02, 8 U01
 slamG  = 0 D02, 4 U11*2
-growlU = 4 D11, 8 U01
 kicks  = 0 D00, 6 U01
 fillA  = 3 D02, 8 U01, 12 D02
 fillB  = 3 U01, 8 D01, 12 U02
@@ -32,29 +33,29 @@ swoop  = 0 DI02, 8 U00*2
  2 | 8 U01                  | 0 U02
  3 | 0 D00, 8 U01           | -
 # the first kick and growl, then the lead sings; at the end it steps down G F# E, two 8ths and the one
- 4 | 0 D00, 8 U02           | 0 D00, 4 U01, 12 DI11
+ 4 | 0 D00, 8 U02           | 0 D00, 4 U01, 12 DI01
  5 | 4 DI02                 | 0 UO02
  6 | 8 UO01, 14 DI01        | 0 DI02, 12 UO02
  7 | 8 U01                  | 0 D01
 # verse: left = kick and clap, right = the synth
  8 | drum                   | 8 U00*2, 14 D02
  9 | drum                   | 8 U00*2, 14 D02
-# the chords, right and left in turn, down to the next kick; then the empty bars
+# the chords, right and left in turn, down to the next kick; then the bars empty: 0 8, then only the kick
 10 | 0 D00, 12 UI01         | 8 UI01
 11 | 4 DO11, 12 UI01        | 0 DO11, 8 UI01
-12 | -                      | 0 D00
-13 | 0 D00                  | 8 U02
-# build: twice as fast in 15; both thumbs end high...
+12 | -                      | 0 D00, 8 U02
+13 | 0 D00                  | -
+# build: the drums start to run, two cuts; then three, and both thumbs end high...
 14 | 0 U01                  | 8 D01
 15 | 0 D00, 8 U01           | 4 U01
 # ...drop 1 A, the slam: left = drums, right = growl
 16 | slam                   | slamG
-17 | drum                   | growlU
-18 | drum, 12 DO02          | 14 I01
-19 | 0 I01, 4 O11           | 8 U01
-# the parts swap (the right thumb has already taken the snare of 19)
-20 | 4 U01                  | drum
-21 | growlU                 | drum
+17 | drum                   | 4 D11, 12 U02
+18 | drum, 14 DO02          | 12 I01
+19 | 4 I01, 8 UO11          | 0 O11
+# the parts swap: both thumbs on the kick, then right = drums
+20 | 0 D00, 4 U01           | drum
+21 | 4 D11, 12 U02          | drum
 # brass; the two kicks on 10 and 14 lead on
 22 | 0 DO01, 12 U02         | 0 DO01, 8 U01
 23 | 0 D01, 8 U01           | 10 D00, 14 U01
@@ -70,7 +71,7 @@ swoop  = 0 DI02, 8 U00*2
 31 | swoop                  | swoop
 # drop 2 A
 32 | slam                   | slamG
-33 | drum                   | 4 D11, 12 U02
+33 | drum                   | 4 DI11, 12 U02
 34 | 0 DO01, 8 U01          | 0 DO01, 12 U02
 35 | 10 D00, 14 U01         | 0 D01, 8 U01
 # drop 2 B: right = kicks, the other thumb on the diagonals
@@ -85,11 +86,11 @@ swoop  = 0 DI02, 8 U00*2
 # last drop: two cubes for each thumb on the slam; right = drums, then (48) the parts swap
 44 | 0 D02+, 4 U11*2        | 0 D02+, 8 U01
 45 | 4 D11, 8 U01, 12 D02   | drum
-46 | 4 UO01, 8 D11          | drum
-47 | 4 UO01, 8 D11, 12 U01  | drum
+46 | 4 U01, 8 D11           | drum
+47 | 4 U01, 8 D11, 12 U01   | drum
 48 | drum                   | 0 D00, 4 U01, 8 D11
 49 | drum                   | 4 U01, 8 D11, 12 UO02
-50 | drum                   | growlU
+50 | drum                   | 4 D11, 8 U01
 51 | 0 D00, 4 U01, 8 D11, 12 U01 | drum
 # the last kick, then the piano: low, high (its B); the other thumb the same; both
 52 | -                      | 0 D00, 8 U02
