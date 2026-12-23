@@ -1,0 +1,54 @@
+# draft
+ 1 | 2 U02, 12 D01         | 6 D01
+ 2 | -                     | 2 U02, 14 D01
+ 3 | 4 U01, 10 D00, 13 U01 | 7 U01
+callA  = 8 U01, 13 D11
+callB  = 5 U11, 14 D00
+answer = 2 UO02, 8 I01
+ 4 | 0 D00                 | 0 D00, callA
+ 5 | answer                | callB
+ 6 | 0 D00, callA          | -
+ 7 | callB                 | answer
+pulse  = 0 D00, 8 U01
+ 8 | 13 I01                | pulse
+ 9 | 2 UO02, 5 DI11, 14 O01 | pulse
+10 | 4 UI01, 13 DO01       | 0 D00, 8 I01
+11 | 3 U01, 9 D00, 12 U01  | 0 UO02, 6 D00, 12 U01
+kick2  = 0 D00, 8 U01
+kick4  = 0 D00, 4 U01, 8 D00, 12 U01
+kick4s = 0 DI00, 4 UO01, 8 DI00, 12 UO01
+12 | kick2                 | 0 D01, 6 U01*2, 14 DI01
+13 | kick2                 | 6 UO00, 14 DI01
+14 | kick2                 | 4 U01, 12 D01
+15 | kick2                 | 4 U01
+16 | kick4s                | 0 DI01, 6 U01*2, 14 DI01
+17 | kick4s                | 6 UO00, 14 DI01
+18 | kick4s                | 12 UO01
+19 | 0 D00, 12 U01         | 0 D01, 3 U02, 6 D01, 9 U00
+beat3  = 0 DI00, 4 O01, 12 U01
+20 | 0 D01, 6 U01, 9 D02   | beat3
+21 | 6 UI01, 9 DO11        | beat3
+22 | 6 U01, 9 D02          | beat3
+23 | 6 UI01                | beat3
+24 | 3 D02, 6 U01, 9 D02   | 0 D00, 12 U01
+25 | 3 UO02, 6 DI01, 9 UO02 | 0 D00, 12 U01
+26 | 0 D01, 3 UO02, 6 DI01 | 0 D01, 3 UO02, 6 DI01, 14 O01
+27 | 5 UO01                | 12 UI01
+kick4a = 0 D01, 4 U01, 8 D00, 12 U01
+frame  = 2 UO02, 10 I01
+28 | kick4a                | 0 D01, 10 I01
+29 | kick4                 | frame
+30 | kick4                 | frame
+31 | 0 D00, 4 U01, 8 D00   | 2 DO02, 10 UI00*2
+hook   = 2 U02, 5 DI11, 10 O01
+beath  = 0 D00, 8 O01, 12 UI01
+32 | hook                  | beath
+33 | hook                  | beath
+34 | 2 U02, 5 DI11, 10 O11*2 | beath
+35 | 2 U02, 5 DI11, 10 UO01 | 0 D00, 8 O01
+36 | beath                 | hook
+37 | beath                 | 2 U02, 5 DI11, 10 O11*2
+38 | beath                 | hook
+39 | beath                 | 2 U02, 5 DI11, 8 O01, 12 UI01
+40 | 0 DO01                | 0 DO01, 9 U02
+41 | 5 U02, 14 D00         | 2 D01, 8 U01, 14 D00

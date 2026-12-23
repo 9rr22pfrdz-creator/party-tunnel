@@ -1,7 +1,7 @@
 # Dubstep, Difficile. Read from the separate tracks and checked on their spectrograms (steps = 16ths of the bar, 0-15).
 # The song is in half time: in one long bar there is ONE kick (0) and ONE big snare (8). Few, large gestures.
 #   intro 0-7    synth in 8ths over a pad: a high tune on 0 4 8 12 (B F# B D) and a low B in between; no drums, one hit at 4:0
-#   verse 8-13   kick 0 and a growl held to 8, then clap + synth that SWOOPS UP on 8 and falls back at 14 (8, 9);
+#   verse 8-13   kick 0 and a growl held to 8, then clap + synth that SWOOPS UP on 8 and slides back down from 14 (8, 9);
 #                chords in 8ths from 10:8; two empty bars (kick 0, chord 8)
 #   build 14-15  drums 8ths, then 16ths, then a roll; four big stutters at 15:12
 #   drop A       kick 0, snare 8 (hat on 4 and 12). The bass growls on 0 and 4 (the filter opens: "wow, wooow"); a voice-like
@@ -9,93 +9,104 @@
 #                46-47 and 50 wobble in triplets: only their quarters (0 4 8 12) are on the grid, and only those are cut
 #   22-23        brass chords; plucked tune in 8ths, high notes on the beats over a low E; kicks at 23:10 and 14 lead on
 #   drop B       the drums double: kick 0 3 6, snare 8. Strings: high B, then F# G A climbing on 10 12 14 to the next B
-#   24-27, 36-39           (27: C B A B, and the drums fill: snare 8, kick 10, snare 12, kick 14)
-#   28-31, 40-43 kick on every beat, same strings; 30 rolls in 16ths; 31 the drums stop: stutter on 0-3, then the synth swoops up on 8
+#   24-27, 36-39           (27: C B A B, and the drums fill: kick 0 3 6, snare 8, kick 10, snare 12, kick 14)
+#   28-31, 40-43 kick on every beat, all four the same, same strings; 30 rolls in 16ths; 31 the drums stop: stutter on 0-3,
+#                then the synth swoops up on 8
 #   51           fill: kick 0 4, snare 8 12 (kicks 10 14 left out).  52-54: last kick, then the intro tune comes back on a piano
 # The audio of 21-32 returns as 33-44: same rhythm of cuts, thumbs mirrored.
 #
 # How it is played
+#   verse   one thumb is the drums (kick down, clap up), the other is the synth: a long sweep up, and down again when it falls
+#   the slam  the first kick of the three drops, and only that: both thumbs come from above and cut two cubes each
 #   drop A  one thumb is the drums, down on the kick and up on the snare, always in the same place; the other sings the growl
 #           (a cut that opens upwards on 4) and comes back on the snare: the clap takes both hands
-#   drop B  the two thumbs share the stomp, 0 3 | 6 8, and the pick-up 12 14 -> 0. Kick high when the tune is on its high note
+#   drop B  the two thumbs share the stomp, 0 3 | 6 8, and the pick-up 12 14 -> 0. Kick high when the tune is on its high note.
+#           The fill (27, 39) is seven hits, left and right in turn: the hands run when the drums run
 #   swoop   the long upward chain of three belongs to the synth that slides up: verse, and both thumbs together before the drops
 #   wub     sideways cuts, in and out, only where the voice stutters
-#   builds  every beat, then "1-2-3" cells in 8ths, then the big stroke and silence: the drop has more hits than what leads to it
+#   builds  one empty beat after the drop, then every beat, then "1-2-3" cells in 8ths, then the big stroke and silence
 # No thumb ever cuts the same way twice in a row.
 
 drum   = 0 D00, 8 U01
 growl  = 0 D00, 4 U01*2, 8 D11
+drumS  = 0 D02+, 8 U01
+growlS = 0 D02+, 4 U00*2, 8 D11
 voice  = 4 UO01, 8 DI11, 12 U02
+chords = 0 UO01, 4 DI11, 8 UO01, 12 DI11
+swoop  = 8 U00*3, 14 D02
 fall   = 0 D02*3, 8 U00*3
 stompA = 0 D02, 6 U01, 12 DI11
 stompB = 0 U02, 6 D01, 12 UO01
 clapA  = 3 D02, 8 U01, 14 DI01
 clapB  = 3 U02, 8 D01, 14 UO01
+runA   = 0 U02, 6 D01, 10 U00, 14 D01
+runB   = 3 U02, 8 D01, 12 UO02
 slam   = 0 D00, 4 UO01, 8 I02, 12 UO01
 
 # intro: the high notes of the tune, one thumb each; the slide of 3:4 goes up
  1 | 8 D02                      | 4 D01
  2 | 4 U01                      | 0 U02, 8 D02
  3 | 0 D00, 8 U01               | 4 U00
-# the first kick and growl, then the lead sings: high notes up, low notes down
+# the first kick and growl, then the lead sings; at the end it steps down G F# E: top, middle, bottom
  4 | 0 D00, 8 U02, 14 DI02      | 0 D00, 4 U01*2, 12 DI11
  5 | 4 UO01                     | 0 UO02, 8 DI02
- 6 | 6 DI02, 12 UO01            | 0 UO01, 8 DI11, 14 UO01
- 7 | 0 D00, 8 U01               | 4 D01, 12 U02
-# verse: kick, and the swoop on the clap, one thumb and then the other
- 8 | 0 D00                      | 0 D00, 8 U00*3
- 9 | 8 U00*3, 14 D02            | 0 D00, 4 U01
-10 | 8 UI01, 12 DO11            | 0 D00
-11 | 0 UI01, 4 DO11, 10 U01     | 2 UI01, 8 DO11, 12 U02
+ 6 | 6 DI02, 12 UO02            | 0 UO01, 8 DI11, 14 UO01
+ 7 | 0 D00, 8 U01               | 4 D01
+# verse: left = kick and clap, right = the synth that swoops up and falls back
+ 8 | drum                       | swoop
+ 9 | drum                       | swoop
+10 | 0 D00                      | 8 UI01, 12 DO11
+11 | 2 UI01, 8 DO11, 12 U02     | 0 UI01, 4 DO11, 10 U01
 12 | 0 D00, 8 U02               | -
 13 | -                          | 0 D00, 8 U02
-# build: beats, then the roll (left keeps the beat, right comes in faster and faster), both up, silence
+# build: the same up and down, twice as fast in 15; a short flick up from below, the thumbs rise in the silence...
 14 | 0 D01, 8 U02               | 4 D01, 12 U02
-15 | 0 D00, 4 U01, 8 D02, 12 UI01 | 2 D00, 6 U01, 9 D02, 12 UI01
-# drop 1 A: left = drums, right = growl and voice
-16 | drum                       | growl
+15 | 0 D01, 4 U02, 8 D01, 12 U00 | 2 D01, 6 U02, 9 D01, 12 U00
+# ...drop 1 A, the slam: left = drums, right = growl and voice
+16 | drumS                      | growlS
 17 | drum                       | 4 UO01, 8 DI11, 12 UO02
 18 | drum, 12 DO02              | 0 D01, 4 U02, 10 DO11, 14 I01
-19 | 0 I01, 4 O11, 8 UI01+      | 2 O11, 6 UI01, 12 D10
+19 | 0 I01, 4 O11, 8 UI01       | 2 O11, 6 UI01
 # the parts swap
-20 | growl                      | 8 U01
+20 | growl                      | drum
 21 | voice                      | drum
-22 | 0 DO01, 12 U02             | 0 DO01, 8 U00+, 14 D10
+22 | 0 DO01, 12 U02             | 0 DO01, 8 U01, 14 D10
 23 | 0 D01, 8 U01               | 4 U02, 10 D00, 14 U01
 # drop 1 B: the drums double, and so do the hands
-24 | 0 D02+, 6 U01, 12 DI11     | clapA
+24 | stompA                     | clapA
 25 | stompB                     | clapB
 26 | stompA                     | clapA
-27 | 0 U02, 6 D01, 12 UO02      | 3 U02, 8 D01, 12 UO02
-# build: it breathes
-28 | 0 D01, 14 UI01             | 4 DI02, 8 UO01
-29 | 4 DO11                     | 0 DI02, 8 UO01, 14 DI11
+27 | runA                       | runB
+# build: it breathes once, then every beat
+28 | 12 U01                     | 0 D01, 8 U02
+29 | 4 DO11                     | 0 DI02, 8 UO01, 12 DI11
 30 | 0 UI01, 4 DO11, 10 U01     | 2 U02, 8 D01, 12 U11
 31 | fall                       | fall
 # drop 2 A
-32 | drum                       | growl
+32 | drumS                      | growlS
 33 | drum                       | voice
-34 | 0 DO01, 8 U00+, 14 D10     | 0 DO01, 12 U02
+34 | 0 DO01, 8 U01, 14 D10      | 0 DO01, 12 U02
 35 | 4 U02, 10 D00, 14 U01      | 0 D01, 8 U01
 # drop 2 B: thumbs mirrored
-36 | clapA                      | 0 D02+, 6 U01, 12 DI11
+36 | clapA                      | stompA
 37 | clapB                      | stompB
-38 | 3 D02, 8 U01+, 14 DI01     | stompA
-39 | 3 U02, 8 D01, 12 UO02      | 0 U02, 6 D01, 12 UO02
-40 | 4 D02, 8 U01               | 0 D01, 14 U02
-41 | 0 D02, 8 U01, 14 D11       | 4 D11
+38 | clapA                      | stompA
+39 | runB                       | runA
+40 | 0 D01, 8 U02               | 12 U01
+41 | 0 D02, 8 U01, 12 D11       | 4 D11
 42 | 2 U02, 8 D01, 12 U11       | 0 U01, 4 D11, 10 U01
 43 | fall                       | fall
-# last drop: right = drums, left = growl and chords; from 48 the other way round
-44 | growl                      | drum
-45 | 0 UO01, 4 DI11, 8 UO01, 12 DI11 | drum
-46 | 4 U01*2, 8 D11, 12 UO01    | drum
+# last drop: right = drums, left = growl and chords; 48-50 are 44-46 again with the parts swapped and a heavier snare
+44 | growlS                     | drumS
+45 | chords                     | drum
+46 | 4 U01, 8 D11, 12 UO01      | drum
 47 | 0 D00, voice               | drum
-48 | 0 D00, 8 U01+              | 0 D01, 4 U00*3
-49 | drum                       | 0 D00, voice
-50 | drum                       | 4 D01, 12 U01
-# the fill: both thumbs on every hit of the drums, and the last kick
+48 | 0 D00, 8 U01+              | growl
+49 | drum                       | chords
+50 | drum                       | 4 U01, 8 D11, 12 UO01
+# the fill: both thumbs on the four big hits of the drums, and the last kick
 51 | slam                       | slam
+# the piano: its high B is cut up on top both times; the song closes on a double that opens from above, used only here
 52 | 0 D00, 4 U01, 12 D02       | 0 D00, 8 U02, 14 D01
-53 | 0 U01, 8 D02, 12 U01       | 4 U01
-54 | 0 D00                      | 0 D00
+53 | 0 U01, 4 D02, 12 U01       | 8 U02
+54 | 0 DO02                     | 0 DO02

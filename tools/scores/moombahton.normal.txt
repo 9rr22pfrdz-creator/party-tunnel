@@ -1,0 +1,72 @@
+# draft 2
+half   = 0 D00, 3 U01
+halfo  = 0 D00, 3 UO01
+sway   = 0 D00, 3 UO01, 8 I01
+dem    = 0 D00, 3 U01, 8 D00, 11 U01
+demo   = 0 D00, 3 UO01, 8 D00, 11 UO01
+demk   = 0 D00, 3 UO01, 8 D00, 12 UO01
+kicks  = 0 D00, 8 U01
+glide  = 6 U01*2, 14 D02
+glideo = 6 UO11*2, 14 DI11
+pluck  = 2 D02, 6 UO01, 10 DI00, 14 U11
+rock   = 2 DI11, 6 UO02, 10 DI11, 14 UO02
+skank  = 2 I01, 6 O01, 10 I01, 14 O01
+roll   = 6 U01, 9 D11, 12 U02
+stabs  = 3 UO01, 6 DI11
+top    = 3 UO01, 6 I11, 14 D01
+growl  = 6 U01, 14 D01*2
+low    = 0 D00, 10 U01
+claps  = 3 I01, 8 UO02, 12 D00
+
+ 1 | 0 D01, 12 U01              | 6 D01
+ 2 | 6 D01                      | 0 U01, 14 D02
+ 3 | 0 U01, 8 D02               | 4 U01, 12 D02
+ 4 | 3 U01, 11 D01              | 0 U02, 8 D01
+ 5 | 3 U01                      | 0 U02, 8 D01, 12 U01*2
+ 6 | half                       | 0 D00, 6 U01, 14 D02
+ 7 | halfo                      | 6 UO11, 14 DI11
+ 8 | half                       | 6 UO02, 14 DI11
+ 9 | halfo                      | 6 UO02, 10 DI11
+10 | pluck                      | 0 U01
+11 | pluck                      | 0 D00
+12 | 2 D02, 6 UO01, 10 DI00     | 0 U01
+13 | 12 U02                     | 0 D00, 4 U01, 8 D11, 12 U02
+14 | sway                       | 0 D00, glide
+15 | sway                       | glide
+16 | sway                       | glideo
+17 | demk                       | 6 U01*2
+18 | demo                       | 0 D00, stabs
+19 | demo                       | stabs
+20 | dem                        | 3 U01, 6 D11
+21 | half                       | roll
+22 | 0 D00, 6 UO02, 10 DI11, 14 UO02 | kicks
+23 | rock                       | kicks
+24 | 2 D11, 6 U02, 10 D11, 14 U02 | kicks
+25 | 2 DI11, 6 UO02, 9 DI11, 12 UO01 | 0 D00, 12 UO01
+26 | 0 D00, growl               | demk
+27 | growl                      | demk
+28 | growl                      | demk
+29 | roll                       | half
+30 | 0 D00, 6 UO02              | 0 D00, 8 UO02, 14 DI11
+31 | 0 DI11, 12 UO01            | 6 UO01
+32 | 0 DI01, 8 UO02, 14 DI11    | 0 DI01, 6 UO02
+33 | 12 UO01                    | 0 DI11, 8 UO01
+34 | 0 D00, 8 UO02, 12 D00      | low
+35 | claps                      | low
+36 | claps                      | low
+37 | 6 U01                      | dem
+38 | 0 D00, 8 U01               | 3 D01
+39 | 0 D01, 4 U02, 8 D11, 12 U01+ | 12 U01+
+40 | 0 DI00, 8 U01              | 0 DI00, 6 O01, 10 I01, 14 O01
+41 | kicks                      | skank
+42 | kicks                      | 2 I02, 6 O02, 10 I02, 14 O02
+43 | 0 D00, 9 UI02              | 2 I01, 6 O01, 9 UI02
+44 | 0 D00, stabs               | demo
+45 | top                        | demo
+46 | top                        | demo
+47 | roll                       | half
+48 | dem                        | 0 D00, 6 UO01
+49 | dem                        | 6 DI00, 14 UO01
+50 | dem                        | 6 DI00, 14 UO01
+51 | demk                       | 6 DI00, 12 UO01
+52 | 0 D00                      | 0 D00
