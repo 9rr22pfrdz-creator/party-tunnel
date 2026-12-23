@@ -34,10 +34,11 @@ const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
 const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
 const LINK_COL = [0.72, 0.56, 1.0];
 // Trial (?cubo=…, docs/TODO.md): the arrow sits on the side where the cut starts. '1' chevron, '2' full triangle, '3' blade;
-// '1a'…'1f' and '2a'…'2f' = the same, lower and lower (height in cube edges). Anything else = the chevron in the middle.
-const TRIAL_TALL = { 1: [0.30, 0.25, 0.20, 0.155, 0.11, 0.07, 0.035], 2: [0.335, 0.28, 0.23, 0.18, 0.135, 0.095, 0.06], 3: [0] };
+// '1a'…'1f' and '2a'…'2f' = the same, lower and lower (height in cube edges); '4a' '4b' '4c' = a straight bar, thicker and thicker.
+// Anything else = the chevron in the middle.
+const TRIAL_TALL = { 1: [0.30, 0.25, 0.20, 0.155, 0.11, 0.07, 0.035], 2: [0.335, 0.28, 0.23, 0.18, 0.135, 0.095, 0.06], 3: [0], 4: [0.165, 0.13, 0.165, 0.20] };
 function trialArrow(code) {
-  const m = /^([123])([a-f]?)$/.exec(code || ''), tall = m && TRIAL_TALL[m[1]][m[2] ? m[2].charCodeAt(0) - 96 : 0];
+  const m = /^([1-4])([a-f]?)$/.exec(code || ''), tall = m && TRIAL_TALL[m[1]][m[2] ? m[2].charCodeAt(0) - 96 : 0];
   return Number.isFinite(tall) ? { kind: +m[1], tall } : { kind: 0, tall: 0 };
 }
 const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
@@ -172,6 +173,12 @@ float entryArrow(vec2 p, float kind, float tall) {
     float side = dot(p - b, normalize(vec2(a.y - b.y, b.x - a.x)));
     float inside = max(side, a.x - p.x);
     return (inside < 0.0 ? inside : min(sdSeg(p, a, b), sdSeg(p, vec2(a.x, 0.0), a))) - 0.035;
+  }
+  if (kind > 3.5) {                                                                        // 4 bar: the face of the cube, shrunk by the same
+    float m = 0.085, r = 0.03;                                                             //   margin all round (so its corners run parallel
+    float face = length(max(abs(p) - 0.32, 0.0)) - (0.18 - m);                             //   to those of the cube), cut straight
+    vec2 q = vec2(face, p.x + 0.5 - m - tall) + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
   }
   float u = clamp((p.x + 0.46) / 0.67, 0.0, 1.0);                                          // 3 blade: the whole side, hollow flanks
   float d = (p.y - 0.44 * pow(1.0 - u, 1.7) - 0.02) * mix(0.6, 1.0, u);
