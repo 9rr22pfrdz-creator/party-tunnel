@@ -82,7 +82,7 @@ export function createUI(root, handlers = {}) {
     },
     onClose: () => closeSettings(),
   });
-  const hud = createHUD({ onPause: () => { call('onPause'); ui.showPause(); } });
+  const hud = createHUD({ onPause: () => call('onPause') });   // the game answers with showPause() if it really pauses
   const gameScreen = h('section', { class: 'screen scr-game' }, [hud.el]);
   const tutorial = createTutorial({ onDone: () => call('onTutorialDone') });
   gameScreen.appendChild(tutorial.el);

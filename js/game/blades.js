@@ -76,6 +76,19 @@ export class BladeTracker {
     return seg;
   }
 
+  /** Put a blade somewhere else without a swipe: no segment, no trail (finger moving before the song goes on). */
+  moveTo(id, x, y, t) {
+    const b = this._blades.get(id);
+    if (b && b.active) b.points = [{ x, y, t }];
+  }
+  /** The song clock (re)starts at t: resting blades begin there, whatever the clock said when they landed. */
+  restamp(t) {
+    for (const [id, b] of this._blades) {
+      if (!b.active) this._blades.delete(id);
+      else { const p = b.points[b.points.length - 1]; b.points = [{ x: p.x, y: p.y, t }]; }
+    }
+  }
+
   /** End a blade (finger lifted). It stays in list() until its trail fades. */
   end(id, t) {
     const b = this._blades.get(id);

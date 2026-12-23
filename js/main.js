@@ -341,7 +341,14 @@ function goTitle() {
   ui.showTitle();
 }
 
+/** Give up a song that is still loading: it must not start by itself later. */
+function cancelStart() {
+  startToken++;
+  if (phase === 'starting') { phase = 'select'; releaseWakeLock(); }
+}
+
 function enterSelect() {
+  cancelStart();
   phase = 'select';
   clearTimers();
   hideCountdown();
@@ -358,7 +365,9 @@ function startPreview(songId) {
   const token = ++previewToken;
   const song = songById(songId);
   if (!song) return;
-  ui.setPreparing(!assets.hasBuffer(songId));
+  const ready = assets.hasBuffer(songId);
+  ui.setPreparing(!ready);
+  if (!ready) audio.stopPreview(0.4);        // never the music of one song with another one selected
   assets.focus(songId, selDiff);             // this song first, its neighbours in the background
   assets.getBuffer(songId).then((buf) => {
     if (token !== previewToken || phase !== 'select') return;
@@ -446,7 +455,6 @@ function beginPlay() {
   frameTimes.length = 0; slowSince = 0;
   audio.play(game.buffer, { leadIn: PLAY.LEAD_IN });
   phase = 'playing';
-  input.clear();
   input.setEnabled(true);
   safe(() => renderer.flash('start'));
 }
@@ -489,6 +497,7 @@ function resumeGame() {
   phase = 'countdown';
   countdownEnd = performance.now() + RESUME_COUNTDOWN_S * 1000;
   showCountdown(RESUME_COUNTDOWN_S);
+  input.arm();                              // thumbs may already wait on the glass when the song goes on
   if (!game.started) return;                // paused during the tutorial: beginPlay() after the countdown
   const g = game;
   audio.resume({ delay: RESUME_COUNTDOWN_S }).then((ok) => {
@@ -496,6 +505,7 @@ function resumeGame() {
     if (!ok) {                              // the context refused to run: ask for another tap
       hideCountdown();
       phase = 'paused';
+      input.setEnabled(false);
       ui.showPause();
     }
   });
@@ -510,7 +520,6 @@ function finishCountdown() {
   hideCountdown();
   if (!game.started) { beginPlay(); return; }
   phase = 'playing';
-  input.clear();
   input.setEnabled(true);
 }
 
@@ -678,17 +687,18 @@ const handlers = {
     selDiff = playableDiff(song, selDiff);
     if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF: old songs count once played
     safe(() => renderer.setTheme(song.theme || null));
+    if (phase === 'starting') cancelStart();
     if (phase === 'select') startPreview(id);
   },
   onSelectDifficulty(id) {
     if (!DIFFICULTY[id]) return;
     selDiff = id;
     if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF
+    if (phase === 'starting') { cancelStart(); startPreview(selSong); }
     if (songById(selSong)) assets.loadMap(selSong, id).catch(() => {});   // reported when it is played
   },
   onShelf(open) {                            // LEGACY-SHELF
     if (!shelf || (phase !== 'select' && phase !== 'starting')) return;
-    startToken++;                            // a song still loading is given up, not started later
     audio.unlock();
     showShelf(open);
     if (!open) storage.setLast(selSong, selDiff);   // left on purpose: the next launch opens the new songs

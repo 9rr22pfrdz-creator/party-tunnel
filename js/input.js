@@ -2,6 +2,7 @@
 //
 //   const input = createInput(stageEl, { toSongTime: (perfMs) => audio.perfToSongTime(perfMs) });
 //   input.setEnabled(true)            // only while a song is being played
+//   input.arm()                       // just before (countdown): fingers put down now count from setEnabled(true)
 //   each frame:  const segs = input.drain();  … session.update(songTime, segs, projector)
 //                const blades = input.blades(songTime);   // for trails (reused array)
 //   input.inject.start/move/end(id, side, x, y, t)       // synthetic blades (autoplay), song seconds
@@ -16,6 +17,7 @@ import { BladeTracker } from './game/blades.js';
 export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
   const tracker = new BladeTracker({ keepSeconds });
   let enabled = false;
+  let armed = false;                 // fingers are followed but draw and cut nothing yet
   let rect = { left: 0, top: 0, width: 1, height: 1 };
   const active = new Map();          // pointerId -> blade id
   let seq = 0;
@@ -42,7 +44,7 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
   function onDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.cancelable) e.preventDefault();
-    if (!enabled) return;
+    if (!enabled && !armed) return;
     eventsSeen++;
     try { stage.setPointerCapture(e.pointerId); } catch (err) { /* not capturable (synthetic) */ }
     const { x, y } = posOf(e);
@@ -63,6 +65,7 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
     if (!id) return;
     if (e.cancelable) e.preventDefault();
     eventsSeen++;
+    if (armed) { const { x, y } = posOf(e); tracker.moveTo(id, x, y, timeOf(e)); return; }
     let list = null;
     if (typeof e.getCoalescedEvents === 'function') {
       try { list = e.getCoalescedEvents(); } catch (err) { list = null; }
@@ -80,7 +83,7 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
     const id = active.get(e.pointerId);
     if (!id) return;
     if (e.cancelable && e.type !== 'lostpointercapture') e.preventDefault();
-    if (e.type === 'pointerup') {
+    if (e.type === 'pointerup' && !armed) {
       const { x, y } = posOf(e);
       tracker.move(id, x, y, timeOf(e));   // the lift position can complete a flick
     }
@@ -117,7 +120,12 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
     setEnabled(on, t) {
       enabled = !!on;
       if (!enabled) this.endAll(t);
+      else if (armed) tracker.restamp(toSongTime ? toSongTime(performance.now()) : performance.now() / 1000);
+      armed = false;
     },
+    /** Countdown: forget the old blades and follow new fingers, so one resting on the glass when
+     *  setEnabled(true) comes can cut with its first move. */
+    arm() { this.clear(); enabled = false; armed = true; },
     get enabled() { return enabled; },
 
     /** New swipe segments since the last call (array owned by the caller). */

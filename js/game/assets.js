@@ -13,6 +13,8 @@
 //   - then, one song at a time, the neighbours (preloadOrder): charts first, then audio;
 //   - audio is decoded only for the focused song and, when canWarm() allows it (song select, idle),
 //     for the songs right next to it. Decoded audio is ~23 MB per minute, hence the budget.
+//     Decodes run one at a time and cannot be stopped: one nobody waits for any more when its turn
+//     comes is skipped (getBuffer rejects with 'superseded'), so the song finally chosen goes next.
 
 import { preloadOrder } from './catalog.js';
 
@@ -110,11 +112,12 @@ export function createAssets({
   }
 
   // ---- decoded audio ------------------------------------------------------------------
-  function decodeQueued(bytes) {
+  function decodeQueued(bytes, stillWanted, onBroken) {
     const job = decodeChain.then(() => {
+      if (!stillWanted()) throw new Error('superseded');
       let t = 0;
       return Promise.race([
-        decode(bytes.slice(0)),                             // the compressed copy is kept
+        decode(bytes.slice(0)).catch((e) => { onBroken(); throw e; }),        // the compressed copy is kept
         new Promise((_, rej) => { t = setTimeout(() => rej(new Error('timeout: decode')), DECODE_TIMEOUT_MS); }),
       ]).finally(() => clearTimeout(t));
     });
@@ -122,20 +125,30 @@ export function createAssets({
     return job;
   }
 
-  function getBuffer(id) {
+  /** warm: a neighbour, decoded ahead of time (given up as soon as canWarm() says no). */
+  function getBuffer(id, { warm = false } = {}) {
     const s = song(id);
     if (!s) return Promise.reject(new Error(`unknown song ${id}`));
     const a = entry(id);
     a.used = ++clock;
     if (a.buffer) return Promise.resolve(a.buffer);
     if (a.decoding) return a.decoding;
-    const p = download(s).then(decodeQueued).then((buf) => {
+    const asked = focusId;
+    const stillWanted = () => keepDecoded(id) || (focusId === asked && (!warm || canWarm()));
+    let broken = false;
+    const p = download(s).then((bytes) => decodeQueued(bytes, stillWanted, () => { broken = true; })).then((buf) => {
       if (a.decoding === p) a.decoding = null;
       a.buffer = buf;
       a.used = ++clock;
       trimDecoded();
       return buf;
-    }, (e) => { if (a.decoding === p) a.decoding = null; throw e; });
+    }, (e) => {
+      if (a.decoding === p) {
+        a.decoding = null;
+        if (broken) { a.bytes = null; a.done = false; a.job = null; a.progress = 0; }   // not audio: download it again next time
+      }
+      throw e;
+    });
     p.catch(noop);
     a.decoding = p;
     return p;
@@ -177,7 +190,7 @@ export function createAssets({
       if (stale() || !canWarm()) return;
       const estimate = (Number(song(id).duration) || 180) * 48000 * 2 * 4;
       if (decodedBytes(true) + estimate > decodedBudget) continue;   // it would be thrown away at once
-      await getBuffer(id).catch(noop);
+      await getBuffer(id, { warm: true }).catch(noop);
     }
   }
 

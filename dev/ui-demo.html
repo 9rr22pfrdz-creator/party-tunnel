@@ -125,7 +125,7 @@
       onSelectDifficulty: (d) => { sel.diff = d; log('diff', d); },
       onShelf: (open) => { showShelf(open); log('shelf', open, sel.songId, sel.diff); showSelect(); },   // LEGACY-SHELF
       onPlay: (s, d) => { log('play', s, d); ui.setPreparing(true); setTimeout(() => go('game'), 1200); },
-      onPause: () => log('pause'),
+      onPause: () => { log('pause'); ui.showPause(); },
       onResume: () => log('resume'),
       onRestart: () => { log('restart'); go('game'); },
       onMenu: () => { log('menu'); go('select'); },

@@ -126,5 +126,27 @@ export function catalogTests({ ok, eq }) {
       const c = w.assets.getBuffer('s0'); await tick(); w.open.get('s0').done(); ok(await c, 'audio retry works');
       msg = ''; await w.assets.getBuffer('zzz').catch((e) => { msg = e.message; }); ok(/unknown song/.test(msg));
     }],
+    ['loading: tapping quickly through the list decodes only the song in progress and the last one', async () => {
+      const order = [];
+      const w = world(6, { fetchBytes: async (url) => new TextEncoder().encode(url).buffer, canWarm: () => false,
+        decode: async (b) => { order.push(new TextDecoder().decode(b).replace('.mp3', '')); await tick(15); return { length: 1000, numberOfChannels: 2 }; } });
+      const all = [];
+      for (const id of ['s0', 's1', 's2', 's3', 's4']) {
+        w.assets.focus(id, 'easy');
+        all.push(w.assets.getBuffer(id).then(() => `${id} ok`, (e) => `${id} ${e.message}`));
+        await tick(1);
+      }
+      eq((await Promise.all(all)).join(), 's0 ok,s1 superseded,s2 superseded,s3 superseded,s4 ok');
+      eq(order.join(), 's0,s4');
+      w.assets.focus('s2', 'easy'); ok(await w.assets.getBuffer('s2'), 'a skipped song decodes when it is chosen again');
+    }],
+    ['loading: a file that is not audio is downloaded again on the next try', async () => {
+      let n = 0;
+      const w = world(1, { fetchBytes: async () => new Uint8Array([++n]).buffer, isPinned: () => false,
+        decode: async (b) => { if (new Uint8Array(b)[0] === 1) throw new Error('not audio'); return { length: 1000, numberOfChannels: 2 }; } });
+      w.assets.focus('s0', 'easy');
+      let msg = ''; await w.assets.getBuffer('s0').catch((e) => { msg = e.message; }); eq(msg, 'not audio');
+      ok(await w.assets.getBuffer('s0'), 'second try'); eq(n, 2, 'downloads');
+    }],
   ];
 }

@@ -101,7 +101,7 @@ export function createHUD({ onPause }) {
       energyFill.style.transform = `scaleX(${e})`;
       const state = e >= 0.5 ? 'e-hi' : e >= 0.25 ? 'e-mid' : 'e-low';
       if (state !== last.eState) {
-        if (last.eState) energy.classList.remove(last.eState);
+        energy.classList.remove('e-hi', 'e-mid', 'e-low');   // all: reset() forgets which one was on
         energy.classList.add(state);
         last.eState = state;
       }

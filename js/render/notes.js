@@ -728,7 +728,7 @@ export function createNotes(scene) {
           0.22 + Math.random() * 0.3);
       }
       // one number per swing: the links of a chain would pile them up on the same spot
-      if (fx && !link && Number.isFinite(e.score)) fx.popup(px, py, Math.round(e.score), COLORS.QUALITY[e.quality] || '#ffffff', pace);
+      if (fx && !link && Number.isFinite(e.score)) fx.popup(px, py, Math.round(e.score), COLORS.QUALITY[e.quality] || '#ffffff', pace, note.lane === 1 || note.lane === 2);
     } else if (e.type === 3) {
       // ---- bad cut: shatter into debris + ✕ -------------------------------
       const nD = quality === 'low' ? 6 : 9;

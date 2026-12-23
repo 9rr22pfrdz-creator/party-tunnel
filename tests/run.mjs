@@ -7,6 +7,7 @@ import { DENSITY, TIGHT_TEMPOS, makeChart, minThumbGap, swingsOf } from './synth
 import { audioClockTests } from './audio-clock.mjs';
 import { storageTests } from './storage.mjs';
 import { catalogTests } from './catalog.mjs';
+import { inputTests } from './input.mjs';
 import { legacyShelfTests } from './legacy-shelf.mjs';   // LEGACY-SHELF
 
 const tests = [];
@@ -570,6 +571,7 @@ test('BladeTracker: direction and speed over the smoothing span', () => {
 for (const [name, fn] of audioClockTests(assert)) test(name, fn);
 for (const [name, fn] of storageTests(assert)) test(name, fn);
 for (const [name, fn] of catalogTests(assert)) test(name, fn);
+for (const [name, fn] of inputTests(assert)) test(name, fn);
 for (const [name, fn] of legacyShelfTests(assert, chartChecks)) test(name, fn);   // LEGACY-SHELF
 
 // ---------------------------------------------------------------------------

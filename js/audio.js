@@ -58,6 +58,7 @@ export class AudioEngine {
     this.state = 'idle';          // 'idle' | 'playing' | 'paused' | 'failing' | 'stopped'
     this._buffer = null;
     this._src = null;
+    this._failSrc = null;         // song still fading out after failEffect()
     this._T0 = 0;                 // context time at which music position 0 is played into the graph
     this._frozen = 0;             // songTime while not playing
     this._floor = -Infinity;      // monotonic guard
@@ -398,6 +399,15 @@ export class AudioEngine {
     try { if (!when) s.disconnect(); } catch (e) { /* ignore */ }
   }
 
+  /** Cut a fail effect short: with the page hidden meanwhile, its tail would play over the next song. */
+  _killFailing() {
+    const s = this._failSrc;
+    this._failSrc = null;
+    if (!s) return;
+    try { s.stop(); } catch (e) { /* already stopped */ }
+    try { s.disconnect(); } catch (e) { /* ignore */ }
+  }
+
   /**
    * Start a song. songTime() = -leadIn (minus latency/offset) right now; the music
    * itself starts leadIn seconds later.
@@ -405,6 +415,7 @@ export class AudioEngine {
   play(buffer, { leadIn = PLAY.LEAD_IN, offset = 0 } = {}) {
     const ctx = this.ensureContext();
     this.stopPreview(0.2);
+    this._killFailing();
     this._resumeToken++;
     this._buffer = buffer;
     const g = this._musicBus.gain;
@@ -454,11 +465,13 @@ export class AudioEngine {
     });
   }
 
-  /** Stop the song (keeps the context alive). */
+  /** Stop the song and let go of its audio (keeps the context alive). */
   stop() {
     if (this.state === 'playing') this._frozen = this.songTime();
     this._resumeToken++;
     this._killSource();
+    this._killFailing();
+    this._buffer = null;
     if (this.state !== 'idle') this.state = 'stopped';
   }
 
@@ -482,7 +495,8 @@ export class AudioEngine {
       g.setValueAtTime(1, now);
       g.linearRampToValueAtTime(0.0001, now + duration);
     } catch (e) { /* ignore */ }
-    if (s) this._killSource(now + duration + 0.05);
+    this._killSource(now + duration + 0.05);
+    this._failSrc = s;
   }
 
   // ---- levels -------------------------------------------------------------------

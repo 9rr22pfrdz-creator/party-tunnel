@@ -165,5 +165,27 @@ export function audioClockTests({ ok, eq, near }) {
       const lv = a.levels();
       ok(lv.bass >= 0 && lv.bass <= 1 && lv.rms >= 0 && lv.rms <= 1, 'levels in range');
     }],
+    ['audio: a retry during the fail effect silences the old song; stop() lets go of its audio', async () => {
+      const AudioEngine = await loadEngine();
+      for (const retry of [(a) => a.play(buffer), (a) => { a.stop(); a.play(buffer); }]) {
+        realT += 100;
+        const a = new AudioEngine();
+        await a.unlock();
+        const ctx = current;
+        a.play(buffer, { leadIn: 0.5 });
+        const old = ctx.sources[ctx.sources.length - 1];
+        old.stop = (when = 0) => { old.stopAt = when; };
+        old.disconnect = () => { old.cut = true; };
+        realT += 3; a.songTime();
+        a.failEffect(1.6);
+        ok(old.stopAt > ctx.currentTime + 1 && !old.cut, 'the effect is heard');
+        ctx._set('suspended'); realT += 60; ctx._set('running');      // phone locked: context time stood still
+        retry(a);
+        ok(old.cut && old.stopAt === 0, 'old song cut at once');
+        ok(ctx.sources[ctx.sources.length - 1] !== old && a.state === 'playing', 'new song scheduled');
+        a.stop();
+        eq(a._buffer, null, 'no decoded song kept'); eq(a._failSrc, null);
+      }
+    }],
   ];
 }
