@@ -687,9 +687,11 @@ const handlers = {
     if (songById(selSong)) assets.loadMap(selSong, id).catch(() => {});   // reported when it is played
   },
   onShelf(open) {                            // LEGACY-SHELF
-    if (phase !== 'select' || !shelf) return;
+    if (!shelf || (phase !== 'select' && phase !== 'starting')) return;
+    startToken++;                            // a song still loading is given up, not started later
     audio.unlock();
     showShelf(open);
+    if (!open) storage.setLast(selSong, selDiff);   // left on purpose: the next launch opens the new songs
     enterSelect();
   },
   onPlay(songId, diffId) {

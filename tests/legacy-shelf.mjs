@@ -30,7 +30,8 @@ export function legacyShelfTests({ ok, eq, near }, chartChecks) {
         eq(sh.main.diffId, main, 'saved next to the old song');
         const back = sh.show(false, { songId: 'track3', diffId: 'easy' });          // whatever was picked in there
         eq(`${back.songId}:${back.diffId}`, `m2:${main}`, 'main selection'); eq(ids(sh.songs), 'm0,m1,m2');
-        eq(sh.show(true, back).songId, 'track3', 'the old list remembers its own song');
+        const again = sh.show(true, back);
+        eq(`${again.songId}:${again.diffId}`, 'track3:easy', 'the old list remembers its own song and difficulty');
         const same = { songId: 'track4', diffId: 'easy' };
         eq(sh.show(true, same), same, 'already open: nothing changes');
       }

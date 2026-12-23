@@ -88,13 +88,18 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
     [h('span', { class: 'icon-btn' }, [svg(ICONS.back)]), 'VECCHIE']);
   onTap(shelfBtn, () => onShelf && onShelf(true));
   onTap(shelfBack, () => onShelf && onShelf(false));
+  // Enter held down must not flip the list back and forth (each press moves the focus to the other button)
+  for (const b of [shelfBtn, shelfBack]) b.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   /** @returns {boolean} true when the other list is now shown */
   function setShelf(s) {
     const open = !!(s && s.open), swapped = open !== shelfOpen;
+    const pressed = [shelfBtn, shelfBack].includes(document.activeElement);
     shelfOpen = open;
     shelfBtn.hidden = !s || open;
     shelfBack.hidden = !open;
     logo.hidden = open;
+    // the button just pressed is now hidden: the keyboard focus goes to the one that undoes it
+    if (swapped && pressed) (open ? shelfBack : shelfBtn).focus({ preventScroll: true });
     return swapped;
   }
 

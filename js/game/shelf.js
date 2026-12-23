@@ -18,7 +18,7 @@ export function knownSongIds(mainSongs, oldSongs, legacyWanted) {
 }
 
 /**
- * The two lists, one shown at a time, each with its own selected song.
+ * The two lists, one shown at a time, each with its own selected song and difficulty.
  * @returns null when there are no old songs (no button).
  */
 export function createShelf(mainSongs, oldSongs, lastSongId = null) {
@@ -34,15 +34,15 @@ export function createShelf(mainSongs, oldSongs, lastSongId = null) {
     /**
      * Show the old songs (true) or the main list (false).
      * @param sel  { songId, diffId } selected in the list being left
-     * @returns    the selection of the list now shown. The old songs start from the difficulty of the
-     *             main list, or the closest they have; the main list gets its own back untouched.
+     * @returns    the selection of the list now shown, as it was left. The first time, the old songs
+     *             take the difficulty of the main list, or the closest they have.
      */
     show(open, sel) {
       if (open === shelf.open) return sel;
       const back = parked;
       parked = { ...sel };
       shelf.open = open;
-      return playable(pickSong(shelf.songs, back.songId), open ? sel.diffId : back.diffId);
+      return playable(pickSong(shelf.songs, back.songId), back.diffId || sel.diffId);
     },
     /**
      * At boot: opens the shelf when an old song is asked for (?song=) or was the last one played, and
