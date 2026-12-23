@@ -18,7 +18,7 @@ How a join is made
   4. a short equal-power crossfade that ends right before that hit.
 A jump may carry two optional keys that overrule this when a measurement says so: "pulse" = the switch
 instant, in 16ths from the bar line (step 3 is skipped); "nudgeMs" = added to the jump length (step 2).
-Nothing is time-stretched, and level and tone are untouched. The file's own tags are kept.
+Nothing is time-stretched, and level and tone are untouched. Dates and ids in the file's tags are dropped, the credit stays.
 """
 from __future__ import annotations
 
@@ -193,8 +193,8 @@ def main() -> None:
             wav.parent.mkdir(parents=True, exist_ok=True)
             sf.write(str(wav), z, sr, subtype="PCM_24")
             OUT.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-i", str(src), "-map", "0:a",
-                            "-map_metadata", "1", "-c:a", "libmp3lame", "-b:a", f"{MP3_KBPS}k",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-map", "0:a",
+                            "-map_metadata", "-1", "-metadata", "comment=made with suno", "-c:a", "libmp3lame", "-b:a", f"{MP3_KBPS}k",
                             "-id3v2_version", "3", str(OUT / f"{sid}.mp3")], check=True)
         print(f"{sid}: {len(y) / sr:.2f} s -> {len(z) / sr:.2f} s", json.dumps(
             {k: (round(v, 4) if isinstance(v, float) else v) for k, v in info.items()}), flush=True)

@@ -24,10 +24,18 @@ Salvataggi continui su `main`; il gioco online (`gh-pages`) si aggiorna solo a c
 - [x] regole delle mappe dalle guide della community (`docs/MAPPING.md`)
 - [x] 24 mappe, 4 difficoltà, livelli 1–10 (`tools/generate_maps.py`)
 - [x] colori sinistra/destra, camera, lista canzoni, sottomenu «Vecchie»
-- [ ] revisione indipendente: musicalità, giocabilità, partita intera nel browser, codice
-- [ ] correzioni dalla revisione, poi tutti i controlli del README
+- [x] revisione indipendente: musicalità, giocabilità, partita intera nel browser, codice
+- [x] correzioni dalla revisione, poi tutti i controlli del README
 - [ ] pubblicazione: `git push origin main:gh-pages`
 - [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
+
+Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
+
+- moombahton: l'ultimo colpo di cassa (120,48 s) non ha una nota; la chiusura è a 119,32 s (`final_hit()`)
+- dubstep: la salita prima dell'ultimo drop (battute 40–43) è più fitta del drop, andrebbe sfoltita
+- Esperto di dubstep, moombahton e phonk2 è più morbido degli altri tre: non aggiungere note senza un suono sotto
+- synthwave e dubstep Esperto: in poche battute manca un colpo forte che Difficile ha
+- schermi piccoli (667×375): in dubstep Esperto 49 frecce restano coperte un po' troppo a lungo
 
 ## Più avanti (non iniziare senza il via del cliente)
 

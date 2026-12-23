@@ -16,10 +16,10 @@
 //   - follow-through grace: a blade that cut a note in the last BAD_GRACE_S seconds cannot
 //     bad-cut (the tail / recovery of a good swing never punishes the next note);
 //   - ENERGY.BAD_CUT is scaled by difficulty.energyPenaltyScale like ENERGY.MISS;
-//   - one swing = one mistake: a chain (up to 5 notes) or a stack is a single gesture, so only its
+//   - one swing = one mistake: a chain (2-3 notes) or a stack is a single gesture, so only its
 //     first miss / bad cut pays in full (energy + one multiplier level). The other notes of the
 //     same swing cost REPEAT_ERROR_COST of the energy and no further level; otherwise skipping one
-//     5-link chain would empty half the energy bar and drop ×8 to ×1.
+//     chain would cost as much as three separate mistakes.
 
 import { COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, DIRS, DIR_KEYS, HIT, SCORING, ENERGY, PLAY, LANES, ROWS, noteZ } from '../config.js';
 
