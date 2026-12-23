@@ -3,13 +3,16 @@
 #   hook    one thumb cannot cut 3, 6 and 10, so it sings the notes that make the tune. Question: 6 up on the high F#, 10 down on D.
 #           Answer: 10 up on the high E, 14 down with the tumble D-C# (one swipe through two cubes). The C# that repeats is flat.
 #           So 6 and 10 fall just before and just after the kick on 8: da DUM da
-#   3       the note that opens the hook enters the drops only when the rest is known: bars 19, 21, 33, 45
-#   drums   0 8, always down and up; 0 4 when the snare comes in (20: kick low outside, snare up inside); all four, once in each
-#           full part (26, 38) and twice in the last drop (44, 46): kick hook kick hook kick, thumb after thumb
-#   no kick the thumbs share the whole hook, 0 3 6 10 (12 13); rolls = a sweep every half bar (14); slow chords (28-30, 40-42)
-#   claps   one hand, the other, the first again, and then BOTH: that is the double on the next bar (23-24, 35-36)
+#   C#      the answer gets it when the rest is known: on 3 in drop 2 and 3 (19 21 33), then on 6 in the full parts and in the last
+#           drop (25 27 37 39 45 47): three notes in a row between the beats, 6 10 14
+#   drums   0 8, always down and up; 0 4 when the snare comes in (20: kick low outside, snare up inside); all four, kick hook kick
+#           hook kick: when the kick comes back (31), once in each full part (26, 38), twice in the last drop (44, 46)
+#   31, 43  the same music: the first time the kick is whole (0 4 8 12), the second time the chord is (6 10 14)
+#   no kick the snares grow, 2, 3, 4 cuts (5-7); the thumbs share the whole hook, 0 3 6 10 (12 13); rolls = a sweep every half bar (14);
+#           slow chords, C# down, E up, F# up (28-30, 40-42)
+#   claps   the last kick, a clap in one hand, a clap in the other, two empty beats, and then BOTH: the double of the next bar (23, 35)
 # Diagonals from bar 10: first there and back on one line, from 19 the loop (flat, up, down) and from bar to bar turned inside out.
-# Parts: kick left in drop 1, right in 16-22, left in 24-34, right to the end, as in the Difficile. The second time (32-42) the
+# Parts: kick left in drop 1, right in 16-23, left in 24-35, right to the end, as in the Difficile. The second time (32-42) the
 # thumbs are swapped and the loop turns the other way. Every one of a drop is a cut down.
 # Doubles only where a part begins: straight from the top (8, 31, 43), closing (16 24), opening (36 40), down and still when the
 # drums stop (28), low at the end (48); up+up for the big clap of 7, the only one.
@@ -18,12 +21,12 @@ half   = 0 D00, 8 U01
 snare  = 0 D00, 4 U11
 full   = 0 D00, 4 U01, 8 D00, 12 U01
 
-# intro: the tune of the pad; the snares, one hand and the other; 7 = twice as fast, a cut per triplet, both thumbs up on the last clap
+# intro: the tune of the pad; the snares, one hand and the other, more in every bar; 7 = a cut per triplet, both thumbs up on the last clap
  2 | 0 D01, 10 U02          | 6 D01
  3 | -                      | 0 U01
  4 | 0 D01, 12 U01          | 4 D01
- 5 | 12 D01                 | 4 U01
- 6 | 12 U01                 | 4 D01
+ 5 | 12 O01                 | 4 O01
+ 6 | 6 U01                  | 4 U01, 12 D11
  7 | 4 D02, 12 U01          | 0 U01, 8 D02, 12 U01
 # drop 1: left = kick, right = hook
  8 | 0 D02, 8 U01           | 0 D02, 6 U02, 10 D01
@@ -43,33 +46,33 @@ full   = 0 D00, 4 U01, 8 D00, 12 U01
 20 | 6 UI02, 10 DO11        | snare
 21 | 3 I01, 10 UO02, 14 DI01*2 | half
 22 | 6 UO02, 10 DI01        | snare
-23 | 8 O01                  | 4 I00, 12 O01
+23 | 4 O01                  | 0 D00, 8 O01
 # its full part: left = kick; in the answers three notes in a row between the beats
 24 | 0 DI02, 4 U11          | 0 DI02, 6 UO02, 10 DI01
 25 | half                   | 6 O11, 10 UI02, 14 DO11*2
 26 | full                   | 6 U02, 10 D11
 27 | half                   | 6 I01, 10 UO02
-# the drums stop: chords, up on the high ones; 30 climbs, then silence
+# the drums stop: chords, up on the high ones (E on 10 of 29); 30 climbs, then silence
 28 | 0 D01, 10 UI02         | 0 D01, 6 UO02
-29 | 6 DO01                 | 0 DI01
-30 | 3 UI01                 | 0 O01, 6 UI02
-# drop 3: the kick is back (left), the chord answers on the right; then the hook
-31 | 0 D02, 8 U01           | 0 D02, 6 U02, 10 D01
+29 | 6 DO01                 | 0 DI01, 10 UO02
+30 | 3 UI01                 | 0 I01, 6 UO02
+# drop 3: the kick is back (left) on all four beats, the chord answers on the right; then the hook
+31 | 0 D02, 4 U01, 8 D00, 12 U01 | 0 D02, 6 U02, 10 D01
 32 | snare                  | 6 UO02, 10 DI01
 33 | half                   | 3 O11, 10 UI02, 14 DO11*2
 34 | snare                  | 6 UI02, 10 DO11
-35 | 4 O00, 12 I01          | 8 I01
+35 | 0 D00, 8 I01           | 4 I01
 36 | 0 DO02, 6 UI02, 10 DO11 | 0 DO02, 4 U01
 37 | 6 I01, 10 UO02, 14 DI01*2 | half
 38 | 6 U02, 10 D11          | full
 39 | 6 O01, 10 UI02         | half
 40 | 0 DO01, 6 UI02         | 0 DO01, 10 UI02
-41 | 0 DO01                 | 6 DO01
-42 | 0 I01, 6 UO02          | 3 UI01
-# last drop: right = kick; all four beats every second bar; the last bar lifts one thumb, then the other
+41 | 0 DO01, 10 UI02        | 6 DO01
+42 | 0 O01, 6 UI02          | 3 UI01
+# last drop: right = kick; the chord whole, then all four beats every second bar; the last bar lifts one thumb, then the other
 43 | 0 D02, 6 U02, 10 DO01, 14 I00 | 0 D02, 8 U01
 44 | 6 UO02, 10 DI01        | full
-45 | 3 O11, 10 UI02, 14 DO11*2 | half
+45 | 6 O11, 10 UI02, 14 DO11*2 | half
 46 | 6 U02, 10 D11          | full
 47 | 6 O11, 10 UI02         | half
 48 | 0 D00                  | 0 D00

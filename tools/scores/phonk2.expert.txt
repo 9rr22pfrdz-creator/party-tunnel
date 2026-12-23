@@ -5,42 +5,50 @@
 # beat, then the beat. drum thumb - other thumb - drum thumb. In this song it runs over the bar line: the tumble D-C# that
 # closes the answer of the hook (14 15), then the kick on the one.
 #   5 6     alone on the snares: 2 3 4, with silence before it
-#   8-11    drop 1: the tumble is still one swipe through two cubes, as on Difficile
+#   8-11    drop 1: all four kicks, the hook between them: 3 4, 6 8, 10 12. The tumble is still one swipe through two cubes
 #   17-21   drop 2: the tumble opens up into the run, 14 drums, 15 hook, BOOM; once every two bars
 #   24-27   the ghost notes come in: also 2 3 4, in every bar; in 25 both runs. 27 closes with both thumbs on the snare
 #   31 43   the kick is back and the drums do it on every beat: ta-ka-BOOM goes from hand to hand, 2 3 4 | 6 7 8 | 10 11 12
 #   33 37 45, 36-39: the same again, thumbs swapped (31-44 is a copy of the audio)
-# The hook keeps its loop. The question stays open (12, then one empty beat: there the player breathes); only the second one of
-# a phrase is closed by the D on 14, flat because it repeats (10 18 26 38 44). tell1 run1 top = the answers that follow it.
-# The drums: 0 8 12 (drop 1), all four beats (16), a double cube on the snare of 12 (20), + the runs. In front of a run the
-# drum thumb makes a small circle instead of up and down (wind on 8 12 14, round on 0 2 4): that puts it on top again, so
-# every run lands DOWN on the one.
-#   14      the roll: a sweep per beat as on Difficile, then a flick before each sweep: it doubles its speed
-#   23 35   the clap bar: claps in 8ths from hand to hand, then three with both hands, out-in-out (35 in-out-in)
-#   28-30, 40-42: slow chords, the first of each bar with both hands
+# The hook keeps its loop. What changes is how the question ends:
+#   open       3 6 10, a kick on 12, one empty beat: there the player breathes (8 16 24 36 44)
+#   both       the two thumbs together on the clap of 12, then the empty beat (10 18, and 22 34 before the clap bar)
+#   closed     by the D on 14, flat because it repeats: it pushes on into the answer (20 32 where the snare comes in, 26 38 46)
+# The drums: all four beats; a double cube on the snare of 12 when it comes in and in the full part (20 24 26, 32 36 38); the
+# kick of 8 steps inwards in the answers of drop 1 and in the last two bars; + the runs. In front of a run the drum thumb makes
+# a small circle instead of up and down (wind on 8 12 14, round on 0 2 4): that puts it on top again, so every run over the
+# bar line lands DOWN on the one.
+#   14      the roll: a sweep per beat as on Difficile, then a flick on the way down before each sweep: it doubles its speed
+#   15      the chords come down, the hands with them, to the bottom; then the big cut from the top
+#   23      the clap bar: claps in 8ths, one by one, both hands on the last. 35 the same, but both hands on the last three
+#   28-30, 40-42: slow chords 0 3 6 10, then + 12; the first of each bar with both hands. 28 40 leave the end of the bar empty
 #   45 47   kick and hook together on the one, one down one up. 47 stops on 12: one empty beat, then the last hit, down and low
 # No thumb ever cuts the same way twice in a row.
 
-# the hook (x = the other way round; w = the wider loop of drop 2; + = closed by the D on 14; 1 = after a closed question)
+# the hook (x = the other way round; w = the wider loop of drop 2; 2 = both thumbs on 12; + = closed by the D on 14)
 ask    = 3 O01, 6 UI02, 10 DO11
-ask+   = 3 O01, 6 UI02, 10 DO11, 14 I01
+ask2   = 3 O01, 6 UI02, 10 D01, 12 U01
 askw   = 3 O11, 6 UI02, 10 DO11
+askw2  = 3 O11, 6 UI02, 10 D01, 12 UI01
 askw+  = 3 O11, 6 UI02, 10 DO11, 14 I01
+askx   = 3 I01, 6 UO02, 10 DI01
+askx2  = 3 I01, 6 UO02, 10 D01, 12 UO01
+askx+  = 3 I01, 6 UO02, 10 DI01, 14 O01
+# the answers (2 + = after a question of that kind)
 tell   = 3 U11, 6 D01, 10 UO02, 14 DI01*2
-tell1  = 3 UO11, 6 D01, 10 UO02, 14 DI01*2
+tell2  = 3 DO11, 6 I01, 10 UO02, 14 DI01*2
 run    = 3 U11, 6 D01, 10 UO02, 15 DI01
-run1   = 3 UO11, 6 D01, 10 UO02, 15 DI01
+run2   = 3 DO11, 6 I01, 10 UO02, 15 DI01
+run+   = 3 UO11, 6 D01, 10 UO02, 15 DI01
 runtop = 3 U11, 6 D01, 10 UO12, 15 DI01
 top    = 3 UO11, 6 D01, 10 UO02, 12 D02
-askx   = 3 I01, 6 UO02, 10 DI01
-askx+  = 3 I01, 6 UO02, 10 DI01, 14 O01
 runx   = 3 U11, 6 D01, 10 UI02, 15 DO11
+runx+  = 3 UI01, 6 D01, 10 UI02, 15 DO11
 topx   = 3 UI01, 6 D01, 10 UI02, 12 D02
-# the drums (s = slanted, + = double cube on the snare)
-three  = 0 D00, 8 U01, 12 D00
-threeu = 0 U01, 8 D00, 12 U01
+# the drums (s = slanted, w = wide: the kick of 8 steps inwards, + = double cube on the snare)
 four   = 0 D00, 4 U01, 8 D00, 12 U01
 fours  = 0 D00, 4 UO01, 8 DI00, 12 UO01
+fourw  = 0 D00, 4 U01, 8 D10, 12 U01
 four+  = 0 D00, 4 U01, 8 D00, 12 U01+
 wind   = 0 D00, 4 UO01, 8 DI00, 12 O01, 14 UI01
 round  = 0 DI01, 2 O01, 4 UI01, 8 D00, 12 U01+
@@ -52,54 +60,54 @@ both   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
  3 | 3 D00, 8 U01                    | 0 U00, 6 DI00, 12 O01
 # snares, no kick: right = snare on 4 and 12, left = the strokes between and the roll; the first ta-ka-BOOM on 2 3 4
  4 | 0 D01, 6 U01, 10 D01, 14 U00*3  | 4 UI01, 12 D01
- 5 | 3 D01, 6 U01, 14 D01            | 2 U01, 4 D01, 12 U01
- 6 | 3 U01, 6 D01, 14 U00*3          | 2 D01, 4 U01, 12 D01
+ 5 | 3 D01, 6 U01, 10 D01, 14 U01    | 2 U01, 4 D01, 12 U01
+ 6 | 3 D01, 6 U01, 10 D01, 14 U00*3  | 2 D01, 4 U01, 12 D01
  7 | 4 D02*3, 12 U01                 | 0 U00*3, 8 D02*3, 12 U11
 # drop 1: left = kick, right = hook
- 8 | 0 DI02, 8 U01, 12 D00           | 0 DI02, ask
- 9 | threeu                          | tell
-10 | three                           | ask+
-11 | threeu                          | tell1
+ 8 | 0 DI02, 4 UO01, 8 DI00, 12 UO01 | 0 DI02, ask
+ 9 | fourw                           | tell
+10 | four                            | ask2
+11 | fourw                           | tell2
 # the kick stops: the thumbs share the whole hook, one note each; then the roll and the chords coming down
 12 | 0 D00, 6 UO02, 10 DI01          | 3 O11, 8 DI01, 12 UO01
 13 | 0 O11, 6 I01, 10 UO02, 14 DI01*2 | 3 DI01, 8 UO02, 12 DI01
-14 | 4 U00*3, 10 D00, 12 U00*3       | 0 U00*3, 6 D00, 8 U00*3, 14 D00
-15 | 4 DO02, 8 I01, 12 UO11          | 0 U00*3, 6 DI02, 10 UO01
+14 | 4 U00*3, 10 D01, 12 U00*3       | 0 U00*3, 6 D01, 8 U00*3, 14 D01
+15 | 4 DO02, 8 I01, 12 UO10          | 0 U00*3, 6 DI02, 10 UO00
 # drop 2: right = drums, left = hook
 16 | 0 DI02, askw                    | 0 DI02, 4 UO01, 8 DI00, 12 UO01
 17 | run                             | wind
-18 | askw+                           | four
-19 | run1                            | wind
-20 | askw                            | four+
-21 | run                             | wind
-22 | 3 O11, 6 UI02, 10 D01, 12 UI01  | 0 D00, 4 U01, 8 D00, 12 UI01
+18 | askw2                           | 0 D00, 4 U01, 8 D00, 12 UI01
+19 | run2                            | wind
+20 | askw+                           | four+
+21 | run+                            | wind
+22 | askw2                           | 0 D00, 4 U01, 8 D00, 12 UI01
 # the clap bar: the left thumb takes the drums
-23 | 0 DO01, 4 I01, 8 O01, 10 I01, 12 O01 | 2 O01, 6 I01, 8 O01, 10 I01, 12 O01
+23 | 0 DO01, 4 I01, 8 O01, 10 I01, 12 O01 | 2 O01, 6 I01, 12 O01
 24 | 0 DI02, 2 O01, 4 UI01, 8 D00, 12 U01+ | 0 DI02, askw
 25 | both                            | runtop
 26 | round                           | askw+
 27 | both                            | top
 # the drums stop: slow chords, flat on C#, up on E and F#
-28 | 0 D01, 6 UO02, 12 DI01          | 0 U01, 10 DI01
+28 | 0 D01, 3 UO02, 10 DI01          | 0 U01, 6 DI01
 29 | 0 O01, 3 I01, 10 UO12           | 0 O01, 6 I01, 12 UO02
 30 | 0 DI01, 3 O11, 10 UI02          | 0 DI01, 6 O11, 12 UI02
 # drop 3: the kick is back, ta-ka-BOOM on every beat, right-left-right, left-right-left ...; then left = drums, right = hook
 31 | 0 D02, 3 U01, 6 D01, 8 U00, 11 D01, 14 U01 | 0 D02, 2 U01, 4 D00, 7 U01, 10 D01, 12 UO01
-32 | four+                           | askx
-33 | wind                            | runx
-34 | 0 D00, 4 U01, 8 D00, 12 UO01    | 3 I01, 6 UO02, 10 D01, 12 UO01
+32 | four+                           | askx+
+33 | wind                            | runx+
+34 | 0 D00, 4 U01, 8 D00, 12 UO01    | askx2
 35 | 2 I01, 6 O01, 8 I01, 10 O01, 12 I01 | 0 DI01, 4 O01, 8 I01, 10 O01, 12 I01
 36 | 0 DO02, askx                    | 0 DO02, 2 I01, 4 UO01, 8 D00, 12 U01+
 37 | runx                            | both
 38 | askx+                           | roundx
 39 | topx                            | both
-40 | 0 U01, 10 DO11                  | 0 D01, 6 UI02, 12 DO01
+40 | 0 U01, 6 DO11                   | 0 D01, 3 UI02, 10 DO01
 41 | 0 I01, 6 O11, 12 UI02           | 0 I01, 3 O11, 10 UI02
 42 | 0 DO01, 6 I01, 12 UO02          | 0 DO01, 3 I01, 10 UO12
 # last drop: right = drums, left = hook
 43 | 0 D02, 2 U01, 4 D00, 7 U01, 10 D01, 12 UO01 | 0 D02, 3 U01, 6 D01, 8 U00, 11 D01, 14 U01
-44 | askx+                           | four
-45 | 0 UI01, 3 DO11, 6 I01, 10 UO02, 15 DI01 | wind
-46 | askw                            | fours
-47 | 0 U11, 3 DI01, 6 O11, 10 UI02   | four
+44 | askx                            | fours
+45 | 0 U11, 3 DI01, 6 O11, 10 UI02, 15 DO11 | wind
+46 | askx+                           | fourw
+47 | 0 UI01, 3 DO11, 6 I01, 10 UO02  | fourw
 48 | 0 D00                           | 0 D00

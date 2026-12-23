@@ -29,15 +29,15 @@ Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin 
 - [x] pubblicazione su `gh-pages` (23 dicembre 2026)
 - [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
 
-## In corso: rifare le mappe come partitura, una canzone alla volta (dal 23 dicembre 2026)
+## Fatto: tutte le mappe rifatte come partitura (23 dicembre 2026, versione 1.1.9)
 
 La prova su **Midnight Cowbell (phonk1) Difficile** è piaciuta: «molto meglio, è più piacevole da suonare la canzone», «forse anche un
 pochettino più semplice». Metodo e regole: `docs/MAPPING.md` §3.8–3.10. Il cliente ha chiesto di fare tutte le altre.
 
 Le doppie che facevano ripetere lo stesso verso a un pollice sono state corrette (§3.9, regola del cliente).
 
-Il cliente ha mandato le tracce separate di tutte e sei le canzoni e ha chiesto **tutte e quattro le difficoltà di tutte le canzoni**.
-In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quella pubblicata solo se la tabella dice «fatta».
+Il cliente ha mandato le tracce separate di tutte e sei le canzoni e ha chiesto **tutte e quattro le difficoltà di tutte le canzoni**:
+sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Difficile di phonk1 è stato giocato dal cliente.
 
 | canzone | Difficile | Esperto | Medio | Facile |
 |---|---|---|---|---|
@@ -46,16 +46,20 @@ In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quell
 | moombahton | fatta | fatta | fatta | fatta |
 | nudisco | fatta | fatta | fatta | fatta |
 | dubstep | fatta | fatta | fatta | fatta |
-| phonk2 | fatta, da pubblicare | in corso | in corso | in corso |
+| phonk2 | fatta | fatta | fatta | fatta |
 
 - [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
 
-Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
+Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 
-- dubstep: la salita prima dell'ultimo drop (battute 40–43) è più fitta del drop, andrebbe sfoltita
-- Esperto di dubstep, moombahton e phonk2 è più morbido degli altri tre: non aggiungere note senza un suono sotto
-- synthwave e dubstep Esperto: in poche battute manca un colpo forte che Difficile ha
-- schermi piccoli (667×375): in dubstep Esperto 49 frecce restano coperte un po' troppo a lungo
+- synthwave Difficile (3,17 tagli/s) e phonk2 Difficile (3,24): i più pieni; in phonk2 togliere per primo il 12 del pollice destro in 16 e 18
+- moombahton: il ritornello lungo può stancare, soprattutto in Difficile
+- phonk2 Esperto, battuta 35: tre doppie in ottavi, la terza si legge male. Versione più facile:
+  `2 I01, 6 O01, 12 I01 | 0 DI01, 4 O01, 8 I01, 10 O01, 12 I01`
+- phonk2 Esperto, battute 31 e 43: 11 colpi subito dopo la pausa; se è troppo, togliere 3 e 7 (da provare)
+- synthwave Medio, battute 28–31: il rullante non si taglia; se l'ultimo drop parte leggero, aggiungere il 12
+- dubstep Esperto: la doppia sull'inizio della 52 e la cassa subito dopo il rullante in 23 e 35
+- telefono in verticale: negli Esperto di phonk2 (18) e dubstep (12) alcune frecce si scoprono tardi
 
 ## Più avanti (non iniziare senza il via del cliente)
 

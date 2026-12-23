@@ -1,22 +1,23 @@
 # Drift Phonk 2, Facile: the Medio with things taken away, only 8ths, at least a beat between two hits.
 # The kick is straight, the hook lives between the kicks. With a beat between the hits both do not fit in one bar, so they take
 # turns, and the player feels first the one, then the other:
-#   hook bar   0 6 10       DUM . . da . da     the kick on the one, then the two notes of the hook between the beats, left right left;
-#                                               the first of the two is up on top where the hook asks (its high F#)
-#   beat bar   0 8, 0 8 12  DUM . . . DUM . clap     straight on the beat, the clap inside
+#   hook bar   0 6 10       DUM . . da . da     the kick on the one, then the two notes of the hook between the beats, left right left.
+#                           Question: 6 on top (the high F#), 10 lower. Answer (tell): 6 lower (C#), 10 on top (the high E)
+#   beat bar   0 8 12, 0 4 8     straight on the beat: kick and clap; from bar 20, when the real snare comes in, kick snare kick
 #   both thumbs on the four beats, 0 4 8 12: only at the peaks (26, 38) and twice in the last drop (44, 46). One hand is the kick,
 #              down and up, the other claps, out and in
 # Drop 1: hook, beat, hook, beat. Drop 2: hook twice, and between them the tumble that ends the answer (17: one swipe through two
-# cubes); from 20 the snare on 4. Drop 3 (32-34): the snare again, and the tumble falls on it. Every cut on the one of a drop goes
-# down; only after a tumble (18, 34) the one is left out.
-# Cuts go up and down. Sideways: the bars where the claps are alone (5 6, 23, 35), the claps of the peaks and the slow chords, flat
-# until the high one (29-30, 41-42); also the snare of 32 and the low note of 45. After 23 and 35, one hand and then the other,
-# BOTH thumbs open the next part.
+# cubes), then beat and hook in turn (19-22). Drop 3 opens with the beat, because there the kick comes back (31), then hook and beat.
+# Every cut on the one of a drop goes down; it is left out only after the tumble (18) and in the clap bars (23 35).
+# Cuts go up and down. Sideways: the bars where the claps are alone (5 6, 23, 35), some claps of the drops (19, 31, the peaks), the
+# low note of 45 and the slow chords: flat in the middle on C#, flat on top on E, up on F# (29-30, 41-42). A few slanted ones: where
+# the kick stops (12), at the top of a part, on the hook. After 23 and 35, one hand and then the other, BOTH thumbs open the next part.
 # Parts: kick left in drop 1, right in 16-22, left in 24-34, right to the end, as in the Medio.
-# Doubles only where a part begins, and at the end. Four hits are not in the Medio: the clap on 12 in 9, 11 and 21, the 6 of 45 (a
-# note of the hook, it is in the Difficile). Without them one thumb would wait too long, and the high F# would not come up on top.
+# Doubles only where a part begins, and at the end. Five hits are not in the Medio: the clap on 12 in 9, 11 and 19, the snare on 4
+# in 21 and 33 (this one is in the Difficile). They are strong, and without them one thumb would wait too long.
 
 hook   = 0 D00, 10 U01
+tell   = 0 D00, 10 U02
 beat   = 0 D00, 8 U01
 
 # intro: the pad; the snares, left and right in turn, sideways; the triplets of 7 lift both thumbs, then silence
@@ -31,46 +32,46 @@ beat   = 0 D00, 8 U01
  9 | beat                   | 12 D11
 10 | hook                   | 6 U02
 11 | beat                   | 12 D11
-# the kick stops: the hook goes on from hand to hand; the roll falls, twice; the chords lift both thumbs
-12 | hook                   | 6 U02
+# the kick stops: the kick thumb leaves its place, the hook goes on, slanted; the roll falls, twice; the chords lift both thumbs
+12 | 0 DI01, 10 UO01        | 6 UO02
 13 | -                      | 0 D01, 10 U02
 14 | 0 D02*2                | 8 D02*2
 15 | 0 U01                  | 8 U01
-# drop 2: right = kick
+# drop 2: right = kick (the left thumb takes the one of 19, after the tumble has turned the parts)
 16 | 0 D02, 6 U02           | 0 D02, 10 U01
-17 | 14 D01*2               | hook
-18 | 6 U02                  | 10 D01
-19 | 0 D01                  | 8 U01
-20 | 4 U11                  | hook
-21 | 12 D11                 | beat
-22 | 4 U11                  | hook
+17 | 14 D01*2               | tell
+18 | 6 U02                  | 10 D11
+19 | 0 D01, 12 O11          | 8 U01
+20 | 6 UI02                 | hook
+21 | 4 D11                  | beat
+22 | 6 U02                  | hook
 23 | 4 O01                  | 8 O01
 # its full part: left = kick
 24 | 0 DI02, 10 U01         | 0 DI02, 6 U02
-25 | hook                   | 6 D11
+25 | tell                   | 6 D11
 26 | beat                   | 4 O11, 12 I01
-27 | hook                   | 6 UO02
-# the drums stop: the chords
+27 | tell                   | 6 UO01
+# the drums stop: the chords, C# E F#
 28 | 0 D01                  | 0 D01
-29 | 0 I01                  | 6 I01
-30 | 6 U02                  | 0 O01
-# drop 3: the kick is back
-31 | 0 D02, 10 U01          | 0 D02, 6 U02
-32 | hook                   | 4 O11
-33 | hook                   | 14 D01*2
-34 | 4 D11                  | 10 U02
-35 | 4 I01                  | 8 I01
+29 | 0 I01                  | 10 O02
+30 | 0 O01                  | 6 UI02
+# drop 3: the kick is back: the beat first, then the hook
+31 | 0 D02, 8 U01           | 0 D02, 12 O11
+32 | hook                   | 6 UI02
+33 | beat                   | 4 D11
+34 | hook                   | 6 U02
+35 | 8 I01                  | 4 I01
 36 | 0 DO02, 6 U02          | 0 DO02, 10 U01
-37 | 6 D11                  | hook
+37 | 6 D11                  | tell
 38 | 4 I01, 12 O11          | beat
-39 | 6 UI02                 | hook
+39 | 6 UI01                 | tell
 40 | 0 DO01                 | 0 DO01
-41 | 6 I01                  | 0 I01
-42 | 0 O01                  | 6 U02
+41 | 10 I02                 | 0 I01
+42 | 6 UO02                 | 0 O01
 # last drop: right = kick, all four beats every second bar
 43 | 0 D02, 6 U02           | 0 D02, 10 U01
 44 | 4 O11, 12 I01          | beat
-45 | 6 O11                  | hook
+45 | 6 O11                  | tell
 46 | 4 I01, 12 O11          | beat
-47 | 6 UI02                 | hook
+47 | 6 UI01                 | tell
 48 | 0 D00                  | 0 D00
