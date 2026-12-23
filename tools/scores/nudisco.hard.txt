@@ -1,0 +1,96 @@
+# nu-disco, Difficile. Read from the ten separate tracks and checked on the sound (attacks, pitches, bars that come back).
+#   drums    four kicks on the floor (0 4 8 12), clap on 4 and 12, hats on 2 6 10 14. Never a fill: the only change is bar 35,
+#            where the kick doubles its speed (0 2 4 6 8 10 12), then three empty 16ths, then the last drop.
+#   chords   keyboard + synth + guitar play short stabs, a question and an answer of one bar each. This is what one hums.
+#            question (even bars):  3 (G)  7 (Bm, higher)  10 (Em, wide); from bar 16 on also two high notes, la-si, on 14-15
+#            answer (odd bars):     0 (A)  3 (A)  6 (Bm/D, higher)  9-10 (Bm, down low, with the slap of the bass)  13 (A)  15 (up again)
+#            the fourth bar of a phrase (11, 19, 27) has no stab on 15: it closes on 13. In the intro and in the last drop
+#            the answer starts closer together, 0 3 5 7: there the two thumbs run 3 5 7 9 (37, 39, 41).
+#   bass     2 5 6 7 13 15 | 2 3 5 6 9 10 13 15, in the holes of the chords
+#   sections 0-7 the loop behind a filter, clap in front (6-7 it closes) · 8-13, 16-21, 24-29 drops · 14-15, 22-23 breaks: no
+#            kick, one held chord, claps · 30-31 held chord that swells after every kick · 32-34 all together on 3 6 9 14,
+#            louder and louder · 35 the build · 36-41 last drop · 42-43 held chord · 44-45 the loop goes away behind the filter
+# Three layers of the same groove: in the intro one thumb claps (4, 12); in the drops the kick joins (0 4 12 | 0 8 13);
+# in the last drop all four kicks, and in the answer the slaps of the bass (0 5 9 13).
+# The beat thumb: up and down in place (drop 1), then in a circle, down on the outer lane and up on the inner one (drops 2
+# and 4), then a small arc (drop 3). The chord thumb goes where the chord goes: 7 and 6 up on top, 10 down.
+# The thumbs swap parts at every drop, and once more half way through the last one (bar 40).
+# Hands that clap: at the breaks both thumbs close on the clap (14, 15, 22, 23, 43); after it, one empty beat, the drop opens.
+
+# --- the beat thumb: question (even bars), answer (odd bars)
+pumpQ  = 0 D00, 4 U01, 12 D00
+pumpA  = 0 U01, 8 D00, 13 U01
+wheelQ = 0 D01, 4 U11, 12 D01
+wheelA = 0 U11, 8 D01, 13 U11
+swayQ  = 0 DI00, 4 UO01, 12 DI00
+swayA  = 0 UO01, 8 DI00, 13 UO01
+kicks4 = 0 D01, 4 U11, 8 D01, 12 U11
+slap4  = 0 D01, 5 U11, 9 D01, 13 U11
+# --- the chord thumb: ask (even bars), tell (odd bars), close (fourth bar of a phrase). d = in diagonal arcs;
+# ask+ ends with the two high notes, and then tell+ and close start on 3, because the thumb has just played them
+ask    = 3 D01, 7 U02, 10 D11
+tell   = 0 U01, 3 D11, 6 U02, 10 D00, 15 U01
+ask+   = 3 D11, 7 U02, 10 D01, 14 U01*2
+tell+  = 3 D11, 6 U02, 10 D00, 15 U11
+close  = 3 D11, 6 U02, 10 D00, 13 U01
+dask   = 3 DI02, 7 UO11, 10 DI01
+dask+  = 3 DI02, 7 UO11, 10 DI01, 14 UO11*2
+dtell+ = 3 DI01, 6 UO02, 10 DI00, 15 UO01
+dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
+
+# intro: left claps, right finds the chords of the drop
+ 1 | 4 D01, 12 U01           | 8 D01
+ 2 | 12 D01                  | 0 U01, 6 D01, 14 U02
+ 3 | 4 U01, 12 D01           | ask
+ 4 | 4 U11, 12 D01           | 6 U01, 10 D11, 14 U02
+ 5 | 4 U11, 12 D01           | ask, 15 U01
+# the filter closes: one long sweep on each clap, then the hands clap together
+ 6 | 4 U00*3                 | 12 D02*3
+ 7 | 4 DO01, 12 I01          | 8 UO01, 12 I01
+# drop 1: left = drums, right = chords
+ 8 | 0 DO01, 3 U11, 12 D00   | 0 DO01, 7 U02, 10 D11
+ 9 | pumpA                   | tell
+10 | pumpQ                   | dask
+11 | pumpA                   | 0 UO11, dclose
+12 | pumpQ                   | ask
+13 | 0 U01, 8 D00, 13 UO01   | 0 U01, 3 D11, 6 U02, 10 D00, 15 UO01
+# break: clap, then the plucks one hand at a time
+14 | 4 I01, 10 UO01          | 4 I01, 14 UO01
+15 | 12 I01                  | 6 DI01, 9 UO02, 12 I01
+# drop 2: right = drums, left = chords, now with the two high notes
+16 | 0 DO01, 7 U02, 10 DI01, 14 UO11*2 | 0 DO01, 3 U11, 12 D01
+17 | dtell+                  | wheelA
+18 | ask+                    | wheelQ
+19 | close                   | wheelA
+20 | dask                    | wheelQ
+21 | 0 UO01, 3 DI02, 6 UO11, 10 DI01, 15 UO02 | 0 U11, 8 D01, 13 UO01
+22 | 4 I01, 14 UO01          | 4 I01, 10 UO01
+23 | 6 DI01, 9 UO11, 12 I01  | 12 I01
+# drop 3: left = drums again; 28-29 (third time of the same music) fuller, both thumbs on the stab of 29:3
+24 | 0 DO01, 3 U11, 12 DI00  | 0 DO01, 7 U02, 10 D01, 14 U01*2
+25 | swayA                   | tell+
+26 | swayQ                   | dask+
+27 | swayA                   | dclose
+28 | 0 DI00, 4 UO01, 8 DI00, 12 UO01 | ask+
+29 | 0 DI00, 3 UO01, 8 DI00, 13 UO11 | tell+
+# held chord that swells after every kick: a long sweep for each kick, one hand after the other
+30 | 0 D02*3, 8 U00*3        | 4 D02*3, 12 U00*3
+31 | 0 D02*3, 9 U02          | 4 D02*2, 12 U01
+# verse: the two thumbs roll round the stabs 3 6 9 14 like two pedals, in place, then across, then from the top
+32 | 0 D01, 6 U01            | 3 D01, 9 U01, 14 D01
+33 | 0 DI01, 6 UO11          | 3 UO11, 9 DI01, 14 UO11
+34 | 0 DI02, 6 UO11          | 3 DI02, 9 UO11, 14 DI02
+# build: the kick runs, the hands climb after it
+35 | 0 D00, 4 U10, 8 D11, 12 U01+ | 2 U00, 6 D01, 10 U01
+# last drop: all four kicks, a double at the start of every question
+36 | 0 D02+, 3 U11, 8 D01, 12 U11 | 0 D02+, 7 U02, 10 DI01, 14 UO11*2
+37 | slap4                   | 3 DI01, 7 UO02, 10 DI01
+38 | kicks4                  | 0 UO11, dask+
+39 | slap4                   | 3 DI02, 7 UO01
+40 | 0 D01, 7 U02, 10 DI01, 14 UO11*2 | 0 D01, 3 U11, 8 D01, 12 U11
+41 | 3 D11, 7 U02, 10 D01, 15 UO01 | slap4
+# held chord, then the last clap
+42 | 4 D02, 13 UO01          | 0 D02, 9 UO01
+43 | 4 I01, 12 UO01          | 4 I01, 10 UO01
+# the question of the drop once more, and both thumbs close it
+44 | 0 D01, 3 U11, 10 D01+   | 0 D01, 7 U02, 10 D01+

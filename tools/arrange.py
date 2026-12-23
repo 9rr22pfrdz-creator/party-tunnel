@@ -5,19 +5,22 @@
     python3 tools/arrange.py phonk1.hard --dry      only checks
     python3 tools/arrange.py phonk1.hard --show     also prints the chart bar by bar under the instruments it plays
                                                     (needs analysis/parts/<song>.json, made by tools/stems.py)
+    python3 tools/arrange.py phonk1 --dry --set     all the levels of a song that have a score, and how they rise
+    python3 tools/arrange.py phonk1.hard --out FILE only writes the map there, to try it: node tests/playable.mjs FILE
 
 Rules and method: docs/MAPPING.md §3.8-3.10. A score (tools/scores/<song>.<level>.txt) has two kinds of lines; `#` starts a comment.
 
     riff = 3 U01, 6 D11, 10 U02, 14 D00             a named figure
     12 | kick2 | riff                               bar 12: left thumb | right thumb (figures or strokes; - = rests)
 
-A stroke is: 16th of the bar (0-15), arrow, lane, row, extra.
+Bars count from 0, as in tools/stems.py. A stroke is: 16th of the bar (0-15), arrow, lane, row, extra.
     arrow  U D, I = inward, O = outward (to the edge of the screen), UI UO DI DO. The same text works for both
            thumbs: for the right one it is mirrored.
     lane   0 = outer, 1 = inner        row   0 = low, 1 = middle, 2 = high
     extra  *2 *3 = chain of that many links, + = stack of two cubes
 Two strokes on the same 16th are a double. generate_maps.py leaves the levels that have a score to this tool.
 """
+import argparse
 import json
 import os
 import re
@@ -104,8 +107,18 @@ def chart(song, level, text):
     }
 
 
-SHOWN = ('kick', 'clap', 'hat', 'bass', 'melody')
+SHOWN = ('kick', 'clap', 'drums-mid', 'hat', 'bass', 'melody', 'lead')
 SIGN = dict(U='↑', D='↓', L='←', R='→', UL='↖', UR='↗', DL='↙', DR='↘', ANY='•')
+
+
+def below(m):
+    """Hits per bar of the level below, if it has a score: {bar: hits}."""
+    i = V.DIFFS.index(m['difficulty'])
+    path = score_path(m['song'], V.DIFFS[i - 1]) if i else ''
+    if not os.path.exists(path):
+        return '', {}
+    with open(path, encoding='utf-8') as f:
+        return V.DIFFS[i - 1], {b: len({s[0] for x in 'LR' for s in thumbs[x]}) for b, thumbs in parse(f.read()).items()}
 
 
 def show(m):
@@ -132,8 +145,12 @@ def show(m):
                 t = tally.setdefault((round(c['t0'], 1), c['kind'], x), {}).setdefault(k, [0, 0])
                 t[0] += hit in '56789'
                 t[1] += 1
+    last, (lower, few) = {'L': '-', 'R': '-'}, below(m)
     for b in range(min(p for p, _ in grid) // 16, max(p for p, _ in grid) // 16 + 1):
-        print('bar %d  %.1f s' % (b, P[16 * b]))
+        n = {x: [p for p in range(16 * b, 16 * b + 16) if (p, x) in grid] for x in 'LR'}
+        print('bar %d  %.1f s   %d hits%s, strokes: left %d, right %d   (last cut before this bar: left %s right %s)' % (
+            b, P[16 * b], len(set(n['L'] + n['R'])), ' (%s %d)' % (lower, few.get(b, 0)) if lower else '', len(n['L']), len(n['R']), last['L'], last['R']))
+        last = {x: grid[n[x][-1], x][0] if n[x] else last[x] for x in 'LR'}
         print('   %-10s %s' % ('step', ''.join('%-2d' % i for i in range(16))))
         for x, name in (('L', 'LEFT'), ('R', 'RIGHT')):
             print('   %-10s %s' % (name, ''.join(grid.get((16 * b + i, x), '· ') for i in range(16))))
@@ -157,24 +174,45 @@ def update_catalog(m, res):
         f.write(json.dumps(cat, indent=2, ensure_ascii=False) + '\n')
 
 
-def main(argv):
-    names = [x for x in argv if not x.startswith('-')] or sorted(f[:-4] for f in os.listdir(SCORES) if f.endswith('.txt'))
-    bad = 0
+def main():
+    ap = argparse.ArgumentParser(description='Charts written as a score (tools/scores): checks them, writes the maps.')
+    ap.add_argument('names', nargs='+', help='<song>.<level>, or <song> for all its levels that have a score, or "all"')
+    ap.add_argument('--dry', action='store_true', help='only checks, writes nothing')
+    ap.add_argument('--show', action='store_true', help='prints the chart bar by bar under the instruments')
+    ap.add_argument('--set', action='store_true', help='also checks how the levels of the song rise')
+    ap.add_argument('--out', metavar='FILE', help='writes the map only there (one chart)')
+    o = ap.parse_args()
+    have = [f[:-4] for f in os.listdir(SCORES) if f.endswith('.txt')]
+    have.sort(key=lambda n: (n.split('.')[0], V.DIFFS.index(n.split('.')[1])))
+    names = [n for x in o.names for n in ([x] if '.' in x else [h for h in have if x == 'all' or h.startswith(x + '.')])]
+    if not names or (o.out and len(names) > 1):
+        raise SystemExit('no score with that name' if not names else '--out takes one chart')
+    bad, sets = 0, {}
     for name in names:
         song, level = name.split('.')
         with open(score_path(song, level), encoding='utf-8') as f:
             m = chart(song, level, f.read())
         res = V.validate(m, V.load_analysis(song))
-        if '--show' in argv:
+        sets.setdefault(song, {})[level] = (m, res)
+        if o.show:
             show(m)
         V.report(name, res)
         bad += bool(res['errors'])
-        if '--dry' not in argv and not res['errors']:
+        if o.out:
+            with open(o.out, 'w', encoding='utf-8') as f:
+                json.dump(m, f)
+        elif not o.dry and not res['errors']:
             import generate_maps as G
             print('written', os.path.relpath(G.write_map(m), ROOT))
             update_catalog(m, res)
+    for song, d in sets.items() if o.set else ():
+        if len(d) > 1:
+            res = V.validate_set({k: v[0] for k, v in d.items()}, V.load_analysis(song), {k: v[1] for k, v in d.items()})
+            print('%s, the levels together: %s' % (song, json.dumps(res['stats'])))
+            V.print_issues(res)
+            bad += bool(res['errors'])
     return 1 if bad else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

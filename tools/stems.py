@@ -5,7 +5,7 @@
     python3 tools/stems.py phonk1              prints the saved file again (no tracks needed)
     python3 tools/stems.py phonk1 --bars 12-15
 
-DIR holds the tracks as Suno gives them ("Get Stems": 0_Drums.mp3, 1_Bass.mp3 ... any prefix). They are NOT in
+DIR holds the tracks as Suno gives them ("Get Stems": 0_Drums.mp3, 1_Bass.mp3 ... any prefix that ends in a digit and _, or in -). They are NOT in
 the repository and must not be added. The tracks belong to the song as downloaded; the game plays an edited copy
 (tools/song_edits.json), so they are laid on assets/audio/<song>.mp3: same start, same jump.
 
@@ -13,6 +13,9 @@ What comes out, for every bar of the game's song, one character per 16th (. = no
     kick, clap, hat     from the drums track (30-120 Hz, 1.2-5 kHz, 8-16 kHz)
     bass                from the bass track
     one row per other track, and melody = all of them together, with the pitch of each stroke
+    lead                the note that was NOT there a 16th before, with its pitch. When an arpeggio or a repeated note fills
+                        every 16th, `melody` is full and this row still shows the tune (synthwave). When the tune is
+                        struck note by note (phonk1), `melody` is the better row
 The names of the tracks are not reliable (phonk1: part of the cowbell is inside "Drums"): look at `drums-mid`, the
 middle of the drums track, and trust your eyes when it strikes together with the melody.
 """
@@ -119,6 +122,26 @@ def pitches(y, P, v):
     return out
 
 
+def new_notes(y, P, lo=48, hi=84):
+    """The note that comes in on each 16th: how much the one that grows most (with its octaves and its fifth) grows
+    from just before the 16th to just after it, 0-1, and which one it is (MIDI). A note struck again hardly grows."""
+    import librosa
+    sr, hop = SR // 2, 128
+    C = np.abs(librosa.cqt(librosa.resample(y.astype(np.float32), orig_sr=SR, target_sr=sr), sr=sr, hop_length=hop,
+                           fmin=librosa.midi_to_hz(lo), n_bins=2 * (hi + 24 - lo), bins_per_octave=24))[::2]
+    L = np.log1p(30 * C / (np.percentile(C.max(0), 99) + 1e-9))
+    mean = lambda a, b: L[:, int(max(0, a) * sr / hop):int(max(0, b) * sr / hop) + 1].mean(1)
+    v, who = np.zeros(len(P)), []
+    for i, t in enumerate(P):
+        if t + .12 < len(y) / SR:
+            d = np.maximum(0, mean(t + .035, t + .12) - mean(t - .075, t - .015))
+            s = sum(w * d[k:k + hi - lo] for k, w in ((0, 1), (12, .7), (19, .4), (24, .4)))
+            v[i] = s.max()
+        who.append(lo + int(np.argmax(s)) if v[i] else None)
+    v = np.clip(v / (np.percentile(v, 97) or 1), 0, 1)
+    return v, [m if x >= .3 else None for m, x in zip(who, v)]
+
+
 def bars_of(song):
     a = json.loads((ROOT / 'analysis' / (song + '.json')).read_text())
     P = np.array(a['grid']['pulses'])
@@ -130,9 +153,9 @@ def read(song, folder):
     game = load(ROOT / 'assets' / 'audio' / (song + '.mp3'))
     raw = {}
     for f in sorted(Path(folder).iterdir()):
-        m = re.search(r'(?:^|[-_ ])([A-Za-z ]+?)\.(mp3|wav|flac|m4a)$', f.name)
+        m = re.search(r'(?:^|\d[_ ]|[-(] ?)([A-Za-z_ ]+)\)?\.(mp3|wav|flac|m4a)$', f.name)     # 0_Lead_Vocals.mp3 -> lead vocals
         if m:
-            raw[m[1].strip().lower()] = load(f)
+            raw[m[1].replace('_', ' ').strip().lower()] = load(f)
     if 'drums' not in raw or len(raw) < 2:
         raise SystemExit('%s: no "Drums" track among %s' % (folder, sorted(raw)))
     n = max(map(len, raw.values()))
@@ -156,9 +179,10 @@ def read(song, folder):
         rows['bass'] = strikes(rises(T['bass'], 30, 250), P)
     mel = sum(T[k] for k in tuned) if tuned else np.zeros(len(game))
     rows['melody'] = strikes(rises(mel, 250, 6000), P)
+    rows['lead'], lead = new_notes(mel, P)
     for k in tuned:
         rows[k] = strikes(rises(T[k], 250, 6000), P) * min(1, 3 * loud[k] / max(loud[q] for q in tuned))
-    notes = {'melody': pitches(mel, P, rows['melody'])}
+    notes = {'melody': pitches(mel, P, rows['melody']), 'lead': lead}
     if 'bass' in T:
         notes['bass'] = pitches(T['bass'], P, rows['bass'])
     nb = -(-len(P) // 16)
@@ -176,10 +200,11 @@ def read(song, folder):
 def show(data, first, last):
     P = bars_of(data['song'])
     keys = list(data['parts'])
-    print('bar    s  ' + ' '.join('%-16s' % k for k in keys) + ' melody notes')
+    tune = 'lead' if 'lead' in data['pitch'] else 'melody'
+    print('bar    s  ' + ' '.join('%-16s' % k for k in keys) + ' %s notes' % tune)
     for b in range(first, min(last + 1, len(data['parts'][keys[0]]))):
         print('%3d %5.1f ' % (b, P[min(16 * b, len(P) - 1)]) + ' '.join(data['parts'][k][b] for k in keys)
-              + ' ' + ' '.join('%s:%s' % x for x in data['pitch']['melody'][b].items()))
+              + ' ' + ' '.join('%s:%s' % x for x in data['pitch'][tune][b].items()))
 
 
 def main():

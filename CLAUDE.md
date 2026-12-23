@@ -6,7 +6,7 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 ## Da leggere prima di toccare qualcosa
 
 - `docs/TODO.md` — a che punto siamo, cosa aspetta il parere del cliente, cosa NON iniziare senza il suo via.
-- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo, §3.9 flusso e doppie, §3.10 confini**.
+- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**.
 - `SPEC.md` — formato dei file e del gioco. `README.md` — comandi.
 
 ## Le mappe in breve
@@ -25,6 +25,8 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 python3 tools/stems.py phonk1 CARTELLA_TRACCE      # legge le tracce separate → analysis/parts/phonk1.json
 python3 tools/stems.py phonk1 --bars 12-15         # rivede la lettura, senza le tracce
 python3 tools/arrange.py phonk1.hard --dry --show  # la mappa sotto gli strumenti, battuta per battuta, e i controlli
+python3 tools/arrange.py phonk1 --dry --set        # tutti i livelli della canzone e come crescono
+python3 tools/arrange.py phonk1.hard --out FILE    # mappa di prova altrove, poi: node tests/playable.mjs FILE
 python3 tools/arrange.py phonk1.hard               # scrive maps/phonk1.hard.json e aggiorna songs.json
 ```
 

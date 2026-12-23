@@ -167,15 +167,15 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/phonk1.easy.json",
-          "noteCount": 119,
-          "level": 1
+          "noteCount": 134,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/phonk1.normal.json",
-          "noteCount": 178,
-          "level": 3
+          "noteCount": 194,
+          "level": 4
         },
         {
           "id": "hard",
@@ -188,7 +188,7 @@
           "id": "expert",
           "label": "Esperto",
           "map": "maps/phonk1.expert.json",
-          "noteCount": 387,
+          "noteCount": 400,
           "level": 9
         }
       ]

@@ -36,11 +36,17 @@ pochettino più semplice». Metodo e regole: `docs/MAPPING.md` §3.8–3.10. Il 
 
 Le doppie che facevano ripetere lo stesso verso a un pollice sono state corrette (§3.9, regola del cliente).
 
-| canzone | tracce separate lette | Difficile | Esperto | Medio | Facile |
-|---|---|---|---|---|---|
-| phonk1 · Midnight Cowbell | sì | fatta, piace | in corso | in corso | in corso |
-| synthwave | sì (23/12) | in corso | – | – | – |
-| nudisco, phonk2, dubstep, moombahton | le manda il cliente | – | – | – | – |
+Il cliente ha mandato le tracce separate di tutte e sei le canzoni e ha chiesto **tutte e quattro le difficoltà di tutte le canzoni**.
+In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quella pubblicata solo se la tabella dice «fatta».
+
+| canzone | Difficile | Esperto | Medio | Facile |
+|---|---|---|---|---|
+| phonk1 · Midnight Cowbell | fatta, piace | fatta | fatta | fatta |
+| synthwave | in revisione | – | – | – |
+| moombahton | in revisione | – | – | – |
+| nudisco | in revisione | – | – | – |
+| dubstep | in revisione | – | – | – |
+| phonk2 | in corso | – | – | – |
 
 - [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
 

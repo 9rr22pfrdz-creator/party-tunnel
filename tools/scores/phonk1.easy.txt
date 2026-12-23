@@ -1,0 +1,68 @@
+# Midnight Cowbell, Facile: the Medio with things taken away (every hit exists there), only 8ths, at least a beat between hits.
+#   layer 1 (12-15, 28-31)  0 6 10, the Medio without its do: one thumb DUM (down) and RE# (up, on top), the other re
+#   layer 2 (16-19, 32-35)  the cowbell alone, 6 10 14: re (up) and do (down) by one thumb, always the same; RE# by the other,
+#                           up, then out and back in. 19, 35: the drums stop, one sweep upwards, silence, the impact
+#   peak    (20-23, 36-39)  the drums: 0 8 12, then a cut on every kick, left right left right; every second bar 0 6 10 again
+#   last drop (44-47)       the peak once more, with the end of the Medio: both thumbs up, then both down
+# Verse: one thumb on the kick, the other on re. Doubles only where a part begins, and at the end.
+# Arrows up and down; sideways only where the thumb has a long time to turn: cowbell alone, RE# in 17-18 and 33-34, breakdown.
+# Second drop: thumbs swapped.
+
+kick   = 0 D00, 6 U11
+beat   = 0 D00, 10 U02
+kick28 = 0 D00, 8 U01
+re_do  = 6 U01, 14 D00
+
+# the pad
+ 2 | 0 D01                 | 6 D01
+ 3 | 0 U01                 | 6 U01
+# the cowbell alone: one note each
+ 4 | 0 D01, 12 U02         | 6 D01
+ 5 | 12 D02                | 6 O01
+ 6 | 12 U02                | 6 I01
+ 7 | -                     | 6 U01
+# verse
+ 8 | 0 D00                 | 6 D11
+ 9 | 0 U01                 | 6 U11
+10 | 0 D00                 | 6 D11
+11 | 0 U01                 | 8 U01
+# drop 1: left = kick
+12 | beat                  | 0 D00, 6 U11
+13 | beat                  | 6 D11
+14 | beat                  | 6 U11
+15 | kick                  | -
+16 | beat                  | 0 D00, re_do
+17 | 10 O02                | re_do
+18 | 10 I02                | re_do
+19 | -                     | 8 U01*2
+20 | kick28                | 0 D00, 12 U01
+21 | beat                  | 6 D11
+22 | kick28                | 4 U01, 12 D01
+23 | beat                  | 6 U11
+# the drums stop
+24 | 0 DO01                | 0 DO01, 10 I01
+25 | 6 I01                 | -
+26 | 0 O01                 | 0 O01, 10 I01
+27 | 4 U01                 | 8 U01*2
+# drop 2: right = kick
+28 | 0 D00, 6 U11          | beat
+29 | 6 D11                 | beat
+30 | 6 U11                 | beat
+31 | -                     | kick
+32 | 0 D00, re_do          | beat
+33 | re_do                 | 10 O02
+34 | re_do                 | 10 I02
+35 | 8 U01*2               | -
+36 | 0 D00, 12 U01         | kick28
+37 | 6 D11                 | beat
+38 | 4 U01, 12 D01         | kick28
+39 | 6 U11                 | beat
+40 | 0 DO01, 10 I01        | 0 DO01
+41 | -                     | 6 I01
+42 | 0 O01, 10 I01         | 0 O01
+43 | 8 U01*2               | 4 U01
+# last drop: the parts go back home
+44 | kick28                | 0 D00, 12 U01
+45 | beat                  | 6 D11
+46 | kick28                | 4 U01, 12 D01
+47 | 0 D00, 6 U01, 14 D01  | 6 U01, 14 D01
