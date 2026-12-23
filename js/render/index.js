@@ -38,7 +38,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220);
   const env = createEnvironment(scene);
-  const notes = createNotes(scene, (settings && settings.mark) || '');
+  const notes = createNotes(scene);
   const fx = fxCanvas ? createFx2D(fxCanvas) : null;
   notes.setFx(fx);
 

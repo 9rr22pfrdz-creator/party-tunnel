@@ -229,7 +229,7 @@ ui.getHUDInsets()                        // { top, bottom } px the HUD occupies 
   rings/frames that rush toward the player in sync with the beat, kaleidoscopic/vortex portal at the
   far end (dim), lasers and color bursts on drops, levels-driven pulses. Bloom on bright things only.
 - Notes: cubes with slightly rounded edges, dark glossy body with saturated glowing edges/faces in
-  the hand color; white arrow (chevron) on the face toward the camera; dot notes show a white circle.
+  the hand color; white arrow on the face toward the camera (a low, wide chevron along the side where the cut starts, never a full triangle: too close to Beat Saber); dot notes show a white circle.
   Color shift base → hot with `colorShiftMix(timeUntilHit)`, glow intensity ramps with it. At the
   perfect moment a quick bright rim flash. Notes must be readable (arrow direction recognizable)
   ≥ 0.8 s before the hit on Facile and ≥ 0.6 s on Difficile on an 844×390 screen — a non-physical

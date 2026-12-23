@@ -7,7 +7,8 @@ import { THUMB_SVG } from './icons.js';
 const AUTO_MS = 4200;
 const MIN_SHOW_MS = 450;     // ignore touches right after it appears (finger still lifting)
 
-const CHEVRON = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 14l11 12 11-12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// The arrow of the notes (js/render/notes.js): low and wide, along the side where the cut starts. Units: 1/100 of the cube.
+const CHEVRON = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 14L50 29.5L86 14" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function cubeFace() {
   return h('div', { class: 'tut-face', html: CHEVRON });

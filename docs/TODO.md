@@ -16,23 +16,11 @@ Per toglierlo:
 
 I record salvati di quelle canzoni si cancellano da soli all'avvio successivo.
 
-## In attesa del cliente: dove sta la freccia sul cubo (versioni 1.2.0–1.2.2)
+## Freccia sul cubo: scelta (versione 1.2.3)
 
-Il cliente vuole la freccia dal lato da cui comincia il taglio, perché si legge meglio, senza copiare Beat Saber (là è un triangolo
-pieno, piatto e largo, staccato dal bordo). Tre prove si vedono aggiungendo all'indirizzo del gioco `?cubo=1` (la nostra freccia
-spostata sul bordo), `?cubo=2` (triangolo pieno), `?cubo=3` (la «lama»: tutto il lato d'ingresso bianco che si stringe in una punta;
-consigliata). Senza niente resta la freccia di prima, al centro.
-
-Poi ha chiesto la 1 e la 2 con la punta sempre più bassa, «a gradini fino a farlo arrivare quasi piatto»: `?cubo=1a` … `1f` e `2a` … `2f`.
-Misure: la 1 si legge uguale a ogni altezza, ma da `1d` in poi la punta quasi non si vede; la 2 abbassandosi perde bianco e si legge
-meno, e `2c`–`2d` hanno quasi le proporzioni del triangolo di Beat Saber (0,74 × 0,21 del lato). Consigliata allora: `1c`.
-
-Poi, ancora indeciso, ha chiesto «solo una linea bianca, abbastanza spessotta», dritta, con «un cuscinetto» tra lei e il bordo e gli
-angoli che seguono la curva del cubo «come lo schermo di un iPad»: `?cubo=4a` `4b` `4c`, dalla più sottile alla più spessa. Consigliata: `4b`.
-Se sceglie la linea, il tutorial deve dirlo a parole («Taglia partendo dal lato bianco»): senza punta un giocatore nuovo può leggerla al contrario.
-
-Quando ha scelto: tenere solo quella in `js/render/notes.js` (`entryArrow`, `trialArrow`), togliere `mark` da `js/main.js` e `js/render/index.js`,
-rifare la stessa forma nel tutorial (`js/ui/tutorial.js`) e togliere questa voce.
+Il cliente ha provato le forme proposte e ha scelto la **1C**: la nostra freccia, bassa e larga, sul lato da cui comincia il taglio.
+«Non mi fa impazzire»: le più belle per lui erano le due col triangolo pieno e basso (2C, 2D), scartate perché troppo simili a Beat
+Saber. Se torna sull'argomento, le forme provate (freccia, triangolo, lama, linea) sono nella 1.2.2 (commit `13a5edc`).
 
 Tolte nella 1.2.0, su sua richiesta: catene e cubi impilati, in tutte le mappe, anche nelle «Vecchie». Idea da proporre solo se sente
 la mancanza di qualcosa: la nota lunga (si taglia e si tiene il pollice sulla scia finché suona la melodia).

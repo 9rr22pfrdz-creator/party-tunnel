@@ -8,7 +8,6 @@
 //                            diff = easy | normal | hard | expert
 //   ?map=dev/test-map.json   use this chart for whatever song is started
 //   ?nopreview=1             no music on the select screen
-//   ?cubo=1|1a…1f|2|2a…2f|3|4a…4c  trial arrows on the entry side of the cube (docs/TODO.md)
 // window.__pt = { state(), screen, startSong(songId, diffId), session, renderer, audio, ... }
 
 import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, LEGACY_CATALOG, VERSION } from './config.js';   // LEGACY-SHELF: LEGACY_CATALOG
@@ -30,7 +29,6 @@ const FLAGS = {
   diff: Q.get('diff'),
   map: Q.get('map'),
   noPreview: Q.get('nopreview') === '1',
-  mark: Q.get('cubo') || '',
 };
 
 const RESUME_COUNTDOWN_S = 1.5;      // 3-2-1 after "Riprendi"
@@ -768,7 +766,7 @@ async function boot() {
   try {
     const mod = await withTimeout(import('./render/index.js'), 20000, 'render');
     ui.showLoading(0.25);
-    renderer = mod.createRenderer({ glCanvas: gl, fxCanvas: fx, settings: { ...settings, mark: FLAGS.mark } });
+    renderer = mod.createRenderer({ glCanvas: gl, fxCanvas: fx, settings });
   } catch (e) {
     showFatal('Grafica non supportata su questo dispositivo', String(e && e.message || e));
     return;

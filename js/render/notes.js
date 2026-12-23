@@ -33,15 +33,7 @@ const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
 // Double link: a thin line between two notes of different hands due together.
 const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
 const LINK_COL = [0.72, 0.56, 1.0];
-// Trial (?cubo=…, docs/TODO.md): the arrow sits on the side where the cut starts. '1' chevron, '2' full triangle, '3' blade;
-// '1a'…'1f' and '2a'…'2f' = the same, lower and lower (height in cube edges); '4a' '4b' '4c' = a straight bar, thicker and thicker.
-// Anything else = the chevron in the middle.
-const TRIAL_TALL = { 1: [0.30, 0.25, 0.20, 0.155, 0.11, 0.07, 0.035], 2: [0.335, 0.28, 0.23, 0.18, 0.135, 0.095, 0.06], 3: [0], 4: [0.165, 0.13, 0.165, 0.20] };
-function trialArrow(code) {
-  const m = /^([1-4])([a-f]?)$/.exec(code || ''), tall = m && TRIAL_TALL[m[1]][m[2] ? m[2].charCodeAt(0) - 96 : 0];
-  return Number.isFinite(tall) ? { kind: +m[1], tall } : { kind: 0, tall: 0 };
-}
-const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
+const ARROW_SIZE = 1, ARROW_SIZE_LINK = 0.9, DOT_SIZE = 0.76;   // in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
 const BODY_VERT = /* glsl */`
@@ -132,7 +124,6 @@ attribute float aRoll;    // cube roll
 attribute vec3 aColor;
 attribute vec4 aClip;
 uniform float uHalf;
-uniform float uMark;
 varying vec2 vUv;
 varying float vKind;
 varying float vAlpha;
@@ -140,7 +131,7 @@ varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
 void main() {
-  vec2 s = position.xy * (uMark > 0.5 ? 1.45 : 1.0);       // an arrow on the side reaches the corners of a rolled cube
+  vec2 s = position.xy * 1.45;                             // the arrow reaches the corners of a rolled cube
   float c = cos(aRoll), sn = sin(aRoll);
   vec3 local = vec3(vec2(c * s.x + sn * s.y, c * s.y - sn * s.x) * uHalf * 2.0, uHalf + 0.004);
   c = cos(aArrow.x); sn = sin(aArrow.x);
@@ -157,33 +148,12 @@ varying float vAlpha;
 varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
-uniform float uMark, uTall;
 float sdSeg(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a, ba = b - a;
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
   return length(pa - ba * h);
 }
 float roundFace(vec2 p) { return length(max(abs(p) - 0.29, 0.0)) - 0.17; }     // < 0 inside the round corners of the cube
-// Arrows on the entry side (x = -0.5), pointing +x, in cube edges.
-float entryArrow(vec2 p, float kind, float tall) {
-  p.y = abs(p.y);
-  if (kind < 1.5) return sdSeg(p, vec2(-0.36 + tall, 0.0), vec2(-0.36, 0.36)) - 0.08;      // 1 the chevron, moved and wider
-  if (kind < 2.5) {                                                                        // 2 full triangle, round corners
-    vec2 a = vec2(-0.365, 0.33), b = vec2(-0.365 + tall, 0.0);
-    float side = dot(p - b, normalize(vec2(a.y - b.y, b.x - a.x)));
-    float inside = max(side, a.x - p.x);
-    return (inside < 0.0 ? inside : min(sdSeg(p, a, b), sdSeg(p, vec2(a.x, 0.0), a))) - 0.035;
-  }
-  if (kind > 3.5) {                                                                        // 4 bar: the face of the cube, shrunk by the same
-    float m = 0.085, r = 0.03;                                                             //   margin all round (so its corners run parallel
-    float face = length(max(abs(p) - 0.32, 0.0)) - (0.18 - m);                             //   to those of the cube), cut straight
-    vec2 q = vec2(face, p.x + 0.5 - m - tall) + r;
-    return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
-  }
-  float u = clamp((p.x + 0.46) / 0.67, 0.0, 1.0);                                          // 3 blade: the whole side, hollow flanks
-  float d = (p.y - 0.44 * pow(1.0 - u, 1.7) - 0.02) * mix(0.6, 1.0, u);
-  return max(d, max(roundFace(p), p.x - 0.2));
-}
 void main() {
   if (vClip.w > 0.5 && dot(vLocal, vClip.xyz) < 0.0) discard;
   vec2 p = vUv;
@@ -191,16 +161,13 @@ void main() {
   if (vKind > 0.5) {
     d = length(p) - 0.2;                                   // dot note
   } else {
-    // Bold chevron pointing +x (the cut direction).
-    vec2 apex = vec2(0.2, 0.0);
-    d = min(sdSeg(p, apex, vec2(-0.09, 0.33)), sdSeg(p, apex, vec2(-0.09, -0.33))) - 0.085;
+    // Low, wide chevron along the side where the cut starts (x = -0.5), pointing +x (the cut direction).
+    d = sdSeg(vec2(p.x, abs(p.y)), vec2(-0.205, 0.0), vec2(-0.36, 0.36)) - 0.08;
   }
-  if (uMark > 0.5 && vKind < 0.5) d = entryArrow(p * 0.86, uMark, uTall);
   float aa = max(fwidth(d) * 0.8, 0.004);
   float fill = 1.0 - smoothstep(-aa, aa, d);
-  float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * step(max(abs(vUv.x), abs(vUv.y)), 0.62);
+  float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * (1.0 - smoothstep(0.0, 0.03, roundFace(p)));   // no glow past the cube
   vec4 o = vec4(vec3(1.0) * fill + vColor * halo * 0.9, max(fill, halo * 0.8)) * vAlpha;
-  if (uMark > 0.5) o *= max(fill, 1.0 - smoothstep(0.0, 0.03, roundFace(p * 0.86)));     // no glow past the cube
   if (o.a < 0.003) discard;
   gl_FragColor = o;
   #include <tonemapping_fragment>
@@ -266,8 +233,7 @@ function arrowSize(dir, link) {
   return !DIRS[dir] ? DOT_SIZE : link ? ARROW_SIZE_LINK : ARROW_SIZE;
 }
 
-export function createNotes(scene, trialCode = '') {
-  const trial = trialArrow(trialCode);
+export function createNotes(scene) {
   // ---- bodies -----------------------------------------------------------
   const bodyGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 3, 0.09);
   const bColor = dynAttr(bodyGeo, 'aColor', 3, MAX_BODIES);
@@ -312,7 +278,7 @@ export function createNotes(scene, trialCode = '') {
   const aClip = dynAttr(arrowGeo, 'aClip', 4, MAX_BODIES);
   const arrowMat = new THREE.ShaderMaterial({
     vertexShader: ARROW_VERT, fragmentShader: ARROW_FRAG,
-    uniforms: { uHalf: { value: HALF }, uMark: { value: trial.kind }, uTall: { value: trial.tall } },
+    uniforms: { uHalf: { value: HALF } },
     transparent: true, depthWrite: false,
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
