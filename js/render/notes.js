@@ -33,7 +33,13 @@ const WAIT_BODY = 0.5, WAIT_ARROW = 0.78, WAIT_FROM = 1.0, READY_AT = 0.45;
 // Double link: a thin line between two notes of different hands due together.
 const LINK_FROM = 1.0, LINK_TO = 0.15, SAME_TIME = 0.012;
 const LINK_COL = [0.72, 0.56, 1.0];
-// Trial (?cubo=1|2|3, docs/TODO.md): the arrow sits on the side where the cut starts. 0 = chevron in the middle.
+// Trial (?cubo=…, docs/TODO.md): the arrow sits on the side where the cut starts. '1' chevron, '2' full triangle, '3' blade;
+// '1a'…'1f' and '2a'…'2f' = the same, lower and lower (height in cube edges). Anything else = the chevron in the middle.
+const TRIAL_TALL = { 1: [0.30, 0.25, 0.20, 0.155, 0.11, 0.07, 0.035], 2: [0.335, 0.28, 0.23, 0.18, 0.135, 0.095, 0.06], 3: [0] };
+function trialArrow(code) {
+  const m = /^([123])([a-f]?)$/.exec(code || ''), tall = m && TRIAL_TALL[m[1]][m[2] ? m[2].charCodeAt(0) - 96 : 0];
+  return Number.isFinite(tall) ? { kind: +m[1], tall } : { kind: 0, tall: 0 };
+}
 const ARROW_SIZE = 0.86, ARROW_SIZE_LINK = 0.78, DOT_SIZE = 0.76;   // in cube edges
 const DECOR_DIRS = ['U', 'DR', 'L', 'UR', 'D', 'UL', 'R', 'DL'];
 
@@ -150,7 +156,7 @@ varying float vAlpha;
 varying vec3 vColor;
 varying vec3 vLocal;
 varying vec4 vClip;
-uniform float uMark;
+uniform float uMark, uTall;
 float sdSeg(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a, ba = b - a;
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
@@ -158,11 +164,11 @@ float sdSeg(vec2 p, vec2 a, vec2 b) {
 }
 float roundFace(vec2 p) { return length(max(abs(p) - 0.29, 0.0)) - 0.17; }     // < 0 inside the round corners of the cube
 // Arrows on the entry side (x = -0.5), pointing +x, in cube edges.
-float entryArrow(vec2 p, float kind) {
+float entryArrow(vec2 p, float kind, float tall) {
   p.y = abs(p.y);
-  if (kind < 1.5) return sdSeg(p, vec2(-0.06, 0.0), vec2(-0.36, 0.36)) - 0.08;             // 1 the chevron, moved and wider
+  if (kind < 1.5) return sdSeg(p, vec2(-0.36 + tall, 0.0), vec2(-0.36, 0.36)) - 0.08;      // 1 the chevron, moved and wider
   if (kind < 2.5) {                                                                        // 2 full triangle, round corners
-    vec2 a = vec2(-0.365, 0.33), b = vec2(-0.03, 0.0);
+    vec2 a = vec2(-0.365, 0.33), b = vec2(-0.365 + tall, 0.0);
     float side = dot(p - b, normalize(vec2(a.y - b.y, b.x - a.x)));
     float inside = max(side, a.x - p.x);
     return (inside < 0.0 ? inside : min(sdSeg(p, a, b), sdSeg(p, vec2(a.x, 0.0), a))) - 0.035;
@@ -182,7 +188,7 @@ void main() {
     vec2 apex = vec2(0.2, 0.0);
     d = min(sdSeg(p, apex, vec2(-0.09, 0.33)), sdSeg(p, apex, vec2(-0.09, -0.33))) - 0.085;
   }
-  if (uMark > 0.5 && vKind < 0.5) d = entryArrow(p * 0.86, uMark);
+  if (uMark > 0.5 && vKind < 0.5) d = entryArrow(p * 0.86, uMark, uTall);
   float aa = max(fwidth(d) * 0.8, 0.004);
   float fill = 1.0 - smoothstep(-aa, aa, d);
   float halo = exp(-max(d, 0.0) * 16.0) * (1.0 - fill) * step(max(abs(vUv.x), abs(vUv.y)), 0.62);
@@ -253,7 +259,8 @@ function arrowSize(dir, link) {
   return !DIRS[dir] ? DOT_SIZE : link ? ARROW_SIZE_LINK : ARROW_SIZE;
 }
 
-export function createNotes(scene, arrowKind = 0) {
+export function createNotes(scene, trialCode = '') {
+  const trial = trialArrow(trialCode);
   // ---- bodies -----------------------------------------------------------
   const bodyGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 3, 0.09);
   const bColor = dynAttr(bodyGeo, 'aColor', 3, MAX_BODIES);
@@ -298,7 +305,7 @@ export function createNotes(scene, arrowKind = 0) {
   const aClip = dynAttr(arrowGeo, 'aClip', 4, MAX_BODIES);
   const arrowMat = new THREE.ShaderMaterial({
     vertexShader: ARROW_VERT, fragmentShader: ARROW_FRAG,
-    uniforms: { uHalf: { value: HALF }, uMark: { value: arrowKind } },
+    uniforms: { uHalf: { value: HALF }, uMark: { value: trial.kind }, uTall: { value: trial.tall } },
     transparent: true, depthWrite: false,
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
