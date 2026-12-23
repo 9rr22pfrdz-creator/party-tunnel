@@ -1,66 +1,105 @@
-# draft
-beat5  = 0 D00, 4 U01, 8 D00, 10 U01, 12 D01
-beat5a = 0 D01, 4 U01, 8 D00, 10 U01, 12 D01
-beat5u = 0 UO00, 4 DI01, 8 UO00, 10 DI01, 12 UO01
-beat6  = 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
-gal    = 0 D00, 2 U01, 4 D01, 8 U00, 10 D01, 12 U01
-gals   = 0 DI00, 2 UO01, 4 DI01, 8 UO00, 10 DI01, 12 UO01
+# Synthwave, Esperto. The Difficile chart (same tune, same beat, same swaps: every hit of it is here) + the sounds it leaves
+# out. Checked on the separate tracks:
+#   the C# pedal   no note of the tune stands alone, a C# strikes right behind it: D#-C#-E at the head of the low riff
+#                  (13 14 15), D#-C#, D#-C# further on (8 9, 11 12); in the hook E-B-C# (10 11 13)
+#   the open hats  the off-beat 8ths 2 6 10 14 are the loud ones; the hats on the odd 16ths are a carpet, not played
+#   the drum fills 11:08-12, 19:12-15, 25:12 14 15, 27:12-15 and 39:07-40:00
+#
+# The one idea: THE ROLL, three quick cuts, one thumb - the other - the first again. It is always the same gesture (one thumb
+# goes down and up in place, the other slips one cut in between) and it is always in the music: a tune note that falls on an
+# odd 16th gets a drum on each side. What grows, phrase by phrase, is how often it comes:
+#   intro          the two halves of the idea, alone: a note and its C# (2:10 11), then the first roll, B-kick-B (3:12-14)
+#   verse 1        the roll at the head of the riff, D#-C#-E (4 6); the answer (5 7) is the one of hard, it breathes
+#   verse 2        the same head (8 10), and now each D# of the answer has its C# behind it, from the other thumb (9).
+#                  Bar 11: pair, pair, then five in a row; silence
+#   bars 12-15     no roll: the drum thumb starts to go in 8ths. Boom, clap, boom-tss-clap. Bar 14 breathes under the held
+#                  C#; 15 has boom-tss-clap twice and the tune thumb wakes up on the last hat, to fall into bar 16
+#   bars 16-19     every 8th is cut (16 17), both thumbs up on the F# (16:14); 18 breathes; 19 ends in a drum roll
+#   bars 20-25     the tune in threes falls between kick, hat and snare: a roll on 9 (20 24), on 3 and 9 (21 25). 22 23:
+#                  the tune is on 9 and 11, too close for a roll: pairs. 25 is the fullest and ends with both thumbs up
+#   bars 28-31     the hook: one roll per bar, snare-E-hat (4 5 6), both thumbs open on 8, a beat of air at the end
+#   bars 32-35     two rolls per bar, one after each snare: 12 13 14 has the C#. Bar 34 keeps the beat of air
+#   bars 36-39     two per bar on the low path (36), air (37), then both thumbs open and close sideways (38, the closing
+#                  only there) and the roll that does not stop: ten hits from 39:07 to the last drum (40:00, two cubes)
+# Every 4th bar of the hook (31 35) falls A G# F# E . E D#: the thumb that takes the tune over keeps the beat up to the snare
+# on 12, then has the last note already, the D# on 15 (the B on 13 is left out for the snare). E, D# and the kick run over the
+# bar line. The end: the riff and the C# behind it once more, a silent beat, both down.
+# No thumb ever cuts the same way twice. In the hook the bar always starts like in hard, kick down and snare up: where the drum
+# thumb has 5 strokes, its second kick goes outward (O) and puts it back in its place. In 12 13 the 5 strokes turn over
+# instead: the tune there is a line of two bars.
+# Doubles given up for a run or a roll: 9:08, 11:12, 38:00, 39:08, 39:10, 40:00; the hits are all there.
+# Warnings kept. New figure 12:06: as in hard, the sweep is the entrance of the lead. New figure 12:12: kick-hat-clap by one
+# thumb, plain 8ths, starts with the drop because the hats do. Queue 39:07: the long run, dense on purpose, one place. Wind-down:
+# the drums of the song stop at 87.0 s with their longest fill, 4 s before the last note. Too soft for the average player: it
+# flows (docs/MAPPING.md, 3.10).
 
+# intro: the arpeggio, then the first roll into the impact of bar 4
  1 | 2 U02, 12 D01         | 6 D00
- 2 | 4 U02, 14 D01         | 2 U02, 10 DI01
+ 2 | 4 U02, 7 D01, 11 U01, 14 D01 | 2 U02, 10 DI01
  3 | 4 U01, 7 D00, 13 U01  | 2 UO02, 6 DI01, 10 U00, 12 D01, 14 U01
-headA  = 0 D00, 8 U01, 14 D00
-headB  = 11 U01, 13 D01, 15 UO02
-tailA  = 2 UO02, 8 DI01, 14 UO10
-tailB  = 5 DI01, 9 UO01, 11 DI01, 15 UO01
- 4 | 0 D00, headB          | headA
- 5 | tailB                 | tailA
- 6 | headA                 | 4 D00, headB
- 7 | tailA                 | tailB
- 8 | 0 D00, 13 UI01, 15 D11 | 0 D00, 8 U01, 14 D00
- 9 | 2 U02, 5 D11, 8 U01, 11 D10, 14 U00 | 0 U01, 9 D01, 15 U01
-10 | 0 D01, headB          | 4 D01, 8 U02, 14 D01
-11 | 2 D00, 5 U01, 8 DI01, 10 O01, 12 UI01+ | 0 UO02, 3 D11, 6 U01, 9 D01, 11 U01
+# verse 1: the riff goes from thumb to thumb, the second loop is the mirror of the first
+pulse  = 0 D00, 8 U01, 14 D00
+head   = 11 U01, 13 D01, 15 UO02
+bodyA  = 2 UO02, 8 DI01, 14 UO10
+bodyB  = 5 DI01, 11 UO11
+ 4 | 0 D00, head           | pulse
+ 5 | bodyB                 | bodyA
+ 6 | pulse                 | 4 D00, head
+ 7 | bodyA                 | bodyB
+# verse 2: left = the riff, right = the pulse and the C#
+ 8 | 0 D01, 13 UI01, 15 D11 | 0 D01, 8 U01, 14 D00
+ 9 | 2 U02, 5 D11, 8 U01, 11 D10, 14 U00 | 0 U01, 9 D01, 12 U01
+10 | 0 D01, 13 UI01, 15 D11 | 4 D01, 8 U02, 14 D01
+# the drums alone: right = toms, left = the kick before each, faster and faster; the last one through two cubes, then silence
+11 | 2 U01, 5 D01, 8 U00, 10 D01, 12 U00+ | 0 UO02, 3 D11, 6 U01, 9 D01, 11 U01
 
-clap2  = 4 DO02, 12 UI01
-12 | beat5a                | 0 D01, 6 U00*3, 14 DI01
-13 | beat5u                | 6 O00, 14 UI01*2
-14 | beat6                 | clap2
-15 | beat6                 | clap2
-16 | gal                   | 0 D01, 6 U00*3, 10 D01, 14 UO02
-17 | gals                  | 6 DI01, 12 O00, 14 UI01*2
-18 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D00, 10 U01, 12 D01, 14 U01 | clap2
+# drop 1: left = drums, right = the long notes; while C# is held (14 15 18) it claps along
+oneu   = 0 UO00, 4 DI01, 8 UO00, 10 DI01, 12 UO01
+twos   = 0 DI00, 2 UO01, 4 DI01, 8 UO00, 10 DI01, 12 UO01
+late   = 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
+two    = 0 D00, 2 U01, 4 D01, 8 U00, 10 D01, 12 U01
+wide   = 0 D00, 2 U01, 4 D01, 8 U00, 12 D01, 14 U01
+12 | 0 D01, 4 U01, 8 D00, 10 U01, 12 D01 | 0 D01, 6 U00*3, 14 DI01
+13 | oneu                  | 6 O00, 14 UI01*2
+14 | late                  | 4 D02, 12 UO01
+15 | two                   | 4 DI01, 12 O01, 14 UI01
+16 | wide                  | 0 D01, 6 U00*3, 10 D01, 14 UO02
+17 | twos                  | 6 DI01, 12 O00, 14 UI01*2
+18 | late                  | 4 DO02, 12 UI01
 19 | 0 D00, 4 U01, 9 D02*3, 13 U01 | 0 D01, 3 U02, 6 DI01*2, 12 O01, 14 UI01
-
-20 | 0 D02, 6 U01, 9 D02, 12 U01 | beat6
-21 | 3 DO11, 6 UI01, 9 DO11, 14 U00*2 | gals
-22 | 6 DO11, 9 UI01, 11 DO02, 14 UI00*2 | 0 D00, 4 U01, 8 D00, 12 U01
-23 | 6 D11, 9 U01, 11 D02, 14 U00*2 | 0 DI00, 2 UO01, 4 DI01, 8 UO00, 12 DI01, 14 UO01
-24 | 3 D02, 6 U01, 9 D02, 12 U01 | gal
-25 | 3 DO11, 6 UI01, 9 D11, 13 UO11 | beat6
+# second half: right = drums, left = the threes
+wides  = 0 DI00, 2 UO01, 4 DI01, 8 UO00, 12 DI01, 14 UO01
+20 | 0 D02, 6 U01, 9 D02, 12 U01 | late
+21 | 3 DO11, 6 UI01, 9 DO11, 14 U00*2 | twos
+22 | 6 DO11, 9 UI01, 11 DO02, 14 UI00*2 | wide
+23 | 6 D11, 9 U01, 11 D02, 14 U00*2 | wides
+24 | 3 D02, 6 U01, 9 D02, 12 U01 | late
+25 | 3 DO11, 6 UI01, 9 D11, 14 U11 | 0 D00, 2 UO01, 4 DI01, 8 O00, 10 UI01, 12 DO01, 14 U01
+# the stop: three hits of both thumbs, almost nothing, then the drums call
 26 | 0 D01, 3 UO02, 6 DI01, 11 UO01 | 0 D01, 3 UO02, 6 DI01, 14 U00*2
 27 | 2 DI01, 5 UO02, 12 D01, 14 U01 | 11 D01, 13 U01
 
-roll5  = 0 D00, 4 U01, 6 D01, 8 U00, 12 D01
-roll5u = 0 U00, 4 D01, 6 U01, 8 D00, 12 U01
-roll6  = 0 D00, 4 U01, 6 D01, 8 U00, 12 D01, 14 U01
-roll6s = 0 DI00, 4 UO01, 6 DI01, 8 UO00, 12 DI01, 14 UO01
+# drop 2: the hook. roll1 = one roll per bar, roll2 = two, turn = the 4th bar (its last cut belongs to the tune)
+roll1  = 0 D00, 4 UO01, 6 DI01, 8 O00, 12 UI01
+roll2  = 0 D01, 4 U01, 6 D01, 8 U00, 12 D01, 14 U01
+roll2s = 0 DI00, 4 UO01, 6 DI01, 8 UO00, 12 DI01, 14 UO01
+turn   = 0 D00, 4 UO01, 6 DI01, 8 O00, 12 UI01, 15 D01
 hook   = 2 UO02, 5 DI11, 8 O01, 10 I02
-hookc  = 2 UO02, 5 DI11, 8 O01, 10 I02*2
-hook5  = 2 U02, 5 DI11, 8 O01, 10 I02, 13 DO01
+hookb  = 2 UO02, 5 DI11, 8 O01, 10 I02*2
+hookc  = 2 U02, 5 DI11, 8 O11, 10 I02, 13 DO11
 fall   = 2 UO02, 5 DI11, 8 O01, 10 I00*2, 14 UO11
-low5   = 2 U02, 5 DI01, 8 O00, 10 I01, 13 DO01
-28 | 0 D01, 4 U01, 6 D01, 8 U00, 12 D01 | 0 D01, 2 U02, 5 DI11, 8 O01, 10 I02
-29 | roll5u                | hookc
-30 | roll5                 | hook
-31 | 0 U00, 4 D01, 6 U01, 8 D00, 13 U01, 15 D01 | fall
-32 | hook5                 | 0 D01, 4 U01, 6 D01, 8 U00, 12 D01, 14 U01
-33 | hook5                 | roll6s
-34 | 2 U02, 5 DI11, 8 O01, 10 I02*2 | roll5
-35 | fall                  | 0 U00, 4 D01, 6 U01, 8 D00, 13 U01, 15 D01
-36 | 0 D01, 4 U01, 6 D01, 8 U00, 12 D01, 14 U01 | 2 UO02, 5 DI01, 8 O00, 10 I01, 13 DO01
-37 | 0 D00, 4 U01, 6 D01, 8 U00, 10 D01, 12 U01 | 2 U02, 5 DI01, 8 O00, 10 I01*2
-38 | 0 D00, 2 UO01, 4 DI01, 6 UO01, 8 D00, 10 U01, 12 D01, 14 U01 | 2 UO02, 5 DI01, 8 O00, 10 I01, 13 DO01
-39 | 0 D00, 4 U01, 7 D01, 9 U01, 11 D01, 13 U01, 15 D01 | 2 U02, 5 DI11, 8 O01, 10 UI01, 12 D01, 14 U01
+28 | 0 D01, 4 UO01, 6 DI01, 8 O00, 12 UI01 | 0 D01, hook
+29 | roll1                 | hookb
+30 | roll1                 | hook
+31 | turn                  | fall
+32 | hookc                 | roll2
+33 | hookc                 | roll2s
+34 | 2 U02, 5 DI11, 8 O11, 10 I02*2 | roll1
+35 | fall                  | turn
+36 | roll2                 | 2 UO02, 5 DI01, 8 O00, 10 I01, 13 DO01
+37 | roll1                 | 2 U02, 5 DI01, 8 O00, 10 I01*2
+38 | 0 D00, 4 UO01, 6 DI01, 8 O01, 10 I01, 12 DO01, 14 UI01 | 2 UO02, 5 DI01, 8 O01, 10 I01, 13 DO01
+39 | 0 D00, 4 U01, 7 D01, 9 U01, 11 D01, 13 U01, 15 D01 | 2 U02, 5 DI11, 8 O01, 10 UI01, 12 DO01, 14 UI01
+# the last drum hit; then left = the end of the riff, right = the C# behind it, a silent beat, both down on the last B
 40 | -                     | 0 D01+, 9 U02
 41 | 2 U01, 5 D02, 8 U01, 14 D00 | 6 D01, 9 UO01, 14 D00

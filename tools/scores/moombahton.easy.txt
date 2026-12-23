@@ -1,0 +1,86 @@
+# Moombahton, Facile: the Medio with things taken away (one hit comes from the Difficile: the snare on 14 of bar 48), only 8ths.
+# The snares on 3 and 11 cannot be here. The sway of the dembow is in the other pair, the snare that runs into the next kick:
+# 6 into 8, or 14 into 0. "dum . ka-dum": a long step, then a short one shared by two thumbs. One such pair in a bar.
+#   verse   (6-9)    0 6, then 0 6 14    the voice calls; the call on 14 falls on the next one: ka-DUM over the bar line
+#   drop A  (14-17)  0 8 14        two kicks, then the glide runs into the next one: up (chain), next bar down
+#   drop B  (18-21)  0 6 8         the pair moves inside the bar: the stab on the snare, up, then cut sideways, in and out
+#   drop C  (22-25)  0 6 10 14     thumbs swapped: the tune, high low high, over one kick
+#   drop D  (26-29)  0 6 8 12      four cuts, right left right left; the big kick on 12 is a chain downwards
+#   other beat (34-36)  0 8 10     boom, CLAP-boom
+#   last drop  40-43 the tune of the off-beats, side to side | 44-46 the top: the riff of drop B, thumbs swapped, and both thumbs
+#              on every one | 48-50 like drop A, the thumbs back home; 51 the shout, once, on 6
+# The last bar of a part goes 0 6 12 (17 and 51: 0 6 8 12; 13: 0 8 12). The beat is on the outer lane, the tune often on the inner one.
+# Doubles where a part begins or ends, and at the top.
+# The gesture to remember, four times: both thumbs up on 12, a beat of silence, both down (14, 26, 40, 48).
+
+kick   = 0 D00, 8 U01
+growl  = 6 U11, 12 D01*2
+pluck  = 6 O02, 10 I01
+boom   = 0 D00, 10 U01
+
+# intro: one note each
+ 1 | 0 D01, 12 U01         | 6 D01
+ 2 | 6 D01                 | 0 U01
+# the riser, then the long notes of the voice
+ 3 | 8 U01                 | 0 D01
+ 4 | 8 D01                 | 0 U02
+ 5 | 8 U01                 | 0 D01, 12 U02
+# verse: left = the one, right = the voice, low then high
+ 6 | 0 D00                 | 0 D00, 6 U01
+ 7 | 0 U01                 | 6 D11, 14 U02
+ 8 | 0 D00                 | 6 D11, 14 U02
+ 9 | 0 U01                 | 6 D11
+# the drums under water: the pluck, sideways, falling
+10 | pluck                 | 0 U01
+11 | pluck                 | 0 D00
+12 | pluck                 | 0 U01
+13 | 8 D01, 12 U02         | 0 D00, 12 U02
+# drop A
+14 | 0 D01, 8 U01          | 0 D01, 14 U01*2
+15 | kick                  | 14 DI11
+16 | kick                  | 14 U01*2
+17 | kick                  | 6 D11, 12 U02
+# drop B
+18 | kick                  | 0 D00, 6 U11
+19 | kick                  | 6 I01
+20 | kick                  | 6 O11
+21 | 0 D00, 12 U02         | 6 I01
+# drop C
+22 | 0 D01, 14 UO02        | 0 D01, 8 U01
+23 | 6 D02, 10 U11, 14 D02 | 0 D00
+24 | 6 UO02, 10 DI11, 14 UO02 | 0 U01
+25 | 6 D11, 12 U02         | 0 D00, 12 U02
+# drop D
+26 | 0 D01, growl          | 0 D01, 8 U01
+27 | growl                 | kick
+28 | growl                 | kick
+29 | 6 U01                 | 0 D00, 12 U02
+# break: slow, side to side, 0 6 and 0 6 12, twice; 32 both inwards, then the sides are swapped
+30 | 0 D01, 6 U01          | 0 D01
+31 | 0 I01, 12 O02         | 6 O11
+32 | 0 I01                 | 0 I01, 6 O01
+33 | 6 U01                 | 0 I01, 12 U01
+# the other beat; 37 the dembow is back
+34 | 0 D00, 8 U02          | boom
+35 | 8 D02                 | boom
+36 | 8 U02                 | boom
+37 | 6 D01                 | kick
+# the voice alone: the thumbs take turns, then every beat, both up
+38 | 0 U01                 | 8 D11
+39 | 4 D01, 12 U02         | 0 U02, 8 D01, 12 U02
+# last drop, part 1: right = side to side; 43 closes it, the right thumb goes up on 12 and waits for the top
+40 | 0 D01                 | 0 D01, 6 UO01, 10 I02, 14 O01
+41 | 0 U01                 | 6 I01, 10 O02, 14 I01
+42 | 0 D00                 | 6 O01, 10 I02, 14 O01
+43 | 0 U01                 | 6 I01, 12 UO02
+# part 2, the top
+44 | 0 D01, 6 U11          | 0 D01, 8 U01
+45 | 0 DO00, 6 U11         | 0 DO00, 8 U01
+46 | 0 D00, 6 U11          | kick
+47 | 6 D01, 12 U02         | 0 D00, 12 U02
+# part 3; 51 the shout is a chain from the top
+48 | 0 D01, 8 U01          | 0 D01, 14 U11
+49 | kick                  | 14 D11
+50 | kick                  | 14 U11
+51 | kick                  | 6 D02*2, 12 U01
+52 | 0 D00                 | 0 D00

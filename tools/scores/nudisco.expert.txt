@@ -1,48 +1,100 @@
-# draft
+# nu-disco, Esperto. The Difficile chart (same thumb on the chords, same thumb on the clock, same swaps; what each instrument
+# does is written at the top of nudisco.hard.txt) + the sounds it leaves free: kick on 8, hats, slaps of the bass, stabs.
+# One idea: the pair one 16th apart of Difficile gets a third step, ta-ka-ta, the thumbs in turns, like a cha-cha-cha:
+#   3-4-5         stab, clap, slap of the bass        the questions of drops 1 and 4, and 20, 26, 28
+#   14-15-0       hat, high note, kick over the bar line        the questions of drops 2, 3 and 4 (not 20: no high note there)
+#   12-13-14      clap, stab, hat                     the answers of drops 2 and 3 (17, 25)
+#   3-4-5 7-8-9   the close stabs of the last drop    twice in one bar (37, 39, 41)
+# It speeds up in the last bar of every drop (13, 21, 29, 41). First 8ths in turns from the clap on 4 (6 8 10 12), then twice
+# as fast, 12 13 14 15 = clap, stab, hat, stab. In 29 the clock itself doubles its speed, 8 10 12 14 = kick, hat, clap, hat,
+# round the stab on 9 (with the slap of the bass); in 41 the roll follows the two ta-ka-ta.
+# What the clock thumb plays grows drop by drop:
+#   drop 1   all four kicks, claps included (Difficile leaves the kick on 8 free)
+#   drop 2   + the hat on 14; in the answer the slap on 9 against the stab on 10
+#   drop 3   the same, slanted; 26 opens with a double and brings back 3-4-5; 28-29 with every sound
+#   drop 4   in the questions the slap on 9, as in Difficile, + the hat on 14; in the answers the four kicks
+# Every eight bars a phrase closes with a clap through two cubes (19, 27, 35). In 19 and 27 it comes after a breath, nothing
+# between 6 and 10. The last drop breathes in 39, nothing between 9 and 13.
+# Before the last drop the kick doubles its speed twice: 0 8 | 0 4 8 12 | every 8th in 35, where one thumb runs and climbs and
+# the other strikes with it on 0 4 8. Then the empty beat, and the biggest blow of the song: both thumbs down from the top,
+# through two cubes.
+# Left free on purpose: the bass on 13 and 15 in bars 7 and 35, the stabs on 15 in bars 15 and 23. They call the drop, and a
+# note on 15 is too close to the double on the one. The 13 of 12 and 20 too: only the bass is there.
+# 7 and 6 are cut high, 10 low. The clock has kick down and clap up; the hat on 14 is a fifth stroke, so there it turns over
+# every bar. The clock thumb draws an arc: one of the claps (in the answers the slap on 9) goes to the inner lane. The clap on
+# 12 stays outside where the chord thumb has just cut the inner lane, on 10: two thumbs do not meet in the middle. Where the
+# clock runs (13, 21, 29) it stays on the outer lane.
+
+# --- the clock (Q = question, A = answer, + = with the hat on 14)
+floorQ+ = 0 D01, 4 U11, 8 D01, 12 U01, 14 D01
+slapA+  = 0 U01, 4 D00, 9 U11, 12 D01, 14 U01
+swayQ+  = 0 DI01, 4 UO11, 8 DI01, 12 UO11, 14 DI01
+swayA+  = 0 UO01, 4 DI00, 9 UO11, 12 DI01, 14 UO01
+last+   = 0 D01, 4 U01, 8 D00, 12 U01, 14 DO01
+# --- the chord thumb. ask3 = with the slap on 5; hi = with the high note on 15; tell = the answer. d = in diagonal arcs
+ask3    = 3 U01, 5 D01, 7 U02, 10 D11
+dask3   = 3 UO01, 5 DI01, 7 UO02, 10 D11
+askhi   = 3 D01, 7 U02, 10 D11, 15 U02
+tell    = 3 D11, 6 U02, 10 D00, 13 U01
+dtell   = 3 DI01, 6 UO02, 10 DI00, 13 UO01
+run     = 3 D01, 5 U01, 7 D02, 9 U02
+drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
+
+# intro: left claps, right plays all the chords. Even bars on the 8ths, odd bars with the first ta-ka-ta, 3-4-5
  1 | 4 D01, 12 U01           | 8 U01
- 2 | 4 D01, 12 U01           | 0 D01, 3 U01, 6 D11, 14 U02
+ 2 | 4 D01, 12 U01           | 0 D01, 6 U02, 10 D11, 14 U01
  3 | 4 D01, 12 U01           | 3 D01, 5 U01, 7 D02, 13 U01
- 4 | 4 D01, 12 U01           | 3 D01, 6 U02, 10 D11, 14 U01*2
- 5 | 4 D01, 12 U01           | 3 D01, 5 U01, 7 D02, 10 U01, 13 D01, 15 U01
+ 4 | 4 D11, 12 U01           | 0 D01, 6 U02, 10 D11, 14 U01*2
+ 5 | 4 D11, 12 U01           | 3 D01, 5 U01, 7 D02, 10 U11, 13 D01, 15 U01
+# the filter closes: the long sweep on each clap, back up on the hat before the next one; then the hands clap
  6 | 4 D02*3, 10 U00         | 12 D02*3
- 7 | 4 DO01, 10 UO01, 12 I01 | 2 U00, 8 DO01, 12 I01
-# drop 1: left = drums, right = chords
- 8 | 0 DO01, 4 U01, 12 D00        | 0 DO01, 3 U01, 5 D01, 7 U02, 10 D11
- 9 | 0 U01, 4 D00, 12 U01         | 0 U01, 3 D11, 6 U02, 10 D00, 13 U01, 15 D02
-10 | 0 D00, 4 U01, 8 D00, 12 U01  | 3 UO01, 5 DI01, 7 UO11, 10 DI01
-11 | 0 D00, 4 U01, 12 D00, 14 U01 | 0 UO11, 3 DI01, 6 UO02, 10 DI00, 13 UO01
-12 | 0 D00, 4 U01, 8 D00, 12 U01  | 0 D01, 3 U01, 5 D01, 7 U02, 10 D11, 13 U01
-13 | 0 D00, 4 U01, 8 D00, 12 U01, 14 DO01 | 3 D11, 6 U02, 10 D00, 13 U01, 15 DO01
-14 | 4 I01, 10 UO01, 14 DI01      | 4 I01, 8 UO01, 12 DI01
-15 | 9 UO02, 12 I01               | 4 UO01, 12 I01
-# drop 2
-16 | 0 UO01, 3 DI02, 7 UO11, 10 DI01, 15 UO02 | 0 DO01, 4 U01, 8 D01, 12 U01, 14 D02
-17 | 3 DI01, 6 UO02, 10 DI00, 13 UO01 | 0 U01, 4 D01, 9 U11, 12 D01, 14 U02
-18 | 3 D01, 7 U02, 10 D11, 14 U01*2   | 0 D01, 4 U11, 8 D01, 12 U01
-19 | 3 D11, 6 U02, 10 D00, 13 U01     | 0 D01, 4 U01, 12 D01, 14 U01
-20 | 0 DO01, 3 UO01, 5 DI01, 7 UO11, 10 DI01, 13 UO01 | 0 DO01, 4 U11, 8 D01, 12 U01
-21 | 3 D11, 6 U02, 10 D00, 13 U01, 15 DO01 | 0 D01, 4 U01, 8 D01, 12 U01, 14 DO01
+ 7 | 4 DI01, 10 UO01, 12 I01 | 2 U00, 8 DO01, 12 I01
+# drop 1: left = clock, right = chords. All four kicks from the first bar
+ 8 | 0 DO01, 4 U01, 8 D00, 12 U01 | 0 DO01, ask3
+ 9 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 U01, tell, 15 D02
+10 | 0 D01, 4 U11, 8 D01, 12 U01 | dask3
+11 | 0 D01, 4 U01, 8 D00, 12 U11 | 0 UO11, dtell
+12 | 0 D01, 4 U11, 8 D01, 12 U01 | 0 D01, ask3
+13 | last+                   | 0 U01, tell, 15 DO01
+# break: hands that clap, with the hats between
+14 | 4 I01, 8 UO01, 14 DI01  | 4 I01, 12 UO01
+15 | 4 UO01, 12 I01          | 6 DI01, 9 UO02, 12 I01
+# drop 2: right = clock, left = chords
+16 | 0 UO01, 3 DI01, 7 UO02, 10 DI01, 15 UO02 | 0 DO01, 4 U11, 8 D01, 12 U11, 14 D01
+17 | dtell                   | slapA+
+18 | askhi                   | floorQ+
+19 | tell                    | 0 U01, 4 D00, 12 U01+
+20 | 0 DO01, 3 U01, 5 DI01, 7 UO02, 10 D11 | 0 DO01, 4 U11, 8 D01, 12 U01
+21 | 0 U01, tell, 15 DO01    | last+
+# second break, fuller
 22 | 4 I01, 8 UO01, 12 I01, 14 UO01 | 4 I01, 8 UO01, 12 I01
-23 | 6 DI01, 9 UO02, 12 I01         | 4 UO01, 12 I01
-# drop 3
-24 | 0 DO01, 4 U01, 8 DI00, 12 UO01, 14 DI02 | 0 UO01, 3 D01, 7 U02, 10 D11, 15 U02
-25 | 0 UO01, 4 DI00, 9 UO01, 12 DI01, 14 UO02 | 3 D11, 6 U02, 10 D00, 13 U01
-26 | 0 DI01, 4 UO01, 8 DI00, 12 UO01 | 0 DI01, 3 UO01, 5 DI01, 7 UO11, 10 DI01, 14 UO11*2
-27 | 0 DI00, 4 UO01, 12 DI00, 14 UO01 | 3 DI01, 6 UO02, 10 DI00, 13 UO01
-28 | 0 D01, 4 U01, 8 D00, 12 U01, 14 D02 | 0 D01, 3 U01, 5 D01, 7 U02, 10 D11, 15 U02
-29 | 0 U01, 4 D00, 9 U01, 12 D01, 14 U01 | 3 D11, 6 U02, 8 D01, 10 U00, 13 D01, 15 U01
-30 | 0 D02*3, 8 U00*3        | 4 D02*3, 12 U00*3
-31 | 0 D02*3, 9 U02          | 4 D02*2, 8 U01, 12 D01, 15 U02
-32 | 0 D00, 8 U01                 | 3 D01, 6 U01, 9 D01, 14 U01
-33 | 0 D00, 4 U01, 8 D00, 12 U01  | 3 DI01, 6 UO11, 9 DI01, 14 UO11
+23 | 6 DI01, 9 UO02, 12 I01  | 4 UO01, 12 I01
+# drop 3: left = clock again; 28-29 (third time of the same music) with everything
+24 | 0 DO01, 4 U11, 8 DI01, 12 UO01, 14 DI01 | 0 UO01, askhi
+25 | swayA+                  | tell
+26 | swayQ+                  | 0 D01, 3 UO01, 5 DI01, 7 UO02, 10 DI01, 15 UO02
+27 | 0 UO01, 4 DI00, 12 UO11+ | dtell
+28 | floorQ+                 | 0 D01, ask3, 15 U02
+29 | 0 U01, 4 D00, 8 U01, 10 D01, 12 U01, 14 D01 | 3 D11, 6 U02, 9 D00, 13 U01, 15 D02
+# held chord that swells after every kick: both thumbs come from a cut down and go up with it, a big circle each, up on the
+# outer lane, down on the inner one
+30 | 0 U00*3, 8 D12*3        | 4 U00*3, 12 D12*3
+31 | 0 U00*3, 8 D02, 12 U01  | 4 U00*2, 9 D01, 15 U02
+# verse: right = the stabs 3 6 9 14, in place, then across, then from the top; left = the kick, on 0 8, then on all four
+32 | 0 D00, 8 U01            | 3 D01, 6 U01, 9 D01, 14 U01
+33 | 0 D00, 4 U01, 8 D00, 12 U01 | 3 DI01, 6 UO11, 9 DI01, 14 UO11
 34 | 0 D00, 4 UO01, 8 DI00, 12 UO01 | 3 DI02, 6 UO11, 9 DI02, 14 UO11
+# build: the kick on every 8th
 35 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D02, 10 U02 | 0 D01, 4 U01, 8 D02, 12 U01+
-36 | 0 D02+, 3 U01, 5 D01, 7 U02, 10 D11, 15 U02 | 0 D02+, 4 U11, 9 D01, 12 U01, 14 D02
-37 | 3 D02, 5 U02, 7 D01, 9 U00, 13 D01 | 0 U01, 4 D01, 8 U01, 12 D01
-38 | 3 U01, 5 D01, 7 U02, 10 D11, 15 U02 | 0 U01, 4 D01, 9 U01, 12 D01, 14 U02
-39 | 3 D02, 5 U02, 7 D01, 9 U00     | 0 D01, 4 U01, 8 D00, 13 U01
-40 | 0 DO01, 4 U11, 9 D01, 12 U01, 14 D02 | 0 DO01, 3 U01, 5 D01, 7 U02, 10 D11, 15 U02
-41 | 0 U01, 4 D01, 8 U01, 12 D01, 14 U01 | 3 D02, 5 U02, 7 D01, 9 U00, 13 D01, 15 U01
-42 | 0 D02, 9 U01, 12 DO01 | 4 D02, 8 U01, 13 DO01
-43 | 4 I01, 8 UO01 | 4 I01, 10 UO01, 12 DI01, 15 UO02
-44 | 0 D00, 4 U01, 10 D01+ | 3 D01, 7 U02, 10 D01+
+# last drop: right = clock, left = chords. The parts swap in 40; the stab on 13 of 39 is already of the thumb that takes over
+36 | 0 D02+, ask3, 15 U02    | 0 D02+, 4 U11, 9 D01, 12 U01, 14 D01
+37 | run, 13 D01             | 0 U01, 4 D00, 8 U11, 12 D01
+38 | dask3, 15 UO02          | 0 U01, 4 D11, 9 U01, 12 D01, 14 U01
+39 | drun                    | 0 D01, 4 U11, 8 D01, 13 U11
+40 | 0 DO01, 4 U11, 9 D01, 12 U01, 14 D01 | 0 DO01, ask3, 15 U02
+41 | 0 U01, 4 D00, 8 U11, 12 D01, 14 U01 | run, 13 D01, 15 U01
+# held chord: kick and chord, clap and chord; then the last claps
+42 | 0 D02, 9 U01, 12 DO01   | 4 D02, 8 U01, 13 DO01
+43 | 4 I01, 8 UO01           | 4 I01, 10 UO01, 12 DI01, 15 UO02
+# the question of the drop once more, as it was in Difficile, and both thumbs close it
+44 | 0 D00, 4 U01, 10 D01+   | 3 D01, 7 U02, 10 D01+

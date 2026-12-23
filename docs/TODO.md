@@ -42,17 +42,16 @@ In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quell
 | canzone | Difficile | Esperto | Medio | Facile |
 |---|---|---|---|---|
 | phonk1 · Midnight Cowbell | fatta, piace | fatta | fatta | fatta |
-| synthwave | in revisione | – | – | – |
-| moombahton | in revisione | – | – | – |
-| nudisco | in revisione | – | – | – |
-| dubstep | in revisione | – | – | – |
-| phonk2 | in corso | – | – | – |
+| synthwave | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| moombahton | fatta | fatta | fatta | fatta |
+| nudisco | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| dubstep | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| phonk2 | fatta, da pubblicare | in corso | in corso | in corso |
 
 - [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
 
 Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
 
-- moombahton: l'ultimo colpo di cassa (120,48 s) non ha una nota; la chiusura è a 119,32 s (`final_hit()`)
 - dubstep: la salita prima dell'ultimo drop (battute 40–43) è più fitta del drop, andrebbe sfoltita
 - Esperto di dubstep, moombahton e phonk2 è più morbido degli altri tre: non aggiungere note senza un suono sotto
 - synthwave e dubstep Esperto: in poche battute manca un colpo forte che Difficile ha

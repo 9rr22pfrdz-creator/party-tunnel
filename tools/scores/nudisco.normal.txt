@@ -1,0 +1,77 @@
+# nu-disco, Medio: the Difficile with things taken away (every hit exists there, except the clap on 4 of bar 8).
+# The song asks (even bars: 3 7 10, from bar 16 also la-si on 14) and answers (odd bars: 0 3 6 10 13) over a clap on 4 and 12.
+# A stab on 3 and a clap on 4 are too close for two thumbs here: every bar plays one of them. Which one makes the layers:
+#   drop 1 (8-13)      the clap. One thumb kick and clap, 0 4 12 | 0 4, up and down in place; the other high chord - low chord,
+#                      late in the question (7 10), sooner in the answer (6 10); the last word, 13, only in the bar that closes
+#   drop 2 (16-21)     + la-si on 14, and the answer with its own first stab, 3 6 10: the chord thumb now has the tune,
+#                      7 10 14 | 3 6 10. The other: kick down, clap up, 0 4 | 0 12
+#   drop 3 (24-29)     the same with the thumbs swapped, in diagonals; la-si becomes one long cut (28); 29 is the whole answer,
+#                      3 6 10 13, with the kick on 8 too
+#   last drop (36-41)  the whole question, 0 3 7 10 14, and the answer that runs from hand to hand, 0 3 5 7, then 10 13
+# The low chord: in the question it falls down the inside (an arc), in the answer from the top to the bottom.
+# The thumbs swap parts at every drop, and in bar 40.
+# The gesture to remember, hands that clap: both thumbs close on the clap, silence, both fall into the drop (7, 23, 43).
+# The doubles stand never less than two beats apart: a beginner cannot read two of them in one beat.
+
+arc    = 7 UI02, 10 D11
+fall   = 6 U02, 10 D00
+arcO   = 7 UO11, 10 D01
+tellO  = 3 DI01, 6 UO02, 10 DI00
+
+# intro: left claps, right finds the chords of the drop one by one; 5 = the first question
+ 1 | 4 D01, 12 U01           | 8 U01
+ 2 | 4 D01, 12 U01           | 0 D01
+ 3 | 4 D01, 12 U01           | 7 U02
+ 4 | 4 D01, 12 U01           | 10 D11
+ 5 | 4 D01, 12 U01           | arc
+# the filter closes: a long sweep, one hand opens, both clap
+ 6 | 4 D02*2                 | 12 UO01
+ 7 | 4 I01                   | 4 I01
+# drop 1: left = kick and clap, right = chords. In bar 8 the low chord goes to the left (there 7-10 is a hair too short for one thumb)
+ 8 | 0 DO01, 4 U01, 10 D00   | 0 DO01, 7 U02, 12 D01
+ 9 | 0 U01, 4 D01            | fall
+10 | 0 U01, 4 D01, 12 U01    | arc
+11 | 0 D01, 4 U01            | fall
+12 | 0 D01, 4 U01, 12 D00    | arc
+13 | 0 U01, 4 D00, 13 UO01   | 6 U02, 10 DO00
+# break: every clap, together, then left, right, left
+14 | 4 I01, 12 UO01          | 4 I01
+15 | 12 I01                  | 4 UO01
+# drop 2: right = kick and clap, left = chords
+16 | 0 DO01, arc, 14 U01     | 0 DO01, 4 U11
+17 | 3 D01, fall             | 0 D01, 12 U11
+18 | arc, 14 U01             | 0 D01, 4 U11
+19 | 3 D01, fall             | 0 D01, 12 U11
+20 | arc                     | 0 D01, 4 U11
+21 | fall, 13 UO01           | 0 D01, 4 UO11
+# second break: every clap with both hands: close, one up one down, close
+22 | 4 I01, 12 UO01          | 4 I01, 12 DO01
+23 | 4 I01                   | 4 I01
+# drop 3: left = kick and clap again
+24 | 0 D01, 4 UO01           | 0 D01, arcO, 14 UO11
+25 | 0 DI00, 12 UO01         | tellO
+26 | 0 DI00, 4 UO01          | arcO, 14 UO11
+27 | 0 DI00, 12 UO01         | tellO
+28 | 0 DI00, 4 UO01          | arcO, 14 UO11*2
+29 | 0 DI00, 8 UO01          | tellO, 13 UO01
+# held chord that swells after the kicks: long sweeps, both hands down, both hands up
+30 | 0 D02*2                 | 8 D02*2
+31 | 0 U00*2                 | 4 U00*2, 12 D02
+# verse: kick and stabs, 0 6 9 14, one thumb the first two, the other the last two; in place, across, from the top
+32 | 0 D01, 6 U01            | 9 U02, 14 D01
+33 | 0 DI01, 6 UO11          | 9 UO02, 14 DI01
+34 | 0 DI02, 6 UO11          | 9 UO02, 14 DI02
+# build: the four kicks climb, the right hand joins when they run
+35 | 0 D00, 4 U01, 8 D01, 12 U02 | 10 U02
+# last drop: from the top both hands fall to the floor. Right = drums, left = chords
+36 | 0 D00, arc, 14 U01*2    | 0 D00, 3 U01
+37 | 3 D01, arc              | 0 D01, 5 U11, 13 D01
+38 | arcO, 14 UO11           | 0 U02, 4 D11, 12 U01
+39 | 3 DI01, 7 UO02          | 0 D01, 5 U01
+40 | 0 D01, 3 U02            | 0 D01, arc, 14 U01*2
+41 | 0 D01, 5 U11, 13 D01    | 3 D01, arc
+# held chord, then the last clap
+42 | 0 UO02                  | 9 UO01
+43 | 4 I01                   | 4 I01
+# the question once more, and both thumbs close it from the top
+44 | 0 D01, 7 U01, 10 D02    | 0 D01, 3 U02, 10 D02

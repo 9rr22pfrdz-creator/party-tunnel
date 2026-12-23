@@ -1,0 +1,75 @@
+# nu-disco, Facile: the Medio with things taken away, only 8ths, at least a beat and a half between two hits of one thumb.
+# The stabs on 3 and 7 are off the 8ths, so question and answer are heard by WHERE the chord falls after the kick:
+#   question (even bars)   the low chord on 10, late: just before the clap on 12 (drop 1) or before la-si on 14 (from drop 2)
+#   answer (odd bars)      the high chord on 6, soon, and always up on top
+# One thumb is kick and chord: down on every one, up on every chord. The other claps.
+#   drop 1 (8-13)      claps up and down in place, 4 12 | 4
+#   drop 2 (16-21)     + la-si on 14, high, by the thumb that claps; the claps go sideways, in on 4, out on 12
+#   drop 3 (24-29)     thumbs swapped, the chord thumb goes round (down outside, up inside, down inside, up on top)
+#   last drop (36-41)  both hands fall to the floor; la-si is one long cut (36, 40), a clap or two in every other bar. The answer of
+#                      the song runs off the 8ths here (0 3 5 7): the claps go on in its place, with the low chord on 10
+# Six hits are not in the Medio: 4 in bars 37, 39, 41, 42; 10 in 39; 12 in 41 (claps and low chord where the Medio runs).
+# Hands that clap: both thumbs close on the clap, silence, then both fall into the drop (23) or rise with the last chords (43).
+
+wide   = 0 D00, 10 U01
+high   = 0 D00, 6 U02
+wideI  = 0 D01, 10 U11
+highI  = 0 D01, 6 U02
+circle = 0 D11, 6 U02
+
+# intro: the two hands clap in turn; 4 and 5 bring the low chord; the filter closes, one clap a bar
+ 1 | 4 D01                   | 12 D01
+ 2 | 4 U01                   | 12 U01
+ 3 | 4 D01                   | 12 D01
+ 4 | 4 U01                   | 10 U01
+ 5 | 4 D01                   | 10 D01
+ 6 | 4 U01                   | -
+ 7 | -                       | 4 U01
+# drop 1: left = claps, right = kick and chord
+ 8 | 0 D01, 12 U01           | 0 D01, 10 U01
+ 9 | 4 D01                   | high
+10 | 4 U01, 12 D01           | wide
+11 | 4 U01                   | high
+12 | 4 D01, 12 U01           | wide
+13 | 4 D01                   | high
+# break: the claps, together, left, right; silence
+14 | 4 I01, 12 O11           | 4 I01
+15 | -                       | 4 O11
+# drop 2: right = claps and la-si, left = kick and chord
+16 | 0 D01, 10 U11           | 0 D01, 14 U02
+17 | highI                   | 12 O11
+18 | wideI                   | 4 I01, 14 U02
+19 | highI                   | 12 O11
+20 | wideI                   | 4 I01
+21 | highI                   | 4 O11
+# second break: every clap with both hands: close, open, close
+22 | 4 I01, 12 O01           | 4 I01, 12 O01
+23 | 4 I01                   | 4 I01
+# drop 3: left = claps and la-si, right = kick and chord
+24 | 0 D01, 14 U02           | 0 D01, 10 U11
+25 | 12 I01                  | circle
+26 | 4 O11, 14 U02           | 0 D01, 10 U11
+27 | 12 I01                  | circle
+28 | 4 O11, 14 U02           | 0 D01, 10 U11
+29 | 8 D01                   | circle
+# held chord: three long sweeps
+30 | 0 U00*2                 | 8 D02*2
+31 | 0 D02*2                 | -
+# verse: left the kick, right the stabs, one, then two
+32 | 0 U01                   | 6 U01
+33 | 0 D01                   | 6 D01, 14 U01
+34 | 0 U01                   | 6 D01, 14 U01
+# build: from the floor, left, right, left-right, up to the top
+35 | 0 D00, 8 U01            | 4 D00, 10 U02
+# last drop: right = claps and la-si, left = kick and chord; swapped from 40 on
+36 | 0 D00, 10 U11           | 0 D00, 14 U01*2
+37 | 0 D01, 10 U01           | 4 D01
+38 | 0 D00, 10 U11           | 4 O01, 12 I01
+39 | 0 D01, 10 U01           | 4 O01
+40 | 0 D01, 14 U01*2         | 0 D01, 10 U11
+41 | 4 D01, 12 U01           | 0 D01, 10 U01
+# held chord, the last clap
+42 | 4 D01                   | 0 D01
+43 | 4 I01                   | 4 I01
+# both thumbs up, both down
+44 | 0 U01, 10 D01           | 0 U01, 10 D01

@@ -71,28 +71,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/moombahton.easy.json",
-          "noteCount": 158,
+          "noteCount": 181,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/moombahton.normal.json",
-          "noteCount": 251,
-          "level": 3
+          "noteCount": 279,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/moombahton.hard.json",
-          "noteCount": 336,
+          "noteCount": 385,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/moombahton.expert.json",
-          "noteCount": 457,
+          "noteCount": 480,
           "level": 8
         }
       ]
