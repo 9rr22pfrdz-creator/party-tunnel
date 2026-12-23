@@ -119,29 +119,29 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/nudisco.easy.json",
-          "noteCount": 119,
+          "noteCount": 138,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/nudisco.normal.json",
-          "noteCount": 172,
-          "level": 3
+          "noteCount": 199,
+          "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/nudisco.hard.json",
-          "noteCount": 241,
+          "noteCount": 295,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/nudisco.expert.json",
-          "noteCount": 361,
-          "level": 9
+          "noteCount": 373,
+          "level": 8
         }
       ]
     },

@@ -36,8 +36,8 @@ ask    = 3 D01, 7 U02, 10 D11
 tell   = 0 U01, 3 D11, 6 U02, 10 D00, 15 U01
 ask+   = 3 D01, 7 U02, 10 D11, 14 U01*2
 close  = 3 D11, 6 U02, 10 D00, 13 U01
-dask   = 3 DI02, 7 UO11, 10 DI01
-dask+  = 3 DI02, 7 UO11, 10 DI01, 14 UO11*2
+dask   = 3 DI01, 7 UO02, 10 DI01
+dask+  = 3 DI01, 7 UO02, 10 DI01, 14 UO11*2
 dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 
 # intro: left claps, right finds the chords of the drop
@@ -60,7 +60,7 @@ dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 14 | 4 I01, 12 UO01          | 4 I01, 8 UO01
 15 | 12 I01                  | 4 DI01, 9 UO02, 12 I01
 # drop 2: right = drums, left = chords, now with the two high notes
-16 | 0 UO01, dask+           | 0 DO01, 4 U01, 12 D01
+16 | 0 UO02, dask+           | 0 DO01, 4 U01, 12 D01
 17 | dclose                  | wheelC
 18 | ask+                    | wheelQ
 19 | close                   | wheelC
@@ -70,7 +70,7 @@ dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 22 | 4 I01, 8 UO01, 12 I01   | 4 I01, 8 UO01, 12 I01
 23 | 9 UO02, 12 I01          | 4 UO01, 12 I01
 # drop 3: left = drums again; 28-29 (third time of the same music) fuller, with the kick on 8
-24 | 0 DO01, 4 U01, 12 DI00  | 0 UO01, dask+
+24 | 0 DO01, 4 U01, 12 DI00  | 0 UO02, dask+
 25 | swayC                   | close
 26 | swayQ                   | ask+
 27 | swayC                   | dclose

@@ -44,7 +44,7 @@ In `tools/scores/` c'è già una bozza anche per le mappe non finite: vale quell
 | phonk1 · Midnight Cowbell | fatta, piace | fatta | fatta | fatta |
 | synthwave | fatta | fatta | fatta | fatta |
 | moombahton | fatta | fatta | fatta | fatta |
-| nudisco | fatta, da pubblicare | in revisione | in revisione | in revisione |
+| nudisco | fatta | fatta | fatta | fatta |
 | dubstep | fatta, da pubblicare | in revisione | in revisione | in revisione |
 | phonk2 | fatta, da pubblicare | in corso | in corso | in corso |
 
