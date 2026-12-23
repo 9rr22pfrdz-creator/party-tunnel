@@ -264,4 +264,4 @@ note + "Taglia nel verso della freccia". Portrait hint on title: rotate icon (no
   `args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']`,
   iPhone-like context `{ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true,
   deviceScaleFactor: 1 }`. Screenshots you only inspect yourself: deviceScaleFactor 1.
-- Put scratch files in `/tmp/claude-0/s/680184979152/scratchpad/<your-agent-name>/`, not the repo.
+- Put scratch files in the session's scratch folder, not the repo.

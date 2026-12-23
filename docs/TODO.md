@@ -10,7 +10,26 @@ Per toglierlo:
 
 1. cancellare la cartella `legacy/` (catalogo, mappe, audio);
 2. in `js/config.js` mettere `LEGACY_CATALOG = null` (il tastino sparisce da solo);
-3. per pulizia, togliere il codice segnato `LEGACY-SHELF` (`grep -rn LEGACY-SHELF js css tests index.html`);
+3. per pulizia, cancellare `js/game/shelf.js` e `tests/legacy-shelf.mjs` e togliere il codice segnato `LEGACY-SHELF`
+   (`grep -rn LEGACY-SHELF js css tests dev index.html`);
 4. togliere il paragrafo «Vecchie» da `SPEC.md` e questa voce.
 
 I record salvati di quelle canzoni si cancellano da soli all'avvio successivo.
+
+## Stato della versione 1.1 (23 dicembre 2026)
+
+Salvataggi continui su `main`; il gioco online (`gh-pages`) si aggiorna solo a controlli finiti.
+
+- [x] 6 canzoni nuove allungate (`tools/extend_songs.py`, `tools/song_edits.json`; i WAV originali li ha il cliente)
+- [x] regole delle mappe dalle guide della community (`docs/MAPPING.md`)
+- [x] 24 mappe, 4 difficoltà, livelli 1–10 (`tools/generate_maps.py`)
+- [x] colori sinistra/destra, camera, lista canzoni, sottomenu «Vecchie»
+- [ ] revisione indipendente: musicalità, giocabilità, partita intera nel browser, codice
+- [ ] correzioni dalla revisione, poi tutti i controlli del README
+- [ ] pubblicazione: `git push origin main:gh-pages`
+- [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
+
+## Più avanti (non iniziare senza il via del cliente)
+
+- app per iOS e Android, campagna, versione completa a pagamento, 20–25 canzoni
+- idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
