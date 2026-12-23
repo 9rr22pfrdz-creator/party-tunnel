@@ -426,13 +426,15 @@ def test_global():
 
 
 # ---- 5. visibility -------------------------------------------------------------------------------------
-def with_camera(cam, boost, f):
-    keep = dict(V._LAYOUT)
+def with_camera(cam, boost, f, vanish=-0.34):     # -0.34: the lower view of landscape up to 1.2.3
+    keep, now = dict(V._LAYOUT), V.VANISH
     V._LAYOUT.clear()
+    V.VANISH = vanish
     V.camera_constants().update(CAM_DIST=cam, BOOST=boost)
     try:
         return f()
     finally:
+        V.VANISH = now
         V._LAYOUT.clear()
         V._LAYOUT.update(keep)
 
@@ -448,13 +450,13 @@ def test_view():
     old(lambda: expect('view: (1,1) hides (1,0) with the close camera', s, 'view'))
     s2 = scene('hard', (0, 'L', 1, 1, 'D'), (5, 'L', 1, 0, 'U'))
     old(lambda: expect('view: a 16th later it is visible', s2, []))
-    # the 4.1 table must be the union of what the two cameras of §9 hide, no more and no less
+    # the 4.1 table must be the union of what the two cameras of §9 hide, no more and no less; the raised view of 1.2.4 hides less
     wrong = []
     for d in V.DIFFS:
         for (a, b), (lo, hi) in V.HIDDEN[d].items():
             hid = lambda: {g for g in range(int(100 * V.RULES[d]['handGap']), 130, 2) if pair_view(d, a, b, g / 100.0) < V.RULES[d]['view'] - 0.011}
-            both = old(hid) | with_camera(9.5, 0.5, hid)
-            if not both or min(both) < 100 * lo - 1 or not 100 * hi - 5 <= max(both) <= 100 * hi + 0.5:
+            both, new = old(hid) | with_camera(9.5, 0.5, hid), with_camera(9.5, 0.5, hid, V.VANISH)
+            if not both or min(both) < 100 * lo - 1 or not 100 * hi - 5 <= max(both) <= 100 * hi + 0.5 or not new <= both:
                 wrong.append((d, a, b, (lo, hi), min(both or [0]), max(both or [0])))
     check('the table of 4.1 agrees with the full sum', not wrong, str(wrong))
     # projection against the real layout module
@@ -501,7 +503,7 @@ def test_document():
         h = rnd.choice('LR')
         notes.append({'id': i, 't': t, 'lane': rnd.randrange(2) + 2 * (h == 'R'), 'row': rnd.randrange(3), 'hand': h, 'dir': 'D', 'chain': None})
     cam, boost = (float(re.search(x, src).group(1)) for x in (r'd = ([0-9.]+) \+ max', r'\(1 \+ ([0-9.]+)\*u\*u'))
-    mine = with_camera(cam, boost, lambda: V.clear_views(notes, 1.55))
+    mine = with_camera(cam, boost, lambda: V.clear_views(notes, 1.55), V.VANISH)
     diff = max(abs(mine[i] - ns['clear_view'](notes, i, 1.55)) for i in range(0, 90, 2))
     check('clear_view() as in the document', diff < 0.041, 'largest difference %.2f s' % diff)
 
@@ -535,8 +537,8 @@ def test_warnings():
     check('warning loop: two bars that never change', warns(pack('hard', hard), 'loop') and not warns(pack('easy', BASE['easy']), 'loop'))
     expect_warning('warning eaten-early: a swipe up and in, the other thumb one row up', scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'U')), 'eaten-early')
     check('warning eaten-early: not when the arrows disagree', not warns(scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'D')), 'eaten-early'))
-    check('warning view-small: visible on 844 x 390, late on 667 x 375', warns(scene('hard', (0, 'L', 1, 1, 'D'), (5, 'L', 1, 0, 'U')), 'view-small')
-          and not warns(scene('hard', (0, 'L', 1, 1, 'D'), (6, 'L', 1, 0, 'U')), 'view-small'))
+    check('warning view-small: visible on 844 x 390, late on 667 x 375', warns(scene('hard', (0, 'L', 1, 2, 'D'), (5, 'L', 1, 1, 'U')), 'view-small')
+          and not warns(scene('hard', (0, 'L', 1, 2, 'D'), (6, 'L', 1, 1, 'U')), 'view-small'))
     up = [dict(n, dir='U', row=1) if abs(n['t'] - 48.0) < 0.01 else n for n in hard]
     check('warning drop: its double goes up', warns(pack('hard', up), 'drop') and not warns(pack('hard', hard), 'drop'))
     tested.update(('end-early', 'beat-owner', 'loop', 'view-small', 'drop'))

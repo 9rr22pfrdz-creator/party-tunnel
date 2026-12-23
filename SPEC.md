@@ -245,6 +245,8 @@ ui.getHUDInsets()                        // { top, bottom } px the HUD occupies 
   centered a little below the middle, clear of the HUD insets; portrait — ≈ 90 % of width, lower
   half. Lane/row spacing may differ (cells don't have to be square); note box ≈ 0.8 × min spacing.
   A very subtle frame/brackets marks the hit plane region.
+- Vanishing point ABOVE the grid in both orientations (landscape since 1.2.4: 10 % of the grid height above its top edge, always
+  below the HUD): the note that comes later stands higher on the screen. Portrait is approved as it is: do not touch it.
 - 60 fps on iPhone: pooled objects, few draw calls, DPR ≤ 2 (high) / 1.25 (low), bloom at reduced
   resolution, `auto` quality downgrades if frames are slow.
 

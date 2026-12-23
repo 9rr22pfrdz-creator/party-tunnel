@@ -230,6 +230,9 @@ def camera_constants():
     return _LAYOUT['const']
 
 
+VANISH = -0.60         # landscape: vanishing point, in grid heights from the middle of the grid (up to 1.2.3: -0.34, on the top row)
+
+
 def screen_layout(w=844, h=390, top=58, bottom=0):
     """computeLayout() of js/render/layout.js. tests/validator_selftest.py compares the two."""
     key = (w, h, top, bottom)
@@ -251,7 +254,7 @@ def screen_layout(w=844, h=390, top=58, bottom=0):
         ls = min(ls, 1.7 * rs)
         Hpx = 2 * rs + b
         gc = clamp(0.548 * h, top_safe + Hpx / 2, bot_safe - Hpx / 2)
-        cy = gc - Hpx / 2 + 0.16 * Hpx
+        cy = max(top + 8, gc + VANISH * Hpx)
     else:
         ls = 0.9 * w / 3.8
         rs = ls * 0.96

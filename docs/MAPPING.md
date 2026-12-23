@@ -241,7 +241,7 @@ Where the numbers come from: the note files of 18 maps of BeatSaver (the site wh
 
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
-Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
+Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Since 1.2.4 landscape is seen a little from above (vanishing point just above the grid, client: «alza la visuale»): it hides less than the table says, so the table is on the safe side. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
 
 | A → B | easy | normal | hard | expert |
 |---|---|---|---|---|
@@ -257,10 +257,10 @@ In words: *after a cut on (1,1) go up, or to (0,1); never down, never in place. 
 The table is for the search. The validator does the full sum, because three notes in a row can hide more than two (pass only the last ~20 notes):
 
 ```python
-def proj(lane, row, tu, lead):                # layout of 844x390 with CAM_DIST 9.5, BOOST 0.5 (the validator reads them from js/render/layout.js)
+def proj(lane, row, tu, lead):                # layout of 844x390 with CAM_DIST 9.5, BOOST 0.5, raised view of 1.2.4 (the validator reads them from js/render/layout.js)
     d = 9.5 + max(0.0, tu) * 48.0 / lead; u = min(1.0, max(0.0, (max(0.0, tu) / lead - 0.035) / 0.565))
     X = (-1.395, -0.465, 0.465, 1.395)[lane]; Y = (0.75, 1.375, 2.0)[row]
-    return 422 + 1291.5*X/d, 132.8 - 1291.5*(Y - 1.970)/d, 34.0 * 9.5/d * (1 + 0.5*u*u*(3 - 2*u))   # x, y, half size
+    return 422 + 1291.5*X/d, 71.0 - 1291.5*(Y - 2.425)/d, 34.0 * 9.5/d * (1 + 0.5*u*u*(3 - 2*u))   # x, y, half size
 def clear_view(notes, i, lead):               # seconds in which >= 65 % of the arrow of note i is uncovered
     n, s, tu = notes[i], 0.0, lead
     while tu >= 0.2 - 1e-9:

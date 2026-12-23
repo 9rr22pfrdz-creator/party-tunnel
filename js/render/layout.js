@@ -61,7 +61,9 @@ export function computeLayout(w, h, insets) {
     if (ls > 1.7 * rs) ls = 1.7 * rs;          // ultra-wide screens: keep cells sane
     Wpx = 3 * ls + b; Hpx = 2 * rs + b;
     gc = clamp(0.548 * h, topSafe + Hpx / 2, botSafe - Hpx / 2);
-    cy = gc - Hpx / 2 + 0.16 * Hpx;              // vanishing point ≈ the top row's height
+    // Vanishing point just above the grid (and below the HUD): seen a little from above, the note that comes
+    // later stands higher on the screen, as in portrait. Tied to the grid, so tablets keep their ceiling.
+    cy = Math.max(insTop + 8, gc - 0.6 * Hpx);
   } else {
     Wpx = 0.9 * w;
     ls = Wpx / 3.8; rs = ls * 0.96; b = 0.8 * Math.min(ls, rs);
