@@ -36,6 +36,7 @@ Servono Python 3 con `numpy`, `scipy`, `librosa` e `soundfile`, più `ffmpeg` ne
 python3 tools/extend_songs.py --src CARTELLA_WAV   # tagli e allungamenti (tools/song_edits.json) → assets/audio/*.mp3
 python3 tools/analyze.py                           # analisi dei brani → analysis/*.json (+ REPORT.md)
 python3 tools/generate_maps.py                     # mappe → maps/*.json e aggiornamento di songs.json
+python3 tools/stems.py phonk1 CARTELLA_TRACCE      # tracce separate (Suno) → analysis/parts/*.json: chi suona su ogni sedicesimo
 python3 tools/arrange.py phonk1.hard               # mappa scritta come partitura (tools/scores/*.txt): vince sul generatore
 python3 tools/validate_maps.py                     # regole delle mappe (docs/MAPPING.md)
 node tests/playable.mjs                            # pollici simulati: nessuna mappa deve essere impossibile

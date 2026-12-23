@@ -29,15 +29,20 @@ Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin 
 - [x] pubblicazione su `gh-pages` (23 dicembre 2026)
 - [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
 
-## Prova in corso: mappe scritte come partitura (23 dicembre 2026)
+## In corso: rifare le mappe come partitura, una canzone alla volta (dal 23 dicembre 2026)
 
-Il cliente: le posizioni vanno bene, ma tagliando non sembra di tenere il tempo o di seguire la melodia.
-Prova su una sola mappa, **Midnight Cowbell (phonk1) Difficile**, dalle tracce separate di Suno: un pollice fa la cassa,
-l'altro il campanaccio (`tools/scores/phonk1.hard.txt`, `docs/MAPPING.md` §3.8). Le altre 23 mappe non sono cambiate.
+La prova su **Midnight Cowbell (phonk1) Difficile** è piaciuta: «molto meglio, è più piacevole da suonare la canzone», «forse anche un
+pochettino più semplice». Metodo e regole: `docs/MAPPING.md` §3.8–3.10. Il cliente ha chiesto di fare tutte le altre.
 
-- [ ] parere del cliente sulla prova
-- [ ] se piace: gli altri tre livelli di phonk1 (oggi Medio ha solo il 79 % dei colpi in comune con il nuovo Difficile, ed
-      Esperto è poco più fitto nell'ultimo drop), poi le altre canzoni, una alla volta, con le loro tracce separate
+Le doppie che facevano ripetere lo stesso verso a un pollice sono state corrette (§3.9, regola del cliente).
+
+| canzone | tracce separate lette | Difficile | Esperto | Medio | Facile |
+|---|---|---|---|---|---|
+| phonk1 · Midnight Cowbell | sì | fatta, piace | in corso | in corso | in corso |
+| synthwave | sì (23/12) | in corso | – | – | – |
+| nudisco, phonk2, dubstep, moombahton | le manda il cliente | – | – | – | – |
+
+- [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
 
 Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
 

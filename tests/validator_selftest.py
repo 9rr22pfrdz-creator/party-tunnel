@@ -144,6 +144,27 @@ def expect_warning(name, m, want, ana=None):
           'errors: %s; warnings: %s' % (', '.join(rules(res)) or 'none', ', '.join(rules(res, 'warning')) or 'none'))
 
 
+# ---- charts written as a score (§3.9, §3.10) ------------------------------------------
+def test_score():
+    """The same scenes, on a chart that says it is a score."""
+    pair = lambda a, b, la=0, lb=3: scene('hard', (0, 'L', la, 1, a), (0, 'R', lb, 1, b))
+    both = lambda m: dict(m, made='score')
+    for name, m, want in (
+            ('one up, one down', pair('U', 'D'), False), ('opening', pair('L', 'R', 1, 2), False), ('closing', pair('R', 'L'), False),
+            ('closing, diagonal', pair('DR', 'DL'), False), ('both to the left', pair('L', 'L', 1), True), ('both to the right', pair('DR', 'R'), True)):
+        got = rules(V.validate(both(m), ANA, LEAD, portrait=False))
+        check('score, double: ' + name, ('double-dirs' in got) == want, 'errors: %s' % ', '.join(got))
+    got = rules(V.validate(pair('U', 'D'), ANA, LEAD, portrait=False))
+    check('not a score: one up, one down on hard is still an error', 'double-dirs' in got, ', '.join(got))
+    twice = scene('hard', (0, 'L', 0, 1, 'U'), (4, 'R', 3, 1, 'U'), (8, 'L', 0, 2, 'U'))
+    tested.add('repeat-dir')
+    check('score: the same way twice is an error', 'repeat-dir' in rules(V.validate(both(twice), ANA, LEAD, portrait=False)))
+    check('not a score: the same way twice after 1 s is not', 'repeat-dir' not in rules(V.validate(twice, ANA, LEAD, portrait=False)))
+    for a, b, want in (('D', 'D', 'down'), ('U', 'U', 'up'), ('U', 'D', 'split'), ('UL', 'DR', 'split'), ('L', 'R', 'open'), ('DL', 'DR', 'open'),
+                       ('R', 'L', 'closed'), ('UR', 'UL', 'closed'), ('L', 'L', None), ('DR', 'UR', None)):
+        check('shape of %s+%s' % (a, b), V.pair_shape(a, b) == want, str(V.pair_shape(a, b)))
+
+
 # ---- 0. the clean charts ----------------------------------------------------------
 def test_base():
     maps = {d: pack(d, BASE[d]) for d in V.DIFFS}
@@ -564,7 +585,7 @@ def test_fuzz():
 
 
 if __name__ == '__main__':
-    for f in (test_base, test_schema, test_scenes, test_runs, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
+    for f in (test_base, test_score, test_schema, test_scenes, test_runs, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
         try:
             f()
         except Exception as e:                       # noqa: BLE001  a crash is a failure of that block, not of the run

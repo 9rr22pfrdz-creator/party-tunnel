@@ -1,8 +1,8 @@
 # PARTY TUNNEL — charting house rules
 
-Contract for `tools/generate_maps.py`, `tools/validate_maps.py` and the renderer. Two thumbs, swiping on glass, phone held in landscape. `SPEC.md` (v1.1) and `js/config.js` win over this file if they ever disagree.
+Contract for the charts, their tools and the renderer. **To make or change a chart start from §3.8–3.10**: they are the newest, come from a play test, and win over the older parts of §3 and over the shares marked W in §2. Two thumbs, swiping on glass, phone held in landscape. `SPEC.md` (v1.1) and `js/config.js` win over this file if they ever disagree.
 
-Where a number comes from: **[M]** measured here (real layout and hit code, simulated player `tests/human-sim.mjs`, or the old test charts) · **[S]** from a published guide, link in §10 · **[J]** our judgement, change it freely after a play test. Nothing here has been tried by a person on a real phone yet. The simulator is a model: trust its comparisons, not its decimals.
+Where a number comes from: **[M]** measured here (real layout and hit code, simulated player `tests/human-sim.mjs`, or the old test charts) · **[S]** from a published guide, link in §10 · **[J]** our judgement, change it freely after a play test. [client] = the client's own words after playing on their phone. The simulator is a model: trust its comparisons, not its decimals.
 
 **Words.** *Swing* = one gesture of one thumb: a note, a chain, or a stack. A *double* is one hit but two swings. *Gap* = start of a swing minus the LAST element of that thumb's previous swing. *Outer / inner lane* = 0,3 / 1,2. Slots are written (lane,row) for the left thumb, row 0 = bottom; mirror the lane (3 − lane) for the right thumb. Pixels are CSS px at 844×390: lane step 126, row step 85, hit radius 61.
 
@@ -17,7 +17,7 @@ Where a number comes from: **[M]** measured here (real layout and hit code, simu
 8. Few accents, on the strongest hits. If everything is an accent, nothing is. [S]
 9. Tension needs rest: pauses at phrase ends, one beat of silence before a drop. [S]
 10. Each difficulty is the next one with things taken away, never a different song. [S]
-11. `hard` is the anchor. The client likes it: do not re-tune it, only repair it (§5).
+11. Charts are written as a score, from the separate tracks (§3.8–3.10). `hard` comes first and is the anchor of the other three.
 12. Beat Saber rules about wrists, body, bombs, walls and resets for pain do not apply: a thumb can lift off the glass.
 
 ## 2. Hard limits
@@ -143,27 +143,65 @@ Rank the hits of a section by onset strength: bottom 70 % plain singles, 0–1 s
 - **Drop**: build ramps, last chain on beat 3 or 4, then ≥ 1 empty beat for both thumbs, then a double on the drop's first kick. That double and the last one of the song go **down** (D+D, or DL+DR; W): the strokes before them are chosen so that both thumbs arrive from below. Doubles that go up belong inside a phrase. On the first 2 bars of a drop use the section's plainest motif at full size. Save runs for bars 3–8.
 - **After the peak**: the 4 s after any window above 1.35 × average stay below 1.2 × average (a drop runs at 1.15–1.3, so it can go on, but it must breathe) (W). Break and verse breathe.
 
-### 3.8 Charts written as a score: playing the instruments
-The client on the generated charts: positions fine, but cutting "does not feel like keeping the beat or following the melody". Measured: where the music of phonk1 came back unchanged, the rhythm of the cuts never did. The search picks the loudest sounds one by one; it does not know what a riff is. So a chart can now be written as a score, `tools/scores/<song>.<level>.txt`, and `tools/arrange.py` turns it into a map (first: phonk1 hard).
+### 3.8 Method: charts written as a score, playing the instruments
+**This is how charts are made from now on.** The client on the generated charts: positions fine, but cutting "does not feel like keeping the beat or following the melody". Measured: where the music of phonk1 came back unchanged, the rhythm of the cuts never did. The search of `generate_maps.py` picks the loudest sounds one by one; it does not know what a riff is. The first chart written as a score (phonk1 hard) was "much better, more pleasant to play". The generated charts stay until each song is redone.
 
-What ten Beat Saber maps do at Hard (BeatSaver, nine rated ≥ 0.98 and one 0.87 that the BSMG wiki gives as an example, 105–141 BPM; only the note files were read) [M]:
+1. **Get the separate tracks** (the client: Suno, "Get Stems") and read them: `python3 tools/stems.py <song> DIR` → `analysis/parts/<song>.json`, one character per 16th for kick, clap, hat, bass, melody, with the pitches. The tracks are not committed, the reading is. The names of the tracks are not reliable: in phonk1 part of the cowbell is inside "Drums".
+2. **Write the song down in one paragraph**: sections, the riff (steps and pitches), what the drums do, the bars that break the pattern. This goes at the top of the score.
+3. **One instrument for each thumb, for a whole section**: one keeps the beat, the other plays the melody [S: "pedal point"]. Not always the same thumb (the real maps have no fixed side): swap at a section line, for instance in the second drop.
+4. **The rhythm of a riff never changes while the riff does not.** Arrows and slots may: A, A, B, end.
+5. **Sections differ by layers, not by new rhythms**: kick on 1, then on 1 and 3, then on all four. Where the drums stop, both thumbs share the melody. Where the drums speed up, the thumb on the drums speeds up too. A moment that happens once gets a figure that happens once.
+6. **Kick and snare: up and down; bass low; a melody goes where its pitch goes** [S: Freeek, level designer of Beat Saber]. In phonk1 the high note is a cut upwards on top, the low note a cut downwards at the bottom.
+7. **Write** `tools/scores/<song>.<level>.txt` (format at the top of `tools/arrange.py`), look at it under the instruments with `python3 tools/arrange.py <song>.<level> --dry --show`, repair until there are no ERRORs, then run it without `--dry`. Read every warning: keep it only for a reason you can say.
+8. **Order**: hard first (the client tries it), then expert = hard + more real sounds, normal = hard with things taken away, easy = normal with things taken away. Never another song: ≥ 92 % of the hits of a level exist one level up.
+9. Then all the checks of §7, and the client plays it. The checks prove that a chart is possible and tidy, not that it is fun.
 
-| median | those maps | our generated hard | phonk1 hard, score |
-|---|---|---|---|
-| swings per second | 2.7 | 2.7 | 3.1 |
-| bars with exactly the rhythm of the bar 1, 2, 4 or 8 before | 51 % | 23 % | 51 % |
-| cuts straight up or down | 63 % | 41 % | 71 % |
-| two bars where one hand keeps the beat and the other does not | 17 % | 36 % | 71 % |
-| changes of hand | 82 % | 96 % | 79 % |
+### 3.9 Flow: a thumb never cuts the same way twice, doubles take the arrow each thumb needs
+From the client's play test of phonk1 hard: at some doubles one thumb had to cut down after having just cut down; it stops, goes back up for nothing, and the flow breaks. The real maps agree [M, 18 maps, 29,000 swings]:
 
-1. **Separate the tracks first** (Suno "Get Stems"), align them, and write down on which 16ths each instrument strikes. The names of the tracks are not reliable: in phonk1 part of the cowbell is inside "Drums".
-2. **One instrument for each thumb, for a whole section** [S: "pedal point", one hand on the bass, the other on the lead]. Not always the same thumb: the maps above have no fixed side. Swap at a section line.
-3. **The rhythm of a riff never changes while the riff does not.** Arrows and slots may: A, A, B, end.
-4. **Sections differ by layers, not by new rhythms**: kick on 1, then on 1 and 3, then on all four. Where the drums stop, both thumbs share the melody.
-5. **Kick and snare: up and down; bass low; a melody goes where its pitch goes** [S: Freeek, level designer of Beat Saber]. In phonk1 the high note is a cut upwards on top, the low note a cut downwards at the bottom.
-6. The shares of §2 marked W (diagonals, dots, outer lanes, alternation, vertical runs) were tuned on the generated charts. A score may leave them; it may not leave an ERROR.
+| | easy | normal | hard | expert | expert+ |
+|---|---|---|---|---|---|
+| same direction twice for one hand (± 45°), median map | 9.7 % | 0 % | **0 %** | **0 %** | 0 % |
+| …worst map | 31 % | 7 % | 0 % | 0.2 % | 2.3 % |
+| doubles: down+down | 55 % | 31 % | 26 % | 22 % | 16 % |
+| up+up | 28 | 27 | 16 | 12 | 10 |
+| **one up, one down** | 13 | 24 | 26 | **34** | 29 |
+| opening | 3 | 9 | 11 | 11 | 11 |
+| closing | 0 | 0 | 1 | 2 | 6 |
+| both to the same side | 0 | 8 | 20 | 18 | 27 |
 
-Sources: GalaxyMaster, [On representation](https://docs.google.com/document/d/19YrYY4dl_dKfk--7bMpWNqKW2bZx93kvzegP6h7XN8M) and [What makes for a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [Freeek, PlayStation blog](https://blog.playstation.com/2019/06/27/how-the-beat-saber-devs-make-their-game-feel-so-fun/) · [Cytoid patterns](https://sites.google.com/site/cytoidcommunity/charting/extra-information-on-charting/patterns) · BSMG wiki, [Representation](https://bsmg.wiki/mapping/intermediate-mapping.html).
+1. **Each thumb alternates, always**: after a cut down one that goes up, whatever the time in between. ERROR if not.
+2. **The exception is a real break**: both thumbs silent for ≥ 2 beats before it, at most twice in a song, and not in every song [client]. Then the repeated arrow says "new start".
+3. **The arrows of a double come from the flow, not from the wish for a down+down.** Ask what each thumb did last: both up → down+down; one up, one down → one down, one up; both from an outward diagonal → closing; both from an inward one → opening (L+R arrows can follow both an up and a down diagonal).
+4. **To land a drop on down+down**, turn a thumb round before it: a bar with an odd number of strokes (`turn` in the score of phonk1) does it.
+5. **Allowed doubles**: down, up, one up one down, opening, closing (from the outer lanes only: two thumbs need the room). **Never both to the left or both to the right**: common on Beat Saber, where arms swing; uncomfortable for thumbs [client]. On easy and normal the two arrows are of the same family (both vertical, both diagonal, both horizontal).
+6. **Vary them**: no shape above 70 % of the doubles of a song.
+7. A double on the strong hit of the percussion, at a section start or an impact; it is also the way to play two instruments at once.
+
+### 3.10 The borders of a score
+Inside them the author is free; the point of the borders is that a chart stays playable and readable, not that all charts look alike. In §2 the hard limits (time, distance, hidden arrows, thumbs) stay as they are; the shares marked W were tuned on the generated charts, and for a score (`"made": "score"` in the map) these replace them. They are the range of the real maps, widened a little; outside it is a warning, except where it says ERROR.
+
+| | easy | normal | hard | expert |
+|---|---|---|---|---|
+| Swings/s over the song, ERROR | 1.1–1.7 | 1.55–2.45 | 2.1–3.3 | 2.9–4.5 |
+| Real maps: median (lowest–highest) | 1.1 (0.9–2.0) | 1.7 (1.3–2.6) | 2.7 (2.2–3.8) | 3.4 (1.7–4.4) |
+| Same way twice, ERROR | only §3.9.2 | same | same | same |
+| Hits off the 8ths | none | ≤ 25 %, only the riff's own, ERROR | 16th pairs (§2) | runs (§3.3) |
+| Bars with exactly the rhythm of the bar 1, 2, 4 or 8 before | ≥ 35 % | same | same | same (real maps 37–71 %) |
+| Notes in doubles | 4–20 % | 6–25 % | 8–25 % | 10–32 % |
+| One up one down: free time around | 0.80 s | 0.38 | 0.33 | 0.21 |
+| Diagonals | 0–15 % | 5–40 % | 15–50 % | 18–58 % |
+| L/R arrows | 0–25 % | 0–20 % | 0–20 % | 0–20 % |
+| Dots | none | none | none | none |
+| Change of thumb | free | free | 72–100 % | 65–100 % |
+| Outer lanes · bottom · top row | 40–88 · 8–38 · 8–36 % | same | same | same |
+| Swings of one thumb in 8 s | ≤ 75 % | same | same | same |
+| One thumb on every beat | ≤ 8 bars | same | same | same |
+| Straight up/down strokes in a row, one thumb | ≤ 24 | same | same | same |
+
+If a chart that the client likes breaks one of these, change the number and write why here.
+
+Where the numbers come from: the note files of 18 maps of BeatSaver (the site where players publish their maps for Beat Saber), sixteen rated 0.98 or more, and two charts of one song at 0.87–0.88, one of which the BSMG wiki gives as an example, 100–145 BPM: 7 easy, 7 normal, 10 hard, 12 expert, 16 expert+ charts. Only counted, nothing copied. Guides: GalaxyMaster, [On representation](https://docs.google.com/document/d/19YrYY4dl_dKfk--7bMpWNqKW2bZx93kvzegP6h7XN8M) and [What makes for a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [Freeek, PlayStation blog](https://blog.playstation.com/2019/06/27/how-the-beat-saber-devs-make-their-game-feel-so-fun/) · [Cytoid patterns](https://sites.google.com/site/cytoidcommunity/charting/extra-information-on-charting/patterns) · BSMG wiki, [Representation](https://bsmg.wiki/mapping/intermediate-mapping.html).
 
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it

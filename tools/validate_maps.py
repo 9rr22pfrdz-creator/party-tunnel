@@ -117,6 +117,40 @@ for _d, _r in RULES.items():       # older names, still read by some scripts
               maxDiagonalPct=15.0 if _d == 'easy' else 100.0)
 RULES['expert']['slotGap_'] = {'outer': 0.21, (1, 0): 0.23}      # inner (1,1) and (1,2): the visibility sum
 
+# §3.8, §3.9: charts written as a score ("made": "score" in the map) play the instruments, so the aims tuned on the
+# generated charts give way to the ranges seen in well-loved Beat Saber maps. Only what is listed here differs.
+SCORE = {
+    'easy': {'doublePct': (4, 20), 'diag': (0, 15), 'lr': (0, 25), 'dots': (0, 0), 'chains90': (0, 6), 'midRow': (30, 80), 'splitFree': 0.80},
+    'normal': {'doublePct': (6, 25), 'diag': (5, 40), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 10), 'midRow': (30, 75), 'splitFree': 0.38,
+               'grid': 1, 'offGrid': 25},
+    'hard': {'doublePct': (8, 25), 'diag': (15, 50), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (2, 16), 'midRow': (30, 75), 'splitFree': 0.33,
+             'alternate': (72, 100), 'twoSlot': (0, 20)},
+    'expert': {'doublePct': (10, 32), 'diag': (18, 58), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (2, 24), 'midRow': (30, 75), 'splitFree': 0.21,
+               'alternate': (65, 100), 'twoSlot': (0, 25)},
+}
+for _d, _r in SCORE.items():
+    _r.update(rows=((8, 38), (8, 36)), outer=(40, 88), balance=0.75, beatOwner=8, vertical=24, riff=35, density=0.22,
+              repeats=2, repeatRest=2.0)
+
+
+def rules_for(m):
+    R = RULES[m['difficulty']]
+    return dict(R, **SCORE[m['difficulty']]) if m.get('made') == 'score' else R
+
+
+def pair_shape(l, r):
+    """Shape of a double from its two arrows: down, up, split (one up, one down), open, closed; None = both thumbs
+    to the same side, which is never used (§3.9)."""
+    (lx, ly), (rx, ry) = GV[l], GV[r]
+    if lx * rx > 0.01:
+        return None
+    if ly * ry < -0.01:
+        return 'split'
+    if abs(lx) < 0.1 and abs(rx) < 0.1:
+        return 'up' if ly > 0 else 'down'
+    return 'open' if lx < -0.1 or rx > 0.1 else 'closed'
+
+
 # §4.1 table (slots as seen by the left thumb): A -> B, forbidden gaps [lo, hi) per difficulty
 HIDDEN = {
     'easy': {((1, 1), (1, 1)): (0, .63), ((1, 1), (1, 0)): (0, .83), ((1, 1), (0, 0)): (0, 1.0),
@@ -805,7 +839,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     g = R_.grid = Grid(ana)
     E, W = R_.E, R_.W
     diff, notes = m['difficulty'], m['notes']
-    R = RULES[diff]
+    R, score = rules_for(m), m.get('made') == 'score'
     N, end = len(notes), m['musicEnd']
     p90 = end / 90.0
     pct = lambda a, b: 100.0 * a / b if b else 0.0
@@ -829,6 +863,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         E('grid', 'hit off the %s grid' % ('16th' if R['grid'] == 1 else '8th'), t=h['t'])
     if len(off) > 12:
         E('grid', '%d more hits off the grid' % (len(off) - 12))
+    st['off8Pct'] = round(pct(sum(h['p'] % 2 for h in hits), len(hits)), 1)
+    if st['off8Pct'] > R.get('offGrid', 100) + PCT_TOL:
+        E('grid', '%.0f %% of the hits are off the 8ths (max %d, and only to follow the riff)' % (st['off8Pct'], R['offGrid']))
     miss = [s for s in swings if not near(onsets, s['t0'], ONSET_TOL)]
     st['onOnsetPct'] = round(pct(S - len(miss), S), 1)
     if st['onOnsetPct'] < ON_ONSET_PCT:
@@ -913,6 +950,11 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
             elif ang <= 50:
                 resets += gap < 1.20
                 reset_list.append((gap, s))
+                if score:
+                    alone = s['t0'] - max(x['t1'] for x in swings if x['t0'] < s['t0'] - SIMUL)
+                    beat = g.beat(p['t0'])
+                    if alone < R['repeatRest'] * beat - GAP_TOL:
+                        E('repeat-dir', '%s: same direction twice, and no break in the music (both thumbs silent for %.1f beats, min %g)' % (what, alone / beat, R['repeatRest']), **at)
                 if gap < R['resetGap'] - GAP_TOL:
                     E('reset', '%s: same way again after %.3f s (min %.2f)' % (what, gap, R['resetGap']), **at)
                 elif R['resetPct'] and gap < 0.90 and acc(s['t0']) < 0.5:
@@ -924,6 +966,8 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
                     E('top-twice', 'two cuts in a row on the inner top slot', **at)
                 elif s['t0'] - p['t1'] < R['topGap'] - GAP_TOL:
                     E('top-gap', 'next note %.3f s after a cut on (%d,2) (min %.2f)' % (s['t0'] - p['t1'], tail_slot(p)[0], R['topGap']), **at)
+    if score and len(reset_list) > R['repeats']:
+        E('repeat-dir', 'the same direction twice in a row %d times (max %d per song)' % (len(reset_list), R['repeats']), t=min(s['t0'] for _, s in reset_list))
     npair = max(1, sum(angles.values()))
     st['angles'] = {str(k): round(pct(v, npair), 1) for k, v in angles.items()}
     st['resets'], st['turns'] = resets, turns
@@ -978,6 +1022,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
 
     doubles = [(i, h) for i, h in enumerate(hits) if h['L'] and h['R']]
     ud = inner = up_out = dn = 0
+    shapes = {}
     for i, h in doubles:
         a, b, at = h['L'], h['R'], dict(t=h['t'])
         dn += sum(1 for s in (a, b) for n in s['notes'] if abs(n['t'] - h['t']) < SIMUL)
@@ -990,7 +1035,18 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         if 'ANY' in pair:
             E('dot-place', 'dot in a double', **at)
             continue
-        if pair not in R['doubleDirs']:
+        if score:
+            shape = pair_shape(*pair)
+            shapes[shape] = shapes.get(shape, 0) + 1
+            if shape is None:
+                E('double-dirs', 'arrows %s+%s: both thumbs to the same side' % pair, **at)
+            elif shape == 'split' and free < R['splitFree'] - GAP_TOL:
+                E('double-dirs', 'one up, one down with only %.3f s free (min %.2f)' % (free, R['splitFree']), **at)
+            elif shape == 'closed' and (head_slot(a)[0] != 0 or head_slot(b)[0] != 3):
+                E('double-dirs', 'a closing double needs the outer lanes', **at)
+            elif diff in ('easy', 'normal') and sorted(map(abs, GV[pair[0]])) != sorted(map(abs, GV[pair[1]])):
+                E('double-dirs', 'arrows %s+%s together are hard to read on %s' % (pair + (diff,)), **at)
+        elif pair not in R['doubleDirs']:
             E('double-dirs', 'arrows %s+%s are not allowed together on %s' % (pair + (diff,)), **at)
         elif pair in (('U', 'D'), ('D', 'U')):
             ud += 1
@@ -1000,12 +1056,16 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         if any(x['lane'] == 1 and y['lane'] == 2 and x['row'] == y['row'] for x in a['notes'] for y in b['notes']):
             inner += 1
             outward = GV[pair[0]][0] < -0.1 and GV[pair[1]][0] > 0.1
-            if not R['innerPair']:
+            if not R['innerPair'] and not score:
                 E('double-inner', 'lanes 1 and 2 of one row together', **at)
             elif not (pair in (('U', 'U'), ('D', 'D')) or outward):
                 E('double-inner', 'lanes 1 and 2 of one row together with arrows %s+%s' % pair, **at)
     st['doubles'], st['doubleNotePct'] = len(doubles), round(pct(dn, N), 1)
     st['doubleUpOutPct'] = round(pct(up_out, len(doubles)), 0)
+    if score:
+        st['doubleShapes'] = shapes
+        if len(doubles) >= 6 and max(shapes.values()) > 0.7 * len(doubles):
+            W('double-shape', '%d of %d doubles have the same shape (%s): vary them' % (max(shapes.values()), len(doubles), max(shapes, key=lambda k: shapes[k])))
     if ud > 0.10 * len(doubles) + 1e-9 and ud > 1:
         E('double-share', '%d of %d doubles are U+D (max 10 %%)' % (ud, len(doubles)))
     if inner > 0.20 * len(doubles) + 1e-9 and R['innerPair'] and inner > 1:
@@ -1060,8 +1120,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     dens45 = sum(1 for x in strength if x >= 0.45) / end
     target = min(R['sps'], 0.85 * dens45)
     st['target'] = round(target, 2)
-    if not 0.85 * target - 0.005 <= avg <= 1.15 * target + 0.005:
-        E('density', '%.2f swings/s over the song (%.2f-%.2f)' % (avg, 0.85 * target, 1.15 * target))
+    room = R.get('density', 0.15)
+    if not (1 - room) * target - 0.005 <= avg <= (1 + room) * target + 0.005:
+        E('density', '%.2f swings/s over the song (%.2f-%.2f)' % (avg, (1 - room) * target, (1 + room) * target))
     drop = last_drop(m['sections'], ts[-1])
     peak, at = window_max(ts, 4.0)
     st['peak4'], st['npsPeak4s'] = peak / 4.0, window_max([n['t'] for n in notes], 4.0)[0] / 4.0
@@ -1159,7 +1220,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     last = hits[-1]
     if not (last['L'] and last['R']):
         E('end', 'the last hit is not a double', t=last['t'])
-    elif diff == 'easy' and (last['L']['dir'], last['R']['dir']) != ('D', 'D'):
+    elif diff == 'easy' and not score and (last['L']['dir'], last['R']['dir']) != ('D', 'D'):
         E('end', 'the last double must be D+D on easy', t=last['t'])
     if last['t'] < end - END_WITHIN - GAP_TOL:
         E('end', 'last hit %.2f s before the end of the music (max %.0f)' % (end - last['t'], END_WITHIN), t=last['t'])
@@ -1289,7 +1350,7 @@ def same_or_mirror(a, b):
 
 def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_list, doubles, avg, drop, acc):
     """The wishes of §3 (all warnings): rhythm that repeats, hands, positions, emphasis, drops."""
-    W = R_.W
+    W, score = R_.W, m.get('made') == 'score'
     diff, notes = m['difficulty'], m['notes']
     N, S, ts = len(notes), len(swings), [s['t0'] for s in swings]
     pct = lambda a, b: 100.0 * a / b if b else 0.0
@@ -1306,14 +1367,21 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     now = {p for p in grid_ps if p - 32 >= p0 and sec(g.time(p)) == sec(g.time(p - 32)) != -1}
     then = {p + 32 for p in grid_ps if p + 32 <= p1 and sec(g.time(p)) == sec(g.time(p + 32)) != -1}
     st['maskPct'] = round(pct(len(now & then), len(now | then)), 0)
-    if len(now) >= 8 and st['maskPct'] < 70 - PCT_TOL:
+    if len(now) >= 8 and st['maskPct'] < 70 - PCT_TOL and not score:
         W('mask', '%.0f %% of the steps used are shared with 2 bars earlier in the section (aim 70)' % st['maskPct'])
+    bars = {}
+    for p in grid_ps:
+        bars.setdefault(p // 16, set()).add(p % 16)
+    known = [b for b in bars if len(bars[b]) >= 3 and any(b - k in bars for k in (1, 2, 4, 8))]
+    st['riffPct'] = round(pct(sum(any(bars.get(b - k) == bars[b] for k in (1, 2, 4, 8)) for b in known), len(known)), 0)
+    if score and len(known) >= 8 and st['riffPct'] < R['riff'] - PCT_TOL:
+        W('riff', '%.0f %% of the bars have exactly the rhythm of the bar 1, 2, 4 or 8 before (aim %d)' % (st['riffPct'], R['riff']))
     later = [s for s in swings if s['p'] - 32 >= hits[0]['p']]
     for key, lags in (('echoPct', (32,)), ('echo4Pct', (32, 64))):          # of the swings that have one at the same step
         old = [(s, [o for lag in lags for o in at_p.get(s['p'] - lag, [])]) for s in later]
         old = [x for x in old if x[1]]
         st[key] = round(pct(sum(any(same_or_mirror(s, o) for o in l) for s, l in old), len(old)), 0)
-    if st['echo4Pct'] < 50 - PCT_TOL:
+    if st['echo4Pct'] < 50 - PCT_TOL and not score:                         # a score is judged by its rhythm (riff)
         W('echo', '%.0f %% of the swings repeat or mirror the one at the same step 2 or 4 bars earlier (aim 50)' % st['echo4Pct'])
 
     # density over the song
@@ -1363,10 +1431,10 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     for t in ts:
         n = bisect.bisect_left(ts, t + 8.0) - bisect.bisect_left(ts, t)
         l = bisect.bisect_left(lt, t + 8.0) - bisect.bisect_left(lt, t)
-        if n >= 10 and max(l, n - l) > 0.65 * n + 0.5:
+        if n >= 10 and max(l, n - l) > R.get('balance', 0.65) * n + 0.5:
             bad = max(bad or (0, 0), (max(l, n - l) / n, t))
     if bad:
-        W('balance', 'one thumb has %.0f %% of the swings of 8 s (max 65)' % (100 * bad[0]), t=bad[1])
+        W('balance', 'one thumb has %.0f %% of the swings of 8 s (max %.0f)' % (100 * bad[0], 100 * R.get('balance', 0.65)), t=bad[1])
 
     beats, own = {}, (0, 0, 'L')
     for h in hits:
@@ -1377,11 +1445,11 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
         for b in range(b0, hits[-1]['p'] // 16 + 2):
             if OTHER[x] in beats.get(b, ()) or b > hits[-1]['p'] // 16:
                 n = b - b0
-                if n > 4 and sum(len(beats.get(q, ())) for q in range(b0, b)) >= 2 * n:
+                if n > R.get('beatOwner', 4) and sum(len(beats.get(q, ())) for q in range(b0, b)) >= 2 * n:
                     own = max(own, (n, g.time(16 * b0), x))
                 b0 = b + 1
     if own[0]:
-        W('beat-owner', 'one thumb plays every beat for %d bars (aim <= 4)' % own[0], t=own[1], hand=own[2])
+        W('beat-owner', 'one thumb plays every beat for %d bars (aim <= %d)' % (own[0], R.get('beatOwner', 4)), t=own[1], hand=own[2])
     loop, run = (0, 0), 0
     for b in range(hits[0]['p'] // 16 + 2, hits[-1]['p'] // 16, 2):         # two bars like the two before
         a = [s for s in swings if 16 * b <= s['p'] < 16 * b + 32]
@@ -1400,8 +1468,9 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     st['rowPct'], st['outerPct'] = [round(pct(x, N)) for x in rows], round(pct(outer, N), 0)
     top = sum(n['row'] == 2 and n['lane'] in (1, 2) for n in notes)
     st['innerTopPct'] = round(pct(top, N), 1)
-    aims = [('bottom row', pct(rows[0], N), 12, 22), ('middle row', pct(rows[1], N)) + R['midRow'],
-            ('top row', pct(rows[2], N), 18, 28), ('outer lanes', pct(outer, N), 48, 60)]
+    low, high = R.get('rows', ((12, 22), (18, 28)))
+    aims = [('bottom row', pct(rows[0], N)) + low, ('middle row', pct(rows[1], N)) + R['midRow'],
+            ('top row', pct(rows[2], N)) + high, ('outer lanes', pct(outer, N)) + R.get('outer', (48, 60))]
     for name, v, lo, hi in aims:
         if not lo - 1 <= v <= hi + 1:
             W('position', '%s: %.0f %% of the notes (aim %d-%d)' % (name, v, lo, hi))
@@ -1419,8 +1488,8 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     st['verticalRun'] = vert[0]
     if corner:
         W('corner', '%d times two notes in a row in the bottom corner above 3 swings/s' % len(corner), t=corner[0]['t0'], hand=corner[0]['hand'])
-    if vert[0] > 10:
-        W('vertical-run', '%d pure up/down strokes in a row (aim <= 10)' % vert[0], t=vert[1], hand=vert[2])
+    if vert[0] > R.get('vertical', 10):
+        W('vertical-run', '%d pure up/down strokes in a row (aim <= %d)' % (vert[0], R.get('vertical', 10)), t=vert[1], hand=vert[2])
 
     # §3.6 something new first comes alone and early
     first = {}
@@ -1431,7 +1500,7 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
         if s['kind'] == 'chain' and len(s['notes']) == 3:
             first.setdefault('3-link chain', s)
     for i, h in doubles:
-        if (h['L']['dir'], h['R']['dir']) in (('U', 'D'), ('D', 'U')):
+        if (h['L']['dir'], h['R']['dir']) in (('U', 'D'), ('D', 'U')) and not score:
             first.setdefault('U+D double', h['L'])
     if diff == 'expert':
         fast = [s for gap, s in reset_list if gap < 0.90]
@@ -1450,7 +1519,7 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
     # §3.7 emphasis
     if R['twoSlot'] and not R['twoSlot'][0] - PCT_TOL <= st['twoSlotPct'] <= R['twoSlot'][1] + PCT_TOL:
         W('two-slot', '%.1f %% of the moves are two slots long (aim %d-%d)' % (st['twoSlotPct'], R['twoSlot'][0], R['twoSlot'][1]))
-    if R['twoSlot'] and len(doubles) >= 6 and not 13 <= st['doubleUpOutPct'] <= 32:
+    if R['twoSlot'] and len(doubles) >= 6 and not score and not 13 <= st['doubleUpOutPct'] <= 32:
         W('double-shape', '%.0f %% of the doubles go up or out (aim 15-30)' % st['doubleUpOutPct'])
     ranks = sorted(acc(h['t']) for h in hits)
     rank = [50.0 * (bisect.bisect_left(ranks, v) + bisect.bisect_right(ranks, v)) / len(ranks) for v in [acc(h['t']) for i, h in doubles]]
@@ -1465,7 +1534,7 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
             continue                                                    # §5 checks that the hit exists
         if not (hits[i]['L'] and hits[i]['R']):
             W('drop', 'the first hit of the drop is not a double', t=hits[i]['t'])
-        elif any(GV[hits[i][x]['eff']][1] > -0.1 for x in 'LR'):
+        elif not score and any(GV[hits[i][x]['eff']][1] > -0.1 for x in 'LR'):
             W('drop', 'the double on the drop does not go down', t=hits[i]['t'])
         if i and hits[i]['t'] - hits[i - 1]['end'] < g.beat(hits[i - 1]['t']) - GAP_TOL:
             W('drop', '%.2f s of silence before the drop (aim one empty beat)' % (hits[i]['t'] - hits[i - 1]['end']), t=hits[i]['t'])

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Charts written as a score: which instrument each thumb plays, bar by bar (docs/MAPPING.md §3.8).
+"""Charts written as a score: which instrument each thumb plays, bar by bar.
 
     python3 tools/arrange.py phonk1.hard            writes maps/phonk1.hard.json and checks it
     python3 tools/arrange.py phonk1.hard --dry      only checks
+    python3 tools/arrange.py phonk1.hard --show     also prints the chart bar by bar under the instruments it plays
+                                                    (needs analysis/parts/<song>.json, made by tools/stems.py)
 
-A score (tools/scores/<song>.<level>.txt) has two kinds of lines; `#` starts a comment.
+Rules and method: docs/MAPPING.md §3.8-3.10. A score (tools/scores/<song>.<level>.txt) has two kinds of lines; `#` starts a comment.
 
     riff = 3 U01, 6 D11, 10 U02, 14 D00             a named figure
     12 | kick2 | riff                               bar 12: left thumb | right thumb (figures or strokes; - = rests)
@@ -93,13 +95,55 @@ def chart(song, level, text):
             n['chain']['id'] = ids.setdefault(n['chain']['id'], len(ids))
     r4 = lambda v: round(v, 4)
     return {
-        'version': 1, 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
+        'version': 1, 'made': 'score', 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
         'leadTime': V.read_config_leadtimes()[level], 'duration': r4(a['duration']), 'musicEnd': r4(a['musicEnd']),
         'beats': [r4(x) for x in a['beats']], 'downbeats': [r4(x) for x in a['downbeats']],
         'sections': [{'t0': r4(s['t0']), 't1': r4(s['t1']), 'energy': s['energy'], 'kind': s['kind']} for s in a['sections']],
         'events': [{'t': r4(e['t']), 'type': e['type']} for e in a['events']],
         'notes': [dict(id=i, **n) for i, n in enumerate(notes)],
     }
+
+
+SHOWN = ('kick', 'clap', 'hat', 'bass', 'melody')
+SIGN = dict(U='↑', D='↓', L='←', R='→', UL='↖', UR='↗', DL='↙', DR='↘', ANY='•')
+
+
+def show(m):
+    """One block per bar: what each thumb does on every 16th, over what each instrument does there."""
+    path = os.path.join(ROOT, 'analysis', 'parts', m['song'] + '.json')
+    parts = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            parts = json.load(f)['parts']
+    a = V.load_analysis(m['song'])
+    P = np.array(a['grid']['pulses'])
+    P = P[int(np.argmin(np.abs(P - a['downbeats'][0]))):]
+    grid = {}
+    by = V.group_swings(m['notes'])
+    tally = {}
+    for x in 'LR':
+        for s in by[x]:
+            p = int(np.argmin(np.abs(P - s['t0'])))
+            grid[p, x] = SIGN[s['dir']] + {'chain': str(len(s['notes'])), 'stack': '+'}.get(s['kind'], ' ')
+            c = next((c for c in m['sections'] if c['t0'] - .05 <= s['t0'] < c['t1'] - .05), m['sections'][-1])
+            for k in SHOWN:
+                rows = parts.get(k, [])
+                hit = rows[p // 16][p % 16] if p // 16 < len(rows) else '.'
+                t = tally.setdefault((round(c['t0'], 1), c['kind'], x), {}).setdefault(k, [0, 0])
+                t[0] += hit in '56789'
+                t[1] += 1
+    for b in range(min(p for p, _ in grid) // 16, max(p for p, _ in grid) // 16 + 1):
+        print('bar %d  %.1f s' % (b, P[16 * b]))
+        print('   %-10s %s' % ('step', ''.join('%-2d' % i for i in range(16))))
+        for x, name in (('L', 'LEFT'), ('R', 'RIGHT')):
+            print('   %-10s %s' % (name, ''.join(grid.get((16 * b + i, x), '· ') for i in range(16))))
+        for k in SHOWN:
+            if k in parts:
+                print('   %-10s %s' % (k, ' '.join(parts[k][b]) if b < len(parts[k]) else ''))
+    if parts:
+        print('share of the strokes of each thumb that fall on a strong sound (5-9) of each instrument:')
+        for (t0, kind, x), t in sorted(tally.items()):
+            print('   %5.1f s %-6s %-5s %s' % (t0, kind, 'LEFT' if x == 'L' else 'RIGHT', '  '.join('%s %3.0f %%' % (k, 100 * v[0] / v[1]) for k, v in t.items())))
 
 
 def update_catalog(m, res):
@@ -121,6 +165,8 @@ def main(argv):
         with open(score_path(song, level), encoding='utf-8') as f:
             m = chart(song, level, f.read())
         res = V.validate(m, V.load_analysis(song))
+        if '--show' in argv:
+            show(m)
         V.report(name, res)
         bad += bool(res['errors'])
         if '--dry' not in argv and not res['errors']:
