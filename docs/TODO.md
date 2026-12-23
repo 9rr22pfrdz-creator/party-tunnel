@@ -18,7 +18,7 @@ I record salvati di quelle canzoni si cancellano da soli all'avvio successivo.
 
 ## Stato della versione 1.1 (23 dicembre 2026)
 
-Salvataggi continui su `main`; il gioco online (`gh-pages`) si aggiorna solo a controlli finiti.
+Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin main:gh-pages`, solo a controlli finiti.
 
 - [x] 6 canzoni nuove allungate (`tools/extend_songs.py`, `tools/song_edits.json`; i WAV originali li ha il cliente)
 - [x] regole delle mappe dalle guide della community (`docs/MAPPING.md`)
@@ -26,7 +26,7 @@ Salvataggi continui su `main`; il gioco online (`gh-pages`) si aggiorna solo a c
 - [x] colori sinistra/destra, camera, lista canzoni, sottomenu «Vecchie»
 - [x] revisione indipendente: musicalità, giocabilità, partita intera nel browser, codice
 - [x] correzioni dalla revisione, poi tutti i controlli del README
-- [ ] pubblicazione: `git push origin main:gh-pages`
+- [x] pubblicazione su `gh-pages` (23 dicembre 2026)
 - [ ] prova del cliente su iPhone: Esperto, colori, velocità percepita, giunte (dubstep 0:57)
 
 Piccoli ritocchi rimasti, per il prossimo giro di mappe (dopo il parere del cliente):
