@@ -63,7 +63,7 @@
         if (e && (e.target && e.target.tagName === 'SCRIPT')) fail('Errore di caricamento. Ricarica la pagina.');
       }, true);
       window.__ptBootFail = fail;
-      setTimeout(function () { fail('Caricamento lento… controlla la connessione e ricarica.'); }, 20000);
+      setTimeout(function () { fail(window.PT_NATIVE ? 'Qualcosa non va: chiudi l’app e riaprila.' : 'Caricamento lento… controlla la connessione e ricarica.'); }, 20000);
     })();
   </script>
   <script type="module" src="./js/main.js"></script>

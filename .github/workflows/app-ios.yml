@@ -1,5 +1,5 @@
-# Builds the iPhone app on a Mac of GitHub and plays a song in a simulated iPhone Air. Pictures and logs go to the
-# branch "prova-app" (always one single commit). The haptics cannot be tried here: the simulator does not vibrate.
+# Builds the iPhone app on two Macs of GitHub (Xcode 27 and Xcode 26) and plays a song in a simulated iPhone Air. Pictures
+# and logs go to the branches "prova-app-…" (always one single commit). The simulator does not vibrate.
 name: app iPhone
 on:
   workflow_dispatch:
@@ -8,18 +8,24 @@ on:
     paths: ['app/**', '!app/**/*.md', '.github/workflows/app-ios.yml', 'js/native.js']
 permissions:
   contents: write
-concurrency:
-  group: app-ios
-  cancel-in-progress: true
 jobs:
   build:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [xcode-27, macos-26]
+    runs-on: ${{ matrix.mac }}
+    concurrency:
+      group: app-ios-${{ matrix.mac }}
+      cancel-in-progress: true
     timeout-minutes: 25
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       APP: com.partytunnel.prova
     steps:
       - uses: actions/checkout@v4
+      - name: Xcode 27.2, the one of the iOS on the client's phone
+        if: matrix.mac == 'xcode-27'
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer" >> "$GITHUB_ENV"
       - name: Build for a real iPhone (unsigned) and for the simulator
         run: |
           mkdir -p out
@@ -39,6 +45,6 @@ jobs:
         if: always()
         run: |
           for f in out/build-*.txt; do tail -n 60 "$f" > "$f.tail" && mv "$f.tail" "$f"; done
-          cd out && git init -q -b prova-app && git add -A
+          cd out && git init -q -b prova-app-${{ matrix.mac }} && git add -A
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -q -m "Prova dell'app ($GITHUB_SHA)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" prova-app
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" prova-app-${{ matrix.mac }}

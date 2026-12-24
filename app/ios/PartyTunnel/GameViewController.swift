@@ -39,7 +39,6 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsInlineMediaPlayback = true
         config.userContentController.add(self, name: "pt")
-        config.userContentController.addUserScript(WKUserScript(source: hello(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         web.isOpaque = false
@@ -66,6 +65,10 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     }
 
     private func load() {
+        // Written anew each time: a page started again later must find the saves of now, not those of the launch.
+        let scripts = web.configuration.userContentController
+        scripts.removeAllUserScripts()
+        scripts.addUserScript(WKUserScript(source: hello(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
         var address = GameFiles.home
         #if DEBUG
         // Automatic trials: launch with  -pt "song=synthwave&diff=hard&autostart=1&autoplay=1"
@@ -83,14 +86,19 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
             taps += 1
             #endif
         case "play":
-            songOn = body["on"] as? Bool ?? false
-            UIApplication.shared.isIdleTimerDisabled = songOn
-            haptics.setPlaying(songOn)
+            setSong(on: body["on"] as? Bool ?? false)
         case "save":
             UserDefaults.standard.set(body["v"] as? String, forKey: Self.saveKey)
         default:
             log.error("unknown message \(kind, privacy: .public)")
         }
+    }
+
+    /// A song is on: the screen stays awake and the vibration motor ready.
+    private func setSong(on: Bool) {
+        songOn = on
+        UIApplication.shared.isIdleTimerDisabled = on
+        haptics.setPlaying(on)
     }
 
     // ---- leaving and coming back ---------------------------------------------------------------
@@ -104,8 +112,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     /// iOS may close the game's process when memory is short: start it again instead of a black screen.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         log.error("web process closed by iOS, starting again")
-        songOn = false
-        haptics.setPlaying(false)
+        setSong(on: false)
         load()
     }
 

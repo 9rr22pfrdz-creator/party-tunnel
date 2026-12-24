@@ -53,7 +53,15 @@ function sanitizeBest(b) {
   return out;
 }
 
-/** @param {{ load: () => string|null, save: (raw: string) => void }} [backup] second copy, read when the first is gone */
+/** The save that `raw` holds, null when there is none or it is damaged. */
+function parseSave(raw) {
+  try { const p = raw ? JSON.parse(raw) : null; return p && typeof p === 'object' ? p : null; } catch (e) { return null; }
+}
+
+/**
+ * @param {{ load: () => string|null, save: (raw: string) => void }} [backup]
+ *   second copy, kept by the phone app. The copy that was written last wins (`rev` counts the writes), a damaged one never.
+ */
 export function createStorage(key = STORAGE_KEY, backup = null) {
   let ls = null;
   try {
@@ -65,30 +73,25 @@ export function createStorage(key = STORAGE_KEY, backup = null) {
     ls = null;                      // private mode / disabled: memory only
   }
 
-  let data = emptyData();
-  if (ls || backup) {
-    try {
-      const raw = (ls && ls.getItem(key)) || (backup && backup.load());
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          data.settings = sanitizeSettings(parsed.settings);
-          data.best = sanitizeBest(parsed.best);
-          data.tutorialSeen = !!parsed.tutorialSeen;
-          if (parsed.last && typeof parsed.last === 'object' && typeof parsed.last.songId === 'string') {
-            data.last = { songId: parsed.last.songId, diffId: typeof parsed.last.diffId === 'string' ? parsed.last.diffId : 'easy' };
-            const m = parsed.last.main;                 // LEGACY-SHELF
-            if (m && typeof m === 'object') data.last.main = { songId: String(m.songId), diffId: String(m.diffId) };
-          }
-        }
-      }
-    } catch (e) {
-      data = emptyData();           // corrupted: start fresh (overwritten on next save)
+  let main = null;
+  try { main = parseSave(ls && ls.getItem(key)); } catch (e) { /* unreadable: like none */ }
+  const copy = parseSave(backup && backup.load());
+  const parsed = !main || (copy && num(copy.rev, 0) > num(main.rev, 0)) ? copy : main;
+  const data = emptyData();           // nothing saved or damaged: start fresh (overwritten on next save)
+  if (parsed) {
+    data.settings = sanitizeSettings(parsed.settings);
+    data.best = sanitizeBest(parsed.best);
+    data.tutorialSeen = !!parsed.tutorialSeen;
+    if (parsed.last && typeof parsed.last === 'object' && typeof parsed.last.songId === 'string') {
+      data.last = { songId: parsed.last.songId, diffId: typeof parsed.last.diffId === 'string' ? parsed.last.diffId : 'easy' };
+      const m = parsed.last.main;                 // LEGACY-SHELF
+      if (m && typeof m === 'object') data.last.main = { songId: String(m.songId), diffId: String(m.diffId) };
     }
   }
+  let rev = Math.max(num(main && main.rev, 0), num(copy && copy.rev, 0));
 
   function persist() {
-    const raw = JSON.stringify(data);
+    const raw = JSON.stringify(backup ? { ...data, rev: ++rev } : data);
     if (backup) backup.save(raw);
     if (!ls) return !!backup;
     try { ls.setItem(key, raw); return true; } catch (e) { return !!backup; }

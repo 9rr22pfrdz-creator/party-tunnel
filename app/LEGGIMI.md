@@ -55,5 +55,5 @@ Con l'Apple ID gratuito l'app **scade dopo 7 giorni**: ricollega l'iPhone e ripe
   `GameViewController` tiene insieme tutto. Le regole della vibrazione stanno nel gioco: `js/native.js`, provate da `tests/native.mjs`.
 - A ogni compilazione `ios/copy-game.sh` copia il gioco nell'app: niente da aggiornare a mano. Le canzoni «Vecchie» restano fuori.
 - `.github/workflows/app-ios.yml` compila e prova l'app in un iPhone Air simulato quando cambia `app/` o `js/native.js`, o a mano.
-  Foto e registri finiscono nel ramo `prova-app`. Il simulatore non vibra.
+  Foto e registri finiscono nei rami `prova-app-…`. Il simulatore non vibra.
 - `com.partytunnel.prova` è un nome di prova: per lo store ne servirà un altro, da decidere col cliente.

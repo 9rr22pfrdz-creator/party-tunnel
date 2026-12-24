@@ -64,8 +64,15 @@ export function nativeTests({ ok, eq }) {
         s = createStorage('app.key', backup);
         eq(s.getBest()['synthwave:hard'].score, 5000); eq(s.getSettings().haptics, 'light');
         s.saveSettings({ haptics: 'buzz' }); eq(s.getSettings().haptics, 'strong', 'sanitized');
+        const old = mem.get('app.key');                                     // the write that iOS had not finished…
+        s.recordResult('phonk1', 'expert', { score: 7000, accuracy: 90, rank: 'S', fullCombo: false, maxCombo: 9 });
+        mem.set('app.key', old);
+        s = createStorage('app.key', backup);
+        ok(s.getBest()['phonk1:expert'], '…is still in the newer copy'); s.setLast('phonk1', 'hard');
+        ok(JSON.parse(kept).best['phonk1:expert'] && JSON.parse(mem.get('app.key')).best['phonk1:expert'], 'and goes back to both');
+        mem.set('app.key', '{broken'); ok(createStorage('app.key', backup).getBest()['phonk1:expert'], 'damaged main copy');
         kept = '{broken'; mem.clear();
-        eq(Object.keys(createStorage('app.key', backup).getBest()).length, 0, 'broken copy: start fresh');
+        eq(Object.keys(createStorage('app.key', backup).getBest()).length, 0, 'both useless: start fresh');
         window.localStorage = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); }, removeItem() {} };
         kept = null; s = createStorage('app.key', backup); ok(s.persistent, 'the copy alone is enough');
         s.setTutorialSeen(); ok(createStorage('app.key', backup).isTutorialSeen());

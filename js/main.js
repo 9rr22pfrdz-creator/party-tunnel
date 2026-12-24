@@ -387,7 +387,7 @@ function startPreview(songId) {
     if (token !== previewToken) return;
     console.error(e);
     ui.setPreparing(false);
-    if (phase === 'select') showToast('Audio non disponibile, controlla la connessione');
+    if (phase === 'select') showToast(NATIVE ? 'Audio non disponibile, riprova' : 'Audio non disponibile, controlla la connessione');
   });
 }
 
@@ -422,7 +422,7 @@ async function startSong(songId, diffId) {
     console.error(e);
     ui.setPreparing(false);
     showToast(/map|mappa|HTTP 404/i.test(String(e && e.message)) ? 'Livello non disponibile' : 'Impossibile caricare il brano');
-    if (ui.screen === 'select') { phase = 'select'; startPreview(selSong); }
+    if (ui.screen === 'select') { phase = 'select'; releaseWakeLock(); startPreview(selSong); }
     else enterSelect();
     return false;
   }
@@ -490,6 +490,7 @@ function pauseGame(reason) {
   clearTimeout(tutorialTimer); tutorialTimer = 0;
   hideCountdown();
   phase = 'paused';
+  releaseWakeLock();                        // a forgotten pause must not keep the screen on
   input.setEnabled(false);
   input.clear();
   ui.showPause();
@@ -663,7 +664,7 @@ function installLifecycle() {
       audio.setBackground(true);
     } else {
       audio.setBackground(false);
-      if (game && GAME_PHASES.has(phase)) acquireWakeLock();
+      if (game && phase !== 'paused' && GAME_PHASES.has(phase)) acquireWakeLock();
       lastFrameNow = 0;
       scheduleResize();
     }
@@ -797,7 +798,7 @@ async function boot() {
     if (!catalog.length) throw new Error('catalogo vuoto');
   } catch (e) {
     console.error('[catalog]', e);
-    showFatal('Impossibile caricare i brani', 'Controlla la connessione e riprova.');
+    showFatal('Impossibile caricare i brani', NATIVE ? 'Chiudi l’app e riaprila.' : 'Controlla la connessione e riprova.');
     return;
   }
   oldSongs = legacySongs(await withTimeout(Promise.resolve(legacyJson), BOOT_LEGACY_MAX_MS, 'legacy').catch(() => null), catalog);   // LEGACY-SHELF
