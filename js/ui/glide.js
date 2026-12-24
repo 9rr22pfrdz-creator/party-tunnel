@@ -10,6 +10,7 @@
 // Containers that paint nothing are only looked into. Something that shows in one of the two shapes only fades in.
 // An element can say it with data-glide: "one" = move it as a whole · "skip" = it just follows what holds it ·
 // "fade" = away and back in the new place (strips that belong to an edge of the screen).
+// Words that stand directly in a painted box squash with it: give them an element of their own (span, b…).
 // What an interface needs for this: no size or condition taken from the window (see #ui in css/base.css).
 
 const SAME_PX = 1.5, SAME_SCALE = 0.04;     // closer than this to what the holder does already: it just follows
@@ -29,6 +30,7 @@ const isPicture = (el) => el instanceof SVGElement || el instanceof HTMLImageEle
 export function createGlide(root) {
   let nodes = null;           // pieces on the move, holders before what they hold
   let scrolls = [];           // [scroller, scrollTop]
+  let loose = [];             // lists that do not cut what they hold for now
 
   // ---- looking: where is everything (px from the middle of the screen, as laid out: root is not turned here)
   /** @returns {{ list: object[], scrollers: Element[] }} */
@@ -136,7 +138,7 @@ export function createGlide(root) {
       n.seen = n.leaves ? n.old.seen * (1 - smooth(k / 0.4))
         : n.fresh ? smooth((k - 0.45) / 0.55)
           : n.comes ? smooth((k - 0.6) / 0.4)
-            : n.kind === 'fade' ? smooth(Math.abs(k - 0.5) / 0.4 - 0.25)
+            : n.kind === 'fade' ? (k < 0.5 ? n.old.seen : 1) * smooth(Math.abs(k - 0.5) / 0.4 - 0.25)
               : lerp(n.old.seen, 1, smooth(k / 0.4));
       st.opacity = (n.cs.opacity * n.seen).toFixed(3);
       n.wrote = st.opacity;
@@ -158,6 +160,8 @@ export function createGlide(root) {
       if (n.veil) st.inset = '';
     }
     root.classList.remove('is-turning');
+    for (const el of loose) el.classList.remove('is-loose');
+    loose = [];
     for (const [el, top] of scrolls) if (el.scrollTop !== top) el.scrollTop = top;
     nodes = null; scrolls = [];
   }
@@ -174,10 +178,12 @@ export function createGlide(root) {
       if (nodes) {                                    // turned again half way: from where the pieces are drawn now
         for (const n of nodes) {
           if (n.fresh) continue;
-          if (k > 0) { before.set(n.el, { ...n.old, cut: n.cutOld }); continue; }
           const [ax, bx, ay, by] = n.m, b = n.laid;
-          before.set(n.el, { cx: ax * b.cx + bx, cy: ay * b.cy + by, w: ax * b.w, h: ay * b.h, font: n.at.font * ay, round: lerp(n.old.round, n.at.round, n.k), seen: n.fades ? n.seen : 1, cut: n.cutNow || null });
+          before.set(n.el, { cx: ax * b.cx + bx, cy: ay * b.cy + by, w: ax * b.w, h: ay * b.h, font: n.at.font * ay, round: lerp(n.old.round, n.at.round, n.k), seen: k > 0 ? n.old.seen : n.fades ? n.seen : 1, cut: k > 0 ? n.cutOld : n.cutNow || null });
         }
+        // a screen that opened during the turn is where it is
+        const known = new Set(nodes.map((n) => n.el));
+        for (const n of look().list) if (!known.has(n.el) && !nodes.some((m) => m.fresh && m.el.contains(n.el))) before.set(n.el, { ...n.at, seen: 1, cut: hiddenPart(n) });
         clean();
       } else {
         for (const n of look().list) before.set(n.el, { ...n.at, seen: 1, cut: hiddenPart(n) });
@@ -186,6 +192,8 @@ export function createGlide(root) {
       const { list, scrollers } = look();
       for (const n of list) n.cut = hiddenPart(n);
       scrolls = scrollers.map((el) => [el, el.scrollTop]);
+      loose = [...root.querySelectorAll('[data-scroll]')].filter((el) => getComputedStyle(el).visibility === 'visible');
+      for (const el of loose) el.classList.add('is-loose');
       root.classList.add('is-turning');               // scrollers stop cutting: each piece is cut by itself, on its way
       const laid = scrollers.length ? new Map(look().list.map((n) => [n.el, n])) : null;
       nodes = list.filter((n) => {
@@ -198,6 +206,11 @@ export function createGlide(root) {
         n.now = { cx: 0, cy: 0, w: 0, h: 0 };
         if (n.old && (n.kind === 'text' || n.kind === 'one')) {
           n.grow = n.kind === 'text' && n.old.font ? n.old.font / n.at.font : Math.sqrt((n.old.w * n.old.h) / (n.at.w * n.at.h));
+        }
+        if (n.old && k > 0) {                          // corrected on the way: drawn where it is now, home at the same time as before
+          const back = (now, end) => (now - k * end) / (1 - k);
+          if (n.grow) n.grow = back(n.grow, 1);
+          for (const q of ['cx', 'cy', 'w', 'h', 'font', 'round']) n.old[q] = back(n.old[q], n.at[q]);
         }
         return true;
       });

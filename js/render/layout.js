@@ -91,6 +91,17 @@ export function mixGrid(from, to, k) {
   };
 }
 
+/** The `from` that makes mixGrid(from, to, k) equal to `now`. */
+export function unmixGrid(now, to, k) {
+  const f = (a, b) => (a - k * b) / (1 - k);
+  return {
+    ...to,
+    ls: f(now.ls, to.ls), rs: f(now.rs, to.rs), b: f(now.b, to.b),
+    gc: to.h / 2 + f(now.gc - now.h / 2, to.gc - to.h / 2), cy: to.h / 2 + f(now.cy - now.h / 2, to.cy - to.h / 2),
+    unit: f(now.unit, to.unit), tall: f(now.tall, to.tall),
+  };
+}
+
 export function buildLayout(g) {
   const { w, h, portrait, ls, rs, b, gc, cy } = g;
   const Wpx = 3 * ls + b, Hpx = 2 * rs + b;

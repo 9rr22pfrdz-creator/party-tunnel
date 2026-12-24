@@ -298,14 +298,12 @@ function resize() {
   const next = [w, h, angle, dpr, safeArea, !!renderer].join();
   if (next === shape) return;
   shape = next;
-  const seen = document.visibilityState === 'visible' && !window.PT_AWAY && !reducedMotion();
+  const seen = running && document.visibilityState === 'visible' && !window.PT_AWAY && !reducedMotion();
   const change = view.set({ w, h, angle, other: borders !== safeArea.join() }, seen), turning = change === 'turn';
   borders = safeArea.join();
   if (change !== 'same') {
-    if (turning) {
-      if (input) input.clear();              // a thumb still on the glass: its swipe ends here
-      frameTimes.length = 0; slowSince = 0;
-    }
+    if (turning) { frameTimes.length = 0; slowSince = 0; }
+    if (input && change !== 'late') input.reshape();
     safe(() => ui.fit(view, () => {
       SAFE_VARS.forEach((n, i) => document.documentElement.style.setProperty(n, safeArea[i]));
     }, turning, change === 'late'));
@@ -647,7 +645,9 @@ const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIF
 const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
 const GAME_PHASES = new Set(['tutorial', 'playing', 'paused', 'countdown', 'failing', 'finishing']);
 
+let running = false;                         // before the first frame (loading, error) nothing can move
 function frame() {
+  running = true;
   requestAnimationFrame(frame);
   const now = performance.now();
   const dt = lastFrameNow ? clamp((now - lastFrameNow) / 1000, 0, 0.1) : 1 / 60;

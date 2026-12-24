@@ -8,7 +8,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { COLORS, COLOR_SHIFT } from '../config.js';
-import { fitGrid, mixGrid, buildLayout, makeProjector, applyCamera, makeScreen } from './layout.js';
+import { fitGrid, mixGrid, unmixGrid, buildLayout, makeProjector, applyCamera, makeScreen } from './layout.js';
 import { createEnvironment } from './environment.js';
 import { createNotes } from './notes.js';
 import { createFx2D } from './fx2d.js';
@@ -47,7 +47,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
   let insets = { ...DEFAULT_INSETS };
   let cssW = 0, cssH = 0, dprIn = 1, pr = 1;           // the glass
   let boxW = 0, boxH = 0, roll = 0, k = 1;             // the player's upright box on it, and the turn (js/view.js)
-  let grid = null, gridFrom = null;
+  let grid = null, gridFrom = null, goalKey = '';
   let layout = null, projector = null;
   let sized = '';
   let sceneKind = 'menu';
@@ -118,6 +118,9 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
   // ---- sizing / layout -------------------------------------------------------
   function relayout() {
     const goal = fitGrid(boxW, boxH, insets);
+    const key = [boxW, boxH, insets.top, insets.bottom].join();
+    if (gridFrom && k > 0 && k < 1 && key !== goalKey) gridFrom = unmixGrid(grid, goal, k);   // corrected on the way: from what is drawn now
+    goalKey = key;
     grid = gridFrom && k < 1 ? mixGrid(gridFrom, goal, k) : goal;
     const screen = makeScreen(cssW, cssH, roll);
     layout = buildLayout(grid);

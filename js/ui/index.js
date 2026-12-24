@@ -125,6 +125,7 @@ export function createUI(root, handlers = {}, features = {}) {
     else screens[name].classList.remove('no-anim');
     screens[name].classList.add('is-on');
     if (name !== 'game' && pauseOpen) ui.hidePause();
+    join();
   }
 
   function closeSettings() {
@@ -142,7 +143,16 @@ export function createUI(root, handlers = {}, features = {}) {
     const c = Math.abs(Math.cos(roll * Math.PI / 180)), s = Math.abs(Math.sin(roll * Math.PI / 180));
     return { w: view.sw * c + view.sh * s, h: view.sw * s + view.sh * c };
   };
+  let turning = null;
+  /** A screen opened while the picture turns: it joins the turn. */
+  function join() {
+    if (!glide.moving || !turning) return;
+    root.style.transform = '';
+    glide.begin(() => {}, coverAt(turning, turning.roll), turning.k);
+    lay(turning);
+  }
   function lay(view) {
+    turning = view;
     const a = view.roll * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
     const x = (view.sw - c * view.w + s * view.h) / 2, y = (view.sh - s * view.w - c * view.h) / 2;
     const turned = Math.abs(view.roll) > 1e-3 || Math.abs(x) > 0.01 || Math.abs(y) > 0.01;
@@ -219,6 +229,7 @@ export function createUI(root, handlers = {}, features = {}) {
       pause.show(gameCtx);
       pause.el.classList.add('is-on');
       root.dataset.paused = '1';
+      join();
     },
 
     hidePause() {
@@ -253,6 +264,7 @@ export function createUI(root, handlers = {}, features = {}) {
       settingsOpen = true;
       settingsView.el.classList.add('is-on');
       root.dataset.overlay = 'settings';
+      join();
     },
 
     hideSettings() { closeSettings(); },

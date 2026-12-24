@@ -1,7 +1,7 @@
 // The turn between portrait and landscape: js/view.js and the layout of the scene on its way (js/render/layout.js).
 import * as THREE from '../vendor/three/three.module.min.js';
 import { createView, turnEase, TURN_S } from '../js/view.js';
-import { fitGrid, mixGrid, buildLayout, computeLayout, makeProjector, applyCamera, makeScreen } from '../js/render/layout.js';
+import { fitGrid, mixGrid, unmixGrid, buildLayout, computeLayout, makeProjector, applyCamera, makeScreen } from '../js/render/layout.js';
 
 const near = (a, b, eps = 0.01) => Math.abs(a - b) <= eps;
 
@@ -77,6 +77,13 @@ export function viewTests({ ok, eq }) {
       for (let t = 0; t <= TURN_S; t += 0.01) { const k = turnEase(t); ok(k >= last && k <= 1, 'the ease only goes forward'); last = k; }
       v.set({ w: 800, h: 400 }); v.step(0.016); v.step(2);
       ok(v.k < 0.2, 'a frozen frame delays the turn, it does not skip it');
+    }],
+    ['layout: corrected on the way, the scene goes on from where it is drawn', () => {
+      const a = fitGrid(390, 844, { top: 120, bottom: 0 }), b = fitGrid(844, 390, { top: 60, bottom: 0 }), c = fitGrid(844, 380, { top: 80, bottom: 0 });
+      const now = mixGrid(a, b, 0.7), on = mixGrid(unmixGrid(now, c, 0.7), c, 0.7);
+      for (const q of ['ls', 'rs', 'b', 'unit', 'tall']) ok(near(on[q], now[q], 1e-6), q);
+      ok(near(on.gc - on.h / 2, now.gc - now.h / 2, 1e-6) && near(on.cy - on.h / 2, now.cy - now.h / 2, 1e-6), 'the same place on the glass');
+      ok(near(mixGrid(unmixGrid(now, c, 0.7), c, 1).gc, c.gc, 1e-6), 'and arrives at the new place');
     }],
     ['layout: the way between two shapes starts and ends exactly on them', () => {
       const a = fitGrid(400, 800, { top: 110, bottom: 0 }), b = fitGrid(800, 400, { top: 60, bottom: 0 });

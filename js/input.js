@@ -19,7 +19,7 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
   let enabled = false;
   let armed = false;                 // fingers are followed but draw and cut nothing yet
   let rect = { left: 0, top: 0, width: 1, height: 1 };
-  const active = new Map();          // pointerId -> blade id
+  const active = new Map();          // pointerId -> { id: blade id, gx, gy: where it is on the glass, x, y, rev: the same for the player }
   let seq = 0;
   let lastTime = 0;
   let lastEventT = -Infinity;
@@ -42,6 +42,22 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
   // view (js/view.js): the player's screen can be turned on the glass; positions are always the player's, upright
   const posOf = (e) => (view ? view.toBox(e.clientX - rect.left, e.clientY - rect.top) : { x: e.clientX - rect.left, y: e.clientY - rect.top });
 
+  const sideOf = (x) => (x < (view ? view.w : rect.width) / 2 ? 'L' : 'R');
+
+  /** While the screen turns, a thumb that rests on the glass moves over the picture: only what the thumb does is a swipe. */
+  function follow(a) {
+    if (!view || a.rev === view.rev) return;
+    const p = view.toBox(a.gx, a.gy);
+    tracker.shift(a.id, p.x - a.x, p.y - a.y, sideOf(p.x));
+    a.x = p.x; a.y = p.y; a.rev = view.rev;
+  }
+  function place(a, e) {
+    a.gx = e.clientX - rect.left; a.gy = e.clientY - rect.top;
+    const p = posOf(e);
+    a.x = p.x; a.y = p.y;
+    return p;
+  }
+
   function onDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.cancelable) e.preventDefault();
@@ -49,24 +65,27 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
     eventsSeen++;
     try { stage.setPointerCapture(e.pointerId); } catch (err) { /* not capturable (synthetic) */ }
     const { x, y } = posOf(e);
-    const side = x < (view ? view.w : rect.width) / 2 ? 'L' : 'R';
+    const side = sideOf(x);
     const id = `p${e.pointerId}_${++seq}`;
     // a pointer id that never got its pointerup (rare iOS glitch): close the old blade
     const old = active.get(e.pointerId);
     const t = timeOf(e);
-    if (old) tracker.end(old, t);
-    active.set(e.pointerId, id);
+    if (old) tracker.end(old.id, t);
+    const a = { id, gx: 0, gy: 0, x, y, rev: view ? view.rev : 0 };
+    place(a, e);
+    active.set(e.pointerId, a);
     tracker.start(id, side, x, y, t);
     lastTime = t;
     lastEventT = t;
   }
 
   function onMove(e) {
-    const id = active.get(e.pointerId);
-    if (!id) return;
+    const a = active.get(e.pointerId);
+    if (!a) return;
     if (e.cancelable) e.preventDefault();
     eventsSeen++;
-    if (armed) { const { x, y } = posOf(e); tracker.moveTo(id, x, y, timeOf(e)); return; }
+    follow(a);
+    if (armed || a.anew) { a.anew = false; const { x, y } = place(a, e); tracker.moveTo(a.id, x, y, timeOf(e)); return; }
     let list = null;
     if (typeof e.getCoalescedEvents === 'function') {
       try { list = e.getCoalescedEvents(); } catch (err) { list = null; }
@@ -74,21 +93,22 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
     if (!list || !list.length) list = [e];
     for (let i = 0; i < list.length; i++) {
       const ce = list[i];
-      const { x, y } = posOf(ce);
-      tracker.move(id, x, y, timeOf(ce));
+      const { x, y } = place(a, ce);
+      tracker.move(a.id, x, y, timeOf(ce));
     }
     lastEventT = lastTime = timeOf(e);
   }
 
   function onUp(e) {
-    const id = active.get(e.pointerId);
-    if (!id) return;
+    const a = active.get(e.pointerId);
+    if (!a) return;
     if (e.cancelable && e.type !== 'lostpointercapture') e.preventDefault();
-    if (e.type === 'pointerup' && !armed) {
-      const { x, y } = posOf(e);
-      tracker.move(id, x, y, timeOf(e));   // the lift position can complete a flick
+    if (e.type === 'pointerup' && !armed && !a.anew) {
+      follow(a);
+      const { x, y } = place(a, e);
+      tracker.move(a.id, x, y, timeOf(e));   // the lift position can complete a flick
     }
-    tracker.end(id, timeOf(e));
+    tracker.end(a.id, timeOf(e));
     active.delete(e.pointerId);
   }
 
@@ -147,6 +167,13 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
 
     /** Forget all blades and pending segments (new song / restart / resume). */
     clear() { tracker.clear(); active.clear(); },
+
+    /** The screen has a new shape: swipes and trails end here, thumbs on the glass go on from where they are. */
+    reshape() {
+      const mine = new Set();
+      for (const a of active.values()) { mine.add(a.id); follow(a); a.anew = true; }
+      tracker.keepOnly(mine);
+    },
 
     /** Re-read the stage rectangle (call after layout changes). */
     refresh: refreshRect,

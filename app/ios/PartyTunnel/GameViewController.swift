@@ -27,8 +27,6 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         super.viewDidLoad()
         view.backgroundColor = Self.night
         view.addSubview(web)
-        // iOS must turn its own things at once: the only movement the player sees is the game's. (The app has no other.)
-        UIView.setAnimationsEnabled(false)
     }
 
     /// The first moment in which the size, the direction and the borders of the screen are known: the game starts from them.
@@ -39,16 +37,27 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     }
 
     // ---- turning the phone ----------------------------------------------------------------------
-    // iOS turns its own things (home bar, edges) at once and without animation. The web view does not turn with them: it stays
-    // still on the glass, always as big as the screen held upright, and the game turns its own picture in one movement, on
-    // every screen, without building anything again (window.PT_VIEW, js/native.js).
+    // The web view stays still on the glass, always as big as the screen held upright, and the game turns its own picture in one
+    // movement, on every screen, without building anything again (window.PT_VIEW, js/native.js). iOS turns the window in 0.3 s
+    // and that cannot be switched off (tried: UIView.setAnimationsEnabled does not count here): the web view turns back
+    // together with it, by the same amount (Apple's Technical Q&A QA1890), so that nothing moves for who looks.
     private var angle = 0           // where the player's up is on the glass, clockwise from the top of the phone
     private var told = ""
     private var started = false
+    private var turns = 0           // turns of iOS under way
 
     override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
-        coordinator.animate(alongsideTransition: { _ in self.holdStill() }, completion: { _ in self.holdStill() })
+        let by = atan2(coordinator.targetTransform.b, coordinator.targetTransform.a)
+        turns += 1
+        coordinator.animate(alongsideTransition: { _ in
+            let now = atan2(self.web.transform.b, self.web.transform.a)
+            // A hair more than needed: from one landscape to the other it must go back the way iOS came, not round with it.
+            self.holdStill(turned: now - by + 0.0001)
+        }, completion: { _ in
+            self.turns -= 1
+            self.holdStill()
+        })
     }
 
     override func viewDidLayoutSubviews() {
@@ -61,8 +70,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         holdStill()
     }
 
-    func holdStill() {
-        guard let window = view.window, let scene = window.windowScene else { return }
+    /// turned: how the web view is to be drawn while iOS turns the window, instead of straight at its place.
+    func holdStill(turned: CGFloat? = nil) {
+        guard turned != nil || turns == 0, let window = view.window, let scene = window.windowScene else { return }
         // In a window smaller than the screen (iPad) there is no glass to stay still on: the page takes the window's shape.
         // The glass never turns, so its size does not depend on the order in which iOS changes the rest.
         let glass = scene.screen.fixedCoordinateSpace.bounds.size, size = view.bounds.size
@@ -76,7 +86,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         }
         web.bounds.size = whole ? glass : size
         web.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
-        web.transform = angle == 0 ? .identity : CGAffineTransform(rotationAngle: -CGFloat(angle) * .pi / 180)
+        web.transform = (whole ? turned : nil).map { CGAffineTransform(rotationAngle: $0) }
+            ?? (angle == 0 ? .identity : CGAffineTransform(rotationAngle: -CGFloat(angle) * .pi / 180))
         // Direction and borders change one after the other in the same turn of the run loop: the game hears of them once.
         DispatchQueue.main.async { self.tellView() }
     }

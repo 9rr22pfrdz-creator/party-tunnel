@@ -26,6 +26,7 @@ export function createView() {
     roll: 0,                    // degrees, now
     k: 1,                       // 0..1, part of the turn done
     moving: false,
+    rev: 0,                     // changes whenever toBox() gives something else
 
     /**
      * The glass changed size, or the phone was turned. angle: 0, 90, 180 or 270, where the player's up is.
@@ -43,7 +44,7 @@ export function createView() {
       const late = !turned && v.moving && smooth;
       const otherGlass = !first && !(near(v.sw, w) && near(v.sh, h));
       first = false;
-      v.sw = w; v.sh = h; v.w = nw; v.h = nh;
+      v.sw = w; v.sh = h; v.w = nw; v.h = nh; v.rev++;
       to = goal + delta;
       if (otherGlass && delta) aim(v.roll + delta);   // the app's window became another one (iPad): already upright, only slide
       if (turned) { from = v.roll; t = 0; started = false; v.k = 0; v.moving = true; } else if (!late) finish();
@@ -67,7 +68,7 @@ export function createView() {
     },
   };
   function aim(roll) {
-    v.roll = roll;
+    v.roll = roll; v.rev++;
     const q = roll / 90;
     if (Number.isInteger(q)) { cos = [1, 0, -1, 0][((q % 4) + 4) % 4]; sin = [0, 1, 0, -1][((q % 4) + 4) % 4]; }
     else { cos = Math.cos(roll * Math.PI / 180); sin = Math.sin(roll * Math.PI / 180); }

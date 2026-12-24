@@ -81,6 +81,13 @@ export class BladeTracker {
     const b = this._blades.get(id);
     if (b && b.active) b.points = [{ x, y, t }];
   }
+  /** The screen moved under a finger, not the finger over the screen: the blade goes along, and nothing is cut by it. */
+  shift(id, dx, dy, side) {
+    const b = this._blades.get(id);
+    if (!b) return;
+    b.side = side;
+    for (const p of b.points) { p.x += dx; p.y += dy; }
+  }
   /** The song clock (re)starts at t: resting blades begin there, whatever the clock said when they landed. */
   restamp(t) {
     for (const [id, b] of this._blades) {
@@ -102,6 +109,12 @@ export class BladeTracker {
 
   /** End every blade (e.g. on pause). */
   endAll(t) { for (const b of this._blades.values()) if (b.active) this.end(b.id, t); }
+
+  /** Forget the blades but these, and the segments nobody took yet. */
+  keepOnly(ids) {
+    for (const id of this._blades.keys()) if (!ids.has(id)) this._blades.delete(id);
+    this._segs.length = 0;
+  }
 
   /** Forget everything (new song). */
   clear() { this._blades.clear(); this._segs.length = 0; this._list.length = 0; }

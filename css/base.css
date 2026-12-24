@@ -126,8 +126,8 @@ body {
 }
 /* The screen lies turned on the glass: lists follow the finger by hand (js/ui/scroll.js) */
 #ui.is-lying [data-scroll], #ui.is-lying [data-scroll] * { touch-action: none; }
-/* While the phone is being turned (js/ui/glide.js) */
-#ui.is-turning, #ui.is-turning [data-scroll] { overflow: visible; }
+/* While the phone is being turned (js/ui/glide.js). is-loose: the lists that were on the screen when it began */
+#ui.is-turning, #ui.is-turning .is-loose { overflow: visible; }
 #ui.is-turning .list-edge, #ui.is-turning .list-bar { opacity: 0; transition: none; }
 
 /* ---- boot splash (static, before JS) — matches the loading screen ------------------ */

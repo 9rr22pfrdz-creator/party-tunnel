@@ -54,8 +54,8 @@ export function createPause({ onResume, onRestart, onMenu }) {
 // Results
 
 export function createResults({ onRestart, onMenu }) {
-  const rankLetter = h('span', { class: 'res-rank-txt' }, 'S');
-  const rankEl = h('div', { class: 'res-rank rk-S', 'data-glide': 'one' }, [h('span', { class: 'res-rank-burst', 'aria-hidden': 'true' }), rankLetter]);
+  const rankLetter = h('span', { class: 'res-rank-txt', 'data-glide': 'text' }, 'S');
+  const rankEl = h('div', { class: 'res-rank rk-S' }, [h('span', { class: 'res-rank-burst', 'aria-hidden': 'true', 'data-glide': 'one' }), rankLetter]);
   const scoreEl = h('div', { class: 'res-score' });
   const scoreDigits = createDigits(scoreEl);
   const badgeRecord = h('span', { class: 'badge badge--record' }, 'NUOVO RECORD');
