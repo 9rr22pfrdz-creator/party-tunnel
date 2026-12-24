@@ -30,7 +30,8 @@ la mancanza di qualcosa: la nota lunga (si taglia e si tiene il pollice sulla sc
 Il cliente legge meglio in verticale («deve rimanere così perché va benissimo») e in orizzontale trovava «veramente difficile giocare».
 Misurato sulle sei canzoni: in verticale chi arriva dopo sta più in alto sullo schermo, in orizzontale no. Alzato il punto di fuga appena
 sopra la griglia: cubi, zone da colpire e mappe non cambiano. Scartato per ora: avvicinare le colonne (i pollici arrivano dai lati e
-si allungano di più). Da fargli decidere: togliere l'icona «gira il telefono» dalla schermata iniziale in verticale.
+si allungano di più). Tolta anche l'icona «gira il telefono»
+dalla schermata iniziale (1.2.7, chiesto dal cliente).
 
 ## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 

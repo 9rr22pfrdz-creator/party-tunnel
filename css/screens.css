@@ -146,29 +146,6 @@
   cursor: pointer;
 }
 .title-hit:focus-visible { outline-offset: -6px; }
-.rotate-hint {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--pad-b) + 18px);
-  width: 46px;
-  height: 46px;
-  margin-left: -23px;
-  display: none;
-  place-items: center;
-  border-radius: 50%;
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line);
-  pointer-events: none;
-}
-.rotate-hint .ico { width: 26px; height: 26px; animation: rotHint 3.2s var(--ease-out) infinite; }
-@keyframes rotHint {
-  0%, 25% { transform: rotate(90deg); }
-  55%, 100% { transform: rotate(0deg); }
-}
-@media (orientation: portrait) {
-  .rotate-hint { display: grid; }
-}
 
 /* ---- song select ----------------------------------------------------------------------- */
 .scr-select {

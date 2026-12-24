@@ -1,8 +1,8 @@
 # PARTY TUNNEL — build spec (shared contract for every agent)
 
 A mobile-browser rhythm game in the style of Beat Saber (the VR game), played with **two thumbs on a
-touch screen** instead of two sabers. Target device: **iPhone Safari** (iOS 17+), held in landscape
-(portrait must still work). Also playable on desktop with the mouse (for testing).
+touch screen** instead of two sabers. Target device: **iPhone Safari** (iOS 17+), held upright
+or in landscape (the client prefers it upright). Also playable on desktop with the mouse (for testing).
 Public deployment: GitHub Pages (static files only, no build step).
 
 This project starts **from zero**. Do not fetch, copy or look at code from any other repository or
@@ -257,7 +257,7 @@ slider −300…+300 with a tap-test optional), "Grafica" (Auto/Alta/Bassa), "Se
 "Volume". Pause: "PAUSA" · "Riprendi" · "Ricomincia" · "Menu". Results: big rank letter, score,
 "Precisione", "Combo max", "Note x/y", "NUOVO RECORD", "FULL COMBO", "Riprova" · "Menu". Fail:
 "FALLITO" · "Riprova" · "Menu". First-play hint (once): animated thumb swiping through an arrow
-note + "Taglia nel verso della freccia". Portrait hint on title: rotate icon (not blocking).
+note + "Taglia nel verso della freccia". No "rotate your phone" hint: portrait reads better.
 
 ## Testing conventions
 - Serve with `python3 -m http.server <port>` from the project root. Ports: integration 8100, core

@@ -1,6 +1,6 @@
 # PARTY TUNNEL
 
-Gioco ritmico a due pollici per il browser dello smartphone (pensato per iPhone + Safari, in orizzontale).
+Gioco ritmico a due pollici per il browser dello smartphone (pensato per iPhone + Safari, in verticale o in orizzontale).
 Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedelico a tempo di musica: si tagliano con i **pollici**, strisciando sullo schermo.
 
 **Gioca subito:** https://9rr22pfrdz-creator.github.io/party-tunnel/
@@ -13,7 +13,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 Sei brani, quattro difficoltà (Facile / Medio / Difficile / Esperto); ogni mappa ha un livello da 1 a 10. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Nelle impostazioni: ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 
-Consiglio: su iPhone gira il telefono in orizzontale e, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.
+Consiglio: in verticale le note si leggono meglio. Su iPhone, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.
 
 ## Avvio in locale
 

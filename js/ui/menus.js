@@ -60,7 +60,6 @@ export function createTitle({ onTap: tap }) {
       createLogo('xl', { tag: 'h1' }),
       h('div', { class: 'tap-hint' }, 'tocca per iniziare'),
     ]),
-    h('div', { class: 'rotate-hint', 'aria-hidden': 'true' }, [svg(ICONS.rotate)]),
     hit,
   ]);
   return { el, hit };

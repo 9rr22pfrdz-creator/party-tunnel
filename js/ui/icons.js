@@ -14,7 +14,6 @@ export const ICONS = {
   plus: S('<path d="M6 12h12M12 6v12"/>'),
   trophy: S('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7M9.5 20l.6-3.5h3.8l.6 3.5"/>'),
   bolt: S('<path d="M13 2.8L5.8 13.2h5.4L10.6 21.2l7.6-10.6h-5.5z" fill="currentColor" stroke-width="1.2"/>'),
-  rotate: S('<rect x="7.4" y="2.8" width="9.2" height="16.4" rx="2" transform="rotate(-90 12 11)"/><path d="M3.6 17.2a8.6 8.6 0 0 0 7.2 4.2" /><path d="M8.4 21.9l2.6-.5-.8-2.6"/>', 'class="ico-rotate"'),
   up: S('<path d="M5.5 15l6.5-6.5L18.5 15"/>'),
   down: S('<path d="M5.5 9l6.5 6.5L18.5 9"/>'),
   // LEGACY-SHELF: cassette (the old songs) and the arrow that goes back
