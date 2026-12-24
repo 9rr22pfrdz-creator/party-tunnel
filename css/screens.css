@@ -11,7 +11,7 @@
   align-items: center;
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: clamp(30px, min(9vw, 13vh), 54px);
+  font-size: clamp(30px, min(9cqw, 13cqh), 54px);
   line-height: 0.98;
   letter-spacing: -0.015em;
   color: #fff;
@@ -19,7 +19,7 @@
 }
 .boot-bar {
   position: relative;
-  width: min(240px, 60vw);
+  width: min(240px, 60cqw);
   height: 3px;
   border-radius: 2px;
   overflow: hidden;
@@ -56,11 +56,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(18px, 5svh, 30px);
+  gap: clamp(18px, 5cqh, 30px);
 }
 .loadbar {
   position: relative;
-  width: min(260px, 62vw);
+  width: min(260px, 62cqw);
   height: 3px;
   border-radius: 2px;
   overflow: hidden;
@@ -93,9 +93,9 @@
   position: absolute;
   left: 50%;
   top: 47%;
-  width: 135vmax;
-  height: 135vmax;
-  margin: -67.5vmax 0 0 -67.5vmax;
+  width: 135cqmax;
+  height: 135cqmax;
+  margin: -67.5cqmax 0 0 -67.5cqmax;
   border-radius: 50%;
   pointer-events: none;
   background: conic-gradient(from 0deg,
@@ -113,7 +113,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(16px, 6svh, 40px);
+  gap: clamp(16px, 6cqh, 40px);
   padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
   pointer-events: none;
 }
@@ -125,7 +125,7 @@
 .tap-hint {
   font-family: var(--f-text);
   font-weight: 600;
-  font-size: clamp(13px, 2.2vw + 4px, 17px);
+  font-size: clamp(13px, 2.2cqw + 4px, 17px);
   letter-spacing: 0.34em;
   text-indent: 0.34em; /* optically center letter-spaced text */
   text-transform: uppercase;
@@ -163,7 +163,7 @@
   gap: 12px;
   flex: none;
   height: 48px;
-  margin-bottom: clamp(6px, 2.4svh, 14px);
+  margin-bottom: clamp(6px, 2.4cqh, 14px);
 }
 .sel-head .logo--xs { font-size: 14px; }
 .sel-body {
@@ -175,15 +175,15 @@
   max-height: 620px;
   margin: auto;
   display: flex;
-  gap: clamp(14px, 3vw, 28px);
+  gap: clamp(14px, 3cqw, 28px);
   align-items: stretch;
 }
 .sel-side {
-  flex: 0 0 clamp(236px, 33vw, 300px);
+  flex: 0 0 clamp(236px, 33cqw, 300px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(10px, 3svh, 16px);
+  gap: clamp(10px, 3cqh, 16px);
   min-height: 0;
 }
 
@@ -229,11 +229,11 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;   /* in the app the list can lie on its side: its way down is the glass's left */
   scrollbar-width: none;
 }
 .sel-songs::-webkit-scrollbar { display: none; }
-.can-scroll .song-card { touch-action: pan-y; }
+.can-scroll .song-card { touch-action: pan-x pan-y; }
 
 /* position bar, in the gutter beside the list */
 .list-bar {
@@ -400,7 +400,7 @@
 }
 .is-large .song-meta { padding: 0 14px 12px; gap: 5px; }
 .is-large .song-genre { font-size: 13px; }
-.is-large .song-title { font-size: clamp(15px, 1.4vw + 9px, 21px); }
+.is-large .song-title { font-size: clamp(15px, 1.4cqw + 9px, 21px); }
 .is-large .song-sub { font-size: 13px; }
 
 /* level of the chart, 1–10: ten rising bars + number, in the difficulty accent */
@@ -548,7 +548,7 @@
   justify-content: center;
   gap: 12px;
   width: 100%;
-  min-height: clamp(56px, 16svh, 68px);
+  min-height: clamp(56px, 16cqh, 68px);
   border-radius: 20px;
   overflow: hidden;
   isolation: isolate;
@@ -583,12 +583,12 @@
 .btn-play.is-busy .play-sheen { animation: none; opacity: 0; }
 
 /* portrait: list on top, controls under it */
-@media (orientation: portrait) {
+@container ui (orientation: portrait) {
   .sel-head { margin-bottom: 10px; }
   .sel-body { flex-direction: column; gap: 16px; max-height: none; max-width: 560px; }
   .sel-side { flex: none; justify-content: flex-start; gap: 12px; }
 }
-@media (orientation: portrait) and (max-width: 560px) {
+@container ui (orientation: portrait) and (max-width: 560px) {
   .list-bar { right: -5px; }
 }
 
@@ -759,14 +759,14 @@
   white-space: nowrap;
 }
 .set-row--slider .slider { padding: 0 10px; }
-@media (max-width: 520px) {
+@container ui (max-width: 520px) {
   .settings-panel { padding: 6px 16px 10px; }
   .set-row { flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 0 8px; }
   .set-row .set-label { flex: none; font-size: 14px; color: var(--txt-2); }
   .set-row:not(.set-row--slider) { flex-direction: row; align-items: center; }
   .set-row:not(.set-row--slider) .set-label { flex: 1 1 auto; }
 }
-@media (max-height: 420px) and (orientation: landscape) {
+@container ui (max-height: 420px) and (orientation: landscape) {
   .settings-panel { padding-top: 2px; padding-bottom: 6px; }
   .panel-head { min-height: 50px; }
   .set-row { min-height: 52px; }

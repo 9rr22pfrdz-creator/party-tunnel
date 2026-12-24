@@ -145,7 +145,8 @@ projector = {
 ### Renderer — `js/render/index.js`
 ```js
 export function createRenderer({ glCanvas, fxCanvas, settings }) // returns renderer
-renderer.resize(cssW, cssH, dpr)
+renderer.resize(cssW, cssH, dpr, box?)   // the glass; box { w, h } = the player's screen on it when it lies turned (js/view.js)
+renderer.beginTurn(); renderer.turn(k, rollDeg)   // portrait ↔ landscape as a movement, see "Turning the phone"
 renderer.setQuality('high' | 'low')
 renderer.setTheme(theme | null)          // song theme {hueA,hueB}; null = menu theme
 renderer.setScene('menu' | 'game')       // menu = attract-mode tunnel behind the UI
@@ -180,8 +181,24 @@ ui.showPause() / ui.hidePause()
 ui.showResults({ song, diffId, score, accuracy, rank, maxCombo, hits, misses, badCuts, total, fullCombo, newRecord })
 ui.showFail({ song, diffId, progress })
 ui.showSettings(settings)
+ui.fit(view, change, smooth); ui.turn(view)   // the player's screen has a new shape, see "Turning the phone"
 ui.getHUDInsets()                        // { top, bottom } px the HUD occupies (renderer keeps the grid clear of them)
 ```
+
+### Turning the phone — `js/view.js`, `js/ui/glide.js`
+One mechanism for every screen, also the ones still to come. `js/view.js` is the only place that knows the size of the glass, the
+player's upright screen on it ("the box") and how far a turn is (`k` 0 → 1, `roll` in degrees). Everything else works in the
+coordinates of the box: interface, notes, blades (`view.toBox` maps a finger). `resize()` in `js/main.js` is the only entry: it runs
+when the window, the density, the borders or `PT_VIEW` change, and does nothing when none did.
+- In the **browser** the page is turned by the browser: the glass changes shape, `roll` stays 0.
+- In the **app** the page never turns: the app holds the web view still and says where up is (`window.PT_VIEW` + event `ptview`,
+  `js/native.js`); the game turns its own picture. No drawing buffer is made again, so there is no hiccup.
+- The scene goes from one layout to the other by mixing the few numbers a layout is made of (`fitGrid`, `mixGrid`, `buildLayout`).
+- The interface: the new layout is in place at once, then `glide.js` draws each piece where it was and brings it home. It finds the
+  pieces by itself. Rules for new screens: sizes in `cqw / cqh / cqmin / cqmax` or px, conditions with `@container ui (…)`, never
+  `vw / vh` or `@media (orientation)`; borders from `--sa-*`; a pointer position along a control from `alongWidth()` (`js/ui/dom.js`);
+  a screen that places things with JS offers `layout()` and is listed in `ui.fit`; `data-glide` on a piece that must move in another way.
+- To look at it: launch the app with `-turn 3` (Debug), or turn the phone.
 
 ### Core
 - `js/audio.js` — `AudioEngine`: `unlock()` (inside a user gesture: create/resume context, play a

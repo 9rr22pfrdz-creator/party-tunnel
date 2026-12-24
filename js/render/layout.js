@@ -44,7 +44,10 @@ export function sizeBoost(z) {
  * @param {number} h css px
  * @param {{top:number,bottom:number}} insets px occupied by the HUD
  */
-export function computeLayout(w, h, insets) {
+export function computeLayout(w, h, insets) { return buildLayout(fitGrid(w, h, insets)); }
+
+/** The few numbers a layout is made of: cell sizes, middle of the grid (gc) and vanishing point (cy), px. */
+export function fitGrid(w, h, insets) {
   w = Math.max(64, w || 0); h = Math.max(64, h || 0);
   const insTop = Math.max(0, (insets && insets.top) || 0);
   const insBot = Math.max(0, (insets && insets.bottom) || 0);
@@ -59,7 +62,7 @@ export function computeLayout(w, h, insets) {
     rs = Hpx / 2.8; b = 0.8 * rs; ls = (Wpx - b) / 3;
     if (ls < rs) { ls = Wpx / 3.8; b = 0.8 * ls; rs = (Hpx - b) / 2; }
     if (ls > 1.7 * rs) ls = 1.7 * rs;          // ultra-wide screens: keep cells sane
-    Wpx = 3 * ls + b; Hpx = 2 * rs + b;
+    Hpx = 2 * rs + b;
     gc = clamp(0.548 * h, topSafe + Hpx / 2, botSafe - Hpx / 2);
     // Vanishing point just above the grid (and below the HUD): seen a little from above, the note that comes
     // later stands higher on the screen, as in portrait. Tied to the grid, so tablets keep their ceiling.
@@ -69,10 +72,28 @@ export function computeLayout(w, h, insets) {
     ls = Wpx / 3.8; rs = ls * 0.96; b = 0.8 * Math.min(ls, rs);
     Hpx = 2 * rs + b;
     if (Hpx > availH * 0.9) { const k = availH * 0.9 / Hpx; ls *= k; rs *= k; b *= k; Hpx *= k; }
-    Wpx = 3 * ls + b;
     gc = clamp(0.665 * h, Math.max(topSafe, h * 0.5) + Hpx / 2, botSafe - Hpx / 2);
     cy = Math.max(topSafe + 0.05 * h, gc - Hpx / 2 - 0.13 * h); // corridor above the grid
   }
+  return { w, h, portrait, ls, rs, b, gc, cy, unit: Math.min(w, h), tall: h, insets: { top: insTop, bottom: insBot } };
+}
+
+/** On the way from one screen shape to another (k 0 → 1): in the box of the new one, what was measured from the old middle. */
+export function mixGrid(from, to, k) {
+  if (k >= 1) return to;
+  const mix = (a, b) => a + (b - a) * k;
+  return {
+    ...to,
+    ls: mix(from.ls, to.ls), rs: mix(from.rs, to.rs), b: mix(from.b, to.b),
+    gc: to.h / 2 + mix(from.gc - from.h / 2, to.gc - to.h / 2),
+    cy: to.h / 2 + mix(from.cy - from.h / 2, to.cy - to.h / 2),
+    unit: mix(from.unit, to.unit), tall: mix(from.tall, to.tall),
+  };
+}
+
+export function buildLayout(g) {
+  const { w, h, portrait, ls, rs, b, gc, cy } = g;
+  const Wpx = 3 * ls + b, Hpx = 2 * rs + b;
   const cx = w / 2;
   const f = b * CAM_DIST / NOTE_SIZE;          // focal length (px) so a note box at z = 0 is b px
   const lsW = ls * NOTE_SIZE / b, rsW = rs * NOTE_SIZE / b;   // world spacing (m)
@@ -89,7 +110,7 @@ export function computeLayout(w, h, insets) {
     laneSpacingPx: ls, rowSpacingPx: rs, boxPx: b, radius,
     grid: { x0: cx - Wpx / 2, x1: cx + Wpx / 2, y0: gc - Hpx / 2, y1: gc + Hpx / 2 },
     gridW: (LANES - 1) * lsW + NOTE_SIZE, gridH: (ROWS - 1) * rsW + NOTE_SIZE, gridCY: Yc,
-    insets: { top: insTop, bottom: insBot },
+    unit: g.unit, tall: g.tall, insets: g.insets,
   };
 }
 
@@ -134,8 +155,15 @@ export function makeProjector(L) {
   };
 }
 
-/** Configure a THREE.PerspectiveCamera for the layout (off-axis frustum). */
-export function applyCamera(camera, L) {
+/** The layout's box on the glass: the glass in px, the turn as cos/sin of the clockwise roll (js/view.js). */
+export function makeScreen(sw, sh, rollDeg = 0) {
+  const q = rollDeg / 90, r = rollDeg * Math.PI / 180, i = ((q % 4) + 4) % 4;
+  const exact = Number.isInteger(q);
+  return { sw, sh, roll: r, cos: exact ? [1, 0, -1, 0][i] : Math.cos(r), sin: exact ? [0, 1, 0, -1][i] : Math.sin(r) };
+}
+
+/** Configure a THREE.PerspectiveCamera for the layout (off-axis frustum), its box turned and centred on the glass. */
+export function applyCamera(camera, L, screen = makeScreen(L.w, L.h)) {
   camera.position.set(0, L.eyeY, CAM_DIST);
   camera.rotation.set(0, 0, 0);
   camera.near = NEAR; camera.far = FAR;
@@ -144,6 +172,12 @@ export function applyCamera(camera, L) {
   const left = -L.cx * n / L.f, right = (L.w - L.cx) * n / L.f;
   const top = L.cy * n / L.f, bottom = (L.cy - L.h) * n / L.f;
   camera.projectionMatrix.makePerspective(left, right, top, bottom, n, FAR);
+  const { sw, sh, cos, sin } = screen, e = camera.projectionMatrix.elements;
+  const xx = L.w * cos / sw, xy = L.h * sin / sw, yx = -L.w * sin / sh, yy = L.h * cos / sh;
+  for (let c = 0; c < 16; c += 4) {
+    const x = e[c], y = e[c + 1];
+    e[c] = xx * x + xy * y; e[c + 1] = yx * x + yy * y;
+  }
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   // Never let anything recompute it from fov/aspect.
   camera.updateProjectionMatrix = function () {};

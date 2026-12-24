@@ -2,7 +2,12 @@
 //
 // Before the page starts the app sets
 //   window.PT_NATIVE = { platform: 'ios', haptics: bool, save: string | null }
-// It sets window.PT_AWAY while it is not in front (a phone call, the Control Centre), and it listens to webkit.messageHandlers.pt for
+// It sets window.PT_AWAY while it is not in front (a phone call, the Control Centre).
+// The page never turns inside the app: when the player turns the phone, the app holds the page still on the glass, sets
+//   window.PT_VIEW = { angle: 0 | 90 | 180 | 270, insets: [top, right, bottom, left] }
+// (where up is now, clockwise, and the borders to keep free as seen by the player) and dispatches the event 'ptview'. The game
+// turns itself, in one movement and without building the picture again (js/view.js). Same thing for a future Android app.
+// It listens to webkit.messageHandlers.pt for
 //   { k: 'play', on }        a song is on: keep the screen awake and the vibration motor ready
 //   { k: 'taps', e: [...] }  vibration now: [[seconds from now, intensity 0-1, sharpness 0-1], ...]
 //   { k: 'save', v }         copy of the saved data: iOS may clear localStorage, never this

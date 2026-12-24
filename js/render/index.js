@@ -8,7 +8,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { COLORS, COLOR_SHIFT } from '../config.js';
-import { computeLayout, makeProjector, applyCamera } from './layout.js';
+import { fitGrid, mixGrid, buildLayout, makeProjector, applyCamera, makeScreen } from './layout.js';
 import { createEnvironment } from './environment.js';
 import { createNotes } from './notes.js';
 import { createFx2D } from './fx2d.js';
@@ -45,8 +45,11 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
   let gl = null, composer = null, bloom = null, bloomOK = false;
   let quality = settings && settings.quality === 'low' ? 'low' : 'high';
   let insets = { ...DEFAULT_INSETS };
-  let cssW = 0, cssH = 0, dprIn = 1, pr = 1;
+  let cssW = 0, cssH = 0, dprIn = 1, pr = 1;           // the glass
+  let boxW = 0, boxH = 0, roll = 0, k = 1;             // the player's upright box on it, and the turn (js/view.js)
+  let grid = null, gridFrom = null;
   let layout = null, projector = null;
+  let sized = '';
   let sceneKind = 'menu';
   let lost = false;
   let frames = 0, winStart = 0, fps = 60, lastNow = 0;
@@ -104,7 +107,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
     // Three re-initialises its GL state and re-uploads buffers/programs lazily;
     // our render targets are rebuilt explicitly to be safe.
     buildComposer();
-    if (cssW > 0) applySize();
+    if (cssW > 0) { applySize(true); relayout(); }
   }
   if (glCanvas) {
     glCanvas.addEventListener('webglcontextlost', onLost, false);
@@ -114,27 +117,37 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
 
   // ---- sizing / layout -------------------------------------------------------
   function relayout() {
-    layout = computeLayout(cssW, cssH, insets);
+    const goal = fitGrid(boxW, boxH, insets);
+    grid = gridFrom && k < 1 ? mixGrid(gridFrom, goal, k) : goal;
+    const screen = makeScreen(cssW, cssH, roll);
+    layout = buildLayout(grid);
     projector = makeProjector(layout);
-    applyCamera(camera, layout);
+    applyCamera(camera, layout, screen);
     env.setLayout(layout);
-    notes.setLayout(layout);
+    env.setPixelInfo(pr, screen);
+    notes.setLayout(layout, screen);
+    if (fx) fx.setBox(boxW, boxH, roll);
   }
-  function applySize() {
+  /** Drawing buffers: made again only when the glass, its density or the quality really changed (it costs a hiccup). */
+  function applySize(force = false) {
     pr = Math.max(0.75, Math.min(dprIn || 1, DPR_CAP[quality]));
+    const key = [cssW, cssH, dprIn, quality].join();
+    if (key === sized && !force) return;
+    sized = key;
     if (gl) {
       gl.setPixelRatio(pr);
       gl.setSize(cssW, cssH, true);
       if (composer) { composer.setPixelRatio(pr); composer.setSize(cssW, cssH); }
     }
-    env.setPixelInfo(pr);
     if (fx) { fx.setQuality(quality); fx.resize(cssW, cssH, dprIn); }
   }
-  function resize(w, h, dpr) {
+  /** w × h: the glass. box: the player's screen on it, when it is turned (the phone app). */
+  function resize(w, h, dpr, box) {
     cssW = Math.max(1, Math.round(w || 0)); cssH = Math.max(1, Math.round(h || 0));
+    boxW = box ? box.w : cssW; boxH = box ? box.h : cssH;
     dprIn = dpr || 1;
-    relayout();
     applySize();
+    relayout();
   }
   function ensureSized() {
     if (layout) return;
@@ -150,7 +163,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
     notes.setQuality(quality);
     env.setQuality(quality);
     buildComposer();
-    if (cssW > 0) applySize();
+    if (cssW > 0) { applySize(); relayout(); }
   }
   notes.setQuality(quality);
   env.setQuality(quality);
@@ -187,13 +200,22 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
 
   return {
     resize,
+    /** The phone is being turned: what is drawn now is where the movement starts. Then resize() / setInsets() for the new shape. */
+    beginTurn() { gridFrom = grid; k = 0; },
+    /** One frame of the turn: k 0 → 1, roll in degrees. */
+    turn(progress, rollDeg) {
+      if (progress === k && rollDeg === roll) return;
+      k = progress; roll = rollDeg;
+      if (k >= 1) gridFrom = null;
+      if (cssW > 0) relayout();
+    },
     setQuality,
     setInsets(ins) {
       insets = {
         top: Math.max(0, Number(ins && ins.top) || 0),
         bottom: Math.max(0, Number(ins && ins.bottom) || 0),
       };
-      if (cssW > 0) { relayout(); applySize(); }
+      if (cssW > 0) relayout();
     },
     setTheme(theme) { env.setTheme(theme || null); },
     setScene(s) {

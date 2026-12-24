@@ -20,6 +20,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
     }
 
+    // From one landscape to the other the size stays the same, and the view hears nothing of it.
+    func windowScene(_ scene: UIWindowScene, didUpdate old: any UICoordinateSpace, interfaceOrientation: UIInterfaceOrientation,
+                     traitCollection: UITraitCollection) { game.holdStill() }
+
     // Phone call, Control Centre, app switcher: the song must stop at once.
     func sceneWillResignActive(_ scene: UIScene) { game.leave() }
     func sceneDidBecomeActive(_ scene: UIScene) { game.comeBack() }

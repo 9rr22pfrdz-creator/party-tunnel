@@ -26,7 +26,7 @@ export function createSongList({ onSelect }) {
 
   const scroller = h('div', { class: 'sel-songs', role: 'radiogroup', 'aria-label': 'Canzone', 'data-scroll': '' });
   const thumb = h('i');
-  const bar = h('div', { class: 'list-bar', 'aria-hidden': 'true' }, [thumb]);
+  const bar = h('div', { class: 'list-bar', 'aria-hidden': 'true', 'data-glide': 'skip' }, [thumb]);
 
   // Edge hints: a chevron while there is more that way; it becomes a "back to the selected
   // song" button when the selected card is out of view on that side.
@@ -34,7 +34,7 @@ export function createSongList({ onSelect }) {
     const name = h('span', { class: 'edge-name' });
     const btn = h('button', { type: 'button', class: 'edge-btn', tabindex: '-1' }, [svg(ICONS[side]), name]);
     onTap(btn, () => reveal());
-    return { side, name, btn, el: h('div', { class: `list-edge list-edge--${side}` }, [btn]) };
+    return { side, name, btn, el: h('div', { class: `list-edge list-edge--${side}`, 'data-glide': 'skip' }, [btn]) };
   };
   const up = edge('up'), down = edge('down');
   const el = h('div', { class: 'sel-list' }, [scroller, up.el, down.el, bar]);

@@ -21,7 +21,9 @@ function hexRgb(hex) {
 
 export function createFx2D(canvas) {
   const ctx = canvas.getContext('2d', { alpha: true });
-  let w = 1, h = 1, dpr = 1, scaleUI = 1, popupFont = '';
+  let sw = 1, sh = 1, dpr = 1;                     // the glass
+  let w = 1, h = 1, cos = 1, sin = 0;             // the player's box on it (js/view.js): everything is drawn in its px
+  let scaleUI = 1, popupFont = '';
   let dirty = true;
   const trailL = hexRgb(COLORS.TRAIL_L), trailR = hexRgb(COLORS.TRAIL_R);
   const styleCache = new Map();
@@ -50,10 +52,19 @@ export function createFx2D(canvas) {
   let quality = 'high';
 
   function resize(cssW, cssH, ratio) {
-    w = Math.max(1, cssW); h = Math.max(1, cssH);
+    sw = Math.max(1, cssW); sh = Math.max(1, cssH);
     dpr = Math.max(1, Math.min(ratio || 1, quality === 'low' ? 1.25 : 2));
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    canvas.width = Math.round(sw * dpr); canvas.height = Math.round(sh * dpr);
+    canvas.style.width = sw + 'px'; canvas.style.height = sh + 'px';
+    dirty = true;
+  }
+  function setBox(boxW, boxH, rollDeg) {
+    const dx = (boxW - w) / 2, dy = (boxH - h) / 2, r = rollDeg * Math.PI / 180;
+    if (dx || dy) {               // what is on the screen keeps its place from the middle
+      for (const p of popups) { p.x += dx; p.y += dy; }
+      for (const c of crosses) { c.x += dx; c.y += dy; }
+    }
+    w = boxW; h = boxH; cos = Math.cos(r); sin = Math.sin(r);
     scaleUI = Math.max(0.75, Math.min(1.6, Math.min(w, h) / 390));
     popupFont = `700 ${Math.round(15 * scaleUI)}px Unbounded, Outfit, system-ui, sans-serif`;
     dirty = true;
@@ -167,7 +178,10 @@ export function createFx2D(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.setTransform(dpr * cos, dpr * sin, -dpr * sin, dpr * cos,
+      dpr * (sw - cos * w + sin * h) / 2, dpr * (sh - sin * w - cos * h) / 2);
+    const all = Math.hypot(sw, sh) / 2;                 // the whole glass, however it is turned
     dirty = false;
     const adv = paused ? 0 : dt;
 
@@ -183,7 +197,7 @@ export function createFx2D(canvas) {
           const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.2, w / 2, h / 2, Math.max(w, h) * 0.75);
           g.addColorStop(0, 'rgba(255,30,60,0)');
           g.addColorStop(1, `rgba(255,30,60,${(0.55 * e).toFixed(3)})`);
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = g; ctx.fillRect(w / 2 - all, h / 2 - all, 2 * all, 2 * all);
         } else {
           ctx.globalCompositeOperation = 'lighter';
           const g = ctx.createRadialGradient(w / 2, h * 0.4, 0, w / 2, h * 0.4, Math.max(w, h) * 0.8);
@@ -195,7 +209,7 @@ export function createFx2D(canvas) {
             g.addColorStop(0, `rgba(255,255,255,${(0.42 * e).toFixed(3)})`);
             g.addColorStop(1, `rgba(140,90,255,${(0.12 * e).toFixed(3)})`);
           }
-          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = g; ctx.fillRect(w / 2 - all, h / 2 - all, 2 * all, 2 * all);
           ctx.globalCompositeOperation = 'source-over';
         }
         dirty = true;
@@ -260,5 +274,5 @@ export function createFx2D(canvas) {
     }
   }
 
-  return { resize, setQuality, popup, cross, flash, clear, draw };
+  return { resize, setBox, setQuality, popup, cross, flash, clear, draw };
 }

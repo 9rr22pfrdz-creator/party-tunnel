@@ -16,7 +16,7 @@ function cubeFace() {
 
 export function createTutorial({ onDone }) {
   const el = h('div', { class: 'tutorial', 'aria-live': 'polite' }, [
-    h('div', { class: 'tut-stage', 'aria-hidden': 'true' }, [
+    h('div', { class: 'tut-stage', 'aria-hidden': 'true', 'data-glide': 'one' }, [
       h('div', { class: 'tut-trail' }),
       h('div', { class: 'tut-cube' }, [
         h('div', { class: 'tut-half tut-half--l' }, [cubeFace()]),

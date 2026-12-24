@@ -42,7 +42,8 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.25, 1);
   --ease-back: cubic-bezier(0.2, 1.35, 0.4, 1);
 
-  /* Safe-area insets (notch / Dynamic Island / home indicator). Overridable for testing. */
+  /* Safe-area insets (notch / Dynamic Island / home indicator). Overridable for testing. js/main.js writes the values of
+     the moment on <html>, so that they change together with the shape of the screen. */
   --sa-t: env(safe-area-inset-top, 0px);
   --sa-r: env(safe-area-inset-right, 0px);
   --sa-b: env(safe-area-inset-bottom, 0px);
@@ -108,14 +109,24 @@ body {
 #gl { z-index: 0; }
 #fx { z-index: 1; }
 
+/* The player's screen, upright. In the phone app it is turned on the glass (js/view.js), so nothing in the interface may ask
+   the window for its shape: sizes are cqw / cqh / cqmin / cqmax, conditions are @container ui (…), never vw / vh / @media. */
 #ui {
   position: fixed;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
   z-index: 10;
   pointer-events: none;   /* screens opt in */
   overflow: hidden;
   contain: layout size;
+  container: ui / size;
 }
+/* While the phone is being turned (js/ui/glide.js) */
+#ui.is-turning, #ui.is-turning [data-scroll] { overflow: visible; }
+#ui.is-turning .list-edge, #ui.is-turning .list-bar { opacity: 0; transition: none; }
 
 /* ---- boot splash (static, before JS) — matches the loading screen ------------------ */
 .boot {
@@ -306,8 +317,8 @@ button:disabled { cursor: default; }
 .logo--xs { flex-direction: row; gap: 0.32em; font-size: 15px; letter-spacing: 0.02em; }
 .logo--xs .logo-glow { filter: blur(6px); opacity: 0.6; }
 .logo--sm { font-size: 26px; }
-.logo--md { font-size: clamp(30px, min(9vw, 13vh), 54px); }
-.logo--xl { font-size: clamp(42px, min(14.5vw, 22vh), 128px); }
+.logo--md { font-size: clamp(30px, min(9cqw, 13cqh), 54px); }
+.logo--xl { font-size: clamp(42px, min(14.5cqw, 22cqh), 128px); }
 
 @keyframes logoFlow { from { background-position: 0% 50%; } to { background-position: 150% 50%; } }
 @keyframes chromaA {

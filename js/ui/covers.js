@@ -24,6 +24,7 @@ export function createCover(song, index = 0) {
   const el = h('div', {
     class: `cover cover--v${variant}`,
     'aria-hidden': 'true',
+    'data-glide': 'skip',
     style: `--ha:${ha};--hb:${hb};--hc:${Math.round(hc) % 360};--spin:${spin}s;--spin-dir:${dir}`,
   }, [
     h('div', { class: 'cv-spin' }),

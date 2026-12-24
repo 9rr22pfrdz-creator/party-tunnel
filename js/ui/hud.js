@@ -20,7 +20,7 @@ export function createHUD({ onPause }) {
     ringFg,
   ]);
   const multTxt = h('span', { class: 'mult-txt' }, '×1');
-  const mult = h('div', { class: 'hud-mult m1' }, [ring, multTxt]);
+  const mult = h('div', { class: 'hud-mult m1', 'data-glide': 'one' }, [ring, multTxt]);
 
   const comboNum = h('b', { class: 'combo-num' }, '0');
   const comboDigits = createDigits(comboNum);
@@ -42,7 +42,7 @@ export function createHUD({ onPause }) {
     h('div', { class: 'hud-right' }, [energy]),
   ]);
 
-  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true' }), prog, band]);
+  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true', 'data-glide': 'fade' }), prog, band]);
 
   // ---- per-frame cache ------------------------------------------------------
   const last = {};
@@ -139,16 +139,20 @@ export function createHUD({ onPause }) {
     { duration: up ? 320 : 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
   }
 
-  /** px the HUD occupies at the top / bottom of the viewport (cached until invalidate()). */
+  /** Lower edge of a part of the HUD, px from the top of the player's screen: as laid out, whatever is moving or turned. */
+  function lowerEdge(node) {
+    let y = node.offsetHeight;
+    for (let n = node; n && n !== el; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  }
+  /** px the HUD occupies at the top / bottom of the player's screen (cached until invalidate()). */
   function insets() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    if (insetsCache && insetsCache.vw === vw && insetsCache.vh === vh) return insetsCache.v;
-    const r = band.getBoundingClientRect();
-    // the combo can sit below the band (portrait layout)
-    const bottom = Math.max(r.bottom, combo.getBoundingClientRect().bottom);
-    const top = r.height > 0 ? Math.ceil(bottom + 4) : 64;
-    insetsCache = { vw, vh, v: { top, bottom: 0 } };
-    return insetsCache.v;
+    if (!insetsCache) {
+      // the combo can sit below the band (portrait layout)
+      const top = band.offsetHeight > 0 ? Math.ceil(Math.max(lowerEdge(band), lowerEdge(combo)) + 4) : 64;
+      insetsCache = { top, bottom: 0 };
+    }
+    return insetsCache;
   }
 
   function setNoFail(on) { energy.classList.toggle('is-nofail', !!on); }

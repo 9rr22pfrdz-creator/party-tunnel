@@ -13,6 +13,8 @@
 import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, LEGACY_CATALOG, VERSION } from './config.js';   // LEGACY-SHELF: LEGACY_CATALOG
 import { AudioEngine } from './audio.js';
 import { createInput } from './input.js';
+import { createView } from './view.js';
+import { reducedMotion } from './ui/dom.js';
 import { createStorage } from './storage.js';
 import { NATIVE, createHaptics, nativeBackup, playing } from './native.js';
 import { Session } from './game/session.js';
@@ -131,6 +133,9 @@ function setupDom() {
   return { gl, fx, root };
 }
 
+/** Everything the player sees goes in here: it is what turns with the phone. */
+const uiRoot = () => document.getElementById('ui') || document.body;
+
 const FONT_DISPLAY = "'Unbounded', 'Outfit', system-ui, -apple-system, sans-serif";
 
 let fatalEl = null;
@@ -139,13 +144,13 @@ function showFatal(message, detail) {
   console.error('[party-tunnel]', message, detail || '');
   if (fatalEl) fatalEl.remove();
   fatalEl = el('div', {
-    position: 'fixed', inset: '0', zIndex: '100', display: 'flex', flexDirection: 'column',
+    position: 'absolute', inset: '0', zIndex: '100', display: 'flex', flexDirection: 'column',
     alignItems: 'center', justifyContent: 'center', gap: '18px', padding: '24px', textAlign: 'center',
     background: 'radial-gradient(ellipse at 50% 45%, rgba(123,44,255,0.22), rgba(5,1,13,0.96) 70%)',
     color: '#fff', fontFamily: FONT_DISPLAY, pointerEvents: 'auto', touchAction: 'manipulation',
   });
   fatalEl.setAttribute('role', 'alert');
-  fatalEl.appendChild(el('div', { fontSize: 'clamp(18px, 4.6vmin, 30px)', fontWeight: '700', letterSpacing: '0.04em', textShadow: '0 0 18px #ff2ec4' }, message));
+  fatalEl.appendChild(el('div', { fontSize: 'clamp(18px, 4.6cqmin, 30px)', fontWeight: '700', letterSpacing: '0.04em', textShadow: '0 0 18px #ff2ec4' }, message));
   if (detail) fatalEl.appendChild(el('div', { fontFamily: 'Outfit, system-ui, sans-serif', fontSize: '14px', opacity: '0.6', maxWidth: '520px' }, detail));
   const btn = el('button', {
     font: `700 16px ${FONT_DISPLAY}`, color: '#05010d', background: 'linear-gradient(90deg,#ff2ec4,#00e5ff)',
@@ -153,21 +158,21 @@ function showFatal(message, detail) {
   }, 'RIPROVA');
   btn.addEventListener('click', () => location.reload());
   fatalEl.appendChild(btn);
-  document.body.appendChild(fatalEl);
+  uiRoot().appendChild(fatalEl);
 }
 
 let toastEl = null, toastTimer = 0;
 function showToast(message, ms = 3200) {
   if (!toastEl) {
     toastEl = el('div', {
-      position: 'fixed', left: '50%', top: 'max(14px, env(safe-area-inset-top))', transform: 'translate(-50%, -12px)',
+      position: 'absolute', left: '50%', top: 'max(14px, var(--sa-t))', transform: 'translate(-50%, -12px)',
       zIndex: '90', padding: '10px 18px', borderRadius: '999px', background: 'rgba(20,6,40,0.92)',
       border: '1px solid rgba(255,46,196,0.55)', boxShadow: '0 0 24px rgba(255,46,196,0.35)', color: '#fff',
       font: `600 14px ${FONT_DISPLAY}`, letterSpacing: '0.03em', pointerEvents: 'none', opacity: '0',
-      transition: 'opacity .25s ease, transform .25s ease', whiteSpace: 'nowrap', maxWidth: '92vw', overflow: 'hidden', textOverflow: 'ellipsis',
+      transition: 'opacity .25s ease, transform .25s ease', whiteSpace: 'nowrap', maxWidth: '92cqw', overflow: 'hidden', textOverflow: 'ellipsis',
     });
     toastEl.setAttribute('role', 'status');
-    document.body.appendChild(toastEl);
+    uiRoot().appendChild(toastEl);
   }
   toastEl.textContent = message;
   requestAnimationFrame(() => { toastEl.style.opacity = '1'; toastEl.style.transform = 'translate(-50%, 0)'; });
@@ -179,11 +184,11 @@ let countdownEl = null;
 function showCountdown(seconds) {
   hideCountdown();
   countdownEl = el('div', {
-    position: 'fixed', inset: '0', zIndex: '40', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    pointerEvents: 'none', color: '#fff', font: `800 clamp(64px, 26vmin, 200px) ${FONT_DISPLAY}`,
+    position: 'absolute', inset: '0', zIndex: '40', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    pointerEvents: 'none', color: '#fff', font: `800 clamp(64px, 26cqmin, 200px) ${FONT_DISPLAY}`,
     textShadow: '0 0 28px #ff2ec4, 0 0 60px #7b2cff', fontVariantNumeric: 'tabular-nums',
   });
-  document.body.appendChild(countdownEl);
+  uiRoot().appendChild(countdownEl);
   const n = 3, step = (seconds * 1000) / n;
   const node = countdownEl;
   for (let i = 0; i < n; i++) {
@@ -204,11 +209,11 @@ function updateDebug(now, songTime) {
   if (!FLAGS.debug) return;
   if (!debugEl) {
     debugEl = el('pre', {
-      position: 'fixed', left: '6px', bottom: '6px', zIndex: '95', margin: '0', padding: '6px 8px',
+      position: 'absolute', left: '6px', bottom: '6px', zIndex: '95', margin: '0', padding: '6px 8px',
       background: 'rgba(0,0,0,0.6)', color: '#9dff1f', font: '11px/1.35 ui-monospace, Menlo, monospace',
       pointerEvents: 'none', borderRadius: '6px', whiteSpace: 'pre',
     });
-    document.body.appendChild(debugEl);
+    uiRoot().appendChild(debugEl);
   }
   if (now - debugStamp < 200) return;
   debugStamp = now;
@@ -257,21 +262,68 @@ function applyQuality() {
   }
 }
 
+/** Borders to keep free (notch, home bar), as the player sees them: [top, right, bottom, left]. */
+const SAFE_VARS = ['--sa-t', '--sa-r', '--sa-b', '--sa-l'];
+let safeProbe = null;
+function readSafeArea() {
+  if (window.PT_VIEW) return window.PT_VIEW.insets.map((v) => `${Math.round(v)}px`);
+  const css = document.documentElement.style;
+  const kept = SAFE_VARS.map((n) => css.getPropertyValue(n));
+  if (!safeProbe) {
+    safeProbe = el('div', { position: 'fixed', visibility: 'hidden', pointerEvents: 'none', padding: SAFE_VARS.map((n) => `var(${n})`).join(' ') });
+    document.body.appendChild(safeProbe);
+  }
+  for (const n of SAFE_VARS) css.removeProperty(n);          // what the browser says now, under the values written by us
+  const cs = getComputedStyle(safeProbe);
+  const now = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft];
+  SAFE_VARS.forEach((n, i) => { if (kept[i]) css.setProperty(n, kept[i]); });
+  return now;
+}
+
+/**
+ * The size, the density or the direction of the screen may have changed: everything takes its new shape together, once. From
+ * portrait to landscape it is a movement (js/view.js): scene and interface start from what is on the screen now.
+ */
+const view = createView();
+let shape = '', borders = '';
 function resize() {
-  if (!stage) return;
+  if (!stage || !ui) return;
   const vv = window.visualViewport;
   const w = Math.max(1, Math.round(stage.clientWidth || (vv ? vv.width : window.innerWidth)));
   const h = Math.max(1, Math.round(stage.clientHeight || (vv ? vv.height : window.innerHeight)));
+  const angle = window.PT_VIEW ? window.PT_VIEW.angle : 0;
   const dpr = Math.min(window.devicePixelRatio || 1, dprCap());
-  try { renderer && renderer.resize(w, h, dpr); } catch (e) { console.error(e); }
-  if (input) input.refresh();
+  const safeArea = readSafeArea();
+  const next = [w, h, angle, dpr, safeArea, !!renderer].join();
+  if (next === shape) return;
+  shape = next;
+  const seen = document.visibilityState === 'visible' && !window.PT_AWAY && !reducedMotion();
+  const change = view.set({ w, h, angle, other: borders !== safeArea.join() }, seen), turning = change === 'turn';
+  borders = safeArea.join();
+  if (change !== 'same') {
+    if (turning) {
+      if (input) input.clear();              // a thumb still on the glass: its swipe ends here
+      frameTimes.length = 0; slowSince = 0;
+    }
+    safe(() => ui.fit(view, () => {
+      SAFE_VARS.forEach((n, i) => document.documentElement.style.setProperty(n, safeArea[i]));
+    }, turning));
+    if (input) input.refresh();
+  }
+  if (!renderer) return;
+  if (turning) safe(() => renderer.beginTurn());
+  safe(() => renderer.resize(w, h, dpr, view));
   pushInsets();
+  safe(() => renderer.turn(view.k, view.roll));
 }
 
-function pushInsets() {
-  // The renderer keeps the hit grid clear of the HUD band (renderer.setInsets extends the SPEC).
-  if (!renderer || !ui || typeof renderer.setInsets !== 'function') return;
-  safe(() => renderer.setInsets(ui.getHUDInsets()));
+/** The renderer keeps the hit grid clear of the HUD band. */
+function pushInsets() { if (renderer && ui) safe(() => renderer.setInsets(ui.getHUDInsets())); }
+
+function turnFrame(dt) {
+  view.step(dt);
+  ui.turn(view);
+  if (renderer) renderer.turn(view.k, view.roll);
 }
 
 let resizeTimer = 0;
@@ -602,6 +654,7 @@ function frame() {
   fpsAcc += dt; fpsFrames++;
   if (now - fpsStamp > 500) { fps = fpsFrames / Math.max(1e-3, fpsAcc); fpsAcc = 0; fpsFrames = 0; fpsStamp = now; }
   try {
+    if (view.moving) turnFrame(dt);
     if (game && GAME_PHASES.has(phase)) gameFrame(now, dt);
     else menuFrame(now, dt);
   } catch (e) {
@@ -681,6 +734,7 @@ function installLifecycle() {
   window.addEventListener('resize', scheduleResize);
   window.addEventListener('orientationchange', () => { scheduleResize(); setTimeout(resize, 600); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleResize);
+  window.addEventListener('ptview', resize);                 // the app: the phone was turned
 }
 
 // ---- UI handlers -----------------------------------------------------------------------
@@ -772,9 +826,10 @@ async function boot() {
     showFatal('Impossibile avviare il gioco', String(e && e.message || e));
     return;
   }
+  resize();
   ui.showLoading(0.05);
 
-  input = createInput(stage, { toSongTime: (perfMs) => audio.perfToSongTime(perfMs) });
+  input = createInput(stage, { toSongTime: (perfMs) => audio.perfToSongTime(perfMs), view });
 
   try {
     const mod = await withTimeout(import('./render/index.js'), 20000, 'render');

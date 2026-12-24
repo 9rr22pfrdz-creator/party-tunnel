@@ -9,12 +9,12 @@
 //
 // Every pointer is a blade; its side ('L'/'R') is the half of the stage where it
 // started. Coalesced events are used when available so fast flicks keep all
-// their samples. Coordinates are CSS px relative to the stage's top-left corner;
+// their samples. Coordinates are CSS px from the top-left corner of the player's screen;
 // times are converted from event.timeStamp to song seconds.
 
 import { BladeTracker } from './game/blades.js';
 
-export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
+export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25 } = {}) {
   const tracker = new BladeTracker({ keepSeconds });
   let enabled = false;
   let armed = false;                 // fingers are followed but draw and cut nothing yet
@@ -39,7 +39,8 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
     return toSongTime ? toSongTime(ts) : ts / 1000;
   };
 
-  const posOf = (e) => ({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  // view (js/view.js): the player's screen can be turned on the glass; positions are always the player's, upright
+  const posOf = (e) => (view ? view.toBox(e.clientX - rect.left, e.clientY - rect.top) : { x: e.clientX - rect.left, y: e.clientY - rect.top });
 
   function onDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -48,7 +49,7 @@ export function createInput(stage, { toSongTime, keepSeconds = 0.25 } = {}) {
     eventsSeen++;
     try { stage.setPointerCapture(e.pointerId); } catch (err) { /* not capturable (synthetic) */ }
     const { x, y } = posOf(e);
-    const side = x < rect.width / 2 ? 'L' : 'R';
+    const side = x < (view ? view.w : rect.width) / 2 ? 'L' : 'R';
     const id = `p${e.pointerId}_${++seq}`;
     // a pointer id that never got its pointerup (rare iOS glitch): close the old blade
     const old = active.get(e.pointerId);

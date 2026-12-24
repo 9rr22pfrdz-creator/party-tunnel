@@ -9,11 +9,12 @@
 // Pointer policy: #ui itself never takes pointer events; the active menu screen does.
 // During gameplay only the pause button is hit-testable, so swipes reach #stage.
 import { DEFAULT_SETTINGS } from '../config.js';
-import { h } from './dom.js';
+import { h, setLie } from './dom.js';
 import { createLoading, createTitle, createSelect, createSettings } from './menus.js';
 import { createHUD } from './hud.js';
 import { createTutorial } from './tutorial.js';
 import { createPause, createResults, createFail } from './endscreens.js';
+import { createGlide } from './glide.js';
 
 let guardsInstalled = false;
 
@@ -132,6 +133,21 @@ export function createUI(root, handlers = {}, features = {}) {
     delete root.dataset.overlay;
   }
 
+  // ---- the shape of the player's screen (js/view.js) -------------------------------
+  const glide = createGlide(root);
+  /** An upright rectangle, w × h, that hides the whole glass at this roll. */
+  const coverAt = (view, roll) => {
+    const c = Math.abs(Math.cos(roll * Math.PI / 180)), s = Math.abs(Math.sin(roll * Math.PI / 180));
+    return { w: view.sw * c + view.sh * s, h: view.sw * s + view.sh * c };
+  };
+  function lay(view) {
+    const a = view.roll * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    const x = (view.sw - c * view.w + s * view.h) / 2, y = (view.sh - s * view.w - c * view.h) / 2;
+    const turned = Math.abs(view.roll) > 1e-3 || Math.abs(x) > 0.01 || Math.abs(y) > 0.01;
+    root.style.transform = turned ? `translate(${x.toFixed(3)}px, ${y.toFixed(3)}px) rotate(${view.roll.toFixed(3)}deg)` : '';
+    setLie(view.roll);
+  }
+
   // ---- layout invalidation (HUD insets) ------------------------------------------
   const invalidate = () => hud.invalidate();
   window.addEventListener('resize', invalidate);
@@ -237,6 +253,29 @@ export function createUI(root, handlers = {}, features = {}) {
     },
 
     hideSettings() { closeSettings(); },
+
+    /**
+     * The screen has a new shape. smooth: every piece will slide there, one ui.turn() per frame, starting from where it is.
+     * change(): whatever else must change together with the shape (the safe areas).
+     */
+    fit(view, change, smooth) {
+      root.style.transform = '';
+      const reshape = () => {
+        change();
+        root.style.width = `${view.w}px`; root.style.height = `${view.h}px`;
+        for (const part of [select]) part.layout();     // screens that place things by hand
+        hud.invalidate();
+      };
+      if (smooth) glide.begin(reshape, () => coverAt(view, view.roll));
+      else { glide.stop(); reshape(); }
+      lay(view);
+    },
+
+    /** One frame of a turn. */
+    turn(view) {
+      lay(view);
+      glide.step(view.k, coverAt(view, view.roll));
+    },
 
     /** { top, bottom } CSS px covered by the HUD (the note grid must stay clear of them). */
     getHUDInsets() { return { ...hud.insets() }; },

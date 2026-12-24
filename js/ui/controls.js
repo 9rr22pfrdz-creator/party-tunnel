@@ -1,6 +1,6 @@
 // Party Tunnel UI — touch-friendly form controls (custom, so they behave the same on
 // iOS Safari and desktop: whole-track dragging, big hit areas, keyboard support).
-import { h, svg, onTap, clamp } from './dom.js';
+import { h, svg, onTap, clamp, alongWidth } from './dom.js';
 import { ICONS } from './icons.js';
 import { diffClass } from './diff.js';
 
@@ -46,10 +46,9 @@ export function createSlider(opts) {
     if (onInput) onInput(value);
   }
 
-  function fromClientX(x) {
-    const r = track.getBoundingClientRect();
-    if (r.width <= 0) return value;
-    return min + clamp((x - r.left) / r.width, 0, 1) * (max - min);
+  function fromPointer(e) {
+    const p = alongWidth(track, e);
+    return p === null ? value : min + p * (max - min);
   }
 
   let dragId = null;
@@ -58,12 +57,12 @@ export function createSlider(opts) {
     dragId = e.pointerId;
     try { el.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     el.classList.add('is-drag');
-    setFromUser(fromClientX(e.clientX));
+    setFromUser(fromPointer(e));
     e.preventDefault();
   });
   el.addEventListener('pointermove', (e) => {
     if (e.pointerId !== dragId) return;
-    setFromUser(fromClientX(e.clientX));
+    setFromUser(fromPointer(e));
   });
   const end = (e) => {
     if (e.pointerId !== dragId) return;
@@ -132,7 +131,7 @@ export function createSegmented(opts) {
 export function createLevel({ number = true } = {}) {
   const fill = h('i');
   const num = number ? h('b', { class: 'lv-n' }) : null;
-  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true }, [h('span', { class: 'lv-bars' }, [fill]), num]);
+  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true, 'data-glide': 'one' }, [h('span', { class: 'lv-bars' }, [fill]), num]);
   let shown = -1;
   return {
     el,

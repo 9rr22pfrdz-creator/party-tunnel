@@ -15,7 +15,7 @@ export function createLogo(size, { tag = 'div' } = {}) {
     h('span', { class: 'logo-glow', 'aria-hidden': 'true' }, t),
     h('span', { class: 'logo-fill' }, t),
   ]);
-  return h(tag, { class: `logo logo--${size}`, 'aria-label': 'Party Tunnel' }, [word('PARTY'), ' ', word('TUNNEL')]);
+  return h(tag, { class: `logo logo--${size}`, 'aria-label': 'Party Tunnel', 'data-glide': 'one' }, [word('PARTY'), ' ', word('TUNNEL')]);
 }
 
 /** Rank pill/letter. */
@@ -55,7 +55,7 @@ export function createTitle({ onTap: tap }) {
   const hit = h('button', { type: 'button', class: 'title-hit', 'aria-label': 'Inizia' });
   onTap(hit, () => tap && tap(), { guardMs: 800 });
   const el = h('section', { class: 'screen scr-title' }, [
-    h('div', { class: 'title-halo', 'aria-hidden': 'true' }),
+    h('div', { class: 'title-halo', 'aria-hidden': 'true', 'data-glide': 'one' }),
     h('div', { class: 'title-center' }, [
       createLogo('xl', { tag: 'h1' }),
       h('div', { class: 'tap-hint' }, 'tocca per iniziare'),
@@ -205,6 +205,7 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
       if (inList) list.focusSelected();
     },
     setPreparing,
+    layout: () => list.layout(),
     isPreparing: () => preparing,
     playBtn,
   };

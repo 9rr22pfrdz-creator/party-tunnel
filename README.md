@@ -51,6 +51,7 @@ La generazione è deterministica: gli stessi file di analisi producono sempre le
 - `index.html`, `css/`, `js/ui/` — schermate e interfaccia
 - `js/render/` — grafica WebGL (Three.js) del tunnel e delle note
 - `js/main.js`, `js/audio.js`, `js/input.js`, `js/game/` — motore di gioco, audio, input touch
+- `js/view.js`, `js/ui/glide.js` — passaggio fluido tra verticale e orizzontale, uguale per tutte le schermate (regole in `SPEC.md`)
 - `maps/`, `songs.json` — mappe dei livelli e catalogo brani
 - `analysis/` — analisi dei brani (battiti, sezioni, suoni) da cui nascono le mappe
 - `tools/` — analisi audio, generazione e controllo delle mappe

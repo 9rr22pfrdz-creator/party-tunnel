@@ -9,6 +9,7 @@ import { storageTests } from './storage.mjs';
 import { catalogTests } from './catalog.mjs';
 import { inputTests } from './input.mjs';
 import { nativeTests } from './native.mjs';
+import { viewTests } from './view.mjs';
 import { legacyShelfTests } from './legacy-shelf.mjs';   // LEGACY-SHELF
 
 const tests = [];
@@ -574,6 +575,7 @@ for (const [name, fn] of storageTests(assert)) test(name, fn);
 for (const [name, fn] of catalogTests(assert)) test(name, fn);
 for (const [name, fn] of inputTests(assert)) test(name, fn);
 for (const [name, fn] of nativeTests(assert)) test(name, fn);
+for (const [name, fn] of viewTests(assert)) test(name, fn);
 for (const [name, fn] of legacyShelfTests(assert, chartChecks)) test(name, fn);   // LEGACY-SHELF
 
 // ---------------------------------------------------------------------------

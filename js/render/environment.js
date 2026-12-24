@@ -26,8 +26,10 @@ const BG_VERT = /* glsl */`
 void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 const BG_FRAG = /* glsl */`
-uniform vec2 uRes;      // drawing-buffer px
-uniform vec2 uVP;       // vanishing point, drawing-buffer px (y up)
+uniform vec2 uMid;      // middle of the screen, drawing-buffer px
+uniform vec2 uTurn;     // cos, sin of the phone's roll
+uniform vec2 uVP;       // vanishing point from the middle, upright, drawing-buffer px (y up)
+uniform float uTall;    // height of the upright screen, px
 uniform float uUnit;    // px per unit radius
 uniform float uTime;
 uniform float uEnergy;
@@ -41,7 +43,9 @@ uniform vec3 uColB;
 uniform vec3 uColC;
 uniform vec3 uBG;
 void main() {
-  vec2 p = (gl_FragCoord.xy - uVP) / uUnit;
+  vec2 s = gl_FragCoord.xy - uMid;
+  s = vec2(s.x * uTurn.x - s.y * uTurn.y, s.x * uTurn.y + s.y * uTurn.x);
+  vec2 p = (s - uVP) / uUnit;
   float r = length(p);
   float a = atan(p.y, p.x);
   float t = uTime;
@@ -73,9 +77,7 @@ void main() {
   // Two pure hues with dark between them (a plain mix of opposite hues is mud).
   c += (uColA * smoothstep(0.55, 1.0, au) + uColC * smoothstep(0.45, 0.0, au)) * sky * band * (0.04 + 0.045 * uEnergy + 0.05 * uDrop);
   // Vignette keeps the edges deep.
-  vec2 q = gl_FragCoord.xy / uRes - 0.5;
-  q.x *= uRes.x / uRes.y;
-  c *= 1.0 - 0.55 * smoothstep(0.35, 1.2, length(q));
+  c *= 1.0 - 0.55 * smoothstep(0.35, 1.2, length(s) / uTall);
   c += uColC * uFlash * 0.25 * exp(-r * 1.5);
   float g = dot(c, vec3(0.3, 0.55, 0.15));
   c = mix(c, vec3(g * 1.6, g * 0.25, g * 0.35), uFail);
@@ -295,7 +297,7 @@ export function createEnvironment(scene) {
   const bgMat = new THREE.ShaderMaterial({
     vertexShader: BG_VERT, fragmentShader: BG_FRAG,
     uniforms: {
-      uRes: U(new THREE.Vector2(1, 1)), uVP: U(new THREE.Vector2()), uUnit: U(400),
+      uMid: U(new THREE.Vector2(1, 1)), uTurn: U(new THREE.Vector2(1, 0)), uVP: U(new THREE.Vector2()), uUnit: U(400), uTall: U(400),
       uTime: U(0), uEnergy: U(0), uPulse: U(0), uDrop: U(0), uBass: U(0), uFail: U(0), uFlash: U(0),
       uColA: U(colA), uColB: U(colB), uColC: U(colC), uBG: U(bgVec),
     },
@@ -332,8 +334,13 @@ export function createEnvironment(scene) {
   let ringGeo = null, rings = null, ringCol = null, ringPar = null, ringCol2 = null;
   let ringCY = 1.8, ringRX = 3, ringRY = 1.8;
   function buildRings(rx, ry) {
-    if (rings) { scene.remove(rings); ringGeo.dispose(); }
-    ringGeo = makeFrameGeometry(rx, ry, Math.min(rx, ry) * 0.42, 0.24);
+    const shape = makeFrameGeometry(rx, ry, Math.min(rx, ry) * 0.42, 0.24);
+    if (rings) {                 // same frames, other proportions: only their corners move
+      ringGeo.attributes.position.array.set(shape.attributes.position.array);
+      ringGeo.attributes.position.needsUpdate = true;
+      return;
+    }
+    ringGeo = shape;
     ringCol = new THREE.InstancedBufferAttribute(new Float32Array(MAX_RINGS * 2 * 4), 4);
     ringPar = new THREE.InstancedBufferAttribute(new Float32Array(MAX_RINGS * 2 * 4), 4);
     ringCol2 = new THREE.InstancedBufferAttribute(new Float32Array(MAX_RINGS * 2 * 3), 3);
@@ -436,11 +443,13 @@ export function createEnvironment(scene) {
     partMat.uniforms.uCenter.value.set(0, ringCY);
     partMat.uniforms.uRad.value.set(ringRX, ringRY);
   }
-  function setPixelInfo(dpr) {
+  function setPixelInfo(dpr, screen) {
     if (!L) return;
-    bgMat.uniforms.uRes.value.set(L.w * dpr, L.h * dpr);
-    bgMat.uniforms.uVP.value.set(L.cx * dpr, (L.h - L.cy) * dpr);
-    bgMat.uniforms.uUnit.value = Math.min(L.w, L.h) * dpr * 0.9;
+    bgMat.uniforms.uMid.value.set(screen.sw / 2 * dpr, screen.sh / 2 * dpr);
+    bgMat.uniforms.uTurn.value.set(screen.cos, screen.sin);
+    bgMat.uniforms.uVP.value.set((L.cx - L.w / 2) * dpr, (L.h / 2 - L.cy) * dpr);
+    bgMat.uniforms.uUnit.value = L.unit * dpr * 0.9;
+    bgMat.uniforms.uTall.value = L.tall * dpr;
     partMat.uniforms.uPx.value = L.f * dpr;
   }
   function setQuality(q) {

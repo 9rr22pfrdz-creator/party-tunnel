@@ -97,12 +97,14 @@ void main() {
 // Dark outline: the same cubes, back faces only, pushed outward by a fixed number of pixels, so a
 // cube stays separate from the one behind it and from the rings.
 const OUTLINE_VERT = /* glsl */`
-uniform vec2 uPx;         // outline width in clip units (x, y)
+uniform vec2 uPxX;        // outline width to the right and up, in clip units
+uniform vec2 uPxY;
 void main() {
   mat4 m = modelViewMatrix * instanceMatrix;
   vec4 p = projectionMatrix * m * vec4(position, 1.0);
   vec2 n = (mat3(m) * normal).xy;
-  p.xy += n / max(1e-4, length(n)) * uPx * p.w;
+  n /= max(1e-4, length(n));
+  p.xy += (uPxX * n.x + uPxY * n.y) * p.w;
   gl_Position = p;
 }`;
 const OUTLINE_FRAG = /* glsl */`
@@ -254,7 +256,7 @@ export function createNotes(scene) {
   // ---- outlines (live notes only: they are always the first bodies) ------
   const outMat = new THREE.ShaderMaterial({
     vertexShader: OUTLINE_VERT, fragmentShader: OUTLINE_FRAG,
-    uniforms: { uPx: { value: new THREE.Vector2() }, uCol: { value: new THREE.Vector3(...hexToLinear(COLORS.BG)) } },
+    uniforms: { uPxX: { value: new THREE.Vector2() }, uPxY: { value: new THREE.Vector2() }, uCol: { value: new THREE.Vector3(...hexToLinear(COLORS.BG)) } },
     side: THREE.BackSide,
   });
   const outGeo = new RoundedBoxGeometry(NOTE_SIZE, NOTE_SIZE, NOTE_SIZE, 1, 0.09);   // a silhouette needs few triangles
@@ -383,10 +385,11 @@ export function createNotes(scene) {
   let fx = null;             // 2D fx (popups, ✕ marks)
   let pace = 1;              // life of cut effects (see FX_FULL_LEAD)
 
-  function setLayout(layout) {
+  function setLayout(layout, { sw, sh, cos, sin }) {
     L = layout;
     const px = 1.25 + 0.75 * Math.min(1, L.boxPx / 68);        // css px
-    outMat.uniforms.uPx.value.set(2 * px / L.w, 2 * px / L.h);
+    outMat.uniforms.uPxX.value.set(2 * px * cos / sw, -2 * px * sin / sh);
+    outMat.uniforms.uPxY.value.set(2 * px * sin / sw, 2 * px * cos / sh);
   }
   function setQuality(q) { quality = q; haloGain = q === 'low' ? 1.0 : 0.55; }
   function setFx(f) { fx = f; }

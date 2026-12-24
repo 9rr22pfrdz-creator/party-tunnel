@@ -48,6 +48,13 @@
     // Old-browser / failed-boot fallback. The game needs ES modules + import maps (iOS 16.4+).
     (function () {
       var msg = document.getElementById('boot-msg');
+      // The app holds the page still on the glass (js/native.js): this screen too must stand the way the player holds the phone.
+      var v = window.PT_VIEW, ui = document.getElementById('ui');
+      if (v && v.angle) {
+        var w = v.angle % 180 ? innerHeight : innerWidth, h = v.angle % 180 ? innerWidth : innerHeight;
+        ui.style.width = w + 'px'; ui.style.height = h + 'px';
+        ui.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px) rotate(' + v.angle + 'deg) translate(' + -w / 2 + 'px,' + -h / 2 + 'px)';
+      }
       function fail(text) {
         var boot = document.getElementById('boot');
         if (!boot || !boot.isConnected || !msg) return; // UI already took over

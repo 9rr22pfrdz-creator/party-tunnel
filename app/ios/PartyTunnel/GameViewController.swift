@@ -26,11 +26,75 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = Self.night
-        web.frame = view.bounds
-        web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(web)
-        load()
     }
+
+    /// The first moment in which the size, the direction and the borders of the screen are known: the game starts from them.
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        holdStill()
+        if !started { started = true; load() }
+    }
+
+    // ---- turning the phone ----------------------------------------------------------------------
+    // iOS turns its own things (home bar, edges) at once and without animation. The web view does not turn with them: it stays
+    // still on the glass, always as big as the screen held upright, and the game turns its own picture in one movement, on
+    // every screen, without building anything again (window.PT_VIEW, js/native.js).
+    private var angle = 0           // where the player's up is on the glass, clockwise from the top of the phone
+    private var told = ""
+    private var started = false
+
+    override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        UIView.setAnimationsEnabled(false)
+        coordinator.animate(alongsideTransition: { _ in self.holdStill() }, completion: { _ in
+            UIView.setAnimationsEnabled(true)
+            self.holdStill()
+        })
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        holdStill()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        holdStill()
+    }
+
+    func holdStill() {
+        guard let window = view.window, let scene = window.windowScene else { return }
+        // In a window smaller than the screen (iPad) there is no glass to stay still on: the page takes the window's shape.
+        let whole = view.bounds.size == scene.screen.bounds.size
+        switch whole ? scene.effectiveGeometry.interfaceOrientation : .portrait {
+        case .landscapeRight: angle = 90            // top of the phone on the player's left
+        case .portraitUpsideDown: angle = 180
+        case .landscapeLeft: angle = 270
+        default: angle = 0
+        }
+        let size = view.bounds.size
+        web.bounds.size = angle % 180 == 0 ? size : CGSize(width: size.height, height: size.width)
+        web.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
+        web.transform = angle == 0 ? .identity : CGAffineTransform(rotationAngle: -CGFloat(angle) * .pi / 180)
+        // Direction and borders change one after the other in the same turn of the run loop: the game hears of them once.
+        DispatchQueue.main.async { self.tellView() }
+    }
+
+    private func viewNow() -> String {
+        let i = view.safeAreaInsets
+        return "window.PT_VIEW = { angle: \(angle), insets: [\(i.top), \(i.right), \(i.bottom), \(i.left)] };"
+    }
+
+    private func tellView(again: Bool = false) {
+        let now = viewNow()
+        guard started, again || now != told else { return }
+        told = now
+        web.evaluateJavaScript(now + " window.dispatchEvent(new Event('ptview'));")
+    }
+
+    /// Turned while the page was loading: the news may have gone to the page of before.
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellView(again: true) }
 
     // ---- the game -----------------------------------------------------------------------------
     private func makeWebView() -> WKWebView {
@@ -53,7 +117,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         return web
     }
 
-    /// What the game finds before it starts: window.PT_NATIVE.
+    /// What the game finds before it starts: window.PT_NATIVE and window.PT_VIEW.
     private func hello() -> String {
         let info: [String: Any] = [
             "platform": "ios",
@@ -61,7 +125,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
             "save": UserDefaults.standard.object(forKey: Self.saveKey) ?? NSNull(),
         ]
         let json = (try? JSONSerialization.data(withJSONObject: info)).flatMap { String(data: $0, encoding: .utf8) }
-        return "window.PT_NATIVE = \(json ?? "{}");"
+        return "window.PT_NATIVE = \(json ?? "{}"); " + viewNow()
     }
 
     private func load() {
@@ -73,6 +137,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         #if DEBUG
         // Automatic trials: launch with  -pt "song=synthwave&diff=hard&autostart=1&autoplay=1"
         if let query = UserDefaults.standard.string(forKey: "pt") { address += "?" + query; report() }
+        turnByItself()
         #endif
         web.load(URLRequest(url: URL(string: address)!))
     }
@@ -126,6 +191,18 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     // ---- automatic trials (never in the store version) --------------------------------------------
     #if DEBUG
     private var taps = 0
+
+    /// Launch with  -turn 3  and the phone is turned every 3 seconds, as if by hand (a simulated phone has no hands).
+    private func turnByItself() {
+        let every = UserDefaults.standard.double(forKey: "turn")
+        guard every > 0 else { return }
+        var next = 0
+        Timer.scheduledTimer(withTimeInterval: every, repeats: true) { [weak self] _ in
+            let ways: [UIInterfaceOrientationMask] = [.landscapeRight, .portrait, .landscapeLeft, .landscapeRight, .landscapeLeft, .portrait]
+            self?.view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: ways[next % ways.count]))
+            next += 1
+        }
+    }
 
     /// Writes how the game is doing in Documents/trial.txt, once a second.
     private func report() {
