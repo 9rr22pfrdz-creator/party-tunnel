@@ -12,7 +12,7 @@
 // "fade" = away and back in the new place (strips that belong to an edge of the screen).
 // What an interface needs for this: no size or condition taken from the window (see #ui in css/base.css).
 
-const SAME_PX = 4, SAME_SCALE = 0.13;     // closer than this to what the holder does already: it just follows
+const SAME_PX = 1.5, SAME_SCALE = 0.04;     // closer than this to what the holder does already: it just follows
 const CLEAR = /^(transparent|rgba\(\d+, \d+, \d+, 0\))$/;
 
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -46,13 +46,14 @@ export function createGlide(root) {
         const say = el.dataset ? el.dataset.glide : undefined;
         if (say === 'skip') continue;
         const rect = el.getBoundingClientRect(), box = boxOf(rect);
-        const painted = paints(cs);
+        // a screen often paints its shade with ::before (looked at only here: it costs)
+        const painted = paints(cs) || (covers(box) && ['::before', '::after'].some((p) => { const c = getComputedStyle(el, p); return c.content !== 'none' && paints(c); }));
         let kind = say || (painted ? 'box' : isPicture(el) ? 'one' : ownText(el) ? 'text' : '');
         if (kind === 'box' && covers(box)) kind = 'full';
         let me = holder;
         if (kind && (rect.width > 0 && rect.height > 0)) {
           let at = box;
-          if (kind === 'text') { range.selectNodeContents(el); at = boxOf(range.getBoundingClientRect()); at.font = parseFloat(cs.fontSize); }
+          if (kind === 'text') { range.selectNodeContents(el); at = boxOf(range.getBoundingClientRect()); at.font = parseFloat(cs.fontSize); at.fromLeft = cs.textAlign === 'start' || cs.textAlign === 'left'; }
           me = { el, kind, holder, at, frame: box, clip, cs: {
             transform: cs.transform, origin: cs.transformOrigin, opacity: parseFloat(cs.opacity),
           } };
@@ -111,8 +112,11 @@ export function createGlide(root) {
       ax = ay = 1; bx = by = 0;
     } else {
       const v = placeAt(n, n.kind === 'fade' ? 0 : k, cover);
-      if (n.kind === 'text' || n.kind === 'one') { ax = ay = lerp(n.grow, 1, k); v.w = n.laid.w * ax; v.h = n.laid.h * ay; }
-      else { ax = v.w / n.laid.w; ay = v.h / n.laid.h; }
+      if (n.kind === 'text' || n.kind === 'one') {
+        ax = ay = lerp(n.grow, 1, k); v.w = n.laid.w * ax; v.h = n.laid.h * ay;
+        // words that begin at the left keep their beginning, whatever is cut off or wrapped at the end
+        if (n.at.fromLeft) v.cx = lerp(n.old.cx - n.old.w / 2, n.at.cx - n.at.w / 2, k) + v.w / 2;
+      } else { ax = v.w / n.laid.w; ay = v.h / n.laid.h; }
       bx = v.cx - ax * n.laid.cx; by = v.cy - ay * n.laid.cy;
     }
     n.m = [ax, bx, ay, by];
@@ -202,6 +206,7 @@ export function createGlide(root) {
         while (n.holder && !alive.has(n.holder)) n.holder = n.holder.holder;
         if (n.holder && (n.holder.fresh || n.holder.riding)) { n.riding = true; return false; }     // fades in with its holder
         n.cutOld = (n.old && n.old.cut) || [0, 0, 0, 0];
+        if (!n.cut && n.cutOld.some((v) => v > 0)) n.cut = [0, 0, 0, 0];      // the list does not scroll any more
         if (n.cut && !n.cut.some((v) => v > 0) && !n.cutOld.some((v) => v > 0)) n.cut = null;
         // scrolled out of sight in one of the two shapes: it fades instead of crossing what is there
         n.leaves = !!n.cut && !n.fresh && n.cut.some((v) => v >= 0.999);
