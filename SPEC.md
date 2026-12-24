@@ -203,6 +203,8 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
   `opacity` and `position: absolute`, not with `display` (else it cannot fade out). Same colours and same number of lines in both shapes.
 - In iOS the window turns by itself in 0.3 s and nothing can switch that off: the web view turns back together with it
   (`viewWillTransition`), and the blur iOS puts at the edges of scrolling pages is off (`makeWebView`).
+  The edges of the window still show, black, while they pass over the glass. From one landscape to the other they go round clockwise in
+  0.6 s: the picture must go with them (`halfEase` in `js/view.js`), never the other way.
 - To look at it: launch the app with `-turn 3` (Debug), or turn the phone.
 
 ### Core

@@ -37,7 +37,8 @@ dalla schermata iniziale (1.2.7, chiesto dal cliente).
 
 Il cliente trovava il passaggio «molto scattoso e macchinoso» e vuole che valga anche per schermate, tasti e menu futuri. Ora un pezzo
 solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turning the phone»). Provato nel simulatore il 25 dicembre 2026.
-Da sentire: il suo parere sull'iPhone. Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
+Provata dal cliente sull'iPhone: «mi sembra che funzioni tutto», tranne da un orizzontale all'altro, dove la cornice nera di iOS girava da un
+lato e il gioco dall'altro: ora girano insieme (1.3.1). Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
 
 ## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 

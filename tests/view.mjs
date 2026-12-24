@@ -1,6 +1,6 @@
 // The turn between portrait and landscape: js/view.js and the layout of the scene on its way (js/render/layout.js).
 import * as THREE from '../vendor/three/three.module.min.js';
-import { createView, turnEase, TURN_S } from '../js/view.js';
+import { createView, turnEase, halfEase, TURN_S, HALF_S } from '../js/view.js';
 import { fitGrid, mixGrid, unmixGrid, buildLayout, computeLayout, makeProjector, applyCamera, makeScreen } from '../js/render/layout.js';
 
 const near = (a, b, eps = 0.01) => Math.abs(a - b) <= eps;
@@ -60,6 +60,23 @@ export function viewTests({ ok, eq }) {
       let last = half;
       while (v.moving) { v.step(1 / 60); ok(v.roll <= last + 1e-9, 'straight back'); last = v.roll; }
       eq([v.roll, v.w, v.h].join(), '0,400,800');
+    }],
+    ['view: from one landscape to the other it goes round clockwise both ways, with the edges of the iOS window', () => {
+      for (const [a, b] of [[90, 270], [270, 90], [0, 180]]) {
+        const v = createView();
+        v.set({ w: 400, h: 800, angle: a }, false);
+        eq(v.set({ w: 400, h: 800, angle: b }), 'turn');
+        v.step(1 / 60);
+        eq(v.roll, a);
+        let last = a, n = 0;
+        while (v.moving && n < 100) {
+          v.step(1 / 60); n++;
+          if (v.moving) { ok(v.roll >= last - 1e-9, `clockwise: ${last} then ${v.roll}`); last = v.roll; }
+          if (n === 18) ok(near(v.roll, a + 90, 0.01), 'a quarter of a turn after 0.3 s');
+        }
+        eq(v.roll, b); ok(last > a + 175, 'nearly all the way before the end'); eq(n, Math.round(HALF_S * 60));
+      }
+      for (const [t, y] of [[0.1, 0.0561], [0.2, 0.2318], [0.3, 0.5], [0.5, 0.9439]]) ok(near(halfEase(t), y, 0.0005), `ease ${t}`);
     }],
     ['view: late corrections join the turn, stillness is respected', () => {
       const v = createView();

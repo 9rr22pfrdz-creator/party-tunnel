@@ -16,10 +16,20 @@ const MAX_STEP_S = 1 / 30;      // a slow frame delays the turn instead of makin
 
 const spring = (t) => 1 - (1 + STIFF * t) * Math.exp(-STIFF * t);
 export const turnEase = (t) => (t <= 0 ? 0 : t >= TURN_S ? 1 : spring(t) / spring(TURN_S));
+
+// From one landscape to the other (half a turn) iOS turns the edges of its window over the glass, always clockwise: they show, black.
+// The picture goes round with them: same way, same time, same start and stop (the usual cubic-bezier .42, 0, .58, 1).
+export const HALF_S = 0.6;
+export const halfEase = (t) => {
+  const x = Math.max(0, Math.min(1, t / HALF_S));
+  let u = x;
+  for (let i = 0; i < 6; i++) u -= (((0.52 * u - 0.78) * u + 1.26) * u - x) / ((1.56 * u - 1.56) * u + 1.26);
+  return u * u * (3 - 2 * u);
+};
 const near = (a, b) => Math.abs(a - b) < 0.5;
 
 export function createView() {
-  let from = 0, to = 0, t = 0, started = false, first = true;
+  let from = 0, to = 0, t = 0, started = false, first = true, half = false;
   let cos = 1, sin = 0;
   const v = {
     sw: 1, sh: 1, w: 1, h: 1,
@@ -38,7 +48,7 @@ export function createView() {
       const quarter = ((Math.round(angle / 90) % 4) + 4) % 4;
       const nw = quarter % 2 ? h : w, nh = quarter % 2 ? w : h;
       const goal = v.moving ? to : v.roll;
-      const delta = ((quarter * 90 - goal) % 360 + 540) % 360 - 180;      // the short way round
+      const delta = 180 - ((goal - quarter * 90) % 360 + 540) % 360;      // the short way round; half a turn goes clockwise
       if (!first && !other && near(v.sw, w) && near(v.sh, h) && near(v.w, nw) && near(v.h, nh) && delta === 0) return 'same';
       const turned = !first && smooth && (delta !== 0 || (v.w > v.h) !== (nw > nh));
       const late = !turned && v.moving && smooth;
@@ -47,7 +57,7 @@ export function createView() {
       v.sw = w; v.sh = h; v.w = nw; v.h = nh; v.rev++;
       to = goal + delta;
       if (otherGlass && delta) aim(v.roll + delta);   // the app's window became another one (iPad): already upright, only slide
-      if (turned) { from = v.roll; t = 0; started = false; v.k = 0; v.moving = true; } else if (!late) finish();
+      if (turned) { half = delta === 180; from = v.roll; t = 0; started = false; v.k = 0; v.moving = true; } else if (!late) finish();
       return turned ? 'turn' : late ? 'late' : 'size';
     },
 
@@ -56,8 +66,8 @@ export function createView() {
       if (!v.moving) return;
       if (started) t += Math.min(dt, MAX_STEP_S);
       started = true;
-      if (t >= TURN_S) { finish(); return; }
-      v.k = turnEase(t);
+      if (t >= (half ? HALF_S : TURN_S)) { finish(); return; }
+      v.k = (half ? halfEase : turnEase)(t);
       aim(from + (to - from) * v.k);
     },
 
