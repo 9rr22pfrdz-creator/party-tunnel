@@ -103,11 +103,14 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
 
     // ---- leaving and coming back ---------------------------------------------------------------
     func leave() {
-        web.evaluateJavaScript("window.dispatchEvent(new Event('blur'))")       // the game pauses on it
+        web.evaluateJavaScript("window.PT_AWAY = true; window.dispatchEvent(new Event('blur'))")     // the game pauses on it
         haptics.setPlaying(false)
     }
 
-    func comeBack() { haptics.setPlaying(songOn) }
+    func comeBack() {
+        web.evaluateJavaScript("window.PT_AWAY = false")
+        haptics.setPlaying(songOn)
+    }
 
     /// iOS may close the game's process when memory is short: start it again instead of a black screen.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

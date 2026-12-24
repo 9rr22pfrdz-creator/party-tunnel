@@ -456,7 +456,7 @@ async function startSong(songId, diffId) {
 function beginPlay() {
   if (!game) return;
   clearTimeout(tutorialTimer); tutorialTimer = 0;
-  if (document.visibilityState === 'hidden') { phase = 'paused'; ui.showPause(); return; }
+  if (document.visibilityState === 'hidden' || window.PT_AWAY) { phase = 'paused'; releaseWakeLock(); ui.showPause(); return; }
   game.started = true;
   game.songTime = -PLAY.LEAD_IN;
   armBackTrap();
@@ -514,6 +514,7 @@ function resumeGame() {
     if (!ok) {                              // the context refused to run: ask for another tap
       hideCountdown();
       phase = 'paused';
+      releaseWakeLock();
       input.setEnabled(false);
       ui.showPause();
     }

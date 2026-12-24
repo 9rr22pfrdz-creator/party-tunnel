@@ -2,7 +2,7 @@
 //
 // Before the page starts the app sets
 //   window.PT_NATIVE = { platform: 'ios', haptics: bool, save: string | null }
-// and it listens to webkit.messageHandlers.pt for
+// It sets window.PT_AWAY while it is not in front (a phone call, the Control Centre), and it listens to webkit.messageHandlers.pt for
 //   { k: 'play', on }        a song is on: keep the screen awake and the vibration motor ready
 //   { k: 'taps', e: [...] }  vibration now: [[seconds from now, intensity 0-1, sharpness 0-1], ...]
 //   { k: 'save', v }         copy of the saved data: iOS may clear localStorage, never this

@@ -11,3 +11,5 @@ for item in index.html manifest.webmanifest songs.json css js maps assets vendor
 done
 find "$to" \( -name '*.py' -o -name '.DS_Store' \) -exec rm -f {} +
 find "$to" -name '__pycache__' -prune -exec rm -rf {} +
+# A file with a Finder label cannot be signed: the copy goes in clean.
+if command -v xattr > /dev/null; then xattr -cr "$to"; fi

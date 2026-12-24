@@ -48,3 +48,6 @@ jobs:
           cd out && git init -q -b prova-app-${{ matrix.mac }} && git add -A
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -q -m "Prova dell'app ($GITHUB_SHA)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" prova-app-${{ matrix.mac }}
+      - name: Red when something did not build
+        if: always()
+        run: "! grep FAILED out/result.txt"
