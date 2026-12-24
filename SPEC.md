@@ -197,6 +197,7 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
 - The interface: the new layout is in place at once, then `glide.js` draws each piece where it was and brings it home. It finds the
   pieces by itself. Rules for new screens: sizes in `cqw / cqh / cqmin / cqmax` or px, conditions with `@container ui (…)`, never
   `vw / vh` or `@media (orientation)`; borders from `--sa-*`; a pointer position along a control from `alongWidth()` (`js/ui/dom.js`);
+  a list that scrolls has `data-scroll` (when the screen lies turned `js/ui/scroll.js` moves it, browsers cannot);
   a screen that places things with JS offers `layout()` and is listed in `ui.fit`; `data-glide` on a piece that must move in another way.
 - To look at it: launch the app with `-turn 3` (Debug), or turn the phone.
 

@@ -9,12 +9,13 @@
 // Pointer policy: #ui itself never takes pointer events; the active menu screen does.
 // During gameplay only the pause button is hit-testable, so swipes reach #stage.
 import { DEFAULT_SETTINGS } from '../config.js';
-import { h, setLie } from './dom.js';
+import { h, lie, setLie } from './dom.js';
 import { createLoading, createTitle, createSelect, createSettings } from './menus.js';
 import { createHUD } from './hud.js';
 import { createTutorial } from './tutorial.js';
 import { createPause, createResults, createFail } from './endscreens.js';
 import { createGlide } from './glide.js';
+import { installTurnedScroll } from './scroll.js';
 
 let guardsInstalled = false;
 
@@ -32,7 +33,7 @@ function installGuards() {
     if (e.touches && e.touches.length > 1) { prevent(e); return; }
     const t = e.target;
     const box = t instanceof Element ? t.closest('[data-scroll]') : null;
-    if (!box || box.scrollHeight <= box.clientHeight + 1) prevent(e);
+    if (!box || lie.turned || box.scrollHeight <= box.clientHeight + 1) prevent(e);
   }, { passive: false });
   // Long-press callout / context menu, text selection.
   document.addEventListener('contextmenu', prevent);
@@ -135,6 +136,7 @@ export function createUI(root, handlers = {}, features = {}) {
 
   // ---- the shape of the player's screen (js/view.js) -------------------------------
   const glide = createGlide(root);
+  installTurnedScroll(root, () => lie);
   /** An upright rectangle, w × h, that hides the whole glass at this roll. */
   const coverAt = (view, roll) => {
     const c = Math.abs(Math.cos(roll * Math.PI / 180)), s = Math.abs(Math.sin(roll * Math.PI / 180));
@@ -146,6 +148,7 @@ export function createUI(root, handlers = {}, features = {}) {
     const turned = Math.abs(view.roll) > 1e-3 || Math.abs(x) > 0.01 || Math.abs(y) > 0.01;
     root.style.transform = turned ? `translate(${x.toFixed(3)}px, ${y.toFixed(3)}px) rotate(${view.roll.toFixed(3)}deg)` : '';
     setLie(view.roll);
+    root.classList.toggle('is-lying', lie.turned);
   }
 
   // ---- layout invalidation (HUD insets) ------------------------------------------

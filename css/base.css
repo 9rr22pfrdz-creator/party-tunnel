@@ -124,6 +124,8 @@ body {
   contain: layout size;
   container: ui / size;
 }
+/* The screen lies turned on the glass: lists follow the finger by hand (js/ui/scroll.js) */
+#ui.is-lying [data-scroll], #ui.is-lying [data-scroll] * { touch-action: none; }
 /* While the phone is being turned (js/ui/glide.js) */
 #ui.is-turning, #ui.is-turning [data-scroll] { overflow: visible; }
 #ui.is-turning .list-edge, #ui.is-turning .list-bar { opacity: 0; transition: none; }

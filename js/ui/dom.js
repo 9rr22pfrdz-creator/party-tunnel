@@ -57,15 +57,18 @@ export function onTap(el, fn, { guardMs = 280 } = {}) {
 }
 
 /** Which way the player's screen lies on the glass (degrees, js/view.js); ui.turn() keeps it. */
-let lie = 0;
-export const setLie = (deg) => { lie = deg; };
+export const lie = { turned: false, cos: 1, sin: 0 };
+export function setLie(deg) {
+  const a = deg * Math.PI / 180;
+  lie.cos = Math.cos(a); lie.sin = Math.sin(a); lie.turned = lie.cos < 0.9999;
+}
 /** Where a pointer is along the width of an element, 0..1, however the screen is turned. */
 export function alongWidth(el, e) {
-  const r = el.getBoundingClientRect(), a = lie * Math.PI / 180;
-  const width = Math.abs(Math.sin(a)) > 0.5 ? r.height : r.width;
+  const r = el.getBoundingClientRect();
+  const width = Math.abs(lie.sin) > 0.5 ? r.height : r.width;
   if (!(width > 0)) return null;
   const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
-  return clamp01((x * Math.cos(a) + y * Math.sin(a)) / width + 0.5);
+  return clamp01((x * lie.cos + y * lie.sin) / width + 0.5);
 }
 
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

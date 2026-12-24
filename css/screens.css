@@ -229,11 +229,11 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  touch-action: pan-x pan-y;   /* in the app the list can lie on its side: its way down is the glass's left */
+  touch-action: pan-y;
   scrollbar-width: none;
 }
 .sel-songs::-webkit-scrollbar { display: none; }
-.can-scroll .song-card { touch-action: pan-x pan-y; }
+.can-scroll .song-card { touch-action: pan-y; }
 
 /* position bar, in the gutter beside the list */
 .list-bar {
