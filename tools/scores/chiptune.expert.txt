@@ -1,0 +1,136 @@
+# Pixel Rush (chiptune, 155 BPM), Esperto. The Difficile chart, every hit of it (same thumb on the drum, same thumb on the
+# tune, same swaps) + the sounds it leaves out. As there, the music's bar starts on step 4: "M8" = from 8:04 to 9:03, so the steps
+# 0-3 of a line still belong to the phrase before. Kick on 4 8 12 0, snare on 8 and 0.
+#
+# The one idea: THE THUMBS CHANGE GEAR WITH THE DRUMS.
+#   1st gear  one cut a beat       kick down, snare up
+#   2nd gear  8ths                 the tune falls between the beats, the two thumbs in turn
+#   3rd gear  the gallop "ta-TUM"  the tune thumb cuts one 16th before the beat of the other: 7-8, 11-12, 15-0
+#   M1-7    intro: the tune alone; M6 4, then 8ths from 8; M7 the trill, first plain (4 6), then whole (8 9 10), then both close
+#   M8-15   A  2nd gear. Two bars in turn: tune full (6 10 14 2) over two kicks, tune long (6 14 2) over the whole beat; the
+#              snare fill 15:14 closes the line
+#   M16-19  B  the same, parts changed. Then the hammered note, one gear a bar: M20 beats, M21 8ths, M22 gallop on every beat,
+#              M23 five stabs, silence
+#   M24-31  C  the threes under one thumb, one note longer every bar: 12 15 2 - 6 9 12 2 - 6 9 12 15 2; from M29 the other thumb
+#              adds the snare on 8: pair 8-9
+#   M32-39  D  the bass riff, the same in every bar: head 6 9, tail C - snare - E (15 0 2), over the whole beat; swapped from M36
+#   M40-43  E  breath: the pulse and the turns of the tune; M43 chords in 8ths
+#   M44-47  F  hook, three times the same cuts under the left thumb, right = 4 8 12
+#   M48-49  G  slam, silence, then the stabs closer and closer: 10 12 14-15
+#   M50-58  H  drop: 8ths in 50 and 52, gallop 7-8 in 51 and 53; from 54 (parts changed) one gallop a bar, 15-0; 56 breathes; 57-58
+#              kicks and chords in 8ths, and in 58, where the kick doubles, the drum thumb climbs; the roll 59:00-01 runs into the
+#              slam of 59:04
+#   M59-62  I  the stops: what the drums hit, and the slide alone in the silence (61:10); the trill of M7 comes back on the drum
+#              fill (62: 6 7 8)
+#   M63-66  J  C whole over the full beat, both thumbs on the 12 where the slide lands, one down, one up
+#   M67-74  K  last drop: the tune of A over the full beat. Plain first bar again (67, 71), then a gallop in every bar; the last one
+#              runs in threes against the beat (73: 7 10 13 0) into the see-saw 74:00 74:04
+#   M75-77  one empty beat, the last slam, the stabs closer and closer over the kicks, one empty beat, both down
+# Swings per bar: intro 5 | A 6 B 6 C 6 D 7 | E 5 F 7 G 7 | H 7.3 (its last five 7.6) | I 6 J 7 | K 7.6 (its last four 7.8).
+#
+# At this tempo one thumb cannot cut in 8ths in place (0.194 s, the same slot wants 0.21) nor up and down over one row (0.21 too):
+# it has 3 steps or more between two cuts, so the 16ths are pairs, never longer runs. The one exception is the trill: a stroke in,
+# then up and out one row higher (I, UO). Only in M7 and 62.
+# No thumb ever cuts the same way twice in a row. In a gallop both thumbs mostly go the same way, up-up or down-down. What turns a
+# thumb round: one sideways stroke (I, O), or a straight one between two slanted (UO D UI: 62, 68, 72).
+# The low outer corner is used only in M7 and at the very end: the busy bars bounce between the inner lane and the outer lane on
+# top.
+# Doubles: 26, of five shapes, on starts, ends of phrases and impacts. One up one down: 15:04 59:04 64:12 65:12 74:00 74:04.
+# Breathers: 5 steps or more at least every 4 bars; the longest way without one is 67:04 to 70:14.
+# Not played on purpose: arpeggio and hats alone, 52:02 (the double of 52:04 is worth more), 54:01 and 54:07 (the synth swelling
+# back, nothing is struck), the pulse 41:08 41:12 (the break holds its breath before the high C), the rolls 32:00 63:00 67:00 75:00
+# (the empty beat before a part is worth more).
+# Warnings kept. Riff: it counts on the bars of the grid, one beat off the music, and the song has ten sections of 4 or 8 bars.
+# Position: the low notes are the hardest to reach with the phone upright, so few of them. New figure 25:12 = the threes are the
+# tune of C.
+
+# intro: the tune goes from thumb to thumb; high notes on top, dives down; 7 = ta - TAA, ta ta TAA, close, one step lower each time
+ 1 | 8 D01                                      | 12 U01
+ 2 | 0 U01, 12 D01                              | 6 D01, 14 U02
+ 3 | 2 U02, 12 D01                              | 4 D01, 10 U02
+ 4 | 0 U02, 4 D01, 12 U01                       | 2 D01, 8 U01, 14 D01
+ 5 | 4 D10, 8 U02                               | 6 U01, 12 D01
+ 6 | 4 D01, 10 U01, 14 D01                      | 2 U02, 8 D01, 12 U01
+ 7 | 2 UO02, 8 I00, 10 UO01, 14 I00             | 0 DO01, 4 I01, 6 UO02, 9 D01, 14 I00
+# A: left = drum, right = tune: slides up, the high C# sideways on 14, the last note down on 2
+ 8 | 4 DO01, 12 UI01                            | 4 DO01, 10 UI02, 14 O02
+ 9 | 4 D11, 8 U02, 12 D11                       | 2 DI01, 6 UO02, 14 I02
+10 | 0 U02, 4 D10, 12 U01                       | 2 DO01, 6 UI02, 10 DO02, 14 UI01
+11 | 4 DI01, 12 O01                             | 2 DO01, 6 UI01, 14 O01
+12 | 0 UI02, 4 D10, 12 U01                      | 2 DI01, 6 UO02, 10 DI02, 14 UO01
+13 | 4 D11, 8 U02, 12 D11                       | 2 DI01, 6 UO02, 14 I02
+14 | 0 U02, 4 D10, 12 U01                       | 2 DO01, 10 UI01
+15 | 4 DI01, 8 O01, 12 UI02                     | 0 DO02, 4 UI01, 10 O01, 14 I01
+# B: right = F# C# B on the beat, left = the answers (6 = the dive, down); 20-23 = one gear a bar, left on the beats
+16 | 6 DO01, 14 UI02                            | 4 DO01, 8 UI02, 12 D11
+17 | 2 DO01, 6 UI01, 9 DO10, 14 UI02            | 4 UI02, 12 DO01
+18 | 2 O01, 6 DI01, 14 UO02                     | 0 UI02, 4 DO01, 8 UI02, 12 D11
+19 | 2 I02, 6 DO01, 9 UI11, 12 O02              | 4 UO02, 8 DI01, 12 UO02
+20 | 4 DI01, 12 UO02                            | 4 DI01, 8 O01
+21 | 4 D01, 8 U02, 12 D01                       | 0 UI02, 6 D01, 10 U02, 14 D01
+22 | 0 U02, 4 D11, 8 U02, 12 D11                | 7 UO02, 11 DI01, 15 UO02
+23 | 0 U02, 4 D11, 8 U02, 12 DI01               | 3 DI01, 6 UO02, 10 DI01
+# C: right = threes, left = kick 4 and snare 0; swapped from 28, with the snare on 8; 31 = the drums break the threes: 4 8 10 12
+24 | 4 UO01                                     | 4 UO01, 12 I02, 15 O02
+25 | 0 I02, 4 DO01                              | 2 DI01, 6 UO01, 9 DI11, 12 UO02
+26 | 0 UI02, 4 DO01                             | 2 DI01, 6 U01, 9 D10, 12 UO01, 15 I01
+27 | 0 UI02, 4 DO01, 12 UI01                    | 2 DO01, 6 U01, 9 DO11, 12 UI01
+28 | 4 DO01, 12 UI02, 15 O02                    | 4 DO01
+29 | 2 DI01, 6 UO01, 9 DI11, 12 UO02            | 0 UI02, 4 DO01, 8 I01
+30 | 2 I01, 6 O01, 9 DI10, 12 UO01              | 0 UO02, 4 DI01, 8 O01
+31 | 2 I01, 6 DO01, 10 UI02                     | 0 UI02, 4 DO01, 8 I02, 12 UO01
+# D: right = riff, head 6 9, tail 15 (down and in) 2 (up and out), the same cuts every bar; left = drum, low. Swapped from 36
+32 | 4 D01, 8 U01, 12 D10                       | 4 D01, 9 UO01, 15 DI01
+33 | 0 U01, 4 D10, 8 U01, 12 D10                | 2 UO02, 6 DI01, 9 UO11, 15 DI01
+34 | 0 UO01, 4 DI10, 8 UO01, 12 DI10            | 2 UO02, 6 DI01, 9 UO11, 15 DI01
+35 | 0 UO01, 4 D10, 12 U02                      | 2 UO02, 8 D11, 12 U02
+36 | 6 DI01, 9 UO11, 15 DI01                    | 4 D01, 8 U02, 12 D11
+37 | 2 UO02, 6 DI01, 9 UO11, 15 DI01            | 0 U02, 4 D11, 8 U02, 12 D11
+38 | 2 UO02, 6 DI01, 9 UO11, 15 DI01            | 0 UO01, 4 DI10, 8 UO01, 12 DI10
+39 | 2 UO02, 8 D11, 12 U02                      | 0 UO01, 4 D10, 12 U02
+# E: left = pulse, right = the turns of the tune
+40 | 4 D11, 8 U11, 12 D11                       | -
+41 | 0 U01, 4 D01                               | 2 D11, 14 UO02
+42 | 0 U02, 4 D11, 8 U01, 12 D10                | 2 I01
+43 | 0 U02, 4 D01, 8 U02, 12 D10                | 2 DO11, 6 UI01, 10 DO01, 14 UI02
+# F: left = F# F# E C#, right = beat with A and G# on top
+44 | 6 UO01, 10 DI11, 15 O01                    | 4 DO01, 8 UI02, 12 O01
+45 | 2 DI10, 6 UO01, 10 DI11, 15 O01            | 4 DI01, 8 UO02, 12 I01
+46 | 2 DI10, 6 UO01, 10 DI11, 15 O01            | 4 DO01, 8 UI02, 12 O01
+47 | 2 DI10, 6 UO01, 10 DI11, 14 UO02           | 4 DI01, 8 O01, 12 UI02
+# G: both fall from the top; silence; the stabs; both close on the note a semitone up
+48 | 4 D02, 12 UO01, 15 I02                     | 4 D02, 10 UI01, 14 O02
+49 | 2 DO01, 6 UI02, 10 DO01, 15 UI01           | 4 DI01, 8 UO02, 12 D01, 15 UI01
+# H: left = beat, right = tune; swapped from 54; 57-59 = 8ths, 8ths climbing, roll, slam
+50 | 4 DO02, 8 U01, 12 D01                      | 4 DO02, 10 UI02, 14 DO11
+51 | 0 U01, 4 D11, 8 U02, 12 D11                | 2 UI01, 7 DO01, 10 UI02, 15 O01
+52 | 0 UO02, 4 DI01, 8 UO02, 12 D01             | 4 DI01, 10 UO02, 14 DI11
+53 | 0 U02, 4 DI11, 8 O01, 12 UI02              | 2 UO01, 7 DI01, 10 UO02
+54 | 4 D01, 10 UI02, 15 O02                     | 4 D01, 8 UI02, 12 D11
+55 | 2 DI01, 6 UO02, 10 DI01, 15 UO01           | 0 U01, 4 D10, 8 U01, 12 D10
+56 | 2 D01, 6 UI01, 10 O02                      | 0 U01, 4 DI10, 8 O01, 12 UI02
+57 | 2 DI01, 6 UO02, 10 DI01, 14 UO02           | 4 D10, 8 U01, 12 D10
+58 | 2 DI01, 6 UO02, 10 DI01, 14 UO02           | 0 U01, 4 D11, 8 U02, 12 D11
+# I: the stops
+59 | 1 D01, 4 UI01, 12 O02                      | 0 U02, 4 D01, 15 U02
+60 | 2 I01, 7 DO01, 11 UI02                     | 4 D11, 9 UO01
+61 | 2 DO01, 12 UI02                            | 0 I02, 4 DO01, 10 UI01, 15 O02
+62 | 2 DO11, 6 I01, 8 UO02, 12 I01              | 4 DI01, 7 UO01, 10 D01, 14 UI02
+# J: left = full beat, right = threes, on the outer lane the first time (64)
+63 | 4 DO01, 8 UI02                             | 4 DO01, 12 UI02, 15 O02
+64 | 0 O01, 4 DI01, 8 UO02, 12 D01              | 2 DI01, 6 UO02, 9 DI01, 12 UO02
+65 | 0 UO02, 4 D11, 8 U02, 12 D01               | 2 DI01, 6 U01, 9 D11, 12 UO02
+66 | 0 U02, 4 DI11, 8 O02, 12 UI01              | 2 I01, 6 DO01, 10 UI02
+# K: right = beat, left = tune; swapped from 71
+67 | 4 D02, 10 UI02, 14 O02                     | 4 D02, 8 U01, 12 D10
+68 | 2 DI01, 6 UO02, 11 D01, 14 UI02            | 0 U01, 4 D11, 8 U02, 12 D11
+69 | 2 DO01, 6 UI02, 10 DO02, 15 UI01           | 0 U02, 4 D11, 8 U02, 12 D11
+70 | 2 DO01, 6 UI02, 11 DO01, 14 UI02           | 0 U02, 4 DI11, 8 O01, 12 UI02
+71 | 4 DO01, 8 U02, 12 D10                      | 4 DO01, 10 UI02, 14 O02
+72 | 0 U02, 4 D11, 8 U02, 12 D11                | 2 DI01, 6 UO02, 11 D01, 14 UI02
+73 | 0 U02, 4 D01, 8 U02, 12 D01                | 2 DO01, 7 UI02, 10 D01, 13 UI01
+74 | 0 U02, 4 DI01, 8 O01, 12 UI02              | 0 DO02, 4 UI01, 7 DO01, 10 I01, 14 UO02
+# end: a beat of silence before each double
+75 | 4 D02, 8 UO01, 12 DI01, 15 UO02            | 4 D02, 10 UO01, 14 DI01
+76 | 4 DI01, 8 O01, 12 UI02                     | 2 UO01, 6 DI01, 10 U02
+77 | 2 D00                                      | 2 D00

@@ -1,0 +1,130 @@
+# Pixel Rush (chiptune, 155 BPM), Medio: the Difficile with things taken away. The song is described at the top of the hard score:
+# the music's bar starts on step 4 ("M8" = from 8:04 to 9:03), kick on 4 8 12 0, snare on 8 and 0. Every hit exists there, but for
+# 53:08 (kick and snare), added so that the riff of the drop comes back whole.
+# One thumb keeps two kicks a bar, 4 down and 12 up, the other plays the tune; they change place where they do in the hard chart.
+# The tune is written round the kicks, an 8th before or after, so the ear hears "ta-DUM", "DUM-ta":
+#   M0-7    intro   thumb after thumb, two hits a bar; M6 = the roll, one cut a beat; M7 "TAA, TAA, TAA": left on top, right in the
+#                   middle, left at the bottom. Then the first double of the song, opening, on the start of the theme
+#   M8-15   A       right = the high C#, 10 then 14; from M13 also the slides, always upwards (13:06 14:10 15:10, the last higher)
+#   M16-23  B       right = F# C# B on the beat, left = always on 6: the dive (down), the A (up). M20-22 one note hammered, three
+#                   beats and a rest; M23 the five stabs, thumb after thumb: the only five 8ths in a row
+#   M24-31  C       the fall 12 15 2 and home on the kick, 4: four cuts, thumb after thumb, up up down down; then twice 4 6 12.
+#                   From M28 mirrored, on the diagonals, down down up up; M31 the drums break it: 4 6 10 12
+#   M32-39  D       the bass: kicks, and the held E on 2, out and in; every second bar also the head of the riff, 6. M35 = the
+#                   chords, with the snare: 4 8 and both up on 12. Swapped at M36, M39 stops before the break
+#   M40-43  E       break: left = the pulse, right = only the turns of the tune: E down, high C up. M43 = up up down down, which is
+#   M44-47  F       the hook, 6 8 12 2: F# A G# C#, up up down down, one thumb each. The gesture to remember
+#   M48-49  G       the stop: both thumbs fall from the top, they climb, both close on 49:12, two beats of air
+#   M50-58  H       drop, falling open. Two bars, always the same: 10 12 14 2 (tune, kick, tune, tune), then the kicks 4 8 12: down
+#                   and in, the snare outwards, up and in, each stroke starting where the one before ended. From M54 swapped, tune
+#                   on 10 and 2. M57-58 the chords rock: low right, high left
+#   M59-62  I       the holes: only what the drums hit, left and right strictly in turn: 12 15 2 | 4 7 11 2 | 4 12 15 2 | 4 7 12
+#   M63-66  J       C again, the other way round: down down up up, then 4 6 12, then the drums' ending
+#   M67-74  K       last drop, open like the first: the theme with the low notes at the end of its bars, 10 | 2 6 | 2 10 | 2 6, over
+#                   the kicks, with the snare in 69 and 73. M70, the lightest bar of the music, is the breath before the swap at
+#                   M71. M74 both thumbs up on the slide
+#   M75-77  end     the stop again, this time the kicks go on (4 8 12), one beat of silence, both down
+# Off the 8ths only where the tune or the drums are: the falls of C and J (15), the holes (7, 11, 15), the high stab on 48:15 and
+# 75:15. The two thumbs in turn, never two fast cuts for one. Left to the hard chart: the gallop of M22, the 15 of the riff D,
+# 49:15, the doubles with one thumb up and one down, the 9 of theme C (26 30 65), which the snare just before it covers.
+# Two hits a bar in the intro, a little over three in A B C D J, three and a half in F, four in I and in the drops.
+# No thumb cuts the same way twice in a row, neither is idle for more than about 2 s. Doubles: down where a part begins, opening on
+# 8 28 32 50 63 67, up on the chord 35:12 and on 59:04, closing on 49:12 and 74:04. Both thumbs fall from the top row only on the
+# four impacts (48 50 67 75).
+# Warnings kept: density jump 6:04 = the roll after an intro with one cut every two beats (the hard chart has the same). Queue
+# 50:10 = the first two bars of the drop. Accents: the doubles sit on section starts and chords, not on the loudest 16ths.
+
+boom = 4 D10, 12 U01
+
+# intro
+ 1 | 8 D01                  | 12 U01
+ 2 | 0 U01                  | 12 D01
+ 3 | 2 D01                  | 12 U02
+ 4 | 4 U02                  | 12 D01
+ 5 | 4 D01                  | 12 U02
+ 6 | 4 U02, 12 D01          | 8 D01
+ 7 | 6 UO02, 14 I10         | 0 U01, 10 I01
+# A: left = kicks, right = the high C#; then the slides
+ 8 | 4 DO01, 12 U01         | 4 DO01, 10 U02
+ 9 | boom                   | 14 D02
+10 | boom                   | 10 U02
+11 | boom                   | 14 D02
+12 | boom                   | 10 O02
+13 | boom                   | 6 UI02, 14 D02
+14 | boom                   | 10 UO01
+15 | boom                   | 0 DI01, 10 UO02
+# B: right = tune and beat, left = the dives between
+16 | 6 DO01                 | 4 D01, 8 U02
+17 | 6 UI02                 | 4 D01, 12 UO02
+18 | 6 DO01                 | 4 D01, 8 U02
+19 | 6 UI02                 | 4 D01, 12 U02
+# hammered: middle, high, inside; then the stabs
+20 | 4 D01, 12 U01          | 8 D01
+21 | 4 D02, 12 U02          | 8 U02
+22 | 4 D11, 12 U11          | 8 D11
+23 | 6 D02, 10 U01          | 4 U01, 8 D02, 12 U01
+# C: the threes
+24 | 4 D01, 15 U02          | 4 D01, 12 U02
+25 | 4 D01                  | 2 D11, 12 O02
+26 | 4 U01                  | 6 U01, 12 D02
+27 | 4 D01                  | 6 U01, 12 D01
+28 | 4 UO01, 12 DI02        | 4 UO01, 15 DI02
+29 | 2 UO11, 12 I02         | 4 UO01
+30 | 6 D01, 12 U02          | 4 D01
+31 | 6 D02, 10 U01          | 4 UO01, 12 I01
+# D: left = kicks, right = the held E; swapped at 36
+32 | 4 DO01, 12 U01         | 4 DO01
+33 | boom                   | 2 UO02
+34 | boom                   | 2 I02, 6 DO01
+35 | 4 D01, 12 U02          | 2 U01, 8 D01, 12 U02
+36 | 6 D01                  | boom
+37 | 2 UO02                 | boom
+38 | 2 I02, 6 DO01          | boom
+39 | 2 U01                  | boom
+# E: break
+40 | 4 D10, 12 U01          | -
+41 | 4 D01                  | 2 D11, 14 U02
+42 | 4 U01, 12 D01          | 2 D01
+43 | 4 U01, 10 D11          | 6 U01, 14 D11
+# F: the hook
+44 | 6 U01, 12 D02          | 8 U02
+45 | 6 U01, 12 D02          | 2 D10, 8 U02
+46 | 6 UO01, 12 DI02        | 2 DI11, 8 UO02
+47 | 4 U01                  | 2 D10, 10 U01
+# G: the stop
+48 | 4 D02, 15 U02          | 4 D02, 12 U01
+49 | 4 D01, 12 UI01         | 8 D02, 12 UI01
+# H: drop. Left = beat, right = tune
+50 | 4 DO02, 12 U01         | 4 DO02, 10 U02, 14 D01
+51 | 4 DI02, 8 O01, 12 UI02 | 2 U02
+52 | 4 D01, 12 U01          | 4 D01, 10 U02, 14 D01
+53 | 4 DI02, 8 O01, 12 UI02 | 2 U02
+# right = beat, left = tune; then the rocking chords
+54 | 4 D01, 10 UO02         | 4 D01, 12 U01
+55 | 2 DI01, 10 UO02        | 4 D01, 12 U02
+56 | 2 DI01                 | 4 DI02, 8 O01, 12 UI02
+57 | 6 UO02, 14 DI02        | boom
+58 | 6 UO01, 12 D01         | 4 D01, 8 U02, 12 D01
+# I: the holes
+59 | 4 U01, 12 D02          | 4 U01, 15 D02
+60 | 2 U01, 7 D10           | 4 U01, 11 D02
+61 | 2 U01, 12 D02          | 4 U01, 15 D02
+62 | 2 U01, 7 D10           | 4 U01, 12 D01
+# J: C again
+63 | 4 UO01, 15 DI02        | 4 UO01, 12 DI02
+64 | 4 UO01                 | 2 UO11, 12 I02
+65 | 4 D01                  | 6 D01, 12 U02
+66 | 4 UO01, 10 I01         | 6 D02, 12 U01
+# K: last drop. Right = beat, left = the tune of A
+67 | 4 DO02, 10 U02         | 4 DO02, 12 U01
+68 | 2 DO01, 6 UI02         | boom
+69 | 2 DI01, 10 UO02        | 4 DI02, 8 O01, 12 UI02
+70 | 2 DI01, 6 UO02         | 4 D01, 12 U01
+71 | 4 D01, 12 U01          | 4 D01, 10 U02
+72 | boom                   | 2 DO01, 6 UI02
+73 | 4 D01, 8 U02, 12 D01   | 2 DO01, 10 UI01
+74 | 4 UI02, 8 DO01, 12 UI02 | 0 DO01, 4 UI02
+# end
+75 | 4 D02, 12 U01          | 4 D02, 15 UO02
+76 | 4 D01, 12 U01          | 8 I02
+77 | 2 D01                  | 2 D01

@@ -1,0 +1,112 @@
+# Pixel Rush (chiptune, 155 BPM), Facile: the Medio with things taken away (every hit exists there). At this speed an 8th is too fast:
+# at least a beat between two hits. The song is described at the top of the hard score; its bar starts on step 4.
+# One thumb says DUM on the first kick of the bar, the other answers with one note of the tune. WHERE it answers tells the parts:
+#   M0-7    intro   M7 "TAA, TAA, TAA": left, right, left, one row lower each time; then both thumbs on the start of the theme
+#   M8-15   A       on the off-beat: 10, then 14 (the high C#); 15 = both slides, up
+#   M16-23  B       on the beat: 8, then 12 (C# again), and now the right thumb has the kick. M20-21 two hammer blows a bar, M22-23
+#                   three, thumb after thumb: the stabs on 4 8 12
+#   M24-31  C       the fall: DUM, E (12), C# (2, sideways) and a rest; the second time no rest, the held C# of 29:12 fills it
+#   M32-39  D       the bass: kick kick, then the held E (2, up) and a kick; first left asks, right answers, then the other way
+#   M40-43  E       break: two kicks, E down, high C up
+#   M44-47  F       the hook, 8 12 2: A up, G# sideways, C# down
+#   M48-49  G       the stop: both thumbs from the top, two stabs, more than a second of air
+#   M50-58  H       drop: 4 10 14, then the three kicks 4 8 12, twice; M53 breathes; then kick right, tune left. M57-58 the chords
+#                   rock from thumb to thumb, right left right left
+#   M59-66  I J     the fall again, with the holes of the drums
+#   M67-74  K       last drop, the fullest. Both halves open like the theme, DUM and the C# on 10; then one bar tune (2 6 12, the
+#                   slide on 6 always goes up), one bar beat (4 8 12). Left leads, from M71 right
+#   M75-77  end     both from the top, silence, two kicks, a beat of silence, both down
+# Arrows up and down; sideways on held notes, where the thumb has a long time to turn. No diagonals: they are the news of the Medio.
+# No thumb cuts the same way twice. Doubles where a part begins, on the stops and at the end, down or up, never crossed.
+# Rests of more than a second at the end of the phrases: 11 25 31 39 41 43 49 53 60 66 75.
+# Warnings kept: queue 7:06 = the three calls and the start of the theme. Density jump 27:12 = the second pass of C, fuller than the
+# first, after its rest.
+
+ 1 | 8 D01                  | -
+ 2 | 12 U01                 | 0 D01
+ 3 | -                      | 12 U01
+ 4 | 4 D01                  | 12 D01
+ 5 | 4 O01                  | 12 U02
+ 6 | 4 D01, 12 U01          | 8 D01
+ 7 | 6 D02, 14 U10          | 10 U01
+# A: left = kick, right = tune
+ 8 | 4 D01                  | 4 D01, 10 U02
+ 9 | 4 U01                  | 14 D02
+10 | 4 D10                  | 10 U02
+11 | 4 U01                  | -
+12 | 4 D10                  | 10 O02
+13 | 4 U01                  | 14 D02
+14 | 4 D10                  | 10 U02
+15 | 4 U01                  | 0 D01, 10 U02
+# B: right = kick, left = tune
+16 | 8 D02                  | 4 D10
+17 | 12 U02                 | 4 U01
+18 | 8 D02                  | 4 D10
+19 | 12 U02                 | 4 U01
+20 | 4 D01                  | 12 D01
+21 | 4 U01                  | 12 U01
+22 | 4 D01, 12 U02          | 8 D02
+23 | 8 D01                  | 4 U01, 12 D01
+# C: the fall
+24 | 4 U01                  | 4 U01, 12 D02
+25 | 2 I01                  | -
+26 | 4 D10                  | 12 U02
+27 | 4 O01                  | 12 D01
+28 | 4 U01, 12 D02          | 4 U01
+29 | 12 O02                 | 2 I01
+30 | 12 U02                 | 4 D10
+31 | -                      | 4 U01
+# D: the bass, question and answer
+32 | 4 D01, 12 U01          | 4 D01
+33 | -                      | 2 U02, 12 D10
+34 | 4 D10, 12 U01          | -
+35 | 12 D10                 | 2 U02
+36 | -                      | 4 D10, 12 U01
+37 | 2 U02, 12 D10          | -
+38 | -                      | 4 D10, 12 U01
+39 | 2 U02                  | -
+# E: break
+40 | 4 D01, 12 U01          | -
+41 | -                      | 2 D11, 14 U02
+42 | 12 D01                 | -
+43 | 10 U01                 | 4 O01
+# F: the hook
+44 | 12 O01                 | 8 U02
+45 | 12 I01                 | 2 D11, 8 U02
+46 | 12 O01                 | 2 D11, 8 U02
+47 | -                      | 2 D11, 10 U01
+# G: the stop
+48 | 4 D02                  | 4 D02, 12 U01
+49 | 8 U01                  | -
+# H: drop
+50 | 4 D02, 14 U02          | 4 D02, 10 U01
+51 | 8 D01                  | 4 D10, 12 U01
+52 | 4 U01, 14 D02          | 10 D02
+53 | 8 U01                  | 4 U01
+54 | 4 D01, 10 U02          | 4 D01
+55 | 10 D02                 | 4 U01
+56 | 8 U02                  | 4 D10, 12 U01
+57 | 12 O02                 | 4 D10
+58 | 12 D01                 | 4 O01
+# I, J: the fall with holes, then whole
+59 | 4 U01, 12 D02          | 4 U01
+60 | -                      | 2 O02
+61 | 2 U01                  | 12 U02
+62 | 2 D11                  | 12 D01
+63 | 4 U01                  | 4 U01, 12 D02
+64 | 2 I01                  | 12 U02
+65 | 4 D10                  | 12 O02
+66 | 4 U01                  | -
+# K: last drop
+67 | 4 D02, 10 U01          | 4 D02
+68 | 2 D02, 12 U01          | 6 U02
+69 | 4 D10, 12 U01          | 8 D01
+70 | 2 D02, 12 U01          | 6 U02
+71 | 4 D01                  | 4 D01, 10 U02
+72 | 6 U02                  | 2 D02, 12 U01
+73 | 8 D01                  | 4 D10, 12 U01
+74 | 8 U02                  | 4 D10, 12 U01
+# end
+75 | 4 D02                  | 4 D02
+76 | 4 U01                  | 12 U02
+77 | 2 D01                  | 2 D01

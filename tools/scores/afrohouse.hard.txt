@@ -1,0 +1,111 @@
+# Marimba Moon, Difficile. Read from the separate tracks and from the whole song (the tracks have lost the marimba of bars 16-19;
+# it is there, the same as in 20-23), 16th by 16th, on pictures of the spectrum.
+#   drums    kick 0 4 8 12 in 0-7, 16-29, 41-45, 48-52. Rims and clap over it beat the clave of Cuban music, 0 3 6 | 10 12, the
+#            loudest on 3 and 10, the clap on 12. The shaker of 0-14 has the same accents. Congas on 6 10 14 from 27 to 31.
+#            No kick in 8-15 and 30-31, no drums at all in 32-38 and 53. Fills in triplets in 7, 31, 39: only 8, 12 and 14 fall
+#            on the grid. One stroke more on 23:13. 46 one hit and stop, 47 all together on 0 4 8 10 12, 54 the last hit.
+#   marimba  the riff, a loop of four bars A B C C, always around the beat and never on it:
+#            A  3 D#  5 D#  7 C  10 C  14 C  15 A#  |  B  1 G#  3 G#  5 G#  7 G  10 G#  14 G  |  C  1 C(low) 3 5 7 10 D#  14 C(low) 15 D#
+#            16-19, 20-23, 24-27, 28-31, 40-43, 44-45, 48-51, 52-53. In 0-7 the same steps with other notes (G high on 3:10).
+#   8-15     held chords and one marimba note that fills up, accents 0 3 6 8 10 12 14; the chord moves on 9:12 9:14 and climbs on 11:8 10 14
+#   32-39    piano chords on 0 3 6 8 10 12 14; a voice sings over them: G5 A#5 F5 on 3 6 10 (32, 36), C5 D#5 F5 D#5 on 3 6 10 12
+#            (33, 37); 34, 38, 39 the piano alone, 35 it runs into 36
+#   40 the marimba alone after the hit, the kick is back on 41 | 46-47 one note, C, that answers the drums | 53 the marimba alone
+# One thumb is the drummer, the other plays the marimba: 3 7 10 14, what one thumb can hold of the riff and all of its turns; G# G
+# G# G is a see-saw, A stays on top, C opens like a fan and falls on its low note. This rhythm never changes while the riff plays.
+# The drummer has a figure of three strokes: down on the kick, up, and a slap sideways on the clap of 12. One time it turns inward,
+# the next outward, so the kick is always down. Its middle stroke follows what enters: the conga (6) in the verse, the kick (8) in
+# 16-18, the marimba (5) in 20-22, where the two hands together play the riff whole. In 23 the slap comes a 16th late, as the drum does.
+# Every loop adds something: figure of three, riff whole, all four kicks and thumbs swapped (24). The four kicks stay under the thumb
+# until they stop in the song (30): there the marimba thumb goes to the congas, 3 6 10 14, and both hands clap on the rims, 3 and 10.
+# The last bar of a loop ends on the loud rim, 10, with both hands going up (19, 27, 43, 51): a breath, then both down on the one.
+# In drop 2 the drummer has all four kicks from the return of the kick (41) to the stop (46); in the last drop the thumbs swap again.
+# 53, only there: the drums are gone and the marimba runs from hand to hand on 1 3 5 7, the notes one thumb could never play.
+# Break: one thumb sings, with long strokes and slides, the other has the chord; the piano alone goes from hand to hand. The pulse
+# of 32-37 is 0 3 6 10, one stroke more on 12 every second bar; 38 and 39 walk towards the drop.
+# Doubles: where a part or a loop begins (mostly opening downwards), on the loud rim at the end of a loop, on the rims of 30-31.
+# Before 16 the thumbs stop a beat early, the snare of 15:14 calls; before 40 the last stroke of the fill (39:14) is heard alone;
+# before 48 they stop on the last blow of the band (47:12).
+
+# --- the drummer: down, up, slap. The number is the step in the middle
+in6    = 0 DI01, 6 UO11, 12 I02
+out6   = 0 DO11, 6 UI01, 12 O02
+in8    = 0 DI01, 8 UO11, 12 I02
+out8   = 0 DO10, 8 UI01, 12 O02
+in5    = 0 DI01, 5 UO01, 12 I02
+out5   = 0 DO01, 5 UI01, 12 O02
+kick4  = 0 D01, 4 U11, 8 D01, 12 U11
+kick4b = 0 D01, 4 U02, 8 D10, 12 U01
+kick4c = 0 D10, 4 U01, 8 D10, 12 U01
+# --- the marimba
+riffA  = 3 U02, 7 D01, 10 U11, 14 D01
+riffAd = 3 UI02, 7 DO01, 10 U11, 14 D01
+riffAv = 3 UI02, 7 DO01, 10 UI02, 14 D01
+riffB  = 3 U01, 7 D11, 10 U01, 14 D10
+riffC  = 3 UO11, 7 DI01, 10 UO02, 14 D10
+endC   = 3 UO11, 7 DI01, 10 U02
+
+# intro: the marimba alone, one note each; from 4 the kick marks the one. 7: the fill
+ 1 | 10 U01                | 3 U01, 14 D01
+ 2 | 3 D01, 10 U01         | 7 U01, 14 D10
+ 3 | 3 D01, 10 U02         | 7 U01, 14 D01
+ 4 | 0 D10                 | 3 U01, 7 D11, 10 U02, 14 D01
+ 5 | 0 U01                 | 3 U01, 7 D11, 10 U01, 14 D11
+ 6 | 0 D01                 | riffC
+ 7 | 0 U01, 6 D11          | 3 UO11, 8 D01, 12 U02
+# verse, no kick: the clave from hand to hand; the chords of 9 and 11 go up on top; in 14 the notes thicken, 15 stops and waits
+ 8 | 0 UO01, 6 DI11, 12 O02 | 0 DO01, 3 UI02, 10 DO11
+ 9 | in6                   | 3 UI01, 10 DO11, 14 UI02
+10 | 6 DO11, 12 UI02       | 3 D01, 10 U02
+11 | 0 DO11, 10 UI02       | 3 D01, 8 UI01, 14 O02
+12 | out6                  | 3 DI01, 10 UO11
+13 | in6                   | 3 DI01, 10 UO11
+14 | 0 DO11, 6 UI01, 10 DO11, 14 UI02 | 3 DI01, 8 UO02, 12 DI01
+15 | 3 DO11, 8 UI02        | 0 UO11, 6 DI01, 10 UO02
+# drop 1: left = drummer, right = marimba
+16 | 0 D01, 8 UO01, 12 I02 | 0 D01, riffA
+17 | out8                  | riffB
+18 | in8                   | riffC
+19 | 0 DO01, 10 U02        | endC
+20 | 0 DO01, 5 UI02, 12 O01 | 0 DO01, riffAd
+21 | in5                   | riffB
+22 | out5                  | riffC
+23 | 0 DI01, 5 UO01, 13 I02 | endC
+# the voice joins, the thumbs swap: right = all four kicks, left = marimba
+24 | 0 DO01, riffAv        | kick4c
+25 | 3 U01, 7 D11, 10 U01, 14 D01 | kick4
+26 | 3 UO01, 7 DI01, 10 UO02, 14 D01 | kick4b
+27 | 3 UO01, 7 DI01, 10 U02 | 0 D10, 10 U02
+28 | 0 DO01, riffAv        | 0 DO01, 4 U11, 8 D01, 12 U11
+29 | 3 U11, 7 D01, 10 U02, 14 D01 | kick4b
+# the kick is gone: rims and congas, both hands together on 3 and 10. 31: the fill
+30 | 3 UI02, 6 D11, 10 UO02, 14 D01 | 0 DO01, 3 UI02, 10 DO11
+31 | 3 UO01, 6 D11, 12 U02 | 0 UI01, 3 DO11, 8 U02
+# break: left sings, right has the chord; 34-35 the piano from hand to hand; 36-37 the voice again, in the other hand
+32 | 0 D01, 3 UI11, 6 O02, 10 DI01 | 0 D01
+33 | 3 O10, 6 UI01, 10 O02 | 0 U01, 12 D01
+34 | 3 UI11, 10 DO01       | 0 U01, 6 D11
+35 | 3 UI11, 12 O02        | 0 U01, 6 D11, 10 U02
+36 | 0 DI01                | 0 DI01, 3 UO11, 6 I02, 10 DO01
+37 | 0 U01, 12 D01         | 3 I10, 6 UO01, 10 I02
+38 | 0 U01, 3 D11, 10 U02  | 6 DO01, 14 UI01
+39 | 0 DI01, 6 UO11, 12 I02 | 3 DO11, 8 UI02
+# drop 2: the hit, the marimba alone from hand to hand, then the kick is back under the left thumb, all four, until the stop
+40 | 0 DO01, 3 UI02, 7 DO01, 12 U02 | 0 DO01, 5 UI02, 10 O01
+41 | 0 DI01, 4 U11, 8 D01, 12 U11 | 0 DI01, 3 U02, 7 D01, 10 U02, 14 D01
+42 | kick4b                | 3 UI01, 7 DO01, 10 UI02, 14 D10
+43 | 0 DI01, 4 O01, 10 UI02 | 3 UI01, 7 DO01, 10 UI02
+44 | 0 DO01, 4 U11, 8 D01, 12 U11 | 0 DO01, 3 UI02, 7 DO01, 10 U02, 14 D01
+45 | kick4b                | 3 U02, 7 D01, 10 U02
+# the stop: the hit, two notes, a hole, two notes; then the band strikes on 0 4 8 10 12 and the marimba answers in between (right, 2 and 6)
+46 | 0 D01, 5 UI01, 10 O01 | 0 D01, 3 U11, 12 D01
+47 | 0 DI10, 4 UO01, 8 DI01, 12 U02 | 2 U02, 6 DO01, 10 I02
+# last drop: right = drummer, left = marimba, with the wide strokes
+48 | 0 DO01, 3 U02, 7 DI01, 10 UO02, 14 DI01 | 0 DO01, 4 UI11, 8 D01, 12 U02
+49 | 3 UO02, 7 DI01, 10 UO02, 14 DI01 | kick4b
+50 | 3 U02, 7 D01, 10 U02, 14 D10 | kick4c
+51 | 3 UI01, 7 DO01, 10 U02 | 0 D01, 10 U02
+52 | 0 DO01, 3 UI02, 7 DO01, 10 U02, 14 D01 | 0 DO01, 4 UI11, 8 D01, 12 U11
+# the marimba alone, six steps of silence, the last hit: both down in the middle
+53 | 1 U02, 5 D01, 10 U02  | 3 DO11, 7 UI01
+54 | 0 D10                 | 0 D10

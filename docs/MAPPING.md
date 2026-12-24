@@ -1,6 +1,6 @@
 # PARTY TUNNEL — charting house rules
 
-Contract for the charts, their tools and the renderer. **To make or change a chart start from §3.8–3.10**: they are the newest, come from a play test, and win over the older parts of §3 and over the shares marked W in §2. Two thumbs, swiping on glass, phone held in landscape. `SPEC.md` (v1.1) and `js/config.js` win over this file if they ever disagree.
+Contract for the charts, their tools and the renderer. **To make or change a chart start from §3.8–3.10**: they are the newest, come from a play test, and win over the older parts of §3 and over the shares marked W in §2. Two thumbs, swiping on glass; the client plays with the phone upright first of all, landscape too. `SPEC.md` (v1.1) and `js/config.js` win over this file if they ever disagree.
 
 Where a number comes from: **[M]** measured here (real layout and hit code, simulated player `tests/human-sim.mjs`, or the old test charts) · **[S]** from a published guide, link in §10 · **[J]** our judgement, change it freely after a play test. [client] = the client's own words after playing on their phone. The simulator is a model: trust its comparisons, not its decimals.
 
@@ -172,6 +172,10 @@ Every chart is read by somebody who did not write it. These are the faults they 
 7. **Doubles that are all down+down.** Real expert maps have one up one down more often than any other shape.
 8. **The end.** Leave one empty beat before the last double, and do not play that double anywhere else in the last bars. It wins over a fuller last drop.
 9. **Swells read as strokes.** In songs where the kick pushes the other instruments down (phonk2, nudisco), bass, synth and keyboard show a stroke one 16th after every kick (steps 1 5 9 13), and held chords seem to start again on 1, 2 and 5. It is the sound coming back, not a note: check on the row of the melody or on the raw track.
+10. **A tune that is in the song and in none of the tracks.** The separation can lose the melody for whole bars (chiptune 0-23 and 67-74, afrohouse 16-19): the tables then show an empty melody row with no warning. When a drop looks like "drums and bass almost alone", listen for the tune in the whole song before believing it.
+11. **A riff moved because the drums got busier.** In the last drop the riff keeps its steps (rule 4 above); the thumb on the drums makes the room.
+
+The check of one chart does not see the faults of the set: as soon as two levels of a song exist, run `python3 tools/arrange.py <song> --dry --set`. The drops it uses come from `analysis/<song>.json`: if one is a beat early or late, move it there onto the real hit.
 
 ### 3.9 Flow: a thumb never cuts the same way twice, doubles take the arrow each thumb needs
 From the client's play test of phonk1 hard: at some doubles one thumb had to cut down after having just cut down; it stops, goes back up for nothing, and the flow breaks. The real maps agree [M, 18 maps, 29,000 swings]:
@@ -222,16 +226,16 @@ If a chart that the client likes breaks one of these, change the number and writ
 
 **The limits of time, in 16ths** (gaps of §2 at the speed of each song; the distance formula of §3.2 may ask for more):
 
-| least distance, in 16ths | dubstep 141 BPM | phonk1, phonk2 130 | nudisco 123 | synthwave 110 | moombahton 104 |
-|---|---|---|---|---|---|
-| easy | 6 · 3 · 12 · 4 · 8 · 6 · 10 | 5 · 3 · 11 · 4 · 7 · 6 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 4 · 2 · 9 · 3 · 6 · 5 · 8 | 4 · 2 · 9 · 3 · 6 · 5 · 7 |
-| normal | 4 · 2 · 9 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 3 · 2 · 8 · 3 · 3 · 4 · 7 | 3 · 2 · 7 · 3 · 3 · 4 · 6 | 3 · 2 · 7 · 3 · 3 · 4 · 6 |
-| hard | 3 · 1 · 9 · 2 · 3 · 5 · 6 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 2 · 1 · 7 · 2 · 3 · 4 · 4 | 2 · 1 · 7 · 2 · 3 · 4 · 4 |
-| expert | 2 · 1 · 4 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 |
+| least distance, in 16ths | chiptune 155 BPM | dubstep 141 | phonk1, phonk2 130 | afrohouse 124 | nudisco 123 | synthwave 110 | moombahton 104 |
+|---|---|---|---|---|---|---|---|
+| easy | 6 · 3 · 13 · 5 · 9 · 7 · 11 | 6 · 3 · 12 · 4 · 8 · 6 · 10 | 5 · 3 · 11 · 4 · 7 · 6 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 4 · 2 · 9 · 3 · 6 · 5 · 8 | 4 · 2 · 9 · 3 · 6 · 5 · 7 |
+| normal | 4 · 2 · 10 · 4 · 4 · 6 · 8 | 4 · 2 · 9 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 3 · 2 · 8 · 3 · 3 · 4 · 7 | 3 · 2 · 7 · 3 · 3 · 4 · 6 | 3 · 2 · 7 · 3 · 3 · 4 · 6 |
+| hard | 3 · 1 · 10 · 3 · 4 · 5 · 6 | 3 · 1 · 9 · 2 · 3 · 5 · 6 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 2 · 1 · 7 · 2 · 3 · 4 · 4 | 2 · 1 · 7 · 2 · 3 · 4 · 4 |
+| expert | 2 · 1 · 4 · 3 · 3 · §4.1 · 5 | 2 · 1 · 4 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 |
 
 In each cell, in this order: one thumb, two cuts · hits of different thumbs · 90° turn · free time around a double · around a one up one down · same slot again, same thumb · the breather (no hit at all).
 
-On easy and normal the hits lie on 8ths, so an odd number means the next even one: at 130 BPM and faster an 8th is shorter than 0.25 s and on easy all hits must be 4 apart (a hit on step 14 then excludes one on step 0 of the next bar). One thumb on all four kicks of every bar is 2.35 swings/s at 141 BPM, 2.17 at 130, 2.05 at 123, 1.84 at 110, 1.73 at 104: on normal (limit 2.0 in 4 s) and easy (1.5) it lasts only a bar or two in the fast songs, and the other thumb takes some of the kicks.
+On easy and normal the hits lie on 8ths, so an odd number means the next even one: at 130 BPM and faster an 8th is shorter than 0.25 s and on easy all hits must be 4 apart (a hit on step 14 then excludes one on step 0 of the next bar). One thumb on all four kicks of every bar is 2.58 swings/s at 155 BPM (above the 2.5 of hard over 4 s: the other thumb takes one now and then), 2.35 at 141, 2.17 at 130, 2.05 at 123, 1.84 at 110, 1.73 at 104: on normal (limit 2.0 in 4 s) and easy (1.5) it lasts only a bar or two in the fast songs, and the other thumb takes some of the kicks.
 
 **What follows from the distances.** A run of 16ths cannot land on a double. On easy at 130 BPM and faster a cut on 6 or 10 excludes the kick on 8. An even number of strokes in two bars keeps the "one" of that thumb always down; three strokes that turn it over: down-in, sideways, up-in. When a run or a stutter is hard for the novice, first give its notes to the two thumbs in turn, before taking hits away. One thumb in 8ths on expert: going up one row stays readable everywhere; in place or down one row the arrow is hidden on small screens or with the phone upright. Where the number falls exactly on the limit (nudisco, one thumb on normal: 3) the beat of the recording is a few ms short in some bars and the check refuses it: use the next number there. On easy only one pair of 8ths per bar, counted in the bar of its first hit (14 into 0 too), and never three 8ths in a row. A fill into a double stops an 8th before it, at most 4 cuts long: a run of 5 or more wants an empty beat after it. A thumb with three strokes in a bar either turns over every bar or has one L/R stroke, placed on its longest gap; when the drum thumb has five, an outward cut on its second kick keeps every other kick down and every snare up. After a double neither thumb can cut again before the distance of the table: on hard at 141 BPM a double on the snare at 8 excludes a hit on 10. A one up one down double counts its free time from the *last* link of a chain. When four 16ths are shorter than the time for the same slot (§2), as at 141 BPM on hard, a thumb on every beat changes slot at each stroke. Triplets have no place on the grid: cut only the notes they share with it.
 

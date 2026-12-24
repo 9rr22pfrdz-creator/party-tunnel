@@ -1,0 +1,101 @@
+# Marimba Moon, Medio: the Difficile with things taken away (every hit exists there). The song is described at the top of the hard score.
+# One thumb is the drummer, the other plays the marimba. The riff is always 3 10 14: up on 3, the loud rim on 10, the low note on 14; one
+# thumb can hold these three here (its 7 is too close to 10), so the thumb on the drums lends a hand when the riff must be whole.
+# A double on the one leaves no time for the 3: those bars start 0 8 10 14.
+#   intro (1-7)          the riff alone, left and right in turn; from 4 one thumb has it and the other marks the one. In 5 and 6 its
+#                        figure is born: up, a slap sideways on the rim, down; one time it opens, the next it closes
+#   verse (8-15)         no kick: the clave without its 3, 0 6 10, from hand to hand; 9 and 11 follow the chords up; 14 adds a note, 15 too,
+#                        and there both thumbs end high and wait while the snare calls
+#   drop 1 (16-19)       kick, 0 8, under the riff with its slap
+#          (20-23)       the riff whole, 0 3 5 10 14: the drummer leaves the 8 and plays the 5, the same note as the 3: up, up, one thumb after
+#                        the other. The 5 stays on the outer lane: the other thumb has just been in the middle
+#          (24-29)       the voice joins, the thumbs swap: the marimba goes straight up and down, it turns over every bar; the kick
+#                        thumb is on the diagonal. 28 starts low and straight; 29, the last bar of the kick, has the clap on 12 too
+#   rims (30-31)         only there: both hands open on 3 and clap on 10. Then the fill, 8 12, right and left, up to the top
+#   break (32-39)        the voice on 6 and 10, the chord in the other hand; 34-35 the piano alone from hand to hand, up on top where it
+#                        swells (35:10); 36-37 hands swapped, and the voice comes back on a double, one up one down
+#   drop 2 (40-45)       40 the marimba alone from hand to hand; 41 the kick is back, both hands close on it; left = drums. 44-45 the
+#                        clap on 12 joins, and the drums run on to the stop
+#   stop (46-47)         one hit, two notes, 5 and 10; then one thumb plays the blows of the band, 0 4 8 12, the other the one on 10
+#   last drop (48-52)    right = drums, with the clap in every bar, 0 8 12, straight up and down; the marimba on the wide diagonals:
+#                        0 3 8 10 12 14, the fullest bars of the song
+#   53                   the marimba alone; 54 the last hit: both hands fall from the top, only there
+# The last bar of a loop ends on the loud rim, 10, each time in another way: both hands open (19, 51), one up one down (27), both up
+# (43). 23 leaves the hole without a double.
+# Never five 8ths in a row (8 10 12 14 0) with a sideways or diagonal cut on the drums: a beginner cannot read it. That is why the
+# clap on 12 comes only where the thumb on the drums goes straight up and down: 29, 44-45, the last drop.
+
+# --- the drummer
+kick   = 0 D10, 8 U01
+kick5  = 0 D01, 5 U01
+kickI  = 0 DI01, 8 UO11
+kickO  = 0 DO10, 8 UI01
+# --- the marimba: up, slap, down. It opens, it closes
+open   = 3 UI01, 10 O02, 14 DI01
+close  = 3 UO11, 10 I02, 14 DO01
+
+# intro: one note each; 4 the kick marks the one. 7: the fill
+ 1 | 10 U01                 | 3 U01, 14 D01
+ 2 | 3 D01                  | 10 U02
+ 3 | 10 U02                 | 3 D01, 14 U01
+ 4 | 0 D10                  | 3 D01, 10 U02, 14 D01
+ 5 | 0 U01                  | 3 UI02, 10 O01, 14 DI10
+ 6 | 0 D01                  | close
+ 7 | 0 U01, 8 D01           | 3 UI01, 12 D01
+# verse, no kick: the clave from hand to hand; the chords of 9 and 11 go up on top; 15 stops and waits
+ 8 | 0 UO01, 6 DI11         | 0 UO01, 10 DI01
+ 9 | 0 UO01, 6 DI11, 12 UO02 | 14 UO02
+10 | 6 D01, 12 U02          | 10 D01
+11 | 0 D01, 10 U02          | 8 UI01, 14 O02
+12 | 0 D01, 6 U11           | 10 DI01
+13 | 0 DI01, 6 UO11         | 10 UO01
+14 | 0 DI01, 6 UO11         | 10 DI01, 14 UO01
+15 | 0 D01, 8 U02           | 6 DI01, 10 U02
+# drop 1: left = kick, right = marimba
+16 | 0 D01, 8 U01           | 0 D01, 10 U02, 14 DO01
+17 | kick                   | open
+18 | kick                   | 3 UO11, 10 I02, 14 DO10
+19 | 0 D01, 10 O02          | 3 UI01, 10 O02
+# the riff whole, the 5 by the left thumb
+20 | 0 DI01, 5 UO02         | 3 UI02, 10 O01, 14 DI11
+21 | kick5                  | close
+22 | 0 D10, 5 U01           | 3 UI01, 10 O02, 14 DI10
+23 | 0 D01, 5 U02           | 3 UO11, 10 I02
+# the voice joins, the thumbs swap: right = kick, left = marimba
+24 | 0 DO01, 10 U02, 14 D01 | 0 DO01, 8 UI01
+25 | 3 U02, 10 D11, 14 U01  | kickO
+26 | 3 D01, 10 U02, 14 D10  | kickO
+27 | 3 U11, 10 D01          | 0 D01, 10 U02
+28 | 3 U02, 10 D01, 14 U11  | 0 D10, 8 U01
+29 | 3 D01, 10 U02, 14 D01  | 0 D01, 8 U01, 12 D02
+# the kick is gone: both hands on the rims, open and clap. 31: the fill
+30 | 3 UO01, 10 I02         | 3 UO01, 10 I02, 14 DO01
+31 | 3 DO11, 12 U02         | 8 U02
+# break: left sings, right has the chord; 34-35 the piano; 36-37 the voice in the other hand; 39 the fill, both end on top
+32 | 0 D01, 6 U02, 10 DO01  | 0 D01
+33 | 6 UI01, 10 O02         | 0 U01, 12 D01
+34 | 6 U01                  | 0 U11
+35 | 6 D11                  | 0 D01, 10 U02
+36 | 0 U01                  | 0 D01, 6 UO02, 10 DI01
+37 | 0 D01, 12 U02          | 6 UO01, 10 I02
+38 | 0 D01, 10 U02          | 6 DO01
+39 | 0 D10, 12 U02          | 8 UI11
+# drop 2: the hit, the marimba alone from hand to hand, then the kick is back under the left thumb
+40 | 0 D01, 7 U11           | 0 D01, 5 UI02, 10 O01
+41 | 0 DI01, 8 UO11         | 0 DI01, 10 U02, 14 D01
+42 | kickI                  | 3 U01, 10 D02, 14 U01
+43 | 0 D10, 10 U02          | 3 D11, 10 U02
+44 | 0 D10, 8 U01, 12 D02   | 3 D01, 10 U02, 14 D10
+45 | 0 U01, 8 D01, 12 U02   | 3 UI01, 10 O02
+# the stop; then the blows of the band
+46 | 0 DI01, 5 UO01         | 0 DI01, 10 O02
+47 | 0 D01, 4 U11, 8 D01, 12 U02 | 10 U02
+# last drop: right = kick and clap, left = marimba on the wide diagonals
+48 | 0 DO01, 10 UI02, 14 DO01 | 0 DO01, 8 U01, 12 D02
+49 | 3 UI02, 10 DO01, 14 UI11 | 0 U01, 8 D01, 12 U02
+50 | 3 DO01, 10 UI02, 14 DO10 | 0 D01, 8 U01, 12 D02
+51 | 3 UI11, 10 O02         | 0 U01, 10 O02
+52 | 0 DI01, 10 UO02, 14 DI01 | 0 DI01, 8 U01, 12 D02
+# the marimba alone, from hand to hand, and the last hit
+53 | 7 U01                  | 3 UO02, 10 I02
+54 | 0 DO02                 | 0 DO02

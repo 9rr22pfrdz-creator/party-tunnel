@@ -288,6 +288,102 @@
           "level": 9
         }
       ]
+    },
+    {
+      "id": "chiptune",
+      "title": "Pixel Rush",
+      "genre": "Chiptune",
+      "artist": "",
+      "audio": "assets/audio/chiptune.mp3",
+      "bpm": 155,
+      "duration": 120.4,
+      "musicEnd": 120.07,
+      "preview": {
+        "start": 96.06,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 130,
+        "hueB": 215
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/chiptune.easy.json",
+          "noteCount": 172,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/chiptune.normal.json",
+          "noteCount": 272,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/chiptune.hard.json",
+          "noteCount": 385,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/chiptune.expert.json",
+          "noteCount": 492,
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "afrohouse",
+      "title": "Marimba Moon",
+      "genre": "Afro house",
+      "artist": "",
+      "audio": "assets/audio/afrohouse.mp3",
+      "bpm": 124,
+      "duration": 106.12,
+      "musicEnd": 105.88,
+      "preview": {
+        "start": 77.6,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 12,
+        "hueB": 78
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/afrohouse.easy.json",
+          "noteCount": 148,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/afrohouse.normal.json",
+          "noteCount": 228,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/afrohouse.hard.json",
+          "noteCount": 333,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/afrohouse.expert.json",
+          "noteCount": 433,
+          "level": 9
+        }
+      ]
     }
   ]
 }

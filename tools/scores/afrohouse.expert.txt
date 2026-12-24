@@ -1,0 +1,128 @@
+# Marimba Moon, Esperto. The Difficile chart (same thumb on the drums, same thumb on the marimba, same swaps; what each instrument
+# does is written at the top of afrohouse.hard.txt) + the sounds it leaves out, heard on the separate tracks (the marimba of 16-19 only
+# in the whole song, see there):
+#   marimba  its notes on 5 and on 1: from drop 1 the thumb plays the riff whole, 1 3 5 7 10 14 (the pick-up on 15 stays free:
+#            it is one 16th from the kick)
+#   drums    the kick on 4 (all four kicks in the drops, but for the ends of the loops), the rim and the conga on 6, the clap and the congas
+#            on 10 12 14, the quick stroke 7 before the fills of 7 and 31, the hats on 2 in the two long rolls, 43 and 51
+# The one idea: THE ROLL. The marimba plays 3 5 7 and the kick falls in the middle, on 4: 3-4-5, ta-ka-ta, one thumb, the other, the
+# first again. Every time the percussion gets busier the roll gets longer:
+#   three   3-4-5             drop 1, first two loops (16-23), and every bar where the riff is whole. Announced alone: 3 5 7 by one
+#                             thumb in bar 2, with the kick from bar 4, as 6-7-8 in the fills of 7 and 31, twice in 15 before the drop
+#   four    3-4-5-6           from 24, in the first bar of the riff (24 28 44 48 52) and at the end of 27: the thumb on the drums adds
+#                             the rim on 6 and runs 4 6 8. The marimba on 7 is given up for it, not because it is soft (it is as loud
+#                             as 3 and 5): 3 to 7 would be a run of five, and a run of five wants a silent beat after it
+#   seven   0 to 6            43, the end of the first loop of drop 2
+#   nine    50:14 to 51:6     the peak: it starts on the marimba's own pick-up and runs over the bar line. One thumb has the even steps,
+#                             the other the odd ones, each in its place, on the outer lane
+# WHERE THE LOOPS END: on 10, the loudest stroke of the bars with drums, rim and marimba together, with both hands:
+# 19 (three, 7-8, both up), 27 (four, a silent beat, both up), 43 (seven, a silent beat, both open), 51 (nine, a silent beat, both
+# close); then six steps of silence and the one. Only 23 is different: a hole after ta-ka-ta, the breath of these eight bars, then rim,
+# slap, one: 10 . . 13 . . 0.
+# From the second loop on every other bar has the riff whole (in 45 49 50 the drum thumb takes its 14): same riff, same cuts.
+# The thumb on the drums speeds up in the same way: beats (16-23) - 4 6 8 in the middle (24, 27) - 8ths to the end of the bar (28-29,
+# when the congas are loud). Drop 2 climbs the same stairs in half the time: beats (41-42), the roll, 4 6 8 (44), 8ths (45). The last
+# drop has the 8ths at once (48-49); 50 goes back to the kicks and stops: air before the roll of nine. In the 8ths the drum thumb meets
+# the marimba on 10 and 14: the doubles inside the drops, one up one down or both up. In 28 48 52 its upstrokes on 4 and 8 come to the
+# inner lane, which is free there: less time on the edge of the screen when the phone is upright.
+# What each loop adds in drop 1: ta-ka-ta | the low note on 1 | the thumbs swap, roll of four | 8ths and doubles.
+# Intro: a bar for the left thumb alone, the answer of the right, then the kick. Verse: the pulse of the marimba, 0 3 6 8 10 12 14,
+# from hand to hand; 10 breathes, in 11 the chord climbs on 8 10 14 and nothing covers it. Build: 14 almost all 8ths, the left thumb
+# already on the beat, 15 the roll twice, a silent beat, drop.
+# Break: as in Difficile one thumb sings and the other has the chord, + the chord on 8 and the end of the voice on 14; 35 rolls
+# 12-13-14 into 36, as the piano does. 38 plays all seven chords.
+# 46-47: 3 5-6-7, then 10 12. In 47 the band strikes on 0 4 8 10 12 and the marimba runs into every blow: 2-3-4, 6-7-8, only here. A run
+# needs both hands, so the left one takes the marimba on 2 and 6 as well.
+# 5 strokes turn a thumb over every bar, 6 keep it as it is; the slap sideways on 12 puts the drummer right, inward or outward, and an
+# outward cut on 14 the marimba (25, 42).
+# Left out of Difficile: 7 (23 24 27 28 43 44 48 51 52), 10 (2), 6 (15), 12 (50), always to make room for a roll or for air.
+# Warnings kept: queue 42:12 = the roll of seven, dense on purpose, one place. Last drop: the tool takes 40-45 for it, because 48-52 is
+# too near the end; the densest 8 s are in 47-51, where they belong. Calm sections 0.86 (aim 0.85): break as it was, the drops gave
+# three cuts to the silence before the rim. "Too soft" for the average player: it flows (3.10).
+
+# --- the drums: beats, with the slap on 12 inward / outward; turn = the slap changes side; + = with the rim on 6;
+#     8ths = the thumb runs to the end of the bar
+beatI   = 0 DO01, 4 UI01, 8 DO10, 12 I01
+beatIh  = 0 DO01, 4 UI01, 8 DO11, 12 I02
+beatO   = 0 DI01, 4 UO01, 8 DI01, 12 O02
+turnO   = 0 DO01, 4 U01, 8 DI11, 12 O02
+turnI   = 0 DI01, 4 U01, 8 DO11, 12 I02
+beatI+  = 0 DI01, 4 UO01, 6 DI01, 8 UO01, 12 I02
+8thsA   = 0 DO01, 4 UI11, 6 DO01, 8 UI11, 10 DO01, 12 UI02
+8thsAw  = 0 D01, 4 UO11, 6 DI01, 8 UO11, 10 DI01, 12 UO02
+8thsB   = 0 D10, 4 U01, 8 D01, 10 U01, 12 D01, 14 U01
+# --- the marimba: high = the first bar of a loop; arc = from the low C up to the high D#; zig = across the two lanes
+high    = 3 U02, 5 D02, 7 U02, 10 D01, 14 U01
+arc     = 1 D10, 3 U11, 5 D01, 7 U02, 10 D01, 14 U10
+zig     = 1 UI01, 3 DO11, 5 UI01, 7 DO11, 10 U02, 14 D01
+high4   = 3 UI02, 5 DO02, 10 U02, 14 D01
+wide4   = 3 UO02, 5 DI02, 10 U02, 14 D01
+
+# intro: left alone, right alone, then the kick and the first ta-ka-ta; 7 the fill
+ 1 | 10 U01                | 3 U01, 14 D01
+ 2 | 3 D01, 5 U01, 7 D01, 14 U10 | -
+ 3 | -                     | 3 U01, 7 D11, 10 U02, 14 D01
+ 4 | 0 D10, 4 U01          | 3 U01, 5 D01, 7 U01, 10 D02, 14 U01
+ 5 | 0 D10, 4 U01          | 3 D01, 5 U01, 7 D11, 10 U02, 14 D10
+ 6 | 0 D01, 4 U01          | 3 UI01, 5 DO01, 7 UI02, 10 O02, 14 DI10
+ 7 | 0 D01, 6 U01, 8 D01, 14 U01 | 3 U01, 7 D01, 12 U02
+# verse, no kick: the pulse from hand to hand; 11 the chord climbs
+ 8 | 0 DO01, 6 UI01, 8 DO11, 12 UI02 | 0 DO01, 3 UI02, 10 DO01, 14 UI02
+ 9 | 0 DO01, 6 UI01, 8 DO01, 12 UI02 | 3 DO01, 10 UI11, 14 O02
+10 | 0 DO11, 6 UI01, 12 O02 | 3 DI01, 10 UO02
+11 | 0 DI01, 8 U02         | 3 DI01, 6 UO01, 10 DI02, 14 UO02
+12 | 0 DO01, 6 UI01, 8 DO11, 12 UI02 | 3 DI01, 10 UO02, 14 DI01
+13 | 0 DO01, 6 UI01, 8 DO11, 12 UI02 | 3 UO11, 10 DI01, 14 UO02
+14 | 0 D10, 4 U01, 8 D10, 12 U01 | 3 D01, 6 U01, 10 D01, 14 U01
+15 | 0 D01, 4 U01, 8 D02, 10 U02 | 3 D01, 5 U01, 9 D02, 12 U02
+# drop 1: left = drums, right = marimba. First loop: ta-ka-ta
+16 | 0 D01, 4 UI01, 8 DO10, 12 I01 | 0 D01, high
+17 | beatI                 | 3 DI01, 5 UO11, 7 DI01, 10 U02, 14 D01
+18 | beatIh                | 3 U01, 5 D02, 7 U02, 10 D01, 14 U10
+19 | 0 DO01, 4 UI01, 8 DO01, 10 U02 | 3 D01, 5 U01, 7 D11, 10 U02
+# second loop: the riff whole
+20 | turnO                 | 0 DO01, 3 UI02, 5 DO02, 7 UI02, 10 DO01, 14 U02
+21 | beatO                 | 1 DI01, 3 U11, 5 D01, 7 U01, 10 DI01, 14 UO10
+22 | beatO                 | arc
+23 | 0 DI01, 4 UO01, 13 I02 | 1 D10, 3 U11, 5 D01, 10 U02
+# the voice joins, the thumbs swap: right = drums, left = marimba. Roll of four; in 27 it leads to the rim
+24 | 0 DO01, 3 UI02, 5 DO02, 10 UI02, 14 D01 | 0 D10, 4 UO01, 6 DI01, 8 UO01, 12 I02
+25 | 1 UI01, 3 DO11, 5 UI01, 7 DO11, 10 UI02, 14 O01 | 0 DO01, 4 UI01, 8 DO01, 12 I02
+26 | 1 DI10, 3 U11, 5 D01, 7 U02, 10 D01, 14 U10 | turnO
+27 | 1 D10, 3 U11, 5 D01, 10 U02 | 0 DI01, 4 UO01, 6 DI01, 10 U02
+# the congas are in: 8ths
+28 | 0 DO01, high4         | 8thsA
+29 | zig                   | 8thsB
+# the kick is gone: both hands on the rims, 3 and 10; 31 the fill, a silent beat
+30 | 3 UI02, 6 D11, 10 UO02, 14 D01 | 0 DO01, 3 UI02, 5 D02, 10 UO02, 12 D02
+31 | 3 UO01, 6 D10, 8 U11  | 0 UI01, 3 DO11, 7 UI01, 12 O02
+# break: left sings, right has the chord; 34-35 the piano from hand to hand; 36-37 the voice in the other hand
+32 | 0 D01, 3 UI11, 6 O02, 10 DI01, 14 O01 | 0 DI01, 8 U01
+33 | 3 DI01, 6 O01, 10 UI02, 14 DO01 | 0 D10, 12 U01
+34 | 3 UI11, 8 DO01        | 0 D10, 6 U01, 10 D11, 14 U01
+35 | 3 U01, 10 D10, 13 UO01 | 0 D01, 6 U11, 12 D01, 14 U01
+36 | 0 DI01, 8 U01         | 0 DI01, 3 UO11, 6 I02, 10 DO01, 14 I01
+37 | 0 D10, 12 U01         | 3 DO01, 6 I01, 10 UO02, 14 DI01
+38 | 0 D01, 6 U01, 10 D01, 14 U02 | 3 U01, 8 D10, 12 U02
+39 | 0 DI02, 6 UO11, 12 I02 | 3 DO11, 8 UI02
+# drop 2: the hit, the marimba alone from hand to hand, a silent beat; then the kick is back: left = drums, right = marimba.
+# 43 the roll of seven, both hands on the rim
+40 | 0 DO01, 3 UI02, 7 DO01, 10 U02 | 0 DO01, 5 UI02, 8 DO01, 12 U02
+41 | 0 DI01, 4 UO01, 8 DI01, 12 UO02 | 0 DI01, high
+42 | turnI                 | 1 DI10, 3 UO11, 5 DI01, 7 UO02, 10 DI01, 14 O01
+43 | 0 DO01, 2 UI01, 4 DO01, 6 UI01, 10 O02 | 1 UI01, 3 DO01, 5 UI01, 10 O02
+44 | beatI+                | 0 DI01, wide4
+45 | 0 DO01, 4 U01, 8 D01, 10 U01, 12 D01, 14 U01 | 1 UI01, 3 DO11, 5 UI01, 7 DO11, 10 U02
+# the stop, then the band strikes and the marimba runs into every blow
+46 | 0 D01, 5 U01, 7 D01, 12 U02 | 0 D01, 3 U01, 6 D10, 10 U02
+47 | 0 D10, 2 U11, 4 D01, 6 U01, 8 D01, 12 U02 | 3 D01, 7 U01, 10 D01, 12 U02
+# last drop: right = drums, left = marimba. 8ths at once; 50 lets go, then the roll of nine over the bar line, both hands on the rim,
+# silence; 52 the first bar again
+48 | 0 D01, wide4          | 8thsAw
+49 | 1 UI01, 3 DO11, 5 UI01, 7 DO11, 10 U02 | 8thsB
+50 | 1 D10, 3 U11, 5 D01, 7 UI01, 10 O02, 15 DI01 | 0 D01, 4 U01, 8 D01, 14 UO01
+51 | 1 UO01, 3 DI01, 5 UO01, 10 I02 | 0 DI01, 2 UO01, 4 DI01, 6 UO01, 10 I02
+52 | 0 DO01, 3 U02, 5 D02, 10 UO02, 14 D01 | 8thsA
+# the marimba alone, a silent beat, the last hit: both down in the middle
+53 | 1 UO02, 5 DI01, 8 U02 | 3 D11, 7 U01, 10 D01, 12 U01
+54 | 0 D10                 | 0 D10

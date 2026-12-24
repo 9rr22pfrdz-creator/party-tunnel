@@ -1,0 +1,89 @@
+# Marimba Moon, Facile: the Medio with things taken away (every hit exists there, except five kicks and drum hits: 2:00, 30:00,
+# 31:00 and the 4 of bars 49 and 50; without them a beginner loses the beat). Only 8ths, a beat and a half between two cuts of one
+# thumb. The song is described at the top of the hard score.
+# Of the marimba two notes fall on the 8ths: 10, together with the loudest rim, and 14, the low note that leads to the next one. Every bar
+# of the drops is DUM on the one and two notes more, and WHICH two tells the parts apart:
+#   0 8 14   (16-18, 42-44)    one thumb has the kick, down and up; the other leads into the next one: DUM, DUM, tac-DUM
+#   0 10 14  (20-22, 41)       the marimba: DUM (down), tac (up on top), tac (out). The next bar the same with the hands swapped
+#   0 8 10   (24-28, 48-50)    kick and rim: DUM, DUM-tac. Here the right thumb is the drummer; the left has one note a bar, up, out, down, up.
+#                              In 49-50 it has the kick on 4 as well, 0 4 8 10: the fullest bars
+# The last bar of a loop is 0 and then both hands on 10: they open and clap on the next one (19-20, 51-52), or both go up and the kick falls
+# (27-28, 43-44). 40-41 too: one hand opens, and both clap when the kick comes back.
+#   intro   DUM (the one), tac (the 10 of the marimba); from 4 the left thumb has the one, the right one the 10
+#   verse   no kick: 0 6 10 from hand to hand, sideways once (10); 9 and 11 climb with the chords. 13 and 15 breathe
+#   30-31   the kick is gone: both hands clap on the rim
+#   break   0 6, and a third note now and then: chord in one hand, voice in the other, the hands change at every bar line
+#   46-47   the hit and one note; then three even blows with the band, 0 4 8, a rhythm used only there, and half a bar of air
+#   last    the hit, then the kick from the low middle; 52 the last clap of the drums on 12; 53 one note of marimba; both hands fall
+#           from the top
+# Doubles: where a part begins, on the rim at the end of a loop, the last hit. Down, up, open, closed.
+
+kick   = 0 D10, 8 U01
+kickM  = 0 D01, 8 U11
+kickL  = 0 D10, 8 U11
+
+# intro
+ 1 | 10 D01                 | -
+ 2 | 10 U01                 | 0 D01
+ 3 | -                      | 10 U02
+ 4 | 0 D10                  | 10 D02
+ 5 | 0 U01                  | 10 U01
+ 6 | 0 D01                  | 10 D01
+ 7 | 0 U01                  | 8 U01
+# verse
+ 8 | 0 D01, 6 U11           | 0 D01
+ 9 | 0 D01, 12 U01          | 14 U02
+10 | 6 I01                  | 12 D11
+11 | 0 D01, 14 U02          | 8 U01
+12 | 6 D11                  | 0 D01, 10 U01
+13 | 0 U01                  | 6 D11
+14 | 6 D11                  | 0 U01, 10 D01
+15 | 0 U01                  | 6 U02
+# drop 1: left = kick, right = the note before the one; both hands open...
+16 | 0 D01, 8 U01           | 0 D01, 14 U01
+17 | kick                   | 14 D01
+18 | kick                   | 14 U01
+19 | 0 D01, 10 O01          | 10 O01
+# ...and clap. The marimba, from hand to hand
+20 | 0 I01, 14 O01          | 0 I01, 10 U02
+21 | 10 U02                 | 0 D01, 14 O01
+22 | 0 D01, 14 O01          | 10 U02
+23 | 10 U02                 | 0 D01
+# the voice joins: right = kick, left = the rim
+24 | 0 D01, 10 U02          | 8 U01
+25 | 10 O01                 | kickM
+26 | 10 D01                 | kickM
+27 | 10 U02                 | 0 D01, 10 U02
+28 | 10 D02                 | 0 D10, 8 U01
+29 | 12 U01                 | kickM
+# the kick is gone: the hands clap; 31 the fill
+30 | 10 I01                 | 0 D01, 10 I01
+31 | 0 O01                  | 8 U01
+# break
+32 | 0 D01, 6 U02           | 0 D01
+33 | 6 D11                  | 0 U01
+34 | 0 U01                  | 6 D01
+35 | 0 D01, 10 U02          | 6 I01
+36 | 0 D01                  | 6 U02
+37 | 0 U01, 12 D01          | 6 D11
+38 | 6 O01                  | 0 U01, 10 D01
+39 | 0 U01                  | 8 U01
+# drop 2: the hit, then the kick is back and both hands clap on it: left = kick
+40 | 0 D01, 10 O01          | 0 D01
+41 | 0 I01, 10 U01          | 0 I01, 14 U01
+42 | kick                   | 14 D01
+43 | 0 D10, 10 U02          | 10 U02
+44 | kick                   | 14 D01
+45 | kick                   | 10 U02
+# the stop, the blows of the band
+46 | 0 D01, 10 U02          | 0 D01
+47 | 0 D01, 8 U01           | 4 U01
+# last drop: right = kick, left = the rim and the kick on 4; both hands open, both clap
+48 | 0 D01, 10 U01          | 0 D01, 8 U02
+49 | 4 D01, 10 U02          | kickL
+50 | 4 D01, 10 U02          | kickL
+51 | 10 O01                 | 0 D10, 10 O01
+52 | 0 I01, 12 U02          | 0 I01, 8 O01
+# one note of marimba, the last hit
+53 | -                      | 10 U02
+54 | 0 D02                  | 0 D02

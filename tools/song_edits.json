@@ -53,6 +53,18 @@
       "sha256": "4587c0360c5f56f49f29c9b1ad289f0c5b4083d55e82eba47f24e305d4ea5952",
       "bpm": 103.6,
       "jump": null
+    },
+    "chiptune": {
+      "file": "chiptune_EDM__8-bit__155_bpm.wav",
+      "sha256": "ab56812bc7480bb130edf80247f8e138274861c68906ac04d510cadb2a4b989a",
+      "bpm": 155,
+      "jump": null
+    },
+    "afrohouse": {
+      "file": "afro_house__123_bpm.wav",
+      "sha256": "814ef5d81d02ac76703e0eb441d07ac8030f8f77f8fb398f92707c9d1bc0d612",
+      "bpm": 123,
+      "jump": null
     }
   }
 }

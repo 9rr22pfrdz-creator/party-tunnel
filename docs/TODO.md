@@ -76,6 +76,8 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | nudisco | fatta | fatta | fatta | fatta |
 | dubstep | fatta | fatta | fatta | fatta |
 | phonk2 | fatta | fatta | fatta | fatta |
+| chiptune · Pixel Rush (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
+| afrohouse · Marimba Moon (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
 
 - [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
 
@@ -88,16 +90,20 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
 - phonk2 Esperto, battute 31 e 43: 11 colpi subito dopo la pausa; se è troppo, togliere 3 e 7 (da provare)
 - synthwave Medio, battute 28–31: il rullante non si taglia; se l'ultimo drop parte leggero, aggiungere il 12
 - dubstep Esperto: la doppia sull'inizio della 52 e la cassa subito dopo il rullante in 23 e 35
+- chiptune: negli ultimi drop i due pollici cadono insieme sul colpo; se è troppo, togliere una doppia per battuta
+- afrohouse Difficile (3,25 tagli/s), battute 20–27: quasi otto battute senza un vero respiro; se stanca, in 23 lasciare solo `0 DI01, 5 UO01`
+- afrohouse Esperto: le due rullate lunghe (1:23 e 1:38) e gli ottavi con un pollice solo in 45 e 49
 - telefono in verticale: negli Esperto di phonk2 (18) e dubstep (12) alcune frecce si scoprono tardi
 
-## App per iPhone: progetto pronto, da provare sul telefono (24 dicembre 2026, versione 1.2.8)
+## App per iPhone: provata sul telefono (24 dicembre 2026, versione 1.2.8)
 
 Il cliente ha dato il via al progetto («Prepara il progetto»), non ancora a campagna, pagamenti, account a pagamento e invio allo store.
 Tutto in `app/` (guida per lui: `app/LEGGIMI.md`): lo stesso gioco in un guscio Swift scritto da noi, con la vibrazione sui tagli.
 Niente Capacitor: sul Mac servirebbe altro da installare, e la sua vibrazione non tiene il motore pronto.
 
-- [ ] il cliente aggiorna il Mac (macOS 26.6 o successivo) e installa Xcode 27, poi segue `app/LEGGIMI.md`
-- [ ] suo parere sulla vibrazione: forza, momento, se stanca (numeri in cima a `js/native.js`)
+- [x] installata sul suo iPhone Air dal suo Mac: «si apre, funziona»
+- [x] vibrazione: «va benissimo, è una bomba» (numeri in cima a `js/native.js`: non toccarli senza motivo)
+- con l'account Apple gratuito l'app scade dopo 7 giorni: va reinstallata dal Mac
 - [ ] poi Android: Core Haptics non c'è, la vibrazione va rifatta (`VibrationEffect`, i telefoni economici vibrano 40 ms e più)
 
 Da sapere: 60 fotogrammi al secondo anche sugli iPhone a 120 Hz, 30 in Risparmio energetico (limite di WebKit). Gli iPad non vibrano.
