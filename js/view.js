@@ -30,7 +30,8 @@ export function createView() {
     /**
      * The glass changed size, or the phone was turned. angle: 0, 90, 180 or 270, where the player's up is.
      * other: something else of the shape changed (the borders to keep free).
-     * @returns {'same'|'size'|'turn'} 'turn' = portrait ↔ landscape (or upside down): worth a movement. 'size' = put it there.
+     * @returns {'same'|'size'|'turn'|'late'} 'turn' = portrait ↔ landscape (or upside down): worth a movement. 'size' = put it
+     * there. 'late' = a correction of the shape under way (iOS says the final size late): the movement goes on, to there.
      */
     set({ w, h, angle = 0, other = false }, smooth = true) {
       const quarter = ((Math.round(angle / 90) % 4) + 4) % 4;
@@ -39,12 +40,14 @@ export function createView() {
       const delta = ((quarter * 90 - goal) % 360 + 540) % 360 - 180;      // the short way round
       if (!first && !other && near(v.sw, w) && near(v.sh, h) && near(v.w, nw) && near(v.h, nh) && delta === 0) return 'same';
       const turned = !first && smooth && (delta !== 0 || (v.w > v.h) !== (nw > nh));
-      const glide = turned || (v.moving && smooth);                     // a late correction joins the turn under way
+      const late = !turned && v.moving && smooth;
+      const otherGlass = !first && !(near(v.sw, w) && near(v.sh, h));
       first = false;
       v.sw = w; v.sh = h; v.w = nw; v.h = nh;
       to = goal + delta;
-      if (glide) { from = v.roll; t = 0; started = false; v.k = 0; v.moving = true; } else finish();
-      return glide ? 'turn' : 'size';
+      if (otherGlass && delta) aim(v.roll + delta);   // the app's window became another one (iPad): already upright, only slide
+      if (turned) { from = v.roll; t = 0; started = false; v.k = 0; v.moving = true; } else if (!late) finish();
+      return turned ? 'turn' : late ? 'late' : 'size';
     },
 
     /** One frame of the turn. The first one draws the old picture (k = 0). */

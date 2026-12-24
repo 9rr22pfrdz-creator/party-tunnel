@@ -40,6 +40,13 @@ export function viewTests({ ok, eq }) {
       for (let i = 0; i < 40; i++) { v.step(1 / 60); ok(v.roll >= last - 1e-9 || v.roll === 0, 'the short way: 270, 360'); last = v.roll || last; }
       eq(v.roll, 0);
     }],
+    ['view: the app gets another window (iPad): the picture stays upright and only slides', () => {
+      const v = createView();
+      v.set({ w: 834, h: 1194, angle: 90 });
+      eq(v.set({ w: 1000, h: 700, angle: 0 }), 'turn');
+      eq([v.roll, v.w, v.h].join(), '0,1000,700');
+      run(v, 0.2); eq(v.roll, 0);
+    }],
     ['view: turned back half way it goes on from there, without a jump', () => {
       const v = createView();
       v.set({ w: 400, h: 800, angle: 0 });
@@ -59,7 +66,9 @@ export function viewTests({ ok, eq }) {
       v.set({ w: 400, h: 800 });
       v.set({ w: 800, h: 380 });
       run(v, 0.1);
-      eq(v.set({ w: 800, h: 400 }), 'turn', 'iOS says the final size late');
+      const k = v.k;
+      eq(v.set({ w: 800, h: 400 }), 'late', 'iOS says the final size late');
+      eq(v.k, k, 'and the movement goes on'); ok(v.moving);
       run(v, 1);
       eq(v.set({ w: 800, h: 400, other: true }), 'size', 'the borders changed');
       eq(v.set({ w: 400, h: 800 }, false), 'size', 'reduced motion, or nobody is looking');

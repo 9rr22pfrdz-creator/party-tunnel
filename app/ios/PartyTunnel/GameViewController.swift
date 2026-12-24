@@ -27,6 +27,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         super.viewDidLoad()
         view.backgroundColor = Self.night
         view.addSubview(web)
+        // iOS must turn its own things at once: the only movement the player sees is the game's. (The app has no other.)
+        UIView.setAnimationsEnabled(false)
     }
 
     /// The first moment in which the size, the direction and the borders of the screen are known: the game starts from them.
@@ -46,11 +48,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
 
     override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
-        UIView.setAnimationsEnabled(false)
-        coordinator.animate(alongsideTransition: { _ in self.holdStill() }, completion: { _ in
-            UIView.setAnimationsEnabled(true)
-            self.holdStill()
-        })
+        coordinator.animate(alongsideTransition: { _ in self.holdStill() }, completion: { _ in self.holdStill() })
     }
 
     override func viewDidLayoutSubviews() {
@@ -66,15 +64,17 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     func holdStill() {
         guard let window = view.window, let scene = window.windowScene else { return }
         // In a window smaller than the screen (iPad) there is no glass to stay still on: the page takes the window's shape.
-        let whole = view.bounds.size == scene.screen.bounds.size
+        // The glass never turns, so its size does not depend on the order in which iOS changes the rest.
+        let glass = scene.screen.fixedCoordinateSpace.bounds.size, size = view.bounds.size
+        let whole = min(size.width, size.height) == min(glass.width, glass.height)
+            && max(size.width, size.height) == max(glass.width, glass.height)
         switch whole ? scene.effectiveGeometry.interfaceOrientation : .portrait {
         case .landscapeRight: angle = 90            // top of the phone on the player's left
         case .portraitUpsideDown: angle = 180
         case .landscapeLeft: angle = 270
         default: angle = 0
         }
-        let size = view.bounds.size
-        web.bounds.size = angle % 180 == 0 ? size : CGSize(width: size.height, height: size.width)
+        web.bounds.size = whole ? glass : size
         web.center = CGPoint(x: view.bounds.midX, y: view.bounds.midY)
         web.transform = angle == 0 ? .identity : CGAffineTransform(rotationAngle: -CGFloat(angle) * .pi / 180)
         // Direction and borders change one after the other in the same turn of the run loop: the game hears of them once.
@@ -83,7 +83,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
 
     private func viewNow() -> String {
         let i = view.safeAreaInsets
-        return "window.PT_VIEW = { angle: \(angle), insets: [\(i.top), \(i.right), \(i.bottom), \(i.left)] };"
+        let glass = web.bounds.size
+        return "window.PT_VIEW = { glass: [\(glass.width), \(glass.height)], angle: \(angle), insets: [\(i.top), \(i.right), \(i.bottom), \(i.left)] };"
     }
 
     private func tellView(again: Bool = false) {
@@ -94,6 +95,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     }
 
     /// Turned while the page was loading: the news may have gone to the page of before.
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { tellView(again: true) }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellView(again: true) }
 
     // ---- the game -----------------------------------------------------------------------------

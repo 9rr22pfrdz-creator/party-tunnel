@@ -24,10 +24,12 @@ export function installTurnedScroll(root, lie) {
   root.addEventListener('pointerdown', (e) => {
     const l = lie();
     if (!l.turned || id !== -1) return;
-    eatClick = gliding; gliding = false;                            // the touch that stops the list chooses nothing
+    eatClick = gliding && box.contains(e.target);                   // the touch that stops the list chooses nothing
+    if (eatClick) gliding = false;
     if (e.defaultPrevented || !(e.target instanceof Element)) return;   // sliders keep their finger
     const b = e.target.closest('[data-scroll]');
     if (!b || b.scrollHeight <= b.clientHeight + 1) return;
+    gliding = false;
     box = b; id = e.pointerId; moved = false; pos = b.scrollTop;
     last = down(e, l); start = [side(e, l), last]; trail = [[e.timeStamp, last]];
   });

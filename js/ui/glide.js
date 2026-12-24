@@ -135,6 +135,7 @@ export function createGlide(root) {
             : n.kind === 'fade' ? smooth(Math.abs(k - 0.5) / 0.4 - 0.25)
               : lerp(n.old.seen, 1, smooth(k / 0.4));
       st.opacity = (n.cs.opacity * n.seen).toFixed(3);
+      n.wrote = st.opacity;
     }
   }
   function cut(n, k) {
@@ -146,8 +147,9 @@ export function createGlide(root) {
     if (!nodes) return;
     for (const n of nodes) {
       const st = n.el.style;
-      st.translate = st.scale = st.willChange = st.clipPath = st.transition = '';
-      if (n.fades) st.opacity = '';
+      st.translate = st.scale = st.willChange = st.clipPath = '';
+      if (st.transition.startsWith('none')) st.transition = n.own.transition;          // unless somebody changed it meanwhile
+      if (n.fades && st.opacity === n.wrote) st.opacity = n.own.opacity;
       if (n.corners) st.borderRadius = '';
       if (n.veil) st.inset = '';
     }
@@ -159,12 +161,16 @@ export function createGlide(root) {
   return {
     get moving() { return !!nodes; },
 
-    /** change() gives the interface its new shape; root must be straight (no transform) meanwhile. */
-    begin(change, cover) {
+    /**
+     * change() gives the interface its new shape; root must be straight (no transform) meanwhile.
+     * k > 0: the shape under way is corrected, the pieces go on from where they are and come from where they came.
+     */
+    begin(change, cover, k = 0) {
       const before = new Map();
       if (nodes) {                                    // turned again half way: from where the pieces are drawn now
         for (const n of nodes) {
           if (n.fresh) continue;
+          if (k > 0) { before.set(n.el, { ...n.old, cut: n.cutOld }); continue; }
           const [ax, bx, ay, by] = n.m, b = n.laid;
           before.set(n.el, { cx: ax * b.cx + bx, cy: ay * b.cy + by, w: ax * b.w, h: ay * b.h, font: n.at.font * ay, round: lerp(n.old.round, n.at.round, n.k), seen: n.fades ? n.seen : 1, cut: n.cutNow || null });
         }
@@ -178,7 +184,6 @@ export function createGlide(root) {
       scrolls = scrollers.map((el) => [el, el.scrollTop]);
       root.classList.add('is-turning');               // scrollers stop cutting: each piece is cut by itself, on its way
       const laid = scrollers.length ? new Map(look().list.map((n) => [n.el, n])) : null;
-      const start = cover(0);
       nodes = list.filter((n) => {
         const l = laid ? laid.get(n.el) : n;
         if (!l) return false;
@@ -202,16 +207,20 @@ export function createGlide(root) {
         n.leaves = !!n.cut && !n.fresh && n.cut.some((v) => v >= 0.999);
         n.comes = !!n.cut && !n.fresh && !n.leaves && n.cutOld.some((v) => v >= 0.999);
         n.fades = n.fresh || n.leaves || n.comes || n.kind === 'fade' || n.old.seen < 0.999;
-        solve(n, 0, start);
+        solve(n, 0, cover);
         const [ax, , ay] = n.s, dx = n.s[0] * n.laid.cx + n.s[1] - n.laid.cx, dy = n.s[2] * n.laid.cy + n.s[3] - n.laid.cy;
         const still = Math.abs(ax - 1) < SAME_SCALE && Math.abs(ay - 1) < SAME_SCALE && Math.abs(dx) < SAME_PX && Math.abs(dy) < SAME_PX;
         n.follows = still && !n.fades && n.kind !== 'full';
-        if (n.follows) solve(n, 0, start);
+        if (n.follows) solve(n, 0, cover);
         n.corners = !n.follows && !n.fresh && n.kind === 'box' && n.even && n.at.round > 1 && Math.abs(Math.log(n.m[0] / n.m[2])) > 0.15;
         return true;
       });
-      for (const n of nodes) if (!n.follows && !n.veil) { n.el.style.willChange = 'transform'; n.el.style.transition = 'none'; }
-      this.step(0, start);
+      for (const n of nodes) {
+        const st = n.el.style;
+        n.own = { transition: st.transition, opacity: st.opacity };
+        if (!n.follows && !n.veil) { st.willChange = 'transform'; st.transition = 'none'; }
+      }
+      this.step(k, cover);
     },
 
     /** One frame. k 0 → 1; cover = { w, h }: size of an upright rectangle that hides the whole glass at this roll. */

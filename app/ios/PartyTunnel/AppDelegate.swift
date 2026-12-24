@@ -20,7 +20,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
     }
 
-    // From one landscape to the other the size stays the same, and the view hears nothing of it.
+    // From one landscape to the other the size stays the same, and the view may hear nothing of it.
+    @available(iOS 26.0, *)
+    func windowScene(_ scene: UIWindowScene, didUpdateEffectiveGeometry old: UIWindowScene.Geometry) { game.holdStill() }
     func windowScene(_ scene: UIWindowScene, didUpdate old: any UICoordinateSpace, interfaceOrientation: UIInterfaceOrientation,
                      traitCollection: UITraitCollection) { game.holdStill() }
 

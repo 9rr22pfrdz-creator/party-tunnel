@@ -49,12 +49,15 @@
     (function () {
       var msg = document.getElementById('boot-msg');
       // The app holds the page still on the glass (js/native.js): this screen too must stand the way the player holds the phone.
-      var v = window.PT_VIEW, ui = document.getElementById('ui');
-      if (v && v.angle) {
-        var w = v.angle % 180 ? innerHeight : innerWidth, h = v.angle % 180 ? innerWidth : innerHeight;
+      function stand() {
+        var v = window.PT_VIEW, ui = document.getElementById('ui');
+        if (!v || !document.getElementById('boot')) return;   // from here on js/main.js does it
+        var W = v.glass[0], H = v.glass[1], w = v.angle % 180 ? H : W, h = v.angle % 180 ? W : H;
         ui.style.width = w + 'px'; ui.style.height = h + 'px';
-        ui.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px) rotate(' + v.angle + 'deg) translate(' + -w / 2 + 'px,' + -h / 2 + 'px)';
+        ui.style.transform = 'translate(' + W / 2 + 'px,' + H / 2 + 'px) rotate(' + v.angle + 'deg) translate(' + -w / 2 + 'px,' + -h / 2 + 'px)';
       }
+      stand();
+      window.addEventListener('ptview', stand);
       function fail(text) {
         var boot = document.getElementById('boot');
         if (!boot || !boot.isConnected || !msg) return; // UI already took over

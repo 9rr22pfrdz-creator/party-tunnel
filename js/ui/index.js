@@ -259,9 +259,9 @@ export function createUI(root, handlers = {}, features = {}) {
 
     /**
      * The screen has a new shape. smooth: every piece will slide there, one ui.turn() per frame, starting from where it is.
-     * change(): whatever else must change together with the shape (the safe areas).
+     * change(): whatever else must change together with the shape (the safe areas). late: the shape under way is corrected.
      */
-    fit(view, change, smooth) {
+    fit(view, change, smooth, late = false) {
       root.style.transform = '';
       const reshape = () => {
         change();
@@ -269,7 +269,7 @@ export function createUI(root, handlers = {}, features = {}) {
         for (const part of [select]) part.layout();     // screens that place things by hand
         hud.invalidate();
       };
-      if (smooth) glide.begin(reshape, () => coverAt(view, view.roll));
+      if (smooth || (late && glide.moving)) glide.begin(reshape, coverAt(view, view.roll), late ? view.k : 0);
       else { glide.stop(); reshape(); }
       lay(view);
     },

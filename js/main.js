@@ -289,9 +289,10 @@ let shape = '', borders = '';
 function resize() {
   if (!stage || !ui) return;
   const vv = window.visualViewport;
-  const w = Math.max(1, Math.round(stage.clientWidth || (vv ? vv.width : window.innerWidth)));
-  const h = Math.max(1, Math.round(stage.clientHeight || (vv ? vv.height : window.innerHeight)));
-  const angle = window.PT_VIEW ? window.PT_VIEW.angle : 0;
+  const app = window.PT_VIEW;                      // the size and the direction together, from the app
+  const w = Math.max(1, Math.round(app ? app.glass[0] : stage.clientWidth || (vv ? vv.width : window.innerWidth)));
+  const h = Math.max(1, Math.round(app ? app.glass[1] : stage.clientHeight || (vv ? vv.height : window.innerHeight)));
+  const angle = app ? app.angle : 0;
   const dpr = Math.min(window.devicePixelRatio || 1, dprCap());
   const safeArea = readSafeArea();
   const next = [w, h, angle, dpr, safeArea, !!renderer].join();
@@ -307,7 +308,7 @@ function resize() {
     }
     safe(() => ui.fit(view, () => {
       SAFE_VARS.forEach((n, i) => document.documentElement.style.setProperty(n, safeArea[i]));
-    }, turning));
+    }, turning, change === 'late'));
     if (input) input.refresh();
   }
   if (!renderer) return;
