@@ -3,7 +3,7 @@
 // quota errors or corrupted JSON must never break the game. When localStorage
 // is unusable the data lives in memory for the session.
 //
-//   const store = createStorage();
+//   const store = createStorage();             // in the phone app also a second copy: createStorage(key, backup)
 //   store.getSettings() / store.saveSettings(settings)
 //   store.getBest() -> { 'synthwave:easy': { score, accuracy, rank, fullCombo, maxCombo, date } }
 //   store.pruneBest(songIds, diffIds)   // forget results of songs that are no longer in the catalog
@@ -31,6 +31,7 @@ export function sanitizeSettings(s) {
   out.quality = ['auto', 'high', 'low'].includes(src.quality) ? src.quality : DEFAULT_SETTINGS.quality;
   out.noFail = typeof src.noFail === 'boolean' ? src.noFail : DEFAULT_SETTINGS.noFail;
   out.volume = Math.max(0, Math.min(1, num(src.volume, DEFAULT_SETTINGS.volume)));
+  out.haptics = ['off', 'light', 'strong'].includes(src.haptics) ? src.haptics : DEFAULT_SETTINGS.haptics;
   return out;
 }
 
@@ -52,7 +53,8 @@ function sanitizeBest(b) {
   return out;
 }
 
-export function createStorage(key = STORAGE_KEY) {
+/** @param {{ load: () => string|null, save: (raw: string) => void }} [backup] second copy, read when the first is gone */
+export function createStorage(key = STORAGE_KEY, backup = null) {
   let ls = null;
   try {
     ls = window.localStorage;
@@ -64,9 +66,9 @@ export function createStorage(key = STORAGE_KEY) {
   }
 
   let data = emptyData();
-  if (ls) {
+  if (ls || backup) {
     try {
-      const raw = ls.getItem(key);
+      const raw = (ls && ls.getItem(key)) || (backup && backup.load());
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -86,13 +88,15 @@ export function createStorage(key = STORAGE_KEY) {
   }
 
   function persist() {
-    if (!ls) return false;
-    try { ls.setItem(key, JSON.stringify(data)); return true; } catch (e) { return false; }
+    const raw = JSON.stringify(data);
+    if (backup) backup.save(raw);
+    if (!ls) return !!backup;
+    try { ls.setItem(key, raw); return true; } catch (e) { return !!backup; }
   }
 
   return {
     /** true when data survives a reload. */
-    get persistent() { return !!ls; },
+    get persistent() { return !!(ls || backup); },
 
     getSettings() { return { ...data.settings }; },
     saveSettings(s) { data.settings = sanitizeSettings({ ...data.settings, ...s }); persist(); return { ...data.settings }; },

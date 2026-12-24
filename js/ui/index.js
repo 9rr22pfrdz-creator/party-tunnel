@@ -48,8 +48,9 @@ function installGuards() {
  * @param {object} handlers      onTitleTap, onSelectSong, onSelectDifficulty, onPlay, onPause, onResume,
  *                               onRestart, onMenu, onSettings, onTutorialDone (all optional);
  *                               LEGACY-SHELF: onShelf(open) → answer with showSelect() of that list
+ * @param {{ haptics?: boolean }} [features]  haptics: the phone app can vibrate → a setting for it
  */
-export function createUI(root, handlers = {}) {
+export function createUI(root, handlers = {}, features = {}) {
   installGuards();
 
   const call = (name, ...args) => {
@@ -75,6 +76,7 @@ export function createUI(root, handlers = {}) {
     onShelf: (open) => call('onShelf', open),            // LEGACY-SHELF
   });
   const settingsView = createSettings({
+    hasHaptics: !!features.haptics,
     onChange: (patch) => {
       settings = { ...settings, ...patch };
       if ('noFail' in patch) hud.setNoFail(settings.noFail);

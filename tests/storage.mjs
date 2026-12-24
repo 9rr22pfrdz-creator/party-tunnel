@@ -46,7 +46,7 @@ export function storageTests({ ok, eq }) {
       eq(s.pruneBest(['synthwave', 'nudisco'], ['easy', 'normal', 'hard', 'expert']), 3, 'removed');
       s = createStorage('old.key');                                   // persisted
       eq(Object.keys(s.getBest()).join(), 'synthwave:hard'); eq(s.getBest()['synthwave:hard'].score, 30);
-      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, volume: 0.5 }), 'settings kept');
+      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, volume: 0.5, haptics: 'strong' }), 'settings kept');
       ok(s.isTutorialSeen(), 'tutorial flag kept'); eq(s.getLast().diffId, 'hard', 'favourite difficulty kept');
     }],
     ['storage: throwing localStorage (private mode) falls back to memory', async () => {

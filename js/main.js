@@ -14,6 +14,7 @@ import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, LEGACY_CATALOG, VERSIO
 import { AudioEngine } from './audio.js';
 import { createInput } from './input.js';
 import { createStorage } from './storage.js';
+import { NATIVE, createHaptics, nativeBackup, playing } from './native.js';
 import { Session } from './game/session.js';
 import { createAutoplay } from './game/autoplay.js';
 import { createAssets } from './game/assets.js';
@@ -40,8 +41,11 @@ const BOOT_LEGACY_MAX_MS = 2500;     // LEGACY-SHELF: nor longer than this, afte
 const EMPTY = Object.freeze([]);
 
 // ---- singletons -------------------------------------------------------------------
-const storage = createStorage();
+const storage = createStorage(undefined, nativeBackup);
 let settings = storage.getSettings();
+const haptics = createHaptics();
+haptics.setLevel(settings.haptics);
+const OLD_CATALOG = NATIVE ? null : LEGACY_CATALOG;   // LEGACY-SHELF: the app has no old songs
 const audio = new AudioEngine({ volume: settings.volume, offsetMs: settings.audioOffsetMs });
 
 let ui = null;
@@ -302,12 +306,14 @@ function trackPerformance(now, dt) {
 // song: an extra history entry is pushed when a song is launched (inside the tap, so the
 // browser keeps it) and popping it only pauses the game.
 function armBackTrap() {
+  if (NATIVE) return;                        // the app has no back gesture
   try { if (!history.state || history.state.pt !== 'game') history.pushState({ pt: 'game' }, ''); } catch (e) { /* ignore */ }
 }
 
 // ---- wake lock ------------------------------------------------------------------------
 let wakeLock = null;
 async function acquireWakeLock() {
+  if (NATIVE) { playing(true); return; }
   try {
     if (wakeLock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
     const lock = await navigator.wakeLock.request('screen');
@@ -316,6 +322,7 @@ async function acquireWakeLock() {
   } catch (e) { /* not allowed / unsupported */ }
 }
 function releaseWakeLock() {
+  if (NATIVE) { playing(false); return; }
   const l = wakeLock;
   wakeLock = null;
   if (l) { try { l.release(); } catch (e) { /* ignore */ } }
@@ -424,6 +431,7 @@ async function startSong(songId, diffId) {
 
   const session = new Session(map, { difficulty: diffId, noFail: settings.noFail });
   game = { song, diffId, map, buffer, session, autoplay: null, songTime: -PLAY.LEAD_IN, started: false };
+  haptics.begin(session.notes);
   if (FLAGS.autoplay) {
     game.autoplay = createAutoplay({ session, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
   }
@@ -528,6 +536,7 @@ function onFail() {
   phase = 'failing';
   g.songTime = audio.state === 'playing' ? audio.songTime() : g.songTime;
   audio.failEffect(1.6);
+  haptics.fail();
   input.setEnabled(false);
   safe(() => renderer.flash('fail'));
   clearTimeout(screenTimer);
@@ -552,6 +561,7 @@ function onFinish() {
     try { newRecord = storage.recordResult(g.song.id, g.diffId, r).newRecord; } catch (e) { console.error(e); }
   }
   g.results = { ...r, newRecord };
+  if (newRecord || r.fullCombo) haptics.party();
   clearTimeout(screenTimer);
   screenTimer = setTimeout(() => {
     if (game !== g || phase !== 'finishing') return;
@@ -568,8 +578,8 @@ function onFinish() {
 
 function handleEvent(ev) {
   switch (ev.type) {
-    case 'cut': safe(() => renderer.noteCut(ev.note, ev.info)); break;
-    case 'bad': safe(() => renderer.noteBadCut(ev.note, ev.info)); break;
+    case 'cut': haptics.cut(ev.note, ev.info.quality); safe(() => renderer.noteCut(ev.note, ev.info)); break;
+    case 'bad': haptics.bad(); safe(() => renderer.noteBadCut(ev.note, ev.info)); break;
     case 'miss': safe(() => renderer.noteMissed(ev.note)); break;
     case 'fail': onFail(); break;
     case 'finish': onFinish(); break;
@@ -738,6 +748,7 @@ const handlers = {
     if ('audioOffsetMs' in patch) audio.setOffsetMs(settings.audioOffsetMs);
     if ('quality' in patch) applyQuality();
     if ('noFail' in patch && game) game.session.setNoFail(settings.noFail);
+    if ('haptics' in patch) { haptics.setLevel(settings.haptics); haptics.sample(); }
   },
   onTutorialDone() { onTutorialDone(); },
 };
@@ -754,7 +765,7 @@ async function boot() {
   // UI first: it owns the loading screen.
   try {
     const mod = await withTimeout(import('./ui/index.js'), 15000, 'ui');
-    ui = mod.createUI(root, handlers);
+    ui = mod.createUI(root, handlers, { haptics: haptics.available });
   } catch (e) {
     showFatal('Impossibile avviare il gioco', String(e && e.message || e));
     return;
@@ -779,7 +790,7 @@ async function boot() {
   ui.showLoading(0.35);
 
   // LEGACY-SHELF: asked for together with songs.json; missing, broken or late = a game without the button
-  const legacyJson = LEGACY_CATALOG ? fetchJSON(LEGACY_CATALOG).catch((e) => { console.warn('[legacy]', String(e && e.message || e)); return null; }) : null;
+  const legacyJson = OLD_CATALOG ? fetchJSON(OLD_CATALOG).catch((e) => { console.warn('[legacy]', String(e && e.message || e)); return null; }) : null;
   try {
     const cat = await fetchJSON('songs.json');
     catalog = cleanCatalog(cat, { keepUnplayable: !!FLAGS.map });
@@ -794,7 +805,7 @@ async function boot() {
 
   // Saves may name songs / difficulties of an older release: old results are forgotten, the last
   // selection falls back to something playable.
-  storage.pruneBest(knownSongIds(catalog, oldSongs, !!LEGACY_CATALOG), DIFFICULTY_ORDER);   // LEGACY-SHELF: catalog.map((s) => s.id)
+  storage.pruneBest(knownSongIds(catalog, oldSongs, !!OLD_CATALOG), DIFFICULTY_ORDER);   // LEGACY-SHELF: catalog.map((s) => s.id)
   const last = storage.getLast();
   const lastMain = (last && last.main) || last;                    // LEGACY-SHELF: just `last`
   selSong = pickSong(catalog, FLAGS.song, lastMain && lastMain.songId);

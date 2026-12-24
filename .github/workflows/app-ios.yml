@@ -1,0 +1,44 @@
+# Builds the iPhone app on a Mac of GitHub and plays a song in a simulated iPhone Air. Pictures and logs go to the
+# branch "prova-app" (always one single commit). The haptics cannot be tried here: the simulator does not vibrate.
+name: app iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/app-ios.yml', 'js/native.js']
+permissions:
+  contents: write
+concurrency:
+  group: app-ios
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      APP: com.partytunnel.prova
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for a real iPhone (unsigned) and for the simulator
+        run: |
+          mkdir -p out
+          cd app/ios
+          xcodebuild -version | tee ../../out/xcode.txt
+          set -o pipefail
+          xcodebuild -project PartyTunnel.xcodeproj -scheme PartyTunnel -configuration Release -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > ../../out/build-iphone.txt 2>&1 && echo "iphone ok" >> ../../out/result.txt || echo "iphone FAILED" >> ../../out/result.txt
+          xcodebuild -project PartyTunnel.xcodeproj -scheme PartyTunnel -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build build > ../../out/build-simulator.txt 2>&1 && echo "simulator ok" >> ../../out/result.txt || echo "simulator FAILED" >> ../../out/result.txt
+          grep -h -E "error:|warning:" ../../out/build-*.txt | sort -u | head -60 > ../../out/problems.txt || true
+          du -sh build/Build/Products/Release-iphoneos/PartyTunnel.app >> ../../out/result.txt || true
+      - name: Play in a simulated iPhone Air
+        continue-on-error: true
+        run: |
+          xcrun simctl list devices available | grep -E "iOS|iPhone Air|iPad mini" > out/devices.txt
+          sh app/ios/trial.sh
+      - name: Publish pictures and logs
+        if: always()
+        run: |
+          for f in out/build-*.txt; do tail -n 60 "$f" > "$f.tail" && mv "$f.tail" "$f"; done
+          cd out && git init -q -b prova-app && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -q -m "Prova dell'app ($GITHUB_SHA)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" prova-app

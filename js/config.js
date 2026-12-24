@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.2.7';
+export const VERSION = '1.2.8';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -182,4 +182,5 @@ export const DEFAULT_SETTINGS = {
   quality: 'auto',              // 'auto' | 'high' | 'low'
   noFail: false,
   volume: 1,
+  haptics: 'strong',            // 'off' | 'light' | 'strong': only in the phone app (js/native.js)
 };

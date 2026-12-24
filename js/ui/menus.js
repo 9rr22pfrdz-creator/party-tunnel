@@ -213,7 +213,7 @@ export function createSelect({ onSelectSong, onSelectDifficulty, onPlay, onOpenS
 // ---------------------------------------------------------------------------
 // Settings (modal overlay)
 
-export function createSettings({ onChange, onClose }) {
+export function createSettings({ onChange, onClose, hasHaptics = false }) {
   let s = {};
 
   const offsetOut = h('output', { class: 'set-val' }, '0 ms');
@@ -230,6 +230,12 @@ export function createSettings({ onChange, onClose }) {
     options: [{ id: 'auto', label: 'Auto' }, { id: 'high', label: 'Alta' }, { id: 'low', label: 'Bassa' }],
     value: 'auto', label: 'Grafica', cls: 'seg--sm',
     onChange: (id) => emit({ quality: id }),
+  });
+
+  const vib = hasHaptics && createSegmented({
+    options: [{ id: 'off', label: 'Spenta' }, { id: 'light', label: 'Leggera' }, { id: 'strong', label: 'Forte' }],
+    value: 'strong', label: 'Vibrazione', cls: 'seg--sm',
+    onChange: (id) => emit({ haptics: id }),
   });
 
   const noFail = createSwitch({ value: false, label: 'Senza fallimento', onChange: (v) => emit({ noFail: v }) });
@@ -249,6 +255,7 @@ export function createSettings({ onChange, onClose }) {
     h('div', { class: 'panel-head' }, [svg(ICONS.gear, 'head-ico'), h('h2', null, 'Impostazioni'), closeBtn]),
     row('Ritardo audio', [minus, offset.el, plus, offsetOut], 'set-row--slider'),
     row('Grafica', [quality.el]),
+    vib && row('Vibrazione', [vib.el]),
     row('Senza fallimento', [noFail.el]),
     row('Volume', [volume.el, volOut], 'set-row--slider set-row--vol'),
   ]);
@@ -269,6 +276,7 @@ export function createSettings({ onChange, onClose }) {
       offset.set(off); offsetOut.textContent = fmtMs(offset.get());
       quality.set(['auto', 'high', 'low'].includes(s.quality) ? s.quality : 'auto');
       noFail.set(!!s.noFail);
+      if (vib) vib.set(s.haptics || 'strong');
       const vol = Math.round(clamp01(s.volume ?? 1) * 100);
       volume.set(vol); volOut.textContent = vol + '%';
     },
