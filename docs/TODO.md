@@ -40,6 +40,11 @@ solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turni
 Provata dal cliente sull'iPhone: «mi sembra che funzioni tutto», tranne da un orizzontale all'altro, dove la cornice nera di iOS girava da un
 lato e il gioco dall'altro: ora girano insieme (1.3.1). Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
 
+## 60 fotogrammi al secondo, non 120 (deciso dal cliente il 25 dicembre 2026)
+
+Il limite è del motore web di iOS (`PreferPageRenderingUpdatesNear60FPSEnabled`, acceso di serie), non del gioco. Nell'app si toglierebbe solo
+con una funzione privata di Apple, rischiosa per l'App Store, oppure riscrivendo la grafica in nativo. Proposta una prova: «Restiamo a 60».
+
 ## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 
 In verticale i cubi erano «un po' difficili da prendere». Provati cubi più grandi e zona del taglio più larga (prove nella 1.2.5, commit
