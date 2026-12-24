@@ -42,6 +42,9 @@ poi vale troppo spesso un taglio nella colonna accanto. Cubi più grandi: non ol
 
 Tolta anche la linea che univa le due note di una doppia: non rimetterla.
 
+Provata dal cliente: «le hitbox mi sembra che vadano bene». La fatica che resta è raggiungere le note al bordo dello schermo, soprattutto in
+basso. **Il verticale è il modo principale**: «è più bello giocarlo in verticale». Ogni scelta nuova si giudica prima lì.
+
 ## Stato della versione 1.1 (23 dicembre 2026)
 
 Salvataggi continui su `main`; il gioco online si aggiorna con `git push origin main:gh-pages`, solo a controlli finiti.
@@ -89,5 +92,20 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
 
 ## Più avanti (non iniziare senza il via del cliente)
 
-- app per iOS e Android, campagna, versione completa a pagamento, 20–25 canzoni
+- app per iOS e Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
+
+### Appunti per l'app (24 dicembre 2026, solo studio: niente è iniziato)
+
+Il cliente la vuole su App Store e Play Store, con la vibrazione sulle note. Strada consigliata: **questo stesso gioco dentro un guscio
+nativo** (Capacitor 9, licenza MIT) con un nostro pezzetto per la vibrazione, non una riscrittura. Progetto dell'app fuori dal
+repository pubblico.
+
+- `js/audio.js:229`: sull'iPhone il guscio serve gli MP3 con stato 0 e il nostro `if (!res.ok)` li rifiuta. Senza correggerlo nessuna canzone parte.
+- Vibrazione: Core Haptics con un plugin nostro, motore già caldo (quello pronto di Capacitor non lo scalda e su Android vibra 43–60 ms).
+  Un colpetto per taglio, più secco se è preciso; doppia: uno solo più forte; nota mancata: niente. Interruttore Spenta / Leggera / Forte. Gli iPad non vibrano.
+- Bordi: `.defersSystemGestures(on: .all)`, utile per le note in basso; non nascondere anche la barra home.
+- 60 fotogrammi al secondo anche sugli iPhone a 120 Hz, 30 in Risparmio energetico (limite di WebKit). Provare con i file dentro l'app.
+- Record: tenerne una copia nella memoria nativa, il telefono può svuotare `localStorage`.
+- iOS minimo 16.4 (import map). Serve un Mac con Xcode 27 (macOS 26.6 o successivo): da questo ambiente non si può compilare.
+- Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti in `js/`; avviso e opzione per i lampi.
