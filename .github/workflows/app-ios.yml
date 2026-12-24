@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['app/**', '.github/workflows/app-ios.yml', 'js/native.js']
+    paths: ['app/**', '!app/**/*.md', '.github/workflows/app-ios.yml', 'js/native.js']
 permissions:
   contents: write
 concurrency:

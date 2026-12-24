@@ -90,22 +90,20 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
 - dubstep Esperto: la doppia sull'inizio della 52 e la cassa subito dopo il rullante in 23 e 35
 - telefono in verticale: negli Esperto di phonk2 (18) e dubstep (12) alcune frecce si scoprono tardi
 
+## App per iPhone: progetto pronto, da provare sul telefono (24 dicembre 2026, versione 1.2.8)
+
+Il cliente ha dato il via al progetto («Prepara il progetto»), non ancora a campagna, pagamenti, account a pagamento e invio allo store.
+Tutto in `app/` (guida per lui: `app/LEGGIMI.md`): lo stesso gioco in un guscio Swift scritto da noi, con la vibrazione sui tagli.
+Niente Capacitor: sul Mac servirebbe altro da installare, e la sua vibrazione non tiene il motore pronto.
+
+- [ ] il cliente aggiorna il Mac (macOS 26.6 o successivo) e installa Xcode 27, poi segue `app/LEGGIMI.md`
+- [ ] suo parere sulla vibrazione: forza, momento, se stanca (numeri in cima a `js/native.js`)
+- [ ] poi Android: Core Haptics non c'è, la vibrazione va rifatta (`VibrationEffect`, i telefoni economici vibrano 40 ms e più)
+
+Da sapere: 60 fotogrammi al secondo anche sugli iPhone a 120 Hz, 30 in Risparmio energetico (limite di WebKit). Gli iPad non vibrano.
+Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti in `js/`; avviso e opzione per i lampi; nome definitivo dell'app.
+
 ## Più avanti (non iniziare senza il via del cliente)
 
-- app per iOS e Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
+- app per Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
-
-### Appunti per l'app (24 dicembre 2026, solo studio: niente è iniziato)
-
-Il cliente la vuole su App Store e Play Store, con la vibrazione sulle note. Strada consigliata: **questo stesso gioco dentro un guscio
-nativo** (Capacitor 9, licenza MIT) con un nostro pezzetto per la vibrazione, non una riscrittura. Progetto dell'app fuori dal
-repository pubblico.
-
-- `js/audio.js:229`: sull'iPhone il guscio serve gli MP3 con stato 0 e il nostro `if (!res.ok)` li rifiuta. Senza correggerlo nessuna canzone parte.
-- Vibrazione: Core Haptics con un plugin nostro, motore già caldo (quello pronto di Capacitor non lo scalda e su Android vibra 43–60 ms).
-  Un colpetto per taglio, più secco se è preciso; doppia: uno solo più forte; nota mancata: niente. Interruttore Spenta / Leggera / Forte. Gli iPad non vibrano.
-- Bordi: `.defersSystemGestures(on: .all)`, utile per le note in basso; non nascondere anche la barra home.
-- 60 fotogrammi al secondo anche sugli iPhone a 120 Hz, 30 in Risparmio energetico (limite di WebKit). Provare con i file dentro l'app.
-- Record: tenerne una copia nella memoria nativa, il telefono può svuotare `localStorage`.
-- iOS minimo 16.4 (import map). Serve un Mac con Xcode 27 (macOS 26.6 o successivo): da questo ambiente non si può compilare.
-- Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti in `js/`; avviso e opzione per i lampi.

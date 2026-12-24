@@ -196,6 +196,7 @@ ui.getHUDInsets()                        // { top, bottom } px the HUD occupies 
 - `js/game/autoplay.js` — `?autoplay=1` bot that injects synthetic swipes into the real input
   pipeline (so hit detection, trails and fx are exercised).
 - `js/storage.js` — localStorage (try/catch everywhere; Safari private mode).
+- `js/native.js` — bridge to the phone app (`app/ios`): vibration on cuts, screen awake, second copy of the saves. No-op in a browser.
 - `js/main.js` — boot, state machine, game loop, wiring of renderer + UI + audio + input + session.
 - Debug: `?debug=1` overlay (fps, songTime, latency); `window.__pt` handle for automated tests:
   `{ state(), screen, startSong(songId, diffId), session, renderer, audio }`.

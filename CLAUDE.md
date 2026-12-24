@@ -8,6 +8,7 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 - `docs/TODO.md` — a che punto siamo, cosa aspetta il parere del cliente, cosa NON iniziare senza il suo via.
 - `docs/CANZONI.md` — canzoni fatte, prompt di quelle da generare, come arrivano le tracce.
 - `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**.
+- `app/LEGGIMI.md` — l'app per iPhone (guscio Swift, vibrazione): come si prova e come è fatta.
 - `SPEC.md` — formato dei file e del gioco. `README.md` — comandi.
 
 ## Le mappe in breve
@@ -41,4 +42,4 @@ Si salva su `main` (niente pull request); il gioco online si aggiorna con `git p
 
 - Mai guardare né usare il vecchio repository `tunnel-ritmo`: questo gioco è fatto da capo.
 - Non aggiungere al repository le tracce separate né i WAV originali.
-- App per gli store, campagna e pagamenti: solo dopo il suo via.
+- Il progetto dell'app per iPhone ha avuto il via; invio agli store, account a pagamento, campagna e pagamenti: solo dopo il suo via.

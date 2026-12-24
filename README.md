@@ -56,6 +56,7 @@ La generazione è deterministica: gli stessi file di analisi producono sempre le
 - `tools/` — analisi audio, generazione e controllo delle mappe
 - `tests/` — test della logica di gioco, delle regole delle mappe e pollici simulati
 - `docs/` — regole delle mappe (`MAPPING.md`) e altre note di progetto
+- `app/` — l'app per iPhone: lo stesso gioco con la vibrazione (`app/LEGGIMI.md`)
 - `legacy/` — i quattro brani vecchi con le loro mappe (provvisorio)
 - `dev/` — pagine di prova per lo sviluppo (non usate dal gioco)
 
