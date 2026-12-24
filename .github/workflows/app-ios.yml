@@ -1,11 +1,9 @@
 # Builds the iPhone app on two Macs of GitHub (Xcode 27 and Xcode 26) and plays a song in a simulated iPhone Air. Pictures
 # and logs go to the branches "prova-app-…" (always one single commit). The simulator does not vibrate.
 name: app iPhone
+# Only by hand: GitHub's Macs are often all taken, and every job that finds none ends as failed after 15 minutes.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['app/**', '!app/**/*.md', '.github/workflows/app-ios.yml', 'js/native.js']
 permissions:
   contents: write
 jobs:

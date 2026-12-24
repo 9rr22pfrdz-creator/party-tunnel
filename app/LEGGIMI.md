@@ -54,6 +54,9 @@ Con l'Apple ID gratuito l'app **scade dopo 7 giorni**: ricollega l'iPhone e ripe
 - `ios/PartyTunnel/`: guscio in Swift (UIKit + WKWebView), senza librerie. `GameFiles` serve i file del gioco, `Haptics` suona la vibrazione,
   `GameViewController` tiene insieme tutto. Le regole della vibrazione stanno nel gioco: `js/native.js`, provate da `tests/native.mjs`.
 - A ogni compilazione `ios/copy-game.sh` copia il gioco nell'app: niente da aggiornare a mano. Le canzoni «Vecchie» restano fuori.
-- `.github/workflows/app-ios.yml` compila e prova l'app in un iPhone Air simulato quando cambia `app/` o `js/native.js`, o a mano.
-  Foto e registri finiscono nei rami `prova-app-…`. Il simulatore non vibra.
+- Prova su un Mac con Xcode, dalla cartella del progetto: compilare per il simulatore (`xcodebuild … -configuration Debug
+  -destination "generic/platform=iOS Simulator" -derivedDataPath app/ios/build build`), poi `mkdir -p out` e
+  `APP=com.partytunnel.prova sh app/ios/trial.sh`: apre l'app in un iPhone Air simulato, gioca da solo, lascia foto e registri in `out/`
+  (da cancellare dopo). Il simulatore non vibra. Fatto il 24 dicembre 2026 con Xcode 27.3: compila, 60 fps, nessuna nota persa.
+- `.github/workflows/app-ios.yml` fa lo stesso sui Mac di GitHub, solo a mano: spesso non ne hanno di liberi.
 - `com.partytunnel.prova` è un nome di prova: per lo store ne servirà un altro, da decidere col cliente.
