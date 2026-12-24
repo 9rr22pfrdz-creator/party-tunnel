@@ -124,6 +124,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         web.scrollView.isScrollEnabled = false
         web.scrollView.bounces = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        // iOS blurs what scrolls under the edges of the screen; on a page turned on the glass the blur covers half of it.
+        if #available(iOS 26.0, *) {
+            let v = web.scrollView
+            for edge in [v.topEdgeEffect, v.leftEdgeEffect, v.bottomEdgeEffect, v.rightEdgeEffect] { edge.isHidden = true }
+        }
         #if DEBUG
         web.isInspectable = true
         #endif

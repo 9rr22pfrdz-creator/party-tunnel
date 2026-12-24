@@ -213,9 +213,11 @@
     align-items: center;
   }
   .combo-num { font-size: 16px; transform-origin: 50% 50%; }
-  .hud-combo small { display: none; }
+  /* hidden, but there: turning the phone they fade (js/ui/glide.js) */
+  .hud-combo small { position: absolute; opacity: 0; }
   .energy-bar { width: clamp(56px, 18cqw, 90px); }
-  .energy-ico { display: none; }
+  .energy-ico { position: absolute; }
+  .energy-ico svg { opacity: 0; }
 }
 
 /* ---- tutorial hint (non-blocking) ----------------------------------------------------- */

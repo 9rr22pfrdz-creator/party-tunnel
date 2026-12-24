@@ -33,6 +33,13 @@ sopra la griglia: cubi, zone da colpire e mappe non cambiano. Scartato per ora: 
 si allungano di più). Tolta anche l'icona «gira il telefono»
 dalla schermata iniziale (1.2.7, chiesto dal cliente).
 
+## Da verticale a orizzontale in un movimento solo (versione 1.3.0)
+
+Il cliente trovava il passaggio «molto scattoso e macchinoso» e vuole che valga anche per schermate, tasti e menu futuri. Ora un pezzo
+solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turning the phone»). Provato nel simulatore il 25 dicembre 2026.
+Da sentire: il suo parere sull'iPhone. Restano piccolezze: qualche titolo che va a capo in una sola delle due forme cambia di colpo;
+la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
+
 ## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 
 In verticale i cubi erano «un po' difficili da prendere». Provati cubi più grandi e zona del taglio più larga (prove nella 1.2.5, commit

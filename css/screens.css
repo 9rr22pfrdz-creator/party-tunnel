@@ -762,7 +762,7 @@
 @container ui (max-width: 520px) {
   .settings-panel { padding: 6px 16px 10px; }
   .set-row { flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 0 8px; }
-  .set-row .set-label { flex: none; font-size: 14px; color: var(--txt-2); }
+  .set-row .set-label { flex: none; font-size: 14px; }
   .set-row:not(.set-row--slider) { flex-direction: row; align-items: center; }
   .set-row:not(.set-row--slider) .set-label { flex: 1 1 auto; }
 }

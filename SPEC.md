@@ -199,6 +199,10 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
   `vw / vh` or `@media (orientation)`; borders from `--sa-*`; a pointer position along a control from `alongWidth()` (`js/ui/dom.js`);
   a list that scrolls has `data-scroll` (when the screen lies turned `js/ui/scroll.js` moves it, browsers cannot);
   a screen that places things with JS offers `layout()` and is listed in `ui.fit`; `data-glide` on a piece that must move in another way.
+  Words of a painted box go in an element of their own (else they squash with it). A piece that shows in one shape only is hidden with
+  `opacity` and `position: absolute`, not with `display` (else it cannot fade out). Same colours and same number of lines in both shapes.
+- In iOS the window turns by itself in 0.3 s and nothing can switch that off: the web view turns back together with it
+  (`viewWillTransition`), and the blur iOS puts at the edges of scrolling pages is off (`makeWebView`).
 - To look at it: launch the app with `-turn 3` (Debug), or turn the phone.
 
 ### Core

@@ -7,7 +7,8 @@
 //   text   words: they move and grow, never squash, even inside a box that is changing shape
 //   one    a picture made of parts (svg, logo, digits): moves and grows as a whole
 //   full   what covers the whole screen: it goes on covering it while the screen turns
-// Containers that paint nothing are only looked into. Something that shows in one of the two shapes only fades in.
+// Containers that paint nothing are only looked into. Something that shows in one of the two shapes only fades in; to fade out too
+// it must be hidden with opacity (and position: absolute), not with display.
 // An element can say it with data-glide: "one" = move it as a whole · "skip" = it just follows what holds it ·
 // "fade" = away and back in the new place (strips that belong to an edge of the screen).
 // Words that stand directly in a painted box squash with it: give them an element of their own (span, b…).
@@ -56,8 +57,9 @@ export function createGlide(root) {
         if (kind && (rect.width > 0 && rect.height > 0)) {
           let at = box;
           if (kind === 'text') { range.selectNodeContents(el); at = boxOf(range.getBoundingClientRect()); at.font = parseFloat(cs.fontSize); at.fromLeft = cs.textAlign === 'start' || cs.textAlign === 'left'; }
+          at.op = parseFloat(cs.opacity);
           me = { el, kind, holder, at, frame: box, clip, cs: {
-            transform: cs.transform, origin: cs.transformOrigin, opacity: parseFloat(cs.opacity),
+            transform: cs.transform, origin: cs.transformOrigin,
           } };
           // a veil that blurs what is behind: its borders move, a transform would stretch the blur too
           me.veil = kind === 'full' && !el.childElementCount && cs.position === 'absolute' && /blur/.test(cs.backdropFilter || cs.webkitBackdropFilter);
@@ -140,7 +142,8 @@ export function createGlide(root) {
           : n.comes ? smooth((k - 0.6) / 0.4)
             : n.kind === 'fade' ? (k < 0.5 ? n.old.seen : 1) * smooth(Math.abs(k - 0.5) / 0.4 - 0.25)
               : lerp(n.old.seen, 1, smooth(k / 0.4));
-      st.opacity = (n.cs.opacity * n.seen).toFixed(3);
+      n.op = n.fresh ? n.at.op : lerp(n.old.op, n.at.op, smooth(k / 0.4));
+      st.opacity = (n.op * n.seen).toFixed(3);
       n.wrote = st.opacity;
     }
   }
@@ -179,7 +182,7 @@ export function createGlide(root) {
         for (const n of nodes) {
           if (n.fresh) continue;
           const [ax, bx, ay, by] = n.m, b = n.laid;
-          before.set(n.el, { cx: ax * b.cx + bx, cy: ay * b.cy + by, w: ax * b.w, h: ay * b.h, font: n.at.font * ay, round: lerp(n.old.round, n.at.round, n.k), seen: k > 0 ? n.old.seen : n.fades ? n.seen : 1, cut: k > 0 ? n.cutOld : n.cutNow || null });
+          before.set(n.el, { cx: ax * b.cx + bx, cy: ay * b.cy + by, w: ax * b.w, h: ay * b.h, font: n.at.font * ay, round: lerp(n.old.round, n.at.round, n.k), op: n.fades && k === 0 ? n.op : n.old.op, seen: k > 0 ? n.old.seen : n.fades ? n.seen : 1, cut: k > 0 ? n.cutOld : n.cutNow || null });
         }
         // a screen that opened during the turn is where it is
         const known = new Set(nodes.map((n) => n.el));
@@ -224,7 +227,8 @@ export function createGlide(root) {
         // scrolled out of sight in one of the two shapes: it fades instead of crossing what is there
         n.leaves = !!n.cut && !n.fresh && n.cut.some((v) => v >= 0.999);
         n.comes = !!n.cut && !n.fresh && !n.leaves && n.cutOld.some((v) => v >= 0.999);
-        n.fades = n.fresh || n.leaves || n.comes || n.kind === 'fade' || n.old.seen < 0.999;
+        if (n.old && n.old.op === undefined) n.old.op = n.at.op;
+        n.fades = n.fresh || (n.old && Math.abs(n.old.op - n.at.op) > 0.01) || n.leaves || n.comes || n.kind === 'fade' || n.old.seen < 0.999;
         solve(n, 0, cover);
         const [ax, , ay] = n.s, dx = n.s[0] * n.laid.cx + n.s[1] - n.laid.cx, dy = n.s[2] * n.laid.cy + n.s[3] - n.laid.cy;
         const still = Math.abs(ax - 1) < SAME_SCALE && Math.abs(ay - 1) < SAME_SCALE && Math.abs(dx) < SAME_PX && Math.abs(dy) < SAME_PX;

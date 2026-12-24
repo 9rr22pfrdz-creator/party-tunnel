@@ -58,5 +58,6 @@ Con l'Apple ID gratuito l'app **scade dopo 7 giorni**: ricollega l'iPhone e ripe
   -destination "generic/platform=iOS Simulator" -derivedDataPath app/ios/build build`), poi `mkdir -p out` e
   `APP=com.partytunnel.prova sh app/ios/trial.sh`: apre l'app in un iPhone Air simulato, gioca da solo, lascia foto e registri in `out/`
   (da cancellare dopo). Il simulatore non vibra. Fatto il 24 dicembre 2026 con Xcode 27.3: compila, 60 fps, nessuna nota persa.
+  Per guardare la rotazione: avviare l'app con `-turn 3` (solo Debug), gira il telefono simulato ogni 3 secondi.
 - `.github/workflows/app-ios.yml` fa lo stesso sui Mac di GitHub, solo a mano: spesso non ne hanno di liberi.
 - `com.partytunnel.prova` è un nome di prova: per lo store ne servirà un altro, da decidere col cliente.

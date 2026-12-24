@@ -132,7 +132,7 @@ export function createSegmented(opts) {
 export function createLevel({ number = true } = {}) {
   const fill = h('i');
   const num = number ? h('b', { class: 'lv-n' }) : null;
-  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true, 'data-glide': 'one' }, [h('span', { class: 'lv-bars' }, [fill]), num]);
+  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true }, [h('span', { class: 'lv-bars' }, [fill]), num]);
   let shown = -1;
   return {
     el,
