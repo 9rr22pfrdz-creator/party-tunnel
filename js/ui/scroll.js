@@ -9,7 +9,7 @@ const MIN_SPEED = 0.03;       // px/ms
 /** @param {HTMLElement} root  @param {() => {turned: boolean, cos: number, sin: number}} lie  how the screen lies now */
 export function installTurnedScroll(root, lie) {
   let box = null, id = -1, moved = false, gliding = false, eatClick = false;
-  let start = [0, 0], last = 0, pos = 0;
+  let start = [0, 0], last = 0, pos = 0, lay = 0;
   let trail = [];              // [time, position of the finger], the last tenth of a second
 
   const down = (e, l) => e.clientY * l.cos - e.clientX * l.sin;      // the player's vertical
@@ -23,7 +23,9 @@ export function installTurnedScroll(root, lie) {
 
   root.addEventListener('pointerdown', (e) => {
     const l = lie();
-    if (!l.turned || id !== -1) return;
+    if (id !== -1) return;
+    eatClick = false;                                               // no click came after the last drag
+    if (!l.turned) return;
     eatClick = gliding && box.contains(e.target);                   // the touch that stops the list chooses nothing
     if (eatClick) gliding = false;
     if (e.defaultPrevented || !(e.target instanceof Element)) return;   // sliders keep their finger
@@ -31,11 +33,12 @@ export function installTurnedScroll(root, lie) {
     if (!b || b.scrollHeight <= b.clientHeight + 1) return;
     gliding = false;
     box = b; id = e.pointerId; moved = false; pos = b.scrollTop;
-    last = down(e, l); start = [side(e, l), last]; trail = [[e.timeStamp, last]];
+    lay = l.sin; last = down(e, l); start = [side(e, l), last]; trail = [[e.timeStamp, last]];
   });
   window.addEventListener('pointermove', (e) => {
     if (e.pointerId !== id) return;
     const l = lie(), y = down(e, l);
+    if (l.sin !== lay) { id = -1; return; }                         // the phone is being turned: the list lets go
     if (!moved) {
       const dx = Math.abs(side(e, l) - start[0]), dy = Math.abs(y - start[1]);
       if (Math.max(dx, dy) < SLOP_PX) return;

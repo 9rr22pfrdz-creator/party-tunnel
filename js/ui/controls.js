@@ -1,6 +1,6 @@
 // Party Tunnel UI — touch-friendly form controls (custom, so they behave the same on
 // iOS Safari and desktop: whole-track dragging, big hit areas, keyboard support).
-import { h, svg, onTap, clamp, alongWidth } from './dom.js';
+import { h, svg, onTap, clamp, alongWidth, lie } from './dom.js';
 import { ICONS } from './icons.js';
 import { diffClass } from './diff.js';
 
@@ -51,10 +51,10 @@ export function createSlider(opts) {
     return p === null ? value : min + p * (max - min);
   }
 
-  let dragId = null;
+  let dragId = null, lay = 0;
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button > 0) return;
-    dragId = e.pointerId;
+    dragId = e.pointerId; lay = lie.sin;
     try { el.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     el.classList.add('is-drag');
     setFromUser(fromPointer(e));
@@ -62,6 +62,7 @@ export function createSlider(opts) {
   });
   el.addEventListener('pointermove', (e) => {
     if (e.pointerId !== dragId) return;
+    if (lie.sin !== lay || el.closest('.is-turning')) { end(e); return; }       // the phone is being turned: it lets go
     setFromUser(fromPointer(e));
   });
   const end = (e) => {
