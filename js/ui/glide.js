@@ -210,7 +210,7 @@ export function createGlide(root) {
         if (n.old && (n.kind === 'text' || n.kind === 'one')) {
           n.grow = n.kind === 'text' && n.old.font ? n.old.font / n.at.font : Math.sqrt((n.old.w * n.old.h) / (n.at.w * n.at.h));
         }
-        if (n.old && k > 0) {                          // corrected on the way: drawn where it is now, home at the same time as before
+        if (n.old && k > 0 && n.kind !== 'fade') {                    // corrected on the way: drawn where it is now, home at the same time as before
           const back = (now, end) => (now - k * end) / (1 - k);
           if (n.grow) n.grow = back(n.grow, 1);
           for (const q of ['cx', 'cy', 'w', 'h', 'font', 'round']) n.old[q] = back(n.old[q], n.at[q]);
@@ -240,7 +240,9 @@ export function createGlide(root) {
       for (const n of nodes) {
         const st = n.el.style;
         n.own = { transition: st.transition, opacity: st.opacity };
-        if (!n.follows && !n.veil) { st.willChange = 'transform'; st.transition = 'none'; }
+        if (n.follows || n.veil) continue;
+        st.willChange = 'transform';
+        if (n.kind !== 'full' || n.fades) st.transition = 'none';      // a screen that opens during the turn goes on fading in
       }
       this.step(k, cover);
     },

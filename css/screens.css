@@ -340,6 +340,7 @@
 }
 .song-card.is-sel .cover::after { opacity: 0; }
 .song-meta {
+  container-type: inline-size;                 /* the title takes its size from the card: one line in every shape */
   position: absolute;
   left: 0;
   right: 0;
@@ -362,14 +363,13 @@
 .song-title {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: 14px;
+  font-size: clamp(12px, 9cqi, 14px);
   line-height: 1.12;
   letter-spacing: -0.01em;
   color: #fff;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .song-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 15px; }
 .song-sub {
@@ -400,7 +400,7 @@
 }
 .is-large .song-meta { padding: 0 14px 12px; gap: 5px; }
 .is-large .song-genre { font-size: 13px; }
-.is-large .song-title { font-size: clamp(15px, 1.4cqw + 9px, 21px); }
+.is-large .song-title { font-size: min(9cqi, 21px); }
 .is-large .song-sub { font-size: 13px; }
 
 /* level of the chart, 1–10: ten rising bars + number, in the difficulty accent */
