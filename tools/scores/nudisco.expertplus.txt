@@ -1,0 +1,83 @@
+# Mirrorball Fever, Esperto+. The Esperto chart (its header and that of nudisco.hard.txt are the reading of the song), same
+# thumbs, same swaps, with every sound the bars still had. One thumb is the disco floor: from drop 2 on it plays every 8th,
+# kick and clap down, hat up. The other plays what strikes between: stabs (3 7 10 | 3 6 13), slaps of the bass (5 9 13 15),
+# and in the last drop the guitar on 9 and 11. The two together make real runs of 16ths; step 1 is always empty.
+#   intro       the claps get the kicks, the chords come whole; 5 = the first run, before the filter closes
+#   drop 1      (8) the gallop: the floor adds the hat on 2 and 6. Runs 2-8 in the questions
+#   drop 2      (16) the floor on every 8th. New: the wide arms, where chord and hat fall together (10 of the question, 6 of
+#               the answer) the thumbs turn 90 degrees and open: 16 both, 17 both, 18 only one. 20 = the other diagonal
+#   drop 3      (24) the same rhythm, thumbs swapped, slanted; 26 the arms close instead of opening; 28 (third time of the
+#               same music) = the pinch: down on the top row, up on the bottom one, both thumbs crossing
+#   last bars   the roll grows from drop to drop: 12-15 in 13, 8-15 in 21 and 29, the whole bar 2-15 in 36 and 37
+#   breaks      14, 22 hands that clap; 30-31 the held chord, one pose at a time: down at the hip on the kick, up to the sky
+#               when the chord swells. It teaches the figure of the last drop slowly
+#   verse       32-34 the stabs 3 6 9 14 over the kicks, doubles on 6 and 14, wider at every bar
+#   build       35 = pistons, one thumb up while the other is down, every 8th; on the clap the arms fly open, then the empty beat
+#   last drop   36 falls from the top, then two waves over three rows, one against the other; 37 slanted, a lane at every cut
+# THE SIGNATURE, the Fever point (38-41): the disco pose, up and out to the top corner, down and in to the low middle, two rows
+# and a lane at every 8th, over the floor. 38 left, 40 right, 41 = right, and after a comma it jumps to the left thumb.
+# 39 is the breath between (as in Esperto): both hands clap one after the other and open on 40.
+# The end is that of Esperto.
+# Left out on purpose: step 1 (swell after the kick, nobody plays it); guitar on 9 and 11 in the questions of drops 1-3, where
+# the wide chord on 10 is a double and wants room; the slap on 5 in the answers, for the double on 6; the beat before every drop.
+# The chord on 10 in 38 and 40, which Esperto has: there the mix has the slap on 9 and the guitar on 11 in front, 10 is only
+# the start of a soft chord, and the comma lets the point go on in bursts of 8. In 36 it is played.
+# Warnings kept: accents (every 8th is a kick or a hat, the doubles sit on chords, claps and section starts) · new-figure (7,
+# three cuts of one thumb in 8ths while the filter closes: in place, slow music).
+
+# intro
+ 1 | 4 D01, 12 U01                 | 8 U01
+ 2 | 4 D01, 8 U11, 12 D01          | 0 D01, 3 U11, 6 D02, 10 U01, 14 D01
+ 3 | 0 U01, 4 D01, 8 U11, 12 D01   | 3 U01, 5 D01, 7 U02, 10 D11, 13 U01
+ 4 | 0 U01, 4 D00, 8 U01, 12 D01   | 0 DI01, 3 UO02, 6 DI11, 10 UO02, 14 DI01
+ 5 | 0 U01, 4 D01, 6 U01, 8 D01, 12 U11, 14 D01 | 3 UO01, 5 DI01, 7 UO02, 10 DI01, 13 UO01, 15 DI01
+# the filter closes
+ 6 | 0 U01, 4 D02, 10 U00, 12 D02 | 2 U01, 4 D02, 6 U00, 12 D02, 14 U01
+ 7 | 2 U00, 4 DI01, 10 UO01, 12 I01 | 4 DI01, 6 UO02, 8 DI01, 10 UO01, 12 I01
+# drop 1: left = floor, right = chords
+ 8 | 0 DO01, 2 U01, 4 D01, 6 U01, 8 D00, 12 U01 | 0 DO01, 3 U01, 5 D01, 7 U02, 10 D11, 13 U01
+ 9 | 0 D01, 2 U01, 4 D00, 6 U01, 8 D00, 12 U11  | 0 D01, 3 U01, 6 D02, 10 U00, 13 D01, 15 U02
+10 | 0 D01, 2 UO01, 4 DI01, 6 UO02, 8 DI01, 12 UO01 | 3 DI01, 5 UO01, 7 DI02, 10 UO11, 13 DI01
+11 | 0 D00, 2 U01, 4 D11, 6 U02, 8 D00, 12 U11  | 0 UO01, 3 DI01, 6 UO02, 10 DI00, 13 UO01
+12 | 0 D01, 2 U01, 4 D11, 6 U02, 8 D01, 12 U01  | 0 D01, 3 U01, 5 D01, 7 U02, 10 D11, 13 U01
+13 | 0 D01, 2 U01, 4 D01, 6 U01, 8 D00, 10 U01, 12 D01, 14 UO01 | 0 D01, 3 U01, 6 D02, 10 U00, 13 D01, 15 UO02
+# break: hands that clap
+14 | 4 I01, 6 UO01, 8 DI01, 12 UO02 | 4 I01, 12 UO01, 14 DI01
+15 | 0 DI01, 2 U02, 4 D01, 6 U01, 9 D01, 12 I01 | 2 UO02, 4 DI01, 9 UO02, 12 I01
+# drop 2: right = floor, left = chords
+16 | 0 UO01, 3 DI01, 5 UO01, 7 DI11, 10 O01, 13 DI01, 15 UO02 | 0 DO01, 2 U01, 4 D11, 6 U02, 8 D00, 10 O01, 12 DI11, 14 UO02
+17 | 3 D01, 6 O02, 9 D00, 13 U01, 15 D11 | 0 D01, 2 U01, 4 D11, 6 O02, 8 D01, 10 U01, 12 D01, 14 U02
+18 | 3 U01, 5 D11, 7 U02, 10 O01, 13 D01, 15 U02 | 0 D01, 2 U01, 4 D01, 6 U02, 8 D11, 10 U02, 12 D11, 14 U02
+19 | 3 D01, 6 U02, 10 D11, 13 U01 | 0 D00, 2 U01, 4 D11, 6 U02, 10 D00, 12 U01
+20 | 0 DO01, 3 UI01, 5 DO11, 7 UI02, 10 DO01, 13 UI01 | 0 D01, 2 UO01, 4 DI01, 6 UO02, 8 DI01, 10 UO01, 12 DI11, 14 UO02
+21 | 0 D01, 3 U01, 6 D02, 9 U00, 11 D11, 13 U02, 15 DO01 | 0 D01, 2 U01, 4 D11, 6 U02, 8 D00, 10 U01, 12 D01, 14 UO02
+# second break
+22 | 4 I01, 6 UO01, 8 DI01, 10 UO02, 12 I01 | 4 I01, 8 U01, 12 I01, 14 UO01
+23 | 2 UO02, 4 DI01, 9 UO02, 12 I01 | 0 DI01, 2 UO02, 4 DI01, 6 UO01, 9 D01, 12 I01
+# drop 3: left = floor
+24 | 0 DO01, 2 U01, 4 D11, 6 U02, 8 D00, 10 U01, 12 D11, 14 U02 | 0 UO01, 3 DI01, 5 UO02, 7 DI11, 10 UO02, 13 DI01, 15 UO02
+25 | 0 DI01, 2 UO01, 4 DI11, 6 UO02, 8 DI00, 10 UO01, 12 DI11, 14 UO02 | 3 DI01, 6 UO02, 9 DI10, 13 UO02, 15 DI01
+26 | 0 D01, 2 U01, 4 D01, 6 U02, 8 D01, 10 I01, 12 D01, 14 U02 | 3 UO01, 5 DI11, 7 UO02, 10 I01, 13 UO01, 15 DI11
+27 | 0 D01, 2 U01, 4 D11, 6 U02, 10 D00, 12 U01 | 3 UO01, 6 DI02, 10 UO10, 13 DI01
+28 | 0 D02, 2 U00, 4 D02, 6 U00, 8 D02, 10 U00, 12 D02, 14 U00 | 0 UO01, 3 D02, 5 U00, 7 D02, 10 O01, 13 U00, 15 D02
+29 | 0 D01, 2 U01, 4 D01, 6 O02, 8 D00, 10 U01, 12 D01, 14 U00 | 3 U01, 6 O02, 9 D00, 11 U01, 13 D11, 15 U01
+# held chord: the pose, slowly
+30 | 0 DI10, 2 UO02, 8 DI10, 10 UO02 | 4 DI10, 6 UO02, 12 DI10, 14 UO02
+31 | 0 DI10, 2 UO02, 8 D01, 12 U01  | 4 DI10, 6 UO02, 9 DI01, 15 UO02
+# verse
+32 | 0 D00, 4 U01, 6 D01, 8 U01, 12 D00, 14 U01 | 3 D01, 6 U01, 9 D01, 14 U01
+33 | 0 D00, 4 U02, 6 D00, 8 U02, 12 D00, 14 U02 | 3 DI01, 6 UO11, 9 DI01, 14 UO11
+34 | 0 D00, 4 U02, 6 D10, 8 U02, 12 D10, 14 U02 | 0 D02, 3 U01, 6 D02, 9 U00, 14 D02
+# build
+35 | 0 D00, 2 U01, 4 D00, 6 U01, 8 D01, 10 U02, 12 O01 | 0 U02, 2 D01, 4 U02, 6 D01, 8 U01, 10 D00, 12 O01
+# last drop: right = floor, left = chords; swapped in 40, and again in the middle of 41
+36 | 0 D02, 3 U00, 5 D01, 7 U02, 9 D01, 11 U00, 13 D01, 15 U02 | 0 D02, 2 U02, 4 D01, 6 U00, 8 D01, 10 U02, 12 D01, 14 U00
+37 | 3 DI01, 5 UO11, 7 DI01, 9 UO11, 11 DI01, 13 UO11, 15 DI01 | 0 D01, 2 U01, 4 D00, 6 U01, 8 D00, 10 U01, 12 D00, 14 U01
+38 | 3 UO02, 5 DI10, 7 UO02, 9 DI10, 11 UO02, 13 DI10, 15 UO02 | 0 D01, 2 U01, 4 D01, 6 U01, 8 D01, 12 I01, 14 UO01
+39 | 3 D01, 5 U02, 7 D00, 9 U02, 14 I01 | 0 D01, 2 U01, 4 D01, 6 U02, 8 D00, 13 I01
+40 | 0 DO01, 2 U01, 4 D01, 6 U01, 8 D01, 12 I01, 14 UO01 | 0 DO01, 3 UO02, 5 DI10, 7 UO02, 9 DI10, 11 UO02, 13 DI10, 15 UO02
+41 | 0 D01, 2 U01, 4 D01, 6 U01, 8 D01, 11 UO02, 13 DI10, 15 UO02 | 3 DI10, 5 UO02, 7 DI10, 9 UO02, 12 D01, 14 U01
+# held chord, last claps
+42 | 4 D02, 6 U00, 9 D01, 12 U01, 14 D01 | 0 DO01, 4 U01, 8 D01, 10 U01, 13 D01
+43 | 4 I01, 8 D01, 12 U01  | 2 UO01, 4 I01, 6 UO01, 8 DI01, 10 UO02, 12 DI01, 15 UO02
+44 | 0 D00, 2 U01, 4 D01, 6 U01, 10 D01 | 3 D01, 7 U02, 10 D01

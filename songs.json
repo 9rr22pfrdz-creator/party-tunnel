@@ -142,6 +142,13 @@
           "map": "maps/nudisco.expert.json",
           "noteCount": 350,
           "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/nudisco.expertplus.json",
+          "noteCount": 503,
+          "level": 13
         }
       ]
     },
