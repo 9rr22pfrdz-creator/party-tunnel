@@ -58,6 +58,7 @@ Simulazione su tutte le mappe Esperto+, tagli giusti persi ogni 100 cubi, giocat
 
 Il limite è del motore web di iOS (`PreferPageRenderingUpdatesNear60FPSEnabled`, acceso di serie), non del gioco. Nell'app si toglierebbe solo
 con una funzione privata di Apple, rischiosa per l'App Store, oppure riscrivendo la grafica in nativo. Proposta una prova: «Restiamo a 60».
+Lo stesso giorno, più tardi: vuole l'app nativa, ma a gioco finito e quando lo dirà lui: `IOS-NATIVO.md`. Intanto una prova a 120 a parte, «Party 120».
 
 ## Zona del taglio più larga, via la linea delle doppie (versione 1.2.6)
 

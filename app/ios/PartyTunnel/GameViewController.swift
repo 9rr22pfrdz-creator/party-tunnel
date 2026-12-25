@@ -114,6 +114,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(files, forURLScheme: GameFiles.scheme)
         config.mediaTypesRequiringUserActionForPlayback = []
+        #if HZ120
+        allow120(config.preferences)
+        #endif
         config.allowsInlineMediaPlayback = true
         config.userContentController.add(self, name: "pt")
         let web = WKWebView(frame: .zero, configuration: config)
@@ -129,11 +132,28 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
             let v = web.scrollView
             for edge in [v.topEdgeEffect, v.leftEdgeEffect, v.bottomEdgeEffect, v.rightEdgeEffect] { edge.isHidden = true }
         }
-        #if DEBUG
+        #if DEBUG || HZ120
         web.isInspectable = true
         #endif
         return web
     }
+
+    #if HZ120
+    /// The trial at 120 pictures a second (app/ios/prova-120.sh): an internal switch of Apple's web engine, the same as Safari's
+    /// "Prefer Page Rendering Updates near 60fps". Not a public function: this code must never be in the version for the store.
+    private func allow120(_ preferences: WKPreferences) {
+        let list = NSSelectorFromString("_features"), set = NSSelectorFromString("_setEnabled:forFeature:")
+        let kind: AnyObject = WKPreferences.self
+        guard kind.responds(to: list), preferences.responds(to: set),
+              let features = kind.perform(list)?.takeUnretainedValue() as? [NSObject],
+              let near60 = features.first(where: { $0.value(forKey: "key") as? String == "PreferPageRenderingUpdatesNear60FPSEnabled" }),
+              let method = preferences.method(for: set)
+        else { log.error("120: switch not found, staying at 60"); return }
+        typealias Setter = @convention(c) (NSObject, Selector, Bool, NSObject) -> Void
+        unsafeBitCast(method, to: Setter.self)(preferences, set, false, near60)
+        log.info("120: switch set")
+    }
+    #endif
 
     /// What the game finds before it starts: window.PT_NATIVE and window.PT_VIEW.
     private func hello() -> String {
@@ -152,7 +172,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         scripts.removeAllUserScripts()
         scripts.addUserScript(WKUserScript(source: hello(), injectionTime: .atDocumentStart, forMainFrameOnly: true))
         var address = GameFiles.home
-        #if DEBUG
+        #if DEBUG || HZ120
         // Automatic trials: launch with  -pt "song=synthwave&diff=hard&autostart=1&autoplay=1"
         if let query = UserDefaults.standard.string(forKey: "pt") { address += "?" + query; report() }
         turnByItself()
@@ -165,7 +185,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         switch kind {
         case "taps":
             haptics.play(body["e"] as? [[Double]] ?? [])
-            #if DEBUG
+            #if DEBUG || HZ120
             taps += 1
             #endif
         case "play":
@@ -207,7 +227,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
     }
 
     // ---- automatic trials (never in the store version) --------------------------------------------
-    #if DEBUG
+    #if DEBUG || HZ120
     private var taps = 0
 
     /// Launch with  -turn 3  and the phone is turned every 3 seconds, as if by hand (a simulated phone has no hands).
