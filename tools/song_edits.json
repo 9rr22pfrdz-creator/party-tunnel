@@ -93,6 +93,12 @@
         "to": 24,
         "pulse": 8
       }
+    },
+    "drumandbass": {
+      "file": "neurofunk_drum_and_bass__174_bpm.wav",
+      "sha256": "349bc462f3e60fde019b7ff69368516e0dd20ab54e88ccb978d1630894223423",
+      "bpm": 175,
+      "jump": null
     }
   }
 }
