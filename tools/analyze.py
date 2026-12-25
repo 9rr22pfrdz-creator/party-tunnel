@@ -944,7 +944,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
         "downbeats": [r4(x) for x in downbeats],
         "onsets": onsets,
         "sections": sections,
-        "events": events,
+        "events": [{**e, "t": max(0.0, e["t"])} for e in events],
         "bursts": bursts,
         "envelope": env,
         "previewStart": r4(prev_t),
