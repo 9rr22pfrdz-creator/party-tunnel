@@ -1,13 +1,49 @@
-# draft 2
+# Chrome Riot (cyber metal, 163 BPM), Medio: the Difficile with things taken away, every hit exists there. The song is described at the
+# top of the hard score. One thumb needs a beat between two cuts, so each part keeps the notes that make its rhythm and drops the filling.
+# One thumb keeps the time, the other has the tune; they change place where they do in the hard chart (11-12, 52-56, 76, 80).
+#   0-7     intro   thumb after thumb: the drum hits, from bar 4 the tune, 4 7 10. 7:00 = the stop: both close, one cut up, silence
+#   8-15    A       left = kick and snare, 0 4, right = riff A, 10 14: the high chord up on the top row, the rebound down in the middle.
+#                   From 12 the other way round, and the high chord falls slanted from the top. 15 = kick, snare, and a rest for the fill
+#   16-23   theme   left = strings, 0 6 12 | 2 14: three notes a beat and a half apart, then the low end of the phrase. Three times the
+#                   same cuts. Right = kick on 0, snare on 4. 22-23 = the doubled kicks round the snares; 23:10 cut off, one down, one up
+#   24-31   lead    right = synth, 10 14 | 2 6, high or low as the tune is; left = one kick a bar, always on 8. 31:00 the stop again
+#   32-39   B       the gallop, 8 11 14: left, right, left, over kick and snare of the right thumb; the second bar stops on the 8. Climb
+#                   one (38-39): thumb after thumb every 6 steps, from the bottom to the top, there both, one down, one up
+#   40-47   solo    runs of three, right left right (from 44 also left right left); the long bent note is a slanted cut on the top row,
+#                   and a rest after it
+#   48-51   bass    left = the riff on the off-beat, 6 10 14, low, up and down; right = the snare on 4. 51:12 the big stop, both down
+#   52-59   break   the chords 10 14 0: the one that comes home on 0 goes to the other thumb, which goes on with the next two. From 56
+#                   left = kicks, one a bar, in 58 three, climbing. 59:00 the stop
+#   60-67   C       left = 0 4, right = the bass riff 6 10 14, its high chord pulled outwards on the top row; on the third time (64:10)
+#                   both thumbs pull. Climb two (66-67): left on all five steps, right joins on the first, the third and the last
+#   68-71   stop    the last hit of the band with one thumb; three drum hits, thumb after thumb; the second time the third closes with
+#                   both, then a second of silence instead of the reversed chord
+#   72-79   drop    left = strings, 6 10 14 | 6 14, slanted, right = snares 4 12; swapped at 76. 72:00 opens. 79 = two of the three
+#                   stutters, one cut, then both up
+#   80-84   end     riff A with the cuts of 8-10 and the thumbs of 12-14: left = riff; two beats of silence, both down, low
+# Off the 8ths only 8 steps of 267: the 7 of the intro tune and of the three stops, the 11 of the gallop.
+# Left to the hard chart: the 7 of riff A, the 6 and 10 in the second bar of the theme (with them one thumb would cut on every beat), the
+# 12 of the break chords, the 10 14 of the second bars of the lead, the fills in 8ths (15 45-47 83), most kicks and snares on 12, the
+# doubles inside a riff or a climb (8:04 32:08 60:10 62:10 and the like), the third stutter of 79.
+# Cuts per bar: intro 2.4, A 3.8, theme 3.3, lead 3, B 4.2, solo 3.1, bass 3.5, break 2.8 then 3.3, C 4.2, last drop 4.8 then 3.8, end 4.
+# No thumb cuts the same way twice in a row; sideways or slanted strokes turn a thumb round. A thumb waits about a bar at most (1.5 s,
+# once 1.7), and 2 s only after climb two, where the band stops.
+# Doubles: down where a part begins (8 32 60 70) and on the two big stops (51:12 84:00); outwards 16:00, 64:10; slanted, opening, 72:00 and
+# 80:00; closing 7:00 31:00 59:00 and 71:06; one up, one down 23:10 39:08 66:12; both up 47:08 66:00 67:08 79:04.
+# Warnings kept: view-portrait = with the phone upright 27 arrows are free 0.56-0.58 s before the cut instead of 0.60: two cuts of
+# one thumb a beat apart, one row down; the high chord has to stay on top. Density jump 48:04 = the bass riff after the rest that
+# follows the last hit of the solo. Queue 62:04 = seven hits on the screen for a moment, one place only.
+
+# intro
  0 | 14 D01                  | -
  1 | 14 U01                  | 6 U01
  2 | 14 D01                  | 2 D02
- 3 | 12 U01                  | 2 U00
- 4 | 0 D00, 7 U01            | 4 D02, 10 U01
+ 3 | 12 U00                  | 2 U00
+ 4 | 0 D01, 7 U01            | 4 D02, 10 U01
  5 | 2 D01                   | 10 D01
  6 | 7 UO01                  | 4 U01, 10 DO01
  7 | 0 I01, 7 UO02           | 0 I01
-# A
+# A: left = kick and snare, right = riff; from 12 swapped
  8 | 0 D02, 4 U01            | 0 D02, 10 U02, 14 D01
  9 | 0 D00, 4 U01            | 10 U02, 14 D01
 10 | 0 D00, 4 U01            | 10 U02, 14 D01
@@ -16,7 +52,7 @@
 13 | 10 DO02, 14 UI01        | 0 D00, 4 U01
 14 | 10 DO02, 14 UI01        | 0 D00, 4 U01
 15 | -                       | 0 D00, 4 UI01
-# theme
+# theme: left = strings, right = kick and snare
 16 | 0 O01, 6 DI02, 12 UO11  | 0 O01
 17 | 2 DI11, 14 UO00         | 4 UI01
 18 | 6 DI02, 12 UO11         | 0 D00
@@ -25,7 +61,7 @@
 21 | 2 DI11, 14 UO00         | 4 U01
 22 | 6 D01, 10 U02           | 4 D01, 12 U01
 23 | 10 D02                  | 4 D01, 10 U02
-# lead
+# lead: right = synth, left = one kick a bar
 24 | 8 U00                   | 0 D00, 10 U02, 14 D01
 25 | 8 D10                   | 2 U00, 6 D01
 26 | 8 U00                   | 10 U01, 14 D02
@@ -34,7 +70,7 @@
 29 | 8 D10                   | 2 U00, 6 D01
 30 | 8 UO00                  | 10 UO01
 31 | 0 I01                   | 0 I01, 7 UO02
-# B
+# B: the gallop left right left, over kick and snare; 38 = climb one
 32 | 0 D02, 8 UI00, 14 O02   | 0 D02, 4 UI01, 11 O01
 33 | 8 DI11                  | 0 DI00, 4 UO01
 34 | 8 UO00, 14 I02          | 0 D00, 4 UI01, 11 O01
@@ -43,7 +79,7 @@
 37 | 8 DI11                  | 0 DI00, 4 UO01
 38 | 6 U00                   | 0 D00, 12 U01
 39 | 2 D01, 8 U02            | 8 D02
-# solo
+# solo: runs of three, the long note slanted on top
 40 | 12 D11                  | 0 U01, 10 D01, 14 UI02
 41 | 8 U11                   | 6 D01, 10 UI02
 42 | 12 D10                  | 10 D01, 14 UI02
@@ -52,21 +88,21 @@
 45 | 4 D01, 8 UI02           | 6 U01, 12 D11
 46 | 4 D01                   | 10 UI02
 47 | 8 U02                   | 2 D01, 8 U02
-# bass
+# bass: left = riff, right = snare
 48 | 6 D00, 10 U01, 14 D00   | 4 D11
 49 | 6 U00, 10 D01, 14 U00   | 4 U11
 50 | 6 D00, 10 U01           | 4 D11
 51 | 12 D02                  | 4 U01, 12 D02
-# break
+# break: thumb answers thumb; from 56 left = kicks
 52 | 10 UO01, 14 DI02        | -
 53 | -                       | 0 UO01, 10 DI01, 14 UO02
-54 | 0 UO00, 10 DI01, 14 UO02 | -
-55 | -                       | 0 DI10, 10 UO01, 14 DI02
+54 | 0 UO01, 10 DI01, 14 UO02 | -
+55 | -                       | 0 DI01, 10 UO01, 14 DI02
 56 | 0 D00                   | 10 UO01, 14 DI02
-57 | 0 U01                   | 10 UO01, 14 DI02
-58 | 0 D00, 4 U01, 8 DO00    | 10 UO01
+57 | 0 U00                   | 10 UO01, 14 DI02
+58 | 0 D00, 4 U01, 8 DO02    | 10 UO02
 59 | 0 I01                   | 0 I01, 7 UO02
-# C
+# C: left = kick and snare, right = bass riff; 66 = climb two
 60 | 0 D02, 4 U01            | 0 D02, 6 UI01, 10 O02, 14 DI01
 61 | 0 D00, 4 U01            | 10 O11
 62 | 0 D00, 4 U01            | 6 UI01, 10 O02, 14 DI01
@@ -80,7 +116,7 @@
 69 | 2 U11                   | 6 U11
 70 | 0 D02, 14 UO01          | 0 D02
 71 | 6 I02                   | 2 UO01, 6 I02
-# last drop
+# last drop: left = strings, right = snares; swapped at 76
 72 | 0 DO02, 6 UI02, 10 DO01, 14 UI02 | 0 DO02, 12 U11
 73 | 6 DO01, 14 UI00         | 4 D10, 12 U11
 74 | 6 DO02, 10 UI01, 14 DO02 | 4 D10
@@ -89,7 +125,7 @@
 77 | 4 U11, 12 D10           | 6 DO01, 14 UI00
 78 | 4 U11, 12 D02           | 6 DO01, 10 UI02
 79 | 4 U01                   | 0 D01, 4 U02
-# end
+# end: riff A, left = riff
 80 | 0 DO02, 10 U02, 14 D01  | 0 DO02, 4 U01
 81 | 10 U02, 14 D01          | 0 D00, 4 U01
 82 | 10 U02, 14 D01          | 0 D00, 4 U01

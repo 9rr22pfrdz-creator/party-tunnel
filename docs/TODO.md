@@ -91,7 +91,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | chiptune · Pixel Rush (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
 | afrohouse · Marimba Moon (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
 | happyhardcore · Sugar Rocket (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
-| cybermetal · Chrome Riot (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
+| cybermetal · Chrome Riot (25 dicembre, 1.4.0; Facile e Medio ritoccati nella 1.4.1) | fatta | fatta | fatta | fatta |
 | jerseyclub · Rubber City (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 | drumandbass · Night Circuit (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 
