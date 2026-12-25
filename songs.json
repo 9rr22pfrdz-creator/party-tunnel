@@ -307,6 +307,13 @@
           "map": "maps/dubstep.expert.json",
           "noteCount": 338,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/dubstep.expertplus.json",
+          "noteCount": 549,
+          "level": 13
         }
       ]
     },

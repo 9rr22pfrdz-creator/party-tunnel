@@ -1,0 +1,107 @@
+# Gravity Bloom, Esperto+. The Esperto chart (its header is the reading of the song) with what the song still has.
+# The drums are half time, so the growth is not in them: it is in the arpeggio, in the growls and in doubles.
+#   THE LADDER   the arpeggio F# G A B, a rung every 8th, floor to ceiling, then back to the floor: low, middle, middle
+#                (inner lane), top. Esperto has pieces of it. Here one thumb climbs all of it over the whole drum pattern
+#                (24-27, 36-39; in 27 and 39 the tune is C B A B and the thumb swings top - floor - top). It is born slowly
+#                in the verse (10, 11), and in the builds it goes hand over hand (28, 40), then on one thumb (29, 41)
+#   THE GALLOP   ta-ka-TUM (Esperto's idea) wherever the 16ths are real: 22-23, 34-35 with the plucked tune, 3 4 and 7 8
+#                in the bars where the growl snaps twice (33, 45, 49)
+#   THE ROLL     15 and 30-31, 42-43: every stroke of the drums, thumbs in turns, one climbing while the other comes down
+#   THE LIMP     the triplets, never played before: 7 (synth), 46-47 (growl), 50, on the nearest 16ths (8 9 11 12 13 15)
+# THE SIGNATURE, THE JAWS: when the filter of the growl opens both thumbs open (O+O), when it shuts they shut (I+I).
+# A taste in 18-19, slanted in 32 and 44; bars 48-51 are the passage to film: 48 the mouth goes floor to ceiling, 49 it
+# snaps, 50 the teeth chatter in 16ths, 51 eight doubles in a row: flat, then as a crocodile (one jaw up-out, the other
+# down-out), open on the kick, and shut the other way round. 52 shuts it on the last boom.
+# Thumbs: drums left 16-19, right 20-27, left 28-39, right 40-47, left 48-51, the other one has growl or tune.
+# 33-43 are 21-31 again: same rhythm, thumbs swapped, slanted cuts, sideways stabs (36, 37), the roll slanted.
+# Left out on purpose: step 10 after the snare in the growl bars, only the bass swelling back (wall, then air: the half
+# time stays); weak hats; the beat before 16, 32, 44, 48; 1-7 of 22 and 34; one beat of nothing after 28:0 and 40:0.
+# 8:14 and 9:14 of Esperto are on 15, where the growl really comes in; 52:10 is gone (a piano note nobody hears).
+# Warnings kept: last-drop, density-jump (as in Esperto: the fast drums are in 24-27 and 36-39, 22 is the breath before) ·
+# riff (every bar follows its own growl; what is the same comes back 12 bars later) · off-sound (looked at one by one:
+# growl openings 35-50 ms from the 16th, triplets, the soft F# on 10) · new-figure (4: the three scoops of the first growl)
+# · view-portrait (4: one step down in the roll, and the last bite).
+
+# intro: the arpeggio thrown from thumb to thumb
+ 1 | 8 D02                                                            | 4 D01, 12 U01
+ 2 | 0 U01, 4 D02, 8 U01, 12 D02                                      | 2 D01, 6 U01
+ 3 | 0 U01, 4 D00, 8 U02                                              | 2 D01, 4 U01, 6 D01, 8 U02
+ 4 | 0 D00, 8 U02, 14 D01                                             | 0 D00, 2 UO01, 4 DI01, 12 UO02, 15 D01
+ 5 | 0 U02, 4 DI01, 8 UO01, 10 DI02, 15 UO01                          | 2 UO01, 4 DI01, 12 UO02, 14 D11
+ 6 | 2 DI01, 6 UO02, 10 DI01, 12 UO02                                 | 0 UO02, 4 DI01, 8 UO02, 12 D01, 14 U01
+ 7 | 0 D00, 4 U01, 8 D00, 11 U01                                      | 2 D01, 4 U11, 6 D01, 9 U01, 12 D01, 14 U02
+
+# verse. Left = kick and clap, right = growl and lead; 10-11 the first ladders
+ 8 | 0 D00, 8 U01                                                     | 0 D00, 2 UO01, 6 DI01, 8 UO02, 15 DI02
+ 9 | 0 D00, 8 U01                                                     | 2 O01, 4 I01, 6 O01, 8 UI02, 15 DO02
+10 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D11, 14 U02                      | 2 UI01, 6 DO01, 8 UI02
+11 | 8 D00, 10 U01, 12 D01, 14 U02                                    | 0 D00, 2 U01, 4 D11, 6 U02, 12 D11, 14 U02
+12 | 0 D00, 8 UO02                                                    | 0 D00, 2 UO01, 4 DI01, 8 UO02
+13 | 0 D00, 2 UO01, 4 DI01, 8 UO02                                    | 0 D00, 8 UO02
+
+# build
+14 | 0 D01, 4 U11, 8 D01                                              | 2 D01, 6 U11, 8 D01, 10 U01, 12 D11, 14 U02
+15 | 0 U01, 2 D01, 4 U01, 6 D01, 8 U02, 10 D02, 12 U02                | 1 D00, 3 U01, 5 D01, 7 U01, 9 D01, 12 U02
+
+# drop 1, A. Left = drums, right = growl
+16 | 0 D02, 4 U01, 8 D01, 12 U01                                      | 0 D02, 2 UO02, 4 DI11, 6 UO02, 8 D11, 12 UO02
+17 | 0 D00, 4 U01, 8 D00, 12 U01                                      | 0 D01, 2 UO01, 4 DI11, 8 UO02, 12 DI11, 14 UO02
+18 | 0 D00, 4 U01, 8 D01, 10 UO01, 12 DI01, 14 UO01                   | 0 D11, 2 UO01, 4 DI01, 6 UO02, 8 D11, 10 UO01, 12 DI01, 14 UO01
+19 | 0 DI01, 2 O01, 4 I01, 6 O02, 8 DI02, 12 U02                      | 0 DI01, 2 O01, 4 I01, 6 O02, 8 UI02, 12 D01, 14 U02
+
+# thumbs swap: right = drums
+20 | 0 D01, 2 U02, 4 D11, 6 U02, 8 D11, 12 U01                        | 0 D00, 4 U01, 8 D00, 12 U01
+21 | 0 DI01, 4 UO01, 8 DI01, 12 UO02                                  | 0 D00, 4 U01, 8 D00, 12 U01
+
+# plucked tune
+22 | 0 DO01, 8 U01, 10 D10, 12 U01, 14 D11                            | 0 DO01, 8 U02, 11 D00, 13 U01, 15 D01
+23 | 0 U02, 3 D01, 6 U01, 8 D10, 10 U01, 12 D01, 15 U02               | 2 U01, 4 D11, 7 U01, 10 D00, 14 U01
+
+# drop 1, B: the ladder
+24 | 3 D02, 6 UO01, 8 I01, 10 DO10, 12 U01, 14 D11                    | 0 D02, 3 U01, 6 D00, 8 U01, 12 D00, 14 U01
+25 | 0 U02, 2 D00, 4 U01, 6 D11, 8 U02, 10 D00, 12 U01, 14 D11        | 0 D10, 3 U01, 6 D00, 8 U01, 12 D00, 14 U01
+26 | 0 U02, 2 D00, 4 UI01, 6 DO11, 8 U02, 10 D00, 12 UI01, 14 DO11    | 0 D10, 3 UO01, 6 D00, 8 UO01, 12 D00, 14 UO01
+27 | 0 U02, 2 D11, 4 U00, 6 D01, 8 U02, 10 D11, 12 U00, 14 D01        | 0 D10, 3 U01, 6 D00, 8 U01, 10 D10, 12 U01, 14 D11
+
+# build
+28 | 0 U02, 4 D11, 8 U02, 12 D11                                      | 0 U02, 6 D01, 10 U00, 14 D01
+29 | 0 U02, 4 D01, 8 U01                                              | 0 U02, 2 D00, 4 U01, 6 D11, 8 U02, 10 D00, 12 U01, 14 D11
+30 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D01, 10 U02, 12 D02, 14 U02        | 1 U02, 3 D02, 5 U02, 7 D02, 9 U01, 11 D01, 13 U01, 15 D01
+31 | 0 D02, 2 U02, 4 D02, 8 U02                                       | 1 U01, 3 D00, 8 U02
+
+# drop 2, A. Left = drums
+32 | 0 D02, 2 UO00, 4 DI01, 6 UO02, 8 D00, 12 U01                     | 0 D02, 2 UO00, 4 DI01, 6 UO02, 8 D11, 12 UO02
+33 | 0 D00, 3 U01, 7 D00, 12 U01                                      | 0 D01, 2 UO01, 4 DI11, 8 O01, 12 I01
+
+# plucked tune
+34 | 0 DO01, 8 U02, 11 DI00, 13 UO01, 15 DI01                         | 0 DO01, 8 U01, 10 D10, 12 UO01, 14 DI11
+35 | 2 UO01, 4 DI11, 7 UO02, 10 D00, 14 U01                           | 0 UO02, 3 DI01, 6 UO01, 8 DI11, 10 UO02, 12 DI11, 15 UO02
+
+# drop 2, B: the ladder, other thumb
+36 | 0 D02, 3 U01, 6 D00, 8 U01, 12 D00, 14 U01                       | 3 I01, 6 O01, 8 I02, 10 DO00, 12 U01, 14 D11
+37 | 0 D10, 3 O01, 6 DI01, 8 UO01, 12 D00, 14 U01                     | 0 U02, 2 D00, 4 U11, 6 D01, 8 U02, 10 D00, 12 U11, 14 D01
+38 | 0 D10, 3 UO01, 6 DI00, 8 UO01, 12 D00, 14 U01                    | 0 UO02, 2 DI00, 4 UO01, 6 DI01, 8 UO02, 10 DI00, 12 UO01, 14 DI01
+39 | 0 D10, 3 U01, 6 D01, 8 U02, 10 D02, 12 U02, 14 D11               | 0 U02, 2 D11, 4 U00, 6 D01, 8 U02, 10 D11, 12 U00, 14 D01
+
+# build. Right = drums
+40 | 0 U02, 6 DI01, 10 UO00, 14 DI01                                  | 0 U02, 4 DI11, 8 UO02, 12 DI11
+41 | 0 UO02, 2 D00, 4 U11, 6 D01, 8 U02, 10 D00, 12 U11, 14 D01       | 0 UO02, 4 D00, 8 U01
+42 | 1 UO02, 3 DI02, 5 UO02, 7 DI02, 9 UO01, 11 DI01, 13 UO01, 15 DI01 | 0 DI00, 2 UO01, 4 DI01, 6 UO01, 8 DI01, 10 UO02, 12 DI02, 14 UO02
+43 | 1 UO01, 3 DI00, 8 U02                                            | 0 DI02, 2 UO02, 4 DI02, 8 U02
+
+# drop 3, A. Right = drums; 46-47 the limp
+44 | 0 D02, 2 UO02, 4 DI00, 6 UO01, 8 D11, 12 UO02                    | 0 D02, 2 UO02, 4 DI00, 6 UO01, 8 D10, 12 U01
+45 | 0 DI01, 2 UO01, 4 DI01, 7 UO01, 12 DI01                          | 0 D00, 3 U01, 8 D00, 12 U01
+46 | 0 UO02, 4 DI01, 9 UO01, 12 DI01, 15 UO01                         | 0 D00, 3 U01, 6 D00, 8 U01, 11 D01, 13 U01
+47 | 1 DI01, 4 UO01, 7 DI01, 12 UO02                                  | 0 D00, 3 U01, 5 D01, 8 U01
+
+# the jaws. Left = drums
+48 | 0 DI02, 2 O00, 4 I01, 6 O02, 8 DI00, 12 UO02                     | 0 DI02, 2 O00, 4 I01, 6 O02, 8 DI00, 12 UO02
+49 | 0 D00, 3 UO01, 7 D00, 12 U02                                     | 0 DI01, 2 UO01, 4 DI01, 8 O01, 12 UI01
+50 | 0 D00, 2 UO01, 4 DI01, 6 UO02, 8 DI11, 12 UO02                   | 0 O01, 3 DI01, 5 UO01, 7 DI01, 9 UO02, 11 DI11, 13 UO02
+51 | 0 DI02, 2 O00, 4 I01, 6 UO02, 8 DI02, 10 O01, 12 UI01, 14 DO01   | 0 DI02, 2 O00, 4 I01, 6 DO10, 8 UI00, 10 O01, 12 DI02, 14 UO02
+
+# outro
+52 | 0 I01, 4 O01, 12 DI01                                            | 0 I02, 4 O01, 8 DI02, 14 UO01
+53 | 0 UO01, 4 DI01, 8 UO02                                           | 4 DI01, 8 UO02, 10 DI02, 12 U02
+54 | 0 DO02                                                           | 0 DO02
