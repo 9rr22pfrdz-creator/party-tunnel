@@ -252,6 +252,13 @@
           "map": "maps/phonk2.expert.json",
           "noteCount": 362,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/phonk2.expertplus.json",
+          "noteCount": 518,
+          "level": 13
         }
       ]
     },

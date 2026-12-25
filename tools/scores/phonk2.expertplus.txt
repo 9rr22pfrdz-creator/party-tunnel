@@ -1,0 +1,83 @@
+# Ghost Drift, Esperto+. The Esperto chart (reading of the song: top of phonk2.hard.txt), all its hits, and what the song still has.
+# One thumb now has the complete hook, 0 3 6 8 10 12 14 (Esperto leaves out 8, 14 and mostly 12), the other the drums; the tumble
+# that closes the answer (14 15) runs into the next kick: drum thumb, hook thumb, drum thumb. Where hook and drums strike
+# together there is a double: the drops grow by doubles in 8ths, not by new rhythms.
+#   2-7     the pad, then the snares: ta-ka-BOOM on 2 3 4 (bar 4), + 8 9 10 (5), + 14 15 into the one (6). 7 = one big clap a
+#           beat (the claps are triplets: only the beat is on the grid). Both thumbs closing up = "a drop comes" (7 15 30 42)
+#   8-11    drop 1, left = drums, right = hook. 12-13 the hook alone. 14-15 the ROLL: 21 real 16ths, the thumbs in turn
+#   16-22   drop 2, right = drums, left = hook: flat on the note that repeats (3), a 90 degree turn up to the high F# (6);
+#           18 one thumb climbs while the other comes down; from 20 the snare (4 12) is cut in the top row
+#   23 35   both hands clap in 8ths, in and out, low and high; the second time crossed, one low while the other is high
+#   24-27   left = drums with the ghost notes 2 3 4, right = hook; 27 39 end the part with the drum thumb on every 8th
+#   28-30 40-42 slow chords, one note each: here one breathes
+#   31 43   ta-ka-BOOM on every beat, right-left-right, left-right-left, each one climbs or falls over three rows
+#   32-39   20-27 once more, thumbs swapped, other gestures. The hook tries the tricks of the last drop over plain drums:
+#           36 from the floor to the top row and back in 8ths, 38 the brake (see 46)
+# THE SIGNATURE, the fishtail (44-47, the passage to film): the two cubes of every double stay two lanes apart and swing
+#   together left, right, left, right, like the tail of a drifting car, while the arrows go up and down. 44 it slides down the
+#   stairs. 45 the car tilts: one thumb lower and down, the other high and up, swapped at every 8th; the tumble falls high,
+#   middle, low into the one. 46 the brake: while one thumb goes straight the other slashes out to the edge, a turn of 90
+#   degrees, and they swap: the hardest bar. 47 it climbs, one last slash, both up. The PLACES of the two cubes move to one
+#   side together, their arrows never do. End as on Esperto: a beat of nothing, then both down and low.
+# Left out on purpose: 1 5 9 13 of the drops (the music swelling back after the kick, no strokes); 14 of 15 30 42 (the beat
+#   before a drop stays empty) and of 29 41; the soft 14 15 of the last bar.
+# Warning kept: last-drop (the checker takes 57.1 s for the last drop: it skips one that starts under 14 s before the end; the
+#   densest 8 s are in the real one, from bar 43).
+
+# intro
+ 2 | 0 D01, 10 U02                  | 6 D01
+ 3 | 3 D00, 8 U02, 12 D01           | 0 U01, 6 D00, 8 UI02, 12 O01
+ 4 | 0 U00, 2 D01, 4 U02, 10 D01, 14 U01 | 0 DI02, 3 U01, 6 DI01, 12 UO02
+ 5 | 2 D01, 4 U02, 8 D01, 10 U02, 12 D01, 14 U01 | 0 D01, 3 U01, 6 D00, 9 U01, 12 D01
+ 6 | 0 D01, 3 U01, 6 D00, 9 U01, 12 D01, 15 U01 | 0 U01, 2 D01, 4 U02, 8 D01, 10 U02, 12 D01, 14 U01
+ 7 | 4 DI02, 8 O01, 12 UI02         | 0 D00, 4 UI01, 8 O01, 12 UI02
+# drop 1: left = drums, right = hook
+ 8 | 0 DO02, 4 UI01, 8 D00, 12 U01  | 0 DO02, 3 I01, 6 UO02, 8 D01, 10 U01, 12 D01, 14 U01
+ 9 | 0 D00, 4 UO01, 8 DI00, 12 O01, 14 UI01 | 0 D00, 3 U01, 6 D00, 8 U02, 10 D01, 12 U01, 15 DI01
+10 | 0 D00, 4 U01, 8 D00, 12 U01    | 3 O01, 6 UI02, 8 DO01, 10 UI01, 12 DO01, 14 UI01
+11 | 0 D00, 4 UO01, 8 DI00, 12 O01, 14 UI01 | 0 D00, 3 U01, 6 D00, 8 U02, 10 DI11, 12 U01, 15 DI01
+# the hook alone
+12 | 0 D00, 6 U02, 10 DI01, 14 O01  | 3 O11, 6 UI02, 8 DO01, 12 UI01
+13 | 0 DI01, 3 O01, 6 UI02, 8 DO01, 12 U11 | 0 D01, 6 U02, 10 D01, 14 U01
+# the roll
+14 | 0 D00, 2 U01, 4 D00, 6 U01, 8 D01, 10 U02, 12 D01, 14 U02 | 1 D00, 3 U01, 5 D00, 7 U01, 9 D01, 11 U02, 13 D01, 15 U02
+15 | 0 D01, 2 U01, 4 D00, 8 U02, 10 DO01, 12 UI00 | 1 D01, 3 U01, 6 DI02, 10 O01, 12 UI00
+# drop 2: right = drums, left = hook
+16 | 0 DO02, 3 I01, 6 U02, 8 D11, 10 U01, 12 D11, 14 U02 | 0 DO02, 4 U01, 8 D00, 10 U02, 12 D00, 14 U01
+17 | 0 D00, 3 U01, 6 D11, 8 U02, 10 I01, 12 UO11, 15 D11 | 0 D00, 4 UO01, 8 DI00, 12 O01, 14 UI01
+18 | 3 O01, 6 U02, 8 D02, 10 U01, 12 D01, 14 U00 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U02
+19 | 0 D01, 3 U01, 6 D11, 8 U02, 10 I01, 12 UO11, 15 DI11 | 0 D00, 4 U01, 6 D00, 8 U01, 12 D00, 14 UI01
+20 | 3 O01, 6 U02, 8 D11, 10 U01, 12 DO11, 14 UI01 | 0 D00, 4 U02, 8 D00, 10 U01, 12 D02, 14 U01
+21 | 0 DO01, 3 UI11, 6 DO01, 8 UI02, 10 DO11, 12 UI01, 15 DO11 | 0 D00, 4 U02, 6 D01, 8 U01, 12 D02, 14 U01
+22 | 3 I01, 6 U02, 8 D11, 10 UO01, 12 DI02 | 0 D00, 4 U02, 8 D00, 10 UO01, 12 DI02
+# the clap bar
+23 | 0 O01, 2 I00, 4 O01, 6 I02, 8 O01, 10 I00, 12 O01 | 0 O01, 2 I00, 4 O01, 6 I02, 8 O01, 10 I00, 12 O01
+# left = drums, right = hook
+24 | 0 DI02, 2 O01, 4 UI02, 8 D00, 12 U01 | 0 DI02, 3 O01, 6 U02, 8 D11, 10 UI01, 12 DO11, 14 UI01
+25 | 0 D00, 2 U01, 4 D02, 8 U00, 12 D02, 14 U01 | 0 DO01, 3 UI01, 6 DO11, 8 UI02, 10 DO11, 12 UI01, 15 DO11
+26 | 0 DO01, 2 I01, 4 UO02, 8 D00, 10 U01, 12 D00, 14 U01 | 3 I01, 6 U02, 8 D11, 10 UO01, 12 D11, 14 UO01
+27 | 0 D00, 2 U01, 4 D02, 6 U01, 8 D00, 10 U01, 12 D02, 14 U01 | 0 DI01, 3 O01, 6 U02, 8 DO01, 10 UI01, 12 D02
+# slow chords
+28 | 0 D01, 3 UO02, 8 DI01, 12 UO02 | 0 U01, 6 DI01, 10 UO02
+29 | 0 DI01, 3 O01, 8 UI02, 12 DO11 | 0 DI01, 6 O11, 10 UI02, 12 DO01
+30 | 0 UI01, 3 DO11, 6 U01, 10 D01, 12 UI02 | 0 UI01, 6 DO11, 12 UI02
+# the kick is back
+31 | 0 D02, 3 U01, 6 D02, 8 U00, 11 D01, 14 U01 | 0 D02, 2 U00, 4 D02, 7 U01, 10 D00, 12 U02, 14 DI01
+32 | 0 D00, 4 U02, 8 D00, 10 U01, 12 D02, 14 U01 | 3 O01, 6 U02, 8 D01, 10 U11, 12 DO02, 14 UI01
+33 | 0 D00, 4 UO02, 6 DI01, 8 UO01, 12 D02, 14 U01 | 0 D00, 3 U01, 6 D01, 8 U02, 10 I01, 12 UO11, 15 D11
+34 | 0 D00, 4 U02, 8 D00, 10 UI01, 12 DO02 | 3 O11, 6 U02, 8 D01, 10 UI01, 12 DO02
+35 | 0 I00, 2 O01, 4 I02, 6 O01, 8 I00, 10 O01, 12 I02 | 0 I02, 2 O01, 4 I00, 6 O01, 8 I02, 10 O01, 12 I02
+36 | 0 DO02, 3 I11, 6 U02, 8 D00, 10 U02, 12 D00, 14 U02 | 0 DO02, 2 I01, 4 UO02, 8 D00, 12 U01
+37 | 0 DI01, 3 UO11, 6 DI01, 8 U02, 10 I01, 12 UO11, 15 D11 | 0 D00, 2 U01, 4 D02, 8 U00, 12 D02, 14 U01
+38 | 3 O01, 6 U02, 8 D11, 10 O01, 12 D11, 14 U02 | 0 DI01, 2 O01, 4 UI02, 8 D00, 10 U01, 12 O01, 14 U01
+39 | 0 DO01, 3 I01, 6 U02, 8 DI01, 10 UO01, 12 D02 | 0 D00, 2 U01, 4 D02, 6 U01, 8 D00, 10 U02, 12 D00, 14 U01
+40 | 0 U01, 6 DO11, 10 UI02          | 0 D01, 3 UI02, 8 DO01, 12 UI02
+41 | 0 DO01, 6 I11, 10 UO02, 12 DI01 | 0 DO01, 3 I01, 8 UO02, 12 DI01
+42 | 0 U01, 6 DO11, 12 UI02          | 0 UO01, 3 DI11, 6 U01, 10 D01, 12 UI02
+43 | 0 D02, 2 UO02, 4 DI00, 7 UO11, 10 DI02, 12 O00, 14 UI01 | 0 D02, 3 UI01, 6 D00, 8 UI02, 11 DO11, 14 U01
+# the last drop: the fishtail
+44 | 0 DO02, 3 I01, 6 U02, 8 D11, 10 U01, 12 D10, 14 U01 | 0 DO02, 4 I01, 6 U11, 8 D01, 10 U10, 12 D00, 14 U11
+45 | 0 D01, 3 U01, 6 D11, 8 U02, 10 D11, 12 U02, 15 D11 | 0 DI00, 4 O01, 6 UI02, 8 D11, 10 U02, 12 D11, 14 U02
+46 | 3 O01, 6 U02, 8 D11, 10 O01, 12 D11, 14 U02 | 0 D00, 4 U01, 6 D11, 8 O01, 10 U11, 12 O01, 14 U11
+47 | 0 DO01, 3 U01, 6 D00, 8 U11, 10 O01, 12 U02 | 0 DO01, 4 U01, 6 D10, 8 U01, 10 D11, 12 U02
+48 | 0 D00                           | 0 D00
