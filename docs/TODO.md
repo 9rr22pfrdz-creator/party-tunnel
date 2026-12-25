@@ -40,6 +40,12 @@ solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turni
 Provata dal cliente sull'iPhone: «mi sembra che funzioni tutto», tranne da un orizzontale all'altro, dove la cornice nera di iOS girava da un
 lato e il gioco dall'altro: ora girano insieme (1.3.1). Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
 
+## Titoli che sparivano cambiando difficoltà, solo nell'app (corretto nella 1.5.2)
+Segnalato il 25 dicembre 2026. Le barrette del livello si animavano con `transform`: a ogni cambio la pagina passava da 243 a 414 livelli
+grafici (misurati nel simulatore), titoli e sfondi delle schede compresi, e sul telefono il titolo mancava finché il suo non era pronto. Ora si
+animano con `width`: 249 al massimo. Il lampo in sé nel simulatore non si vede: la conferma la dà il cliente sul telefono.
+Regola: nelle schede della lista niente `transform` o `opacity` che si muovono in tutte insieme.
+
 ## Tagli giusti che il gioco non contava (corretto nella 1.5.1)
 
 Il cliente, 25 dicembre 2026: «sono convinto di prendere una nota ma il gioco non la registra». Trovate due cause e corrette:

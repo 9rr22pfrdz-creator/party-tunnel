@@ -417,12 +417,14 @@
   -webkit-mask: var(--lv-mask) 0 0 / 100% 100% no-repeat;
   mask: var(--lv-mask) 0 0 / 100% 100% no-repeat;
 }
+/* Grows by its width, never by a transform: a transform in movement gets a graphic layer of its own, and with it the texts and
+   covers of every card, all at once at each change of difficulty. On the iPhone the titles vanished until theirs were ready. */
 .lv-bars i {
   position: absolute;
-  inset: 0;
-  transform-origin: 0 50%;
+  inset: 0 auto 0 0;
+  width: 0;
   background: var(--dc);
-  transition: transform 0.28s var(--ease-out), background-color 0.2s;
+  transition: width 0.28s var(--ease-out), background-color 0.2s;
 }
 .lv-n {
   flex: none;

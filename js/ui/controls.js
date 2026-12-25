@@ -140,7 +140,7 @@ export function createLevel({ number = true } = {}) {
       if (level === shown) return;
       shown = level;
       el.hidden = !(level > 0);
-      fill.style.transform = `scaleX(${level / 10})`;
+      fill.style.width = `${Math.min(100, level * 10)}%`;
       if (num) num.textContent = level > 0 ? String(level) : '';
     },
   };
