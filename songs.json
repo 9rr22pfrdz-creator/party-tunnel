@@ -582,6 +582,13 @@
           "map": "maps/jerseyclub.expert.json",
           "noteCount": 481,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/jerseyclub.expertplus.json",
+          "noteCount": 681,
+          "level": 13
         }
       ]
     },

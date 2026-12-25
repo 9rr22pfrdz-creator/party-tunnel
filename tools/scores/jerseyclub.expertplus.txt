@@ -1,0 +1,122 @@
+# Rubber City, Esperto+. Every hit of Esperto (its header, and the one of Difficile, are the reading of the song) + the sounds it leaves out.
+# ONE THUMB DANCES ALL FIVE KICKS from bar 3 on, J 0 4 8 11 14, E 0 4 7 10 12, with no cut of its own in between (56-59 add one, on 6).
+# The other thumb has all the rest: hook, voice in 8ths, squeak. They swap at phrase lines.
+# THE STAR: five cuts, four turns of 135 degrees and one straight back, close on themselves: the five kicks are a star drawn without lifting
+# the thumb. In Esperto it is there, small; here it grows wide, a new one every phrase, and at the end both thumbs draw it.
+#   3-5    the whole pattern at once | 6 the snare roll: a chord, then faster and faster into 16ths | 7 the stutter, then ta, ta, ta together
+#   8-11   the squeak on 2 6 10, the voice on 12; in 11 that thumb goes alone in 8ths, up and across, over the kicks
+#   12-19  hook, voice and hats against the star; 18 to and fro over the two lanes | 20-22 the kicks draw a BOX, turns of 90 degrees, one way,
+#          the other, the first again; 20-21 the snare on 3 ripples into the kick on 4 | 23 the doors, faster
+#   24-27  the voice chopped in 8ths under one thumb | 28-29 thin kicks, claps, hook | 30 the snare roll, 15 cuts | 31 the voice, the big kick
+#   32-39  hook and voice, doubles on 0 8 14; 36-38 the hook turns a corner, 90 degrees, from 0 to 3
+#   40-43  break: the chords in doubles, the small tune, 3.8 swings a second
+#   44-63  the same bars, thumbs swapped, other gestures: 45 the voice is one long slash across the half, 46 the other slash; 52-54 + the 10
+# TO FILM, 56-59 and 64-65, the double star: hook and kick cut the same star, 3 into 4 and 11 into 12 like a ripple from thumb to thumb,
+#   together on 0 6 8 14. The cut on 6 makes it six, so it comes back upside down. 56-57 mirrored; 58 the left star stands high, the right one
+#   is its reflection in the water, 59 they change places. 64-65 on the kicks of E: 7 the kick, 8 the stab, the rest together.
+#   66 both draw the box, one behind the other, and close it on 12; 67 as in Esperto.
+# Breathers of a beat or more: 7:12, 15:12, 23:10, 27:12, 31:10, 35:12, 43:08, 47:12, 51:10, 55:12 (before the top), 63:08, 66:12.
+# Left out on purpose: the soft 10 in 32-34, 36-38, 56, 58; the 3 in 12-19 (hidden); the kick on 14 in 11, 35, 55 (room for the next phrase);
+#   the screams on 31:12 and 51:12; 67:04. No long runs in the drops: the only 16ths there are 3-4, 6-7-8 and 10-11-12.
+# One thumb in 8ths never goes down one row on the same lane (hidden with the phone upright): it changes lane or stays.
+# Warning kept: hidden-table, 5 steps, true only with the older camera (clear view today 0.38 s or more).
+
+# --- the kicks J, a star | the box, one way and the other
+jer5   = 0 D01, 4 U02, 8 DI01, 11 O00, 14 UI01
+starc  = 0 U01, 4 DI11, 8 O00, 11 UI01, 14 D00
+starc2 = 0 U01, 4 DI10, 8 O11, 11 UI01, 14 D00
+jerd   = 0 DO00, 4 U11, 8 D01, 11 UO02, 14 I02
+jerd2  = 0 DO00, 4 U11, 8 D11, 11 UO01, 14 I02
+box5   = 0 U01, 4 I02, 8 D11, 11 O00, 14 DI01
+box5r  = 0 U11, 4 O02, 8 D01, 11 I00, 14 DO11
+wides  = 0 D01, 4 UI11, 8 O00, 11 DI01, 14 U01
+wides2 = 0 D01, 4 UI10, 8 O02, 11 DI01, 14 U01
+starw  = 0 D01, 4 UO02, 8 I01, 11 DO10, 14 U01
+starw2 = 0 D11, 4 UO00, 8 I02, 11 DO10, 14 U01
+jero   = 0 DI01, 4 U11, 8 D00, 11 UI01, 14 O01
+jero2  = 0 DI01, 4 U11, 8 D02, 11 UI00, 14 O01
+# --- the kicks E, a star | without the first; claps on 4 and 12
+estar  = 0 D01, 4 UI02, 7 O01, 10 DI00, 12 U01
+estar2 = 0 D01, 4 UO02, 7 I01, 10 DO10, 12 U01
+estaw  = 0 D00, 4 UO02, 7 I01, 10 DO11, 12 U02
+estaw2 = 0 D01, 4 UO01, 7 I00, 10 DO11, 12 U02
+clapo  = 4 U02, 7 D01, 10 UI01, 12 O02
+clapi  = 0 D01, 4 I01, 7 UO02, 10 D01, 12 U02
+# intro
+ 1 | 4 D01, 12 U01                            | 8 D01
+ 2 | 4 D01, 8 U02, 12 D01                     | 0 U01, 7 D00, 10 U01
+ 3 | 0 U01, 4 D00, 7 U01, 10 DI00, 12 UO01    | 0 D01, 6 U02, 8 DI11, 12 U02
+ 4 | 0 DI01, 4 U02, 7 D01, 10 U02, 12 DI11    | 3 D01, 6 U02, 8 DI11, 14 U02
+ 5 | 0 UO02, 3 D01, 6 UO02, 12 D00, 14 U01    | 0 D02, 4 U02, 7 D01, 10 UI02, 12 D11
+ 6 | 0 DI01, 4 U00, 8 D01, 10 U01, 12 D02, 14 U02 | 0 UI01, 6 D00, 9 U01, 11 D01, 13 U02, 15 D02
+ 7 | 0 D02, 2 U02, 4 D02, 6 U02, 8 DI11, 10 O01, 12 UI02 | 1 U02, 5 D02, 8 U02, 10 D02, 12 U02
+# drop 1
+ 8 | jer5                                     | 0 D01, 2 UO02, 6 DI11, 10 UO02, 12 D02
+ 9 | jer5                                     | 2 UO02, 6 DI11, 10 U01, 12 D11, 14 U01
+10 | 0 D01, 4 U11, 8 DI00, 11 O01, 14 UI02    | 0 D01, 2 U02, 6 D00, 10 U01, 12 D11, 14 U01
+11 | 0 D11, 4 U02, 8 D01, 11 U01              | 0 D01, 2 UO02, 4 D02, 6 UI11, 8 DO00, 10 U01, 12 DI11
+12 | 0 D00, 2 UO01, 6 DI11, 10 UO02, 12 I02, 14 DO11 | starc
+13 | 2 UI01, 6 DO00, 10 UI11, 12 DO00, 14 U01 | starc
+14 | 0 D11, 6 UO02, 8 D02, 10 U02, 12 DI11, 14 UO02 | starc2
+15 | 0 D02, 6 UI11, 8 O02, 10 DI02, 12 U02    | 0 U01, 4 DI11, 8 O00, 11 UI01
+# part 2
+16 | jerd                                     | 0 D01, 6 UO02, 8 D02, 12 O02, 14 DI02
+17 | jerd                                     | 0 U02, 2 DI11, 6 UO02, 10 DO00, 12 U01, 14 D01
+18 | jerd2                                    | 0 UO02, 6 DI11, 8 UO01, 10 DI11, 12 UO01, 14 D01
+19 | jerd2                                    | 0 U02, 6 D00, 8 UI01, 10 D10, 12 UO01, 14 D01
+20 | 0 DO00, 3 U01, 6 D11, 10 UI02, 12 D11, 14 U01 | box5
+21 | 0 D01, 3 UI02, 6 DO00, 10 UI01, 12 DO01, 14 U02 | box5r
+22 | 0 DI11, 6 UO02, 8 D02, 10 U02, 12 DI11   | box5
+23 | 0 O01, 4 I01, 6 UO01, 8 DI01, 10 UO02    | 0 O01, 4 I01, 6 UO01, 8 DI01, 10 UO02
+# drop 2
+24 | estar                                    | 0 D01, 2 UO02, 6 DI11, 8 UO01, 10 D01, 14 U02
+25 | estar                                    | 0 D02, 2 UI02, 4 D11, 6 U02, 8 D11, 10 U02, 14 D01
+26 | estar2                                   | 0 U02, 2 D02, 4 UO02, 6 DI11, 8 UO01, 10 D01, 14 U02
+27 | estar2                                   | 0 D02, 2 UI02, 4 D11, 6 UO02, 8 D02, 12 U01
+28 | 0 D00, clapo                             | 3 D11, 6 UO02, 8 DI11, 12 O02, 14 UI02
+29 | 0 DI01, clapo                            | 3 D01, 6 U02, 8 DI11, 12 O02, 14 UI02
+30 | 0 DI01, 2 UO01, 4 DI11, 6 UO01, 8 DI11, 10 UO01, 12 D01, 14 U01 | 1 D00, 3 U01, 5 D01, 7 U02, 9 D02, 11 U02, 13 D02
+31 | 0 D01, 4 U11, 8 D00, 10 U01              | 0 U02, 2 DI11, 4 O01, 6 UI01, 8 D01, 10 U02
+# drop 3
+32 | 0 D00, 3 U02, 6 D11, 8 U02, 12 D00, 14 U01 | wides
+33 | 0 D01, 3 UO02, 6 DI11, 8 UO02, 12 DI11, 14 UO01 | wides
+34 | 0 D01, 3 UI02, 6 DO00, 8 U01, 12 D11, 14 U02 | wides2
+35 | 0 D11, 3 U02, 6 D01, 8 U02, 10 D11, 12 U02 | 0 D01, 4 UI11, 8 O00, 11 UI01
+36 | starw                                    | 0 D01, 3 I00, 6 UO01, 8 DI02, 12 UI01, 14 D01
+37 | starw                                    | 0 U02, 3 O01, 6 DI01, 8 U02, 12 DO11, 14 U02
+38 | starw2                                   | 0 D02, 3 I01, 6 UO02, 8 DI02, 12 UI02, 14 D02
+39 | starw2                                   | 0 U02, 3 D11, 6 U02, 10 D00, 12 U01, 14 D01
+# break
+40 | 0 D01, 8 UO02                            | 0 UO02, 4 DI11, 8 U02, 12 I02
+41 | 0 D00, 8 U02                             | 0 DO01, 2 UI11, 6 O02, 8 DI02, 10 UO02, 14 D01
+42 | 0 D11, 8 UO02                            | 0 UO02, 4 DI11, 6 UO01, 8 D01, 12 U02
+43 | 0 D00, 8 UO02                            | 0 DO01, 6 I01, 8 UO02
+# the same bars again
+44 | 0 D01, 4 UO02, 8 DI11, 10 UO02, 12 D02, 14 U02 | estaw
+45 | 0 D02, 2 UI11, 4 DO00, 6 UI11, 8 DO00, 10 U01, 14 D01 | estaw
+46 | 0 U02, 2 DI11, 4 UO02, 6 DI11, 8 UO02, 10 D02, 14 U02 | estaw2
+47 | 0 D02, 2 UI02, 4 D11, 6 UO02, 8 DI11, 10 UO02, 12 D02 | estaw2
+48 | 3 UO02, 6 DI11, 8 UO01, 12 D00, 14 UI01  | clapi
+49 | 3 D11, 6 U02, 8 DI11, 12 O02, 14 UI02    | clapi
+50 | 1 D00, 3 U01, 5 D01, 7 U02, 9 D02, 11 U02, 13 D02 | 0 D01, 2 UO01, 4 DI11, 6 UO01, 8 DI11, 10 UO01, 12 DI11, 14 UO01
+51 | 0 UO02, 2 D02, 4 UI02, 6 O02, 8 DI02, 10 U02 | 0 D01, 4 U02, 8 D00, 10 U01
+# last drop
+52 | jero                                     | 0 D00, 3 U02, 6 D11, 8 UO02, 10 DI11, 12 UO02, 14 D02
+53 | jero                                     | 0 U02, 3 D01, 6 UO02, 8 D02, 10 UI11, 12 DO01, 14 U02
+54 | jero2                                    | 0 D02, 3 O01, 6 UI02, 8 D11, 10 U02, 12 DI11, 14 UO01
+55 | 0 DI01, 4 U11, 8 D00, 11 U01             | 0 D01, 3 U02, 6 D00, 8 UI01, 10 D10, 12 UO01
+# the double star
+56 | 0 D11, 3 UO02, 6 DI02, 8 O12, 12 UI00, 14 D01 | 0 D11, 4 UO01, 6 DI01, 8 O11, 11 UI00, 14 D01
+57 | 0 U11, 3 DI01, 6 UO11, 8 I02, 10 DO11, 12 U02, 14 D11 | 0 U11, 4 DI01, 6 UO10, 8 I00, 11 DO10, 14 U01
+58 | 0 U02, 3 DO11, 6 UI01, 8 O12, 12 DI02, 14 U02 | 0 D11, 4 UO10, 6 DI00, 8 O10, 11 UI00, 14 D01
+59 | 0 D11, 3 UO00, 6 DI01, 8 O10, 10 UI00, 12 DO01, 14 U02 | 0 U02, 4 DO11, 6 UI01, 8 O11, 11 DI01, 14 U02
+# break
+60 | 0 D02, 4 UO02, 8 D01, 12 UI02            | 0 D11, 8 UO02
+61 | 0 D01, 2 UI11, 6 O02, 8 DI02, 10 U02, 14 D01 | 0 D00, 8 U02
+62 | 0 U02, 4 D01, 6 UI11, 8 DO01, 12 U02     | 0 D01, 8 UO02
+63 | 0 D01, 6 UI01, 8 O01                     | 0 DI01, 8 O01
+# the double star on E; the end
+64 | 0 DI00, 4 O11, 7 UI01, 10 D11, 12 U01    | 0 DI00, 4 O10, 8 UI01, 10 D11, 12 U01
+65 | 0 DO11, 4 I00, 7 UO11, 10 D01, 12 U02    | 0 DO10, 4 I01, 8 UO10, 10 D01, 12 U02
+66 | 0 D02, 3 I00, 7 U11, 10 DO01, 12 I01     | 0 D02, 4 I00, 8 U10, 10 DO01, 12 I01
+67 | 0 U01, 8 D01                             | 0 U01, 8 D01
