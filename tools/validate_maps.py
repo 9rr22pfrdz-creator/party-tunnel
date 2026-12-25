@@ -886,6 +886,8 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     if st['off8Pct'] > R.get('offGrid', 100) + PCT_TOL:
         E('grid', '%.0f %% of the hits are off the 8ths (max %d, and only to follow the riff)' % (st['off8Pct'], R['offGrid']))
     miss = [s for s in swings if not near(onsets, s['t0'], ONSET_TOL)]
+    if miss and diff == 'expertplus':
+        R_.W('off-sound', '%d cuts stand on no sound, look at each one: %s' % (len(miss), ' '.join('%d:%02d' % divmod(g.pulse(s['t0']), 16) for s in miss[:24])), t=miss[0]['t0'], notes=miss[0]['notes'])
     st['onOnsetPct'] = round(pct(S - len(miss), S), 1)
     if st['onOnsetPct'] < ON_ONSET_PCT:
         E('onset', 'only %.1f %% of the hits stand on a sound (>= %g %%); first without: %s' % (

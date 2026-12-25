@@ -437,6 +437,13 @@
           "map": "maps/happyhardcore.expert.json",
           "noteCount": 436,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/happyhardcore.expertplus.json",
+          "noteCount": 622,
+          "level": 13
         }
       ]
     },
