@@ -562,7 +562,7 @@
   border-radius: 20px;
   overflow: hidden;
   isolation: isolate;
-  will-change: transform;      /* its own layer: turned on the glass, the moving sheen went out of the edge and hid the icon */
+  will-change: transform;      /* its own layer, see .song-card: the icon was drawn under the moving sheen */
   font-family: var(--f-display);
   font-weight: 900;
   font-size: 20px;
@@ -576,10 +576,19 @@
 }
 .btn-play .play-ico { width: 22px; height: 22px; filter: drop-shadow(0 1px 6px rgba(20, 0, 40, 0.5)); }
 .btn-play:active { transform: scale(0.96); filter: brightness(1.12); }
+/* cut by a shape of its own: with the screen turned on the glass (app) the edge of the button does not always cut what moves in it */
 .play-sheen {
   position: absolute;
   inset: 0;
   z-index: -1;
+  will-change: transform;
+  -webkit-clip-path: inset(0 round 20px);
+  clip-path: inset(0 round 20px);
+}
+.play-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
   transform: translateX(-110%);
   animation: sheen 3.2s ease-in-out 0.6s infinite;
@@ -591,7 +600,8 @@
 .btn-play.is-busy { filter: saturate(0.7) brightness(0.85); }
 .btn-play.is-busy .play-ico { display: none; }
 .btn-play.is-busy .spinner { display: block; }
-.btn-play.is-busy .play-sheen { animation: none; opacity: 0; }
+.btn-play.is-busy .play-sheen { opacity: 0; }
+.btn-play.is-busy .play-sheen::before { animation: none; }
 
 /* portrait: list on top, controls under it */
 @container ui (orientation: portrait) {
