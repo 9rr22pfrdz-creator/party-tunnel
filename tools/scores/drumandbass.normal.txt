@@ -15,26 +15,28 @@
 #   24-27  A       again, thumbs changed, from a double with one up and one down
 #   28-31          right = snares, left = kick and synth, 0 8, then 0 6; in 30-31 the growl alone, every six steps: 0 6 12 2 8, out-up,
 #                  in, out, in-up, and half a bar of silence
-#   32-35  B       the second riff: 33 = the wipers, 0 3 6 9 12, only sideways, both thumbs left, both right; then the growl on 4 and 14
+#   32-35  B       the second riff: 33 = the wipers, 0 3 6 9 12, only sideways, both thumbs left, both right; then the growl on 4 and 14,
+#                  where it covers the snare, while the other thumb has the kicks
 #   36-39          the growl moves: 6, 8, 6, 8. With 6 the bar goes in sixes (0 6 12), with 8 in fours (0 4 8 12)
 #   40-43  B       again, thumbs changed; it opens from a closed double, and 41 is a door: both in, both out
 #   44-47  break   the one and the snare, then halves, then both up; one beat of silence
 #   48-51  C       a long roar with no strokes, so the beat leads; 49:12 the scream, both thumbs up and out on the top row; in the hook
 #                  the growl falls while the snare rises
 #   52-55          left = snares, right = kick and growl. The growl opens like a mouth on 4 with both thumbs: down and out in 52, one
-#                  jaw up and one down in 54. 55 runs 0 4 6 10 into 56: with 52-54 the densest part of the song
+#                  jaw up and one down in 54. 55 runs 0 4 6 10 (kick, snare, growl, D) into 56
 #   56-59  C       again, thumbs changed; before the scream each thumb pulls inward
 #   60-63  break   the chord opens, one thumb on the one, the other on the snare: sideways, sideways, slanted, straight up
 #   64-71  end     great hits with nothing between; the hook as two pairs, 12 14 and 8 10; both down from the top; knocks out-up, in,
 #                  out-up; a beat and more of silence, both down
-# Off the 8ths (4 %) only the threes of 4-7, 33 and 41. No thumb cuts the same way twice, neither waits more than two seconds but in
-# 46 and in 64-65, where almost nothing sounds.
+# Off the 8ths (4 %) only the threes of 4-7, 33 and 41. No thumb cuts the same way twice; neither waits more than two seconds, but the
+# left one before 47:08 (2.1 s) and before 65:14, where almost nothing sounds.
 # Left to the hard chart: snare 4 after a double on 0 and snare 12 before one, kick 10 but where the growl, the drums alone or the
-# growl of 52 and 54 need it, the run 0 2 4 6 8, the 10 inside the hook (8 and 12 are the notes one hums), the second half of the
+# growl of 52 and 54 need it, the run 0 2 4 6 8, the 10 inside the hook (8 and 12 are the notes one hums), the 10 and 6 of the
 # gallop, 31:12 and 63:12 (too near to the great hits after them), 5:11 and 5:14, the last knocks.
 # After the scream the next one (50:00, 58:00) falls too near to the double: there the snare of 4 keeps the time.
 # Both thumbs straight down from the top row only on 16 32 48 56 64 68. Doubles: 8 down, 1 up, 4 one up one down, the rest open or
-# closed. Breathers: 5:08, 8:00, 9:00, 15:04, 18:00, 21:00, 26:00, 29:12-32 has none, 34:04, 42:04, 44, 45, 55, 60-63, 64-67, 70:04.
+# closed. Breathers: 2:00 3:08 5:08 8:00 9:00, 15:04 before the drop, 18:00 and 26:00 before the hook, 21:00, 34:04 and 42:04 (the
+# growl fades), after the doubles of 16 24 32 40 48 56, 44 45, 60-66, 70:04. From 49 to 55 there is none.
 # Warnings kept: accents = it ranks by the loudness of the whole song, equal on every kick and snare. Queue 32:10 (and 40:10) = seven
 # hits on screen while the threes come in, thumbs in turn. Density jump 67:08 = the song: three bars with almost nothing, then the hook
 # and the greatest hit (the hard chart has the same). End early = the last sounds are equal 8ths and a snare in the final 0.9 s, where

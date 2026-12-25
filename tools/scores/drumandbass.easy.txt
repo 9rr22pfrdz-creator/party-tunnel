@@ -1,66 +1,113 @@
-# draft
+# Night Circuit (neurofunk drum and bass, 175 BPM), Facile: the Medio with things taken away. Every hit exists there but 55:08, one of the
+# two D of the bass (the hard chart has it), put in place of 6 and 10 to have three plain quarters at the peak. The song is described at
+# the top of the hard score. At this speed two hits need 4 steps between them, one thumb 8, a double 8 on both sides.
+# ONE THUMB SAYS THE ONE, the kick that opens the bar, THE OTHER ANSWERS once with the bass or with the snare. Where it answers tells
+# the parts. In the drops the growl sits mostly on the inner lane, the drums on the outer one:
+#   2-3    intro   the one, the gust (2:14), the A (3:08)
+#   4-7    threes  three of the five stabs, 12 2 8, every six steps, thumb after thumb; the second time the other way round
+#   8-15           boom with both thumbs, 12 0 of the small drums, then halves, climbing. Build: the door, leaf after leaf: in, in, out,
+#                  out, up; one cut a bar at the end, and a whole bar of silence after the last
+#   16-19  A       growl on 10, then on 6; the hook 12 [silence] 8 12: the talking bass up high, down, and home on the snare
+#   20-23          the drums alone: kick 0, snare 12, slow; the growl answers on 21:12, sideways, and on 23:08
+#   24-27  A       again, thumbs changed, from a double that goes up; now the hook begins falling
+#   28-31          kick and synth, 0 8, then 0 6 sideways; 30-31 the growl alone in sixes, 0 6 12 2 8, thumb after thumb, then half a bar
+#                  of silence
+#   32-35  B       the second riff in sixes, 10 0 6 12, where the wipers of the Medio are; then twice kick and snare close, 0 4
+#   36-39          the growl moves: up on 6, down on 8, up on 6, down on 8
+#   40-43  B       again, thumbs changed, from a double that goes up
+#   44-47  break   the one, the snare, halves; both up on 47:08, one beat of silence
+#   48-51  C       the beat leads; one pull inward, then the scream with both thumbs, outward on the top row (49:12); the hook falls
+#   52-55          the growl opens on 4: in 54 with both thumbs, one up and one down; 55 = three quarters in a row, 0 4 8, into 56
+#   56-59  C       again, thumbs changed
+#   60-63  break   the chord opens: one thumb on the one, the other on the snare, sideways, then up
+#   64-71  end     the great hits, far apart; one note of each half of the hook; both down from the top; three knocks; a bar of silence;
+#                  both down
+# Arrows up and down; sideways on held or solitary sounds, where the thumb has more than a second to turn. No diagonals: they are the
+# news of the Medio. No thumb cuts the same way twice. All hits on 8ths and at least a quarter apart; in the
+# drops nobody waits more than 1.2 s, elsewhere 1.7 s.
+# Doubles, fewer than in the Medio (the hook is one cut here): down on the great impacts 8 16 32 48 56 64 68 and at the end, up on 24 40
+# and 47:08, open on the scream, one up one down on 54:04.
+# Warnings kept: accents = it ranks by the loudness of the whole song, equal on every kick and snare. Queue 32:10 (and 40:10) = five hits
+# on screen while the sixes come in, thumbs in turn. Density jump 67:08 and end early = the song, as in the Medio. One hit (51:08) stands
+# on no onset of the analysis: it is the hook, which plays there as in 19 27 59.
+# intro
  2 | 0 U01                  | 14 U02
  3 | 8 D01                  | -
+# the threes, one stab in two
  4 | 12 U11                 | 4 D01
  5 | 8 D11                  | 2 U11
  6 | -                      | 12 D11
  7 | 2 U11                  | 8 U11
- 8 | 0 D00, 12 U00          | 0 D00
+# boom, small drums; build: the door
+ 8 | 0 D01, 12 U00          | 0 D01
  9 | -                      | 0 U00
 10 | 0 D01                  | 8 D01
 11 | 0 U02                  | 8 U02
 12 | 0 I01                  | 8 I01
 13 | 0 O01                  | 8 O01
-14 | 0 D01                  | -
-15 | 0 U02                  | -
+14 | 0 U01                  | -
+15 | -                      | 0 U02
+# A: left = the one, right = growl and hook
 16 | 0 D02                  | 0 D02, 10 U11
 17 | 0 U01                  | 6 D11
 18 | 0 D00                  | 12 U02
 19 | 12 U01                 | 8 D02
+# the drums alone
 20 | 12 D01                 | 0 U01
 21 | 12 O01                 | 0 D00
 22 | 12 U01                 | 0 U01
 23 | 8 D11                  | 0 D00
+# A again: right = the one, left = growl and hook
 24 | 0 U01, 10 D11          | 0 U01
 25 | 6 U11                  | 0 D01
 26 | 12 D02                 | 0 U01
 27 | 8 U02                  | 12 D00
+# left = the one, right = synth; the growl in sixes
 28 | 0 D01                  | 8 U12
 29 | 0 O01                  | 6 O11
 30 | 0 U01, 12 D11          | 6 D11
 31 | 8 U11                  | 2 U11
+# B: the sixes; left = the one, right = growl
 32 | 0 D02, 10 U11          | 0 D02
 33 | 6 D11                  | 0 I01, 12 O11
 34 | 0 U01                  | 4 I01
 35 | 0 D01                  | 4 D01
+# the growl moves: 6, 8, 6, 8
 36 | 0 U01                  | 6 U11
 37 | 0 D00                  | 8 D11
 38 | 0 U01                  | 6 U11
 39 | 0 D00                  | 8 D11
+# B again: right = the one, left = growl
 40 | 0 U01                  | 0 U01, 10 D11
 41 | 0 I01, 12 O11          | 6 U11
 42 | 4 I01                  | 0 D01
 43 | 4 D01                  | 0 U01
+# break
 44 | 12 U00                 | 0 D00
 45 | -                      | 0 U00
 46 | 0 D01                  | 8 D01
 47 | 8 U02                  | 8 U02
+# C: the beat, the scream, the hook on the left
 48 | 0 D02                  | 0 D02, 12 U01
 49 | 0 I01, 12 O02          | 12 O02
 50 | 12 D02                 | 4 I01
 51 | 8 U02                  | 12 D00
+# the growl opens; 55 the quarters
 52 | 12 D01                 | 4 U11
 53 | 6 U11                  | 0 D01
 54 | 4 D01                  | 4 U01
 55 | 4 U01                  | 0 D01, 8 U02
+# C again: the hook on the right
 56 | 0 D02, 12 U01          | 0 D02
 57 | 12 O02                 | 0 I01, 12 O02
 58 | 4 I01                  | 12 D02
 59 | 12 D00                 | 8 U02
+# the chord opens
 60 | 12 O01                 | 0 D01
 61 | 12 I01                 | 0 O01
 62 | -                      | 0 I01
 63 | 4 U02                  | 0 U02
+# end
 64 | 0 D02                  | 0 D02, 14 U00
 65 | 14 O00                 | -
 66 | -                      | 12 O02

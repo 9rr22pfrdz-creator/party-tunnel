@@ -452,11 +452,18 @@
       },
       "difficulties": [
         {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/cybermetal.easy.json",
+          "noteCount": 194,
+          "level": 2
+        },
+        {
           "id": "normal",
           "label": "Medio",
           "map": "maps/cybermetal.normal.json",
-          "noteCount": 285,
-          "level": 4
+          "noteCount": 288,
+          "level": 5
         },
         {
           "id": "hard",
@@ -551,7 +558,7 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/drumandbass.normal.json",
-          "noteCount": 218,
+          "noteCount": 219,
           "level": 4
         },
         {
@@ -565,7 +572,7 @@
           "id": "expert",
           "label": "Esperto",
           "map": "maps/drumandbass.expert.json",
-          "noteCount": 382,
+          "noteCount": 381,
           "level": 8
         }
       ]
