@@ -217,14 +217,14 @@ export class Session {
       for (let i = 0; i < segments.length && !this.failed; i++) this._applySegment(segments[i], projector, push);
     }
 
-    // Misses: still incoming after the late edge of the window.
+    // Misses: still incoming after the late edge of the window, and no touch made inside it can still be on its way.
     if (!this.failed) {
       const act = this._active;
       for (let i = 0; i < act.length; i++) {
         const n = act[i];
         if (n.state !== 'incoming') continue;
         if (n.t - this.windowEarly > this.songTime) break; // time-ordered: nothing later can be missed
-        if (this.songTime > n.t + this.windowLate) {
+        if (this.songTime > n.t + this.windowLate + HIT.TOUCH_DELAY_S) {
           this._judgeMiss(n, n.t + this.windowLate);
           push({ type: 'miss', note: n, info: null });
           if (this.failed) break;

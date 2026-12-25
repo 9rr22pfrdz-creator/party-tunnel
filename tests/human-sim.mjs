@@ -62,6 +62,7 @@ export const SKILLS = {
 
 const HUD_TOP = 58;                    // px the HUD band takes at the top (js/ui/hud.js)
 const FRAME = 1 / 60;
+const TOUCH_DELAY = 0.033;             // s between a touch and the moment the game hears of it (plausible, not measured)
 const GROUP_EPS = 0.015;               // same-hand notes this close and compatible = one swing
 const SPEED_NOISE = 0.008;             // s: extra aim sigma per px/s of travel (Schmidt's law)
 const READ_FROM = 0.15;                // s after spawning before an arrow is legible
@@ -368,7 +369,7 @@ function playOnce(map, diffId, proj, sk, seed, opts) {
   const limit = session.endTime + 1;
   while (!session.finished && t < limit) {
     t += FRAME;
-    for (; k < ev.length && ev[k].t <= t; k++) {
+    for (; k < ev.length && ev[k].t + TOUCH_DELAY <= t; k++) {
       const e = ev[k];
       if (e.op === 0) tracker.start(e.id, e.hand, e.x, e.y, e.t);
       else { tracker.move(e.id, e.x, e.y, e.t); if (e.op === 2) tracker.end(e.id, e.t); }

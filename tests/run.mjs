@@ -252,12 +252,34 @@ for (const diffId of DIFFICULTY_ORDER) {
     eq(r.session.notes[0].state, 'missed'); eq(r.count('miss'), 1);
   });
 }
-test('miss is judged exactly after t + windowLate', () => {
-  const r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }));
-  r.step(3 + DIFFICULTY.easy.windowLate - 0.001);
+test('miss is judged after t + windowLate, once no touch can still be on its way', () => {
+  const r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' })), end = 3 + DIFFICULTY.easy.windowLate;
+  r.step(end + HIT.TOUCH_DELAY_S - 0.001);
   eq(r.count('miss'), 0);
-  r.step(3 + DIFFICULTY.easy.windowLate + 0.001);
-  eq(r.count('miss'), 1);
+  r.step(end + HIT.TOUCH_DELAY_S + 0.001);
+  eq(r.count('miss'), 1); near(r.session.notes[0].judgedAt, end, 1e-9, 'the time of the miss is the end of the window');
+});
+for (const diffId of DIFFICULTY_ORDER) {
+  test(`touch delay (${diffId}): a cut made in time counts even if the game hears of it after the window`, () => {
+    const D = DIFFICULTY[diffId], s = through(slot(1, 1), U('D'), 40, 4000), tc = 3 + D.windowLate - 0.012;
+    for (const [late, state] of [[0.05, 'cut'], [HIT.TOUCH_DELAY_S + 0.05, 'missed']]) {
+      const r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }), { difficulty: diffId });
+      for (let t = 2.5; t < tc + late; t += 1 / 60) r.step(t);        // the game goes on without knowing
+      r.tracker.start('a', 'L', s.a.x, s.a.y, tc - s.dur / 2);
+      for (let i = 1; i <= 4; i++) r.tracker.move('a', s.a.x + (s.b.x - s.a.x) * i / 4, s.a.y + (s.b.y - s.a.y) * i / 4, tc - s.dur / 2 + s.dur * i / 4);
+      r.step(tc + late); r.step(4);
+      eq(r.session.notes[0].state, state, `heard ${late} s later`);
+    }
+  });
+}
+test('a thumb that rests on the glass and then flicks through in one frame cuts, at the time of the flick', () => {
+  for (const rest of [0.05, 0.3, 1.5]) {
+    const c = slot(1, 1), r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }), { difficulty: 'expertplus' });
+    r.tracker.start('a', 'L', c.x, c.y - 45, 3.008 - rest);           // iOS sends nothing while the thumb is still
+    r.tracker.move('a', c.x, c.y + 80, 3.008);
+    r.step(3.01); r.step(4);
+    eq(r.session.notes[0].state, 'cut', `rested ${rest} s`); ok(r.session.notes[0].score > 90, `rested ${rest} s: score ${r.session.notes[0].score}`);
+  }
 });
 
 // ---------------------------------------------------------------------------

@@ -40,6 +40,20 @@ solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turni
 Provata dal cliente sull'iPhone: «mi sembra che funzioni tutto», tranne da un orizzontale all'altro, dove la cornice nera di iOS girava da un
 lato e il gioco dall'altro: ora girano insieme (1.3.1). Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
 
+## Tagli giusti che il gioco non contava (corretto nella 1.5.1)
+
+Il cliente, 25 dicembre 2026: «sono convinto di prendere una nota ma il gioco non la registra». Trovate due cause e corrette:
+
+- la nota era data per persa appena finito il suo tempo, senza aspettare i tocchi già fatti ma ancora in viaggio verso il gioco. Ora aspetta
+  60 ms (`HIT.TOUCH_DELAY_S`); il tempo buono per tagliare resta lo stesso;
+- il pollice fermo sul vetro e poi un colpo secco: il taglio era datato a metà della sosta, quindi troppo presto (`js/game/blades.js`).
+
+Simulazione su tutte le mappe Esperto+, tagli giusti persi ogni 100 cubi, giocatore medio, con 33 ms di ritardo del tocco: prima 1,5, ora 0,4; a
+120 Hz con la correzione 0,2. Con 50 ms di ritardo: prima 4,3, ora 0,4. Sull'Esperto erano 0,05-0,3. Il ritardo vero sul suo iPhone non è misurato.
+
+- [ ] da chiedere: se succede ancora. Resta il caso del taglio troppo di traverso (fra 67,5° e 112,5° dalla freccia): il gioco lo ignora senza
+  dire niente. Idea: registrare nell'app, per ogni nota persa, il motivo (tardi, storto, lontano, nessun tocco).
+
 ## 60 fotogrammi al secondo, non 120 (deciso dal cliente il 25 dicembre 2026)
 
 Il limite è del motore web di iOS (`PreferPageRenderingUpdatesNear60FPSEnabled`, acceso di serie), non del gioco. Nell'app si toglierebbe solo

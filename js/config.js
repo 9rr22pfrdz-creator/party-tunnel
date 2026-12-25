@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.5.0';
+export const VERSION = '1.5.1';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -99,6 +99,7 @@ export const HIT = {
   BAD_CUT_CORE: 0.52,           // fraction of radius considered the note's core (same px as before the +15 %)
   MIN_SWIPE_SPEED: 220,         // px/s — a still or crawling thumb never cuts
   DIR_SMOOTH_MS: 45,            // swipe direction = displacement over the last N ms
+  TOUCH_DELAY_S: 0.06,          // a touch reaches the game this much after it happened, at most: a note is not lost before then
 };
 
 // ---- Scoring ------------------------------------------------------------

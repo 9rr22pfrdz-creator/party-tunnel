@@ -11,7 +11,7 @@ import { HIT } from '../config.js';
 const SMOOTH_S = HIT.DIR_SMOOTH_MS / 1000;
 // When the previous sample is older than the smoothing span (the thumb was
 // resting), the first displacement happened during the last frame or so, not
-// over the whole rest: cap the time base so a flick from rest is not judged slow.
+// over the whole rest: cap the time base so a flick from rest is not judged slow, nor too early.
 const STALE_DT_CAP = 0.025;
 const MIN_DT = 0.0005;          // samples are forced to be strictly increasing in time
 const MAX_POINTS = 96;          // hard cap per blade (≈ 250 ms at 240+ Hz plus slack)
@@ -68,7 +68,7 @@ export class BladeTracker {
 
     const seg = {
       bladeId: id, side: b.side,
-      x0: last.x, y0: last.y, t0: last.t,
+      x0: last.x, y0: last.y, t0: Math.max(last.t, t - STALE_DT_CAP),   // a thumb that rested left just now
       x1: x, y1: y, t1: t,
       dirX, dirY, speed,
     };
