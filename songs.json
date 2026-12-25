@@ -403,6 +403,13 @@
           "map": "maps/afrohouse.expert.json",
           "noteCount": 433,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/afrohouse.expertplus.json",
+          "noteCount": 605,
+          "level": 13
         }
       ]
     },
