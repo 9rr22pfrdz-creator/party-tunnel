@@ -412,6 +412,7 @@
 }
 .res-rank-txt {
   position: relative;
+  will-change: transform;      /* over the moving burst, also when the screen lies turned (see .song-card) */
   font-family: var(--f-display);
   font-weight: 900;
   font-size: clamp(96px, 40cqh, 180px);

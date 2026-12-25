@@ -311,6 +311,13 @@
 .has-name .edge-btn::before { content: ''; position: absolute; inset: -7px -8px; }
 
 /* song card: the cover fills the card, text sits on its lower edge */
+/* Layers (will-change). In the app the screen lies turned on the glass, and there WebKit is wrong about what covers what: whatever
+   stands over something that moves was drawn under it (the chosen song lost its title, a card left behind stayed lit). So nothing
+   is left to its guess: every card is a layer of its own, and in the chosen one every piece from the moving cover up. Any new piece
+   over a moving cover goes in this list. */
+.song-card,
+.is-sel .cv-rings, .is-sel .cv-core, .is-sel .cv-shade, .is-sel .cover::after,
+.is-sel .song-meta, .is-sel .card-rank { will-change: transform; }
 .song-card {
   position: relative;
   display: block;
@@ -555,6 +562,7 @@
   border-radius: 20px;
   overflow: hidden;
   isolation: isolate;
+  will-change: transform;      /* its own layer: turned on the glass, the moving sheen went out of the edge and hid the icon */
   font-family: var(--f-display);
   font-weight: 900;
   font-size: 20px;
