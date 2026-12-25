@@ -46,3 +46,5 @@ Attenzione a non riportare i difetti già tolti: vedi «Tagli giusti che il gioc
 ## La prova a 120 dell'app di adesso
 `sh app/ios/prova-120.sh <id del telefono>`: un'app a parte, «Party 120», accanto a quella normale. È il gioco web con un interruttore interno di
 Apple: serve solo a sentire la differenza sui nostri telefoni, **mai da mandare sullo store**.
+Installata il 25 dicembre 2026 sul suo iPhone Air: 118-120 immagini al secondo a qualità alta, misurate per una ventina di secondi col giocatore
+automatico. Non ancora misurati una canzone intera e il calore. Parere del cliente: da chiedere.
