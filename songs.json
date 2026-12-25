@@ -630,6 +630,13 @@
           "map": "maps/drumandbass.expert.json",
           "noteCount": 381,
           "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/drumandbass.expertplus.json",
+          "noteCount": 580,
+          "level": 13
         }
       ]
     }

@@ -1,0 +1,114 @@
+# Night Circuit (neurofunk drum and bass, 175 BPM), Esperto+. The Esperto chart (its header and the one of Difficile read the song) + the
+# rest of the break. Every hit of Esperto is here (100 %). In Esperto two thumbs share the beat; here ONE THUMB HAS ALL OF IT, kick 0,
+# snare 4, hat 8, kick 10, snare 12, and the other is free for growl, hook and ghost notes (in the rolls the two lock together).
+#
+# EACH DROP HAS ITS OWN 16ths, measured on the drum track (dB under the loudest hit in brackets):
+#   A  16-27  none under the riff: beat and growl in 8ths, doubles. 20-23 the drums alone: ghosts on 7 (-11), 3 (-10), 9 (-11), so 6 7 8 | 2 3 4, 8 9 10
+#   28-31     the synth hammers 7 8 9 (28), the ghosts of 29; 30-31 the riff in sixes on every 8th, growl on the floor, notes above
+#   B  32-43  the ghost snares 7 and 9 (-7, -5): the roll 7 8 9 10 into the snare, in every bar but 33 and 41; with the growl on 6 it is five (36 38)
+#   C  48-59  the hats gallop onto the beat: 6 7 8, 10 11 12, 14 15 0 (48 56), 6 7 8 (49), 2 3 4, 6 7 8 (57)
+#   breaks    the loop of small drums has the same roll, 6 7 8 9 10: 9 11 46 62. Real rolls on every 16th only in 14 and 47
+# What it adds, part by part
+#   4-7    the metal threes whole under one thumb, a quarter turn at every cut, the hats on the beat under the other; then thumbs changed
+#   12-15  halves, quarters, the roll climbing from floor to ceiling, the chords; 47 the same roll, shorter: both up, and silence
+#   16-27  left = beat, right = growl, from 24 changed. The hook (18 19 26 27 50 51 58 59) talks with two lips, both thumbs in, both out;
+#          in 27 it is a jaw, one up one down
+#   33 41  the gears: threes against the beat. 33 wipers, 41 the growl thumb turns by quarters
+#   48-51  right = beat, left = growl. 48 the gallop, first time: right runs in 8ths, left puts the cuts between. 49 = pulled in, then the scream
+#   52-54  the growl opens and shuts sideways over the beat; 55 the staircase: left climbs on every 8th, right comes down on the quarters
+#   56-57  THE PASSAGE TO FILM, THE JUGGLE: both down from the top, both up, then five gallops in 1.5 s thrown from thumb to thumb: floor,
+#          the ceiling on the other side, middle; left right left, right left right... Pulled in, a beat of silence, the scream, both up and out
+#   58-59  the hook alone, a beat and a half of nothing, then the lips on every note, four 8ths in a row
+#   64-71  the great hits, the hook and the knocks with both thumbs; 70 every 8th; an empty beat, the last hit of Esperto
+# Swings per bar (Esperto): 2-3 4.5 (2.5) | 4-7 6.5 (4.5) | 8-11 7.8 (5.3) | 12-15 7.8 (5.5) | 16-19 8.8 (6) | 20-23 8.3 (5.3) | 24-27 9.8 (6.3) | 28-31 8.8 (6.3) |
+# 32-35 10 (6.3) | 36-39 9.5 (6.5) | 40-43 10.8 (6.8) | 44-47 8 (4.3) | 48-51 9.8 (6.8) | 52-55 10 (6.3) | 56-59 10.3 (6.8) | 60-63 6.5 (5) | 64-71 5.3 (3.3)
+# Not played on purpose: 18:08 18:10, 50 and 58 from 6 to 11 (the hook is worth its silence), kick 57:10 (the hole before the scream), 15:12
+# 47:11 47:12 23:12 39:12 (silence before a part), 67:14, the flutter of the roar in C (about 35 Hz, no 16ths), the soft hats on 2 and 6 in A.
+# Warnings kept: new figure 4:15 = the threes are the song's own and start there. Queue 12 at 14 = the roll, one moment. Off sound: 38:07 the
+# ghost snare of all of B, 57:02 a hat, 29:07 the synth, 51:08 the hook: all there on the tracks. Corner: one, the start of the juggle.
+# Density jump 67 and end early = the song, as in Esperto.
+# intro: the beat, the two gusts, the A
+ 2 | 0 D01, 8 U01, 14 D02               | 4 D01, 12 U01
+ 3 | 2 UO02, 8 DI01                     | 2 DO02, 8 UI01
+# the threes whole under one thumb, a quarter turn at every cut, the hats on the beat under the other
+ 4 | 8 U01                              | 4 D01, 7 U01, 10 D01, 12 U01, 15 I02
+ 5 | 0 D01, 4 U01, 8 D01, 12 U01        | 2 D11, 5 O01, 8 U01, 11 I02, 14 DO11
+ 6 | 4 D01, 7 U01, 10 D01, 12 U01, 15 I02 | 8 U01
+ 7 | 2 D11, 5 O01, 8 U02                | 4 D11, 8 U02
+# boom, the loop of small drums, 9 and 11 with its roll 6 7 8 9 10
+ 8 | 0 D00, 4 U11, 12 D11               | 0 D00, 8 U11, 14 D01
+ 9 | 2 UO02, 6 DO01, 8 UI01, 10 D11     | 0 U01, 4 D01, 7 U00, 9 D01, 12 U11
+10 | 0 U01, 4 D11, 10 U01, 12 D01       | 2 D02, 8 U11, 14 D02
+11 | 0 U01, 4 D11, 7 U01, 9 D01, 12 U01 | 2 UO02, 6 D00, 8 U01, 10 D01
+# build: halves, quarters, the roll climbing, the chords
+12 | 0 D00, 8 U02                       | 0 U02, 8 D00
+13 | 0 D00, 4 U02, 8 D00, 12 U01        | 0 U02, 8 D01
+14 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D01, 10 UI01, 12 D11 | 1 U00, 3 D01, 5 U01, 7 D01, 9 U01, 11 D02
+15 | 0 U01, 4 D01, 6 U01, 8 D01, 10 U02 | 2 U01, 8 D01, 10 U02
+# A: left = the whole beat, right = growl and hook
+16 | 0 D02, 4 UO01, 8 DI01, 10 O01, 12 UI01 | 0 D02, 4 U11, 10 DO00, 15 UI01
+17 | 0 D00, 4 UO02, 8 DI01, 10 O01, 12 UI01 | 2 D11, 6 UO01, 8 DI01, 12 U02
+18 | 0 D00, 4 U11, 12 DI00, 14 UO01     | 0 D00, 4 U02, 12 DI00, 14 UO01
+19 | 0 D01, 4 UO02, 8 DI01, 10 O01, 12 UI01 | 8 DI00, 10 UO01, 12 DI01, 14 UO01
+# the drums alone, with their ghosts
+20 | 0 D01, 6 U00, 8 D01                | 0 D01, 4 U11, 7 DO01, 10 UI01, 12 D11
+21 | 0 U11, 3 D01, 8 U01, 10 D01, 12 UI11 | 2 UI01, 4 DO01, 9 U11, 12 D02
+22 | 0 D01, 4 U11, 7 DO01, 10 UI01, 12 D11 | 0 U02, 6 D00, 8 U01
+23 | 2 UO01, 4 I01, 8 DO01, 10 UI02     | 0 D01, 3 UI01, 8 DO01, 10 UI02
+# A again: right = the whole beat, left = growl and hook
+24 | 0 D02, 4 U01, 10 D00, 15 U01       | 0 D02, 4 UI01, 8 DO01, 10 I01, 12 UO02
+25 | 2 D11, 6 O01, 8 DI01, 12 U02       | 0 D00, 4 UO02, 8 DI01, 10 O01, 12 UI01
+26 | 0 D00, 4 U11, 12 DI00, 14 UO01     | 0 D00, 4 U02, 8 D00, 10 U01, 12 DI01, 14 UO01
+27 | 4 D02, 8 U00, 10 D01, 12 U01, 14 D02 | 0 D01, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01
+# the synth hammers; 30-31 the riff in sixes: growl on the floor, the two notes on top
+28 | 7 U00, 9 D01, 14 U11               | 0 D01, 4 U02, 8 D00, 10 U01, 12 D01
+29 | 3 D01, 6 U00, 8 D01, 10 U01        | 0 U01, 2 D01, 4 UI11, 7 D01, 9 U01, 12 D01, 14 U01
+30 | 0 D00, 6 U10, 12 D00               | 2 D01, 4 U02, 8 DO01, 10 UI02, 14 D01
+31 | 2 U10, 8 D00, 12 U11               | 0 U02, 4 DO01, 6 UI02, 10 D01, 12 U02
+# B: left = growl, right = drums with the ghosts 7 and 9
+32 | 0 D02, 4 U01, 8 D00, 10 U01        | 0 D02, 4 U11, 7 D01, 9 U02, 12 D01, 14 U01
+33 | 0 DI01, 3 O11, 6 I01, 9 O11, 12 UI01 | 0 D01, 4 U02, 8 DI01, 10 O01, 12 UI01
+34 | 0 D00, 4 O02, 8 DI00, 10 UO01, 14 DO11 | 0 D00, 4 U11, 7 D01, 9 U01, 12 D11
+35 | 0 U01, 4 I02, 8 UO00, 10 DI01, 14 UO11 | 0 U01, 4 D01, 7 U01, 9 D01, 12 U02
+36 | 0 D01, 6 UO00, 8 DI01, 10 UO01, 14 D01 | 0 D00, 4 U11, 7 D01, 9 U02, 12 D01
+37 | 0 U01, 4 D01, 8 U00, 10 D01, 14 UO11 | 0 UO02, 4 I01, 7 DO01, 9 UI01, 12 D00
+38 | 0 D01, 6 UO01, 8 DI01, 10 U11, 14 D01 | 0 U02, 4 D11, 7 U01, 9 D01, 12 U02
+39 | 0 U01, 4 DO01, 8 I01, 10 UO01      | 0 D00, 4 U11, 7 D01, 9 U02
+# B again: right = growl, left = drums
+40 | 0 D02, 4 U11, 7 DI01, 9 UO01, 12 DI01, 14 UO01 | 0 D02, 4 UO01, 8 DI00, 10 U01, 14 DO11
+41 | 0 D01, 4 U02, 8 DI01, 10 O01, 12 UI01 | 0 U01, 3 I02, 6 D11, 9 O01, 12 UI01
+42 | 0 DI01, 4 UO01, 7 DI01, 9 UO02, 12 DI01 | 0 D01, 4 O02, 8 DI00, 10 UO01, 12 DI01, 14 UO01
+43 | 0 U02, 4 D11, 7 U01, 9 D01, 12 U02 | 0 D01, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01
+# break
+44 | 0 D00, 8 U11, 12 D01               | 0 D01, 10 U11, 14 D01
+45 | 0 U11, 8 D01, 12 U11               | 4 U11, 10 D01, 14 UO11
+46 | 4 D01, 7 U00, 9 D01, 12 U01, 14 D01 | 0 D01, 6 UO01, 8 DI01, 10 U11
+47 | 1 U00, 3 D01, 5 U01, 7 D01, 10 U02 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D01, 10 U02
+# C: right = drums, left = growl; 48 the gallop
+48 | 0 D02, 4 U02, 7 D01, 11 U01, 15 D01 | 0 D02, 4 UO01, 6 DI01, 8 UO01, 10 DI01, 12 U01, 14 D01
+49 | 4 U02, 7 D00, 12 UO02              | 0 U01, 4 D01, 6 UI01, 8 DO01, 10 I01, 12 UO02
+50 | 0 D00, 4 U11, 12 DI00, 14 UO01     | 0 D00, 4 U02, 12 DI00, 14 UO01
+51 | 8 DI00, 10 UO01, 12 DI01, 14 UO01  | 0 D01, 4 U02, 8 DI00, 10 UO01, 12 DI01, 14 UO01
+52 | 0 DI01, 4 O11, 10 I01, 14 O11      | 0 D01, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01
+53 | 2 DI01, 6 UO01, 8 DI01, 10 UO01, 12 D01 | 0 D01, 4 U11, 8 DI01, 10 O01, 12 UI01
+54 | 0 UO01, 4 I02, 10 D11              | 0 D00, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01
+55 | 0 U00, 2 D01, 4 U01, 6 D01, 8 U01, 10 D01, 12 U02 | 0 D02, 4 U02, 8 D01, 12 U00
+# the juggle, the scream, the hook with two lips
+56 | 0 D02, 4 U00, 6 D00, 8 U01, 11 D02, 14 U00 | 0 D02, 4 U11, 7 D02, 10 U00, 12 D01, 15 U02
+57 | 0 D01, 3 U02, 6 DO01, 8 I01, 12 UO02 | 2 D00, 4 U01, 7 D02, 12 UO02
+58 | 0 DI00, 4 UO02, 12 DI00, 14 UO01   | 0 DI00, 4 UO02, 12 DI00, 14 UO01
+59 | 0 DI01, 4 UO02, 8 I01, 10 O01, 12 DI01, 14 UO01 | 0 DI01, 4 UO02, 8 I01, 10 O01, 12 DI01, 14 UO01
+# the chord alone
+60 | 0 DI01, 8 UO11, 12 DI01            | 0 DI01, 4 O11, 10 I01
+61 | 0 O01, 8 I01, 12 O11               | 4 O11, 10 I01
+62 | 0 DI01, 6 UO00, 8 DI01, 10 UO01    | 4 DO01, 7 UI00, 9 DO01, 12 U11
+63 | 0 D01, 8 U01, 10 D01, 12 U02       | 0 DO01, 4 I01, 12 UO02
+# end
+64 | 0 D02, 14 U00                      | 0 D02, 14 U00
+65 | 14 D00                             | 14 D00
+66 | 0 U01, 12 DI01, 14 UO01            | 0 U01, 12 DI01, 14 UO01
+67 | 0 D01, 8 U01, 10 D01, 12 U02       | 0 D01, 8 U01, 10 D01, 12 U02
+68 | 0 D02, 6 UO01, 12 I01              | 0 D02, 6 UO01, 12 I01
+69 | 2 O01, 8 DI01, 12 UO01             | 2 O01, 8 DI01, 12 UO01
+70 | 0 D01, 4 U11, 8 D01, 12 U01        | 2 D01, 6 U11, 10 D01, 12 U01
+71 | 0 D01                              | 0 D01
