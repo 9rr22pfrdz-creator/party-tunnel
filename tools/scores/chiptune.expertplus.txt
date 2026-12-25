@@ -1,0 +1,114 @@
+# Pixel Rush (chiptune, 155 BPM), Esperto+. The Esperto chart (its header is the reading of the song: the music's bar starts on step 4) +
+# the 16ths it leaves out. One idea there, the thumbs change gear with the drums (beat, 8ths, gallop). Here comes the FOURTH GEAR: runs of
+# 16ths, thumbs in turn, where the tune really runs. One thumb has the beat AND the open hats (8ths), the other the tune, same sides as there.
+#   1-7    intro: the tune thrown across; 6 = the snare roll in threes, 2 3 4 / 6 7 8 / 10 11 12, from the floor to the ceiling
+#   8-15   A  the fast notes of the tune, read in the whole song: C C B A = 14 15 0 2 (falls), B A B C# = 9 10 11 14 (climbs); from 12 + the 1
+#   16-19  B  the staircase: A B . E A B C#, 7 cuts in a row, both thumbs climb three rows (17, 19)
+#   20-23     8ths, the hammered note (21: nine 16ths on the spot), the gallop thrown from thumb to thumb, four stabs with both thumbs
+#   24-31  C  the threes turn corners (90 degrees) over the whole beat; from 28 the hat 14 closes them: 14 15 0
+#   32-39  D  the riff of bass and synth; 32 = the snare roll; from 36 its whole gallop, 14 15 0 1 2 and 8 9 10
+#   40-43  E  the break breathes, then the F# that beats on every 16th comes under the thumbs (42:12 to 43:04)
+#   44-47  F  the hook three times, each time a longer burst: 14 15 0 - 14 15 0 1 2 - 4 5 6 and 12 to 2
+#   48-49  G  the stabs = THE PIXEL MOUTH: both thumbs close, open, close, open, close in 8ths, sideways. Again on the stops (61) and at the end (76)
+#   50-58  H  50-53 see-saw: five doubles in a row, one up one down, changing lane; from 54 (parts changed) the gallop of D with the drop under
+#              it; 56 breathes; 57-58 doubles in 8ths, the roll, the slam
+#   59-62  I  what the drums hit, with both thumbs, and the silence between
+#   63-66  J  C again, threes against the 8ths of the other thumb
+#   67-74  K  last drop: tune A over beat and hats. 68, 72 = the run 8-14, the drum thumb rocking between its two lanes under the tune.
+# THE PASSAGE TO FILM, the cogwheels, 73:04 to 74:14: the tune goes in threes against the beat, so one thumb cuts every 8th and the other every
+# three 16ths: TUM - ta ta ta - TUM - ta ta ta, five doubles across the bar lines, down and one up one down in turn. The 8ths rise from
+# the floor while the threes fall from the ceiling; on 74:00 the thumbs swap wheels.
+# Not played on purpose: the beat before both drops (roll 67:00), the kick 75:00, the last stabs 76:14 to 77:01 (silence before the last double),
+# bass and arpeggio alone. Esperto's 7:04 is on 7:05, where the note is; its 74:07 falls between two teeth of the wheels.
+# Warnings kept. Riff: as in Esperto, bars of the grid; here a phrase comes back with one sound more. Off-sound 15:11: the slide up to G#.
+# Density jump and new figure 36: there the gallop starts. Corner: the first steps of the staircase. Wind-down: the peak is the end of the last drop.
+
+ 1 | 8 D01                                      | 12 U01
+ 2 | 0 U01, 8 D01, 12 U02                       | 6 D01, 11 U01, 14 D01
+ 3 | 2 D01, 6 U01, 8 D01, 12 U02                | 4 U02, 7 D01, 10 U02, 14 D01
+ 4 | 0 D02, 4 U01, 8 D01, 12 U02, 15 D01        | 2 U02, 8 D01, 14 U01
+ 5 | 1 U01, 4 D00, 8 U02, 14 D01                | 0 D01, 2 U02, 6 D01, 12 U01, 15 D01
+ 6 | 2 U00, 4 D01, 7 U01, 10 D01, 12 U02, 15 D01 | 3 U00, 6 D01, 8 U01, 11 D02, 14 U01
+ 7 | 1 U01, 5 DO02, 8 UI01, 10 DO01, 14 I00     | 0 D01, 2 U02, 6 D02, 9 UO01, 14 I00
+# A: left = beat and hats, right = tune
+ 8 | 4 DO01, 8 U01, 12 DI01, 14 UO11            | 4 DO01, 6 UI02, 10 DO11, 15 UI02
+ 9 | 0 D01, 4 U02, 8 DI01, 10 UO11, 12 D01      | 2 DO00, 6 UI02, 9 DO00, 11 UI01, 14 O02
+10 | 0 U01, 4 D00, 8 U01, 12 DI01, 14 UO11      | 2 DI01, 6 UO02, 10 DI11, 15 UO02
+11 | 0 D01, 4 U02, 12 D01                       | 2 DI00, 6 UO02, 11 DI01, 14 UO02
+12 | 0 U01, 4 D00, 8 U01, 12 DI01, 14 UO11      | 2 DI01, 6 UO02, 10 DI01, 12 U02, 15 DI01
+13 | 0 D01, 2 U01, 4 D02, 8 UI01, 10 DO11, 12 U01 | 1 UO01, 4 DI01, 6 UO02, 9 DI01, 11 UO01, 14 DI02
+14 | 0 D00, 4 U01, 8 D01                        | 2 UO02, 6 DI01, 10 UO01, 12 DI01
+15 | 0 U01, 4 D00, 8 UO01, 10 DI01, 12 UO01, 14 I01 | 2 UO01, 4 DI01, 6 UO02, 9 DI01, 11 UO01, 14 I01
+# B: right = beat, left = answers; the staircase in 17 and 19; 20-23 = the gears
+16 | 6 DO01, 10 UI02, 14 DO01                   | 4 DO01, 8 UI02, 12 D11, 15 U01
+17 | 0 UI01, 2 D11, 7 U00, 9 D01, 11 U01, 14 D02 | 4 D00, 6 U00, 8 D01, 10 U01, 12 D02
+18 | 2 U02, 6 DO01, 10 UI02, 14 DO01            | 0 U02, 4 DO01, 8 UI02, 12 D11, 15 U01
+19 | 0 UI01, 2 D11, 7 UO00, 9 DI01, 11 UO01, 14 D02 | 4 D00, 6 UO00, 8 DI01, 10 UO01, 12 D02
+20 | 8 U01, 12 D00                              | 4 U01, 6 D02, 10 U01, 14 D01
+21 | 0 U01, 4 D01, 8 U01, 10 D01, 12 U01, 14 D01 | 2 U02, 6 D01, 9 U01, 11 D01, 13 U01, 15 D01
+22 | 0 U01, 2 DI01, 4 UO11, 7 D01, 10 UI01, 12 DO11, 15 U01 | 3 U01, 6 DI01, 8 UO11, 11 D01, 14 UI01
+23 | 2 D01, 4 UI01, 6 DO01, 8 UI01, 10 DO01, 12 I01 | 0 DO11, 3 UI01, 6 DO01, 8 UI01, 10 DO01, 12 I01
+# C: right = threes, left = beat; swapped from 28
+24 | 4 UO01, 8 I01, 12 D01                      | 4 UO01, 12 I02, 15 O02
+25 | 0 U01, 4 D00, 8 U02, 12 D11                | 2 DI01, 6 UO01, 9 I11, 12 U02
+26 | 0 U01, 4 D00, 8 U02, 12 D11                | 2 DI01, 6 UO01, 9 I11, 12 U02, 15 O02
+27 | 0 U01, 4 DI01, 8 O01, 12 UI01              | 2 DI01, 6 U01, 9 DO11, 12 UI01
+28 | 4 DO01, 12 UI02, 15 O02                    | 4 DO01, 12 UI01, 14 DO11
+29 | 2 DI01, 6 UO01, 9 DI11, 12 UO02, 15 DI01   | 0 U01, 4 D00, 8 U01, 12 D00, 14 U01
+30 | 2 UO01, 6 DI01, 9 UO11, 12 DI02, 15 UO01   | 0 D01, 4 U02, 8 D00, 12 UI01, 14 DO11
+31 | 2 DI01, 6 UO01, 10 D01, 12 U02             | 0 U01, 4 D00, 8 UI01, 10 DO11, 12 U01
+# D: left = beat, right = riff; swapped from 36
+32 | 0 D01, 2 U01, 4 D02, 8 U00, 10 D01, 12 UO01 | 1 D01, 4 U01, 6 DI01, 9 UO11, 15 DI01
+33 | 0 I01, 4 DO00, 8 U01, 10 D01, 12 UO01      | 2 UO02, 6 DI01, 9 UO11, 15 DI01
+34 | 0 I01, 4 DO00, 8 UI01, 10 DO11, 12 U01     | 2 UO02, 6 DI01, 9 UO01, 15 DI01
+35 | 0 D00, 4 U02, 8 D01, 12 U02                | 2 UO02, 8 D11, 12 U02
+36 | 6 DI01, 9 UO11, 15 DI01                    | 4 DI00, 8 O01, 10 UI01, 12 DO11, 14 U01
+37 | 1 UO02, 6 DI01, 9 UO11, 15 DI01            | 0 D01, 2 U01, 4 DI02, 8 O01, 10 UI01, 12 DO11, 14 U01
+38 | 1 UO02, 6 DI01, 9 UO11, 15 DI01            | 0 DI01, 2 UO11, 4 DI01, 8 O01, 10 UI01, 12 DO11, 14 UI01
+39 | 1 UO02, 8 D01, 12 U02                      | 0 DO11, 2 U01, 4 D02, 8 UI01, 10 DO11, 12 U01
+# E: pulse, the turns of the tune, the F# in 16ths
+40 | 4 D10, 8 U11, 12 D10                       | 10 D01, 14 U01
+41 | 0 U01, 4 D11, 8 U11, 12 D01, 15 UO01       | 2 D11, 14 UO01
+42 | 1 DI01, 4 U01, 8 D01, 12 U01, 14 D01       | 0 DI01, 2 UO02, 13 D01, 15 U01
+43 | 0 U01, 2 D01, 4 U01, 8 D00, 12 U02         | 1 D01, 3 U01, 6 D10, 10 U01, 12 D01, 14 U02
+# F: left = hook, right = beat
+44 | 6 DI01, 10 UO11, 15 I01                    | 4 DO01, 8 UI02, 12 O01, 14 DI01
+45 | 2 DO00, 6 UI01, 8 DO11, 10 U01, 15 DI01    | 0 UO01, 4 DI01, 8 UO02, 12 D01, 14 U01
+46 | 1 UO01, 5 D00, 8 U01, 10 D02, 13 U01, 15 D01 | 0 DI01, 2 UO11, 4 DI01, 6 UO11, 8 D01, 12 UI01, 14 DO11
+47 | 1 U02, 4 DI01, 6 UO11, 10 D01, 12 U01      | 0 U01, 2 D01, 4 U02, 8 D00, 12 UI01, 14 DO11
+# G: slam, stabs, the mouth
+48 | 0 D01, 2 U01, 4 D02, 10 UI01, 12 DO01, 14 UI02 | 0 U01, 4 D02, 10 UI01, 12 DO01, 15 UI02
+49 | 1 DO01, 4 I01, 6 O01, 8 I01, 10 O01, 12 I01, 14 UO02 | 2 DO01, 4 I01, 6 O01, 8 I01, 10 O01, 12 I01, 15 UO02
+# H: left = beat, right = tune; swapped from 54
+50 | 4 D02, 8 U00, 10 D01, 12 U01, 14 D01       | 4 D02, 10 UI01, 12 DO11, 14 U01
+51 | 0 U01, 2 D02, 8 UI01, 10 DO11, 12 U01      | 0 DI01, 2 UO11, 4 D01, 7 U02, 10 DO01, 12 UI01, 15 DO01
+52 | 0 D01, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01 | 2 UI01, 4 D02, 7 U01, 10 DI01, 12 UO11, 14 D01
+53 | 0 D01, 2 U02, 5 D01, 8 UI01, 10 DO11, 12 U01 | 0 UI01, 2 DO11, 4 U01, 7 D02, 12 U02
+54 | 4 D01, 7 UO01, 9 DI01, 12 UO02, 15 DI01    | 4 DI01, 8 O01, 10 UI01, 12 DO11, 14 UI01
+55 | 1 UO01, 4 D01, 6 UO02, 9 DI11, 12 UO02, 15 DI01 | 0 DO11, 2 UI01, 4 D11, 8 O01, 10 UI01, 12 DO11, 14 UI01
+56 | 1 UO01, 6 DI01, 10 UO02                    | 0 DO11, 2 UI01, 4 D11, 8 O01, 12 UI02
+57 | 2 DI01, 4 UO11, 6 D01, 10 U01, 12 DI01, 14 UO11 | 4 DO00, 8 UI01, 10 DO11, 12 U01, 14 D01
+58 | 2 D01, 6 UI01, 8 DO11, 10 UI01, 12 DO11, 14 U01 | 0 U01, 4 D00, 6 U01, 8 D01, 10 U01, 12 D01, 14 U02
+# I: the stops
+59 | 0 D01, 2 U01, 4 D02, 12 U02, 15 D01        | 1 D02, 4 U01, 12 D02, 15 U01
+60 | 2 U00, 7 DO01, 9 UI01, 11 DO01             | 2 D00, 4 U01, 7 DO01, 9 UI01, 11 DO01
+61 | 0 I01, 2 O01, 4 I01, 12 UO02, 15 D01       | 0 I01, 2 O01, 4 I01, 10 UO01, 12 D02, 15 U01
+62 | 2 U02, 6 DI01, 8 UO11, 10 D01, 14 U02      | 2 D01, 4 U02, 7 D01, 10 UI01, 12 DO11, 14 U01
+# J: left = beat in 8ths, right = threes
+63 | 1 D01, 4 U01, 8 D00, 12 UI01, 14 DO11      | 0 D01, 2 U01, 4 D01, 12 U02, 15 O01
+64 | 0 U01, 4 D00, 8 UI01, 10 DO11, 12 UI01, 14 DO11 | 2 DI01, 6 UO02, 9 DI01, 12 U02, 15 O01
+65 | 0 U01, 4 D00, 8 U01, 10 DI01, 12 UO11, 14 D01 | 2 DI01, 6 UO02, 9 DI01, 12 UO01, 14 DI01
+66 | 0 U02, 4 D00, 8 UI01, 10 DO11, 12 U01      | 2 UO01, 6 DI01, 9 UO01, 12 I01
+# K: right = beat, left = tune; swapped from 71; the cogwheels from 73:04
+67 | 4 D02, 10 UI01, 12 DO11, 15 U01            | 4 DO02, 8 U01, 12 D00, 14 U01
+68 | 1 D01, 4 U01, 6 DI01, 9 U00, 11 D01, 13 U02 | 0 D01, 2 U01, 4 D02, 8 UI01, 10 DO11, 12 UI01, 14 DO11
+69 | 2 DO01, 4 UI01, 6 D11, 10 U01, 12 D02, 15 U01 | 0 U01, 4 DI01, 8 O01, 10 UI01, 12 DO11, 14 UI01
+70 | 1 D01, 6 U02, 11 D01, 14 U02               | 0 DO11, 2 UI01, 4 D11, 8 UI01, 10 DO11, 12 U01
+71 | 4 DI00, 8 O01, 10 UI01, 12 DO11, 14 UI01   | 4 DI01, 6 UO02, 10 D00, 12 U01, 15 D01
+72 | 0 DO11, 2 U01, 4 D02, 8 UI01, 10 DO11, 12 UI01, 14 DO11 | 1 U01, 4 DI01, 6 U11, 9 D01, 11 U01, 13 D02
+73 | 0 U01, 4 D00, 6 U01, 8 DI01, 10 UO11, 12 DI01, 14 UO11 | 2 U01, 4 D02, 7 U11, 10 D01, 13 U00
+74 | 0 D02, 3 U11, 6 D01, 9 U00, 12 D01, 14 U02 | 0 D00, 2 U01, 4 DI01, 6 UO11, 8 DI01, 10 UO11, 12 D01, 14 U02
+# end: the mouth, a run, silence, both down
+75 | 4 D02, 8 UO01, 10 DI01, 12 UO01, 15 DI01   | 4 D02, 8 UO01, 11 D01, 14 UI01
+76 | 2 UO01, 4 I01, 6 O01, 8 I01, 10 DO01, 12 UI02 | 1 DO01, 4 I01, 6 O01, 8 I01, 11 UO02
+77 | 2 D00                                      | 2 D00

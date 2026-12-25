@@ -376,6 +376,13 @@
           "map": "maps/chiptune.expert.json",
           "noteCount": 492,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/chiptune.expertplus.json",
+          "noteCount": 742,
+          "level": 13
         }
       ]
     },
