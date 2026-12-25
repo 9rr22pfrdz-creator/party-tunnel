@@ -101,6 +101,13 @@
           "map": "maps/moombahton.expert.json",
           "noteCount": 459,
           "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/moombahton.expertplus.json",
+          "noteCount": 593,
+          "level": 11
         }
       ]
     },

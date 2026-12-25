@@ -1,0 +1,98 @@
+# Tropic Voltage (moombahton), Esperto+. The Esperto chart (its header is the reading of the song) with the sounds it leaves out:
+# the hats on 2 and 10, the kicks 4 and 12 next to the snares 3 and 11, the first "ta" of the voice, the stabs 9 11 13.
+# A drop bar has ten sounds, 0 2 3 4 6 8 10 11 12 14. ONE THUMB DANCES THE DEMBOW, 0 3 6 | 8 11 14, THE OTHER RUNS IN 8THS OVER IT:
+# they meet on 0 6 8 14 and gallop on 2-3-4 and 10-11-12. 14 cuts a bar is all this rhythm can hold (6.1 a second); from there on
+# it gets harder with moves, slanted cuts and doubles that are not mirrored, never with more cubes.
+#   intro     1-3 the riff from thumb to thumb | 4-5 the whole "ta ta TAA" of the voice: right in 8ths, left the "ta" in the middle
+#   verse     every kick and snare; 8-9 the voice too, gallops | 10-12 two layers, three, all | 13 the chords: a wall of doubles in 8ths
+#   drop A    left drums, right the glides, always up on 6 10 14 | 15, 17 run of seven, 8-14, on the stabs; 17 with the thumbs swapped
+#   drop B    left kicks and hats, right the stabs on the snares | 20 the first bolt | 21 the roll
+#   drop C    right drums, left the tune | 23 triangles: three cuts, 135 degrees each | 25 the stabs fall down the rows, last one low
+#   drop D    see-saw: one thumb on top while the other is low, together on 4 6 8 (the kick on 4 with the brass is the loudest hit)
+#             26 straight, 28 with 90 degree turns; both fly out on 14 (the growl) and close on 29
+#   break     one tune for two thumbs; in 31 and 33 a thumb draws the bolt slowly | 34-37 the big clap on 8: both jump two rows
+#   38-39     the voice again, now each "ta ta TAA" goes to the other thumb
+#   40-43     the hips: right sideways on every 8th (percussion), wider bar by bar; 43 both thumbs draw the triangle, one a 16th late
+#   44-47     the top, thumbs swapped: see-saw | bolt under slanted 8ths | triangles that travel | roll
+# THE SIGNATURE, the bolt: the dembow drawn as lightning. Three cuts fall in a zigzag from the top row to the low one (0 3 6), three
+# climb back (8 11 14), 90 degrees at every cut. 48-50, where only drums and bass are left: 48 left, 49 right, 50 BOTH, one thumb
+# falls while the other climbs. 48-51 is the passage to film. 51 = a last zigzag in place, the stabs, silence, the end of Esperto.
+# Left out on purpose: 3 in 26 and 28, 4 10 12 in 50, 4 in 51 (doubles need a free 16th on both sides); 14 before a new part (breath).
+# Bars 42-46 sound like 16-20: 20 has the bolt right over straight 8ths, 46 the triangles; nothing else is alike.
+# Warnings kept: new-figure (a thumb alone in 8ths comes with drop B, when the hats come in) · corner (the bolt turns in the low
+# corner, 6-8: that is its figure) · set-step, set-flat, set-drop (no sounds left: 48-51 has doubles and turns instead of new hits).
+
+# --- the drums
+full   = 0 D00, 3 U01, 6 D01, 8 U00, 11 D01, 14 U01
+fulls  = 0 D00, 3 UI01, 6 DO01, 8 U00, 11 D01, 14 UO01
+train  = 0 D00, 2 UI01, 4 D00, 6 UI01, 8 D00, 10 UI01, 12 D00, 14 UI01
+hop    = 0 D00, 3 UO02, 6 D00, 8 UO02, 11 D00, 14 UO02
+# --- the bolt; fall and climb go together: rows and lanes never meet
+bolt   = 0 DI02, 3 DO11, 6 DI00, 8 UI00, 11 UO11, 14 UI02
+fall   = 0 DI02, 3 DO11, 6 DI00, 8 UI00, 11 UO10, 14 UI02
+climb  = 0 UI00, 3 UO10, 6 UI02, 8 DI02, 11 DO11, 14 DI00
+
+# intro: the synth riff, the riser, the voice alone
+ 1 | 0 D01, 12 U01             | 6 D01
+ 2 | 3 DI11, 8 UO02, 11 D01, 14 U02 | 0 U01, 6 DI11, 12 U02
+ 3 | 0 D00, 6 U01, 10 D01, 14 U02 | 4 D00, 8 U01, 10 D01, 12 U02
+ 4 | 3 D01, 7 U01, 11 D01      | 0 D01, 4 UO02, 8 DI01, 10 O11, 12 UI02
+ 5 | 3 U01, 7 D01, 11 U01      | 0 DO01, 2 I01, 4 UO02, 6 DI01, 8 UO02, 10 DI11, 12 U02
+# verse
+ 6 | full                      | 0 D00, 4 UO01, 12 DI00, 14 U11
+ 7 | fulls                     | 4 DI01, 6 UO01, 12 DI00, 14 U11
+ 8 | full                      | 2 DI01, 4 UO02, 6 D11, 10 UO01, 12 D00, 14 U11
+ 9 | 0 D00, 3 UI01, 6 D01, 8 U00, 10 D01, 12 UO02 | 2 DI01, 4 UO02, 6 D11, 9 UI02, 11 D01, 14 UO02
+10 | 2 D02, 6 UO01, 10 DI00, 14 U11 | 0 D00, 4 U11, 8 DO00, 12 I01, 14 UO02
+11 | 2 D02, 6 UO01, 10 DI00, 14 U11 | 0 D00, 4 U11, 6 D01, 8 U00, 12 D00, 14 U01
+12 | 2 DI02, 4 UO01, 6 D11, 10 UO01, 12 DI00, 14 U11 | 0 D00, 3 UI01, 6 DO01, 8 U00, 11 D01, 14 UO01
+13 | 2 DI01, 4 UI00, 6 UO11, 8 UI02, 10 D01, 12 UO02 | 0 D00, 2 U01, 4 D00, 6 U01, 8 D01, 12 UO02
+# drop A
+14 | 0 D00, 3 UO01, 6 D01, 8 U00, 11 D01, 14 UO01 | 0 DI00, 4 O01, 6 UI02, 8 DO01, 10 UI11, 12 D01, 14 UO02
+15 | 0 D00, 3 UO01, 6 D01, 9 UO02, 11 D00, 13 UI02 | 0 D01, 2 UI01, 4 DO01, 6 U02, 8 D00, 10 UO02, 12 D00, 14 UI02
+16 | 0 D01, 3 UO02, 6 DI01, 8 U10, 11 D01, 14 U01 | 0 D00, 2 UO01, 4 D00, 6 UI02, 8 D00, 10 UO02, 12 D00, 14 UI02
+17 | 0 D00, 2 U11, 4 D01, 6 U02, 8 D00, 10 UI02, 12 D00, 14 UO02 | 0 DO01, 3 UI01, 6 D01, 9 UI02, 11 D00, 13 UO02
+# drop B
+18 | train                     | 0 D00, 3 UO01, 6 DI11, 11 UO01, 14 DI11
+19 | 0 D00, 2 UI01, 4 D01, 6 U02, 8 D00, 10 UI02, 12 D00, 14 UO02 | 3 UO01, 6 DI11, 9 UO01, 11 D11, 14 UO02
+20 | 0 D00, 2 UI01, 4 D01, 6 U02, 8 D02, 10 UI01, 12 D01, 14 U01 | bolt
+21 | 0 D00, 2 UI01, 4 D01, 6 U01, 9 D00, 11 UO02 | 0 D00, 3 UO01, 6 D01, 8 UI02, 10 D00, 12 UO02
+# drop C
+22 | 0 D00, 2 UI11, 4 D01, 6 UO02, 8 D00, 10 UI11, 12 D01, 14 UO02 | fulls
+23 | 2 DI11, 4 O01, 6 UI02, 10 DO11, 12 I01, 14 UO02 | 0 D00, 3 UI02, 6 D00, 8 UI01, 11 D01, 14 UO01
+24 | 0 DI01, 2 UO11, 4 D01, 6 UI02, 8 D01, 10 UO11, 12 DI01, 14 U02 | 0 D00, 3 UI01, 6 D01, 8 UO01, 11 DI01, 13 UO02
+25 | 0 D00, 2 UI11, 4 DO01, 6 UI02, 9 DO02, 11 UI01 | 3 DO01, 6 UI01, 8 DO02, 10 UI01, 12 D00
+# drop D
+26 | 0 D00, 4 UO02, 6 D00, 8 UI02, 10 D01, 12 UO02, 14 D00 | 0 U02, 4 D00, 6 UI02, 8 D00, 11 UO01, 14 D00
+27 | 0 UO02, 4 D11, 6 U02, 8 D00, 10 UI02, 12 DO02, 14 I01 | 0 UO02, 3 DI01, 6 UO01, 9 D02, 11 UI01, 13 DO01
+28 | 0 DO00, 4 UO02, 6 DI01, 8 UI02, 10 DO01, 12 UI02, 14 O01 | 0 UO02, 4 DO00, 6 UI02, 8 DI00, 11 UI01, 14 O01
+29 | 0 DI00, 2 UO01, 4 D01, 6 UI02, 9 DO11, 11 UI02 | 0 DI00, 3 UO01, 6 D01, 8 U10, 10 D01, 12 UO02
+# break
+30 | 0 D00, 2 U11, 6 D02, 10 UO01 | 0 D00, 3 UO02, 8 I02, 11 O11, 14 UI01
+31 | 2 D01, 6 U01, 10 D01, 14 U02 | 0 DI02, 3 DO11, 6 DI00, 8 UI00, 12 UO11
+32 | 0 D00, 3 UO02, 8 I02, 11 O11, 14 UI01 | 0 D00, 2 U11, 6 DO02, 10 UI01
+33 | 0 DI02, 3 DO11, 6 DI00, 8 UI00, 12 UO11 | 2 D01, 6 U02, 8 D00, 12 UO02
+# the other beat
+34 | 0 D00, 8 UO02, 12 D11, 14 U01 | 0 D00, 3 U01, 6 D00, 8 UO02, 10 D00, 14 U01
+35 | 4 D01, 8 UO02, 11 D11, 14 U01 | 0 D00, 3 UO02, 6 D00, 8 UO02, 10 D00, 12 UI01
+36 | 0 D00, 4 UI01, 6 D00, 8 UO02, 11 D11, 14 UO01 | 0 D00, 3 UO02, 6 D00, 8 UO02, 10 D00, 12 UI01
+37 | 0 D00, 4 U01, 6 D00, 8 U02, 10 D00, 12 UO02 | 0 D00, 3 U01, 6 D00, 8 U02, 10 D00, 12 UO02
+# the voice
+38 | 0 D00, 3 U11, 6 D01, 8 UO02, 11 D01 | 2 D01, 4 UO02, 7 DI01, 10 O11, 12 UI02
+39 | 0 UO01, 2 DI01, 4 UO02, 7 DI01, 10 O11, 12 UI02 | 3 D01, 6 U11, 8 D02, 11 U01
+# last drop 1
+40 | 0 DI00, 3 UO01, 6 D01, 8 U00, 11 D01, 14 U01 | 0 DI00, 2 O01, 4 I01, 6 O01, 8 I01, 10 O01, 12 I01, 14 O01
+41 | 0 D00, 3 UI02, 6 DO00, 9 UI02, 11 D00, 14 UO02 | 0 I01, 2 O11, 4 I02, 6 O02, 8 I01, 10 O11, 12 I01, 14 O02
+42 | 0 DI00, 3 UO02, 6 D00, 8 UI02, 11 D00, 14 UO02 | 0 I01, 2 O11, 4 UI01, 6 DO11, 8 I01, 10 O11, 12 DI01, 14 UO11
+43 | 0 DI00, 3 UO02, 6 D00, 8 UO02, 10 DI01, 12 O11, 14 UI02 | 0 I01, 2 O11, 4 I01, 6 UO02, 9 DI01, 11 O01, 13 UI02
+# the top
+44 | 0 D00, 2 UI11, 4 D01, 6 UO02, 8 D00, 10 UI11, 12 D01, 14 UO02 | hop
+45 | 0 DI01, 2 UO01, 4 DI01, 6 UI02, 8 DI02, 10 UO01, 12 DI00, 14 UI02 | bolt
+46 | 0 DI02, 2 O11, 4 UI01, 6 DO02, 8 I01, 10 UO11, 12 DI01, 14 UI02 | 0 DI00, 3 UI02, 6 DO00, 8 UI01, 11 DO01, 14 UI02
+47 | 0 D00, 3 U01, 6 D00, 8 UI02, 10 D00, 12 UO02 | 0 D00, 2 U11, 4 D01, 6 U02, 9 D00, 11 UO02
+# drums and bass: the bolt
+48 | bolt                      | 0 I01, 4 DO00, 6 UI02, 8 D00, 10 UI01, 12 DO00, 14 U02
+49 | 0 DI01, 4 UO00, 6 DI02, 8 UI00, 10 DO01, 12 UI00, 14 DI02 | bolt
+50 | climb                     | fall
+51 | 0 UO00, 3 UI01, 6 UO02, 8 I01, 10 DO01, 12 U02 | 0 DO02, 3 DI01, 6 DO00, 9 I01, 12 UO02
+52 | 0 D00                     | 0 D00
