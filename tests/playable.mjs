@@ -24,6 +24,8 @@ export const LIMITS = {
   normal: { novice: { min: 0.95 }, average: { min: 0.99 }, good: { min: 0.995 }, expert: { min: 0.998 } },
   hard: { novice: { min: 0.82, warn: true }, average: { min: 0.99 }, good: { min: 0.995 }, expert: { min: 0.998 } },
   expert: { novice: {}, average: { min: 0.92, soft: 0.985 }, good: { min: 0.995 }, expert: { min: 0.998 } },
+  // Esperto+ is for the very best: the average player is meant to fail, the good one to sweat
+  expertplus: { novice: {}, average: { soft: 0.90 }, good: { min: 0.95, soft: 0.995 }, expert: { min: 0.99 } },
 };
 const SPOT_RATE = 0.6;
 
@@ -70,8 +72,8 @@ export function judge(diff, possible, sims, runs) {
       const r = by[skill], lim = LIMITS[diff][skill];
       if (lim.min !== undefined && r.hitRate < lim.min) (lim.warn ? warnings : errors).push(`${view}: ${skill} player hits ${pct(r.hitRate)} % (min ${pct(lim.min)})`);
       if (lim.soft !== undefined && r.hitRate > lim.soft && view === 'landscape') warnings.push(`too soft for ${diff}: ${skill} player hits ${pct(r.hitRate)} %`);
-      if (skill !== 'novice' && r.failed) errors.push(`${view}: ${skill} player runs out of energy at ${r.failTime?.toFixed(1)} s`);
-      else if (skill === 'average' && r.failRate > 0) warnings.push(`${view}: average player fails in ${Math.round(r.failRate * 100)} % of the runs`);
+      if (skill !== 'novice' && !(skill === 'average' && diff === 'expertplus') && r.failed) errors.push(`${view}: ${skill} player runs out of energy at ${r.failTime?.toFixed(1)} s`);
+      else if (skill === 'average' && r.failRate > 0 && diff !== 'expertplus') warnings.push(`${view}: average player fails in ${Math.round(r.failRate * 100)} % of the runs`);
     }
     const stop = by.good.worstSpots.filter((s) => s.reason !== 'lapse' && s.failRate >= (runs >= 5 ? SPOT_RATE : 0.99));
     if (stop.length) errors.push(`${view}: ${stop.length} spots stop a good player: ${stop.slice(0, 5).map((s) => `${at(s)} ${Math.round(s.failRate * 100)} %`).join(', ')}`);
@@ -130,7 +132,7 @@ async function main() {
     for (const e of v.errors) console.log(`      ERROR ${e}`);
     for (const w of v.warnings) console.log(`      warn  ${w}`);
     if (spots) {
-      for (const [view, skill] of [['landscape', f.diff === 'expert' ? 'average' : 'novice'], ['landscape', 'good'], ['portrait', 'good']]) {
+      for (const [view, skill] of [['landscape', f.diff.startsWith('expert') ? 'average' : 'novice'], ['landscape', 'good'], ['portrait', 'good']]) {
         const l = sims[view][skill].worstSpots.slice(0, 8).map((s) => `${s.t.toFixed(2)}${s.hand} ${s.reason} ${Math.round(s.failRate * 100)}%`);
         if (l.length) console.log(`      ${view}, ${skill}: ${l.join(', ')}`);
       }

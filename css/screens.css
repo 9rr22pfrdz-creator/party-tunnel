@@ -438,10 +438,11 @@
 .is-large .lv-n { font-size: 16px; }
 .is-narrow .song-card .lv-bars { display: none; }   /* tiny phones: the number alone */
 
-/* difficulty selector: one button per difficulty, 2 × 2 */
+/* difficulty selector: one button per difficulty, 2 × 2; a fifth one gets a row of its own */
 .diffs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .diffs[data-n='1'] { grid-template-columns: minmax(0, 1fr); }
 .diffs[data-n='3'] { grid-template-columns: minmax(0, 1fr); }
+.diffs[data-n='5'] .diff-btn:last-child { grid-column: 1 / -1; }
 .diff-btn {
   position: relative;
   display: flex;
@@ -483,9 +484,9 @@
 }
 .diff-btn .lv-bars { width: 60px; height: 9px; }
 .diff-btn.is-on .lv-bars { background: rgba(0, 0, 0, 0.2); }
-.diff-expert.is-on .lv-bars { background: rgba(255, 255, 255, 0.28); }
+.diff-expert.is-on .lv-bars, .diff-expertplus.is-on .lv-bars { background: rgba(255, 255, 255, 0.28); }
 .diff-btn.is-on .lv-bars i { background: var(--dt); }
-.diff-expert.is-on::after {   /* fiercest one: it breathes */
+.diff-expert.is-on::after, .diff-expertplus.is-on::after {   /* fiercest ones: they breathe */
   content: '';
   position: absolute;
   inset: -1px;

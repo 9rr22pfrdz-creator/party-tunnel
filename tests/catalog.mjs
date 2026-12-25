@@ -34,12 +34,13 @@ function world(n, opts = {}) {
 
 export function catalogTests({ ok, eq }) {
   return [
-    ['catalog: songs.json has the twelve songs, each with the four difficulties in order', () => {
+    ['catalog: songs.json has the twelve songs, each with its difficulties in order (Esperto+ where it is done)', () => {
       const songs = cleanCatalog(loadJSON('songs.json'));
       for (const id of ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass']) {
         const s = songs.find((x) => x.id === id);
         ok(s, `${id} is in the catalog`);
-        eq(s.difficulties.map((d) => d.id).join(), DIFFICULTY_ORDER.join(), id);
+        const have = s.difficulties.map((d) => d.id);
+        eq(have.join(), DIFFICULTY_ORDER.slice(0, have.includes('expertplus') ? 5 : 4).join(), id);
       }
       ok(!songs.some((s) => /^track\d/.test(s.id)), 'no test songs left');
     }],
@@ -80,7 +81,7 @@ export function catalogTests({ ok, eq }) {
       let most = 0;
       for (let i = 0; i < 60; i++) { await tick(); most = Math.max(most, w.open.size); const o = [...w.open.values()][0]; if (o) o.done(); }
       eq(w.log.join(), 's10,s11,s9,s12,s8'); eq(most, 1, 'downloads at the same time');
-      eq(new Set(w.maps).size, 20, 'charts loaded'); eq(w.maps.length, 20, 'each chart once');
+      eq(new Set(w.maps).size, 5 * DIFFICULTY_ORDER.length, 'charts loaded'); eq(w.maps.length, 5 * DIFFICULTY_ORDER.length, 'each chart once');
     }],
     ['loading: picking another song stops the background download and goes first', async () => {
       const w = world(25);
@@ -108,7 +109,7 @@ export function catalogTests({ ok, eq }) {
       eq(w.assets.stats().downloaded.length, 6, 'small catalog: all downloaded'); eq(w.decoded.length, 0, 'nothing decoded yet');
       w.warm = true; w.assets.focus('s0', 'easy'); await w.assets.getBuffer('s0'); await w.settle();
       eq(w.assets.stats().decoded.join(), 's0,s1,s2'); eq(w.log.length, 6, 'nothing downloaded twice');
-      eq(w.maps.length, 24, 'no chart fetched twice');
+      eq(w.maps.length, 6 * DIFFICULTY_ORDER.length, 'no chart fetched twice');
     }],
     ['loading: decoded audio stays inside the memory budget, the playing song is never dropped', async () => {
       const one = 90 * 48000 * 2 * 4;

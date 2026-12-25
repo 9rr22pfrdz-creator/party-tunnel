@@ -480,6 +480,7 @@ button:disabled { cursor: default; }
 .diff-normal { --dc: #9dff1f; --dg: linear-gradient(100deg, #4dff88, #b9ff1f); --dt: #061404; --dglow: rgba(140, 255, 60, 0.42); --dsoft: rgba(140, 255, 60, 0.14); }
 .diff-hard   { --dc: #ffab2e; --dg: linear-gradient(100deg, #ffd21f, #ff7a00); --dt: #1c0a00; --dglow: rgba(255, 150, 30, 0.5);  --dsoft: rgba(255, 150, 30, 0.16); }
 .diff-expert { --dc: #ff5573; --dg: linear-gradient(100deg, #f0125a, #e00b1c 55%, #c4006e); --dt: #ffffff; --dglow: rgba(255, 40, 80, 0.65); --dsoft: rgba(255, 40, 80, 0.2); }
+.diff-expertplus { --dc: #d58bff; --dg: linear-gradient(100deg, #5a12ff, #b012ff 50%, #ff1fc7); --dt: #ffffff; --dglow: rgba(190, 70, 255, 0.75); --dsoft: rgba(190, 70, 255, 0.22); }
 .diff-other  { --dc: #cfc4ff; --dg: linear-gradient(100deg, #cfc4ff, #a78bff); --dt: #120420; --dglow: rgba(180, 150, 255, 0.4); --dsoft: rgba(180, 150, 255, 0.14); }
 
 /* ---- song line (title + difficulty pill) ---------------------------------------------------- */

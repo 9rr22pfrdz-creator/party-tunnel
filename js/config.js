@@ -77,8 +77,16 @@ export const DIFFICULTY = {
     energyPenaltyScale: 1.0,    // not harsher than hard: errors already come faster here
     colorShift: 0.45,           // shorter cue, or too many notes would be changing color at once
   },
+  expertplus: {                 // asked by the client on 25 December 2026: "for the super pros"
+    id: 'expertplus', label: 'Esperto+',
+    leadTime: 1.0,              // faster approach also keeps the screen readable: about as many notes in flight as on expert
+    windowEarly: 0.135,
+    windowLate: 0.12,
+    energyPenaltyScale: 1.0,
+    colorShift: 0.36,
+  },
 };
-export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert'];
+export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert', 'expertplus'];
 
 // ---- Hit detection (all generous on purpose) -------------------------------
 export const HIT = {

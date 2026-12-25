@@ -243,6 +243,48 @@ On easy and normal the hits lie on 8ths, so an odd number means the next even on
 
 Where the numbers come from: the note files of 18 maps of BeatSaver (the site where players publish their maps for Beat Saber), sixteen rated 0.98 or more, and two charts of one song at 0.87–0.88, one of which the BSMG wiki gives as an example, 100–145 BPM: 7 easy, 7 normal, 10 hard, 12 expert, 16 expert+ charts. Only counted, nothing copied. Guides: GalaxyMaster, [On representation](https://docs.google.com/document/d/19YrYY4dl_dKfk--7bMpWNqKW2bZx93kvzegP6h7XN8M) and [What makes for a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [Freeek, PlayStation blog](https://blog.playstation.com/2019/06/27/how-the-beat-saber-devs-make-their-game-feel-so-fun/) · [Cytoid patterns](https://sites.google.com/site/cytoidcommunity/charting/extra-information-on-charting/patterns) · BSMG wiki, [Representation](https://bsmg.wiki/mapping/intermediate-mapping.html).
 
+### 3.11 Esperto+ (`expertplus`), since 1.5.0
+The client on 25 December 2026, after playing the Esperto charts: he finishes them without failing, while on Beat Saber he plays the last level but one and still has room to grow. «Ci vuole anche una difficoltà per i super pro che sia veramente da fuori di testa.» So this level is **not** meant to be finished by a good player at the first try. It must still be fair: every cut on a real sound, every arrow visible, nothing a thumb cannot do. It is Esperto with everything the song still has to give, never another song.
+
+What changes in the game: the cubes come faster (1.0 s instead of 1.25), the timing window is tighter (0.135 before, 0.12 after). Client rules stay whole: a thumb never cuts the same way twice, never both thumbs to one side, one swipe = one cube, only the arrow on the cube.
+
+| | expertplus | expert, to compare |
+|---|---|---|
+| Swings/s over the song, ERROR | 4.4–6.8, aim 5.2–6.2 | 2.9–4.5 |
+| Swings/s, densest 4 s | 9.0; aim 7.5–8.8 in the last real drop | 6.0 |
+| …of one thumb | 4.75 | 3.5 |
+| One thumb, two cuts | ≥ 0.165 s (every 8th of every song) and ≥ 0.13 + 0.00045 · travel | 0.18; 0.15 + 0.0007 · travel |
+| Different thumbs | together or ≥ 0.085 s (every 16th of every song) | 0.10 |
+| 90° turn | ≥ 0.24 s, ≤ 12 % of the swings, never inside a run | 0.34, 6 % |
+| Around a double, also one up one down | 0.165 s: doubles in 8ths are allowed | 0.21 |
+| Other thumb silent, swings in a row under 0.35 s | 8 | 4 |
+| Breather (no hit at all) | ≥ 0.34 s at least every 8 bars | 0.42 s, 4 bars |
+| Run of 16ths, always alternating thumbs | up to 32 hits | up to 16 |
+| …of 3–8 hits | any move the distance allows | one row or one lane, then one row |
+| …of 9–16 | one row or one lane per step | in place |
+| …of 17–32 | in place or one row, only in a drop or a build, ≤ 6 in a song, half a beat of rest after it | never |
+| Notes in doubles · diagonals · L/R | 12–50 % · 18–65 % · 0–20 % | 10–32 · 18–58 · 0–20 |
+| Clear view of the arrow | ≥ 0.28 s | 0.35 |
+
+In 16ths, same order as the table of §3.10 (one thumb · different thumbs · 90° turn · around a double · one up one down · same slot, outer lane · breather): 163–177 BPM **2 · 1 · 3 · 2 · 2 · 2 · 4**; 141–155 the same; 104–130 **2 · 1 · 2 · 2 · 2 · 2 · 3**. What one thumb can do on two consecutive 8ths: at 175–177 BPM in place, in place with a 135° turn, or one row; at 155–163 also one lane; at 141 and slower anything in its half.
+
+Hit rates of the simulated players on patterns that never stop (3 bars on, 1 off), average / good / expert player [M]:
+
+| 8ths of the song | 110 BPM | 130 | 141 | 155 | 163 | 176 |
+|---|---|---|---|---|---|---|
+| one thumb in 8ths, in place | 100/100/100 | 100/100/100 | 100/100/100 | 99/100/100 | 98/100/100 | 92/100/100 |
+| …a lane at every stroke | 98/100/100 | 89/99/100 | 76/99/100 | 66/87/100 | 64/80/100 | too far |
+| run of 16ths, one row | 100/100/100 | 98/100/100 | 86/100/100 | 70/100/100 | 64/98/100 | 61/95/100 |
+| run climbing and falling over three rows | 98/100/100 | 82/100/100 | 71/100/100 | 64/98/100 | 61/91/100 | 57/81/100 |
+| run of slanted cuts that changes lane | 66/100/100 | 56/77/100 | 54/74/100 | 48/67/99 | 45/65/99 | 42/55/99 |
+| both thumbs together in 8ths, one row | 100/100/100 | 95/100/100 | 63/100/100 | 60/100/100 | 57/98/100 | 51/95/100 |
+
+So the hard part is not the number of cubes but the moves inside a run: long runs stay simple, short ones (up to 8) may do everything.
+
+**What to use the room for**, in this order: (1) every drum stroke Esperto leaves out, so that one thumb plays the whole drum pattern; (2) the complete tune or arpeggio on the other thumb, with its fast notes; (3) doubles where drums and tune strike together, also several in a row in 8ths; (4) runs of 16ths where the song really has 16ths (rolls, arpeggios, hats that lead, fast riffs); (5) 90° turns and slanted cuts where the tune turns. Not: weak hats or the 16ths of the bass alone as filling, or a run where nothing runs. Contrast makes it crazy: a break that breathes, then a wall. One passage in the last drop is the one people will film: give it a figure of its own.
+
+Player limits (`tests/playable.mjs`): expert preset ≥ 99 %, good ≥ 95 % and does not fail, average expected to fail (above 90 % is a warning: too soft). The level number may go above 10.
+
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
 Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Since 1.2.4 landscape is seen a little from above (vanishing point just above the grid, client: «alza la visuale»): it hides less than the table says, so the table is on the safe side. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
@@ -287,7 +329,7 @@ Check singles, stacks and chain heads, not links. In the old hard charts 32 of 1
 The hit code accepts any arrow within 67.5° as soon as its window opens. If B sits in A's slot, or one step along A's arrow, and B is a dot or points within 67.5° of A, then A's follow-through cuts B early and B loses 15–30 points. So: gap ≥ **0.37 / 0.35 / 0.33 / 0.30 s** (easy … expert), or make it a chain. Applies across thumbs too. The exact reverse is safe at any legal gap [M].
 A real swipe is longer than the arrow. An inward stroke that ends on an inner lane also reaches the other thumb's inner lane, one row up or down included, while that note's window is already open. So the search never puts there a note whose arrow (± 45°) agrees with the stroke before `windowEarly` + 0.10 s (**0.34 / 0.32 / 0.30 / 0.265 s**), and avoids the same with one lane more in between. The validator swipes from 75 px before to 95 px after the slot at 1300 px/s, against both hit circles of the game (slot and flying note), on 844 × 390, 390 × 844 and 667 × 375: a note cut > 0.10 s early that way is a W. [M: 78 → 13 notes in the 24 charts that longer and faster strokes could steal]
 
-## 5. The four difficulties of one song
+## 5. The difficulties of one song (Esperto+: §3.11)
 - **Order of work**: (1) build `hard` with the present rhythm code and weights; (2) `expert` = all hits of hard + more real sounds (off 16ths, second layer, runs); (3) `normal` = a subset of hard on 8ths; (4) `easy` = a subset of normal. Rank by onset strength × metric weight × phrase role. ≥ 92 % of a level's hits exist in the next one up (W; old charts 79–96 %). Drop downbeats, impacts and the final hit are in all four.
 - **Placement** is searched again per level. Accents keep their type where the level allows it (chain of 3 → 2 → single; stack → single; double stays a double).
 - **Steps**: swings/s and the densest 4 s of a level = 60–90 % of the level above. [S]

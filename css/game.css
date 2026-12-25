@@ -617,5 +617,5 @@
   .tut-trail, .play-sheen { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cv-core, .list-edge .ico, .diff-expert.is-on::after { animation: none !important; }
+  .cv-core, .list-edge .ico, .diff-expert.is-on::after, .diff-expertplus.is-on::after { animation: none !important; }
 }

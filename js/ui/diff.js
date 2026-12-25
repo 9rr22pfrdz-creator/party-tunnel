@@ -1,6 +1,6 @@
 // Party Tunnel UI — everything the screens need to know about difficulties, in one place.
 // Ids, order and fallback labels come from the shared config; each id has its own accent in
-// css/base.css (.diff-easy … .diff-expert), so no screen ever tests for a specific id.
+// css/base.css (.diff-easy … .diff-expertplus), so no screen ever tests for a specific id.
 import { DIFFICULTY, DIFFICULTY_ORDER } from '../config.js';
 
 const orderOf = (id) => {
@@ -16,13 +16,13 @@ export function diffsOf(song) {
     .sort((a, b) => orderOf(a.id) - orderOf(b.id));
 }
 
-/** LEGACY-SHELF: all the difficulties, those the song does not have marked `off` (shown, not selectable). */
-export const withMissing = (list) => diffsOf(null).map((d) => list.find((x) => x.id === d.id) || { ...d, off: true });
+/** LEGACY-SHELF: all the difficulties, those the song does not have marked `off` (shown, not selectable); Esperto+ came later. */
+export const withMissing = (list) => diffsOf(null).filter((d) => d.id !== 'expertplus' || list.some((x) => x.id === d.id)).map((d) => list.find((x) => x.id === d.id) || { ...d, off: true });
 
-/** Chart level 1–10, or 0 when unknown. */
+/** Chart level 1–10 (above 10 on Esperto+: all the bars lit, the number says the rest), or 0 when unknown. */
 function levelOf(d) {
   const n = Math.round(Number(d?.level));
-  return n >= 1 ? Math.min(10, n) : 0;
+  return n >= 1 ? Math.min(15, n) : 0;
 }
 
 export function songLevel(song, diffId) {

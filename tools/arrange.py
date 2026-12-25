@@ -95,6 +95,7 @@ def chart(song, level, text):
 
 
 SHOWN = ('kick', 'clap', 'drums-mid', 'hat', 'bass', 'melody', 'lead')
+LABELS = dict(easy='Facile', normal='Medio', hard='Difficile', expert='Esperto', expertplus='Esperto+')
 SIGN = dict(U='↑', D='↓', L='←', R='→', UL='↖', UR='↗', DL='↙', DR='↘', ANY='•')
 
 
@@ -154,7 +155,11 @@ def update_catalog(m, res):
     path = os.path.join(ROOT, 'songs.json')
     with open(path, encoding='utf-8') as f:
         cat = json.load(f)
-    for d in next(s for s in cat['songs'] if s['id'] == m['song'])['difficulties']:
+    levels = next(s for s in cat['songs'] if s['id'] == m['song'])['difficulties']
+    if not any(d['id'] == m['difficulty'] for d in levels):
+        levels.append({'id': m['difficulty'], 'label': LABELS[m['difficulty']], 'map': 'maps/%s.%s.json' % (m['song'], m['difficulty'])})
+        levels.sort(key=lambda d: V.DIFFS.index(d['id']))
+    for d in levels:
         if d['id'] == m['difficulty']:
             d['noteCount'], d['level'] = len(m['notes']), res['stats']['level']
     with open(path, 'w', encoding='utf-8') as f:

@@ -90,8 +90,8 @@ for (const diff of DIFFICULTY_ORDER) {
 
 // ---------------------------------------------------------------------------
 // Difficulty table
-test('difficulty: four levels, each faster and stricter than the one before', () => {
-  eq(DIFFICULTY_ORDER.join(), 'easy,normal,hard,expert');
+test('difficulty: five levels, each faster and stricter than the one before', () => {
+  eq(DIFFICULTY_ORDER.join(), 'easy,normal,hard,expert,expertplus');
   eq(Object.keys(DIFFICULTY).sort().join(), [...DIFFICULTY_ORDER].sort().join(), 'order lists every entry');
   for (let i = 0; i < DIFFICULTY_ORDER.length; i++) {
     const d = DIFFICULTY[DIFFICULTY_ORDER[i]], p = i ? DIFFICULTY[DIFFICULTY_ORDER[i - 1]] : null;

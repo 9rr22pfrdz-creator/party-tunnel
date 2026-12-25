@@ -85,7 +85,7 @@ export function legacyShelfTests({ ok, eq, near }, chartChecks) {
       a.focus('m1', 'expert'); await a.getBuffer('m1'); await settle();
       eq(log.splice(0).join(), 'm1,m2,m0', 'main list only'); ok(!maps.some((k) => /track/.test(k)), 'no old chart');
       a.focus('track2', 'hard'); await a.getBuffer('track2'); await settle();
-      eq(log.splice(0).join(), 'track2,track3,track1,track4', 'old list only'); eq(maps.length, 12 + 8, 'charts');
+      eq(log.splice(0).join(), 'track2,track3,track1,track4', 'old list only'); eq(maps.length, 3 * DIFFICULTY_ORDER.length + 8, 'charts');
       eq(a.stats().decoded.length, 2, 'budget of 2.5 songs over both lists'); ok(a.hasBuffer('track2'), 'the selected one stays');
     }],
   ];

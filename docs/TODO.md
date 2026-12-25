@@ -95,7 +95,9 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | jerseyclub · Rubber City (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 | drumandbass · Night Circuit (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 
-- [ ] parere del cliente sull'Esperto nuovo; solo dopo decidere se serve un livello «Esperto+» (idea sua, «vediamo se è il caso»)
+- [x] parere del cliente sull'Esperto (25 dicembre 2026): riesce a finire le canzoni senza fallire, vuole un gradino in più «per i super pro
+  che sia veramente da fuori di testa»
+- [ ] **Esperto+** per tutte le dodici canzoni (regole: `MAPPING.md` §3.11). Fatte finora: nessuna
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 

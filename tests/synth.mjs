@@ -11,6 +11,7 @@ export const DENSITY = {
   normal: { swings: 2.0, rest: 0.38, chain: [2, 3] },
   hard: { swings: 2.7, rest: 0.27, chain: [3, 4] },
   expert: { swings: 3.7, rest: 0.18, chain: [3, 5] },
+  expertplus: { swings: 5.6, rest: 0.165, chain: [2, 2] },
 };
 
 /** Tempos whose 16th-note grid lands right on the shortest rests above (0.5505, 0.381, 0.273, 0.182 s). */

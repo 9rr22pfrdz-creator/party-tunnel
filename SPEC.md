@@ -18,7 +18,8 @@ any thumb may cut any note, generosity first). Dot notes (no arrow) accept any d
 direction, cut with ONE swipe. Notes change color late in their approach — slowly at first, then
 fast — so the color change itself tells the player "cut now". Combo, multiplier (×1/×2/×4/×8),
 accuracy %, energy bar, final rank. Six songs (more will follow, up to ~25) × four difficulties
-(Facile, Medio, Difficile, Esperto; ids `easy`, `normal`, `hard`, `expert`).
+(Facile, Medio, Difficile, Esperto; ids `easy`, `normal`, `hard`, `expert`). Since 1.5.0 a fifth one, Esperto+ (`expertplus`,
+docs/MAPPING.md §3.11), may exist for a song; a song without it simply does not list it.
 
 **v1.1 addendum (overrides anything below that disagrees)**
 - Song ids: `synthwave moombahton nudisco phonk1 phonk2 dubstep` (the only songs of `songs.json`).
