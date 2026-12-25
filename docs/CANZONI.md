@@ -1,34 +1,41 @@
 # Canzoni: fatte e da generare
 
 Le genera il cliente con Suno (piano Pro) e le manda **una per volta: brano intero e tutte le tracce separate**. Prompt rivisti il
-24 dicembre 2026 su quello che avevano insegnato le prime sei. **Provati due (Chiptune e Afro house): funzionano così come sono**,
-canzoni già della durata giusta (2:00 e 1:46), riff chiaro, due drop. Nessun taglio da fare.
+24 dicembre 2026 su quello che avevano insegnato le prime sei. **Provati sei (Chiptune, Afro house, Happy hardcore, Cyber metal, Jersey
+club, Drum and bass): funzionano così come sono**, riff chiaro, due o tre drop. Quattro erano già lunghe giuste; Happy hardcore e Jersey club uscite di 1:21, allungate qui.
 
-## Nel gioco (8)
+## Nel gioco (12)
 
 1 Synthwave (Neon Horizon) · 2 Moombahton (Tropic Voltage) · 4 Nu-disco (Mirrorball Fever) · 8 Drift phonk, due versioni (Midnight
-Cowbell, Ghost Drift) · 13 Melodic dubstep (Gravity Bloom) · 17 Chiptune (Pixel Rush) · 5 Afro house (Marimba Moon). I titoli degli ultimi due sono provvisori.
+Cowbell, Ghost Drift) · 13 Melodic dubstep (Gravity Bloom) · 17 Chiptune (Pixel Rush) · 5 Afro house (Marimba Moon) · 19 Happy
+hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit). I titoli degli ultimi sei sono provvisori.
 
-Da sapere sulle ultime due, se si rileggono: in Chiptune la melodia **non è nelle tracce separate** nelle battute 0–23 e 67–74, in Afro
+Da sapere su Chiptune e Afro house, se si rileggono: in Chiptune la melodia **non è nelle tracce separate** nelle battute 0–23 e 67–74, in Afro
 house la marimba manca nelle battute 16–19: nel brano intero c'è, quindi va letta lì. In `analysis/chiptune.json` i due «drop» sono stati
 spostati a mano sul colpo vero (77,90 e 104,16 s): rifacendo l'analisi vanno rimessi. In Chiptune la griglia comincia un quarto prima:
 la battuta vera parte dal passo 4.
 
-## Da generare (13), nell'ordine consigliato
+Le quattro del 25 dicembre 2026. **Allungate** (`tools/song_edits.json`, si salta indietro in un punto preciso; nessun rallentamento): Happy
+hardcore da 1:21 a 1:43 (le battute 35–50, drop centrale + pausa + rullata, si sentono due volte), Jersey club da 1:21 a 1:55 (battute
+24–43; i due passaggi coincidono al 99 %, la giunta è a 75,2 s). Cyber metal durava già 2:06, Drum and bass 1:39. Happy hardcore e Cyber metal **partono in
+levare** (un quarto; mezza battuta e un sedicesimo): `pickup` in `song_edits.json` dice agli strumenti dove comincia la battuta 0. La happy hardcore va in
+realtà a 177 bpm, non 170, la drum and bass a 175: un sedicesimo dura 85 ms, quindi niente coppie di sedicesimi a nessun livello.
+Anche in `analysis/jerseyclub.json` i segni «drop» sono stati corretti a mano: dalle battute 31 e 51 (torna la cassa) alle 32 e 52 (il colpo
+vero, dopo il silenzio), e la 64 è diventata l'ultimo drop.
+In `analysis/cybermetal.json` parti e «drop» sono scritti a mano (battute 8, 32, 60 e 72): quelli automatici cadevano una battuta prima.
+In `analysis/drumandbass.json` il secondo «drop» è stato spostato dalla battuta 28 alla 32, e i due colpi grossi del finale sono 64 e 68.
 
-1. **n. 19 Happy hardcore**: `happy hardcore, 170 bpm, bouncy hardcore kick, catchy euphoric piano stab riff, bright synth lead, super energetic, tight drum fills, short intro, short breakdown, two explosive drops, instrumental`
-2. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`
-3. **n. 18 Cyber metal**: `cyber metal, industrial rock, 160 bpm, tight distorted guitar riff with clear accents, steady kick, big snare, aggressive synth bass, tight drum fills, short intro, two heavy drops, instrumental`
-4. **n. 12 Jersey club**: `jersey club, 140 bpm, bouncy syncopated five-kick pattern, short catchy synth stab riff, squeaky synth hits, energetic and playful, tight drum fills, short intro, two high energy drops, instrumental`
-5. **n. 20 Drum and bass**: `neurofunk drum and bass, 174 bpm, punchy breakbeats, crisp snare on 2 and 4, catchy staccato bass riff, short synth stabs, big build-ups, short intro, short breakdown, two massive drops, instrumental`
-6. **n. 10 Big beat**: `big beat, breakbeat, 132 bpm, chunky straight breakbeats, catchy distorted bass riff, short rock guitar stabs, punchy snare fills, short intro, short breakdown, two explosive drops, instrumental`
-7. **n. 16 Hardstyle**: `euphoric hardstyle, 150 bpm, punchy distorted kick on every beat, reverse bass, catchy heroic lead melody with short notes, snare roll build-ups, short intro, short breakdown, two hard-hitting drops, instrumental`
-8. **n. 7 Electro house**: `electro house, big room, 128 bpm, massive kick, simple catchy synth lead riff with short notes, snare roll build-ups, short intro, two huge drops with a short breakdown, instrumental`
-9. **n. 11 Trance**: `uplifting trance, 138 bpm, driving kick and offbeat bass, catchy plucked supersaw melody, short intro, short euphoric breakdown, snare roll build-ups, two massive emotional drops, instrumental`
-10. **n. 15 Future bass**: `future bass, 150 bpm, bright supersaw chord stabs, catchy plucky synth lead, punchy drums, big snare, colorful and playful, snare roll build-ups, two euphoric drops, short intro, instrumental`
-11. **n. 14 Psytrance**: `psychedelic trance, 143 bpm, four-on-the-floor kick, offbeat bass, catchy plucked lead riff with short notes, short intro, short breakdown, snare roll build-ups, two explosive drops, instrumental`
-12. **n. 9 Techno**: `peak-time techno, 132 bpm, pounding four-on-the-floor kick, hypnotic short synth stab riff, industrial percussion, touches of acid, short intro, tense build-ups, two dark drops, instrumental`
-13. **n. 6 Electro swing**: `electro swing, 124 bpm, straight four-on-the-floor beat, punchy vintage brass stabs, catchy clarinet riff, upright bass, playful and bouncy, short intro, short breakdown, two big drops, instrumental`
+## Da generare (9), nell'ordine consigliato
+
+1. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`
+2. **n. 10 Big beat**: `big beat, breakbeat, 132 bpm, chunky straight breakbeats, catchy distorted bass riff, short rock guitar stabs, punchy snare fills, short intro, short breakdown, two explosive drops, instrumental`
+3. **n. 16 Hardstyle**: `euphoric hardstyle, 150 bpm, punchy distorted kick on every beat, reverse bass, catchy heroic lead melody with short notes, snare roll build-ups, short intro, short breakdown, two hard-hitting drops, instrumental`
+4. **n. 7 Electro house**: `electro house, big room, 128 bpm, massive kick, simple catchy synth lead riff with short notes, snare roll build-ups, short intro, two huge drops with a short breakdown, instrumental`
+5. **n. 11 Trance**: `uplifting trance, 138 bpm, driving kick and offbeat bass, catchy plucked supersaw melody, short intro, short euphoric breakdown, snare roll build-ups, two massive emotional drops, instrumental`
+6. **n. 15 Future bass**: `future bass, 150 bpm, bright supersaw chord stabs, catchy plucky synth lead, punchy drums, big snare, colorful and playful, snare roll build-ups, two euphoric drops, short intro, instrumental`
+7. **n. 14 Psytrance**: `psychedelic trance, 143 bpm, four-on-the-floor kick, offbeat bass, catchy plucked lead riff with short notes, short intro, short breakdown, snare roll build-ups, two explosive drops, instrumental`
+8. **n. 9 Techno**: `peak-time techno, 132 bpm, pounding four-on-the-floor kick, hypnotic short synth stab riff, industrial percussion, touches of acid, short intro, tense build-ups, two dark drops, instrumental`
+9. **n. 6 Electro swing**: `electro swing, 124 bpm, straight four-on-the-floor beat, punchy vintage brass stabs, catchy clarinet riff, upright bass, playful and bouncy, short intro, short breakdown, two big drops, instrumental`
 
 ## Perché sono scritti così
 

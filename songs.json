@@ -384,6 +384,142 @@
           "level": 9
         }
       ]
+    },
+    {
+      "id": "happyhardcore",
+      "title": "Sugar Rocket",
+      "genre": "Happy hardcore",
+      "artist": "",
+      "audio": "assets/audio/happyhardcore.mp3",
+      "bpm": 177,
+      "duration": 103.25,
+      "musicEnd": 103.02,
+      "preview": {
+        "start": 47.99,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 335,
+        "hueB": 55
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/happyhardcore.easy.json",
+          "noteCount": 149,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/happyhardcore.normal.json",
+          "noteCount": 230,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/happyhardcore.hard.json",
+          "noteCount": 329,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/happyhardcore.expert.json",
+          "noteCount": 433,
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "cybermetal",
+      "title": "Chrome Riot",
+      "genre": "Cyber metal",
+      "artist": "",
+      "audio": "assets/audio/cybermetal.mp3",
+      "bpm": 163,
+      "duration": 126.8,
+      "musicEnd": 126.12,
+      "preview": {
+        "start": 87.92,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 185,
+        "hueB": 5
+      },
+      "difficulties": [
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/cybermetal.hard.json",
+          "noteCount": 400,
+          "level": 7
+        }
+      ]
+    },
+    {
+      "id": "jerseyclub",
+      "title": "Rubber City",
+      "genre": "Jersey club",
+      "artist": "",
+      "audio": "assets/audio/jerseyclub.mp3",
+      "bpm": 142,
+      "duration": 115.4,
+      "musicEnd": 115.14,
+      "preview": {
+        "start": 13.51,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 85,
+        "hueB": 255
+      },
+      "difficulties": [
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/jerseyclub.hard.json",
+          "noteCount": 365,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/jerseyclub.expert.json",
+          "noteCount": 482,
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "drumandbass",
+      "title": "Night Circuit",
+      "genre": "Drum and bass",
+      "artist": "",
+      "audio": "assets/audio/drumandbass.mp3",
+      "bpm": 175,
+      "duration": 98.92,
+      "musicEnd": 98.57,
+      "preview": {
+        "start": 65.82,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 155,
+        "hueB": 300
+      },
+      "difficulties": [
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/drumandbass.hard.json",
+          "noteCount": 303,
+          "level": 7
+        }
+      ]
     }
   ]
 }

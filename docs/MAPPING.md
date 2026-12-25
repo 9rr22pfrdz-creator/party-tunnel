@@ -226,12 +226,12 @@ If a chart that the client likes breaks one of these, change the number and writ
 
 **The limits of time, in 16ths** (gaps of §2 at the speed of each song; the distance formula of §3.2 may ask for more):
 
-| least distance, in 16ths | chiptune 155 BPM | dubstep 141 | phonk1, phonk2 130 | afrohouse 124 | nudisco 123 | synthwave 110 | moombahton 104 |
-|---|---|---|---|---|---|---|---|
-| easy | 6 · 3 · 13 · 5 · 9 · 7 · 11 | 6 · 3 · 12 · 4 · 8 · 6 · 10 | 5 · 3 · 11 · 4 · 7 · 6 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 4 · 2 · 9 · 3 · 6 · 5 · 8 | 4 · 2 · 9 · 3 · 6 · 5 · 7 |
-| normal | 4 · 2 · 10 · 4 · 4 · 6 · 8 | 4 · 2 · 9 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 3 · 2 · 8 · 3 · 3 · 4 · 7 | 3 · 2 · 7 · 3 · 3 · 4 · 6 | 3 · 2 · 7 · 3 · 3 · 4 · 6 |
-| hard | 3 · 1 · 10 · 3 · 4 · 5 · 6 | 3 · 1 · 9 · 2 · 3 · 5 · 6 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 2 · 1 · 7 · 2 · 3 · 4 · 4 | 2 · 1 · 7 · 2 · 3 · 4 · 4 |
-| expert | 2 · 1 · 4 · 3 · 3 · §4.1 · 5 | 2 · 1 · 4 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 |
+| least distance, in 16ths | happyhardcore 177 BPM, drumandbass 175 | cybermetal 163 | chiptune 155 | dubstep 141, jerseyclub 142 | phonk1, phonk2 130 | afrohouse 124 | nudisco 123 | synthwave 110 | moombahton 104 |
+|---|---|---|---|---|---|---|---|---|---|
+| easy | 7 · 3 · 14 · 5 · 10 · 7 · 12 | 6 · 3 · 13 · 5 · 9 · 7 · 11 | 6 · 3 · 13 · 5 · 9 · 7 · 11 | 6 · 3 · 12 · 4 · 8 · 6 · 10 | 5 · 3 · 11 · 4 · 7 · 6 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 5 · 2 · 10 · 4 · 7 · 5 · 9 | 4 · 2 · 9 · 3 · 6 · 5 · 8 | 4 · 2 · 9 · 3 · 6 · 5 · 7 |
+| normal | 5 · 2 · 11 · 5 · 5 · 6 · 9 | 4 · 2 · 10 · 4 · 4 · 6 · 8 | 4 · 2 · 10 · 4 · 4 · 6 · 8 | 4 · 2 · 9 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 4 · 2 · 8 · 4 · 4 · 5 · 7 | 3 · 2 · 8 · 3 · 3 · 4 · 7 | 3 · 2 · 7 · 3 · 3 · 4 · 6 | 3 · 2 · 7 · 3 · 3 · 4 · 6 |
+| hard | 4 · 2 · 11 · 3 · 4 · 6 · 7 | 3 · 1 · 10 · 3 · 4 · 5 · 6 | 3 · 1 · 10 · 3 · 4 · 5 · 6 | 3 · 1 · 9 · 2 · 3 · 5 · 6 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 3 · 1 · 8 · 2 · 3 · 4 · 5 | 2 · 1 · 7 · 2 · 3 · 4 · 4 | 2 · 1 · 7 · 2 · 3 · 4 · 4 |
+| expert | 3 · 2 · 4 · 3 · 3 · §4.1 · 5 | 2 · 1 · 4 · 3 · 3 · §4.1 · 5 | 2 · 1 · 4 · 3 · 3 · §4.1 · 5 | 2 · 1 · 4 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 4 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 | 2 · 1 · 3 · 2 · 2 · §4.1 · 3 |
 
 In each cell, in this order: one thumb, two cuts · hits of different thumbs · 90° turn · free time around a double · around a one up one down · same slot again, same thumb · the breather (no hit at all).
 
@@ -350,11 +350,14 @@ The songs were lengthened by repeating bars (`tools/song_edits.json`), and they 
 | phonk1 | bars 12–27, 22.1 s | bars 28–43, 51.6 s | 30 s of repeat, goes on to bar 47 |
 | phonk2 | bars 21–32, 38.7 s | bars 33–44, 60.7 s | |
 | dubstep | bars 21–32, 35.9 s | bars 33–44, 56.3 s | |
+| happyhardcore | bars 35–50, 48.0 s | bars 51–66, 69.7 s | then the last drop, bar 67 |
+| jerseyclub | bars 24–43, 40.6 s | bars 44–63, 74.4 s | bars 64–66 begin like it once more |
+| chiptune, afrohouse, cybermetal, drumandbass | not edited | | |
 | moombahton | not edited | | bars 42–46 sound like 16–20 |
 
 - **Find repeats from the analysis**, not from this table: runs of ≥ 4 bars whose 16-step onset vectors have cosine ≥ 0.97 with the bars L ≥ 4 earlier. It must work for songs added later.
 - **Second pass** = same rhythm mask (≥ 75 % of the hits shared: the music is the same), **mirrored figure** (L↔R thumbs and lanes), plus one change every 2 bars: vertical motif → diagonal, single accent → chain or stack, chain → double, or L-R alternation → question and answer. **Third pass** = a motif not used before, or the first one with the densest endings. Later passes are never easier.
-- Check: swings with the same thumb, direction and slot at the same step in both passes ≤ 35 % (W), > 50 % ERROR. All levels. The ERROR is only for copied audio (≥ 4 bars in a row at cosine ≥ 0.99: exactly the five edits above); passages that merely sound alike (moombahton 42–46) get the W, and only if ≥ 16 bars apart, because closer ones are the loop of one passage (next line).
+- Check: swings with the same thumb, direction and slot at the same step in both passes ≤ 35 % (W), > 50 % ERROR. All levels. The ERROR is only for copied audio (≥ 4 bars in a row at cosine ≥ 0.99: exactly the edits above); passages that merely sound alike (moombahton 42–46) get the W, and only if ≥ 16 bars apart, because closer ones are the loop of one passage (next line).
 - Inside a pass the loop repeats every 2 bars: there §3.6 applies (A A′ A B), copying is welcome.
 
 ## 9. Renderer and UI recommendations
