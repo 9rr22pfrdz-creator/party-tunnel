@@ -615,7 +615,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .res-rank-burst, .title-halo, .cv-spin, .cv-spin2, .fail-title::before, .fail-title::after,
-  .tut-trail, .play-sheen { animation: none !important; }
+  .tut-trail, .play-sheen::before { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-core, .list-edge .ico, .diff-expert.is-on::after, .diff-expertplus.is-on::after { animation: none !important; }
