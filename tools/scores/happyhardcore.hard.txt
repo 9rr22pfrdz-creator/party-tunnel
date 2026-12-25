@@ -26,11 +26,12 @@
 #   A2 the thumbs swap; one more note of the tune (20:02). B both thumbs are the hammer, one cut each in turn; five cuts a bar, so
 #   every bar comes back mirrored. C left = kick on 0 and 8, right = stabs; 51-56 mirrored, with other gestures. A3 left = kicks,
 #   right = stabs of C: the two ideas of the song together, the fullest bars.
-# Intro and breaks: both thumbs share the piano. 43-46 and 59-62 only 0 7 12 (or 14): the push stays, the filling goes.
+# Intro and breaks: both thumbs share the piano. 43-46 and 59-62 only 0 7 12 (or 10, 14): the push stays, the filling goes.
 # Doubles only where something starts or stops. "Close, silence, open": 17:08 -> 19:00, 50:08 -> 51:00, 66:08 -> 67:00, 74:08 -> 75:00.
-# One up one down only where the drums stop and come back (30:08, 31:00, 43:00, 59:00); both up on 45:00 and 61:00.
+# One up one down only where the drums stop and come back (30:08, 31:00, 38:08, 43:00, 54:08, 59:00); both up on 45:00 and 61:00.
 # Breathers: 4:07, 7:11, 16:00, 17:08, 22:07 (the roll is not played), 30:00, 38, 41, 43:00, 45:00, 50:08, and the same again.
-# Not played on purpose: all the snare rolls and dives before a part (the silence is worth more), the kick on 8 of the A drops.
+# Not played on purpose: all the snare rolls and dives before a part (the silence is worth more), the kick on 8 of the A drops, the 10 of the
+# tune in A1 and A2 (the kick on 12 is there instead; the levels around take it up).
  1 | 7 D01                              | 14 U01
  2 | 4 U01                              | 10 D01
  3 | 0 D01, 7 U02                       | 4 U02

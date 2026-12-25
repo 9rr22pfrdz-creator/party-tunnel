@@ -1,0 +1,107 @@
+# Sugar Rocket (happy hardcore, 177 BPM), Facile: the Medio with things taken away (every hit exists there). At this speed an 8th is far
+# too fast: at least a beat between two hits, two beats for one thumb. The song is described at the top of the hard score.
+# The push of the tune (step 7) is off the 8ths and cannot be played here. The way round it: DUM on the 0 of every bar, and the answer on
+# what the tune and the kick have in common, 4 or 12, then on the 10. No cut on the 8 of the A parts: there the ear is still on the push.
+#   1-5    intro   one cut a bar, thumb after thumb
+#   6-7            two chords, low then high; again mirrored. 8-9 the chopped chord, the last cut a long way before the drop
+#   10-15  A1      right = the 0, left = before it and after it: 0 12 | 0 4. Three beats in a row, "ta DUM ta", and a rest
+#   16-18  break   16:00 one up one down; the two held chords sideways, outwards
+#   19-24  A2      the same, and the 10 of the tune in the second bar: 0 12 | 0 4 10
+#   25-26  break   one cut a bar
+#   27-34  B       hammer in the middle, 0 8 0, thumb after thumb, two down, two up; 30 = two chords, sideways; 33 on the beat, 0 4 8;
+#                  34 the stutter, inwards
+#   35-40  C       opens sideways. Left = the kick on 0, right = the stab on 10, then the B on 8: 0 10 | 0 8. 38 = two chords, both up
+#   41-46  break   41 stops; the piano 0 12 | 0
+#   47-50  build   one cut, two, three; then both up and one second of silence
+#   51-56  C       again, right first; 53 and 55 have one stab more, 0 6 10, and there the thumbs change place
+#   57-66          = 41-50 mirrored, the held chords of the piano sideways
+#   67-72  A3      last drop, the fullest: 0 4 12 | 0 4 10, strictly thumb after thumb; 70 breathes
+#   73-75  end     two chords like bar 7, one cut, both down
+# Cuts per bar: intro 1.3, A1 2.2, A2 2.5, B 1.9, C 2.3 then 2.5, A3 2.8, breaks 1-1.7, builds 2.
+# Up and down; sideways only on held chords and stops, where the thumb has about a bar to turn. No diagonals: they are the news of
+# the Medio. No thumb cuts the same way twice in a row. Doubles where a part begins or stops: down, up before a drop (50 66) and on the
+# chord 38:08, opening on 35, one up one down only on 16:00.
+# Longest wait one bar (1.4 s), only outside the drops; inside them 12 steps (1 s).
+# Warning kept: queue 19:12 = five hits on the screen for a moment, the first two bars of A2.
+
+ 1 | -                      | 14 U01
+ 2 | 10 U01                 | -
+ 3 | -                      | 0 D01
+ 4 | 0 D01                  | -
+ 5 | -                      | 0 U01
+ 6 | 0 U00                  | 6 D02
+ 7 | 6 D02                  | 0 U00
+ 8 | 12 U01                 | 4 D01
+ 9 | -                      | 4 U01
+# A1: right = the 0, left = 12 and 4
+10 | 0 D02, 12 U01          | 0 D02
+11 | 4 D10                  | 0 U02
+12 | 12 U01                 | 0 D01
+13 | 4 D10                  | 0 U02
+14 | 12 U01                 | 0 D01
+15 | 4 D10                  | 0 U02
+16 | 0 U02                  | 0 D01
+17 | 0 O01                  | 8 O01
+18 | 4 U01                  | -
+# A2: the same with the 10
+19 | 0 D02                  | 0 D02, 12 U01
+20 | 0 U02, 10 D01          | 4 D10
+21 | 12 U02                 | 0 U01
+22 | 4 D10                  | 0 D01
+23 | 12 U02                 | 0 U01
+24 | 4 D10                  | 0 D01, 10 U02
+25 | 0 U02                  | -
+26 | -                      | 0 O01
+# B: the hammer
+27 | 0 D01                  | 0 D01, 8 U11
+28 | 0 U11                  | -
+29 | 8 D11                  | 0 D11
+30 | 8 O01                  | 0 O01
+31 | 8 D11                  | 0 D11
+32 | -                      | 0 U11
+33 | 0 U01, 8 D01           | 4 D01
+34 | -                      | 4 I01
+# C: left = kick, right = stabs
+35 | 0 O01                  | 0 O01, 10 I01
+36 | 0 D01                  | 8 U02
+37 | 0 U00                  | 10 D11
+38 | 0 D01, 8 U01           | 8 U01
+39 | 0 D01                  | 10 D11
+40 | 0 U00                  | 8 U02
+41 | 0 D01                  | 0 D01, 12 U02
+42 | 8 U01                  | -
+43 | 12 D11                 | 0 D01
+44 | -                      | 0 U01
+45 | 0 U01                  | 12 D11
+46 | 0 O01                  | -
+47 | -                      | 0 O01
+48 | 0 D01                  | 8 U01
+49 | 0 U01, 8 D01           | 4 D10
+50 | 4 U02                  | 4 U02
+# C again, right first
+51 | 0 D02, 10 U02          | 0 D02
+52 | 8 D11                  | 0 U00
+53 | 6 U02                  | 0 D01, 10 U01
+54 | 0 D01                  | 8 O01
+55 | 0 U01, 10 D11          | 6 D02
+56 | 8 U02                  | 0 U00
+57 | 0 D01, 12 U02          | 0 D01
+58 | -                      | 8 U01
+59 | 0 O01                  | 12 O01
+60 | 0 I01                  | -
+61 | 12 U11                 | 0 I01
+62 | -                      | 0 U01
+63 | 0 D01                  | -
+64 | 8 U01                  | 0 D01
+65 | 4 D10                  | 0 U01, 8 D01
+66 | 4 U02                  | 4 U02
+# A3: thumb after thumb
+67 | 0 D02                  | 0 D02, 12 U01
+68 | 0 U02, 10 D01          | 4 D10
+69 | 4 U01                  | 0 U02, 12 D01
+70 | 0 D01                  | 4 U10
+71 | 0 U02                  | 4 D10, 12 U01
+72 | 0 D01, 10 U02          | 4 D10
+73 | 6 D02                  | 0 U00
+74 | 0 U01                  | -
+75 | 0 D01                  | 0 D01
