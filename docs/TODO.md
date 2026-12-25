@@ -40,6 +40,14 @@ solo del gioco se ne occupa per tutte le schermate (regole in `SPEC.md`, «Turni
 Provata dal cliente sull'iPhone: «mi sembra che funzioni tutto», tranne da un orizzontale all'altro, dove la cornice nera di iOS girava da un
 lato e il gioco dall'altro: ora girano insieme (1.3.1). Restano piccolezze: la barretta dell'elenco sparisce e ricompare; sull'iPad, da 2 a 3 colonne, le copertine si incrociano.
 
+## Titolo che spariva scegliendo una canzone, solo nell'app in orizzontale (corretto nella 1.5.3)
+Segnalato il 25 dicembre 2026, con uno screenshot. Nell'app la pagina è ruotata sul vetro (`#ui`), e lì WebKit confronta i ritagli
+(`overflow: hidden`) in un verso e le posizioni nell'altro: crede che il titolo non stia sopra lo sfondo che gira e lo disegna sotto. Con il
+telefono girato da una parte toccava la colonna di destra, dall'altra quasi tutte. Riprodotto nel simulatore, scheda per scheda.
+Regola: **ciò che sta sopra qualcosa che si muove ha un livello suo** (`will-change: transform`), senza lasciarlo indovinare al motore:
+ogni scheda, i pezzi di quella scelta, GIOCA, il voto dei risultati. Il riflesso di GIOCA usciva dal bordo: ora ha una sagoma sua (`clip-path`).
+Ogni animazione nuova nei menu va guardata nell'app nei due versi orizzontali: nel browser questo difetto non si vede.
+
 ## Titoli che sparivano cambiando difficoltà, solo nell'app (corretto nella 1.5.2)
 Segnalato il 25 dicembre 2026. Le barrette del livello si animavano con `transform`: a ogni cambio la pagina passava da 243 a 414 livelli
 grafici (misurati nel simulatore), titoli e sfondi delle schede compresi, e sul telefono il titolo mancava finché il suo non era pronto. Ora si
