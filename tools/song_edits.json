@@ -1,5 +1,5 @@
 {
-  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool).",
+  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool). pickup = 16ths before the first bar line (the song starts with an upbeat): the bars of analysis/ and of the scores count from there.",
   "songs": {
     "nudisco": {
       "file": "nu-disco__french_house__120_bpm.wav",
@@ -65,6 +65,34 @@
       "sha256": "814ef5d81d02ac76703e0eb441d07ac8030f8f77f8fb398f92707c9d1bc0d612",
       "bpm": 123,
       "jump": null
+    },
+    "happyhardcore": {
+      "file": "happy_hardcore__170_bpm_.wav",
+      "sha256": "3314b5d64efebc4554670dd244e19641c4a6ec5e257c56787b574d55b94c2074",
+      "bpm": 175.7,
+      "pickup": 4,
+      "jump": {
+        "from": 51,
+        "to": 35,
+        "pulse": 4
+      }
+    },
+    "cybermetal": {
+      "file": "cyber_metal__industrial_rock__160_bpm.wav",
+      "sha256": "bfe23e5381d8e0492f6b98fefc721e553eb064ba07a1cbe81b1a2e181c2f5c14",
+      "bpm": 162.8,
+      "pickup": 1,
+      "jump": null
+    },
+    "jerseyclub": {
+      "file": "jersey_club__140_bpm_.wav",
+      "sha256": "cf308e1b59e20f1256809bf2fc468e5023e78fa24624eb435e8505bd5382d345",
+      "bpm": 142,
+      "jump": {
+        "from": 44,
+        "to": 24,
+        "pulse": 8
+      }
     }
   }
 }

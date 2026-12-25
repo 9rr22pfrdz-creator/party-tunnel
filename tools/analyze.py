@@ -793,7 +793,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
         k0 = int(np.argmin(np.abs(g)))
         if abs(g[k0]) < 0.06:
             bev["estimated"] = d
-            d = int(K[k0]) % 16
+            d = (int(K[k0]) + EDITS[track].get("pickup", 0)) % 16      # a song may start with an upbeat
     log(f"bar phase: pulse {d} (mod 16), margin {bev['margin']:.2f}; evidence {bev}")
     in_music = (g >= ms - 0.05) & (g <= me)
     pulses = g[in_music]
