@@ -99,6 +99,10 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 
+- le quattro canzoni del 25 dicembre sono controllate solo da misure e simulazioni, nessuno le ha ancora giocate
+- happyhardcore Esperto: 16 e 67-72 (doppie fitte nell'ultimo ritornello); il taglio sul 7 nei ritornelli A è su un suono debole
+- cybermetal Difficile (3,27 tagli/s) e jerseyclub Difficile (3,26): i più pieni; nell'Esperto di cybermetal, 71:12 la chitarra al contrario resta senza tagli apposta
+- drumandbass Difficile, 33 e 41: il riff a tre lascia il tempo per una battuta e mezza; Esperto, 6-7: i quarti di giro sono la prima cosa da semplificare
 - synthwave Difficile (3,17 tagli/s) e phonk2 Difficile (3,24): i più pieni; in phonk2 togliere per primo il 12 del pollice destro in 16 e 18
 - moombahton: il ritornello lungo può stancare, soprattutto in Difficile
 - phonk2 Esperto, battuta 35: tre doppie in ottavi, la terza si legge male. Versione più facile:
