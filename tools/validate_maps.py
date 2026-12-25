@@ -116,7 +116,7 @@ RULES = {
         'slotGap': None, 'turnGap': 0.24, 'resetGap': 0.40, 'turnPct': 12, 'resetPct': 1,
         'sps': 5.6, 'peak': 9.0, 'peakThumb': 4.75, 'streak': 8, 'breather': (0.34, 8),
         'chainLinks': (2, 2), 'chains90': (0, 0), 'chainGap': 0.21, 'chainFirst': 8, 'stacks90': 0,
-        'doublePct': (12, 50), 'doubleFree': 0.165,
+        'doublePct': (12, 60), 'doubleFree': 0.165,
         'doubleDirs': [('D', 'D'), ('U', 'U')] + _OUT + _DIAG_OUT + [('U', 'D'), ('D', 'U')], 'innerPair': True,
         'diag': (18, 65), 'lr': (0, 20), 'dots': (0, 0), 'dotGap': 0.30,
         'view': 0.28, 'queue': 11, 'eatGap': 0.265, 'topGap': 0.36, 'innerTop': 12, 'midRow': (30, 75),
@@ -1114,6 +1114,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
                     outer += any(n['lane'] in (0, 3) for x in (s, o) for n in x['notes'])
                 inward = GV[s['eff']][0] > 0.1 if s['hand'] == 'L' else GV[s['eff']][0] < -0.1
                 mine, theirs = (1, 2) if s['hand'] == 'L' else (2, 1)
+                if diff == 'expertplus' and s['hand'] == 'L' and dt < 0.15 and tail_slot(s) == (1, tail_slot(s)[1]) and head_slot(o) == (2, tail_slot(s)[1]) \
+                        and not (s['dir'] == o['dir'] and s['dir'] in 'UD' and dt < SIMUL):
+                    W('thumbs-meet', 'both thumbs on the inner lanes of row %d, %.3f s apart' % (tail_slot(s)[1], dt), t=o['t0'], notes=s['notes'] + o['notes'])
                 if s['dir'] != 'ANY' and inward and tail_slot(s)[0] == mine and dt < 0.20 - 1e-6 \
                         and any(n['lane'] == theirs for n in o['notes']):
                     E('thumbs', '%s from lane %d while the other thumb is in lane %d (%.3f s apart, min 0.20)' % (s['dir'], mine, theirs, dt), t=s['t0'], hand=s['hand'], notes=s['notes'])
@@ -1657,8 +1660,9 @@ def validate_set(maps, ana=None, results=None):
         name = '%s -> %s' % (lo, hi)
         share = 100.0 * sum(near(hit_ts[hi], t, 0.005) for t in hit_ts[lo]) / len(hit_ts[lo])
         out['shared'][name] = round(share, 1)
+        lost = [t for t in hit_ts[lo] if not near(hit_ts[hi], t, 0.005)]
+        out.setdefault('missing', {})[name] = ' '.join('%d:%02d' % divmod(g.pulse(t), 16) for t in lost) or 'none'
         if share < 92 - PCT_TOL:
-            lost = [t for t in hit_ts[lo] if not near(hit_ts[hi], t, 0.005)]
             R_.W('set-shared', '%s: only %.0f %% of the hits exist one level up (aim 92)' % (name, share), t=lost[0])
         for key, what, dest in (('sps', 'swings/s', 'ratio'), ('peak4', 'densest 4 s', 'peakRatio')):
             q = 100.0 * st[lo][key] / st[hi][key]

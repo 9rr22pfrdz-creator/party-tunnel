@@ -263,7 +263,7 @@ What changes in the game: the cubes come faster (1.0 s instead of 1.25), the tim
 | …of 3–8 hits | any move the distance allows | one row or one lane, then one row |
 | …of 9–16 | one row or one lane per step | in place |
 | …of 17–32 | in place or one row, only in a drop or a build, ≤ 6 in a song, half a beat of rest after it | never |
-| Notes in doubles · diagonals · L/R | 12–50 % · 18–65 % · 0–20 % | 10–32 · 18–58 · 0–20 |
+| Notes in doubles · diagonals · L/R | 12–60 % (near the top only where the song has no 16ths) · 18–65 % · 0–20 % | 10–32 · 18–58 · 0–20 |
 | Clear view of the arrow | ≥ 0.28 s | 0.35 |
 
 In 16ths, same order as the table of §3.10 (one thumb · different thumbs · 90° turn · around a double · one up one down · same slot, outer lane · breather): 163–177 BPM **2 · 1 · 3 · 2 · 2 · 2 · 4**; 141–155 the same; 104–130 **2 · 1 · 2 · 2 · 2 · 2 · 3**. What one thumb can do on two consecutive 8ths: at 175–177 BPM in place, in place with a 135° turn, or one row; at 155–163 also one lane; at 141 and slower anything in its half.
@@ -283,7 +283,9 @@ So the hard part is not the number of cubes but the moves inside a run: long run
 
 **What to use the room for**, in this order: (1) every drum stroke Esperto leaves out, so that one thumb plays the whole drum pattern; (2) the complete tune or arpeggio on the other thumb, with its fast notes; (3) doubles where drums and tune strike together, also several in a row in 8ths; (4) runs of 16ths where the song really has 16ths (rolls, arpeggios, hats that lead, fast riffs); (5) 90° turns and slanted cuts where the tune turns. Not: weak hats or the 16ths of the bass alone as filling, or a run where nothing runs. Contrast makes it crazy: a break that breathes, then a wall. One passage in the last drop is the one people will film: give it a figure of its own.
 
-Player limits (`tests/playable.mjs`): expert preset ≥ 99 %, good ≥ 95 % and does not fail, average expected to fail (above 90 % is a warning: too soft). The level number may go above 10.
+Found by the first charts (phonk1): in a song of 104–141 BPM plain doubles in 8ths are easy for a good player; what makes them hard is 90° turns, doubles that are not mirrored and jumps of two rows. A thumb that draws a circle in 8ths, turning 90° at every cut (the "lasso"), is a fine special moment. The check cannot tell a cut on the wrong neighbour sound: `--dry --set` lists the hits of Esperto that are missing here (`missing`, bar:step), look at each one. Never both thumbs on the inner lanes of the same row within a 16th.
+
+Player limits (`tests/playable.mjs`): expert preset ≥ 99 %, good ≥ 95 % and does not fail, no place that stops the good player in 85 % of the runs, average expected to fail (above 90 % is a warning: too soft). The level number may go above 10.
 
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
