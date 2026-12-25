@@ -1,0 +1,128 @@
+# Chrome Riot (cyber metal, industrial rock, 163 BPM), Esperto+. The Esperto chart (its header and the one of Difficile read the song)
+# + everything drums and guitars still have. Every hit of Esperto is here (100 %), each thumb mostly on the same part.
+#
+# WHERE THE 16ths ARE (measured on the separate tracks): the stutters 7 31 59; kicks in threes, 22 (2 3 4, 8 9 10), 23 (2 3 4), 51 (0 1 2,
+# 4 5 6, 8 9 10), 63 (0 1 2, 4 5 6, 10 11 12); the gallop of riff B, guitar and bass, 4 5 6 7 8 and 10 11 12 13 14; the rolls of 39 (10-14)
+# and 47 (2 3 4, 6-14); the machine of 30; synth and drums chopped together, 58; and 79, where the drummer plays all sixteen.
+# THE IDEA: THE TWO FEET OF THE DRUMMER. Where the song gallops the thumbs are two feet, in turn; where the double bass drum runs in 8ths
+# one thumb is the pedals and the other the riff, and they meet in doubles.
+# THE EIGHT: one thumb draws a lying 8 in 8ths: DI, U inside, DO, UI, D inside, UO. The four chords of the break (10 12 14 0) are half of it;
+# whole in the solo (41-44), over the pedals (58), in 63 and 75.
+# THE PASSAGE TO FILM, 77-80: 77 right = pedals, seven kicks in 8ths, left = strings; 78 the left thumb takes the pedals and draws the eight
+# without stopping, from the floor up; 79 the right one comes in between: 14 cuts in 1.2 s, snares up, kicks down; slam on 80:00.
+#   0-7    3 = the drum roll; 4-6 left = four kicks, right = tune; 7 the stutter with two doubles, then the same empty beat
+#   8-15   A: the chord struck twice becomes 7 8 9 10, thumbs in turn; from 12, changed over, + the bass on 2 and 6: five in a row, 6-10
+#   16-23  theme: the whole kit right; the strings go from the tune to doubles; 22 23 threes against threes
+#   24-31  lead: four kicks a bar, the synth pulls out and slams down, 90 degrees (24 25); 30 = 13 cuts in a row, floor to ceiling
+#   32-39  B: one thumb leads the first five of the gallop, the other the second (36 = 34 mirrored); climb: both fists on every blow, a
+#          row higher, then from the ceiling to the floor (39:08) and the roll
+#   40-47  one thumb plays the WHOLE solo in 8ths, the other the kit: right 40-42, left 43-44, right 45-46; 47 both on the roll
+#   48-59  bass out, in, out over the kit; break one note at a time, both only on the snare; 56 57 58 = 8, 9, 15 cuts
+#   60-67  C: both open on the high chord (60 62 64); climb two = see-saw, one thumb flutters while the other waits
+#   68-71  stop: every hit with both thumbs, drums up and down, chops sideways, 90 degree turns with 4 steps for each
+#   72-76  last drop: strings and kit in 8ths, doubles on 10 12 14; 75 the eight from low to high; 76 a beat of air, as in Esperto
+#   80-84  A as in 12-14; 83 stops on 8, two empty beats, both down
+# Not played on purpose: the rolls 7:12 23:12 59:12 67:10 83:10 and the reversed chord 71:12 (the silence before a part is worth more),
+# 79:14-15 (the breath before the slam), the odd 16ths of the hats in 28 29 and of the synth in 0-6 and 52-57 (a carpet, not strokes).
+# 6.5 swings/s, over the aim of 6.2, on purpose: the most brutal chart of the game. It breathes in 11, 16-18, 52-55, 67-71, 76.
+# Warnings kept. New figure 22: the drummer's own threes start there. Small screen (0.24 s of clear view instead of 0.28): blows that stay on
+# the top row; nothing is hidden on a normal phone, upright included. Corner: low notes of the solo, low start of the rolls and of the
+# eight. Density jump 56:12: the drums come back (also in Esperto). Flat at 68: the same hits as Esperto, all doubled.
+
+# intro: from 4:00 left = all the kicks; 7:00 stutter
+ 0 | 14 D01                             |
+ 1 | 6 U01, 14 D01                      | 2 U01, 10 D02, 14 U02
+ 2 | 0 U01, 2 D01, 7 U02, 14 D01        | 2 D01, 10 U02, 14 D01
+ 3 | 4 U01, 6 D01, 13 U00               | 2 U02, 5 D01, 10 U01, 12 D01, 14 U02
+ 4 | 0 D01, 4 U02, 8 D01, 12 U01        | 4 D02, 7 UO02, 10 DI11, 14 UO02
+ 5 | 0 D00, 4 U01, 8 D00, 12 U01        | 2 DI01, 6 UO02, 10 DI11, 14 UO01
+ 6 | 0 D00, 4 U01, 8 D00, 12 U01, 14 D01 | 0 DI01, 4 UO02, 7 DI11, 10 UO02, 14 D01
+ 7 | 0 U01, 2 D01, 4 U02, 7 D01, 10 U02 | 1 U01, 4 D01, 7 UO01, 9 I01
+# A: left = kit, right = riff; from 12:00 the other way round
+ 8 | 0 D02, 4 UI01, 8 O01, 10 DI01, 12 UO01 | 0 DO02, 4 U02, 7 D01, 9 U02, 14 D11
+ 9 | 0 D00, 4 UO01, 8 I01, 10 DO01, 12 UI02 | 4 U02, 7 DO01, 9 UI02, 14 O01
+10 | 0 D00, 4 UI01, 8 O01, 10 DI01, 12 UO02 | 4 UI02, 7 D01, 9 U02, 14 D10
+11 | 0 D00, 4 U01, 8 D01, 12 U02        | 6 U01, 10 D01, 12 U02
+12 | 2 DO10, 4 U01, 7 DI01, 9 UO02, 14 I01 | 0 D00, 4 U01, 6 D01, 8 UI01, 10 D11, 12 UO01
+13 | 2 DO00, 4 UI01, 7 DO01, 9 UI02, 14 O01 | 0 D00, 4 U01, 6 D01, 8 UI02, 10 D11, 12 UO01
+14 | 2 DI10, 4 UO11, 7 DI01, 9 UO02, 14 I01 | 0 D00, 4 U01, 6 D01, 8 UI01, 10 D11, 12 UO01
+15 | 0 DO01, 2 UI01, 4 DO01, 8 UI01, 10 DO01, 12 U02 | 0 D00, 4 U01, 6 D01, 8 UI02, 12 O02
+# theme: left = strings, right = kit
+16 | 0 D01, 6 U12, 12 DO01              | 0 DI02, 4 UO01, 8 D10, 12 U01
+17 | 2 UI01, 6 DO01, 10 UI02, 14 DO00   | 0 D00, 4 U01, 8 D10, 12 U01
+18 | 0 I01, 6 UO02, 10 DI01, 12 UO01, 14 DI01 | 0 D00, 4 UI01, 8 D10, 12 U02
+19 | 2 UO02, 6 DI01, 10 UO01, 14 I01    | 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
+20 | 0 DO02, 6 U02, 10 DO01, 12 UI01, 14 DO01 | 0 D02, 4 UO01, 8 D10, 12 U02
+21 | 2 UI02, 6 DO01, 10 UI01, 14 O01    | 0 D00, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
+22 | 3 DI01, 6 UO02, 9 DI01, 12 UO02    | 0 D01, 2 UI01, 4 D11, 8 U01, 10 D01, 12 U01, 14 D02
+23 | 3 I01, 6 DO01, 10 U02              | 2 UI02, 4 D11, 8 U01, 10 D02
+# lead: left = kicks, right = synth; 30 the machine; 31:00 stutter
+24 | 0 D00, 4 U01, 8 D10, 12 U01        | 0 U02, 6 D01, 10 O01, 14 D10
+25 | 0 D00, 4 U01, 8 D10, 12 U01        | 2 UI01, 6 D11, 10 O02, 14 D10
+26 | 0 D00, 4 UI01, 8 D10, 12 U01       | 6 U02, 10 DI01, 12 U11, 14 DO01
+27 | 0 DO00, 4 UI01, 8 D10, 12 U01      | 2 I01, 6 UO02, 10 DI01, 12 U11, 14 DO01
+28 | 0 D00, 4 U01, 8 D00, 12 U01        | 2 U02, 6 DI01, 8 U11, 10 DO01, 12 UI01, 14 D11
+29 | 0 D00, 4 U02, 8 D10, 12 U02        | 2 UO01, 4 DI01, 6 O02, 10 UI01, 12 D11, 14 UO01
+30 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D01, 10 U01, 12 D02 | 1 D00, 3 U00, 5 D01, 7 U01, 9 D01, 11 U02
+31 | 1 U01, 7 D01, 10 U02               | 0 D01, 2 U02, 7 D01, 10 U02
+# B: the gallop; from 38:00 climb one
+32 | 0 D02, 5 U00, 7 D01, 10 UI00, 12 D01, 14 U01 | 0 D02, 4 U00, 6 D01, 8 U01, 11 D00, 13 U01
+33 | 0 D02, 5 U01, 7 D01, 12 U02        | 0 D01, 4 UI01, 6 D11, 8 UO01, 12 D01
+34 | 0 D02, 5 U00, 7 D01, 10 UI01, 12 D11, 14 UO01 | 0 U02, 4 D00, 6 UI01, 8 D11, 11 U01, 13 D01
+35 | 0 D01, 8 U02, 12 D02               | 0 UO02, 4 I01, 8 DO01, 10 UI01, 12 DO01, 14 UI01
+36 | 0 U02, 4 D00, 6 UI01, 8 D11, 11 U01, 13 D01 | 0 D02, 5 U00, 7 D01, 10 UI01, 12 D11, 14 UO01
+37 | 0 U02, 4 D01, 6 UI01, 8 D02, 12 U02 | 0 D01, 5 UI01, 7 D11, 10 UO01, 12 DI01, 14 U11
+38 | 0 D01, 2 U01, 6 D01, 8 U01, 12 D02, 14 U02 | 0 D01, 4 U01, 6 D01, 10 U01, 12 D02
+39 | 2 DO02, 4 UI02, 8 D00, 11 U01, 13 D01 | 0 UI01, 2 DO02, 4 UI02, 8 D00, 10 U01, 12 D01, 14 U01
+# solo: 40-42 right, 43-44 left, 45-46 right; 47 the roll
+40 | 4 U01, 8 D10, 12 U01               | 0 D02, 4 UO01, 6 DI01, 10 UO01, 12 D02, 14 UI02
+41 | 0 D00, 4 U01, 8 D10, 12 U01        | 0 DO02, 4 UI01, 6 D11, 8 UO01, 10 DI01, 12 UO02, 14 I02
+42 | 0 D00, 4 U01, 8 D10, 12 U01        | 2 DO01, 4 UI01, 6 D11, 8 UO01, 10 DI01, 14 UO01
+43 | 4 DI01, 6 U11, 8 DO01, 10 UI01, 12 D10, 14 UO00 | 0 D02, 4 U01, 8 D00, 10 U01, 12 D01, 14 U01
+44 | 4 DI00, 6 U10, 8 DO00, 10 UI01, 12 D11, 14 UO01 | 0 D01, 4 U01, 8 D00, 12 U01
+45 | 0 D02, 4 U02, 8 D00, 10 U01, 12 D01, 14 U01 | 4 D00, 6 U01, 8 D01, 10 U01, 12 D01, 14 UI02
+46 | 0 D01, 4 U01, 8 D00, 10 U01, 12 D01, 14 U02 | 4 DO01, 6 UI01, 10 D11, 14 UO02
+47 | 2 D01, 4 U01, 7 D00, 9 U00, 11 D01, 13 U02 | 3 DI01, 6 UO00, 8 D00, 10 U01, 12 D01, 14 U01
+# bass: left = riff, right = kit; 51 the threes
+48 | 0 D01, 2 UI02, 6 DO00, 10 UI01, 12 D11, 14 UO01 | 0 D02, 4 U01, 8 D10, 12 U02
+49 | 2 D01, 6 U10, 10 DO01, 12 I01, 14 O11 | 0 D00, 4 U01, 8 D00, 12 U02
+50 | 2 DI01, 6 UO00, 10 DI01, 12 O01, 14 DI02 | 0 D00, 4 U01, 8 D10, 12 U02
+51 | 1 O01, 4 UI01, 6 DO01, 9 UI02, 12 D02 | 0 D00, 2 U01, 5 DI01, 8 O01, 10 UI01, 12 D02
+# break: the four chords from thumb to thumb; from 56:00 left = kicks; 58 pedals and eight; 59:00 stutter
+52 | 0 UO02, 10 DI01, 12 U11, 14 DO01   | 0 UO02, 12 D01
+53 | 0 UI02, 12 D01                     | 4 O01, 10 UI01, 12 D11, 14 UO01
+54 | 4 O01, 10 UI01, 12 D11, 14 UO01    | 0 DI02, 12 U01
+55 | 0 DI02, 12 U01                     | 4 O01, 10 DI01, 12 U11, 14 DO01
+56 | 0 D00, 4 U01, 8 D10, 12 U01        | 0 UI02, 10 DI01, 12 U11, 14 DO01
+57 | 0 D00, 4 U01, 8 D10, 12 U01        | 0 UI02, 6 D11, 10 UI01, 12 D11, 14 UO01
+58 | 0 D00, 2 U00, 4 D00, 6 U01, 8 D01, 10 U01, 12 D01, 14 U01 | 1 DI01, 3 U11, 5 DO01, 7 UI01, 9 D11, 11 UO01, 13 DI02
+59 | 0 D01, 2 U01, 4 DI02, 7 O01, 10 UI02 | 1 U01, 4 D02, 7 UO01, 9 I01
+# C: left = kit, right = bass riff; from 66:00 climb two
+60 | 0 D02, 4 U01, 8 DI01, 10 O01, 12 I02 | 0 DO01, 2 U02, 6 DI11, 10 O02, 14 DI01
+61 | 0 DO00, 4 U01, 8 DI00, 12 O01, 14 UI01 | 2 UO01, 4 DI01, 6 UO01, 10 D11, 12 UO01, 14 D01
+62 | 0 D02, 4 U01, 8 DI01, 10 O01, 12 I01 | 0 U02, 2 D02, 6 UI11, 10 O02, 14 DI11
+63 | 0 DO01, 2 UI01, 5 D01, 8 U02, 11 D01, 14 U02 | 1 UO01, 4 DI01, 6 U11, 8 DO01, 10 UI01, 12 D11, 14 UO01
+64 | 0 D02, 4 U02, 8 DI11, 10 O01, 12 I01 | 0 D01, 2 U02, 6 DI01, 10 O01, 14 UI02
+65 | 0 DO00, 4 UI01, 6 D11, 8 UO01, 10 D01, 12 U01, 14 D01 | 2 DO01, 6 UI02, 10 DO01, 12 UI01
+66 | 0 U01, 2 D01, 4 UI01, 6 D11, 12 U01, 14 D01 | 0 D00, 6 UI01, 8 D11, 10 UO01, 12 D02
+67 | 0 U01, 2 D02, 8 U02                | 2 U01, 4 D01, 6 UI01, 8 O02
+# stop: both thumbs on every hit
+68 | 0 DI02, 4 O01, 8 I01, 14 D02       | 0 DI02, 4 O01, 8 I01, 14 D02
+69 | 2 U02, 6 D00, 10 O01               | 2 U02, 6 D00, 10 O01
+70 | 0 DI02, 4 O00, 8 I02, 14 D01       | 0 UI01, 4 O02, 8 I00, 14 U01
+71 | 2 U02, 6 D00, 10 I01               | 2 D00, 6 U02, 10 I01
+# last drop: left = strings, right = kit; 78 left = pedals; 79 both
+72 | 0 DO02, 4 UI01, 6 D11, 10 UO01, 12 DI01, 14 UO02 | 0 DO02, 4 U01, 8 DI00, 10 O01, 12 UI02
+73 | 2 DI01, 6 UO10, 10 DI00, 12 UO01, 14 DI02 | 0 D00, 4 U01, 8 D01, 10 U01, 12 D01, 14 U02
+74 | 4 UI01, 6 D11, 10 UO01, 12 DI01, 14 UO01 | 0 D02, 4 U01, 6 D01, 8 UI01, 10 O01, 12 UI02
+75 | 2 DI00, 4 U10, 6 DO00, 8 UI01, 10 D11, 12 UO01, 14 DI02 | 0 D00, 4 U01, 8 D01, 10 U01, 12 D01, 14 U02
+76 | 4 UO01, 6 DI02, 10 UO01, 14 DI01   | 4 O01, 8 DI01, 10 UO01, 12 D01, 14 U01
+77 | 2 UO01, 6 D02, 10 UO02, 14 DI00    | 2 D00, 4 UI01, 6 D11, 8 UO01, 10 D01, 12 U01, 14 D02
+78 | 0 U10, 2 DO00, 4 UI00, 6 D10, 8 UO00, 10 DI01, 12 U11, 14 DO01 | 4 U02, 10 DI01, 14 O01
+79 | 0 UI01, 2 D11, 4 UO01, 6 DI01, 8 U11, 10 DO01, 12 U02 | 1 UI01, 3 D01, 5 U01, 7 D01, 9 U01, 11 D02, 13 U02
+# end: left = riff, right = kit
+80 | 0 D02, 7 I01, 9 UO02, 14 I02       | 0 D02, 4 U01, 6 D01, 8 UI01, 10 D11, 12 UO01
+81 | 2 DO10, 4 U01, 7 DO01, 9 UI02, 14 O01 | 0 D00, 4 U01, 6 D01, 8 UI02, 10 D11, 12 UO01
+82 | 2 DI10, 4 UO11, 7 DI01, 9 UO02, 14 I01 | 0 D00, 4 U01, 6 D01, 8 UI01, 10 D11, 12 UO01
+83 | 0 DO01, 2 UI01, 4 DO01, 8 UI02     | 0 D00, 4 U01, 6 D01, 8 U02
+84 | 0 D00                              | 0 D00
