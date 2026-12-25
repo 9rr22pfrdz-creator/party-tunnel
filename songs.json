@@ -452,13 +452,6 @@
       },
       "difficulties": [
         {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/cybermetal.easy.json",
-          "noteCount": 0,
-          "level": 1
-        },
-        {
           "id": "normal",
           "label": "Medio",
           "map": "maps/cybermetal.normal.json",
