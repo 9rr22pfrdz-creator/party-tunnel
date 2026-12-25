@@ -34,13 +34,12 @@ function world(n, opts = {}) {
 
 export function catalogTests({ ok, eq }) {
   return [
-    ['catalog: songs.json has the twelve songs, each with its difficulties in order (Esperto+ where it is done)', () => {
+    ['catalog: songs.json has the twelve songs, each with its five difficulties in order', () => {
       const songs = cleanCatalog(loadJSON('songs.json'));
       for (const id of ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass']) {
         const s = songs.find((x) => x.id === id);
         ok(s, `${id} is in the catalog`);
-        const have = s.difficulties.map((d) => d.id);
-        eq(have.join(), DIFFICULTY_ORDER.slice(0, have.includes('expertplus') ? 5 : 4).join(), id);
+        eq(s.difficulties.map((d) => d.id).join(), DIFFICULTY_ORDER.join(), id);
       }
       ok(!songs.some((s) => /^track\d/.test(s.id)), 'no test songs left');
     }],

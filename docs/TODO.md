@@ -97,7 +97,23 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 
 - [x] parere del cliente sull'Esperto (25 dicembre 2026): riesce a finire le canzoni senza fallire, vuole un gradino in più «per i super pro
   che sia veramente da fuori di testa»
-- [ ] **Esperto+** per tutte le dodici canzoni (regole: `MAPPING.md` §3.11). Fatte finora: nessuna
+- [x] **Esperto+** per tutte le dodici canzoni (25 dicembre 2026, versione 1.5.0; regole: `MAPPING.md` §3.11)
+- [ ] parere del cliente sull'Esperto+: nessuno l'ha ancora giocato, è controllato solo da misure e simulazioni
+
+| Esperto+ | livello | tagli (Esperto) | al secondo | nei 4 s più fitti | il passaggio forte (battute contate da 0) |
+|---|---|---|---|---|---|
+| phonk1 · Midnight Cowbell | 13 | 495 (374) | 5.9 | 8.5 | 44–46: cerchi interi, prima con un pollice poi con due |
+| synthwave · Neon Horizon | 12 | 495 (349) | 5.6 | 7.5 | 38–39: raffica di 31, ogni pollice disegna una stella |
+| moombahton · Tropic Voltage | 11 | 593 (459) | 5.0 | 6.2 | 48–50: il dembow a zig zag, da una parte, dall’altra, insieme |
+| nudisco · Mirrorball Fever | 13 | 503 (350) | 5.9 | 8.0 | 38–41: dal piano al soffitto a ogni ottavo |
+| dubstep · Gravity Bloom | 13 | 549 (338) | 6.1 | 8.8 | 48–51: le fauci, i due pollici si aprono e si chiudono sul basso |
+| phonk2 · Ghost Drift | 13 | 518 (362) | 6.1 | 7.8 | 44–47: la coda che sbanda |
+| chiptune · Pixel Rush | 13 | 742 (492) | 6.3 | 8.8 | 73–74: ruote dentate, un pollice ogni 2 e l’altro ogni 3 |
+| afrohouse · Marimba Moon | 13 | 605 (433) | 5.9 | 8.2 | 49–51: l’elica, raffica di 28 |
+| happyhardcore · Sugar Rocket | 13 | 622 (436) | 6.2 | 8.8 | 67–72: scala, ali, muro di 15 tagli in 1,4 s |
+| cybermetal · Chrome Riot | 13 | 801 (509) | 6.5 | 9.0 | 77–80: doppia cassa con un pollice, poi un otto sdraiato, poi insieme |
+| jerseyclub · Rubber City | 13 | 681 (481) | 6.1 | 8.0 | 56–59 e 64–65: la doppia stella sui cinque colpi |
+| drumandbass · Night Circuit | 13 | 580 (381) | 6.1 | 8.5 | 56–57: cinque terzine lanciate da un pollice all’altro |
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 
