@@ -46,6 +46,13 @@
           "map": "maps/synthwave.expert.json",
           "noteCount": 349,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/synthwave.expertplus.json",
+          "noteCount": 495,
+          "level": 12
         }
       ]
     },

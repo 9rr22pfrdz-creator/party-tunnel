@@ -1,0 +1,80 @@
+# Neon Horizon, Esperto+. Every hit of the Esperto chart (its header is the reading of the song) + what the arpeggio and the drums
+# still have. Measured on the synth track: the arpeggio strikes on every 16th, the odd ones too. At 110 BPM a thumb can do
+# an 8th at most, so a full bar is 16 swings (7.3/s): as a run of 16ths, or as doubles in 8ths. The chart lives on both.
+#   intro       the arpeggio goes up and down between the thumbs; 3:07-14 = the drum call, stroke by stroke
+#   verse 1     (4-7) the riff in threes, woven: C# = down and low, tune note = up and high, 5 and 7 mirrored
+#   verse 2     (9) THE THREE as a run: every third 16th is the tune, the thumbs take it in turns, each on the inner lane.
+#               10:13-11:12 = the same with the toms, 16 hits, down to the floor and up to the ceiling; then silence
+#   drop 1      left = the whole drum pattern in 8ths, right = the long notes, each thrown up from the clap before it.
+#               14 15 = the scissors: one thumb low while the other is high. 16-18 THE GRID: one thumb cuts the verticals,
+#               the other the horizontals: half of it (16), whole (17), roles swapped (18). 19 = the quick run, 15 hits
+#   20-25       right = drums, left = the threes with rolls; 22 23 half a grid; 24 25 the three of bar 9 over the drums
+#   the stop    (26 27) a canon: the right thumb repeats the left one a 16th later. It comes back for the riff of the end (41)
+#   drop 2      left = drums, right = the hook; its out-in on 8 10 over down-up is already the grid, 12 14 complete it.
+#               29 30 and 34 = the longest grid, then the beat of air. 32 = wings (both open, both close). 33 = the arpeggio whole, tune
+#               notes on the inner lanes. 34-37 have the rhythm of 30-33 (37 stops on 12 for the air) with other
+#               gestures: 35 closes on 8 where 31 opens, 36 = the hook up and down over a sideways left, 37 = each thumb walks round a square
+# THE SIGNATURE, the stars: 38:02-40:00, 31 hits without a gap up to the last drum. Each thumb draws an eight-pointed star, one
+# a bar: every cut turns 135 degrees, all eight arrows once (D UO I DO U DI O UI), D on the first kick again. The right does
+# the same mirrored, a 16th behind. The rows follow the pitch (G# and A on 2, E and G# on 5, E on 10: top row), so the
+# thumbs cross: one up, one down. Nothing before it uses the star. 36-39 is the passage to film.
+# One single I or O turns a thumb round: 30 31 34 35 use it to find the arrows of the next bar.
+# Left out on purpose: the hats on odd 16ths and the bass alone; 19:15 and 25:15 (drum fill), so that 20 and 26 start on a double.
+# Warnings kept: riff (the tune keeps its steps; the C# and the drums around it grow) - accents (doubles in 8ths sit on kick, hat
+# and snare alike) - new-figure 12:10 (the 8ths of the drums start with the drop) - off-sound 19:05 (E5 of the run, +12 dB on the
+# synth track) - wind-down (the drums stop 4 s before the last note).
+
+# intro
+ 1 | 2 U02, 12 D01                | 6 D00
+ 2 | 4 U02, 7 D01, 11 U01, 14 D01 | 2 U02, 6 D01, 10 UO02, 12 DI01, 15 U01
+ 3 | 2 U02, 7 D00, 9 U01, 11 D01, 13 U01 | 4 D02, 6 U01, 8 D01, 10 U00, 12 D01, 14 U02
+# verse 1
+ 4 | 0 D00, 5 U01, 8 D01, 11 U01, 13 D11, 15 UO02 | 0 D00, 4 U01, 8 D01, 12 U01, 14 D00
+ 5 | 3 D00, 5 U12, 9 D00, 11 UO01  | 2 UO02, 6 D00, 8 U11, 12 D00, 14 UI10
+ 6 | 0 D00, 5 U01, 8 D01, 12 U01, 14 D00 | 4 D01, 11 U01, 13 D11, 15 UO02
+ 7 | 2 UO02, 6 D00, 8 U11, 12 D00, 14 UI10 | 3 D00, 5 U12, 9 D00, 11 UO01
+# verse 2
+ 8 | 0 D01, 4 U01, 8 D00, 11 U01, 13 D11, 15 UO02 | 0 D01, 5 U02, 8 D01, 12 U01, 14 D00
+ 9 | 2 DI11, 4 UO01, 6 D00, 8 UI10, 10 DO00, 12 U01, 14 DI00 | 0 U01, 3 D01, 5 UI11, 7 DO01, 9 U00, 11 DI10, 13 UO00
+10 | 0 UO01, 4 D02, 8 U01, 13 DI11, 15 UO01 | 5 D01, 9 UO02, 14 D00
+11 | 1 D00, 3 UI10, 5 DO00, 7 U01, 9 DI11, 11 UO01 | 0 UI10, 2 DO00, 4 U01, 6 DI11, 8 UO01, 10 D02, 12 UI12
+
+# drop 1
+wall   = 0 D00, 2 U01, 4 D11, 6 U01, 8 D00, 10 U01, 12 D11, 14 U01
+cross  = 0 D00, 2 U01, 4 I01, 6 O01, 8 D00, 10 U01, 12 I01, 14 O01
+12 | wall                         | 0 D00, 2 U01, 4 D01, 6 UO02, 12 D01, 14 UO01
+13 | 0 D00, 2 UO01, 4 DI01, 6 UO02, 8 DI01, 10 UO01, 12 DI02, 14 UO01 | 4 DI01, 6 U00, 12 DI01, 14 UO01
+14 | 0 D00, 4 UO02, 6 D00, 8 UI02, 10 D00, 12 UO02, 14 D11 | 4 D00, 6 UO02, 8 D00, 10 UI02, 12 D00, 14 U02
+15 | 0 U02, 2 D00, 4 UO02, 6 D00, 9 UO02, 11 DI11, 13 UO01 | 4 D00, 6 UO02, 8 D00, 10 U02, 12 D01, 14 UO02
+16 | cross                        | 0 D00, 2 U01, 4 DI01, 6 UO02, 12 D01, 14 UO02
+17 | 0 D00, 2 U02, 4 I01, 6 O01, 8 D00, 10 U02, 12 I01, 14 O01 | 4 D00, 6 U02, 8 I01, 10 O01, 12 D00, 14 U02
+18 | 0 D00, 2 U01, 4 D00, 6 U01, 8 I01, 10 O01, 12 D01, 14 U01 | 4 I01, 6 O01, 8 D01, 10 U01, 12 I01, 14 O01
+19 | 1 DI01, 3 UO02, 5 DI02, 7 UO01, 9 DI11, 11 UO01, 13 D00 | 0 D02, 2 UO02, 4 DI01, 6 UO01, 8 D00, 10 U01, 12 DI01, 14 U02
+# second half
+20 | 0 UO02, 6 D02, 9 UO02, 11 DI01, 13 UO00 | 0 D00, 4 U11, 8 D00, 10 U01, 12 D11, 14 U01
+21 | 3 DI11, 6 UO01, 9 DI11, 11 UO01, 14 D00 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D00, 10 U01, 12 D11, 14 U02
+22 | 2 U02, 4 D00, 6 U02, 9 DI01, 11 UO01, 14 D00 | 0 D00, 2 U01, 4 I01, 6 O01, 8 D00, 10 U01, 12 D01, 14 U01
+23 | 2 U02, 4 I01, 6 O01, 9 DI02, 11 UO01, 14 D00 | 0 D00, 2 U02, 4 D00, 6 U02, 8 D00, 10 U01, 12 DI11, 14 UO01
+24 | 3 UI11, 5 DO01, 7 U01, 9 DI11, 11 UO01 | 0 D00, 2 U01, 4 D01, 6 UI11, 8 DO01, 10 U01, 12 DI11, 14 UO01
+25 | 3 DI11, 5 UO01, 7 D00, 9 UI10, 11 DO00, 14 U02 | 0 D00, 2 U01, 4 DO01, 6 UI11, 8 DO01, 10 U01, 12 DI11, 14 UO02
+# the stop
+26 | 0 D00, 3 UO02, 6 DI01, 11 UO01, 14 DI01 | 0 D00, 3 UO02, 6 DI01, 12 UO01, 15 DI01
+27 | 2 UO02, 5 DI11, 8 UO01, 12 D01, 14 U01 | 3 UO02, 6 DI01, 9 UO11, 11 D01, 13 U01
+
+# drop 2
+hook   = 2 UO02, 5 DI11, 8 O01, 10 I02
+28 | 0 D00, 2 U01, 4 D01, 6 U01, 8 D00, 10 U02, 12 I01, 14 O01 | 0 D00, hook, 12 U01, 14 D00
+29 | 0 D00, 2 U02, 4 I01, 6 O01, 8 D00, 10 U02, 12 I01, 14 O01 | hook, 12 U00, 14 D02
+30 | 0 D00, 2 U02, 4 I01, 6 O01, 8 D00, 10 U02, 12 I01 | 2 UO02, 5 DI01, 8 O01, 10 I02
+31 | 0 D00, 2 U01, 4 D11, 6 U01, 8 O01, 11 DI01, 13 UO00, 15 D01 | 2 UO02, 5 DI01, 8 O01, 10 UI01, 12 DO01, 14 U02
+32 | 2 UO02, 5 DI01, 8 O01, 10 I02, 13 UO01 | 0 D00, 2 U01, 4 D11, 6 U01, 8 O01, 10 I01, 12 D11, 14 U01
+33 | 1 D01, 3 U01, 5 DI11, 7 UO01, 9 D00, 11 U10, 13 DO00 | 0 D01, 2 UI11, 4 DO01, 6 U01, 8 D01, 10 U11, 12 DO01, 14 U02
+34 | 2 UO02, 5 DI01, 8 O01, 10 I02, 12 U00 | 0 D00, 2 U02, 4 I01, 6 O01, 8 D00, 10 U02, 12 I01
+35 | 2 D02, 5 UO01, 8 I01, 10 UO02, 12 DI01, 14 U02 | 0 D00, 2 U01, 4 D01, 6 U01, 8 I01, 11 DO01, 13 UI00, 15 DO01
+36 | 0 D00, 2 U02, 4 D00, 6 U02, 8 I01, 10 O01, 12 U02, 14 D00 | 2 UO02, 5 D11, 8 U01, 10 D02, 13 U01
+37 | 0 U10, 2 DO11, 4 UI01, 6 DO00, 8 U10, 10 D11, 12 UO01 | 1 D00, 3 U10, 5 DO11, 7 U01, 9 D00, 11 UO10
+38 | 0 D00, 2 UO02, 4 I01, 6 DO00, 8 U01, 10 DI02, 12 O01, 14 UI00 | 0 D00, 3 UO01, 5 I02, 7 DO01, 9 U01, 11 DI00, 13 O01, 15 UI02
+39 | 0 D01, 2 UO02, 4 I01, 6 DO00, 8 U01, 10 DI02, 12 O01, 14 UI01 | 1 D01, 3 UO01, 5 I02, 7 DO01, 9 U00, 11 DI01, 13 O00, 15 UI01
+# the end
+40 | 0 D00, 6 U01, 12 D01 | 3 D01, 9 U02, 14 D00
+41 | 2 UO02, 5 D11, 8 UO01, 14 D00 | 3 UO02, 6 DI01, 9 UO01, 14 D00
