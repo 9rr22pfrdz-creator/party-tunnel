@@ -1,0 +1,128 @@
+# Night Circuit (neurofunk drum and bass, 175 BPM), Medio: the Difficile with things taken away, every hit exists there. The song is
+# described at the top of the hard score: kick on 0 and 10, snare on 4 and 12, and over that beat a bass that moves in threes and sixes.
+# At this speed one thumb needs 5 steps between two cuts and a double wants 5 free on both sides, so nobody can play 0 and 4, or 8 and
+# 12, with one thumb. Hence the plan of the drops: ONE THUMB HAS THE SNARES (4 and 12, eight steps apart, up and down), THE OTHER THE
+# KICK ON THE ONE AND THE GROWL. They change place where the riff comes back.
+#   2-3    intro   the one, the two gusts up (2:14, 3:02), the A down
+#   4-7    threes  five metal stabs, 12 15 2 5 8, thumb after thumb, the same rhythm both times: first a wheel on the diagonals (out,
+#                  out, in, in, out), then the same wheel lying down, only sideways
+#   8-15           boom with both thumbs, then the small drums, first 0 12, then 0 8 12, then 0 4 8, climbing. Build: a door that both
+#                  thumbs close and open (12), then one thumb after the other, in, out, up, and more than a second of silence
+#   16-19  A       left = snares, right = growl on 10, then in sixes 0 6 12. THE HOOK, always the same: 12 with both thumbs, falling,
+#                  [silence], 8 up high, and 12 where it lands on the snare
+#   20-23          the drums are alone: the whole beat, one drum each, right the kicks 0 10, left the snares 4 12. In 21 it stops and the
+#                  growl answers on 12, sideways; 23 ends on the two D, 8 and 10
+#   24-27  A       again, thumbs changed, from a double with one up and one down
+#   28-31          right = snares, left = kick and synth, 0 8, then 0 6; in 30-31 the growl alone, every six steps: 0 6 12 2 8, out-up,
+#                  in, out, in-up, and half a bar of silence
+#   32-35  B       the second riff: 33 = the wipers, 0 3 6 9 12, only sideways, both thumbs left, both right; then the growl on 4 and 14
+#   36-39          the growl moves: 6, 8, 6, 8. With 6 the bar goes in sixes (0 6 12), with 8 in fours (0 4 8 12)
+#   40-43  B       again, thumbs changed; it opens from a closed double, and 41 is a door: both in, both out
+#   44-47  break   the one and the snare, then halves, then both up; one beat of silence
+#   48-51  C       a long roar with no strokes, so the beat leads; 49:12 the scream, both thumbs up and out on the top row; in the hook
+#                  the growl falls while the snare rises
+#   52-55          left = snares, right = kick and growl. The growl opens like a mouth on 4 with both thumbs: down and out in 52, one
+#                  jaw up and one down in 54. 55 runs 0 4 6 10 into 56: with 52-54 the densest part of the song
+#   56-59  C       again, thumbs changed; before the scream each thumb pulls inward
+#   60-63  break   the chord opens, one thumb on the one, the other on the snare: sideways, sideways, slanted, straight up
+#   64-71  end     great hits with nothing between; the hook as two pairs, 12 14 and 8 10; both down from the top; knocks out-up, in,
+#                  out-up; a beat and more of silence, both down
+# Off the 8ths (4 %) only the threes of 4-7, 33 and 41. No thumb cuts the same way twice, neither waits more than two seconds but in
+# 46 and in 64-65, where almost nothing sounds.
+# Left to the hard chart: snare 4 after a double on 0 and snare 12 before one, kick 10 but where the growl, the drums alone or the
+# growl of 52 and 54 need it, the run 0 2 4 6 8, the 10 inside the hook (8 and 12 are the notes one hums), the second half of the
+# gallop, 31:12 and 63:12 (too near to the great hits after them), 5:11 and 5:14, the last knocks.
+# After the scream the next one (50:00, 58:00) falls too near to the double: there the snare of 4 keeps the time.
+# Both thumbs straight down from the top row only on 16 32 48 56 64 68. Doubles: 8 down, 1 up, 4 one up one down, the rest open or
+# closed. Breathers: 5:08, 8:00, 9:00, 15:04, 18:00, 21:00, 26:00, 29:12-32 has none, 34:04, 42:04, 44, 45, 55, 60-63, 64-67, 70:04.
+# Warnings kept: accents = it ranks by the loudness of the whole song, equal on every kick and snare. Queue 32:10 (and 40:10) = seven
+# hits on screen while the threes come in, thumbs in turn. Density jump 67:08 = the song: three bars with almost nothing, then the hook
+# and the greatest hit (the hard chart has the same). End early = the last sounds are equal 8ths and a snare in the final 0.9 s, where
+# no note is allowed. One hit (51:08) stands on no onset of the analysis: it is the hook, which plays there as it does in 19 27 59.
+# intro: the one, the two gusts, the A
+ 2 | 0 D01                              | 14 U02
+ 3 | 2 U02                              | 8 D01
+# the threes: a wheel, then the wheel lying down
+ 4 | 4 D01, 12 UO11                     | 15 UO11
+ 5 | 2 DI01, 8 UO11                     | 5 DI01
+ 6 | 12 I01                             | 4 UO01, 15 I01
+ 7 | 2 O11, 8 UI01                      | 5 O11
+# boom, the small drums; the pitch climbs
+ 8 | 0 D00                              | 0 D00, 12 U00
+ 9 | 0 U00                              | 12 D01
+10 | 0 D01, 8 U01                       | 12 U01
+11 | 0 D02, 8 UO02                      | 4 DO02
+# build: the door, one thumb after the other, silence
+12 | 0 I01, 8 O11                       | 0 I01, 8 O11
+13 | 0 UI01                             | 8 UI01
+14 | 0 DO01                             | 8 DO01
+15 | 0 U02                              | 4 U02
+# A: left = snares, right = kick on the one, growl and hook
+16 | 0 D02, 12 U01                      | 0 D02, 10 UO01
+17 | 4 D01                              | 0 D00, 6 UO11, 12 I01
+18 | 0 U01, 12 DO01                     | 12 DO02
+19 | 4 U01, 12 D00                      | 8 U02
+# the beat alone: right = kicks, left = snares
+20 | 4 U01, 12 D01                      | 0 D01, 10 UO01
+21 | 12 O11                             | 0 I01
+22 | 4 UI01, 12 D01                     | 0 DO01, 10 U01
+23 | 4 U01, 10 D02                      | 0 D01, 8 U02
+# A again: right = snares, left = growl and hook
+24 | 0 U01, 10 DO01                     | 0 D01, 12 U01
+25 | 0 U01, 6 DO11, 12 I01              | 4 D01
+26 | 12 DO02                            | 0 U01, 12 DO01
+27 | 8 U02                              | 4 U01, 12 D00
+# right = snares, left = kick and synth; 30-31 the growl in sixes
+28 | 0 D01, 8 U02                       | 4 U01, 12 D01
+29 | 0 D01, 6 U02                       | 4 UO01, 12 I01
+30 | 0 D01, 6 UO01, 12 I01              | 4 DO01
+31 | 2 O01, 8 UI02                      | 0 U01
+# B: the wipers; left = growl, right = kick and snare
+32 | 0 D02, 10 UI01                     | 0 D02, 12 UO01
+33 | 0 O11, 6 I01, 12 DO11              | 3 I01, 9 O11
+34 | 4 U01, 14 D01                      | 0 DI01
+35 | 4 U02, 14 D01                      | 0 O11, 10 UI01
+# the growl moves: 6, 8, 6, 8
+36 | 6 UI01                             | 0 DO00, 12 I01
+37 | 0 D00, 8 U02                       | 4 UO01, 12 D00
+38 | 0 D00, 6 UI01                      | 12 U01
+39 | 0 D00, 8 UO01                      | 4 DO01
+# B again: right = growl, left = kick and snare
+40 | 0 I01, 12 UO01                     | 0 I01, 10 O11
+41 | 3 I01, 9 O11                       | 0 I01, 6 O11, 12 DI01
+42 | 0 DI01                             | 4 U01, 14 D01
+43 | 0 O11, 10 UI01                     | 4 U02, 14 D01
+# break
+44 | 0 D00                              | 12 U00
+45 | 0 U00                              | 12 D00
+46 | 0 D01                              | 8 U01
+47 | 8 U02                              | 0 D01, 8 U02
+# C: right = beat, left = snare, growl and hook; the scream
+48 | 0 D02, 12 U01                      | 0 D02, 10 U01
+49 | 4 DI01, 12 UO02                    | 0 DI01, 12 UO02
+50 | 12 DI02                            | 4 D01, 12 UI01
+51 | 8 U02                              | 4 D00, 12 U01
+# the growl opens: right = kick and growl, left = snares
+52 | 4 DO11, 12 U01                     | 4 DO11, 10 U01
+53 | 4 DO01, 12 I01                     | 0 D00, 6 U01
+54 | 4 UO01, 12 DI01                    | 4 DO01, 10 U01
+55 | 4 O11, 10 UI02                     | 0 D00, 6 U01
+# C again: left = beat, right = snare, growl and hook
+56 | 0 D02, 10 UO01                     | 0 D02, 12 UO01
+57 | 0 I01, 12 UO02                     | 4 I01, 12 UO02
+58 | 4 D01, 12 UI01                     | 12 DI02
+59 | 4 D00, 12 UI01                     | 8 UO02
+# the chord opens: right the one, left the snare
+60 | 12 O11                             | 0 I01
+61 | 12 I01                             | 0 O11
+62 | 12 DO01                            | 0 DI01
+63 | 4 U01                              | 0 U01
+# end
+64 | 0 D02                              | 0 D02, 14 U00
+65 | 14 U00                             | -
+66 | 12 DO02                            | 0 DO00, 14 I01
+67 | 8 U02                              | 10 UO02
+68 | 0 D02, 6 UO11                      | 0 D02, 12 UO11
+69 | 2 I01                              | 8 I01
+70 | 4 UO01                             | 0 UO01
+71 | 0 D01                              | 0 D01

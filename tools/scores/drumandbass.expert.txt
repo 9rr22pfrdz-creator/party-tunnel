@@ -1,0 +1,87 @@
+# draft
+# intro: the beat, the two gusts, the A
+ 2 | 0 D01, 14 U02                      | 8 D01
+ 3 | 8 D01                              | 2 U02
+# the threes, whole: a wheel that really turns, a quarter turn at every cut: up, out, down, in
+ 4 | 7 UO11, 12 DI01                    | 4 D01, 10 UO11, 15 DI01
+ 5 | 2 UO11, 8 DI01, 14 UO11            | 5 UO11, 11 DI01
+ 6 | 7 I02, 12 D11                      | 4 U01, 10 I02, 15 D11
+ 7 | 2 O00, 8 U01                       | 5 O00, 11 U01
+# boom, the small drums; between two beats the high D of the synth, on top
+ 8 | 0 D00, 4 UO01, 12 DI00             | 0 D00, 8 UO01
+ 9 | 2 UO02, 8 DI01                     | 0 DI00, 4 UO01, 12 DI01
+10 | 0 UO01, 4 D11, 12 U11              | 2 UO02, 8 D11, 14 U02
+11 | 0 D01, 4 UI01, 12 O02              | 2 D01, 8 U02
+# build: halves, quarters (the see-saw), 8ths, silence
+12 | 0 DI01, 8 UO01                     | 0 DI01, 8 UO01
+13 | 0 I01, 8 O11                       | 0 I01, 8 O11
+14 | 0 UI01, 4 DO01, 8 UI02, 12 DO01    | 0 DI01, 4 UO01, 8 DI00, 12 UO01
+15 | 0 UI00, 4 DO01, 8 UI01             | 2 DI01, 6 O11, 10 UI02
+# A: left = drums, right = growl, kick 10 and hook
+16 | 0 D02, 4 U01, 8 DI02, 12 U11       | 0 D02, 10 UO01
+17 | 0 D01, 4 UO01, 8 DI02, 12 UO01     | 2 DI00, 6 UO01, 10 DI00
+18 | 0 D01, 4 UI01, 12 O11              | 0 U01, 12 DO02
+19 | 0 DI01, 4 UO01, 10 I01, 14 DO00    | 8 UI02, 12 DO11
+# the drums alone, the ghost on 7
+20 | 7 UI01, 10 DO00                    | 0 UI11, 4 DO02, 12 UI01
+21 | 0 UI01, 4 DO01, 12 U11             | 2 DO01, 12 U11
+22 | 0 D01, 7 U01, 10 D00               | 0 D01, 4 U02, 12 D01
+23 | 0 UO01, 4 DI01, 10 O02             | 2 UI01, 8 O02
+# A again: right = drums, left = growl and hook
+24 | 0 DI02, 10 UO01                    | 0 DI02, 4 UO01, 8 DI02, 12 U11
+25 | 2 D00, 6 U01, 10 D00               | 0 D01, 4 U01, 8 D02, 12 U01
+26 | 0 U01, 12 DO02                     | 0 D01, 4 UI02, 12 DO01
+27 | 4 I01, 8 UO02, 12 D11              | 0 UI01, 4 D02, 10 U01, 14 D00
+# the synth: left; the gallop whole
+28 | 0 U01, 8 D02, 12 U01               | 4 U01, 10 D01
+29 | 2 D02, 6 U01, 10 D02               | 0 U00, 4 D01, 8 U02, 12 D01
+30 | 8 U02, 12 D00                      | 0 UI01, 6 DO00, 10 U01, 14 D02
+31 | 0 U01, 4 D02, 8 UO00, 12 I01       | 2 U00, 6 DO01, 12 I01
+# B: left = growl, right = drums; the wipers
+32 | 0 DO02, 10 I01                     | 0 DO02, 4 UI01, 8 O11, 12 I01
+33 | 0 O11, 6 I01, 12 D11               | 0 O11, 3 I01, 9 O11, 12 UI01
+34 | 4 U01, 10 D00, 14 U01              | 0 DO01, 4 UI01, 12 O11
+35 | 4 DO01, 10 UI02, 14 DO01           | 0 DI01, 4 UO01, 12 I01
+36 | 6 UI01, 10 DO00                    | 0 DO01, 4 UI01, 8 DO02, 12 U01
+37 | 0 U01, 4 D01, 8 U02, 12 DO00       | 0 D01, 4 UI01, 10 O11, 14 DI01
+38 | 0 I01, 6 UO01, 10 DI00             | 4 UO01, 8 DI02, 12 UO01
+39 | 0 UO01, 4 DI01, 8 UO02             | 0 D01, 4 UI01, 10 DO00
+# B again: right = growl, left = drums
+40 | 0 I01, 4 UO01, 8 DI02, 12 UO01     | 0 I01, 10 O11
+41 | 0 I01, 3 O11, 9 I01, 12 UO01       | 0 I01, 6 O11, 12 D01
+42 | 0 D01, 4 U01, 8 D02, 12 U11        | 4 U01, 10 D00, 14 U01
+43 | 0 DI01, 4 UO01, 8 DI02, 12 UO01    | 4 DO01, 10 UI02, 14 DO01
+# break
+44 | 0 D00, 10 U01                      | 12 UI00
+45 | 0 D00, 10 U01                      | 4 DO01, 12 UI01
+46 | 0 DO01, 8 UI01, 12 O11             | 4 DO01, 10 UI01
+47 | 2 DI01, 8 U02                      | 0 O11, 4 DI01, 8 U02
+# C: the stomp; right = drums, left joins on 0 and 4, growl and hook
+48 | 0 D02, 4 UO01, 10 DI00             | 0 D02, 4 UO01, 8 DI02, 12 UO01
+49 | 0 UO01, 4 DI01, 12 UO02            | 0 D01, 4 UI01, 8 D00, 12 UO02
+50 | 0 DI00, 4 UO01, 12 DI02            | 0 DI00, 4 UO01, 12 DI02
+51 | 4 O01, 8 UI02, 12 DO11             | 0 UO01, 4 D01, 10 U01, 14 D00
+# the growl opens; 55 the staircase
+52 | 0 UI01, 4 DO01, 10 UI01            | 4 UO01, 8 DI02, 12 UO01
+53 | 2 DO00, 6 UI01, 10 D00             | 0 DI01, 4 UO01, 8 DI02, 12 UO01
+54 | 4 UO01, 10 DI01                    | 0 DI01, 4 UO01, 12 I01
+55 | 2 UO00, 6 DI01, 10 UO02            | 0 DO00, 4 UI01, 8 DO02, 12 UI02
+# C again: left = drums
+56 | 0 D02, 4 UI01, 8 DO02, 12 UI01     | 0 D02, 4 UI01, 10 DO00
+57 | 0 D01, 4 UO01, 8 DI00, 12 UO02     | 0 UI01, 4 O01, 8 DI00, 12 UO02
+58 | 0 DI01, 4 O11, 12 DI02             | 0 DI01, 4 O11, 12 DI02
+59 | 0 UO01, 4 D01, 10 U01              | 4 O01, 8 UI02, 12 DO11
+# the chord alone, opening
+60 | 0 DI01, 10 O11                     | 0 UI01, 4 O11, 12 I01
+61 | 0 I01, 8 O11, 12 I01               | 4 O11, 10 I01
+62 | 4 UO11, 10 DI01                    | 0 UO11, 8 DI01, 12 UO02
+63 | 0 UO02, 8 D01, 12 U11              | 4 D01, 12 U11
+# end
+64 | 0 D02, 14 U00                      | 0 D02, 14 U00
+65 | -                                  | 14 DO00
+66 | 0 D00, 14 UI01                     | 12 UI02
+67 | 8 DO02, 12 UI01                    | 0 DO01, 10 UI01
+68 | 0 D02, 6 UO11                      | 0 D02, 12 UO11
+69 | 2 I01, 12 UO11                     | 8 I01
+70 | 4 DI01, 10 UO01                    | 0 UO11, 8 DI01, 12 UO01
+71 | 0 D01                              | 0 D01

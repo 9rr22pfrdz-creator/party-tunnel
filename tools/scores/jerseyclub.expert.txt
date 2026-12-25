@@ -1,83 +1,153 @@
-# draft
+# Rubber City (jersey club, 142 BPM), Esperto. The Difficile chart, every hit of it, + the strong sounds it leaves out. The reading of the
+# song (the two kick patterns J and E, the hook, what is hidden and what one hears) is at the top of jerseyclub.hard.txt.
+#     J  0 4 8 11 14   bars 8-22, 32-39, 52-59            E  0 4 7 10 12   bars 0-5, 24-29, 44-49, 64-65
+#
+# The one idea: ONE THUMB DANCES ALL FIVE KICKS. In the Difficile the fifth kick always goes to the other thumb; here one thumb has the
+# whole pattern, and the other is free for everything that is not a kick. Where a phrase comes back, the kicks are shared in another way:
+#   whole dance, one thumb     J left 8-10, right 12-14, left 56-58 | E left 24-27, right 44-47, right 64-65
+#   the four without the 14    J left 16-19 (diagonals), right 20-22 (upside down, the clap cut down), right 32-35 (wide)
+#   the straight beat          0 4 8 12, kick kick kick and the voice: left 36-38, right 52-54; the late kicks 11 and 14 go to the thumb
+#                              that has the hook, so it cuts 3 6 11 14, never on the beat
+# What the other thumb has:
+#   8-11    the voice on 12, alone in 8; + the squeak on 2 and 6; its third one, on 10, waits for 11, where it is the first stab
+#   12-15   the stabs 6 and 10 (no 10 in 12) and the voice on 12, a slap in 13-14. The dancing thumb slaps the clap on 4
+#   16-19   6 10 12 and the fifth kick (no 10 in 16): around the kick on 11 it makes the run 10 11 12, heard once before, in 11 |
+#           20-22 the same, and the clap on 4 together with the kick
+#   24-27   the voice on 2, its loudest chop, then the stabs 6 8 14: run 6 7 8 with the kick in the middle.
+#           Only the 8 in 24 and 44, no 14 in 27
+#   28-30   the hook whole under one thumb, 3 6 8 14 (3 6 14 in 30); the other claps, 4 down and 12 a slap, outward in 28-29, inward in
+#           48-49; in 30 it keeps the beat under the snare roll
+#   31      the voice in 8ths, the other thumb on the big kick 0 4 8
+#   32-35   3 6 and 12 14 | 56-59 3 6 8 12: the kick on 8 under both thumbs in every bar, one up one down
+#   phrase ends 19, 22, 35, 39, 55, 59: the stab on 10 and the voice on 12 around the last kick, 10 11 12, then both stop
+#   40-43   one thumb the chords, the other the small tune, one cut for each note that is struck; in 41 the B on top, the F# below
+# Moments with a figure of their own: 3-5 the five kicks from thumb to thumb, from 4 with the held chord; 6 four slow strokes under
+#   the roll; 7 the whole stutter, ta-ta-ta, ta-ta-ta, ta, ta; 23 doors, out, in, out and up; 40, 60 one up one down when the drums leave;
+#   56-58 the same four cuts low, then high, then slanted; 63:08 the doors open, 64 they shut on the kicks 0 and 12, 65 they open
+#   there; 66 both thumbs draw the same square, down-in, out, up-in, down-out, the left one behind the right, and close it together
+#   on 12; 67 both up, an empty beat, both down.
+# Second time (44-63): same rhythm, thumbs swapped, other gestures; in 52-59 the kicks are shared in another way too.
+# Swings per bar: 8-15 7.5 | 16-22 8.1 | 24-27 8.3 | 28-31 6.5 | 32-39 8.3 | 40-43 5 | 44-47 8.3 | 48-51 6.5 | 52-55 8.3 | 56-59 9.3, the
+#   top | 60-63 5 | 64-66 8. In the whole song 4.30 a second.
+#
+# Runs are three 16ths at most, the middle one always the other thumb's kick, except in 7, where the thumbs simply take turns.
+# One thumb in 8ths stays in place or goes up one row, nearly always on the outer lane: down one row the arrow is hidden with the phone upright.
+# Turns of 90 degrees only between the two claps of 28-30 and 48-50, where that thumb has two beats of time.
+# Doubles: 34, of five shapes. Both down only where a drop starts (8, 24, 32, 44, 52) and at the very end.
+# Breathers: one empty beat at least every 4 bars, longer at 7:10, 15:10, 23:08, 27:12, 31:10, 43:08, 47:12, 51:10, 63:08, 67:00.
+# Not played on purpose: the 3 in 12-22 (hidden under a pad), the 10 in 32-34, 36-38, 52-54, 56-58 (weak); the squeak in 8
+#   and on 10 in 9-10; the kick on 2:10 and the one on 14 at the ends of phrases; the thin kicks on 0, 7 and 10 in 28-30, to leave the
+#   hook alone; the snare rolls; the soft A# of 41 on 4 and 12 and the one of 43:12, before the drop; the screams on 15:12, 31:12, 51:12;
+#   66:15 and 67:04, so that the last two doubles stand alone.
+# Warnings kept. "accents": the doubles sit on starts and ends of phrases, and here every kick is as loud as the next. With --set,
+#   "set-flat" and "set-drop" at bar 64: the Difficile already plays every sound of the last drop but the two named above; the step up
+#   there is one thumb on all five kicks, and the doubles.
+
+# --- J, all five kicks under one thumb: low, 11 a slap | the clap on 4 a slap | the top of the song, 14 a slap, and its wider step
 jer5  = 0 D01, 4 U02, 8 DI01, 11 O00, 14 UI01
 jerc  = 0 DI01, 4 O02, 8 UI01, 11 D00, 14 U01
+jero  = 0 DI01, 4 U02, 8 D00, 11 UI02, 14 O01
+jerow = 0 DI01, 4 U11, 8 D01, 11 UI02, 14 O01
+# --- the first four of J: diagonals, and wider | upside down, two ways | wide, up to the top
 jerx  = 0 DO00, 4 UI01, 8 DO00, 11 UI01
 jerxw = 0 DO00, 4 UI11, 8 DO01, 11 UI02
 jeru  = 0 U01, 4 D10, 8 U01, 11 D00
+jeru2 = 0 U01, 4 D01, 8 U02, 11 D00
 jerw  = 0 D00, 4 U11, 8 D01, 11 UO02
-jero  = 0 DI01, 4 U02, 8 D00, 11 UI02, 14 O01
-jerow = 0 DI01, 4 U11, 8 D01, 11 UI02, 14 O01
+# --- the straight beat, 0 4 8 12: straight, slanted | for the right thumb
 beat  = 0 D00, 4 U11, 8 D01, 12 U02
 beatx = 0 DO00, 4 UI11, 8 DO01, 12 UI02
 beatr = 0 D00, 4 U02, 8 D11, 12 U01
+# --- E, all five kicks: down first, up first | with the 10 as a slap, two ways
 early = 0 D00, 4 U01, 7 D10, 10 UO01, 12 DI01
 earlu = 0 UO02, 4 DI11, 7 UO01, 10 DI00, 12 UO01
 earls = 0 D00, 4 U01, 7 DI00, 10 O01, 12 UI02
 earlw = 0 D00, 4 U11, 7 DI01, 10 O01, 12 UI02
- 1 | 4 D01                              | 12 D01
- 2 | 0 U01, 7 D00                       | 4 U01, 12 D00
- 3 | 0 U01, 7 D00, 12 U01               | 4 U01, 10 D00
- 4 | 4 D02, 7 U02, 12 D01               | 0 U01, 6 D02, 10 U02
- 5 | 4 U02, 7 D01, 12 U02               | 0 D01, 6 UO02, 10 DI01, 14 UO02
- 6 | 0 D00, 8 U01                       | 4 D01, 12 U02
- 7 | 1 D00, 4 U01, 6 D02, 10 UO02       | 0 D00, 2 U01, 5 D01, 8 UO02
- 8 | jer5                               | 0 D01, 12 U02
- 9 | jer5                               | 2 DI11, 6 UO02, 12 DI11
-10 | jer5                               | 2 UO02, 6 DI11, 12 UO02
-11 | 0 D01, 4 U02, 8 D01, 11 U01        | 2 DI11, 6 UO02, 10 DI01, 12 UO02
-12 | 0 D00, 6 UO02, 12 DI01             | jerc
-13 | 6 UO02, 10 DI01, 12 O01            | jerc
-14 | 6 UI11, 10 DO01, 12 I01            | jerc
-15 | 6 O01, 10 UI02                     | 0 DI01, 4 O02, 8 UI01
-16 | jerx                               | 0 DO00, 6 UI02, 12 DO01, 14 UI02
-17 | jerxw                              | 6 D01, 10 U00, 12 D01, 14 U02
-18 | jerx                               | 6 DO01, 10 UI00, 12 DO01, 14 UI02
-19 | jerxw                              | 6 D01, 10 U00, 12 D01
-20 | 4 DO01, 6 UI01, 10 DO02, 14 UI01   | jeru
-21 | 4 DO01, 6 UI02, 10 DO01, 14 UI02   | jeru
-22 | 4 DO01, 6 UI01, 10 DO01, 12 UI02   | 0 U01, 4 D10, 8 UO01, 11 DI01
-23 | 0 O01, 4 I01, 8 UO02               | 0 O01, 4 I01, 8 UO02
-24 | early                              | 0 D00, 8 UI01
-25 | earlu                              | 2 O02, 6 DI01, 8 UO02, 14 DI11
-26 | early                              | 2 UO01, 6 DI01, 8 UO02, 14 DI11
-27 | earlu                              | 2 UO01, 6 DI01, 8 UO02
-28 | 4 DI01, 12 UO02                    | 3 D11, 6 U01, 8 D02, 14 U11
-29 | 4 DI11, 12 UO02                    | 3 D00, 6 U01, 8 D01, 14 U11
-30 | 4 DI01, 8 UO02, 12 D01             | 3 D01, 6 U02, 14 D01
-31 | 0 U00, 4 D01, 8 U02                | 0 U01, 2 D01, 6 U01, 8 D01, 10 U02
-32 | 0 D00, 3 U01, 6 DO02, 12 UI01, 14 DO02 | jerw
-33 | 3 UI01, 6 DO02, 12 UI01, 14 DO02   | jerw
-34 | 3 U01, 6 D02, 12 U01, 14 D02       | jerw
-35 | 3 U01, 6 DO02, 10 UI01, 12 O02     | jerw
-36 | 0 DI00, 4 U11, 8 D01, 12 U02       | 0 D00, 3 UO01, 6 DI11, 11 UO01, 14 DI11
-37 | beat                               | 3 UO02, 6 DI01, 11 UO02, 14 DI01
-38 | beatx                              | 3 UO01, 6 DI11, 11 UO01, 14 DI11
-39 | 0 D00, 4 U11, 8 DI01, 11 O02       | 3 U02, 6 D01, 10 UI01, 12 O02
-40 | 0 UI01, 8 DO11                     | 0 DI01, 4 UO02, 12 I02
-41 | 0 UI11, 8 DO01                     | 2 UO11, 6 D01, 10 U02, 14 D02
-42 | 0 U02, 8 DO00                      | 4 U01, 6 D01, 12 U01
-43 | 0 I01, 8 UO02                      | 6 DI01, 8 UO02
-44 | 0 D00, 8 U11                       | earls
-45 | 2 D01, 6 U10, 8 D11, 14 U01        | earlw
-46 | 2 D01, 6 U01, 8 D02, 14 U11        | earls
-47 | 2 D01, 6 U10, 8 D11                | earlw
-48 | 3 UO01, 6 I01, 8 O01, 14 DI02      | 4 DO11, 12 UI02
-49 | 3 UO02, 6 I01, 8 O02, 14 DI01      | 4 DO01, 12 UI11
-50 | 3 UO01, 6 I02, 14 O01              | 4 DO00, 8 UI01, 12 DO01
-51 | 0 UI01, 2 DO01, 6 UI01, 8 DO01, 10 UI02 | 0 UI00, 4 DO01, 8 U02
-52 | 0 D00, 3 UI11, 6 DO01, 11 UI11, 14 DO01 | beatr
-53 | 3 UI02, 6 DO01, 11 UI02, 14 DO01   | beatr
-54 | 3 UI11, 6 DO01, 11 UI11, 14 DO01   | beatr
-55 | 3 UI11, 6 DO02, 10 UI01, 12 O02    | 0 D00, 4 U02, 8 D11, 11 U01
-56 | jero                               | 0 D00, 3 U01, 6 D01, 8 U02, 12 D01
-57 | jerow                              | 3 U02, 6 D01, 8 U01, 12 D02
-58 | jero                               | 3 UO02, 6 DI01, 8 UO02, 12 DI11
-59 | 0 DI01, 4 U11, 8 D01, 11 UI02      | 3 U02, 6 D00, 8 U01, 10 DI01, 12 O01
-60 | 0 D01, 4 UI02, 12 O02              | 0 UI01, 8 DO11
-61 | 2 UI11, 6 D01, 10 U02, 14 D02      | 0 UI11, 8 DO01
-62 | 4 U01, 6 D01, 12 U01               | 0 U02, 8 DO00
-63 | 6 DI01, 8 O01                      | 0 UI01, 8 O01
-64 | 0 DI00, 8 UO02, 12 DI01            | 0 DI00, 4 UO01, 7 DI00, 10 UO01, 12 DI01
-65 | 0 UO02, 8 DI01, 12 UO02            | 0 UO02, 4 DI01, 7 UO01, 10 DI01, 12 UO02
-66 | 0 D00, 3 UI01, 7 DO01, 10 UI01, 12 O02 | 0 D00, 4 U01, 8 D01, 12 UO02
-67 | 0 DI01, 4 UO02, 8 D01              | 0 DI01, 4 UO02, 8 D01
+# intro: single kicks, then the whole pattern, one kick for each thumb in turn; from 4 the held chord on 6, in 5 also the one on 14
+ 1 | 4 D01                                    | 12 D01
+ 2 | 0 U01, 7 D00                             | 4 U01, 12 D00
+ 3 | 0 U01, 7 D00, 12 U01                     | 4 U01, 10 D00
+ 4 | 4 D02, 7 U02, 12 D01                     | 0 U01, 6 D02, 10 U02
+ 5 | 4 U02, 7 D01, 12 U02                     | 0 D01, 6 UO02, 10 DI01, 14 UO02
+# the roll: a slow stroke on every beat; the stutter, whole, climbing; silence
+ 6 | 0 D00, 8 U01                             | 4 D01, 12 U02
+ 7 | 1 D00, 4 U01, 6 D02, 10 UO02             | 0 D00, 2 U01, 5 D01, 8 UO02
+# drop 1: left = all five kicks, right = the voice on 12, then the squeak on 2 and 6 too; 11:10 the first stab
+ 8 | jer5                                     | 0 D01, 12 U02
+ 9 | jer5                                     | 2 DI11, 6 UO02, 12 DI11
+10 | jer5                                     | 2 UO02, 6 DI11, 12 UO02
+11 | 0 D01, 4 U02, 8 D01, 11 U01              | 2 DI11, 6 UO02, 10 DI01, 12 UO02
+# the hook: right = all five kicks, left = 6 and 10, the voice on 12 slapped; silence under the scream
+12 | 0 D00, 6 UO02, 12 DI01                   | jerc
+13 | 6 UO02, 10 DI01, 12 O01                  | jerc
+14 | 6 UI11, 10 DO01, 12 I01                  | jerc
+15 | 6 O01, 10 UI02                           | 0 DI01, 4 O02, 8 UI01
+# part 2: left = four kicks on diagonals, right = 6 10 12 and the fifth kick
+16 | jerx                                     | 0 DO00, 6 UI02, 12 DO01, 14 UI02
+17 | jerxw                                    | 6 D01, 10 U00, 12 D01, 14 U02
+18 | jerx                                     | 6 DO01, 10 UI00, 12 DO01, 14 UI01
+19 | jerxw                                    | 6 D01, 10 U00, 12 D01
+# right = the dance upside down; left = the clap on 4 with it, then 6 10 12 14; 22 stops on 12
+20 | 4 DO01, 6 UI01, 10 DO01, 12 I01, 14 UO02 | jeru
+21 | 4 DI01, 6 UO01, 10 DI01, 12 O01, 14 UI02 | jeru2
+22 | 4 DO01, 6 UI01, 10 DO01, 12 UI02         | 0 U01, 4 D10, 8 UO01, 11 DI01
+# the stop: doors on the snare, 0 4 8
+23 | 0 O01, 4 I01, 8 UO02                     | 0 O01, 4 I01, 8 UO02
+# drop 2: left = all five kicks of E, turning over every bar; right = the voice on 2, the stabs 6 8 14
+24 | early                                    | 0 D00, 8 UI01
+25 | earlu                                    | 2 O02, 6 DI01, 8 UO02, 14 DI11
+26 | early                                    | 2 UO01, 6 DI01, 8 UO02, 14 DI11
+27 | earlu                                    | 2 UO01, 6 DI01, 8 UO02
+# the hook alone: right = 3 6 8 14, left = the claps, down and a slap out; 30 the snare roll, left on the beat
+28 | 4 D01, 12 O02                            | 3 D11, 6 U01, 8 D02, 14 U11
+29 | 4 D01, 12 O02                            | 3 D00, 6 U01, 8 D01, 14 U11
+30 | 4 D01, 8 U02, 12 D01                     | 3 D01, 6 U02, 14 D01
+# the voice climbs in 8ths, left = the big kick; silence
+31 | 0 U00, 4 D01, 8 U02                      | 0 U01, 2 D01, 6 U01, 8 D01, 10 U02
+# drop 3: right = four kicks, wide; left = the hook 3 6, the voice on 12, the fifth kick
+32 | 0 D00, 3 U01, 6 DO02, 12 UI01, 14 DO02   | jerw
+33 | 3 UI01, 6 DO02, 12 UI01, 14 DO02         | jerw
+34 | 3 U01, 6 D02, 12 U01, 14 D02             | jerw
+35 | 3 U01, 6 DO02, 10 UI01, 12 O02           | jerw
+# the straight beat: left = 0 4 8 12, right = 3 6 11 14, all between the beats
+36 | 0 DI00, 4 U11, 8 D01, 12 U02             | 0 D00, 3 UO01, 6 DI11, 11 UO01, 14 DI11
+37 | beat                                     | 3 UO02, 6 DI01, 11 UO02, 14 DI01
+38 | beatx                                    | 3 UO01, 6 DI11, 11 UO01, 14 DI11
+39 | 0 D00, 4 U11, 8 DI01, 11 O02             | 3 U02, 6 D01, 10 UI01, 12 O02
+# break: left = a wide cut for each chord, right = the small tune; both open, silence
+40 | 0 UI01, 8 DO11                           | 0 DI02, 4 UO02, 12 I02
+41 | 0 UI11, 8 DO01                           | 2 UO02, 6 D01, 10 U02, 14 D02
+42 | 0 U02, 8 DO00                            | 4 U01, 6 D01, 12 U01
+43 | 0 I01, 8 UO02                            | 6 DI01, 8 UO02
+# the same bars again, thumbs swapped. Right = all five kicks, the 10 a slap; left = the voice on 2, the stabs, straight up and down
+44 | 0 D00, 8 U11                             | earls
+45 | 2 D01, 6 U10, 8 D11, 14 U01              | earlw
+46 | 2 D01, 6 U01, 8 D02, 14 U11              | earls
+47 | 2 D01, 6 U10, 8 D11                      | earlw
+# left = the hook, out and in; right = the claps, down and a slap in
+48 | 3 UO01, 6 I01, 8 O01, 14 DI11            | 4 D01, 12 I02
+49 | 3 UO02, 6 I01, 8 O02, 14 DI01            | 4 D01, 12 I02
+50 | 3 UO01, 6 I02, 14 O01                    | 4 D00, 8 U01, 12 D01
+# the voice, left; the big kick, right
+51 | 0 UI01, 2 DO01, 6 UI01, 8 DO01, 10 UI02  | 0 UI00, 4 DO01, 8 U02
+# right = the straight beat; left = 3 6 11 14 on one diagonal, in 54 the two change: left straight, right slanted
+52 | 0 D00, 3 UI11, 6 DO01, 11 UI11, 14 DO01  | beatr
+53 | 3 UI02, 6 DO01, 11 UI02, 14 DO01         | beatr
+54 | 3 U11, 6 D01, 11 U11, 14 D01             | 0 DO00, 4 UI02, 8 DO01, 12 UI01
+55 | 3 UI11, 6 DO02, 10 UI01, 12 O02          | 0 D00, 4 U02, 8 D11, 11 U01
+# the top of the song: left = all five kicks, wide; right = 3 6 8 12, low, high, slanted; the kick on 8 with both thumbs
+56 | jero                                     | 0 D00, 3 U01, 6 D00, 8 U01, 12 D00
+57 | jerow                                    | 3 U02, 6 D01, 8 U02, 12 D01
+58 | jero                                     | 3 UO02, 6 DI01, 8 UO02, 12 DI01
+59 | 0 DI01, 4 U11, 8 D01, 11 UI02            | 3 U02, 6 D00, 8 U01, 10 DI01, 12 O01
+# break, mirrored; the doors open
+60 | 0 D01, 4 UI02, 12 O02                    | 0 UI01, 8 DO11
+61 | 2 UI02, 6 D01, 10 U02, 14 D02            | 0 UI11, 8 DO01
+62 | 4 U01, 6 D01, 12 U01                     | 0 U02, 8 DO11
+63 | 6 DI01, 8 O01                            | 0 UI01, 8 O01
+# last drop: right = all five kicks, left = the first, the stab on 8 and the last; the doors shut, then open
+64 | 0 DI00, 8 UO02, 12 DI01                  | 0 DI00, 4 UO01, 7 DI00, 10 UO01, 12 DI01
+65 | 0 UO02, 8 DI01, 12 UO02                  | 0 UO02, 4 DI01, 7 UO01, 10 DI01, 12 UO02
+# the drum fill: the square, right on the four beats, left 3 7 10 and 12 together; then both up, an empty beat, both down
+66 | 3 DI01, 7 O01, 10 UI01, 12 DO01          | 0 DI01, 4 O01, 8 UI01, 12 DO01
+67 | 0 U01, 8 D01                             | 0 U01, 8 D01

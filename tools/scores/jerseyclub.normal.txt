@@ -1,0 +1,113 @@
+# Rubber City (jersey club, 142 BPM), Medio: the Difficile with things taken away (every hit exists there). The song is described at the
+# top of the hard score: J = the five kicks 0 4 8 11 14, E = 0 4 7 10 12, the hook = one chord stabbed off the beat, 6 10 14.
+# At this speed one thumb cannot dance the kick and leave room for the hook, so the phrases take turns: FIVE CUTS A BAR WHERE THE KICKS
+# ARE THE NEWS, all of them, shared by the thumbs; FOUR WHERE THE HOOK IS, one thumb on 0 4 and the other on the stabs. Thumbs change
+# at every phrase. The last bar of a phrase is the answer, a cut on 10 (8 in 15), then both thumbs stop.
+#   1-5     intro   the kicks on 4 12, then 0 4 12, then the claps on 4 7 12, thumb after thumb; from 3 every bar starts with the other hand
+#   6-7     build   two slow sideways cuts under the snare roll; the stutter in three steps, low, middle, both thumbs on top; silence
+#   8-11    drop 1  J whole: left 0 4 11 = down, up, a slap to the side (one bar outward, one inward); right 8 14 = up, down
+#   12-15           the hook comes in: right = 0 4, from the inside out; left = up-out on 6, down-in on 14 or 10. Silence under the scream
+#   16-19   part 2  left = the kick, right = the off-beats, 6 10 14: in 17 they walk down the three rows, in 18 back up. There the kick
+#                   keeps only its 0: the clap on 4 is the weakest of the five sounds
+#   20-22           upside down: right = kick up, clap down; left = one long diagonal through both lanes, 6 and 14 or 10 | 23 doors
+#   24-27   drop 2  E whole: the dance of 8-11 with its middle kicks one 16th earlier, left 0 4 10, right 7 12. In 25-26 the stab on 14
+#                   answers the kick on 7; 27 ends on 10
+#   28-31           the hook alone, one cut each in strict turn: up, down, a slap (6 8 14 twice, then 3 6 14). 31 the big kick is back:
+#                   0 4 8, three steps up, silence
+#   32-35   drop 3  J whole and wide, thumbs swapped: the clap on 4 through the inner lane, the kick on 8 from the top row
+#   36-39           left = 0 4, right = the stab on 6 and the voice on 12
+#   40-43   break   one cut for each chord (those on 41:08 and 61:08 left out), one up one down first, both thumbs up at the end
+#   44-63           the same steps, thumbs swapped, other gestures: 44-47 the clap is the slap; 48-50 down, up, a slap; 52-54 the dance
+#                   turns upside down every bar; 56-58, the top of the song, get back the kick on 8 and climb the three rows with
+#                   it, 0 4 8, under a left thumb that goes from bottom to top; 63 the doors open
+#   64-67   end     they shut on the kick, E whole twice, the fill on the four beats, thumb after thumb; both up, an empty beat, both down
+# New here, against the Facile: the kicks off the 8ths (11 of J, 7 of E, 3 of the hook; one hit in ten) and the diagonals. Never two fast
+# cuts for one thumb. Left to the Difficile: the whole dance under one thumb while the other has the hook, the gallop 3 4, the stab on 6
+# in E (beside the 7, which is what makes E), the pairs of the stutter, the 8ths of 31, 3 7 10 of the fill, the doubles of 12 16 56.
+# No thumb cuts the same way twice. Nobody waits more than 1.7 s, and that only in the breaks. Doubles: down on 8 32 44 and at the end, up
+# on 7:08 and 67:00, open 23 24 43 63, closed 23:08 and 64, one up one down 40 52 60.
+# Warning kept: "accents", the doubles sit on the phrase lines and every kick is as loud as the next (as in the hard chart).
+
+# intro
+ 1 | 4 D01                              | 12 D01
+ 2 | 4 U01                              | 12 U01
+ 3 | 0 D00, 12 U01                      | 4 D00
+ 4 | 7 D02                              | 4 U01, 12 D02
+ 5 | 4 U02, 12 D02                      | 7 U02
+ 6 | 8 O01                              | 0 O01
+ 7 | 4 D01, 8 U02                       | 0 D00, 8 U02
+# drop 1, J whole: left = 0 4 11 with a slap, right = 8 up, 14 down; the first stab on 10
+ 8 | 0 D00, 4 UI01, 11 O01              | 0 D00, 8 U01, 14 D00
+ 9 | 0 DI00, 4 UO01, 11 I01             | 8 U01, 14 D00
+10 | 0 DO00, 4 UI01, 11 O01             | 8 U01, 14 D00
+11 | 0 DI00, 4 UO01, 10 I02             | 8 U01
+# the hook comes in: right = 0 4, left = the stabs
+12 | 6 UO02, 14 DI01                    | 0 D10, 4 U01
+13 | 6 UO02, 10 DI01                    | 0 D10, 4 U01
+14 | 6 UO02, 14 DI01                    | 0 D10, 4 U01
+15 | 6 UO02                             | 0 DO00, 4 I01, 8 UO11
+# part 2: left = the kick, right = the three off-beats, down the rows and up again
+16 | 0 D00, 4 U01                       | 6 DI02, 14 U01
+17 | 0 D00                              | 6 D02, 10 U01, 14 D00
+18 | 0 U01                              | 6 U00, 10 D01, 14 U02
+19 | 0 D00, 4 U01                       | 6 DI02, 10 O01
+# upside down: right = kick up, clap down; left = the long diagonal; then the doors
+20 | 6 DO02, 14 UI11                    | 0 UI01, 4 D00
+21 | 6 DO02, 10 UI11                    | 0 U01, 4 D10
+22 | 6 DO02, 10 UI11                    | 0 U01, 4 D10
+23 | 0 O01, 8 I01                       | 0 O01, 8 I01
+# drop 2, E whole for one bar; then the stab on 14 answers; 10 closes
+24 | 0 DO00, 4 UI01, 10 O01             | 0 DO00, 7 U01, 12 D00
+25 | 0 DI00, 4 U11                      | 7 U01, 14 D02
+26 | 0 D00, 4 U11                       | 7 U01, 14 D02
+27 | 0 DI00, 4 UO11, 10 I02             | 7 U01
+# the hook alone, in strict turn: up, down, a slap; then the kick climbs
+28 | 6 UO02, 14 I01                     | 8 DO01
+29 | 8 DO01                             | 6 UI02, 14 O01
+30 | 3 UI02, 14 O01                     | 6 DI02
+31 | 4 UI01                             | 0 O00, 8 UI02
+# drop 3, J wide: right = 0 4 11, left = 8 from the top, 14
+32 | 0 D00, 8 U02, 14 D01               | 0 D00, 4 UI11, 11 O01
+33 | 8 U02, 14 D01                      | 0 DI00, 4 UO11, 11 I01
+34 | 8 U02, 14 D01                      | 0 DO00, 4 UI11, 11 O01
+35 | 8 U02                              | 0 DI00, 4 UO11, 10 I02
+# left = 0 4, right = the stab and the voice
+36 | 0 D00, 4 U11                       | 6 UO02, 12 DI11
+37 | 0 D00, 4 U11                       | 6 UO02, 12 DI11
+38 | 0 D00, 4 U11                       | 6 UO02, 12 DI11
+39 | 0 D00, 4 U11, 8 D01                | 10 UO02
+# break: a cut for each chord
+40 | 0 U01                              | 0 D01, 8 U02
+41 | 0 D02                              | -
+42 | 8 I02                              | 0 DO01
+43 | 8 UO02                             | 0 I01, 8 UO02
+# E again: right = 0 4 10, the clap is the slap
+44 | 0 D00, 7 UO01, 12 I01              | 0 D00, 4 UI01, 10 O10
+45 | 7 DO11, 14 UI02                    | 0 DI00, 4 O01
+46 | 7 DO11, 14 UI02                    | 0 DI00, 4 O01
+47 | 7 DO01                             | 0 DI00, 4 O01, 10 UI02
+# the hook alone: down, up, a slap; then the kick climbs
+48 | 8 UI01                             | 6 DO02, 14 I01
+49 | 6 DO02, 14 I01                     | 8 UO01
+50 | 6 UO02                             | 3 DI02, 14 O01
+51 | 0 I00, 8 UO02                      | 4 DI01
+# J again: left turns the dance over every bar
+52 | 0 D00, 4 U11, 11 D01               | 0 U01, 8 DI11, 14 UO02
+53 | 0 U01, 4 D00, 11 U11               | 8 DI01, 14 UO02
+54 | 0 D01, 4 U11, 11 D01               | 8 DI11, 14 UO02
+55 | 0 U01, 4 D00, 10 U02               | 8 I01
+# the top of the song: right = 0 4 8 up the three rows, left = the stab and the voice, bottom and top
+56 | 6 D10, 12 U02                      | 0 DO00, 4 UI01, 8 O02
+57 | 6 D10, 12 U02                      | 0 DI00, 4 UO01, 8 I02
+58 | 6 D10, 12 U02                      | 0 DO00, 4 UI01, 8 O02
+59 | 10 D01                             | 0 DI00, 4 UO01, 8 I02
+# break, mirrored; the doors open
+60 | 0 UO01, 8 D02                      | 0 DO01
+61 | -                                  | 0 U02
+62 | 0 U01                              | 8 DI01
+63 | 0 DI01, 8 O01                      | 8 O01
+# the doors shut on the kick, E whole; the fill; both up, both down
+64 | 0 DI00, 7 U01, 12 D00              | 0 DI00, 4 UO01, 10 I01
+65 | 7 U01, 12 D00                      | 0 DO00, 4 UI01, 10 O01
+66 | 4 U02, 12 D00                      | 0 UI02, 8 D01
+67 | 0 U01, 8 D01                       | 0 U01, 8 D01

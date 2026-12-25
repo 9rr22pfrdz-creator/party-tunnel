@@ -1,0 +1,105 @@
+# Rubber City (jersey club, 142 BPM), Facile: the Medio with things taken away. At this speed an 8th is too fast: at least a beat between
+# two hits, so of the five kicks J keeps the first three, 0 4 8, "boom boom boom" and a gap, and E has 0 4 12, where the third
+# boom runs into the next bar. The song is described at the top of the hard score.
+# One thumb has the big kick on 0, the other the clap or the hook; they change place at every phrase, as in the Medio. Each part
+# has its own three steps, so the ear hears where it is:
+#   1-7     intro   one kick a bar, then the claps on 4 and 12, thumb after thumb; 6 one cut under the roll; 7 "TA TA TA", low to high
+#   8-11    drop 1  0 4 8: left = the kicks, down and up; right = the clap. The first bar only the slam and one kick. 11 ends on the stab, 10
+#   12-15           right = the kick, left = the hook, 6, high up. 13 the clap and the stab, two swishes to the side
+#   16-19   part 2  0 6 10: left falls on the kick and jumps up on the stab, right answers on 10, the second off-beat
+#   20-22           0 4, 0 4 10, 0 4: right = the kick, left = the clap and the stab | 23 doors: both out, both in
+#   24-27   drop 2  0 4 12: left = the one, right = the two kicks round it, 12 and 4 | 27 ends on 10
+#   28-30           the hook alone, only sideways, 8 14, 8 14, 6; then a breath
+#   31              the big kick back, 0 4 8 up the three rows
+#   32-35   drop 3  0 4 8 again, big: right = the kicks, bottom row and top row; left = the clap, inside. 35 = kick, a gap, stab
+#   36-39           0 6 12, kick, stab, voice: left has the kick, right the other two | 39 = kick, a gap, stab
+#   40-43   break   one cut a bar, on the chord, two where it starts and where it ends; both up
+#   44-63           the same parts, thumbs swapped: 48-50 up, down, then sideways; 52-54 the claps are swishes;
+#                   55 keeps its clap; 56-58 from the top to the inside corner, 58 the one bar with a cut on every beat;
+#                   60-63 the break all sideways, slow doors, open at the end
+#   64-67   end     the doors shut on the kick, 0 4 12, the fill 0 4 8, both up, an empty beat, both down
+# Arrows up, down and sideways. Diagonals only where two doors open or shut on the kick (24 and 64). No thumb cuts the same way
+# twice: the thumb with one kick a bar goes down one time and up the next. Doubles where a part begins and on the doors.
+# Four hits that the Medio has not (the Difficile has them): the kick on 12 in 25 26 45 46. There the Medio plays the kick on 7
+# and the stab on 14, one off the 8ths, the other too near the next bar.
+# Warnings kept: accents, as in the other levels. Queue 57:06 = the bar with a cut on every beat comes into sight, once.
+
+# intro: the claps, then the stutter climbs
+ 1 | 4 D01                  | -
+ 2 | -                      | 4 D01
+ 3 | 4 U01                  | 12 U01
+ 4 | 4 D02                  | 12 D02
+ 5 | 4 U02                  | 12 U02
+ 6 | 8 D01                  | -
+ 7 | 4 U01                  | 0 D00, 8 U02
+# drop 1: the first three kicks
+ 8 | 0 D00, 8 U01           | 0 D00
+ 9 | 0 D00, 8 U01           | 4 U11
+10 | 0 D00, 8 U01           | 4 D11
+11 | 0 D00, 10 U02          | 4 U11
+# the hook
+12 | 6 D02                  | 0 D00
+13 | 4 I01, 10 O02          | 0 U01
+14 | 6 D02                  | 0 D00
+15 | 6 U02                  | 0 U01
+# part 2
+16 | 0 D00, 6 U02           | 0 D00
+17 | 0 D00, 6 U02           | 10 U02
+18 | 0 D00, 6 U02           | 10 D02
+19 | 0 D00, 6 U02           | 10 U02
+20 | 4 I01                  | 0 D00
+21 | 4 D11, 10 U02          | 0 U01
+22 | 4 D11                  | 0 D00
+23 | 0 O01, 8 I01           | 0 O01, 8 I01
+# drop 2
+24 | 0 DO00                 | 0 DO00, 12 U01
+25 | 0 U01                  | 4 D11, 12 U01
+26 | 0 D00                  | 4 D11, 12 U01
+27 | 0 U01, 10 D02          | 4 D11
+# the hook alone
+28 | 14 O02                 | 8 I02
+29 | 14 I02                 | 8 O02
+30 | -                      | 6 I02
+31 | 0 D00, 8 U02           | 4 U01
+# drop 3
+32 | 0 D00                  | 0 D00, 8 U02
+33 | 4 U11                  | 0 D00, 8 U02
+34 | 4 D11                  | 0 D00, 8 U02
+35 | 10 U02                 | 0 D00
+36 | 0 D00                  | 6 U01, 12 D11
+37 | 0 U01                  | 6 U01, 12 D11
+38 | 0 D00                  | 6 U01, 12 D11
+39 | 0 U01                  | 10 U02
+# break
+40 | 0 D02                  | 8 D02
+41 | 0 O01                  | -
+42 | -                      | 0 O01
+43 | 0 D01, 8 U02           | 8 U02
+# drop 2 again
+44 | 0 D00, 12 U01          | 0 D00
+45 | 4 D11, 12 U02          | 0 U01
+46 | 4 D11, 12 U02          | 0 D00
+47 | 4 D11                  | 0 U01, 10 D02
+48 | 8 U02                  | 14 U02
+49 | 8 D02                  | 14 I02
+50 | 6 O02                  | -
+51 | 4 U01                  | 0 D00, 8 U02
+# drop 3 again
+52 | 0 D00, 8 U01           | 0 D00
+53 | 0 D00, 8 U01           | 4 O01
+54 | 0 D00, 8 U01           | 4 I01
+55 | 0 D00                  | 4 D01, 10 U02
+56 | 6 U02, 12 D10          | 0 D00
+57 | 6 U02, 12 D10          | 0 U01
+58 | 4 U01, 12 D10          | 0 D00, 8 U02
+59 | 10 U02                 | 0 D00
+# break
+60 | 8 O01                  | 0 I01
+61 | -                      | 0 O01
+62 | 0 I01                  | -
+63 | 8 O01                  | 0 I01, 8 O01
+# end
+64 | 0 DI00, 12 U01         | 0 DI00
+65 | 4 D01, 12 U01          | 0 O01
+66 | 4 D01                  | 0 U02, 8 D01
+67 | 0 U01, 8 D01           | 0 U01, 8 D01

@@ -1,0 +1,146 @@
+# Chrome Riot (cyber metal, industrial rock, 162.9 BPM), Esperto. The Difficile chart (its header explains the song bar by bar) + the
+# sounds it leaves out. Same parts, same thumb on the drums and on the tune, same places for the doubles that matter. Every step
+# added here was measured on the separate tracks and on the whole song.
+#
+# The one idea: STRUCK TWICE. The guitar of this song hits its chords in pairs one 16th apart, and the tape stutters at every stop.
+# One thumb cannot cut that fast (it needs 3 steps), so the two thumbs share the pair: mostly the drum thumb strikes first, the riff
+# thumb answers. The pair looks different in every part:
+#   7 31 59   stutter 0 1 2 = one thumb, the other, the first again (in, then up and out one row higher: the only two cuts of one
+#             thumb 2 steps apart); in 7 and 59 also 9-10
+#   8-14 80-82  riff A whole, 7 9 10 14: drum thumb 9 low, riff thumb 10 on the top row
+#   22-23     the guitar in threes, 0 3 6 9, against the snares 4 12: pairs 3-4; in 23 cut off by a double on 10
+#   32-37     riff B whole but for the 13: the riff thumb gallops in threes, 5 8 11 14, against 0 4 7 12: pairs 4-5, 7-8, 11-12. It
+#             grows: 32 without the 5, 33 the short bar, 34 everything; in 36 the gallop is turned over and falls from the top
+#   79        the double snares 0-1 4-5 8-9 as drum flams: both fall, both rise a row higher, both slide out on top
+# The rest of the song runs in 8ths, the two thumbs in turn, and they fill up from part to part:
+#   0-6     intro   the 7 and 10 of the tune in 2, all the drum hits of 3 (2 4 10 12), its 14 in 4 and 6, more of the kick in 5 6
+#   8-15    A       + the snare on 12 from bar 9, so the drum thumb has four strokes a bar: kick down, snare up, chord down, snare
+#                   up; the fill of 15 in 8ths, 0 2 4 6 8 10, then nothing
+#   16-23   theme   + kick on 8 after the high F, snare on 12 after the C#; the drum thumb turns round on the 12, sideways
+#   24-31   lead    + kick on 12 and on 0; the third time (29) all four kicks: the first full bar of 8ths; 30 = the kicks alone
+#   38-39   climb one as in Difficile, see-saw. Climb two (66-67) gets the pick-ups, 4 and 10, two steps before the next blow, for
+#                   the left thumb; the last two blows stand alone
+#   40-47   solo    note by note: the picks on the beat left, the ones between right; 47 = the low D# hammered in place under the
+#                   falling line of the other thumb. Breath after every long bent note
+#   48-51   bass    + the 2 of the riff: the same four cuts in every bar; in 50 the kick on 8 too
+#   52-58   break   + the 4, an echo of the chord, always sideways; thumbs change place every bar; 56 57 58 = three, four, eight kicks
+#   60-67   C       every second bar the whole machine, all the 8ths (61 63), in turn with the high chord that opens both thumbs
+#   68-71   stop    + the guitar chops 68:04 68:08 70:04 70:08: DRUMS UP AND DOWN, CHOPS SIDEWAYS, 90 degree turns with
+#                   4 steps or more for each (elsewhere only 41:06 51:08 76:06); both thumbs close on the last chop, 71:10
+#   72-79   last drop: the whole beat 0 4 8 12 under one thumb, the strings under the other, 8 swings a bar from the first beat; 76
+#                   the thumbs change after a beat of air, 77 no cut on 0 (nothing sounds there), 78 full, 79 the flams: the peak
+#                   of the song (5.5 swings/s) is here, from 76:06 to 79:01
+#   80-84   end     riff A as in 12-14, in and out the other way round; 83 = 0 2 4 8, two empty beats, both down
+# Swings per bar: intro 4 to 6 | A 6.5 | theme 5.8 | lead 5.6 | B 6.8, climb 5 | solo 5.8 | bass 7 | break 4.5, then 6.5 | C 7.2 |
+# climb 5 | stop 5.5 | last drop 7.8, then 6.8 | end 7.
+#
+# No thumb ever cuts the same way twice in a row. Sideways strokes (I, O) turn a thumb round where it has an odd number of strokes.
+# Doubles: 30 (Difficile 39), all in the places of Difficile but 71:10: where a sound is added one or two steps from a double, the double
+# gives way to cuts in turn (0 of the three stops, 47:08, 66:06, 66:12, 79). 11 one up one down, 8 down, 6 open, 3 up, 2 closed.
+# Breathers: 5 steps or more at least every 4 bars; the longest ways without one are 3:10 to 7:10, 11:12 to 15:10, 72:00 to 75:14.
+# Hits of Difficile missing here, 5 of 361: 22:10 (the 9 is the stronger chord), 35:08 (the held chord rings), 62:14 (the high chord
+# rings), 71:12 (both thumbs close on the chop 71:10 and leave the whole reversed chord empty before the drop), 76:00 (a soft
+# "one", while the thumbs change).
+# Not played on purpose: the kick on 8 of riff A (it stands between the 7 and the pair 9-10), the 13 of riff B (one 16th after the
+# snare), the snare 12 after the high chord of 60 62 64 (two steps after a double), the rolls on 12 13 14 15 before a part and the
+# reversed chord 71:12-15 (the empty beat is worth more), the 16ths of the synth in the break.
+# Warnings kept. Sections: as in Difficile, the break is a tune of four chords a bar, and the drums come back in the middle of it.
+# Density jump 56:12: that is where they come back. "Too soft" in playable.mjs: the score flows (§3.10).
+
+# intro: the tune goes from thumb to thumb; 3 = the drums, 2 4 10 12; from 4:00 left = kick; 7:00 stutter
+ 0 | 14 D01                             |
+ 1 | 6 U01, 14 D01                      | 2 U01, 10 D02
+ 2 | 7 U02, 14 D01                      | 2 U01, 10 D02
+ 3 | 4 U01, 10 D00                      | 2 U02, 12 D00
+ 4 | 0 U00, 4 D01                       | 7 U01, 10 D02, 14 UI11
+ 5 | 4 U01, 12 D10                      | 2 DO01, 6 UI02, 10 DO01, 14 UI01
+ 6 | 0 U00, 4 DO01                      | 7 D01, 10 U02, 14 D01
+ 7 | 0 I01, 2 UO02, 7 DI01, 10 UO02     | 1 U01, 4 D01, 9 U01
+# A: left = drums 0 4 9 12, right = riff 7 10 14; from 11:12 the other way round; 15 = the fill in 8ths, climbing
+ 8 | 0 D02, 4 UI01, 9 O01               | 0 D02, 4 UI01, 7 DO01, 10 UI02, 14 O01
+ 9 | 0 DI00, 4 UO01, 9 D10, 12 U01      | 7 DI01, 10 UO02, 14 I01
+10 | 0 D00, 4 U01, 9 D10, 12 U01        | 7 DO01, 10 UI02, 14 O01
+11 | 0 D00, 4 UO01                      | 12 UI01
+12 | 7 DI01, 10 UO02, 14 I01            | 0 D00, 4 U01, 9 D10, 12 U01
+13 | 7 DO01, 10 UI02, 14 O01            | 0 D00, 4 U01, 9 D10, 12 U01
+14 | 7 DI01, 10 UO02, 14 I01            | 0 D00, 4 U01, 9 D10, 12 U01
+15 | 2 DO00, 6 UI01, 10 DO02            | 0 D00, 4 UI01, 8 O01
+# theme: left = strings, right = 0 4 8 | 4 12; 22-23 left = the guitar in threes; 23:10 cut off
+16 | 0 U01, 6 DI02, 12 UO11             | 0 DI02, 4 UO01, 8 D10
+17 | 2 DI11, 6 UO01, 10 DI10, 14 UO00   | 4 UO01, 12 I01
+18 | 6 DI02, 12 UO00                    | 0 DO00, 4 UI01, 8 D10
+19 | 2 DI01, 6 UO02, 10 DI01, 14 UO00   | 4 UO01, 12 I01
+20 | 6 DI02, 12 UO11                    | 0 DO00, 4 UI01, 8 D10
+21 | 2 I02, 6 O01, 10 DI10, 14 UO00     | 4 UO01, 12 I01
+22 | 3 DI01, 6 UO02, 9 DI01, 14 O00     | 0 DO00, 4 UI01, 12 DO02
+23 | 3 UI01, 6 DO01, 10 U02             | 4 UI01, 10 D02
+# lead: left = kicks, 0 8 12 | 0 8, in 29 and 30 all four; right = synth; 31:00 stutter
+24 | 0 D00, 8 UO01, 12 I01              | 10 UI02, 14 DO11
+25 | 0 DO00, 8 UI01                     | 2 UI01, 6 DO02, 10 UI00, 14 D10
+26 | 0 D00, 8 UO01, 12 I01              | 10 UI01, 14 DO02
+27 | 0 DO00, 8 UI01                     | 2 UI11, 6 DO02, 10 UI01, 14 D12
+28 | 0 D00, 8 UO01, 12 I01              | 10 UO02, 14 DI11
+29 | 0 DO00, 4 UI01, 8 D10, 12 U01      | 2 UO01, 6 DI02, 10 UO00, 14 DI10
+30 | 0 D00, 4 U01, 8 D10, 12 U01        | 10 UO01
+31 | 1 D00, 7 U01                       | 0 I01, 2 UO02, 10 I01
+# B: left = gallop 5 8 11 14, right = 0 4 7 12; in 32 and 36 one chord with both thumbs; from 38:00 climb one, see-saw
+32 | 0 D02, 8 U00, 11 D01, 14 U02       | 0 DO02, 4 UI01, 8 D00, 12 U01
+33 | 5 D01, 8 U00                       | 0 D00, 4 U01, 7 D10, 12 U01
+34 | 5 D01, 8 U00, 11 D01, 14 U02       | 0 D00, 4 U01, 7 D10, 12 U01
+35 | 10 DI01, 14 O02                    | 0 DI01, 4 O02, 12 UI01
+36 | 5 UI01, 8 DO02, 11 UI01, 14 DO00   | 0 D00, 4 U01, 8 D00, 12 U01
+37 | 5 U01, 8 D02                       | 0 D00, 4 U01, 7 D10, 12 U01
+38 | 0 U00, 6 D01, 12 U01               | 0 D00, 6 U01, 12 D01
+39 | 2 D02, 8 U02                       | 2 U02, 8 D02
+# solo: note by note, left on the beat, right between
+40 | 4 DI01, 12 O01                     | 0 U01, 6 DI10, 10 O01, 14 UI12
+41 | 4 UI01, 8 DO02, 12 I01             | 6 DI01, 10 O02, 14 UI01
+42 | 4 UO01, 8 DI01, 12 O00             | 2 DO02, 6 UI02, 10 DO01, 14 UI12
+43 | 4 UI01, 8 DO02, 12 I01             | 6 DO02, 10 UI01, 14 DO11
+44 | 4 UO01, 8 DI02, 12 O01             | 6 UI00, 10 DO10, 14 UI01
+45 | 4 UI01, 8 D02, 12 U01              | 6 DO01, 10 UI02, 14 D01
+46 | 4 DI01, 8 O01, 12 UI02             | 6 U01, 10 D02, 14 U01
+47 | 4 DO02, 8 UI01                     | 2 D10, 6 U10
+# bass: left = the whole riff 2 6 10 14, out and in; right = kick and snare
+48 | 2 DO01, 6 UI00, 10 DO10, 14 UI01   | 0 D00, 4 UO01, 12 I01
+49 | 2 DO01, 6 UI00, 10 DO10, 14 UI01   | 0 DO00, 4 UI01, 12 O01
+50 | 2 DO01, 6 UI00, 10 DO10, 14 I01    | 0 DI00, 4 UO01, 8 D00, 12 U01
+51 | 2 DO01, 8 UO00, 12 D02             | 0 D00, 4 U01, 12 D02
+# break: 10 12 14 0 and the echo on 4, sideways; from 56:00 left = kicks, three, then four, eight with the right thumb; 59:00 stutter
+52 | 10 U01, 14 DI02                    | 12 U00
+53 | 4 O01, 12 UI00                     | 0 D11, 10 UI01, 14 DO02
+54 | 0 DO11, 10 U01, 14 DO02            | 4 I01, 12 UO00
+55 | 4 I01, 12 UO01                     | 0 DI01, 10 UO02, 14 DI00
+56 | 0 DI10, 8 O01, 12 UI01             | 10 UO01, 14 DI02
+57 | 0 DO00, 4 UI01, 8 DO10, 12 UI02    | 10 UO01, 14 DI02
+58 | 0 DO00, 4 UI01, 8 D10, 12 UO02     | 2 UO01, 6 DI00, 10 UO01, 14 DI02
+59 | 0 I01, 2 UO02, 7 DI01, 10 UO02     | 1 U01, 4 D01, 9 U01
+# C: right = the whole bass riff, left = kick and snare; both apart on the high chord; from 66:00 climb two with pick-ups (left)
+60 | 0 D02, 4 UI01, 10 O02              | 0 D02, 6 UI00, 10 O02, 14 DI01
+61 | 0 DI00, 4 UO01, 8 D10, 12 U01      | 2 UO01, 6 DI00, 10 UO02, 14 DI01
+62 | 0 DO00, 4 UI01, 10 O02             | 2 UO01, 6 DI00, 10 O02
+63 | 0 DI00, 4 UO01, 8 D10, 12 U01      | 2 UI01, 6 DO00, 10 UI02, 14 DO10
+64 | 0 DO00, 4 UI01, 10 O02             | 2 U01, 6 DI01, 10 O02, 14 UI01
+65 | 0 DI00, 4 UO01, 8 I01, 12 DO02     | 2 DO01, 6 UI00, 10 DO02
+66 | 0 U00, 4 D01, 10 U00               | 0 U00, 6 D01, 12 U01
+67 | 2 D02, 8 U12                       | 2 D02, 8 U12
+# stop: drums up and down, guitar chops sideways; 71:10 both close, silence, 72:00 both open
+68 | 0 D02, 8 I01, 14 D01               | 4 I01, 14 U01
+69 | 2 U02, 6 D01, 10 O01               | 2 D02, 6 U01
+70 | 0 D02, 4 I01, 14 D02               | 0 D02, 8 I01, 14 D02
+71 | 2 U11, 6 D01, 10 I01               | 2 U11, 6 D01, 10 I01
+# last drop: left = strings, right = 0 4 8 12; from 76:04 the other way round; 79 = the double snares as flams
+72 | 0 DO02, 6 I02, 10 DO10, 14 UI01    | 0 DO02, 4 UI01, 8 D00, 12 U01
+73 | 2 DO10, 6 UI01, 10 D10, 14 UO01    | 0 D00, 4 U01, 8 D00, 12 U01
+74 | 6 I02, 10 DO10, 14 UI01            | 0 D00, 4 U01, 8 D00, 12 U01
+75 | 2 DO10, 6 UI01, 10 D02, 14 UO00    | 0 D00, 4 U01, 8 D10, 12 U01
+76 | 4 DI02, 8 UO01, 12 D00             | 6 I02, 10 DO10, 14 UI01
+77 | 4 U01, 8 D00, 12 U01               | 2 DO10, 6 UI01, 10 D10, 14 UO01
+78 | 0 D00, 4 U01, 8 D00, 12 U01        | 2 D02, 6 UI02, 10 DO10, 14 UI01
+79 | 0 DO00, 4 UI01, 8 O02              | 1 DO00, 5 UI01, 9 O02
+# end: riff A, left = riff, right = drums; 84 = the last hit
+80 | 7 DI01, 10 UO02, 14 I01            | 0 DI00, 4 UO01, 9 D10, 12 U01
+81 | 7 DO01, 10 UI02, 14 O01            | 0 D00, 4 U01, 9 D10, 12 U01
+82 | 7 DI01, 10 UO02, 14 I01            | 0 D00, 4 U01, 9 D10, 12 U01
+83 | 2 DO01, 8 UI01                     | 0 D00, 4 UI01
+84 | 0 D00                              | 0 D00
