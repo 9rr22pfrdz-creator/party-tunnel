@@ -105,7 +105,8 @@ def base_notes(diff):
     return [raw(p, h, 0 if h == 'L' else 3, 2 if d == 'D' else 1, d) for h in 'LR' for p, d in seq[h]]
 
 
-BASE = {d: base_notes(d) for d in V.DIFFS}
+FOUR = V.DIFFS[:4]                     # Esperto+ exists only as a score: test_streams
+BASE = {d: base_notes(d) for d in FOUR}
 S0 = 20 * 16 + 8                       # scenes start here; bars 20 and 21 are emptied
 
 
@@ -172,9 +173,9 @@ def test_score():
 
 # ---- 0. the clean charts ----------------------------------------------------------
 def test_base():
-    maps = {d: pack(d, BASE[d]) for d in V.DIFFS}
+    maps = {d: pack(d, BASE[d]) for d in FOUR}
     res = {}
-    for d in V.DIFFS:
+    for d in FOUR:
         res[d] = V.validate(maps[d], ANA, LEAD)
         s = res[d]['stats']
         check('clean %s chart has no errors' % d, not res[d]['errors'], 'level %s, %.2f swings/s; %s' % (s.get('level'), s.get('sps', 0), '; '.join(res[d]['errors'][:4])))
@@ -332,6 +333,28 @@ def test_runs():
     expect('run-length: three runs of 12', pack('expert', m), 'run-length')
 
 
+def test_streams():
+    """Esperto+ (§3.11): only the rules on runs, gaps and turns, on a bare passage."""
+    def has(name, bar, items, want, absent=()):
+        notes = [n for n in BASE['expert'] if not bar * 2.0 <= n['t'] < bar * 2.0 + 6.0]
+        notes += [raw(bar * 16 + 4 + step, h, l, r, a) for step, h, l, r, a in items]
+        got = rules(V.validate(pack('expertplus', notes, made='score'), ANA))
+        tested.update(want)
+        check('esperto+: ' + name, set(want) <= set(got) and not set(absent) & set(got), str(got))
+    runs = ('run-length', 'run-shape', 'run-hands', 'run-turn', 'run-rest', 'gap', 'travel', 'hands', 'streak')
+    row_walk, lane_walk = lambda h, k: (0, 1 + k % 2), lambda h, k: (k % 2, 1)
+    has('a run of 32 in a drop, one row', 36, run_items(32, f=row_walk), [], runs)
+    has('a run of 16 anywhere, one lane', 20, run_items(16, f=lane_walk), [], runs)
+    has('a run of 34', 36, run_items(34), ['run-length'])
+    has('a run of 20 outside a drop', 20, run_items(20), ['run-length'])
+    has('a run of 20 with lane changes', 36, run_items(20, f=lane_walk), ['run-shape'])
+    has('one thumb on two 16ths', 20, [(0, 'L', 0, 1, 'D'), (1, 'L', 0, 1, 'U')], ['gap'])
+    has('eight 8ths with one thumb, then a rest', 20, [(2 * i, 'L', 0, 1, 'DU'[i % 2]) for i in range(8)], [], runs)
+    has('ten 8ths with one thumb', 20, [(2 * i, 'L', 0, 1, 'DU'[i % 2]) for i in range(10)], ['streak'])
+    has('doubles in 8ths, also one up one down', 20, [(2 * i, h, 0 if h == 'L' else 3, 1, 'DU'[(i + (h == 'R')) % 2]) for i in range(6) for h in 'LR'], [], runs + ('double-gap',))
+    has('a double to one side', 20, [(0, 'L', 0, 1, 'L'), (0, 'R', 3, 1, 'L')], ['double-dirs'])
+
+
 # ---- 4. rules about the whole chart ----------------------------------------------------------------
 def test_global():
     hard, expert = BASE['hard'], BASE['expert']
@@ -452,7 +475,7 @@ def test_view():
     old(lambda: expect('view: a 16th later it is visible', s2, []))
     # the 4.1 table must be the union of what the two cameras of §9 hide, no more and no less; the raised view of 1.2.4 hides less
     wrong = []
-    for d in V.DIFFS:
+    for d in FOUR:
         for (a, b), (lo, hi) in V.HIDDEN[d].items():
             hid = lambda: {g for g in range(int(100 * V.RULES[d]['handGap']), 130, 2) if pair_view(d, a, b, g / 100.0) < V.RULES[d]['view'] - 0.011}
             both, new = old(hid) | with_camera(9.5, 0.5, hid), with_camera(9.5, 0.5, hid, V.VANISH)
@@ -491,7 +514,7 @@ def test_document():
         b = (rnd.randrange(4), rnd.randrange(3), rnd.choice(V.DIR8))
         worst = max(worst, abs(V.travel(a, b) - ns['travel']((a[0], a[1], scr(a[2])), (b[0], b[1], scr(b[2])))))
     check('travel() as in the document', worst < 1e-6, '%.6f' % worst)
-    for d in V.DIFFS:
+    for d in FOUR:
         by = V.group_swings(pack(d, BASE[d])['notes'])
         sw = by['L'] + by['R']
         doc = ns['level']([{'t': s['t0'], 'tEnd': s['t1'], 'hand': s['hand'], 'first': V.head_slot(s), 'last': V.tail_slot(s), 'u': scr(s['eff'])} for s in sw])
@@ -546,7 +569,7 @@ def test_warnings():
 
 
 def test_set():
-    full = {d: pack(d, BASE[d]) for d in V.DIFFS}
+    full = {d: pack(d, BASE[d]) for d in FOUR}
 
     def run(name, want, edit):
         maps = dict(full)
@@ -571,7 +594,7 @@ def test_fuzz():
     """Nonsense charts must be refused, not crash the validator."""
     rnd, crashed = random.Random(11), []
     for k in range(40):
-        d, notes, cid = V.DIFFS[k % 4], [], 0
+        d, notes, cid = FOUR[k % 4], [], 0
         for p in range(16, 16 + rnd.choice((24, 64)), rnd.choice((1, 2, 3, 8))):
             for h in rnd.choice(('L', 'R', 'LR', 'LL', 'LRR')):
                 lane, row, a = rnd.randrange(4), rnd.randrange(3), rnd.choice(V.DIR_KEYS)
@@ -592,7 +615,7 @@ def test_fuzz():
 
 
 if __name__ == '__main__':
-    for f in (test_base, test_score, test_schema, test_scenes, test_runs, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
+    for f in (test_base, test_score, test_schema, test_scenes, test_runs, test_streams, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
         try:
             f()
         except Exception as e:                       # noqa: BLE001  a crash is a failure of that block, not of the run
