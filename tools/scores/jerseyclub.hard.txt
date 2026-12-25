@@ -1,0 +1,140 @@
+# Rubber City (jersey club, 142 BPM), Difficile. Read from the separate tracks, checked on the spectrum and on the attacks 16th by 16th.
+# Bar 0 is at 0.0 s. Lengthened in the middle of a bar: 44:08 is 24:08 again, so bars 44-63 sound like 24-43 (only the first half of bar
+# 44 is its own: no stab on 6). The "vocals" are squeaks and chops; synth and keyboard strike together: the stabs.
+#
+# FIVE KICKS A BAR, never four straight ones. Two shapes of the same dance, in the second the middle ones come one 16th earlier:
+#     J  0 4 8 11 14   bars 8-22, 32-39, 52-59            E  0 4 7 10 12   bars 0-5, 24-29, 44-49, 64-65
+# THE HOOK is one chord stabbed off the beat. Over J, from 12 on: 3 6 10 12 (3 and 6 always loud, 10 and 12 mostly in the second bar of
+# two). Over E: 6 8 14 in 24-27, 3 6 8 14 in 4-5 and 28-29, 8 alone in 64-65.
+#   0-3    intro   heavy E, stabs 3 6 8 13
+#   4-7    build   E goes high and thin, claps on 4 7 10 12; 6 one held chord, snare roll on every 16th; 7 no kick, chord and clap
+#                  stutter 0 1 2, 4 5 6, 8 10 12, then nothing
+#   8-15   drop 1  J, bass, brass; a squeak goes up on 2 6 10; the stabs come in on 11:10 and lead from 12; 15:12 all stops, a scream
+#   16-22  part 2  J and the stabs, one more synth on top | 23 stop: snare on 0 4 8 12, long chord on 0 and 8
+#   24-27  drop 2  heavy E, the loudest part: the stabs, a voice chopped on every 8th
+#   28-31          the kick goes thin, stabs and voice; 30 snare roll; 31 the big kick back on 0 4 8, the voice alone, 12 silence
+#   32-39  drop 3  J, the stabs, the voice calls on 4 and 12
+#   40-43  break   no drums: a chord every half bar, a small soft tune in between
+#   44-63          = 24-43
+#   64-66  end     heavy E, one single stab on 8; 66 a drum fill, 0 3 4 7 8 12 | 67 chord and snare on 0 4 8, cut on 12 | 68 tail
+#
+# The parts. ONE THUMB DANCES THE KICK, always with the same steps: down, up, down, up on the first four of J (0 4 8 11). The fifth, 14,
+#   is 0.2 s before the next 0, too near for one thumb: the other one cuts it, low, and has the stabs for the rest.
+#   The dance is left in 8-15, 24-27, 52-59 and right in 16-22, 32-39, 44-47, 64-66. First in place, then on diagonals (part 2), then
+#   with a step to the inner lane (24-55). In E the dancing thumb has 0 4 7 12, and the other one the 10, between the stabs 6 and 14;
+#   in 64-65 the only stab is on 8, so there the dance is 0 4 7 10 and the other thumb has the stab and the last kick, 8 and 12.
+# The stabs grow by the phrase of 4 bars, never inside it. Light phrases (8, 16, 32, 52): 6 and 14. Full ones (12, 20, 36, 56): 3 6 14,
+#   the 3 gallops into the kick on 4. The last bar of a phrase is the answer, the stab on 10 (full ones 3 6 10), then both thumbs stop.
+#   A double opens the next phrase and takes the place of the 3 (not in 56, the top of the song).
+#   Each phrase has its own loop for the stabs: 3 up, 6 sideways, 14 down (13, 21, 56) | 3 up, 6 down, 14 sideways (37) |
+#   3 sideways, 6 up, 14 down (58) | 6 up-out, 14 slapped in (32) | 6 up-in, 14 slapped out (52).
+# Moments with a figure of their own: 3-5 the five kicks handed from thumb to thumb, one each, so every bar starts with the other hand;
+#   7 the stutter, then both thumbs open; 16, 40, 52, 60 one up one down, where the dance changes thumb or the drums leave; 23 doors:
+#   both out, both in; 28-30 the hook alone, thrown R L R L, each stab always the same thumb and the same way; 31 the voice climbs the
+#   three rows; 40-43 one wide cut for each chord; 63:08 the doors open, 64:00 they shut on the kick; 66 the fill, stroke by stroke.
+# Second time (44-63): same rhythm, thumbs swapped, other gestures. 44-46 the kick on 10 sideways, 6 up and 14 down; 48-50 the stabs on
+#   3 and 8 rock in and out; 51 climbs on diagonals; 52 one up one down, not down+down; 56 one stab more, 58 the 3 goes sideways.
+# Not played on purpose: the stab on 8 in 24-27 (6 and 7 are taken: three in a row) and the one on 12 over J (10 11 12, the same); the
+#   voice on 8ths under the drums, the squeaks on 2 and 10, the bass, the snare rolls; the soft tune of 40-43; the fifth kick at the end
+#   of a phrase; 67:04, the empty beat before the last double.
+# Density: 3.2 swings a second, a little over the aim of 3.1, because the five kicks alone make 1.8; the hook is already thinned. Every
+#   phrase line is a rest; the long ones: 7:10, 15:10, 23:08, 31:10, 39:10, the break, 51:10, 59:10.
+# Warnings that stay. "drop" on 31 and 51: the analysis puts the drop where the big kick comes back; the music drops one bar later, on 32
+#   and 52, after the silence, and there the double is. "beat-owner" from 29: 32-39 is 8 bars, the rest is one stab in 29 and the voice
+#   on the three kicks of 31. "queue": 8 hits for a moment in 21, the top of the first half. "accents": the doubles sit on the phrase
+#   lines, and every kick is as loud as the next.
+
+# --- the dance of the kick, J
+jer   = 0 D00, 4 U01, 8 D00, 11 UO01
+jerx  = 0 DO00, 4 UI01, 8 DO00, 11 UI01
+jery  = 0 D00, 4 UI01, 8 DO00, 11 UI01
+jern  = 0 D00, 4 U01, 8 D10, 11 UO01
+jerl  = 0 D00, 4 U01, 8 D10, 11 U01
+# --- the dance of the kick, E
+early = 0 D00, 4 U01, 7 D10, 12 UO01
+late  = 0 DI00, 4 UO01, 7 DI00, 10 UO01
+# intro: single kicks, then the whole pattern, one kick for each thumb in turn; high rows when the kick goes thin
+ 1 | 4 D01                              | 12 D01
+ 2 | 0 U01, 12 D00                      | 4 U01
+ 3 | 4 U01, 10 D00                      | 0 D00, 7 U01, 12 D00
+ 4 | 0 U01, 7 D02, 12 U01               | 4 U01, 10 D02
+ 5 | 4 D02, 10 U01                      | 0 U01, 7 D02, 12 U01
+# the roll: only the two thin kicks under it; the stutter, both thumbs open, silence
+ 6 | 0 D01                              | 8 D01
+ 7 | 2 UO00, 6 DI01, 10 UO02            | 0 UO00, 4 DI01, 10 UO02
+# drop 1: left = the dance; right = the squeak that goes up on 6 and the fifth kick, down on 14; 11:10 the first stab
+ 8 | jer                                | 0 D00, 6 UO01, 14 DI00
+ 9 | jer                                | 6 UO02, 14 DI00
+10 | jer                                | 6 UO02, 14 DI01
+11 | jer                                | 10 UO02
+# the stabs lead: 3 up, 6 sideways, 14 down; the answer 3 6 10, silence under the scream
+12 | 0 DI00, 4 U01, 8 D00, 11 UO01      | 0 DI00, 6 UO02, 14 DI00
+13 | jer                                | 3 UO01, 6 I02, 14 DO10
+14 | jer                                | 3 UI01, 6 O11, 14 DI00
+15 | 0 D00, 4 U01, 8 D00                | 3 UO01, 6 DI11, 10 UO02
+# part 2: the thumbs swap on a one up one down. Right = the dance on diagonals, left = stabs, light, then full
+16 | 0 UO01, 14 DI00                    | jery
+17 | 6 UO11, 14 DI00                    | jerx
+18 | 6 UO02, 14 DI01                    | jerx
+19 | 10 UO02                            | jerx
+20 | 0 D00, 6 UO02, 14 DI00             | jery
+21 | 3 UO01, 6 I02, 14 DO00             | jerx
+22 | 3 UI01, 6 DO11, 10 UI02            | jerx
+# the stop: doors
+23 | 0 O01, 8 I01                       | 0 O01, 8 I01
+# drop 2, the other pattern: left = 0 4 7 12, with a step inside; right = the kick on 10 and the stabs, 14, then 6 too
+24 | 0 DO00, 4 U01, 7 D10, 12 UO01      | 0 DO00, 10 I01, 14 UO02
+25 | early                              | 10 DI11, 14 UO02
+26 | early                              | 6 I02, 10 DO11, 14 UI02
+27 | early                              | 6 O11, 10 DI01, 14 UO02
+# the hook alone: right 3 (down) and 8 (up), left 6 (up) and 14 (down); then the voice climbs, 8ths, low to high
+28 | 0 D00, 6 U01, 14 D01               | 3 D02, 8 U01
+29 | 6 UO01, 14 DI01                    | 3 DI02, 8 UO01
+30 | 6 UO02, 14 D01                     | 3 D02
+31 | 2 U00, 6 D01, 10 U02               | 0 U00, 4 D01, 8 U02
+# drop 3: right = the dance, left = the stab on 6 up-out, the fifth kick slapped in
+32 | 0 D00, 14 I01                      | jern
+33 | 6 UO11, 14 I01                     | jern
+34 | 6 UO11, 14 I01                     | jern
+35 | 10 UO11                            | jern
+# full, from 37: 3 up, 6 down, 14 sideways
+36 | 0 DI00, 6 UO02, 14 DI00            | 0 DI00, 4 U01, 8 D10, 11 UO01
+37 | 3 UO02, 6 DI01, 14 O01             | jern
+38 | 3 UI01, 6 DO11, 14 I01             | jern
+39 | 3 UO02, 6 DI01, 10 UO02            | 0 D00, 4 U01, 8 D10
+# break: a cut for each chord, one up one down first; both open, silence
+40 | 0 D01, 8 U02                       | 0 U01
+41 | 8 DO01                             | 0 D02
+42 | 8 I02                              | 0 U01
+43 | 8 UO02                             | 0 DI01, 8 UO02
+# the same bars again, thumbs swapped. Right = 0 4 7 12; left = 10 sideways, 6 up, 14 down
+44 | 0 D00, 10 U01, 14 DO10             | early
+45 | 10 I01, 14 DO10                    | early
+46 | 6 UI02, 10 O01, 14 DI00            | early
+47 | 6 UO02, 10 DI01, 14 UO02           | early
+# the hook alone: left rocks in and out on 3 and 8, right 6 up and 14 down
+48 | 3 I01, 8 O11                       | 0 DI00, 6 UO01, 14 DI01
+49 | 3 I01, 8 O11                       | 6 UO02, 14 DI01
+50 | 3 I01, 14 DO01                     | 6 UO02
+51 | 2 UI00, 6 DO01, 10 UI02            | 0 D00, 4 UI01, 8 DO02
+# drop 3 again: left = the dance, right = 6 up-in, the fifth kick slapped out
+52 | jerl                               | 0 UI01, 14 O01
+53 | jerl                               | 6 UI02, 14 O01
+54 | jerl                               | 6 UI02, 14 O01
+55 | jerl                               | 10 UI02
+# the top of the song: all four bars full, the 3 also after the double; 58 the 3 goes sideways and the 6 up
+56 | 0 DO00, 4 U01, 8 D00, 11 UO01      | 0 DO00, 3 UI01, 6 O11, 14 DI00
+57 | jer                                | 3 UO01, 6 I02, 14 DO10
+58 | jer                                | 3 I01, 6 UO11, 14 DI00
+59 | 0 D00, 4 U01, 8 D00                | 3 O01, 6 DI11, 10 UO02
+# break, mirrored; the doors open
+60 | 0 UO01                             | 0 D01, 8 U02
+61 | 0 D02                              | 8 DO01
+62 | 0 U01                              | 8 I02
+63 | 0 DI01, 8 O11                      | 8 O11
+# last drop: the doors shut on the kick. Right = 0 4 7 10, left = the one stab, on 8, and the last kick
+64 | 0 DI00, 8 UO02, 12 DI01            | late
+65 | 8 UO02, 12 I01                     | late
+# the drum fill, then the two last chords: both up, an empty beat, both down
+66 | 3 DO01, 7 UI02, 12 DO00            | 0 D00, 4 U01, 8 D00
+67 | 0 U01, 8 D01                       | 0 U01, 8 D01
