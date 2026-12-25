@@ -1,42 +1,57 @@
-# Sugar Rocket (happy hardcore, 177 BPM), Difficile. Read from the separate tracks and from the whole song. The song starts with an
-# upbeat (one beat of kick), so bar 0 is at 0.34 s. Lengthened: bars 51-66 are bars 35-50 again. F sharp minor.
+# Sugar Rocket (happy hardcore, 177 BPM), Difficile. Read from the separate tracks and from the whole song, every attack measured. The
+# song starts with an upbeat (one beat of kick), so bar 0 is at 0.34 s. Lengthened: bars 51-66 are bars 35-50 again. F sharp minor.
 #
-# THE TUNE PUSHES: in every bar the chord changes on step 7, one 16th before the third beat (F# m on 0, D on 7; next bar E on 0,
-# F# m on 7). Its rhythm is 0 4 7 10 14, or 0 2 4 7 10 12 14 in the second bar (A B C# D C# A). The 7 is never moved to the 8.
+# THE TUNE PUSHES: a new note comes on step 7, one 16th before the third beat, and in the piano parts the chord changes with it (F# m on
+# 0, D on 7; next bar E on 0, F# m on 7). On the piano the tune is 0 4 7 10 14, or 0 2 4 7 10 12 14 in the second bar (A B C# D C# A).
+# In A1 and A2 the push is never moved to the 8. In A3 there is none: there the tune comes down on the 8.
 #   0-5    intro   piano and synth alone, the tune; 3:10 drum fill, 4:00 first kick and crash
 #   6-7            held chords on D in 3+3+2: 0 3 6 8 11 14 (F# G# A, twice)
 #   8-9    build   one chord chopped, E; 8 on 8ths and 16ths, 9 in threes: 4 7 10, then the dive
-#   10-15  A1      drop: kick on 0 4 8 12, open hat between, the tune on top
-#   16-18  break   Bm, D, E: long chords 16:00 16:08 16:14 17:00 17:08; 18 chopped, 0 2 4 6 8 10, then the dive
-#   19-24  A2      the drop again, one octave more; 22:10 the synth stops, drum roll
-#   25-26  break   chords going up; 26 kick and snare on the beat, roll 8-11
+#   10-15  A1      drop: kick on 0 4 8 12, bass and open hat between (2 6 10 14). Synth: 0 2 4 6 7 9 11 14, every bar the same. The tune's
+#                  new note is on 7; then the synth is silent under the kick on 8 and comes back on 9, its hardest attack. No 10 in the
+#                  synth. In 13 it stops after the 7 (drum fill on 12 and 14)
+#   16-18  break   16 = Bm held (F# on 0, D on 8, F# with a drum on 12, E on 14), 17 = D on 0, E on 8; 18 chopped: 0 2 4 6 7 8 9 10,
+#                  then the dive
+#   19-24  A2      the drop again, one octave more. Synth: 0 4 7 9 10 12 14, and in the second bar (20 22 24) also 2 and 6; again the 9 is
+#                  the hardest. 22:10 the synth stops, drum roll
+#   25-26  break   a chord on every 8th, going up; 26 kick and snare on the beat, roll 8-11
 #   27-34  B       gabber: kick, snare and one hammered F# together on 0 4 8 11 14; 30 = two chords, no drums; 31-32 again, the drums
-#                  double; 33 = the F# on every 8th; 34 = two chords, stuttered: F# m 0 2 4, E 7 9 10, then the dive
-#   35-40  C       bounce: kick on the beat, F# stab off the beat on 6 10 14 (36 and 40: 2 6, then B B A B on 8 10 12 14);
-#                  38 = two chords, D on 0 and E on 8
-#   41-46  break   41:00 stop, chord; 42 snare on 8ths and a roll of kicks; 43-46 the tune on the piano, 43:00 and 45:00 with a hit
+#                  double; 33 = the F# on every 8th; 34 = two chords, stuttered: F# m 0 2 4 6, E 7 9 10, then the dive
+#   35-40  C       bounce: kick on the beat. A bar of stabs, F# on 0 6 10 14 (35 37 39), and a bar of answer, 2 6 and then B B A B on
+#                  8 10 12 14 (36 40; the 2 is its hardest attack). 38 = two chords, D on 0 and E on 8
+#   41-46  break   41:00 stop, chord; 42 snare on 8ths and a roll of kicks; 43-46 the tune on the piano: 43 and 45 = 0 4 7 9 11 14
+#                  (on 12 only a weak echo of the 11), 44 and 46 nearly every 8th, and the push on 7. 43:00 and 45:00 with a hit, kicks
+#                  from 44:10 on and on 46:14
 #   47-50  build   kick and snare on the beat, 49 on 8ths, 50 roll up to 10, dive
 #   51-66          = 35-50
-#   67-72  A3      last drop: tune A, and the stabs off the beat of C under it (6 10 14); 70:10 and 70:13 two dives
+#   67-72  A3      last drop, a riff of two bars: chord and tune on 0 8 (10) 11 14, on 6 only the bass (67 69 71); then stabs off the
+#                  beat, 2 6 10 14 (68 72; 70 stops after the 10, and the dive falls on the kick of 12)
 #   73-75  end     the chords of 6-7, 74 = C# on 0, E on 4, F# m on 8, snare roll; one last hit on 75:00
 #
 # The parts. One thumb is the kick, the other the tune, and they change place at the parts.
 #   At this speed a thumb cannot follow all four kicks (2.9 a second): it plays 0 4 12, and on the 8 the tune has just cut on 7.
-#   A1 left = kicks, low, out and in (a loop of two bars: the sideways cut on 12 turns the thumb round), right = tune, 7 up and 14 down.
-#   A2 the thumbs swap; one more note of the tune (20:02). B both thumbs are the hammer, one cut each in turn; five cuts a bar, so
-#   every bar comes back mirrored. C left = kick on 0 and 8, right = stabs; 51-56 mirrored, with other gestures. A3 left = kicks,
-#   right = stabs of C: the two ideas of the song together, the fullest bars.
-# Intro and breaks: both thumbs share the piano. 43-46 and 59-62 only 0 7 12 (or 10, 14): the push stays, the filling goes.
+#   A1 left = kicks, low, out and in (a loop of two bars: the sideways cut on 12 turns the thumb round), right = tune, 7 up and 14 down;
+#   in 13 the tune stops, the thumb rests, and from there it goes the other way round: 7 down, 14 up.
+#   A2 the thumbs swap; one more note of the tune, the 2 of every second bar (20 22 24). B both thumbs are the hammer, one cut each in
+#   turn; five cuts a bar, so every bar comes back mirrored. C left = kick on 0 and 8, right = the F#: 6 10 14, answer 2 6 10 (and the
+#   8 is the B under the kick). 36 and 40 stop after the 10; in 40 the thumb turns round with in, out, in. 51-56 mirrored, with other
+#   gestures. A3 left = kicks, right = 8 14 | 6 10 14: in the first bar the two thumbs have the whole beat, 0 4 8 12, in the second the
+#   stabs run between the kicks, as in C. The fullest bars.
+# Intro and breaks: both thumbs share the piano. 43-46 and 59-62 are 0 7 14 (44 and 60: 0 7 10, the kick): the push stays, the filling goes.
 # Doubles only where something starts or stops. "Close, silence, open": 17:08 -> 19:00, 50:08 -> 51:00, 66:08 -> 67:00, 74:08 -> 75:00.
-# One up one down only where the drums stop and come back (30:08, 31:00, 38:08, 43:00, 54:08, 59:00); both up on 45:00 and 61:00.
-# Breathers: 4:07, 7:11, 16:00, 17:08, 22:07 (the roll is not played), 30:00, 38, 41, 43:00, 45:00, 50:08, and the same again.
-# Not played on purpose: all the snare rolls and dives before a part (the silence is worth more), the kick on 8 of the A drops, the 10 of the
-# tune in A1 and A2 (the kick on 12 is there instead; the levels around take it up).
+# One up one down only where the drums stop and come back (16:00, 30:08, 31:00, 38:08, 43:00, 54:08, 59:00); both up on 45:00 and 61:00.
+# Breathers (7 steps or more without a hit): 3:07, 4:07, 7:11, 16:00, 17:00, 17:08, 22:07 (the roll is not played), 30, 38, 41:00,
+# 43-46 after almost every cut, 50:08, and the same again; 74:08.
+# Not played on purpose: all the snare rolls and dives before a part (the silence is worth more), the last chord of 6 and 7 (14), the kick
+# on 8 of A1 and A2, the 9 of their synth (it does not fit between the 7 and the kick on 12), the 10 of the tune in A2, the kicks on 4 and
+# 12 of C, the 2 of A3. The levels around take some of them up. 3.29 swings a second: nothing can be added without taking something away.
+# Warnings kept: queue 19:12 = eight hits on the screen for a moment, the first two bars of A2. Last drop: for the checker the last drop is C
+# (51-56), because A3 starts less than 14 s before the last hit; the densest 8 s are in A3, as they must be.
  1 | 7 D01                              | 14 U01
  2 | 4 U01                              | 10 D01
  3 | 0 D01, 7 U02                       | 4 U02
- 4 | 0 D01                              | 0 D01, 7 U02
- 5 | 4 U01, 10 D02                      | 0 D01, 7 U02
+ 4 | 0 D01, 4 UO02                      | 0 D01, 7 U02
+ 5 | 4 I01, 10 DO02                     | 0 D01, 7 U02
  6 | 0 U00, 6 D02, 11 U01               | 3 D01, 8 U02
  7 | 0 D00, 6 U02, 11 D01               | 3 D11, 8 U02
  8 | 4 U00, 12 D11                      | 8 D01, 14 U02
@@ -45,10 +60,10 @@
 10 | 0 D02, 4 UI01, 12 O01              | 0 D02, 7 U02, 14 D11
 11 | 0 DI00, 4 UO01, 12 I00             | 7 U02, 14 D11
 12 | 0 DO01, 4 UI00, 12 O01             | 7 UI02, 14 DO11
-13 | 0 DI00, 4 UO01, 12 I00             | 7 U02, 14 D11
-14 | 0 DO01, 4 UI00, 12 O01             | 7 U02, 14 D11
-15 | 0 DI00, 4 UO01, 12 I00             | 7 U02
-16 | 0 DO01                             | 0 DO01, 8 U02, 14 DO01
+13 | 0 DI00, 4 UO01, 12 I00             | 7 U02
+14 | 0 DO01, 4 UI00, 12 O01             | 7 D01, 14 U02
+15 | 0 DI00, 4 UO01, 12 I00             | 7 D11
+16 | 0 DO01                             | 0 UO02, 8 DI01, 12 UO02
 17 | 0 UO02, 8 I01                      | 8 I01
 18 | 0 DO01, 8 UI02                     | 4 DO01, 10 UI02
 # A2
@@ -56,8 +71,8 @@
 20 | 2 UI02, 7 O01, 14 DI11             | 0 DI00, 4 UO01, 12 I00
 21 | 7 U02, 14 DI11                     | 0 DO01, 4 UI00, 12 O01
 22 | 2 O01, 7 UI02                      | 0 DI00, 4 UO01
-23 | 0 D01, 7 U02, 14 D11               | 0 D01, 4 UI00, 12 O01
-24 | 7 UI02                             | 0 DI00, 4 UO01, 12 I00
+23 | 0 D01, 7 U02, 14 DI11              | 0 D01, 4 UI00, 12 O01
+24 | 2 O01, 7 UI02                      | 0 DI00, 4 UO01, 12 I00
 25 | 0 DO01, 12 UI02                    | 0 DO01, 6 UI02
 26 | 0 DO01, 8 UI02                     | 4 DO01, 10 UI02
 # B
@@ -71,16 +86,16 @@
 34 | 0 DO02, 7 I01                      | 4 UO02, 10 I01
 # C
 35 | 0 DO02, 8 UI00                     | 0 DO02, 6 U02, 10 D11, 14 U02
-36 | 0 DO01, 8 UI00                     | 6 D01, 10 U02, 14 D11
+36 | 0 DO01, 8 UI00                     | 2 D01, 6 U02, 10 D11
 37 | 0 DO01, 8 UI00                     | 6 U02, 10 D01, 14 U02
 38 | 0 D01, 8 U01                       | 8 D01
 39 | 0 DO01, 8 UI00                     | 6 U02, 10 D11, 14 U02
-40 | 0 DO01, 8 UI00                     | 6 D01, 10 U02
+40 | 0 DO01, 8 UI00                     | 2 DI11, 6 O01, 10 UI02
 41 | 0 D01                              | 0 D01, 12 U02
 42 | 0 U01, 8 D01                       | 4 D01, 10 U02
-43 | 0 U01, 7 D11                       | 0 D01, 12 U02
+43 | 0 U01, 7 D11                       | 0 D01, 14 U02
 44 | 0 UO01, 10 DI01                    | 7 DI11
-45 | 0 UO02, 7 DI11                     | 0 UO02, 12 DI01
+45 | 0 UO02, 7 DI11                     | 0 UO02, 14 DI01
 46 | 0 UO02, 7 DI01                     | 14 UO02
 47 | 0 U01, 8 D11                       | 4 DI01, 12 UO01
 48 | 0 U01, 8 D11                       | 4 DI01, 12 UO01
@@ -88,27 +103,27 @@
 50 | 4 DO02, 8 I01                      | 0 DO01, 8 I01
 # C again, mirrored
 51 | 0 DO02, 6 UI02, 10 DO11, 14 UI02   | 0 DO02, 8 U00
-52 | 6 DO11, 10 UI02, 14 DO11           | 0 D01, 8 U00
+52 | 2 DO11, 6 UI02, 10 DO11            | 0 D01, 8 U00
 53 | 6 UI02, 10 DO11, 14 UI02           | 0 D01, 8 U00
 54 | 8 DO01                             | 0 D01, 8 U01
 55 | 6 UI02, 10 DO11, 14 UI02           | 0 D01, 8 U00
-56 | 6 DO11, 10 UI02                    | 0 D01, 8 U00
+56 | 2 O01, 6 DI11, 10 U02              | 0 D01, 8 U00
 57 | 0 DO01, 12 UI02                    | 0 DO01
 58 | 4 DO01, 10 UI02                    | 0 U01, 8 D01
-59 | 0 DO01, 12 UI02                    | 0 UO01, 7 DI11
+59 | 0 DO01, 14 UI02                    | 0 UO01, 7 DI11
 60 | 7 D01                              | 0 U01, 10 D01
-61 | 0 UO02, 12 DI01                    | 0 UO02, 7 DI11
+61 | 0 UO02, 14 DI01                    | 0 UO02, 7 DI11
 62 | 14 U02                             | 0 U02, 7 D01
 63 | 4 D01, 12 U01                      | 0 U01, 8 D11
 64 | 4 D01, 12 U01                      | 0 U01, 8 D11
 65 | 4 D01, 12 U02                      | 0 U01, 8 D01, 14 U02
 66 | 0 DO01, 8 I01                      | 4 DO02, 8 I01
 # A3
-67 | 0 DO02, 4 UI01, 12 O01             | 0 DO02, 6 UI02, 14 DO11
+67 | 0 DO02, 4 UI01, 12 O01             | 0 DO02, 8 UI02, 14 DO11
 68 | 0 DI00, 4 UO01, 12 I00             | 6 UI02, 10 DO11, 14 UI02
-69 | 0 DO01, 4 UI00, 12 O01             | 6 DO11, 14 UI02
-70 | 0 DI00, 4 UO01, 13 D02             | 6 DO11, 10 U02
-71 | 4 U01, 12 D00                      | 0 D01, 6 UI02, 14 DO11
+69 | 0 DO01, 4 UI00, 12 O01             | 8 DO11, 14 UI02
+70 | 0 DI00, 4 UO01, 12 D02             | 6 DO11, 10 U02
+71 | 4 U01, 12 D00                      | 0 D01, 8 UI02, 14 DO11
 72 | 0 U01, 4 D00, 12 U01               | 6 UI02, 10 DO11, 14 UI02
 73 | 0 D00, 6 U02, 11 D01               | 3 D11, 8 U02
 74 | 0 UO02, 8 I01                      | 4 DO02, 8 I01

@@ -1,35 +1,42 @@
 # Sugar Rocket (happy hardcore, 177 BPM), Medio: the Difficile with things taken away. The song is described at the top of the hard score.
-# Every hit exists there, but for 20:10 and 24:10 (a note of the tune, added so that the second drop has something new).
+# Every hit exists there, but for 20:10 and 24:10 (a new note of the tune, C#; the Esperto has it too).
 # At this speed one thumb cannot play two beats in a row: the two thumbs share the kicks, and each thumb cuts twice a bar.
-# THE PUSH STAYS: the chord that comes one 16th before the third beat (step 7) is what makes the tune. In the drops the same
-# thumb plays 0 and 7, down and up, "DUM . . ta-DAA", and the other keeps the time.
+# THE PUSH STAYS: the chord that comes one 16th before the third beat (step 7) is what makes the tune; in A1 and A2 it is the biggest
+# change of chord in the bar, though not the loudest attack. In the drops the same thumb plays 0 and 7, "DUM . . ta-DAA", and the other
+# keeps the time. Only in A3 there is no push: there the chord comes down on the 8.
 #   1-5    intro   thumb after thumb, the push already there (1 3 4 5); first double on the first kick, 4:00
 #   6-7            three chords going up, 0 3 6, from the bottom to the top, then a rest; again mirrored
 #   8-9    build   two cuts, then threes: 4 7 10
-#   10-15  A1      right = tune 0 7, left = kick and clap 4 12, out, in, out. Two bars: 0 4 7 12 | 0 4 7 and a rest
-#   16-18  break   the long chords, both close on 17:08, a beat and more of silence, two cuts outwards
-#   19-24  A2      thumbs swapped; now the second bar has the 10 of the tune too: 0 4 7 12 | 0 4 7 10. 22 stops with the synth
+#   10-15  A1      right = tune 0 7, left = kick and clap 4 12, out, in, out. Two bars: 0 4 7 12 | 0 4 7 and a rest. In 13 the synth
+#                  stops: a cut inwards on the 7, and from there the tune goes the other way round, up on the 0 and down on the push
+#   16-18  break   one up one down where the drums stop; the long chords, both close on 17:08, a beat and more of silence, two cuts
+#                  outwards
+#   19-24  A2      thumbs swapped, down and up again; the second bar has the 10 of the tune too: 0 4 7 12 | 0 4 7 10. 22 stops with
+#                  the synth
 #   25-26  break   one up one down, then the kick comes back: 0 4. The roll is not played: silence
 #   27-34  B       gabber: 0 8 11, one thumb after the other, so every bar changes side; 30 = two chords, on the second and on the return
 #                  of the drums (31:00) one up one down, crossed over; 33 on the beat, 0 4 8; 34 = the stutter, 0 4 7, the last inwards
-#   35-40  C       bounce: left = the kick on 0, right = the F# stabs on 6 and 14, and the left takes the one between, on 10: the stabs
-#                  are whole. 36 and 40, where the tune answers: 0 6 8. 38 = the two chords
-#   41-46  break   41 stops; 42 the snare; 43-46 the piano: 0 7 12 | 0 7 and a rest, twice, then with the left thumb the other way up
+#   35-40  C       bounce, the F# stabs between the kicks. A bar 0 6 10 and an answer 0 2 6 10 (36 40): the 2 is the hardest attack there.
+#                  Left = the kick on 0, always down, and the stab that answers, up; right = the stab that asks. 38 = the two chords.
+#                  Left out: the kick on 8 and the stab on 14 (after it there is no room for 0 and 2)
+#   41-46  break   41 stops; 42 the snare; 43-46 the piano: 0 7 14 | 0 7 and a rest, twice, then with the left thumb the other way up
 #   47-50  build   0 8, 0 8, then four on the beat; 50 = both close on the 4, one second of nothing while the drums roll
-#   51-66          = 35-50, the other way round: right = kick, on the diagonals; left = stabs, straight, up first. 52 has one stab more.
-#                  59-62 the piano with open and slanted cuts
-#   67-72  A3      last drop, the only one with four cuts in every bar: kick 0 4, stab 6, then stab (10) or kick (12). Each thumb goes
-#                  down on a kick and up on what follows, one after the other: down down up up. 70 = out, and the dive from the top;
-#                  after it the left thumb turns over: down up up down
+#   51-66          = 35-50, same rhythm, the other way round: right = kick, on the diagonals; left = the asking stab, straight, up and
+#                  down in turn. 59-62 the piano with open and slanted cuts
+#   67-72  A3      last drop, the only one with four cuts in every bar: a bar on the beat, 0 4 8 12, and a bar that runs off it, 0 4 6 10.
+#                  Each thumb goes down on a kick and up on what follows. 70 = out, and the dive from the top on the last kick (12); after
+#                  it the left thumb turns over: up down
 #   73-75  end     the chords of bar 7, both up on 74:08, both down on the last hit
-# Cuts per bar: intro 2.3, A1 3.5, A2 3.8, B 3.3, C 3.7 then 3.8, A3 4, breaks and builds 2.5-2.7.
-# Doubles: down on 4 10 19 27 41 75; one up one down where the drums stop or come back (16 25 30:08 31 43 57) and on 38:08; opening on
-# 35 51 59 67, closing on 17:08 50:04 66:04, up on 54:08 and 74:08. No thumb cuts the same way twice in a row.
-# Longest wait 14 steps (7:06, 1.2 s). Breathers: 11 13 15, 17:08, 22, 26, 34, 41, 44, 46, 50, 57, 60, 62, 66, 73.
-# No warnings.
+# Cuts per bar: intro 2, A1 3.5, A2 3.8, B 3.2, C 3.5, A3 4, breaks and builds 2.5-2.8.
+# Doubles: down on 4 10 19 27 35 41 51 59 67 75 (35 51 59 67 slanted outwards); one up one down where the drums stop or come back
+# (16 25 30:08 31 43 57) and on 38:08; closing on 17:08 50:04 66:04, up on 54:08 and 74:08. No thumb cuts the same way twice in a row.
+# Longest wait 14 steps (7:06, 1.2 s). Breathers (9 steps or more): 2-5, 6 7, 11 13 15, 17:08, 22, 25 26, 34, 41, 44 46, 50, 57, 60 62,
+# 66, 73.
+# Warning kept: last drop = for the checker it is C (51-56), because A3 starts less than 14 s before the last hit; the densest 8 s are in
+# A3, as they must be. The Difficile has the same.
 
  1 | 7 U01                  | 14 D01
- 2 | 10 D01                 | -
+ 2 | 4 D01                  | -
  3 | 7 U01                  | 0 U01
  4 | 0 D01                  | 0 D01, 7 U02
  5 | 0 U01                  | 7 D01
@@ -41,11 +48,11 @@
 10 | 0 D02, 12 I01          | 0 D02, 7 U02
 11 | 4 DO11                 | 0 DO01, 7 UI02
 12 | 4 UO10, 12 I01         | 0 D01, 7 U02
-13 | 4 DO11                 | 0 DO01, 7 UI02
-14 | 4 UO10, 12 I01         | 0 D01, 7 U02
-15 | 4 DO11                 | 0 DO01, 7 UI02
-16 | 0 UO02, 8 D01          | 0 DO01
-17 | 8 I01                  | 0 UO02, 8 I01
+13 | 4 DO11                 | 0 DO01, 7 I01
+14 | 4 UO10, 12 I01         | 0 UO02, 7 DI01
+15 | 4 UO10                 | 0 UO02, 7 DI01
+16 | 0 DO01, 8 U01          | 0 UO02
+17 | 8 I01                  | 0 DO01, 8 I01
 18 | 10 UO02                | 4 UO01
 # A2: thumbs swapped
 19 | 0 D02, 7 UO02          | 0 D02, 12 U01
@@ -65,46 +72,46 @@
 32 | 0 D10, 11 U11          | 8 U01
 33 | 4 D10                  | 0 D00, 8 U01
 34 | 4 UO02                 | 0 DO02, 7 I01
-# C: left = kick, right = stabs
-35 | 0 DO02, 10 U00         | 0 DO02, 6 UI02, 14 DO01
-36 | 0 D01, 8 U00           | 6 UI02
-37 | 0 D01, 10 U00          | 6 DO01, 14 UI02
+# C: left = kick and answer, right = stabs
+35 | 0 DO02, 10 U00         | 0 DO02, 6 UI02
+36 | 0 D01, 6 U00           | 2 DI02, 10 O01
+37 | 0 D01, 10 U00          | 6 UI02
 38 | 0 D01, 8 U01           | 8 D01
-39 | 0 D01, 10 U00          | 6 UI02, 14 DO01
-40 | 0 D01, 8 U00           | 6 UI02
+39 | 0 D01, 10 U00          | 6 UI02
+40 | 0 D01, 6 U00           | 2 DO01, 10 UI02
 41 | 0 D01                  | 0 D01, 12 U02
 42 | 0 U01                  | 8 D01
-43 | 0 D01, 7 U11           | 0 U02, 12 D01
+43 | 0 D01, 7 U11           | 0 U02, 14 D01
 44 | 0 D01                  | 7 U11
-45 | 0 U02, 7 D11           | 12 D01
+45 | 0 U02, 7 D11           | 14 D01
 46 | 0 U01                  | 7 U11
 47 | 0 D01                  | 8 D01
 48 | 0 U01                  | 8 U01
 49 | 0 D01, 8 U01           | 4 D01, 12 UO01
 50 | 4 I01                  | 4 I01
-# C again, right = kick, left = stabs
-51 | 0 DO02, 6 U02, 14 D11  | 0 DO02, 10 UI01
-52 | 6 U02, 14 D01          | 0 DO01, 8 UI00
-53 | 6 U02, 14 D11          | 0 DO01, 10 UI01
+# C again, right = kick and answer, left = stabs
+51 | 0 DO02, 6 U02          | 0 DO02, 10 UI01
+52 | 2 D11, 10 U02          | 0 DO01, 6 UI00
+53 | 6 D11                  | 0 DO01, 10 UI01
 54 | 8 U02                  | 0 D01, 8 U02
-55 | 6 D11, 14 U02          | 0 DO01, 10 UI01
-56 | 6 D01                  | 0 DO01, 8 UI00
+55 | 6 D11                  | 0 DO01, 10 UI01
+56 | 2 U02, 10 D01          | 0 DO01, 6 UI00
 57 | 0 U02, 12 D01          | 0 D01
 58 | 8 UI02                 | 0 U01
-59 | 0 DO01, 12 UI02        | 0 DO01, 7 UI02
+59 | 0 DO01, 14 UI02        | 0 DO01, 7 UI02
 60 | 7 DO01                 | 0 DO01
-61 | 12 UO02                | 0 UO02, 7 DI01
+61 | 14 UO02                | 0 UO02, 7 DI01
 62 | 7 DI01                 | 0 UO02
 63 | 8 U01                  | 0 D01
 64 | 8 D01                  | 0 U01
 65 | 4 U01, 12 DO01         | 0 D01, 8 U01
 66 | 4 I01                  | 4 I01
-# A3: right = 0 and 6, left = 4 and 10 or 12
-67 | 0 DO02, 12 UI01        | 0 DO02, 6 UI02
+# A3: right = 0 and 8 or 6, left = 4 and 12 or 10
+67 | 0 DO02, 12 UI01        | 0 DO02, 8 UI02
 68 | 4 D10, 10 U11          | 0 D01, 6 U02
-69 | 4 D10, 12 UI01         | 0 DO01, 6 UI02
-70 | 4 O01, 10 DI02         | 0 D01, 6 U02
-71 | 4 U10, 12 D10          | 0 DO01, 6 UI02
+69 | 4 D10, 12 UI01         | 0 DO01, 8 UI02
+70 | 4 O01, 12 DI02         | 0 D01, 6 U02
+71 | 4 U10, 12 D10          | 0 DO01, 8 UI02
 72 | 4 U10, 10 D10          | 0 D01, 6 U02
 73 | 0 U00, 6 D02           | 3 O01
 74 | 8 U02                  | 0 D01, 8 U02
