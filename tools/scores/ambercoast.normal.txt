@@ -1,0 +1,96 @@
+half = 0 D00, 8 U01
+hals = 0 DO00, 8 UI01
+kd   = 0 D00, 4 U01, 8 D00
+ku   = 0 U01, 4 D00, 8 U01
+# intro: left = the soft beat, right = one note of the guitar
+ 1 | 4 D00, 12 U01           | 8 D02
+ 2 | 4 D00, 12 U01           | 0 U01
+ 3 | 4 D00, 12 U01           | 10 D02
+ 4 | 4 D00, 12 U01           | 6 U01
+ 5 | 4 DO00, 12 UI01         | 6 D01, 14 U02
+ 6 | 4 DO00, 12 UI01         | 6 D01
+ 7 | 4 D00, 8 U01            | 6 U02
+# drop 1: right = kick, left = the riff, 6 14, then 6 11
+ 8 | 0 D01, 6 U02, 14 D01    | 0 D01, 8 U01
+ 9 | 6 U02, 14 D11           | half
+10 | 6 UO02, 14 DI01         | hals
+11 | 6 UO02, 14 DI01         | hals
+12 | 6 U02, 11 D11           | half
+13 | 6 U02, 11 D11           | half
+14 | 6 UO02, 11 DI11         | hals
+15 | 6 U02                   | 0 D00, 4 U01
+# drop 2: left = kick, right = the theme
+16 | half                    | 0 D02, 6 U01
+17 | half                    | 6 D01, 10 U02, 14 D01
+18 | hals                    | 6 UO02, 14 DI01
+19 | 0 D00, 4 U01            | 6 U02, 12 D11
+20 | half                    | 0 U02, 6 D01
+21 | half                    | 6 U01, 10 D00, 14 U01
+22 | hals                    | 14 D02
+23 | 0 D00, 4 U01            | 6 U02
+# second strain: thumbs swapped
+24 | 0 DO02, 6 UI01          | 0 DO00, 8 UI01
+25 | 6 D11, 10 U02           | half
+26 | 6 DI01, 14 UO00         | hals
+27 | 6 D02, 12 U02           | 0 D00, 4 U01
+28 | 0 D01, 6 U02            | half
+29 | 6 D02, 14 U00           | half
+30 | 4 D02                   | hals
+31 | 7 U01                   | 0 D00, 4 U01
+# riff B in threes: thumb after thumb, 0 3 6 9 14; the next bar starts with the other thumb
+32 | 0 D00, 6 U01, 14 D01    | 3 D02, 9 U11
+33 | 3 U02, 9 D11            | 0 D00, 6 U01, 14 D01
+34 | 0 U01, 8 D00            | 6 U02
+35 | 0 U01, 4 D11, 10 U01    | 7 D02, 14 U00
+36 | 0 DO00, 6 UI01, 14 DO01 | 3 DO02, 9 UI11
+37 | 3 UI02, 9 DO11          | 0 DO00, 6 UI01, 14 DO01
+38 | 0 UI01, 8 DO00          | 6 UI02
+39 | 0 U01, 4 D00            | 2 D02, 7 U01
+40 | 3 U02, 9 D11            | 0 D00, 6 U01, 14 D01
+41 | 0 U01, 6 D00, 14 U01    | 3 U02, 9 D11
+42 | 6 D02                   | 0 U01, 8 D00
+43 | 7 U02, 14 D00           | 0 U01, 4 D11, 10 U01
+44 | 3 UO02, 9 DI11          | 0 DI00, 6 UO01, 14 DI01
+45 | 0 UO01, 6 DI00, 14 UO01 | 3 UO02, 9 DI11
+46 | 6 DI02                  | 0 UO01, 8 DI00
+47 | 6 U02                   | 0 U01, 4 D00, 8 U01
+# break: strums with both, the climb thumb after thumb
+48 | 0 DI02, 6 UO01          | 0 DI02, 6 UO01
+49 | 0 D00, 6 U01            | 3 D01, 11 U02
+50 | 0 D02                   | 6 D01
+51 | 0 U01                   | 6 U02
+52 | 0 DO02, 6 UI01          | 0 DO02, 6 UI01
+53 | 0 D00, 6 U01            | 3 D01, 11 U02
+54 | 0 D02                   | 6 D01, 14 U00
+55 | 0 U01, 6 D02            | 3 D01, 9 U02
+# the kick is back: riff A, then with three kicks a bar
+56 | 6 U02, 11 D11           | half
+57 | 6 UO02, 11 DI11         | half
+58 | 6 U02, 11 D11           | half
+59 | 6 UO02                  | half
+60 | kd                      | 0 D01, 6 U02, 14 D01
+61 | ku                      | 6 UO02, 14 DI01
+62 | kd                      | 6 U02, 14 D11
+63 | ku                      | 6 U02
+# last drop: right = theme over three kicks
+64 | kd                      | 0 D02, 6 U01
+65 | 0 U01, 8 D00            | 6 D01, 10 U02, 14 D01
+66 | ku                      | 6 UO02, 14 DI01
+67 | 0 D00, 4 U01            | 6 U02, 12 D11
+68 | kd                      | 0 U02, 6 D01
+69 | 0 U01, 8 D00            | 6 U01, 10 D00, 14 U01
+70 | ku                      | 14 D02
+71 | 0 D00, 4 U01            | 6 U02
+# thumbs swapped
+72 | 0 DO02, 6 UI01          | 0 DO00, 4 UI01, 8 DO00
+73 | 6 D11, 10 U02           | 0 U01, 8 D00
+74 | 6 DI01, 14 UO00         | ku
+75 | 6 D02, 12 U02           | 0 D00, 4 U01
+76 | 0 D01, 6 U02            | kd
+77 | 6 D02, 14 U00           | 0 U01, 8 D00
+78 | 4 D02                   | 0 U01, 8 D00
+79 | 6 U11                   | ku
+# outro
+80 | 0 D01, 6 U02            | 3 D01, 10 U02
+81 | 0 D00, 6 U01            | 3 D02, 10 U01
+82 | 0 D00                   | 0 D00
