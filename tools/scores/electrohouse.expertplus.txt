@@ -1,0 +1,115 @@
+# Stampede, Esperto+. The header of electrohouse.hard.txt reads the song bar by bar, the one of Esperto the runs. Bars 0-23 are straight; from 24 on the
+# beat is in three (steps 0 1 3 = thirds), and there a third lasts 0.148-0.154 s: a thumb takes every other third, so 6.75 cuts a second (every third
+# struck, or a double on every second third) is the ceiling of the song. What makes this level hard is the moves and the turns, not only the number.
+#   1-7     beat, build    all the 8ths, the late 15 leading into the one; 6:06-7:00 eleven 16ths climbing; 8:00 the stop figure, thumbs in turn
+#   8-15    trot           left = kick and the hat before it (6 8, 14 0), right = the riff. The lazy notes 7 and 15 are always sideways cuts. Bars 10 14:
+#                          the answer falls, 2 4 6 on one thumb
+#   16-19   trot 2         thumbs swapped, claps 4 12 with both
+#   20-23   build          8ths, then the roll of 16ths from 22:12 to 23:06 (not from 22:08: the build must not be denser than the drop); three stabs
+#   24-31   gallop         plain up to 25:04, then the herd starts: run of 11 thirds (25:07-26:04), the slide falls on 8, run of 8. Nothing is
+#                          ever struck on 5: that is the breath of the gait. 28-31 the same rhythm with the thumbs swapped, one over the lanes, one over the rows
+#   32-35   THE WHIP       a gallop pair (3 4, 11 12) with one thumb, out and back in one row higher. 33 left alone over kick and clap, 34 right too, on the
+#                          other pairs (7 8, 15 0), 35 both thumbs together: in, up, in, up
+#   36-41   build          left lifts, right pulls the reins; 38:08-39:08 thirteen thirds; three doubles rear up; the stop, the tune alone, two-row leaps
+#   42-49   drop 3         left = the beats of A, right = those of C, and each thumb whips into the kick of the other. 44 48 the answer in one run; 49 both whip
+#   50-57   break          left = the long C, right = the short B after it; 53 the chords breathe, arms in and out
+#   58-66   chorus         melody on the beats under one thumb, bass and clap under the other, 90 degree turns where the tune turns; 64 65 the roll in
+#                          two runs, the hole again on 5; 67 the run-up, one thumb leaping behind the other
+#   68-71   last drop      right after the landing three leaps of both thumbs, a run of 4, the run of 11 (69:07-70:04), three leaps, now one up and one down
+# THE STAMPEDE, the passage to film, only here (72:08-75:03): both thumbs together on every second third, three strides over two beats of the kick, in
+#   groups of FIVE, SIX, FIVE; the two groups after a breath start on the other foot. 72:08 floor to ceiling, side by side; 73:07 one thumb up while the
+#   other is down, straight against slanted, over both lanes; 74:08 the same, then both fly out and in. All on struck sounds (kick, hats, riff).
+# Left out for it: 12 15 | 4 8 11 13 | 0 3 12 | 4 of 72-75 (Esperto runs there; its run is in 69 here), 12 15 of 68 70; 39:12 (six a beat, too fast to follow).
+# A whip is 0.150-0.154 s for one thumb: allowed by §3.12, legal only to bar 57 (at 135 BPM it is 0.148), so none in the last drop. Pairs, never three.
+# Warnings kept. Drop 8 24 42 68: the analysis has the drops half a bar early, on the last stab of the stop; the real landings, on 8, are doubles.
+#   Off sound 44:01 67:08: the B of the answer and the first stab of the run-up, both read on the synth, both in Esperto. Accents: the kick is equally loud
+#   everywhere. Set-flat 72-76: doubles instead of hits. New-figure 22:12: 8ths of one
+#   thumb in place, no novelty at this level. Too soft, good player 99.7 %: at this tempo no third is out of reach; no cuts without a sound.
+# intro
+ 1 | 4 D00                              | 10 U01
+ 2 | 0 U01, 8 D00, 12 U01, 15 D01       | 6 D01, 10 U02, 14 D01
+ 3 | 4 U01, 8 D10, 12 U01, 15 D01       | 0 U01, 2 D01, 6 U02, 10 D11, 14 U02
+# build 1
+ 4 | 2 U01, 4 D00, 8 U01, 12 D11, 15 U02 | 0 D01, 4 U02, 10 D01, 14 U01
+ 5 | 2 D01, 6 U02, 8 D01, 12 U01        | 0 D00, 4 U01, 7 D01, 10 UO02, 14 DI00
+ 6 | 0 D00, 4 U01, 7 D00, 9 U01, 11 D11, 13 U01, 15 D11 | 2 U01, 6 D00, 8 U01, 10 D01, 12 U02, 14 D01
+ 7 | 2 U02, 6 D01, 9 U01, 12 D01        | 0 U02, 4 D01, 8 U01, 10 D01, 12 U02
+# drop 1
+ 8 | 0 UO01, 2 DI11, 4 UO02, 8 D00, 12 UO01, 14 I01 | 1 D01, 3 U02, 8 D00, 10 U01, 15 D01
+ 9 | 0 DO00, 4 UI01, 6 D11, 8 U01, 12 D00, 14 U01 | 2 UI02, 7 O01, 10 DI01, 12 UO02, 15 I01
+10 | 0 D00, 4 U01, 8 D10, 12 UO01, 14 I01 | 2 DO02, 4 UI02, 6 D00, 10 U01, 15 O01
+11 | 0 DO00, 4 UI01, 8 D00, 12 UI01, 15 D01 | 2 UI01, 6 DO00, 8 UI02, 10 D01, 12 U02, 14 D01
+12 | 2 U01, 4 D00, 8 U01, 12 D10, 14 U01 | 0 U02, 4 D00, 10 U01, 15 D01
+13 | 0 D00, 4 U01, 6 D11, 8 U01, 12 D00, 14 U11 | 2 UO02, 4 DI01, 7 O01, 10 UI02, 12 DO01, 15 I01
+14 | 0 DO00, 4 UI01, 8 D10, 12 UO01, 14 I01 | 2 UO02, 4 DI01, 6 UO00, 10 DI01, 12 UO01, 15 I01
+15 | 0 DO00, 4 U01, 8 D02, 10 U01, 14 D01 | 2 UO02, 6 DI01, 8 U02, 12 D01
+# thumbs swapped
+16 | 4 UO01, 8 D00, 10 U02, 12 D01, 15 U01 | 4 UO01, 8 D00, 12 UO01, 14 I01
+17 | 2 D02, 4 U02, 7 O01, 10 UI02, 12 DO01, 15 I01 | 0 DO00, 4 U01, 6 D11, 8 U01, 12 D00, 14 U11
+18 | 2 DO02, 4 UI02, 6 D00, 10 U01, 12 D11, 15 O01 | 0 D00, 4 U01, 8 D00, 12 UO01, 14 I01
+19 | 2 DI01, 4 UO01, 6 DI01, 8 UO02, 10 D11, 12 U02, 14 D01 | 0 DO00, 4 U01, 8 D10, 12 U01, 15 D01
+# build 2
+20 | 0 UO02, 4 DI01, 8 UO01, 12 DI01    | 2 U01, 4 D01, 10 U01, 14 D01
+21 | 0 UO01, 4 DI01, 8 UO02, 12 DI01    | 2 U01, 6 D01, 10 U01, 14 D01
+22 | 0 U01, 4 D01, 8 U01, 10 D11, 12 U01, 14 D11 | 2 U01, 6 D00, 13 U01, 15 D01
+23 | 0 U01, 2 D11, 4 U01, 6 D11, 8 U02, 12 D01 | 1 U02, 3 D01, 5 U02, 8 D01, 12 U02
+# gallop drop
+24 | 4 UI01, 8 D00, 12 U01              | 0 D01, 4 UI01, 8 D00, 15 U01
+25 | 0 D00, 4 U01, 8 D00, 11 UO01, 13 DI11 | 3 D01, 7 UI01, 9 DO01, 12 UI02, 15 DO01
+26 | 0 UO01, 3 DI01, 8 UO01, 12 D10, 15 U11 | 1 UI01, 4 DO00, 8 U01, 11 D01, 13 U02
+27 | 1 D01, 4 U02, 8 D10, 12 U01, 15 D01 | 0 D00, 3 U01, 7 D01, 11 U01, 13 DI01
+28 | 4 UI01, 8 D00, 12 UO01, 15 DI11    | 0 O01, 4 UI01, 8 D00, 11 U01, 13 D01
+29 | 1 UO02, 4 DI11, 7 UO01, 9 DI11, 12 UO01, 15 DI11 | 0 U02, 3 D00, 8 U01, 11 D00, 13 U01
+30 | 1 UO01, 4 DI01, 8 UO01, 12 DI11, 15 UO02 | 0 D00, 3 U01, 8 D00, 11 U02, 13 D00
+31 | 1 DI11, 4 UO02, 8 DI01, 12 UO01, 15 DI01 | 0 U02, 3 D00, 7 U01, 11 D01, 13 U02
+# stabs
+32 | 4 U02, 8 D00, 11 I01, 12 UO02, 15 DI01 | 0 D01, 4 U02, 8 D00, 12 U01
+33 | 3 O01, 4 UI02, 7 DO01, 11 I01, 12 UO02, 15 DI01 | 0 D00, 4 U01, 8 D10, 12 U01
+34 | 3 O01, 4 UI02, 7 DO01, 11 I01, 12 UO02, 15 I01 | 0 D00, 4 UI01, 7 O01, 8 UI02, 12 DO01, 15 I01
+35 | 0 UO02, 3 I01, 4 UO02, 7 I01, 8 UO02, 11 D01, 13 U11 | 0 UO02, 3 I01, 4 UO02, 7 I01, 8 UO02, 12 D10, 15 U01
+# build 3
+36 | 0 D01, 4 U02, 8 D00, 12 U01        | 4 D01, 11 UO01, 15 I01
+37 | 0 D01, 4 U11, 8 D01, 12 U11        | 3 O01, 7 I01, 11 O02, 15 I01
+38 | 0 D01, 4 U11, 8 D01, 11 U11, 13 D01 | 3 O01, 7 I01, 9 O01, 12 I01, 15 O01
+39 | 0 U11, 3 D01, 5 U11, 8 D01, 11 U02, 13 D00 | 1 I01, 4 O01, 7 I01, 11 O01, 13 UI02
+40 | 4 UI02, 8 DO00                     | 0 DO01, 4 UI02, 12 DO02
+41 | 0 U01, 4 D01, 8 U02, 11 D00, 13 U02 | 4 UI02, 9 D00, 12 U02, 15 D00
+# drop 3
+42 | 0 D00, 4 UI01, 8 D00, 12 UO01      | 4 UI01, 8 D00, 12 U01, 15 O01
+43 | 0 DI00, 3 O01, 4 UI02, 8 DO00, 11 I01, 12 UO02 | 0 UI02, 4 D11, 7 I01, 8 UO02, 12 D11, 15 O01
+44 | 0 D00, 3 U02, 5 D00, 8 U02         | 1 UI02, 4 D00, 7 U02, 12 D01, 15 O01
+45 | 0 DI00, 3 O01, 4 UI02, 8 DO00, 11 I01, 12 UO02 | 0 UI02, 4 D11, 7 I01, 8 UO02, 12 D11, 15 O01
+46 | 0 DI00, 4 U02, 8 D00, 12 U01       | 0 UI02, 4 D02, 8 U02, 12 D01, 15 I01
+47 | 0 DO00, 3 I01, 4 UO02, 8 DI00, 11 O01, 12 UI02 | 0 UO02, 4 D11, 7 O01, 8 UI02, 12 D11, 15 I01
+48 | 0 D10, 3 U02, 5 D10, 8 U02, 12 DI00, 15 O01 | 1 UO02, 4 D00, 7 U02, 15 O01
+49 | 0 UI02, 3 O01, 4 UI02, 8 D01, 12 U01, 15 D01 | 0 UI02, 3 O01, 4 UI02, 7 O01, 11 D01
+# break
+50 | 4 U02, 8 D00, 12 U01               | 4 U02, 8 D00, 15 U01
+51 | 0 D11, 4 UO02, 8 I02, 12 DO11      | 3 D01, 7 UO02, 11 I02, 15 DO11
+52 | 0 UI01, 4 D11, 8 U01, 12 DO00      | 3 UI01, 7 D10, 12 UO01
+53 | 0 I01, 4 O01, 8 I02, 12 O00        | 0 I01, 4 O01, 8 I02, 12 O00
+54 | 0 UI01, 8 DO11, 12 UI02            | 4 UI01, 11 DO11, 15 UI02
+55 | 0 D01, 4 UO02, 8 DI10, 12 UO01     | 3 D01, 7 U02, 11 O01, 15 I01
+56 | 0 DI00, 4 UO01, 8 D11, 12 U02      | 3 DO00, 7 UI01, 11 D11, 15 U02
+57 | 0 D11, 4 U02, 8 D10, 12 U01, 15 D01 | 3 D01, 7 U02, 11 D01
+# chorus
+58 | 4 UI01, 8 D00, 12 O01, 15 DI01     | 4 UI01, 8 D00, 12 U01
+59 | 3 U11, 7 O01, 11 D11, 15 UO02      | 0 D00, 4 UO01, 8 DI11, 12 UO02
+60 | 5 DI01, 8 UO01, 12 D01, 15 U11     | 0 D02, 4 U02, 7 D01, 12 U01
+61 | 3 D11, 7 U02, 11 D01, 15 O01       | 0 D01, 4 UI02, 8 O01, 12 I01
+62 | 4 UI01, 8 D00, 12 U01              | 0 DO00, 4 UI01, 8 D00, 12 O01, 15 DI01
+63 | 0 D00, 4 UO01, 8 DI11, 12 UO02     | 3 U01, 7 O01, 11 UI02, 15 DO01
+64 | 0 D02, 4 U02, 7 D01, 9 U01, 12 D00, 15 U01 | 5 UI02, 8 DO01, 11 UI01, 13 DO01
+65 | 1 D01, 4 U02, 8 D01, 11 U02, 13 D01 | 0 UI01, 3 DO01, 7 UI01, 9 DO01, 12 U11, 15 DO01
+66 | 0 U02, 3 D01, 8 UO02               | 1 U11, 4 DO01, 8 U02, 12 D01
+67 | 0 D01, 8 U02, 11 D00, 13 U02       | 0 U02, 4 D01, 9 U02, 12 D00, 15 U02
+# last drop
+68 | 0 D00, 4 UI01, 8 D00, 11 U02, 13 D00 | 1 D00, 4 UI01, 8 D00, 11 U02, 13 D00
+69 | 0 U02, 3 D01, 7 UO01, 9 DI11, 12 UO01, 15 DI11 | 1 U02, 4 D00, 8 U01, 11 D01, 13 U02
+70 | 1 UO01, 4 DI01, 8 U02, 11 D10, 13 U02 | 0 D01, 3 U02, 8 DI00, 11 UO02, 13 DI00
+71 | 0 D00, 3 U02, 7 D01, 11 UO01, 13 I01 | 1 UO02, 4 D00, 8 UI01, 11 O01, 15 D02
+72 | 0 DO00, 4 UI01, 8 DO00, 11 UI02, 13 DO00 | 4 UI01, 8 DO00, 11 UI02, 13 DO00
+73 | 0 UI02, 3 DO00, 7 UI02, 9 D10, 12 U02, 15 D10 | 0 UI02, 3 DO00, 7 I01, 9 UO02, 12 DI10, 15 O01
+74 | 1 U02, 4 D10, 8 U02, 11 O01, 13 I01 | 1 D10, 4 U02, 8 D10, 11 O01, 13 I01
+75 | 0 D10, 3 U02, 7 D01, 11 O01, 13 UI02 | 0 U02, 3 D10, 8 U01, 11 D01, 15 U02
+76 | 4 D10                              | 4 D10

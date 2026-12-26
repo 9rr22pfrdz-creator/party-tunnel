@@ -1,0 +1,149 @@
+# Stampede (electro house / big room, 128 -> 135 BPM), Difficile. Read from the separate tracks (synth, brass, keyboard, bass, drums) by two
+# listeners on their own, compared with the whole song. Bar 0 at 0.0 s, A minor. The tempo speeds up smoothly and the grid follows it.
+#
+# TWO GAITS. Bars 0-23 are straight 16ths: a trot. From bar 24 to the end the beat is in three (docs/MAPPING.md §3.12): of every beat, steps
+#   0 1 3 are the thirds, 2 is never struck (only by the roll 39:08-40:03, six a beat). The gallop is 0 3 4 7 8 11 12 15. That turn is the song.
+# THE MUSIC'S OWN BAR BEGINS ON STEP 8. Kick, chords, tunes and drops start on x:08; the impact (crash, bass diving an octave) is on x:04, the
+#   last beat of the phrase before. Read "bar n" of the music as n:08 to n+1:07. A phrase is 4 bars.
+# IMPACTS 4:04 12:04 16:04 20:04 24:04 28:04 32:04 36:04 40:04 46:04 50:04 58:04 62:04 68:04 72:04 76:04 (42:04: the bass dives, no crash).
+# DROPS (first full kick) 8:08 24:08 42:08 68:08; smaller returns 16:08 32:08 58:08. In the analysis the drops stand half a bar early (8:00 24:00
+#   42:00 68:00): there is a real stab on each, and every level needs a hit there or the check of the set refuses it.
+#
+# THE TUNES
+#   T1 straight riff (0-19), one note, off the beat: 2 . 6 7 . 10 . 14 15. Answer in 10, 14, 18: C 0, B 2, C 4, A# 6 falling to 8. In 11 and 19:
+#      E 8 10, C 12 14, then D D B on 0 2 4. 7 and 15 come a little late (swing, not a third).
+#   T2 gallop riff (24:12-31, 68:12-75), one note, a scoop up to A: 1 3 7 | 9 11 13 15, never 5. In 26, 30, 70, 74: 1 3, a long slide A -> E from 4
+#      to 8, chord on 8, 13 15.
+#   T3 chord tune (keyboard; 31:08 35:08 49:08 71:08 75:08): C 8, C 11, (12), C 13, E 15 | D 0, C 3, impact 4, B 7. First sketch, straight, 15:08.
+#   Stabs (32:12-39): Am chord on 3 4 7 11 12 15, with the clap on 4 and 12.
+#   T5 drop 3 (42-49): beats of A and beats of C, long-short: A 0 3, C 4 7, A 8 11, C 12 15. Answer in 44, 48: B 0 1 3, C 4 5, B 7, chord 8, C 12 15.
+#      Announced alone in the stop: 40:08 A, 40:12 C, 41 A 0, C 4, A 8 9, C 11, A 12, C 13, A 15, 42 A 0 (3).
+#   T4 the melody, the only one people will sing (58:08-66:07, twice): A, A G | A G A B, C C C D | E held, E D C, D, D C | D C D E, C C C B | A.
+#      Prepared in the break (50:08-57): long C on the beat, B on the last third; G 52:08-53:07, B 53:08, climbs to E D E G in 56-57.
+# DRUMS  kick 0 4 8 12 in all the drops. Bright strokes: straight 2 6 (7) 10 14 15; 24-31, 68-75 on 1 3 7 9 11 13 15; 33-35, 43-47 on 3 7 11 15.
+#   Clap 4 12 in 1-3, 16-19, 32:12-35, 46:12-49. No kick in 58:12-62:03: clap and bass strike the gallop with the melody (60: 0 4 5 7 8 12 15).
+#   Rolls: 4:08 8ths, 6:06 16ths, 7:08 32nds | 20:08 8ths, 22:08 16ths | 38:08 thirds, 39:08 six a beat | 64:08-66:07 thirds.
+# BASS  one held note a beat, pushed down by the kick (its row shows waves, not strokes). It strikes the gallop in 36:08-38:07 and 58:12-66:07.
+# STOPS  drums and bass out: 23:08-24:03, 40:08-42:03, 49:08-50:03, 75:08-76:03; drums only 66:08-68:03. Never silent: single stabs, all played here.
+#   Kick alone out: 15:08-16:03, 31:08-32:03.
+# LAST HIT 76:04 (139.26 s); after it only a keyboard that rings.
+#
+# HOW IT IS PLAYED
+#   1-3    beat      left = kick, right = the tune, off the beat
+#   4-8:03 build     quarters shared, then one thumb on every beat, then 8ths up to 8:00, where both slam, 8:03 closes the stop figure
+#   8:08   trot      left = kick, right = riff 2 6: everything even, tick-tack, and the pick-up 15. 11: 2 6 10 14. 12 the same, slanted. 15:08 kick out, the thumbs share the chords
+#   16:08  trot 2    thumbs swapped: right = kick, left = riff
+#   20-23  build     quarters in turn, then 8ths climbing; stop: three stabs, one a beat, left right left
+#   24:08  GALLOP    left = the same kick as in the trot, right slides from the middle of the beat to its last third (3 7 11 15): the same two hands, now
+#                    they limp. 26 and 30: the slide is one long cut falling on 4, then a beat of air
+#   28:08  second time  the riff is the same, so its rhythm is the same (3 7 11 15); the right thumb's cuts slant inward now, no longer outward.
+#                    27:08 31:08 the thumbs share the chord tune, 8 11 15
+#   32:08  stabs     right = kick, left = stabs 3 7, and 12 with the clap, both thumbs
+#   36:08  build     left climbs on the beats, right pulls the reins (outward, inward) on the last thirds; 40:08 stop: left = A low, right = C high
+#   42:08  drop 3    a beat each: left = the beats of A (long-short), right = the beats of C, whole: 0 3 4 7 8 11 12 15. The answer (44 48) has no 11, as in
+#                    the music, and there the left thumb swings sideways, only there. After the impact of 46 the right thumb's arrows turn over
+#   50-57  break     the thumbs rock on the long notes, sideways cuts; 53 only the two chords, the lowest point; 56:15 one gallop step from far away
+#   58:08  chorus    right = the melody on the beats, high when it is high (E held = both from the top row), left = bass and clap before the beat;
+#                    second time (62:08) the thumbs are swapped. 66:08 stop: arms open, then one stab a beat, then the run-up
+#   68:08  last drop right = kick. New figure, the hoofbeat: 4 both, 7 8, 12 both, 15 0. In 70 and 74 the slide ends with both thumbs landing on 8
+# THE LEAP, the signature: at the impacts 24 28 42 50 58 68 72 both thumbs jump up and inward on 4, hang one beat, and land down together on 8. At 36
+#   46 62 the same jump, landing on one thumb. The others have doubles of their own: 4 and 32 down, 16 and 40 arms open, 12 and 20 one up one down. The last double, both down on the inner lanes at the bottom, is used only there, after a rest.
+# Rests: 3:14, 8:03, 15:14, 20:04, 23:12, 27:15 -> 28:04, 31:15 -> 32:04, 39:12 -> 40:04, 45:15 -> 46:04, 49:15 -> 50:04, 57:12 -> 58:04, 66:03 -> 66:08, 71:15 -> 72:04, 75:15 -> 76:04.
+#   Before a leap the kick thumb lets go of the last beat (27:12, 71:12): it makes the rest and turns the thumb round, so both arrive from below.
+# Left for Esperto: 10 and 14 of the riff, the second third of the gallop riff (1 9 13), 11 and 15 of the stabs, 3 of the chorus, all the runs (0-4 in 8, the
+#   answers of 44 and 48, the rolls, the run-up 67:08).
+# 3.29 swings a second, on the border (3.29): the kick never stops for 77 bars. To add a cut take one away.
+# Warnings kept: drop (24, 42, 68) = the analysis has the drop half a bar early, on the last stab of the stop; the real ones, on 8, are doubles after a beat
+#   of air. density-jump 54:12 = the break wakes up, as in the music. accents = the kick is equally loud on every beat; the doubles stand on impacts,
+#   landings, claps and the hoofbeat. queue 10:15 = one cube, one moment.
+
+kick  = 0 D00, 4 U01, 8 D00, 12 U01
+kicks = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+weave = 0 D00, 4 U01, 8 D10, 12 U01
+# intro
+ 1 | 4 D00                              | 10 U01
+ 2 | 0 U01, 8 D00                       | 6 D01, 14 U01
+ 3 | 0 U01, 8 D00, 12 U01               | 6 D01, 14 U02
+# build 1
+ 4 | 4 D00, 12 U01                      | 4 D00, 8 U01
+ 5 | 0 D00, 8 U01                       | 4 D00, 12 U01
+ 6 | 0 D00, 4 U01, 8 DI01, 12 UO02      | -
+ 7 | 2 D01, 6 U02, 10 D02               | 0 D01, 4 U01, 8 D11, 12 U02
+# drop 1
+ 8 | 0 U02, 8 D00, 12 U01                | 0 D00, 3 U01, 8 D00, 14 U01
+ 9 | kick                               | 2 D11, 6 U01, 15 D01
+10 | kick                               | 2 U11, 6 DO01, 15 UI01
+11 | kicks                              | 2 DO11, 6 UI01, 10 D02, 14 U11
+12 | kick                               | 4 D01, 15 UI01
+13 | weave                              | 2 D11, 6 UI01, 15 DO01
+14 | kicks                              | 2 UI11, 6 DO01, 15 UI01
+15 | 0 D00, 4 U01, 8 DI01               | 2 D11, 6 UI01, 10 DO01, 14 I02
+16 | 4 UO01, 8 D00, 15 U01              | 4 UO01, 8 D00, 12 U01
+17 | 2 D11, 6 U01, 15 D01               | kick
+18 | 2 U11, 6 DO01, 15 UI01             | kick
+19 | 2 DO11, 6 UI01, 10 D02, 14 U11     | kicks
+# build 2
+20 | 4 D01                              | 0 D00, 4 U01, 12 D00
+21 | 0 U01, 8 D01                       | 4 U01, 12 D01
+22 | 0 UI01, 4 DO01, 8 UI11, 12 DO02    | 6 UI01, 14 DO02
+23 | 0 U02, 4 D01, 8 UI11               | 2 U02, 6 DI01, 12 O01
+# gallop drop
+24 | 0 DO01, 4 UI01, 8 D00, 12 U01      | 4 UI01, 8 D00, 15 U01
+25 | kick                               | 3 DO01, 7 UI01, 11 DO11, 15 UI01
+26 | weave                              | 4 DO01, 11 UI01, 15 DO01
+27 | 0 D00, 4 U01, 8 DO00               | 3 UI01, 7 DO01, 11 U02, 15 DO01
+28 | 4 UI01, 8 D00, 12 U01              | 4 UI01, 8 DO00, 15 U01
+29 | weave                              | 3 DI01, 7 UO01, 11 DI11, 15 UO01
+30 | weave                              | 4 DI01, 11 UO01, 15 DI01
+31 | 0 D00, 4 U01, 8 D01, 15 U02        | 3 UO01, 7 DI11, 11 UO01
+# stabs
+32 | 4 D00, 8 U01                       | 4 D00, 12 U01
+33 | 3 DI01, 7 UO01, 12 DI02            | weave
+34 | 3 UO01, 7 DI01, 12 UO02            | weave
+35 | 3 DI11, 7 UO01, 15 DO02            | weave
+# build 3
+36 | 4 UI01, 8 D00, 12 U01              | 0 DO00, 4 UI01
+37 | 0 D00, 4 U01, 8 D01, 12 U02        | -
+38 | 0 D10, 4 U01, 8 D11, 12 U02        | 7 O01, 15 I01
+39 | 0 D01, 4 U02, 8 D02                | 3 O01, 12 I01
+40 | 4 UO01, 8 D00                      | 4 UO01, 12 D02
+41 | 0 U00, 8 D00, 12 U01               | 4 U02, 11 DO02
+# drop 3
+42 | 0 DO00, 4 UI01, 8 D00              | 4 UI01, 8 D00, 12 UI01, 15 DO11
+43 | 0 U01, 3 D11, 8 U01, 11 D11        | 4 UI01, 7 DO11, 12 UI01, 15 DO11
+44 | 0 UO01, 3 I11, 8 DO00              | 4 U01, 7 D02, 12 U01, 15 D02
+45 | 0 U01, 3 D11, 8 U01, 11 D11        | 4 UI01, 7 DO11, 12 UI01, 15 DO11
+46 | 4 UI01, 8 D00                      | 4 UI01, 12 D01, 15 U02
+47 | 0 U01, 3 D11, 8 U01, 11 D11        | 4 D01, 7 U11, 12 D01, 15 U11
+48 | 0 UO01, 3 I11, 8 DO00              | 4 D01, 7 U02, 12 D01, 15 U02
+49 | 0 U01, 3 D11, 8 U01, 15 DO02       | 4 D01, 7 U02, 11 DO01
+# break
+50 | 4 UI01, 8 D00                      | 4 UI01, 8 D00
+51 | 0 UO01, 8 I02                      | 4 UO01, 12 I02
+52 | 0 O02, 8 DI00                      | 4 O01
+53 | 0 UO01                             | 8 I11
+54 | 0 DI01, 8 U11                      | 4 UO01, 12 D01
+55 | 0 D00, 8 U01                       | 4 U11, 12 DO01
+56 | 0 D00, 8 U11, 15 D01               | 4 U01, 12 D11
+57 | 4 U02, 12 D01                      | 0 U02, 8 DO01
+# chorus
+58 | 4 UI01, 8 D00, 15 U01              | 4 UI01, 8 D00, 12 U01
+59 | 7 D01, 11 U01                      | 0 D00, 4 U01, 8 D11, 12 U02
+60 | 0 D02, 7 U01, 15 D01               | 0 D02, 4 U02, 8 D11, 12 UO11
+61 | 7 U02, 11 DO01                     | 0 D11, 4 U02, 8 D11, 12 U01
+62 | 4 UI01, 8 D00, 12 U01              | 0 DO00, 4 UI01, 15 D01
+63 | 0 D00, 4 U01, 8 D11, 12 U02        | 7 U01, 11 D01
+64 | 0 D02, 4 U02, 8 D11, 12 U01        | 0 U02, 7 D01, 15 U02
+65 | 0 D11, 4 U02, 8 D01, 12 U01        | 7 D01, 11 U02, 15 D01
+66 | 0 DO01, 3 I11, 8 UO01              | 8 UO01, 12 DI01
+67 | 0 DI01, 11 U01, 15 DO02            | 4 UO01, 8 DI00, 12 U01
+# last drop
+68 | 4 UI01, 8 D00, 11 U01, 15 D02      | 0 DO00, 4 UI01, 8 D00, 12 U01
+69 | 4 U01, 7 D02, 12 U01, 15 D02       | weave
+70 | 3 U02, 8 D00                       | kick
+71 | 3 U02, 7 D11, 11 U01, 15 DO02      | 0 D00, 4 U01, 8 DO00
+72 | 4 UI01, 8 D00                      | 4 UI01, 8 D00, 12 U01
+73 | 4 UI01, 7 DO02, 12 UI01, 15 DO02   | kicks
+74 | 3 UI02, 8 D00                      | kick
+75 | 3 U02, 8 D11, 15 U02               | 0 D00, 4 U01, 7 D02, 11 U01
+76 | 4 D10                              | 4 D10

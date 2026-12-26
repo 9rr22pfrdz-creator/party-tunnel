@@ -1,0 +1,122 @@
+# Stampede, Esperto. The Difficile chart (same parts, same thumbs, same leap before the drops: read the song there, in electrohouse.hard.txt)
+# + the sounds it leaves out. Every hit of Difficile is here. Bars 0-23 are straight, from 24 on the beat is in three (steps 0 1 3 = thirds).
+#
+# What grows, part by part:
+#   7-8     the roll in 16ths, then the stop figure of claps and synth whole: 0 1 2 3 4, five in a row, thumbs in turn; a beat of air; the drop
+#   9-19    the riff with its 10 (2 6 10 15). 13-14: the kick thumb adds 14, so 14 15 0 rolls into the one. 17-18: the clap on 12 with both thumbs
+#   12      the answer whole, 2 4 and 10, as in 10 and 14
+#   22-23   8ths, then the top of the snare roll in threes, 23: 0 1 2, 4 _ 6. No more than that: the drop after it must stay the denser one
+#   24-27   the first gallop is as plain as on Difficile, on purpose: the turn from two to three must be felt before anything is added
+#   28-31   same riff, now whole: from 29:07 every third the synth strikes, 7 8 9 11 12 13 15 0, one run; a beat of air, and the slide with both thumbs
+#   32-35   all the stabs: 3 4 7 11 12 15
+#   38-39   the roll in thirds, 38:15 to 39:08, sideways against straight
+#   41      the riff alone, whole: 8 9 11 12 13 15 0
+#   43-49   the whole tune, A A C C. The answers of 44 and 48 (B B B C C B, chord) are one run of eight thirds from the pick-up on 15 to the 8
+#   58-66   clap, bass and melody whole, with the turn 4 5 7 8 of 60 and 64; 65:15-66:04 the run into the stop
+#   67      the run-up, every third from 8 to 68:00, then the leap
+#   69      three against two: the kick thumb keeps four beats, the other cuts every two thirds, 1 4 7 9 12 15, and every one is a real sound
+#   73-74   THE STAMPEDE, only here: eleven thirds in a row, 73:07 to 74:04, all in place, one thumb and the other; then air under the slide, and the landing
+# A thumb never cuts the same way twice. A run of three thirds has the kick thumb in the middle or at both ends, so the beat stays where it was.
+# Rests of a beat after every run of five or more: 8:04, 30:00, 39:08, 42:00, 44:08, 48:08, 66:04, 68:00, 74:04; no hits between 4 and 8 at the impacts.
+#
+# 3.97 swings a second: the border is 3.98 in this song and not 4.5, because the check counts strong 16ths and a beat in three has only three places.
+# Warnings kept: drop = the analysis has the drops half a bar early (8:00 is the stop figure, 24:00 42:00 68:00 the last stab of the stop); the runs it
+#   finds "in the first two bars of a drop" are the stop figure and the answer of 44, which the whole band plays. accents = as on Difficile.
+#   queue 73:07 = the stampede, one moment. set-drop 42 (1.07 x the hits of Difficile): there Difficile already plays every stroke of the tune but
+#   the runs of 44 and 48 and the doubled 42:12, and nothing else is struck.
+# "Too soft": every third with a sound is close to being played and all runs alternate; it flows. The rest is for Esperto+ (1 9 13 of the other gallop
+#   bars, doubles on 4 and 12, the six a beat of 39).
+
+kick   = 0 D00, 4 U01, 8 D00, 12 U01
+kicks  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+weave  = 0 D00, 4 U01, 8 D10, 12 U01
+push   = 0 D00, 4 UI01, 8 D10, 12 U00, 14 DI01
+pushu  = 0 UO02, 4 DI02, 8 U10, 12 DO00, 14 UI01
+stomp  = 0 D10, 4 UO01, 8 DI00, 12 U02
+# intro
+ 1 | 4 D00                              | 10 U01
+ 2 | 0 U01, 8 D00, 12 U01               | 6 D01, 14 U01
+ 3 | 0 D00, 4 U01, 8 D00, 12 U01        | 6 D01, 14 U02
+# build 1
+ 4 | 0 D00, 4 U01, 12 D01               | 4 D00, 8 U01, 14 D01
+ 5 | 0 U01, 6 D00, 8 U01                | 4 U01, 12 D00, 14 U01
+ 6 | 0 D00, 4 U01, 8 D11, 12 UO11       | 2 D01, 6 U01, 10 D02
+ 7 | 2 D01, 6 U02, 9 D02                | 0 U02, 4 D01, 8 U01, 10 D02, 12 U02
+# drop 1
+ 8 | 0 U01, 2 D02, 4 U02, 8 D00, 12 U01 | 1 D01, 3 U01, 8 D00, 10 U01, 14 D01
+ 9 | kick                               | 2 UI02, 6 D11, 10 U02, 15 D01
+10 | kick                               | 2 U11, 6 DO01, 10 UI02, 15 D01
+11 | kicks                              | 2 UI01, 6 DO01, 10 U02, 14 D11
+12 | 0 D00, 4 U01, 8 D10, 12 U01        | 2 UI01, 4 DO01, 10 UI02, 15 DO01
+13 | push                               | 2 UI02, 6 DO01, 10 UI02, 15 DO01
+14 | pushu                              | 2 UI11, 6 DO01, 10 UI02, 15 DO01
+15 | 0 D02, 4 U01, 8 DI01               | 2 UI01, 6 DO01, 10 UI01, 14 DO02
+16 | 4 UO01, 8 D00, 15 U01              | 4 UO01, 8 D00, 12 U01
+17 | 2 D11, 6 U01, 10 D01, 12 U02, 15 D01 | weave
+18 | 2 U11, 6 DO01, 10 U01, 12 D02, 15 UI01 | weave
+19 | 2 DO11, 6 UI01, 10 D02, 14 U11     | kicks
+# build 2
+20 | 4 D00, 8 U01                       | 0 D00, 4 U01, 12 D00, 14 U01
+21 | 0 D01, 6 U01, 8 D02                | 4 D01, 12 U01, 14 D02
+22 | 0 UI01, 4 DO01, 8 U01, 12 D01         | 2 UI01, 6 DO01, 10 U01, 14 D02
+23 | 1 U01, 4 D01, 8 UI11               | 0 U02, 2 D02, 6 U02, 12 DO01
+# gallop drop
+24 | 0 DO01, 4 UI01, 8 D00, 12 U01      | 4 UI01, 8 D00, 15 U01
+25 | kick                               | 3 DO01, 7 UI01, 11 DO11, 15 UI01
+26 | weave                              | 4 DO01, 11 UI01, 15 DO01
+27 | kick                               | 3 UI01, 7 DO01, 11 U02, 15 DO01
+28 | 0 DO00, 4 UI01, 8 D00, 12 U01      | 4 UI01, 8 DO00, 11 UI01, 15 DO01
+29 | 0 D00, 4 U01, 8 D00, 11 U01, 13 D01 | 3 U01, 7 D01, 9 U01, 12 D01, 15 UO01
+30 | 0 UO01, 4 I01, 8 DO00, 12 U01      | 4 DI01, 11 UO01, 15 DI01
+31 | 0 D00, 4 U01, 8 D01, 13 U01        | 3 UO01, 7 I01, 11 DO01, 15 UI02
+# stabs
+32 | 0 D00, 4 U01, 8 D00, 11 U01, 15 D02 | 4 D00, 12 U01
+33 | 3 UO01, 7 DI11, 11 UO01, 15 DI02   | stomp
+34 | 3 U02, 7 DI11, 11 UO01, 15 D02     | stomp
+35 | 3 U11, 7 DO01, 11 U01              | 0 D00, 4 U01, 8 D10, 12 U01, 15 DO02
+# build 3
+36 | 0 DO00, 4 UI01, 8 D00, 12 U01      | 4 UI01
+37 | 0 D00, 4 U01, 8 D01, 12 U02        | 7 O01, 15 I01
+38 | 0 D10, 4 U01, 8 D11, 12 U02        | 7 O01, 15 I01
+39 | 0 D02, 3 U02, 5 D02, 8 U02         | 1 O01, 4 I01, 7 O01, 12 I01
+40 | 0 D02, 4 UO01, 8 DI00              | 4 UO01, 12 D02
+41 | 0 O01, 8 UI00, 11 DO01, 13 UI01    | 4 U02, 9 D01, 12 U01, 15 DO02
+# drop 3
+42 | 0 DO01, 4 UI01, 8 D00, 12 U01      | 4 UI01, 8 D00, 12 UI01, 15 DO11
+43 | 0 D00, 3 U01, 8 D00, 11 U01        | 4 UI01, 7 DO11, 12 UI01, 15 D02
+44 | 0 D00, 3 U01, 5 D01, 8 U01         | 1 U02, 4 D02, 7 U02, 12 D01, 15 UO11
+45 | 0 DO00, 3 UI01, 8 DO10, 11 UI01    | 4 D01, 7 UO11, 12 D01, 15 UO11
+46 | 0 D00, 4 U02, 8 D00                | 4 D00, 12 U01, 15 D11
+47 | 0 UI01, 3 D11, 8 UI01, 11 D11      | 4 U01, 7 D11, 12 UI01, 15 D02
+48 | 0 U01, 3 D01, 5 U01, 8 D01         | 1 U02, 4 D02, 7 U02, 12 D01, 15 UO11
+49 | 0 U01, 3 D11, 8 U01, 15 DO02       | 4 D01, 7 U02, 11 DO01
+# break
+50 | 4 UI01, 8 D00, 12 U11              | 4 UI01, 8 D00, 15 UI01
+51 | 0 DI01, 8 UO02                     | 4 DO01, 7 I02, 12 O02
+52 | 0 I02, 8 DO00                      | 4 I01, 7 O11, 12 DI00
+53 | 0 UI01, 8 DO11                     | 4 UO00, 12 DI01
+54 | 0 UI01, 8 DO01, 12 UI11            | 4 UO01, 11 DI01, 15 UO01
+55 | 0 DO01, 4 U02, 8 D10, 12 UI01      | 11 DI01, 15 UO01
+56 | 0 DO00, 4 U01, 8 D11, 12 U02       | 7 DO02, 15 U02
+57 | 0 D01, 4 U02, 8 DO00               | 7 D02, 12 U11, 15 DO01
+# chorus
+58 | 4 UI01, 8 D00, 15 U01              | 4 UI01, 8 D00, 12 U01
+59 | 3 D01, 7 U11, 11 D01               | 0 D00, 4 U01, 8 D11, 12 U02
+60 | 0 U02, 5 D01, 8 U01, 15 D01        | 0 D02, 4 U02, 7 D01, 12 U11
+61 | 3 U01, 7 D02, 11 U01, 15 DO01      | 0 D11, 4 U02, 8 D11, 12 U01
+62 | 4 UI01, 8 D00, 12 U01              | 0 DO00, 4 UI01, 15 D01
+63 | 0 D00, 4 U01, 8 D11, 12 U02        | 3 U01, 7 D11, 11 U01
+64 | 0 D02, 4 U02, 7 D01, 12 UI01       | 0 D02, 5 U01, 8 D01, 15 UI01
+65 | 0 D11, 4 U02, 8 D01, 12 U01        | 3 DO01, 7 U02, 11 D11, 15 U01
+66 | 0 D01, 3 U02, 8 DO01               | 1 D01, 4 U02, 8 DO01, 12 UI01
+67 | 0 UI01, 9 D01, 12 U01, 15 DO02     | 4 DO01, 8 U00, 11 D01, 13 U01
+# last drop
+68 | 4 UI01, 8 D00, 11 U01, 15 D01      | 0 DO02, 4 UI01, 8 D00, 12 U01
+69 | 1 U01, 4 D02, 7 U11, 9 D01, 12 U02, 15 D01 | stomp
+70 | 3 U02, 8 D00, 11 U11, 15 D01       | kick
+71 | 3 U02, 7 D11, 11 U01, 15 DO02      | 0 D00, 4 U01, 8 DO00
+72 | 4 UI01, 8 D00, 11 U01, 15 D01      | 4 UI01, 8 D00, 12 U01
+73 | 4 U01, 7 D01, 9 U01, 12 D01, 15 U01 | 0 D01, 8 U01, 11 D01, 13 U01
+74 | 1 D01, 4 U01, 8 D00                | 0 D01, 3 U01, 8 D00, 12 U01
+75 | 3 U02, 8 D11, 15 U02               | 0 D00, 4 U01, 7 D02, 11 U01
+76 | 4 D10                              | 4 D10

@@ -788,7 +788,43 @@
         "hueA": 15,
         "hueB": 205
       },
-      "difficulties": []
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/electrohouse.easy.json",
+          "noteCount": 216,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/electrohouse.normal.json",
+          "noteCount": 319,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/electrohouse.hard.json",
+          "noteCount": 451,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/electrohouse.expert.json",
+          "noteCount": 543,
+          "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/electrohouse.expertplus.json",
+          "noteCount": 705,
+          "level": 11
+        }
+      ]
     },
     {
       "id": "psytrance",

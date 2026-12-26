@@ -1,0 +1,116 @@
+# Stampede (electro house / big room, 128 -> 135 BPM), Facile: the Medio with things taken away (every hit exists there). The song is described at
+# the top of the hard score; steps 0 1 3 are the thirds of the beat from bar 24 on (docs/MAPPING.md §3.12), and the music's own bar begins on step 8.
+# At this speed an 8th is too fast in the trot (0.234 s): there a beat at least between two hits. In the gallop 0 -> 3 is 0.30 s: one pair a bar, always
+# from thumb to thumb. That pair is the only quick thing of the level, and it arrives with the song's great turn, in bar 25.
+# Each part has one rule that the player gets after a bar:
+#   1-3     beat    left = the one, right = the tune, thumb after thumb
+#   4-8     build   both down on the crash; one cut every two beats, in bar 7 one a beat; 8:00 both jump, silence, 8:08 both land
+#   9-15    trot    left = the ONE of the music (8), a slap out, a slap in, up; right = one note of the riff (2) and the kick (12). 15 the kick is out: rest
+#   16-19   trot 2  the same with the thumbs swapped
+#   20-23   build   as before, slaps first; stop: three stabs, one a beat, left right left
+#   24-27   GALLOP  24:04 the crash = right jumps, 24:08 left lands. Then left = 0 8, the drum; right = one note only, the slide: out (3), a long
+#                   fall (4), in (3). 25 and 27 say tu-tum . tum, 26 tum tum tum
+#   28 46 58 62 72  the crash inside a drop: both thumbs, then everything hangs for three beats (58: two)
+#   29-31   the same gallop, 0 3 8 and 0 4 8, thumbs swapped: right = the drum, left = a slap out, a slap in
+#   31 49 71 75     the chord tune, always 8 11 15 (C C E), climbing; after it the crash is both thumbs down (32 50 72, and the end)
+#   32-35   stabs   right = the kick on 0, left = two stabs, 3 and 12 with the clap
+#   36-41   build   slaps out and in, then one a beat; 40 both up, stop; the new riff alone: C high on the right, A low on the left
+#   42-49   drop 3  the gallop again, 0 3 8, and in 43 and 47 the C of the riff on 12. From 47 the thumbs are swapped
+#   50-57   break   one long note every two beats, always on the chord (0 and 8), sideways, then up and down; from 56 the hits come closer
+#   58-65   chorus  the melody: right = 0 and 8, left answers on 12 (11 where the tune runs C C C, 59 61 63 65); 62:12 as 58:12; the high E (60 64) with both. From 63 swapped
+#   66-68   stop    arms open; then the riff of 41 and the jump again
+#   68:08   last drop  0 4 7 | 0 3 8, the gallop on the second beat, then on the first, and both thumbs land on 8 (70 74). 76:04 after a breath both down,
+#                   on the inner lanes, only here
+# Sideways only where the thumb has a long time to turn (over 1.2 s). Doubles 21: 13 down, 5 up, 2 one up one down, 1 open, all on crashes, landings,
+#   the high E and the end. Longest wait 1.5 s.
+# Warnings kept: drop (24 42 68) = as on hard, the analysis has the drop half a bar early, on the last stab of the stop. accents = the kick is equally
+#   loud on every beat. start-density = five cuts in the first eight beats, none faster than a beat. queue 23:08 = the three stabs before the drop. density-jump 39:04 = the
+#   top of build 3, one cut a beat after the slow slaps: wanted.
+
+# intro
+ 1 | 4 D00                  | 10 U01
+ 2 | 0 U01                  | 6 D01
+ 3 | 0 D00, 12 U01          | 6 U01
+# build 1
+ 4 | 4 D00                  | 4 D00
+ 5 | 0 U01                  | 8 U01
+ 6 | 0 D01                  | 8 D01
+ 7 | 0 U02, 8 D02           | 4 O01
+# drop 1
+ 8 | 0 U01, 8 D00           | 0 U01, 8 D00
+ 9 | 8 O01                  | 2 U11, 12 D00
+10 | 8 I01                  | 2 U11, 12 D00
+11 | 8 U01                  | 2 U01
+12 | 4 D00                  | 4 D00, 12 U01
+13 | 8 U01                  | 2 D11, 12 U01
+14 | 8 D00                  | 2 D11, 12 U01
+15 | 8 U01                  | 2 D01
+16 | 4 D00, 12 U01          | 4 U01
+17 | 2 D11, 12 U01          | 8 O01
+18 | 2 D11, 12 U01          | 8 I01
+19 | 2 D11, 12 U01          | 8 U01
+# build 2
+20 | 4 D00                  | 4 D00
+21 | 0 O01                  | 8 U01
+22 | 0 I01, 12 U02          | 8 D01
+23 | 8 D01                  | 0 U02, 12 D02
+# gallop
+24 | 0 U01, 8 D00           | 4 U02
+25 | 0 U01, 8 D00           | 3 O01
+26 | 0 U01, 8 D00           | 4 D01
+27 | 0 U01, 8 D00           | 3 I01
+28 | 4 U01                  | 4 U01
+29 | 3 O01                  | 0 D00, 8 U01
+30 | 4 I01                  | 0 D00, 8 U01
+31 | 8 D01, 15 U02          | 0 D01, 11 U01
+# stabs
+32 | 4 D00, 12 U01          | 4 D00
+33 | 3 D11, 12 U01          | 0 U01
+34 | 3 D11, 12 U01          | 0 D00
+35 | 3 D11, 12 U01          | 0 U01
+# build 3
+36 | 4 D00                  | 4 D00
+37 | 0 O01                  | 8 O01
+38 | 12 U01                 | 4 I01
+39 | 8 D02                  | 4 U02, 12 D02
+40 | 4 U01                  | 4 U01, 12 D02
+41 | 8 D00                  | 4 U02, 11 D02
+# drop 3
+42 | 0 U01, 8 D00           | 4 U02
+43 | 0 U01, 8 D00           | 3 D11, 12 U01
+44 | 0 U01, 8 D00           | 3 D11
+45 | 0 U01, 8 D00           | 3 U11
+46 | 4 U01                  | 4 D00
+47 | 3 D11, 12 U01          | 0 U01, 8 D00
+48 | 3 D11                  | 0 U01, 8 D00
+49 | 11 U01                 | 0 U01, 8 D01, 15 U02
+# break
+50 | 4 D00                  | 4 D00
+51 | 0 O01                  | 8 O01
+52 | 0 I01                  | 8 I01
+53 | 0 U01                  | 8 U01
+54 | 0 D01                  | 8 D01
+55 | 0 U01                  | 8 U01
+56 | 0 D01, 12 U11          | 4 D01
+57 | 4 D02                  | 0 U02, 8 D01
+# chorus
+58 | 4 U01, 12 D00          | 4 U01
+59 | 11 U11                 | 0 D01, 8 U02
+60 | 0 D02, 12 U11          | 0 D02, 8 U01
+61 | 11 D00                 | 0 DO01, 8 I01
+62 | 4 U01                  | 4 U01, 12 D00
+63 | 0 D01, 8 U02           | 11 U11
+64 | 0 D02, 8 U01           | 0 D02, 12 U11
+65 | 0 D01, 8 U01           | 11 D01
+66 | 8 O01                  | 8 O01
+67 | 8 D00                  | 4 U01, 11 D02
+# last drop
+68 | 0 U01, 8 D00           | 4 U02
+69 | 0 U01, 7 D11           | 4 O01
+70 | 0 U01, 8 D00           | 3 U02, 8 D00
+71 | 0 U01, 8 D01, 15 U02   | 11 U01
+72 | 4 D00                  | 4 D00
+73 | 0 U01, 7 D11           | 4 O01
+74 | 0 U01, 8 D00           | 3 U02, 8 D00
+75 | 0 U01, 8 D01, 15 U02   | 11 U01
+76 | 4 D10                  | 4 D10
