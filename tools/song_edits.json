@@ -137,6 +137,19 @@
       "pickup": 1,
       "swing": 0.587,
       "jump": null
+    },
+    "ambercoast": {
+      "file": "Amber_Coast_Trance_134_bpm.wav",
+      "sha256": "3a1571e21577631dd3c3b185dcdcd11ff1cfbb34d30d3dbcb52a3e15feffc6be",
+      "bpm": 135.5,
+      "pickup": 4,
+      "jump": null
+    },
+    "papercomet": {
+      "file": "Paper_Comet_Future_bass_160_bpm.wav",
+      "sha256": "d91956b44cefe440968238ce793e0d327e3d7bd498ac2da6f486ac9ee79cc99f",
+      "bpm": 164.55,
+      "jump": null
     }
   }
 }
