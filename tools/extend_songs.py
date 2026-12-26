@@ -5,7 +5,8 @@ Usage (from the project root):
     python3 tools/extend_songs.py --src DIR [--only nudisco] [--wav-out DIR]
 
 DIR holds the WAV files exactly as downloaded (they are NOT in the repository). The edits are in
-tools/song_edits.json: "jump from bar b back to bar a" means bars a..b-1 are heard twice.
+tools/song_edits.json: "jump from bar b back to bar a" means bars a..b-1 are heard twice;
+a jump forward (a > b) leaves bars b..a-1 out (psytrance).
 Writes assets/audio/<id>.mp3 and prints a quality report of every join.
 
 How a join is made
@@ -45,7 +46,7 @@ OUT = ROOT / "assets" / "audio"
 XFADE = 0.018                 # s, crossfade length
 PRE = 0.004                   # s, the crossfade ends this long before the attack
 FADE_OUT = 0.9                # s, final fade (tails are cut by the generator before they are silent)
-MP3_KBPS = 192
+MP3_KBPS = 320                # the client, 26 December 2026: the best quality we can give, also with wired headphones
 
 
 def grid_of(y44: np.ndarray, bpm: float) -> np.ndarray:
@@ -168,6 +169,7 @@ def main() -> None:
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--only")
     ap.add_argument("--wav-out", type=Path)
+    ap.add_argument("--out", type=Path, default=OUT, help="folder of the MP3 files (default: assets/audio)")
     o = ap.parse_args()
     cfg = json.loads(EDITS.read_text())["songs"]
     for sid, c in cfg.items():
@@ -192,10 +194,10 @@ def main() -> None:
             wav = (o.wav_out or Path(td)) / f"{sid}.wav"
             wav.parent.mkdir(parents=True, exist_ok=True)
             sf.write(str(wav), z, sr, subtype="PCM_24")
-            OUT.mkdir(parents=True, exist_ok=True)
+            o.out.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-map", "0:a",
                             "-map_metadata", "-1", "-metadata", "comment=made with suno", "-c:a", "libmp3lame", "-b:a", f"{MP3_KBPS}k",
-                            "-id3v2_version", "3", str(OUT / f"{sid}.mp3")], check=True)
+                            "-id3v2_version", "3", str(o.out / f"{sid}.mp3")], check=True)
         print(f"{sid}: {len(y) / sr:.2f} s -> {len(z) / sr:.2f} s", json.dumps(
             {k: (round(v, 4) if isinstance(v, float) else v) for k, v in info.items()}), flush=True)
 

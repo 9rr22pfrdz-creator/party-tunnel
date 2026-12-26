@@ -27,6 +27,14 @@ In `analysis/drumandbass.json` il secondo «drop» è stato spostato dalla battu
 
 In `analysis/hardstyle.json` i «drop» sono messi a mano sui colpi veri: battute 11, 37 e 71 (alla 69 torna solo la cassa).
 
+**Qualità dell'audio (26 dicembre 2026).** Il cliente vuole «la qualità migliore possibile», «ottima anche con delle cuffie col cavo»: tutte le
+canzoni sono MP3 a 320 kbps, 48 kHz, fatte una volta sola dal WAV originale con gli stessi tagli (`MP3_KBPS` in `tools/extend_songs.py`). Scarto
+dai file di prima: zero campioni, quindi le mappe non cambiano. Se un brano pesa troppo per la chat: FLAC, identico al WAV.
+
+**Psytrance (Acid Euphoria)** arrivava di 4:02: tagliata a 2:22 saltando dalla battuta 44 alla 104, dalla prima pausa a quella che prepara il
+finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'era un finale più forte con una chiusura vera.
+**Electro house (Stampede)** accelera da 128 a 135 bpm e dalla battuta 24 va in terzine: `triplets` e `bpmPath`, `MAPPING.md` §3.12.
+
 ## Da generare (9), nell'ordine consigliato
 
 1. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`

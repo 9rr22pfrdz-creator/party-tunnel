@@ -747,6 +747,25 @@
         "hueB": 205
       },
       "difficulties": []
+    },
+    {
+      "id": "psytrance",
+      "title": "Acid Euphoria",
+      "genre": "Psytrance",
+      "artist": "",
+      "audio": "assets/audio/psytrance.mp3",
+      "bpm": 144,
+      "duration": 142.04,
+      "musicEnd": 141.7,
+      "preview": {
+        "start": 100.56,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 68,
+        "hueB": 175
+      },
+      "difficulties": []
     }
   ]
 }
