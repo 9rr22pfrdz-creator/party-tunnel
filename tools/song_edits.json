@@ -1,5 +1,5 @@
 {
-  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool). pickup = 16ths before the first bar line (the song starts with an upbeat): the bars of analysis/ and of the scores count from there. triplets = bars [from, to) whose beat is in three (steps 0 1 3 of each beat are its thirds, see MAPPING.md); such a song also needs bpmPath = its tempo, roughly, [[second, bpm], ...].",
+  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool). pickup = 16ths before the first bar line (the song starts with an upbeat): the bars of analysis/ and of the scores count from there. triplets = bars [from, to) whose beat is in three (steps 0 1 3 of each beat are its thirds, see MAPPING.md); such a song also needs bpmPath = its tempo, roughly, [[second, bpm], ...]. swing = share of an 8th taken by its first 16th (0.5 straight, 0.667 triplets), when the 16ths in between always come late.",
   "songs": {
     "nudisco": {
       "file": "nu-disco__french_house__120_bpm.wav",
@@ -129,6 +129,14 @@
         "to": 104,
         "pulse": 0
       }
+    },
+    "lostcartridge": {
+      "file": "chiptune_glitch_hop__112_bpm.wav",
+      "sha256": "10b168f01811074c747611b11e25a97081270f5ffd39ddae1731614f669725fd",
+      "bpm": 113,
+      "pickup": 1,
+      "swing": 0.587,
+      "jump": null
     }
   }
 }

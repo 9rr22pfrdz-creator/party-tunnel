@@ -390,13 +390,35 @@ def warp_triplets(G: dict, bars: list, pickup: int):
     the first third and the 4th on the second third; the 3rd stays on the half, for the odd straight sound."""
     g = G["g"].copy()
     k0 = int(np.argmin(np.abs(g)))
-    at = np.arange(len(g)) - k0 + pickup
+    at = np.arange(len(g)) - k0 - pickup
     beat = np.where(at % 4 == 0)[0]
     for i in beat[:-1]:
         if i + 4 < len(g) and any(a <= at[i] // 16 < b for a, b in bars):
             g[i + 1] = g[i] + (g[i + 4] - g[i]) / 3
             g[i + 3] = g[i] + (g[i + 4] - g[i]) * 2 / 3
     G["g"] = g
+
+
+def swing_grid(t: np.ndarray, s: np.ndarray, t_lo: float, t_hi: float, P0: float, share: float, pickup: int) -> dict:
+    """Pulse grid of a song that swings ("swing" in song_edits.json): the 1st 16th of every 8th lasts `share` of it (0.5 = straight,
+    0.667 = triplets). Fit, take the lateness off the hits in between, fit again, then put the 16ths in between back where they sound."""
+    G = fit_pulse_grid(t, s, t_lo, t_hi, P0)
+    for _ in range(3):
+        g = G["g"]
+        odd = (np.arange(len(g)) - int(np.argmin(np.abs(g))) - pickup) % 2 == 1
+        i = np.arange(1, len(g) - 1)[odd[1:-1]]
+        w = g.copy()
+        w[i] = g[i - 1] + (g[i + 1] - g[i - 1]) * share
+        n, _r = nearest_idx(w, t)
+        late = (w - g)[n]
+        G = fit_pulse_grid(t - late, s, t_lo, t_hi, P0)
+    g = G["g"]
+    odd = (np.arange(len(g)) - int(np.argmin(np.abs(g))) - pickup) % 2 == 1
+    i = np.arange(1, len(g) - 1)[odd[1:-1]]
+    g = g.copy()
+    g[i] = G["g"][i - 1] + (G["g"][i + 1] - G["g"][i - 1]) * share
+    G["g"] = g
+    return G
 
 
 def nearest_idx(g: np.ndarray, t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -422,6 +444,8 @@ def build_grid_and_calibrate(f: Features, raw: dict, t_lo: float, t_hi: float, P
     if edit and "triplets" in edit:
         G = comb_grid(f, t_lo, t_hi, edit["bpmPath"])
         warp_triplets(G, edit["triplets"], edit.get("pickup", 0))
+    elif edit and "swing" in edit:
+        G = swing_grid(t[strong], s[strong], t_lo, t_hi, P0, edit["swing"], edit.get("pickup", 0))
     else:
         G = fit_pulse_grid(t[strong], s[strong], t_lo, t_hi, P0)
     g = G["g"]
@@ -952,7 +976,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
     prof = rhythm_profile(G, cal, d, sections, bar_starts)
     feel, kick_steps, mid_steps = describe_feel(prof)
     # tempo summary
-    per = np.diff(np.interp(np.arange(len(pulses)), np.nonzero((pk - d) % 4 == 0)[0], beats)) if "triplets" in EDITS.get(track, {}) \
+    per = np.diff(np.interp(np.arange(len(pulses)), np.nonzero((pk - d) % 4 == 0)[0], beats)) if {"triplets", "swing"} & set(EDITS.get(track, {})) \
         else np.diff(pulses)
     per = per[per > 1e-3]
     bpm_curve = 15.0 / per
@@ -999,6 +1023,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
                  "toleranceMs": GRID_TOL * 1000, "fitSigmaMs": round(G["sigma"] * 1000, 2),
                  "barPhase": {"pulseMod16": d, "margin": round(bev["margin"], 2)},
                  **({"triplets": EDITS[track]["triplets"]} if "triplets" in EDITS.get(track, {}) else {}),
+                 **({"swing": EDITS[track]["swing"]} if "swing" in EDITS.get(track, {}) else {}),
                  "pulses": [r4(x) for x in pulses]},
         "beats": [r4(x) for x in beats],
         "downbeats": [r4(x) for x in downbeats],

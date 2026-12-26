@@ -880,6 +880,25 @@
           "level": 13
         }
       ]
+    },
+    {
+      "id": "lostcartridge",
+      "title": "Lost Cartridge",
+      "genre": "Glitch hop",
+      "artist": "",
+      "audio": "assets/audio/lostcartridge.mp3",
+      "bpm": 113,
+      "duration": 98.64,
+      "musicEnd": 98.16,
+      "preview": {
+        "start": 25.6,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 108,
+        "hueB": 345
+      },
+      "difficulties": []
     }
   ]
 }

@@ -1930,7 +1930,7 @@ def main(argv):
         with open(f, encoding='utf-8') as fh:
             m = json.load(fh)
         songs.setdefault(m.get('song', '?'), []).append((m.get('difficulty'), f, m))
-    order = ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass', 'bigbeat', 'hardstyle', 'electrohouse', 'psytrance']
+    order = ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass', 'bigbeat', 'hardstyle', 'electrohouse', 'psytrance', 'lostcartridge']
     rank = lambda s: (order.index(s) if s in order else 99, s)
     rows, bad, sets_bad = [], 0, 0
     for song in sorted(songs, key=rank):

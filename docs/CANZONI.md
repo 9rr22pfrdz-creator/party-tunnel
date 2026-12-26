@@ -37,6 +37,10 @@ dai file di prima: zero campioni, quindi le mappe non cambiano. Se un brano pesa
 finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'era un finale più forte con una chiusura vera.
 **Electro house (Stampede)** accelera da 128 a 135 bpm e dalla battuta 24 va in terzine: `triplets` e `bpmPath`, `MAPPING.md` §3.12.
 
+**Glitch hop (Lost Cartridge)**, id `lostcartridge`: con gli album gli id nuovi prendono il titolo, non il genere. 1:39, lasciata intera. Ha lo swing
+(`swing` in `song_edits.json`, `MAPPING.md` §3.13) e comincia un sedicesimo prima della battuta 0 (`pickup`). In `analysis/lostcartridge.json` parti e «drop»
+(battute 12, 32 e 42) sono scritti a mano: rifacendo l'analisi vanno rimessi.
+
 ## Da generare: un album per genere (idea del cliente, 26 dicembre 2026)
 
 Venti album da sei canzoni, stesso genere ma ognuna diversa: 16 sono nel gioco, 104 da fare. Titoli, tempi e prompt sono in `docs/album.json`;
