@@ -679,6 +679,25 @@
         "hueB": 38
       },
       "difficulties": []
+    },
+    {
+      "id": "hardstyle",
+      "title": "Iron Sunrise",
+      "genre": "Hardstyle",
+      "artist": "",
+      "audio": "assets/audio/hardstyle.mp3",
+      "bpm": 152,
+      "duration": 139.96,
+      "musicEnd": 139.65,
+      "preview": {
+        "start": 109.05,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 290,
+        "hueB": 105
+      },
+      "difficulties": []
     }
   ]
 }

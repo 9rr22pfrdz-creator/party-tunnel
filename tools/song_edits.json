@@ -105,6 +105,12 @@
       "sha256": "2d3cc7dfa5fc587e611b5d5512d9b9c9ccec76c63a3637f7e86194f2e54ee2b1",
       "bpm": 132,
       "jump": null
+    },
+    "hardstyle": {
+      "file": "euphoric_hardstyle__150_bpm.wav",
+      "sha256": "a800c07cb133640e4253c05231a6b24964dadb4912c740bc4bc6ad5c99b28d44",
+      "bpm": 150,
+      "jump": null
     }
   }
 }
