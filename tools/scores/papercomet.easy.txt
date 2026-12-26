@@ -3,12 +3,12 @@
 # Warnings kept: as in the Medio.
 
 # intro
- 1 | 4 D00                   | 8 D02
+ 1 | 2 D00                   | 8 D02
  2 | 0 U01                   | 8 U02
  3 | 4 D10                   | -
 # groove
  4 | 0 U01                   | 8 D02
- 5 | 0 D00                   | 10 U12
+ 5 | 0 D00                   | 12 U02
  6 | 0 U01                   | 8 D01
  7 | -                       | 2 U11
 # drop 1: left = the one of every bar, right = the tune
@@ -42,7 +42,7 @@
 # half time: the bells
 32 | 0 U01, 12 D10           | 6 U12
 33 | 6 U01                   | 0 D02
-34 | 0 D00                   | 8 U02
+34 | 0 D00                   | 6 U12
 35 | 0 U01                   | 6 D01
 36 | 0 D00                   | 6 U12
 37 | 0 U01                   | 6 D01
@@ -50,7 +50,7 @@
 39 | 0 U01                   | 0 D01
 # the voice: thumb after thumb
 40 | 4 D11                   | 0 U02, 8 D01
-41 | 6 U02                   | -
+41 | 8 U02                   | -
 42 | 4 D01                   | 0 U02, 8 D01
 43 | 6 U02                   | -
 44 | 0 DO00                  | 8 UO01

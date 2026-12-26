@@ -7,11 +7,11 @@
 half = 0 D00, 8 U01
 hals = 0 DO00, 8 UI01
 # intro
- 1 | 4 D00                   | 8 D02
+ 1 | 2 D00                   | 8 D02
  2 | 0 U01, 14 D11           | 8 U02
  3 | 8 U01                   | 4 D11
  4 | half                    | 10 U02
- 5 | half                    | 2 D11, 10 U02
+ 5 | half                    | 2 D11, 12 U02
  6 | 0 D00                   | 8 D01
  7 | 2 U11                   | 6 U02
 # drop 1: left = kick, right = the tune where it leaves the beat
@@ -33,11 +33,11 @@ hals = 0 DO00, 8 UI01
 22 | 6 D02                   | 0 D00, 10 U01
 23 | 2 U01                   | 6 D01
 # drop 2: the cascade, thumb after thumb on the beat
-24 | 0 D02, 8 U02            | 4 U11, 12 D00
+24 | 0 D02, 8 U02            | 4 U11, 14 D01
 25 | 0 DI02, 8 UO02          | 4 UO01
-26 | 0 D02, 8 U02            | 4 D01, 12 U00
+26 | 0 D02, 8 U02            | 4 D01, 14 U01
 27 | 0 DI02, 8 UO02          | 4 DI01
-28 | 0 D02, 8 U02            | 4 U11, 12 D00
+28 | 0 D02, 8 U02            | 4 U11, 14 D01
 29 | 0 DI02, 8 UO02          | 4 UO01
 # break
 30 | 0 D00                   | 0 D00
@@ -45,7 +45,7 @@ hals = 0 DO00, 8 UI01
 # half time: the bells
 32 | 0 D00, 6 U11            | 0 D01, 12 U12
 33 | 0 DO00, 6 UI01          | 12 D01
-34 | 0 D00                   | 8 U02
+34 | 0 D00                   | 6 U12
 35 | 0 U01                   | 6 D01
 36 | half                    | 6 U12
 37 | half                    | 6 D01
@@ -53,7 +53,7 @@ hals = 0 DO00, 8 UI01
 39 | 0 U01                   | 0 U01
 # the voice: thumb after thumb
 40 | 4 D11                   | 0 D02, 8 U01
-41 | 2 U02, 10 D01           | 6 D11
+41 | 2 U02, 12 D01           | 8 D11
 42 | 4 U01, 14 D01           | 0 U02, 8 D01
 43 | 6 U02                   | 2 U01, 12 D02
 44 | hals                    | 14 UO02
@@ -70,10 +70,10 @@ hals = 0 DO00, 8 UI01
 54 | 0 U01                   | 0 D00, 6 U02, 14 D02
 55 | -                       | 4 U01
 # music box
-56 | 0 D01                   | 8 D02
-57 | 0 U01                   | 6 U12
-58 | 0 D01                   | 8 D02
-59 | 0 U02                   | 4 U02
+56 | 0 D01, 8 U01            | 4 D02
+57 | 0 D01                   | 6 U12
+58 | 0 U01, 8 D01            | 4 D02
+59 | 0 U01                   | 4 U02
 60 | half                    | 14 D11
 61 | hals                    | 10 U02
 62 | 0 D00                   | 6 D02

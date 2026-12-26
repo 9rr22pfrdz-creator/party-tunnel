@@ -3,24 +3,25 @@
 # four-bar phrases, all of them with the same end: claps in a roll on 10 11, crash on 12, then nothing until the next one.
 #
 # THE HOOK (synth, keys, chopped voice), two bars: 0 4 8 10 11 13 14 | 2 4 6 8 10 12 14. C#6 falls to F# in the first bar (0 high, 10 and 13 low), the
-#   second climbs to B5 on 10. First bar ON the beat, second bar OFF it: that is what one remembers. It is there in 0-15, 36-37, 40-45, 48-53; sung in clear in 40-45.
+#   second climbs to B5 on 10. The LAST bar of every phrase (11 43 51) is another one: 2 4 6 8, then the B5 held from 12, on the snare. First bar ON the beat, second bar OFF it: that is what one remembers. It is there in 0-15, 36-37, 40-45, 48-53; sung in clear in 40-45.
 # DRUMS. Groove (4-5 8-13 16-20 24-29 36-37 44-46 48-53 60-61): kick 0 4 8 12, snare 4 12, open hat 2 6 10 14. 14 = kick 0 6 10 14, 15 = kick 2 4 6 8 9 10 11;
 #   21 = 0 4 6 10 14; 38 = the kick rolls, 0 2 4 6 and from 8 every 16th into 39. The kick is gone in 6-7, 22-23, 30-34, 47, 54-59 and nearly in 40-43
 #   (40 42: 0 10 14, 41: 8 12, 43: 2 4 6 8, always with a big chord).
-# STAB (16-21): 0 2 4 6 7 9 10 14, the bass answers. CASCADE (24-29): 0 2 6 8 11 14 | 2 6 8 12, high, high, low, high.
+# STAB (16-21): 0 2 4 6 7 9 10 14, the bass answers. CASCADE (24-29): 0 2 6 8 11 14 | 2 6 8 12, high, high, low, high; 14 is its loudest chord.
 # BELLS (32-35), half time, snare 4 12: 0 2 6 8 10 14, in 33 and 35 also 3. 35 kick 0 3 6 8 10.
 # MUSIC BOX (56-59): the hook in soft 8ths, no drums. 60-61 the kick comes back, 62-63 last chords.
 #
 #   0-7    intro    a few chords; 4-5 groove: 10 14 | 2 10, the corners of the hook; 6-7 run up, crash
-#   8-15   drop 1   left = kick (first bar all four, second bar 0 8), right = 10 14 | 2 6 10
+#   8-15   drop 1   left = kick (first bar all four, second bar 0 8), right = 10 14 | 2 6 10, at the end of the phrase 2 6 12
 #   16-23  part 2   thumbs swapped, two bars at a time: right = kick 0 8, left = the stab 2 6 10, always off the beat. 22-23 run up
 #   24-29  drop 2   the cascade in 8ths, 0 2 4 6 8, thumb after thumb, high low high; the only place where they do that
 #   30-31  break    32-35  bells: left = kick figure, 0 3 6 in 33 and 35      36-39  groove, the kicks of 38, three chords with both thumbs
-#   40-43  voice    right 0 4 8 | 2 6 10 in clear, almost no kick; 43 the four chords     44-47  groove, run up
-#   48-53  last drop  drop 1 with the thumbs swapped     54-55  stop
+#   40-43  voice    right 0 4 8 | 2 6 10 in clear, turned over in 42; left = the few kicks, 0 10 14 | 8 12; 43 the chords     44-47  groove, run up
+#   48-53  last drop  the thumbs swapped, the tune whole and, in 50, against the kick: one up, one down     54-55  stop
 #   56-59  music box  quarters, thumb after thumb     60-63  groove far away, last chords, silence, both
 # Warnings kept. drop 24: the cascade starts with one thumb, a double there would hide the second note. new-figure 33: the bells have the only quick
 # three. vertical-run, corner, position: straight song, outer lanes read best upright. view 33: one place.
+# riff: the last bar of the phrases differs in the song too.
 
 k    = 0 D00, 4 U01, 8 D00, 12 U01
 ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
@@ -29,27 +30,24 @@ kh   = 0 D00, 8 U01
 khs  = 0 DO00, 8 UI01
 # hook: a = first bar, b = second bar
 ta   = 0 D02, 10 U01, 14 D11
-tb   = 2 U02, 6 D11, 10 U02
-tas  = 0 D02, 10 UO01, 14 DI11
-tbs  = 2 UO02, 6 DI11, 10 UO02
 # intro
- 1 | 4 D00                   | 8 D02
+ 1 | 2 D00                   | 8 D02
  2 | 0 U02, 8 D01            | 4 U02, 14 D01
  3 | 4 U01                   | 8 U02
 # groove
  4 | k                       | 10 D11, 14 U02
- 5 | kh                      | 2 D11, 10 U02
- 6 | 0 D00, 14 U01          | 4 D01, 8 U02
- 7 | 2 D00, 6 U01           | 4 D01, 8 U02
+ 5 | kh                      | 2 D11, 12 U02
+ 6 | 0 D00, 14 U01           | 4 D01, 8 U02
+ 7 | 2 D00, 6 U01            | 4 D01, 8 U02
 # drop 1
- 8 | k                      | ta
- 9 | kh                     | tb
-10 | ks                      | 10 DI11, 14 UO02
-11 | kh                      | 2 DI11, 6 UO01, 10 D11
-12 | k                       | 10 U02, 14 D11
-13 | khs                     | tb
-14 | 0 D00, 4 U01, 10 D01   | 2 D00, 6 U02, 14 D02
-15 | 2 U02                  | 6 U02
+ 8 | k                       | ta
+ 9 | kh                      | 2 U01, 6 D11, 10 U02
+10 | khs                     | 10 DI11, 14 UO02
+11 | kh                      | 2 DI11, 6 UO01, 12 D02
+12 | k                       | 10 U11, 14 D02
+13 | khs                     | 2 U01, 6 D11, 10 U02
+14 | 0 D00, 4 U01, 10 D01    | 2 D00, 6 U02, 14 D02
+15 | 2 U02                   | 6 U02
 # off-beat
 16 | 2 D02, 6 U11, 10 D01    | kh
 17 | 2 U02, 6 D11, 10 U01    | khs
@@ -60,48 +58,48 @@ tbs  = 2 UO02, 6 DI11, 10 UO02
 22 | 6 U02                   | 0 U02, 10 D01
 23 | 2 D01, 8 U02            | 6 U02
 # drop 2: the cascade
-24 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 12 D10
+24 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 14 D11
 25 | 0 UO02, 4 DI01, 8 UO02  | 2 UO02, 6 DI00, 12 UO01
-26 | 0 D02, 4 U01, 8 D02    | 2 D02, 6 U00, 12 D00
+26 | 0 D02, 4 U01, 8 D02     | 2 D02, 6 U00, 14 D00
 27 | 0 U02, 4 D01, 8 U02     | 2 UO01, 6 DI00, 12 UO02
-28 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 12 D10
+28 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 14 D11
 29 | 0 UO02, 4 DI01, 8 UO02  | 2 UO02, 6 DI00, 12 UO01
 # break
-30 | 0 D00, 12 U02          | 0 D00, 8 U01
+30 | 0 D00, 12 U02           | 0 D00, 4 U02
 31 | 4 D02, 12 U01           | 0 D02, 8 U01
 # half time
-32 | 0 D00, 6 U01            | 0 D01, 8 U02, 12 D11
+32 | 0 D00, 6 U11            | 0 D01, 8 U02, 12 D11
 33 | 0 D00, 3 U01, 6 D00, 12 U02 | 8 UO02
-34 | 0 D00, 6 U01            | 8 DI11
-35 | 0 D00, 3 U01, 6 D00, 10 U02 | 8 U02
-36 | k                       | 0 D02, 6 U01
-37 | kh                     | 2 D02, 6 U01
-38 | 0 D00, 4 U01, 8 D11    | 2 D00, 6 U01, 10 D02
-39 | 0 UI01, 4 DO00, 8 UI02 | 0 UI01, 4 DO00, 8 UI02
+34 | 0 D00, 6 U01            | 8 DI11, 12 UO02
+35 | 0 D00, 3 U01, 6 D00, 10 U02 | 8 DI11
+36 | k                       | 0 U02, 6 D11, 10 U02
+37 | kh                      | 2 D02, 6 U01
+38 | 0 D00, 4 U01, 8 D11     | 2 D00, 6 U01, 10 D02
+39 | 0 UI01, 4 DO00, 8 UI02  | 0 UI01, 4 DO00, 8 UI02
 # vocal chops, stop and go
-40 | 0 D00, 10 U01           | 0 D02, 4 U01, 8 D00
-41 | -                       | 2 U02, 6 D11, 10 U02
-42 | 0 D00, 10 U01, 14 D00  | 0 D02, 4 U01, 8 D00
-43 | 4 U01                   | 2 U01, 6 D11, 12 U02
+40 | 0 D00, 10 U01, 14 D00   | 0 D02, 4 U01, 8 D00
+41 | 4 U01, 8 D00, 12 U01    | 2 UO01, 6 I11, 10 DO02
+42 | 0 D00, 10 U01, 14 D00   | 0 UI02, 4 DO01, 8 UI00
+43 | 4 U01                   | 2 DO01, 6 I11, 12 UO02
 44 | ks                      | 10 DI11, 14 UO02
 45 | khs                     | 2 DI01, 10 UO02
 46 | kw                      | 0 D02, 6 U02
-47 | 4 D01, 8 U02           | 2 D00, 6 U01
+47 | 4 D01, 8 U02            | 2 D00, 6 U01
 # last drop: thumbs swapped
 48 | ta                      | kw
-49 | tbs                     | kh
-50 | tas                    | ks
-51 | tbs                    | khs
-52 | tas                     | ks
-53 | tb                     | kh
-54 | 0 D00, 10 U01          | 0 D00, 6 U02, 14 D02
-55 | 4 D01                  | 8 U02
+49 | 2 UO01, 6 I11, 10 DO02  | kh
+50 | 0 UI02, 10 DO01, 14 UI02 | k
+51 | 2 DO01, 6 I11, 12 UO01  | khs
+52 | 0 D02, 10 UO01, 14 D02  | ks
+53 | 2 U01, 6 D11, 10 U02    | kh
+54 | 0 D00, 10 U01           | 0 D00, 6 U02, 14 D02
+55 | 4 D01                   | 8 U02
 # music box
-56 | 0 U01, 8 D01           | 4 D02, 12 U01
+56 | 0 U01, 8 D01            | 4 D02, 12 U01
 57 | 0 U01                   | 6 D01, 10 U02
-58 | 12 D01                  | 0 D02, 8 U01
+58 | 4 D02                   | 0 D01, 8 U01
 59 | 4 U02                   | 0 D01, 8 U02
-60 | k                       | 10 D11, 14 U02
+60 | kh                      | 10 D11, 14 U02
 61 | khs                     | 2 D01, 10 U02
 62 | 0 D00                   | 6 D02
-63 | 0 U01, 12 D00          | 4 U01, 12 D00
+63 | 0 U01, 12 D00           | 4 U01, 12 D00

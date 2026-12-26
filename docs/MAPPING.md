@@ -176,6 +176,7 @@ Every chart is read by somebody who did not write it. These are the faults they 
 11. **A riff moved because the drums got busier.** In the last drop the riff keeps its steps (rule 4 above); the thumb on the drums makes the room.
 12. **The grid starts a beat early.** Many songs begin with one beat of upbeat (ambercoast and papercomet: both). The sign: every phrase, stop and crash falls on step 12 or 4 and never on 0, or the snares sit on 0 and 8. Put it right with `"pickup"` in `tools/song_edits.json` before writing a single note, never by shifting the score.
 13. **The pitch tracker taken for a drum.** The row with the notes says where a pitch is recognised, which can be one or two steps after the stroke. A cut goes where the row of the *strokes* has its peak (ambercoast 25: the C#5 was read on 13 and is struck on 14).
+14. **The last bar of a phrase copied from the second.** A phrase A B A C is not A B A B: bar 4 often holds a note or goes elsewhere (papercomet 11 and 51: the high note on 12 and not on 10). Read every bar 4 on its own, on all levels.
 
 The check of one chart does not see the faults of the set: as soon as two levels of a song exist, run `python3 tools/arrange.py <song> --dry --set`. The drops it uses come from `analysis/<song>.json`: if one is a beat early or late, move it there onto the real hit.
 
