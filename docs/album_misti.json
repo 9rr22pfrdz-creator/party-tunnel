@@ -1,8 +1,6 @@
 [
- {"id": "sunset", "add": [
-   ["trance", "Amber Coast", "Una chitarra spagnola al tramonto sulla spiaggia, calda e leggera. È la prima trance del gioco."]]},
- {"id": "arcade", "add": [
-   ["futurebass", "Paper Comet", "Un carillon tenero e suoni da giocattolo: buffa e zuccherosa. È la prima future bass del gioco."]]},
+ {"id": "sunset", "add": []},
+ {"id": "arcade", "add": []},
  {"id": "night", "add": [
    ["techno", "Last Exit", "Un piano elettrico caldo ed elegante, come un giro in auto a tarda notte. È la prima techno del gioco."]]},
  {"id": "stage", "add": []},

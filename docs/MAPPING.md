@@ -174,6 +174,8 @@ Every chart is read by somebody who did not write it. These are the faults they 
 9. **Swells read as strokes.** In songs where the kick pushes the other instruments down (phonk2, nudisco), bass, synth and keyboard show a stroke one 16th after every kick (steps 1 5 9 13), and held chords seem to start again on 1, 2 and 5. It is the sound coming back, not a note: check on the row of the melody or on the raw track.
 10. **A tune that is in the song and in none of the tracks.** The separation can lose the melody for whole bars (chiptune 0-23 and 67-74, afrohouse 16-19): the tables then show an empty melody row with no warning. When a drop looks like "drums and bass almost alone", listen for the tune in the whole song before believing it.
 11. **A riff moved because the drums got busier.** In the last drop the riff keeps its steps (rule 4 above); the thumb on the drums makes the room.
+12. **The grid starts a beat early.** Many songs begin with one beat of upbeat (ambercoast and papercomet: both). The sign: every phrase, stop and crash falls on step 12 or 4 and never on 0, or the snares sit on 0 and 8. Put it right with `"pickup"` in `tools/song_edits.json` before writing a single note, never by shifting the score.
+13. **The pitch tracker taken for a drum.** The row with the notes says where a pitch is recognised, which can be one or two steps after the stroke. A cut goes where the row of the *strokes* has its peak (ambercoast 25: the C#5 was read on 13 and is struck on 14).
 
 The check of one chart does not see the faults of the set: as soon as two levels of a song exist, run `python3 tools/arrange.py <song> --dry --set`. The drops it uses come from `analysis/<song>.json`: if one is a beat early or late, move it there onto the real hit.
 

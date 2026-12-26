@@ -189,13 +189,6 @@
     "lead": "staccato piano"
    },
    {
-    "title": "Amber Coast",
-    "bpm": 134,
-    "prompt": "balearic trance, 134 bpm, light punchy kick, bouncy offbeat bass, bright nylon guitar riff with short plucked notes, sunset beach mood, congas and tambourine, short intro, short warm breakdown, two uplifting drops, instrumental",
-    "idea": "Una chitarra spagnola al tramonto sulla spiaggia, calda e leggera.",
-    "lead": "nylon guitar"
-   },
-   {
     "title": "Crystal Summit",
     "bpm": 136,
     "prompt": "orchestral trance, 136 bpm, solid kick and driving bass, heroic staccato violin riff with short clear notes, snowy mountain mood, timpani hits and big claps, short intro, short dramatic build-up, two epic drops, instrumental",
@@ -420,13 +413,6 @@
     "prompt": "Japanese future bass, 154 bpm, steady strong beat, short plucked koto riff with separated notes, bright supersaw chord stabs, deep taiko hits, tight snare, elegant garden mood, short intro, short breakdown, three powerful drops, instrumental",
     "idea": "Il koto, strumento giapponese a corde, incontra grandi tamburi: elegante ma potente.",
     "lead": "koto"
-   },
-   {
-    "title": "Paper Comet",
-    "bpm": 160,
-    "prompt": "kawaii future bass, 160 bpm, steady bouncy beat, short cute music box riff with separated notes, sweet supersaw chord stabs, toy percussion, snappy claps, cheerful cartoon mood, short intro, short build-up, two sparkling drops, instrumental",
-    "idea": "Un carillon tenero e suoni da giocattolo: veloce, buffa e zuccherosa.",
-    "lead": "music box"
    },
    {
     "title": "Turbo Rainbow",

@@ -4,11 +4,11 @@ Le genera il cliente con Suno (piano Pro) e le manda **una per volta: brano inte
 24 dicembre 2026 su quello che avevano insegnato le prime sei. **Provati sei (Chiptune, Afro house, Happy hardcore, Cyber metal, Jersey
 club, Drum and bass): funzionano così come sono**, riff chiaro, due o tre drop. Quattro erano già lunghe giuste; Happy hardcore e Jersey club uscite di 1:21, allungate qui.
 
-## Nel gioco (17)
+## Nel gioco (19)
 
 1 Synthwave (Neon Horizon) · 2 Moombahton (Tropic Voltage) · 4 Nu-disco (Mirrorball Fever) · 8 Drift phonk, due versioni (Midnight
 Cowbell, Ghost Drift) · 13 Melodic dubstep (Gravity Bloom) · 17 Chiptune (Pixel Rush) · 5 Afro house (Marimba Moon) · 19 Happy
-hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede) · 14 Psytrance (Acid Euphoria, titolo del cliente) · Glitch hop (Lost Cartridge). I titoli dal chiptune in poi sono
+hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede) · 14 Psytrance (Acid Euphoria, titolo del cliente) · Glitch hop (Lost Cartridge) · Trance (Amber Coast) · Future bass (Paper Comet). I titoli dal chiptune in poi sono
 provvisori.
 
 Da sapere su Chiptune e Afro house, se si rileggono: in Chiptune la melodia **non è nelle tracce separate** nelle battute 0–23 e 67–74, in Afro
@@ -41,18 +41,22 @@ finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'e
 (`swing` in `song_edits.json`, `MAPPING.md` §3.13) e comincia un sedicesimo prima della battuta 0 (`pickup`). In `analysis/lostcartridge.json` parti e «drop»
 (battute 12, 32 e 42) sono scritti a mano: rifacendo l'analisi vanno rimessi.
 
+**Trance (Amber Coast)**, id `ambercoast`, 2:28 a 135,5 bpm, e **Future bass (Paper Comet)**, id `papercomet`, 1:34 a 164,5 bpm: lasciate intere. Tutte e due cominciano
+**un movimento prima della battuta 0** (`pickup: 4` in `song_edits.json`): senza, ogni frase cade a metà battuta. Parti e «drop» delle due analisi sono scritti a mano: rifacendo
+l'analisi vanno rimessi (Amber Coast: battute 8, 16, 32, 48 pausa, 56, 64, 80; Paper Comet: 4, 8, 16, 24, 30 pausa, 36, 40, 44, 48, 54, 60).
+
 ## Da generare: album misti da cinque canzoni (26 dicembre 2026)
 
-Come nel gioco: album misti, cinque canzoni l'uno. 17 sono nel gioco. **Al cliente restano 3 download questo mese** e sono le tre che completano i primi quattro album:
-Amber Coast (trance, Festa al tramonto), Paper Comet (future bass, Sala giochi), Last Exit (techno, Città di notte); Palco principale è completo.
+Come nel gioco: album misti, cinque canzoni l'uno. 19 sono nel gioco. **Il cliente ha finito i crediti di Suno di questo mese**: per completare i primi quattro album manca solo
+Last Exit (techno, Città di notte). Festa al tramonto, Sala giochi e Palco principale sono completi.
 Poi quattro album nuovi, 20 canzoni come i 20 download di un mese, ogni genere una volta sola: Giungla segreta, Castello stregato, Stazione spaziale, Inseguimento
 (nomi provvisori). Il cinque l'abbiamo scelto noi per questi conti: il cliente non ha dato un numero.
 
-- `docs/album_misti.json`: gli album e quali canzoni mancano a ognuno. `docs/album.json`: tutti i prompt (103), per genere: è il magazzino, 80 non sono in nessun album.
+- `docs/album_misti.json`: gli album e quali canzoni mancano a ognuno. `docs/album.json`: tutti i prompt (101), per genere: è il magazzino, 80 non sono in nessun album.
 - Il cliente li legge nell'artefatto «Album Party Tunnel», pagina apposta semplice, fatta da `tools/album_page.py`.
 - **Quando una canzone entra nel gioco**: aggiungerla al suo album in `songs.json`, toglierla da `album.json` e da `album_misti.json`, rifare la pagina e aggiornare
   l'artefatto, sempre.
-- Di trance vera non è mai arrivata nessuna: la vecchia Mandala Drive e Acid Euphoria sono psytrance.
+- Trance vera nel gioco: Amber Coast. La vecchia Mandala Drive e Acid Euphoria sono psytrance.
 - A 5,5 MB l'una 40 canzoni sono circa 220 MB: prima degli store ne va parlato col cliente.
 
 ## Perché sono scritti così

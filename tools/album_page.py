@@ -31,7 +31,7 @@ def todo(a):
     return f'<details id="{a["id"]}"><summary><b>{e(name(a))}</b><em>{e(a["about"])}</em><em>{len(a["add"])} canzoni da fare</em></summary><ul class="l">{"".join(card(i,*x) for i,x in enumerate(a["add"],1))}</ul></details>'
 page=f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Album Party Tunnel</title>
-<meta name="claude:search" content="Elenco semplice degli album misti di un gioco ritmico e delle canzoni che servono per completarli. In alto le canzoni da fare questo mese, poi gli album già nel gioco e i quattro album nuovi. Ogni canzone ha genere, velocità e il prompt per Suno con il tasto Copia; in fondo le impostazioni di Suno.">
+<meta name="claude:search" content="Elenco semplice degli album misti di un gioco ritmico e delle canzoni che servono per completarli. In alto quello che manca ai primi quattro album, poi gli album già nel gioco e i quattro album nuovi. Ogni canzone ha genere, velocità e il prompt per Suno con il tasto Copia; in fondo le impostazioni di Suno.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f2f2f2);--dim:light-dark(#555,#b5b5b5);--box:light-dark(#f0f0f0,#242424);--pre:light-dark(#fff,#111);--btn:light-dark(#c2006f,#ff5cb8);--on:light-dark(#fff,#1a0010);--ok:light-dark(#0a6b3d,#5fe0a0)}}
@@ -53,11 +53,11 @@ button{{width:100%;min-height:46px;border:0;border-radius:8px;background:var(--b
 </style></head><body>
 <h1>Album Party Tunnel</h1>
 <p>{len(PLAN)} album da 5 canzoni, generi mischiati come nel gioco. <b>{ing} canzoni già nel gioco, {len(now)+len(later)} da fare.</b> Aggiornato il 26 dicembre 2026.</p>
-<h2>Questo mese: le {len(now)} che completano i primi quattro album</h2>
+<h2>{"Da fare per prima: con questa i primi quattro album sono completi" if len(now)==1 else f"Da fare per prime: le {len(now)} che completano i primi quattro album"}</h2>
 <ul class="l top">{"".join(card(i,*x,where=f'<p class="s">Per «{e(name(a))}»</p>') for i,(a,x) in enumerate(now,1))}</ul>
 <h2>Album già nel gioco</h2>
 {"".join(have(a) for a in old)}
-<h2>Prossimo mese: {len(new)} album nuovi, {len(later)} canzoni</h2>
+<h2>Dopo: {len(new)} album nuovi, {len(later)} canzoni</h2>
 <p>Ogni genere torna una volta sola, con uno strumento diverso. Conviene finire un album alla volta, nell'ordine in cui sono qui. Nomi degli album e titoli sono provvisori.</p>
 {"".join(todo(a) for a in new)}
 <section class="set"><h2>Impostazioni di Suno, uguali per tutte</h2>
