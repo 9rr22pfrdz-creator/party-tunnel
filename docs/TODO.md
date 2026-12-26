@@ -216,6 +216,16 @@ uguali, cubo in basso a destra. Il taglio va **verso destra**: verso il basso, v
 su iPad. In `docs/prototipi/menu/` ora c'è questa versione (le altre tre sono nella storia di git). Si aspetta l'ok per portarla nel gioco.
 Da verificare sul telefono: se lo stesso gesto scatta anche mentre si gioca, con le note basse da tagliare in giù (l'app chiede già a iOS di rimandare i gesti dei bordi).
 
+**Campagna e pratica (chieste dall'utente il 26/12, nel prototipo; si aspetta il suo parere):**
+- chiesto da lui: campagna nel gioco completo; pratica nei brani con velocità ridotta o aumentata, solo le note di un colore, inizio e fine del tratto, ripetizione. **Mai nominare la
+  mano nei testi**: si dice «solo rosse» / «solo blu».
+- proposto da noi: la schermata iniziale ha due cubi, Campagna e Brani (nessuna schermata in più); «Pratica» è un tasto accanto al cubo nei brani, non una modalità a parte; velocità
+  50–150 %; tratto agganciato alle battute (`downbeats`) con scelte rapide dalle `sections`; «dove sbagli di più» (servono gli errori per battuta salvati a fine brano); «accelera da
+  sola» +5 % a giro pulito; niente sconfitta e niente record; a fine brano «Allena dove hai sbagliato di più»; le stesse regole possono diventare gli obiettivi delle tappe.
+- da decidere: cambiando velocità cambia anche il tono (come nel prototipo) oppure lo si tiene fermo (più lavoro, può suonare un po' artefatto). Nel motore: `audio.play` ha già
+  `offset`; mancano `playbackRate` nell'orologio, la fine del tratto e il conto alla rovescia prima di ogni giro.
+- la campagna nel prototipo è solo uno schizzo del posto che avrà.
+
 ## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
 Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
 **solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
