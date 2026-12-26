@@ -2,7 +2,7 @@
 // iOS Safari and desktop: whole-track dragging, big hit areas, keyboard support).
 import { h, svg, onTap, clamp, alongWidth, lie } from './dom.js';
 import { ICONS } from './icons.js';
-import { diffClass } from './diff.js';
+import { say, sayAria, t } from '../i18n.js';
 
 /**
  * Horizontal slider.
@@ -10,7 +10,7 @@ import { diffClass } from './diff.js';
  * returns { el, set(v), get() }
  */
 export function createSlider(opts) {
-  const { min, max, step = 1, bipolar = false, label = '', onInput } = opts;
+  const { min, max, step = 1, bipolar = false, label = '', onInput } = opts;      // label: a key of js/lang
   let value = clamp(opts.value ?? min, min, max);
 
   const fill = h('div', { class: 'sl-fill' });
@@ -18,7 +18,7 @@ export function createSlider(opts) {
   const track = h('div', { class: 'sl-track' }, [bipolar ? h('div', { class: 'sl-zero' }) : null, fill, thumb]);
   const el = h('div', {
     class: 'slider' + (bipolar ? ' slider--bipolar' : ''),
-    role: 'slider', tabindex: '0', 'aria-label': label,
+    role: 'slider', tabindex: '0', 'aria-label': label && t(label), 'data-aria': label,
     'aria-valuemin': String(min), 'aria-valuemax': String(max),
   }, [track]);
 
@@ -92,14 +92,15 @@ export function createSlider(opts) {
 
 /**
  * Segmented toggle with a sliding indicator.
- * opts: { options: [{ id, label }], value, label (aria), cls, onChange(id) }
+ * opts: { options: [{ id, label }], value, label (aria), cls, onChange(id) }. The labels are keys of js/lang; dots: colours of a small square
  */
 export function createSegmented(opts) {
   const { options, label = '', cls = '', onChange } = opts;
   let value = opts.value;
   const ind = h('span', { class: 'seg-ind', 'aria-hidden': 'true' });
   const btns = options.map((o) => {
-    const b = h('button', { type: 'button', class: 'seg-btn', role: 'radio', 'data-id': o.id }, o.label);
+    const b = h('button', { type: 'button', class: 'seg-btn', role: 'radio', 'data-id': o.id },
+      [...(o.dots || []).map((c) => h('i', { class: 'dot', style: { background: c }, 'aria-hidden': 'true' })), say(h('span'), o.label)]);
     onTap(b, () => {
       if (value === o.id) return;
       value = o.id;
@@ -108,7 +109,7 @@ export function createSegmented(opts) {
     }, { guardMs: 120 });
     return b;
   });
-  const el = h('div', { class: 'seg ' + cls, role: 'radiogroup', 'aria-label': label }, [ind, ...btns]);
+  const el = h('div', { class: 'seg ' + cls, role: 'radiogroup', 'aria-label': label && t(label), 'data-aria': label }, [ind, ...btns]);
   el.style.setProperty('--n', String(options.length));
 
   function paint() {
@@ -125,92 +126,10 @@ export function createSegmented(opts) {
   return { el, set(v) { value = v; paint(); }, get: () => value };
 }
 
-/**
- * Chart level 1–10: a number plus ten rising bars, in the accent of the difficulty in scope
- * (--dc). The bars are one masked strip whose fill is scaled, so changing level is a transform.
- */
-export function createLevel({ number = true } = {}) {
-  const fill = h('i');
-  const num = number ? h('b', { class: 'lv-n' }) : null;
-  const el = h('span', { class: 'lv', 'aria-hidden': 'true', hidden: true }, [h('span', { class: 'lv-bars' }, [fill]), num]);
-  let shown = -1;
-  return {
-    el,
-    set(level) {
-      if (level === shown) return;
-      shown = level;
-      el.hidden = !(level > 0);
-      fill.style.width = `${Math.min(100, level * 10)}%`;
-      if (num) num.textContent = level > 0 ? String(level) : '';
-    },
-  };
-}
-
-/**
- * Difficulty selector: one button per difficulty, each with its own accent and the level of
- * the current song at that difficulty. set([{ id, label, level }], value) — safe to repeat.
- * LEGACY-SHELF: { off: true } = dimmed, cannot be picked.
- */
-export function createDiffPicker({ onChange }) {
-  const el = h('div', { class: 'diffs', role: 'radiogroup', 'aria-label': 'Difficoltà' });
-  let key = '';
-  let items = [];
-  let value = null;
-
-  function paint() {
-    for (const it of items) {
-      const on = it.id === value;
-      it.btn.classList.toggle('is-on', on);
-      it.btn.setAttribute('aria-checked', on ? 'true' : 'false');
-      it.btn.tabIndex = on ? 0 : -1;
-    }
-  }
-  function pick(id) {
-    if (id === value) return;
-    value = id;
-    paint();
-    if (onChange) onChange(id);
-  }
-
-  return {
-    el,
-    set(options, v) {
-      const k = options.map((o) => o.id + o.label).join('|');
-      if (k !== key) {
-        key = k;
-        el.textContent = '';
-        el.dataset.n = String(options.length);
-        items = options.map((o) => {
-          const level = createLevel({ number: false });
-          const btn = h('button', { type: 'button', class: `diff-btn ${diffClass(o.id)}`, role: 'radio', 'data-id': o.id }, [
-            h('span', { class: 'diff-label' }, o.label), level.el,
-          ]);
-          onTap(btn, () => pick(o.id), { guardMs: 120 });
-          el.appendChild(btn);
-          return { id: o.id, btn, level };
-        });
-      }
-      options.forEach((o, i) => {
-        items[i].level.set(o.level);
-        items[i].btn.disabled = !!o.off;           // LEGACY-SHELF
-        items[i].btn.setAttribute('aria-label', o.level ? `${o.label}, livello ${o.level} su 10` : o.label);
-      });
-      value = v;
-      paint();
-    },
-    /** Next / previous difficulty (keyboard). */
-    step(d) {
-      const it = items[items.findIndex((x) => x.id === value) + d];
-      if (it && it.btn.disabled) { this.step(d + Math.sign(d)); return; }   // LEGACY-SHELF
-      if (it) { pick(it.id); it.btn.focus({ preventScroll: true }); }
-    },
-  };
-}
-
 /** On/off switch. opts: { value, label (aria), onChange(bool) } */
 export function createSwitch(opts) {
   let value = !!opts.value;
-  const el = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-label': opts.label || '' },
+  const el = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-label': opts.label && t(opts.label), 'data-aria': opts.label },
     [h('span', { class: 'switch-knob' })]);
   const paint = () => { el.setAttribute('aria-checked', value ? 'true' : 'false'); el.classList.toggle('is-on', value); };
   onTap(el, () => { value = !value; paint(); if (opts.onChange) opts.onChange(value); }, { guardMs: 150 });
@@ -218,13 +137,13 @@ export function createSwitch(opts) {
   return { el, set(v) { value = !!v; paint(); }, get: () => value };
 }
 
-/** Round icon button (≥ 44 px hit area). */
+/** Round icon button (≥ 44 px hit area). label: a key of js/lang. */
 export function iconButton(icon, label, cls = '') {
-  return h('button', { type: 'button', class: 'icon-btn ' + cls, 'aria-label': label }, [svg(ICONS[icon])]);
+  return sayAria(h('button', { type: 'button', class: 'icon-btn ' + cls }, [svg(ICONS[icon])]), label);
 }
 
-/** Text button with optional leading icon. kind: 'primary' | 'ghost' */
+/** Text button with optional leading icon. text: a key of js/lang. kind: 'primary' | 'ghost' | 'hot' */
 export function textButton(text, { icon = null, kind = 'ghost', cls = '' } = {}) {
   return h('button', { type: 'button', class: `btn btn--${kind} ${cls}` },
-    [icon ? svg(ICONS[icon]) : null, h('span', { class: 'btn-label' }, text)]);
+    [icon ? svg(ICONS[icon]) : null, say(h('span', { class: 'btn-label' }), text)]);
 }

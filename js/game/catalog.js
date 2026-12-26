@@ -29,6 +29,20 @@ export function cleanCatalog(json, { keepUnplayable = false } = {}) {
   return out;
 }
 
+/** The albums with the songs that can be played, in order; what no album names goes at the end of the last one. */
+export function cleanAlbums(json, songs) {
+  const free = new Set(songs.map((s) => s.id));
+  const out = [];
+  for (const a of Array.isArray(json?.albums) ? json.albums : []) {
+    if (!a || !a.id || !Array.isArray(a.songs) || out.some((x) => x.id === a.id)) continue;
+    const own = a.songs.filter((id) => free.delete(id));
+    if (own.length) out.push({ ...a, songs: own });
+  }
+  if (free.size && !out.length) out.push({ id: 'stage', art: 'stage', theme: { hueA: 300, hueB: 190 }, songs: [] });
+  if (free.size) out[out.length - 1].songs.push(...free);
+  return out;
+}
+
 /** The wanted difficulty if the song has it, else the closest one (the easier on a tie). */
 export function pickDifficulty(song, wanted) {
   const ids = ((song && song.difficulties) || []).map((d) => d.id);

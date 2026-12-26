@@ -12,6 +12,7 @@ import { fitGrid, mixGrid, unmixGrid, buildLayout, makeProjector, applyCamera, m
 import { createEnvironment } from './environment.js';
 import { createNotes } from './notes.js';
 import { createFx2D } from './fx2d.js';
+import { createMenuCube } from './menucube.js';
 
 const DPR_CAP = { high: 2, low: 1.25 };
 const BLOOM = { strength: 0.47, radius: 0.05, threshold: 1.0, smooth: 0.25, scale: 0.5 };
@@ -41,6 +42,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
   const notes = createNotes(scene);
   const fx = fxCanvas ? createFx2D(fxCanvas) : null;
   notes.setFx(fx);
+  const cube = createMenuCube(scene);
 
   let gl = null, composer = null, bloom = null, bloomOK = false;
   let quality = settings && settings.quality === 'low' ? 'low' : 'high';
@@ -224,6 +226,7 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
     setScene(s) {
       sceneKind = s === 'game' ? 'game' : 'menu';
       env.setScene(sceneKind);
+      if (sceneKind === 'game') cube.hide();
       notes.clear();
       if (fx) fx.clear();
     },
@@ -232,8 +235,17 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
       notes.clear();
       if (fx) fx.clear();
     },
+    /** Practice: the same chart from an earlier point; the sparks of the last cuts stay in the air. */
+    rewind(map) { env.loadMap(map || null); notes.clear(); },
     getProjector() { ensureSized(); return projector; },
     frame,
+    /** The cube to cut in the menus (menucube.js): px on the player's screen. */
+    menu: {
+      shade(a) { cube.shade(a); },
+      draw(o) { ensureSized(); cube.draw(layout, o); },
+      /** x, y: where the swipe is; dx, dy: which way it goes (y down, like the screen). */
+      cut(x, y, dx, dy, color) { cube.split(dx, -dy); if (fx) fx.sparks(x, y, dx, dy, color); },
+    },
     noteCut(note, info) { notes.noteCut(note, info); },
     noteMissed(note) { notes.noteMissed(note); },
     noteBadCut(note, info) { notes.noteBadCut(note, info); },

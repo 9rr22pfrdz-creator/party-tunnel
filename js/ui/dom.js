@@ -74,15 +74,9 @@ export function alongWidth(el, e) {
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const clamp01 = (v) => (v > 0 ? (v < 1 ? v : 1) : 0);
 
-/** 1234567 → "1.234.567" (Italian grouping, never wraps). */
-export function fmtInt(n) {
-  n = Math.max(0, Math.round(Number(n) || 0));
-  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-}
-
 /** Seconds → "m:ss". */
 export function fmtTime(sec) {
-  if (!(sec > 0)) return '';
+  if (!(sec >= 0)) return '';
   const s = Math.round(sec);
   return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 }
@@ -91,12 +85,6 @@ export function fmtTime(sec) {
 export function toPercent(acc) {
   if (acc == null || acc === '' || !Number.isFinite(Number(acc))) return null;
   return clamp(Number(acc), 0, 100);
-}
-
-/** Percentage → "94,2%" (Italian decimal comma). */
-export function fmtPct(pct, decimals = 1) {
-  if (pct == null) return '—';
-  return pct.toFixed(decimals).replace('.', ',') + '%';
 }
 
 /** Signed milliseconds → "+25 ms" / "0 ms" / "−40 ms". */

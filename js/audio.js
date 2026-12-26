@@ -4,11 +4,14 @@
 //   audio.unlock()                      // call INSIDE the first user gesture (tap)
 //   const ab = await audio.fetchSong(url, p => ...);  const buf = await audio.decode(ab);
 //   audio.play(buf, { leadIn: PLAY.LEAD_IN });         // music starts leadIn s later (songTime < 0 before)
+//   audio.play(buf, { leadIn: 1.4, offset: 32.5, rate: 0.7 });   // practice: a stretch, slower (both in song seconds)
 //   audio.songTime()                    // smooth, monotonic song position of what the player HEARS now
 //   audio.perfToSongTime(event.timeStamp)
 //   audio.pause() / audio.resume({ delay }) / audio.stop() / audio.failEffect()
 //   audio.levels() -> { bass, mid, high, rms } 0..1
-//   audio.playPreview(buf, start, dur) / audio.stopPreview()
+//   audio.playPreview(buf, start, dur, { rate }) / audio.setPreviewRate(r) / audio.stopPreview()
+//   audio.sfx('cut' | 'tick')           // the sounds of the menus
+//   audio.setBackground(hidden)         // on visibilitychange, pagehide, pageshow
 //
 // iOS Safari specifics handled here: unlock with a 1-sample silent buffer inside
 // a gesture, navigator.audioSession.type = 'playback' (the silent switch does not
@@ -20,7 +23,21 @@
 // iOS), so it is extrapolated with performance.now() between changes using the
 // best (max) clock offset seen over a short window, re-synced gently, never going
 // backwards. songTime = position of the music being heard = graph position minus
-// (outputLatency || baseLatency) minus the user offset (settings.audioOffsetMs).
+// (outputLatency || baseLatency) minus the user offset (settings.audioOffsetMs). In practice
+// the music runs `rate` song seconds per real second (source.playbackRate, the pitch follows):
+// latency and offset are real seconds, so they shift the song by seconds x rate.
+//
+// Coming back from the background (reported on iOS 27: no sound until the app was killed). WebKit can leave
+// a context 'interrupted' for ever, with a resume() that never settles, or 'running' while its clock stands
+// still, or running and simply silent (bugs 263627, 281566, 240646, 291892); nothing tells the last case
+// from a healthy one. A new context alone may be as dead: audioSession.type = 'playback' also tells WebKit
+// never to let go of the audio session (maybeDeactivateAudioSession() in its MediaSessionManagerInterface.cpp),
+// so after iOS took it away WebKit may go on believing that it has it, and never ask for it again. So:
+//   - hidden: the context is suspended and the type goes back to 'auto': WebKit can give the session back;
+//   - hidden for more than a few seconds: a new context, whatever the old one says of itself;
+//   - whenever sound is expected the clock is watched: one that stands still is replaced, a few times at most.
+// What is playing lives here, not in the context (state, frozen time, preview, decoded songs), so a new
+// context goes on from the same instant.
 
 import { PLAY } from './config.js';
 
@@ -33,12 +50,51 @@ const CLOCK_SLEW = 0.08;         // otherwise converge by this fraction per poll
 const CLOCK_MAX_AHEAD = 0.12;    // never extrapolate more than this past the last raw currentTime
 const MAX_LATENCY = 0.5;
 
+const FADE_IN_S = 0.25;          // a song that starts in the middle comes up in this time
+const FADE_OUT_S = 0.06;         // a song that is replaced goes away in this time
+const AWAY_S = 3;                // hidden longer than this: the context is not trusted any more
+const STUCK_S = 0.4;             // a running context whose clock stood still this long is dead
+const STALL_S = 0.7;             // the same during a song, where a slow phone must not be taken for it
+const WAKE_MS = [500, 350];      // time for the context to run, and for the new one that takes its place
+const CLOSE_MS = 150;            // time for the old context to go before the new one is made
+const WATCH_MS = 700;            // sound was asked for: look again after this long
+const MAX_REBUILDS = 2;          // in a row without a tap and without a sign of life: then only a tap tries again
+const TAP_REBUILD_S = 1;         // and taps no more often than this
+const DECODE_MAX_MS = 15000;     // an old context waits this long for the songs it is still decoding
+
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-function setSessionPlayback() {
+const PV_IN = 0.9, PV_OUT = 1.4, PV_GAP = 0.35;      // preview: fades and the pause between two turns, seconds
+const SFX = {                    // bands of noise: [from Hz, to Hz, seconds, volume]
+  cut: [[5200, 1800, 0.12, 0.5], [300, 1500, 0.8, 0.35]],
+  tick: [[4200, 2200, 0.06, 0.16]],
+};
+
+/** Fade out from `level`, where the gain is now. (Said by us: cancelAndHoldAtTime() writes no event on a flat stretch, and
+ *  the ramp would then start from a point in the past, with a click.) */
+function fadeOut(param, level, now, dur) {
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(level, now);
+  param.linearRampToValueAtTime(0, now + dur);
+}
+
+/** Value of the ramps [[time, value], ...] at time t. */
+function levelAt(env, t) {
+  for (let i = 1; i < env.length; i++) {
+    const [a, x] = env[i - 1], [b, y] = env[i];
+    if (t < b) return t <= a || b <= a ? x : x + ((y - x) * (t - a)) / (b - a);
+  }
+  return env[env.length - 1][1];
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const quiet = (p) => { if (p && p.catch) p.catch(() => {}); return p; };
+
+/** 'playback': the silent switch does not mute the game. 'auto': WebKit may give the audio session back to iOS. */
+function setSession(type) {
   try {
     const s = typeof navigator !== 'undefined' && navigator.audioSession;
-    if (s && s.type !== 'playback') s.type = 'playback';
+    if (s && s.type !== type) s.type = type;
   } catch (e) { /* not supported */ }
 }
 
@@ -50,6 +106,8 @@ export class AudioEngine {
     this.unlocked = false;
     /** Called when the system suspends/interrupts the context while a song is playing. */
     this.onInterrupt = null;
+    /** Contexts made so far (debug overlay): more than 1 means that one had to be replaced. */
+    this.contexts = 0;
 
     this._volume = clamp(Number.isFinite(opts.volume) ? opts.volume : 1, 0, 1);
     this._offset = (Number.isFinite(opts.offsetMs) ? opts.offsetMs : 0) / 1000;
@@ -59,6 +117,9 @@ export class AudioEngine {
     this._buffer = null;
     this._src = null;
     this._failSrc = null;         // song still fading out after failEffect()
+    this._gain = null;            // the fades of _src, and their ramps
+    this._env = null;
+    this._rate = 1;               // song seconds per real second
     this._T0 = 0;                 // context time at which music position 0 is played into the graph
     this._frozen = 0;             // songTime while not playing
     this._floor = -Infinity;      // monotonic guard
@@ -81,9 +142,26 @@ export class AudioEngine {
     // preview
     this._pv = null;
 
-    this._bgSuspended = false;
+    // is the context alive?
+    this._bgSuspended = false;    // the page is hidden
+    this._awayAt = 0;             // Date.now() when it was last seen in front (performance.now() may stand still while the phone sleeps)
+    this._seenAt = 0;             // Date.now() of the last frame
+    this._awayTimer = 0;
+    this._beatRaw = -1;           // last currentTime seen, and when it last changed (performance seconds)
+    this._beatAt = 0;
+    this._alive = false;          // this context has been seen running
+    this._asked = false;          // resume() was asked of this context inside a tap
+    this._builtAt = -Infinity;
+    this._rebuilds = 0;           // since the last sign of life
+    this._waking = null;          // the attempt under way: promise of "is it running"
+    this._watchTimer = 0;
+    this._wait = 0;               // real seconds that the song must still wait, while there is no context
+    this._told = false;           // onInterrupt was called for this interruption
+    this._decodes = new Map();    // context -> songs it is decoding
+    this._noise = null;
+
     this._gestureHooked = false;
-    setSessionPlayback();
+    setSession('playback');
     this._hookGestures();
   }
 
@@ -92,10 +170,14 @@ export class AudioEngine {
   ensureContext() {
     if (this.ctx) return this.ctx;
     if (!AC) throw new Error('Web Audio non supportato');
-    setSessionPlayback();
+    if (!this._bgSuspended) setSession('playback');
     let ctx;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { ctx = new AC(); }
     this.ctx = ctx;
+    this.contexts++;
+    this._alive = this._asked = false;
+    this._builtAt = this._beatAt = performance.now() / 1000;
+    this._beatRaw = ctx.currentTime;
 
     // music / preview → mix → analyser (pass-through, before the volume so levels do not
     // depend on it) → master volume → speakers
@@ -125,54 +207,61 @@ export class AudioEngine {
       mid: [bin(300), bin(2200)],
       high: [bin(3500), bin(12000)],
     };
+    this._resetClock();
+    this._lat = null;
 
+    let was = ctx.state;
     ctx.onstatechange = () => {
+      if (ctx !== this.ctx) return;
       this._resetClock();
-      const st = ctx.state;
-      if (st !== 'running' && this.state === 'playing' && !this._bgSuspended) {
-        if (typeof this.onInterrupt === 'function') {
-          try { this.onInterrupt(st); } catch (e) { console.error(e); }
-        }
-      }
+      this._beatRaw = ctx.currentTime;
+      this._beatAt = performance.now() / 1000;
+      const st = ctx.state, before = was;
+      was = st;
+      if (st === 'running') { this._told = false; return; }
+      if (this._bgSuspended) return;
+      if (this.state === 'playing') this._interrupted(st);
+      // the call is over, but nobody starts the context again for us
+      if (st === 'suspended' && before === 'interrupted') this._wake(false);
     };
+    if (this._bgSuspended) this._suspend();          // made for a decode while nobody is looking: no sound yet
+    this._revive();
     return ctx;
+  }
+
+  _interrupted(why) {
+    if (this._told) return;
+    this._told = true;
+    if (typeof this.onInterrupt !== 'function') return;
+    try { this.onInterrupt(why); } catch (e) { console.error(e); }
   }
 
   /** 'running' | 'suspended' | 'interrupted' | 'closed' | 'none' */
   get contextState() { return this.ctx ? this.ctx.state : 'none'; }
   isRunning() { return !!this.ctx && this.ctx.state === 'running'; }
+  /** The context should sound and cannot: only a tap can try again. */
+  get dead() { return this._rebuilds >= MAX_REBUILDS && !this._healthy(); }
 
   /**
    * Unlock audio. MUST be called synchronously inside a user gesture handler (iOS).
-   * @returns {Promise<boolean>} resolves true when the context is running.
+   * @returns {Promise<boolean>} resolves within about a second, true when the context is running.
    */
   unlock() {
     if (!AC) return Promise.resolve(false);
-    setSessionPlayback();
-    this._bgSuspended = false;          // a user gesture means the page is visible again
-    const ctx = this.ensureContext();
-    try {
-      // A 1-sample silent buffer played inside the gesture unlocks output on iOS.
-      const b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
-      const s = ctx.createBufferSource();
-      s.buffer = b;
-      s.connect(ctx.destination);
-      s.start(0);
-    } catch (e) { /* ignore */ }
-    let p;
-    try { p = ctx.state !== 'running' && ctx.resume ? ctx.resume() : null; } catch (e) { p = null; }
-    this.unlocked = true;
     this._hookGestures();
-    return Promise.resolve(p).catch(() => {}).then(() => ctx.state === 'running');
+    if (this.unlocked && !this._bgSuspended && this._healthy()) return Promise.resolve(true);
+    this._front();                      // a user gesture means the page is visible again
+    const p = this._wake(true);
+    this.unlocked = true;
+    return p;
   }
 
-  /** Safety net: any later tap resumes a context the system suspended/interrupted. */
+  /** Safety net: any later tap resumes a context the system suspended/interrupted, and replaces a dead one. */
   _hookGestures() {
     if (this._gestureHooked || typeof document === 'undefined') return;
     this._gestureHooked = true;
     const kick = () => {
-      const ctx = this.ctx;
-      if (ctx && (ctx.state === 'running' || ctx.state === 'closed')) return;
+      if (this.ctx && this._healthy()) return;
       try { this.unlock(); } catch (e) { /* ignore */ }
     };
     for (const ev of ['touchend', 'pointerup', 'mousedown', 'keydown']) {
@@ -180,29 +269,200 @@ export class AudioEngine {
     }
   }
 
-  /** Try to get the context running (no-op when already running). */
+  /** Try to get the context running (no-op when already running). Settles within about a second. */
   resumeContext() {
-    const ctx = this.ctx;
-    if (!ctx || ctx.state === 'running' || ctx.state === 'closed') return Promise.resolve(this.isRunning());
-    setSessionPlayback();
-    let p;
-    try { p = ctx.resume(); } catch (e) { p = null; }
-    return Promise.resolve(p).catch(() => {}).then(() => this.isRunning());
+    if (!this.ctx && !this.contexts) return Promise.resolve(false);
+    return this._wake(false);
   }
 
   /**
-   * Page hidden / shown. Hidden: suspend the whole context (no music in the
-   * background, saves battery). Shown: try to resume (may need the next tap on iOS).
+   * Page hidden / shown. Hidden: suspend the whole context (no music in the background, saves battery) and let iOS
+   * have its audio session back. Shown again: resume, or start anew after a while (may need the next tap in a browser).
    */
   setBackground(hidden) {
-    const ctx = this.ctx;
-    this._bgSuspended = !!hidden;
-    if (!ctx) return;
-    if (hidden) {
-      if (ctx.state === 'running') { try { const p = ctx.suspend(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } }
-    } else {
-      this.resumeContext();
+    if (!hidden) { this._front(); if (this.contexts) this._wake(false); return; }
+    if (this._bgSuspended) return;
+    this._bgSuspended = true;
+    this._awayAt = this._seenAt || Date.now();       // the last frame: iOS may freeze the page before it hears that it is hidden
+    clearTimeout(this._watchTimer);
+    if (this.ctx) this._suspend();
+    setSession('auto');
+    // Still awake after a while: let go of everything properly, before iOS takes it.
+    clearTimeout(this._awayTimer);
+    this._awayTimer = setTimeout(() => { if (this._bgSuspended && !this._decodes.size) this._drop(); }, AWAY_S * 1000);
+  }
+
+  /** In front again. After a long absence the old context goes, whatever it says of itself. */
+  _front() {
+    if (!this._bgSuspended) return;
+    this._bgSuspended = false;
+    clearTimeout(this._awayTimer);
+    this._rebuilds = 0;
+    const away = (Date.now() - this._awayAt) / 1000;
+    this._seenAt = Date.now();
+    if (this.ctx && !(away >= 0 && away < AWAY_S)) this._drop();
+    else setSession('playback');
+  }
+
+  _suspend() { try { quiet(this.ctx.suspend()); } catch (e) { /* ignore */ } }
+
+  // ---- is it alive? -----------------------------------------------------------
+  /** Note whether the context's clock moves. @returns {number} for how many seconds it has stood still */
+  _still() {
+    const raw = this.ctx.currentTime, p = performance.now() / 1000;
+    if (raw !== this._beatRaw) {
+      this._beatRaw = raw;
+      this._beatAt = p;
+      if (this.ctx.state === 'running') { this._alive = true; this._rebuilds = 0; }
     }
+    return p - this._beatAt;
+  }
+  /** Running, and not known to stand still. */
+  _healthy() { return this.isRunning() && this._still() < STUCK_S; }
+
+  /** Every frame: a clock that stops in the middle of a song is an interruption that nobody announced. */
+  _frame() {
+    if (this._bgSuspended) return;
+    this._seenAt = Date.now();
+    if (!this.isRunning() || this._still() < STALL_S || this.dead) return;
+    if (this.state === 'playing' && this._alive) this._interrupted('stalled');
+    if (this.state === 'playing' || this._pv) this._wake(false);
+  }
+
+  /** Sound is wanted: is it coming? */
+  _expect() {
+    if (this._bgSuspended || !this.ctx) return;
+    this._still();
+    clearTimeout(this._watchTimer);
+    this._watchTimer = setTimeout(() => {
+      if (this._bgSuspended || !this.ctx || this._healthy()) return;
+      if (this.state === 'playing' || this._pv) this._wake(false);
+    }, WATCH_MS);
+  }
+
+  /**
+   * Get the context running, replacing it if it does not. All the callers share one attempt; what must happen inside a
+   * tap happens at once, before this returns.
+   * @param {boolean} tap  inside a user gesture
+   * @returns {Promise<boolean>} is it really running? Within about a second, whatever the browser does.
+   */
+  _wake(tap) {
+    if (this._bgSuspended) return Promise.resolve(false);
+    if (!tap && !this._waking && this.ctx && this._healthy()) { this._expect(); return Promise.resolve(true); }
+    if (!AC) return Promise.resolve(false);
+    if (this.ctx) setSession('playback');            // without a context: after the old one is gone, in _attempt()
+    try {
+      if (tap) {
+        if (this.ctx && this._replaceable() && performance.now() / 1000 - this._builtAt >= TAP_REBUILD_S) this._drop();
+        this._resume(true);
+      } else if (this.ctx && this.ctx.state !== 'closed') this._resume(false);
+    } catch (e) { return Promise.resolve(false); }
+    if (!this._waking) {
+      this._waking = this._attempt().catch(() => false).then((ok) => { this._waking = null; return ok; });
+    }
+    return this._waking;
+  }
+
+  /** The context had its chance. (One that has never run may only be waiting for its first tap, in a browser.) */
+  _replaceable() {
+    const st = this.ctx.state;
+    if (st === 'running') return this._still() >= STUCK_S;
+    return st !== 'suspended' || this._asked;
+  }
+
+  _resume(tap) {
+    const ctx = this.ensureContext();
+    if (tap) {
+      try {
+        // A 1-sample silent buffer played inside the gesture unlocks output on iOS.
+        const b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(ctx.destination);
+        s.start(0);
+      } catch (e) { /* ignore */ }
+      this._asked = true;
+    }
+    if (ctx.state !== 'running') { try { quiet(ctx.resume()); } catch (e) { /* ignore */ } }
+  }
+
+  async _attempt() {
+    for (let i = 0; ; i++) {
+      if (!this.ctx) {
+        // The old one first gets a moment to go: with no context left WebKit gives the audio session back, and the new one
+        // really asks for it again. (A tap in the meantime makes the new one at once.)
+        if (this._closing) await Promise.race([this._closing, sleep(CLOSE_MS)]);
+        if (this._bgSuspended) return false;
+        setSession('playback');
+        this._resume(false);
+      }
+      if (await this._runs(WAKE_MS[i])) { this._expect(); return true; }
+      if (this._bgSuspended) return false;
+      if (!this.ctx) { if (i) return false; continue; }
+      if (i || this._rebuilds >= MAX_REBUILDS || !(this._alive || this._replaceable())) return false;
+      this._drop();
+      this._rebuilds++;
+    }
+  }
+
+  /** Wait until the context runs and its clock moves. */
+  async _runs(ms) {
+    let ctx = this.ctx, raw = ctx.currentTime;
+    let t0 = performance.now();
+    const steps = Math.ceil(ms / 25);
+    for (let k = 0; k < steps; k++) {
+      if (this.ctx !== ctx) {                        // replaced meanwhile, by a tap
+        if (!this.ctx) return false;
+        ctx = this.ctx; raw = ctx.currentTime;
+        k = 0; t0 = performance.now();
+      }
+      if (ctx.state === 'running' && ctx.currentTime !== raw) { this._still(); return true; }
+      if (ctx.state === 'closed' || this._bgSuspended) return false;
+      await sleep(25);
+      if (performance.now() - t0 > ms) break;
+    }
+    if (this.ctx !== ctx || ctx.state !== 'running') return false;
+    if (ctx.currentTime !== raw) { this._still(); return true; }
+    return performance.now() - t0 < ms / 2;          // no time went by here either: nothing to say against it
+  }
+
+  /** Let go of the context. What was playing is kept in this object and goes on in the next one: _revive(). */
+  _drop() {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    if (this.state === 'playing') {
+      const at = this.songTime();
+      this._wait = Math.max(0, (at - this._rawSongTime()) / this._rate);    // a countdown was still running
+      this._frozen = at;
+    }
+    if (this._pv) { clearTimeout(this._pv.timer); this._pv.cycles = []; }
+    this._src = this._gain = this._failSrc = null;
+    this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = null;
+    this.ctx = null;
+    ctx.onstatechange = null;                        // our own doing: not an interruption
+    setSession('auto');                              // or WebKit keeps the session: see the top of the file
+    this._closing = this._close(ctx);
+  }
+
+  async _close(ctx) {
+    if (ctx.state === 'closed') return;
+    if (this._decodes.has(ctx)) {                    // the songs it is decoding would be lost
+      try { quiet(ctx.suspend()); } catch (e) { /* ignore */ }
+      for (let ms = 0; ms < DECODE_MAX_MS && this._decodes.has(ctx); ms += 100) await sleep(100);
+    }
+    try { await quiet(ctx.close()); } catch (e) { /* ignore */ }
+  }
+
+  /** In a new context: whatever was playing goes on from the same instant. */
+  _revive() {
+    const now = this.ctx.currentTime;
+    if (this.state === 'playing' && this._buffer) {
+      const at = this._frozen;
+      this._startSource(this._buffer, at + (this._latency() + this._offset) * this._rate, now + this._wait);
+      this._floor = at;
+    }
+    this._wait = 0;
+    if (this._pv) this._previewCycle(this._pv, now + 0.06);
   }
 
   // ---- loading ----------------------------------------------------------------
@@ -265,10 +525,18 @@ export class AudioEngine {
    */
   decode(arrayBuffer) {
     const ctx = this.ensureContext();
+    this._decodes.set(ctx, (this._decodes.get(ctx) || 0) + 1);       // it is not closed before the end
     return new Promise((resolve, reject) => {
       let settled = false;
-      const ok = (b) => { if (!settled) { settled = true; resolve(b); } };
-      const ko = (e) => { if (!settled) { settled = true; reject(e || new Error('decodeAudioData failed')); } };
+      const end = (fn, v) => {
+        if (settled) return;
+        settled = true;
+        const left = this._decodes.get(ctx) - 1;
+        if (left > 0) this._decodes.set(ctx, left); else this._decodes.delete(ctx);
+        fn(v);
+      };
+      const ok = (b) => end(resolve, b);
+      const ko = (e) => end(reject, e || new Error('decodeAudioData failed'));
       try {
         const p = ctx.decodeAudioData(arrayBuffer, ok, ko);   // callback form works everywhere (old Safari)
         if (p && typeof p.then === 'function') p.then(ok, ko);
@@ -334,13 +602,18 @@ export class AudioEngine {
     };
   }
 
+  _rawSongTime() { return (this._ctxNow() - this._T0 - this._latency() - this._offset) * this._rate; }
+
+  /** Speed of the song: song seconds per real second. */
+  get rate() { return this._rate; }
+
   /**
    * Current song time in seconds (negative during the lead-in). Smooth and
    * monotonic while playing; frozen while paused / failing / stopped.
    */
   songTime() {
     if (this.state !== 'playing' || !this.ctx) return this._frozen;
-    const t = this._ctxNow() - this._T0 - this._latency() - this._offset;
+    const t = this._rawSongTime();
     const out = t < this._floor ? this._floor : t;
     this._floor = out;
     return out;
@@ -353,7 +626,7 @@ export class AudioEngine {
     const st = this.songTime();
     let d = (now - perfMs) / 1000;
     if (!(d > -0.05 && d < 1)) d = 0;          // implausible timestamp: treat as "now"
-    return st - d;
+    return st - d * this._rate;
   }
 
   /** User audio offset in ms (+ = notes later). Applies live. */
@@ -361,7 +634,7 @@ export class AudioEngine {
     const v = (Number.isFinite(ms) ? ms : 0) / 1000;
     if (v === this._offset) return;
     if (this.state === 'playing') this._floor = -Infinity;
-    else this._frozen -= v - this._offset;
+    else this._frozen -= (v - this._offset) * this._rate;
     this._offset = v;
   }
 
@@ -377,23 +650,45 @@ export class AudioEngine {
   }
 
   // ---- song playback ----------------------------------------------------------
-  _startSource(buffer, songPos, whenCtx) {
-    // songPos: music position (s) that must be heard at the graph time whenCtx.
+  /** Song position songPos (s) goes into the graph at the context time whenCtx. fade: it comes up in that many seconds. */
+  _startSource(buffer, songPos, whenCtx, fade = 0) {
     const ctx = this.ctx;
     this._killSource();
-    this._T0 = whenCtx - songPos;
+    this._T0 = whenCtx - songPos / this._rate;
     if (songPos >= buffer.duration) return;          // past the end: the clock alone keeps running
-    const src = ctx.createBufferSource();
+    const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = buffer;
-    src.connect(this._musicBus);
+    if (this._rate !== 1) src.playbackRate.value = this._rate;
+    src.connect(g);
+    g.connect(this._musicBus);
+    this._env = [[whenCtx, 1]];
+    if (fade > 0 && songPos > 0) {
+      this._env = [[whenCtx, 0], [whenCtx + fade, 1]];
+      g.gain.setValueAtTime(0, whenCtx);
+      g.gain.linearRampToValueAtTime(1, whenCtx + fade);
+    }
     if (songPos >= 0) src.start(whenCtx, songPos);
     else src.start(this._T0, 0);
     this._src = src;
+    this._gain = g;
+  }
+
+  /** The song that sounds makes room for the next one: gone in a moment, without the click of a cut wave. */
+  _fadeSource() {
+    const s = this._src, g = this._gain;
+    this._src = this._gain = null;
+    if (!s) return;
+    const now = this.ctx.currentTime;
+    try {
+      fadeOut(g.gain, levelAt(this._env, now), now, FADE_OUT_S);
+      s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
+      s.stop(now + FADE_OUT_S + 0.02);
+    } catch (e) { try { s.disconnect(); } catch (e2) { /* ignore */ } }
   }
 
   _killSource(when) {
     const s = this._src;
-    this._src = null;
+    this._src = this._gain = null;
     if (!s) return;
     try { s.stop(when || 0); } catch (e) { /* not started / already stopped */ }
     try { if (!when) s.disconnect(); } catch (e) { /* ignore */ }
@@ -409,25 +704,31 @@ export class AudioEngine {
   }
 
   /**
-   * Start a song. songTime() = -leadIn (minus latency/offset) right now; the music
-   * itself starts leadIn seconds later.
+   * Start a song. songTime() = offset - leadIn (minus latency/offset) right now and advances `rate` song seconds per real
+   * second. Music before `offset` is heard as a run-in, if there is any. A song that is sounding fades out under it.
+   * @param {{ leadIn?: number, offset?: number, rate?: number }} [o]  leadIn and offset in song seconds
    */
-  play(buffer, { leadIn = PLAY.LEAD_IN, offset = 0 } = {}) {
-    const ctx = this.ensureContext();
+  play(buffer, { leadIn = PLAY.LEAD_IN, offset = 0, rate = 1 } = {}) {
+    if (this.state === 'playing') this.state = 'stopped';      // a context made here must not take the old song up again
     this.stopPreview(0.2);
+    const ctx = this.ensureContext();
     this._killFailing();
     this._resumeToken++;
     this._buffer = buffer;
-    const g = this._musicBus.gain;
-    try { g.cancelScheduledValues(ctx.currentTime); } catch (e) { /* ignore */ }
-    g.value = 1;
-    g.setValueAtTime(1, ctx.currentTime);
+    this._rate = rate > 0 ? rate : 1;
+    this._told = false;
     const now = ctx.currentTime;
-    this._startSource(buffer, offset - leadIn, now);  // position (offset - leadIn) at "now"
+    const g = this._musicBus.gain;
+    try { g.cancelScheduledValues(now); } catch (e) { /* ignore */ }
+    g.value = 1;
+    g.setValueAtTime(1, now);
+    this._fadeSource();
+    this._startSource(buffer, offset - leadIn, now, FADE_IN_S);  // position (offset - leadIn) at "now"
     this._floor = -Infinity;
     this.state = 'playing';
     this._frozen = offset - leadIn;
-    if (ctx.state !== 'running') this.resumeContext();
+    if (!this._healthy()) this._wake(false);
+    this._expect();
   }
 
   /** Pause: freezes songTime and stops the music. @returns {number} the frozen song time */
@@ -451,16 +752,18 @@ export class AudioEngine {
     const token = ++this._resumeToken;
     return this.resumeContext().then((running) => {
       if (token !== this._resumeToken || this.state !== 'paused') return false;
-      if (!running) return false;
+      if (!running || !this.ctx) return false;
       const ctx = this.ctx;
       this._lat = null;
       const lat = this._latency();
       const when = ctx.currentTime + Math.max(0, delay);
-      const pos = this._frozen + lat + this._offset;  // music position heard at songTime = frozen
+      const pos = this._frozen + (lat + this._offset) * this._rate;  // music position heard at songTime = frozen
       this._resetClock();
       this._startSource(this._buffer, pos, when);
       this._floor = this._frozen;
       this.state = 'playing';
+      this._told = false;
+      this._expect();
       return true;
     });
   }
@@ -487,8 +790,8 @@ export class AudioEngine {
     try {
       if (s) {
         s.playbackRate.cancelScheduledValues(now);
-        s.playbackRate.setValueAtTime(1, now);
-        s.playbackRate.linearRampToValueAtTime(0.32, now + duration);
+        s.playbackRate.setValueAtTime(this._rate, now);
+        s.playbackRate.linearRampToValueAtTime(0.32 * this._rate, now + duration);
       }
       const g = this._musicBus.gain;
       g.cancelScheduledValues(now);
@@ -502,6 +805,7 @@ export class AudioEngine {
   // ---- levels -------------------------------------------------------------------
   /** Live loudness per band, 0..1 (cheap: one analyser read per ~frame). Reused object. */
   levels() {
+    this._frame();
     const lv = this._lv;
     const now = typeof performance !== 'undefined' ? performance.now() : 0;
     const dtMs = now - this._lvStamp;
@@ -542,58 +846,151 @@ export class AudioEngine {
   }
 
   // ---- preview ------------------------------------------------------------------
-  /** Loop a fragment of a song with fade in/out (song select screen). */
-  playPreview(buffer, start = 0, dur = 12) {
+  /**
+   * Loop a fragment of a song with fade in/out (song select screen).
+   * @param {{ rate?: number }} [o]  its speed; start and dur are song seconds
+   */
+  playPreview(buffer, start = 0, dur = 12, { rate = 1 } = {}) {
     this.stopPreview(0.25);
-    if (!buffer || !this.ctx) return;
-    const ctx = this.ctx;
+    if (!buffer || !this.contexts) return;
     const st = clamp(Number.isFinite(start) ? start : 0, 0, Math.max(0, buffer.duration - 2));
     const len = clamp(Number.isFinite(dur) ? dur : 12, 2, buffer.duration - st);
-    const FADE_IN = 0.9, FADE_OUT = 1.4, GAP = 0.35;
-    const pv = { nodes: [], timer: 0 };
+    const pv = { buffer, st, len, rate: rate > 0 ? rate : 1, cycles: [], timer: 0 };
     this._pv = pv;
-    const cycle = (when) => {
-      if (this._pv !== pv) return;
-      const g = ctx.createGain();
-      g.connect(this._previewBus);
-      const s = ctx.createBufferSource();
-      s.buffer = buffer;
-      s.connect(g);
-      g.gain.setValueAtTime(0, when);
-      g.gain.linearRampToValueAtTime(1, when + FADE_IN);
-      g.gain.setValueAtTime(1, when + len - FADE_OUT);
-      g.gain.linearRampToValueAtTime(0, when + len);
-      s.start(when, st, len);
-      const node = { s, g };
-      pv.nodes.push(node);
-      s.onended = () => {
-        const i = pv.nodes.indexOf(node);
-        if (i >= 0) pv.nodes.splice(i, 1);
-        try { g.disconnect(); } catch (e) { /* ignore */ }
-      };
-      const next = when + len + GAP;
-      // schedule the next cycle shortly before it is due (timers are imprecise; ctx time is not)
-      pv.timer = setTimeout(() => cycle(Math.max(next, ctx.currentTime + 0.05)),
-        Math.max(50, (next - ctx.currentTime - 0.5) * 1000));
+    if (!this.ctx) { if (!this._bgSuspended) this._wake(false); return; }      // between two contexts: the next one starts it
+    this._previewCycle(pv, this.ctx.currentTime + 0.06);
+    this._expect();
+  }
+
+  /** Speed of the preview that is sounding: at once, and the loop stays in order. */
+  setPreviewRate(r) {
+    const pv = this._pv;
+    if (!pv || !(r > 0) || r === pv.rate) return;
+    pv.rate = r;
+    if (!this.ctx) return;
+    clearTimeout(pv.timer);
+    const now = this.ctx.currentTime;
+    let next = null;
+    for (const c of [...pv.cycles]) {
+      if (c.end <= now) continue;                                  // over: only its onended is missing
+      if (c.t0 > now) {                                            // waiting in the pause between two turns: made again
+        this._endCycle(pv, c);
+        next = next === null ? c.t0 : Math.min(next, c.t0);
+        continue;
+      }
+      const done = c.pos + (now - c.at) * c.rate, level = levelAt(c.env, now);
+      c.pos = done; c.at = now; c.rate = r;
+      c.end = now + Math.max(0.05, (pv.len - done) / r);
+      try {
+        c.s.playbackRate.cancelScheduledValues(now);
+        c.s.playbackRate.setValueAtTime(r, now);
+        this._fades(c, now, level);
+      } catch (e) { /* ignore */ }
+      if (next === null) next = c.end + PV_GAP;
+    }
+    if (next === null) next = now + 0.06;
+    this._previewNext(pv, next);
+  }
+
+  /** One turn of the preview, from the context time `when`. */
+  _previewCycle(pv, when) {
+    const ctx = this.ctx;
+    if (this._pv !== pv || !ctx) return;
+    const g = ctx.createGain(), s = ctx.createBufferSource();
+    g.connect(this._previewBus);
+    s.buffer = pv.buffer;
+    if (pv.rate !== 1) s.playbackRate.value = pv.rate;
+    s.connect(g);
+    const c = { s, g, t0: when, at: when, pos: 0, rate: pv.rate, end: when + pv.len / pv.rate, up: 0, env: null };
+    c.up = when + Math.min(PV_IN, (c.end - when) * 0.3);
+    this._fades(c, when, 0);
+    s.start(when, pv.st, pv.len);
+    pv.cycles.push(c);
+    s.onended = () => {
+      const i = pv.cycles.indexOf(c);
+      if (i >= 0) pv.cycles.splice(i, 1);
+      try { g.disconnect(); } catch (e) { /* ignore */ }
     };
-    cycle(ctx.currentTime + 0.06);
+    this._previewNext(pv, c.end + PV_GAP);
+  }
+
+  /** The gain of a turn from `now` on: up to full by c.up, down to nothing at c.end. */
+  _fades(c, now, level) {
+    const down = Math.max(now, c.end - Math.min(PV_OUT, (c.end - c.t0) * 0.4));
+    const up = Math.min(c.up, down);
+    c.env = [[now, level]];
+    if (up > now) c.env.push([up, 1]);
+    if (down > Math.max(up, now)) c.env.push([down, up > now ? 1 : level]);
+    c.env.push([c.end, 0]);
+    const p = c.g.gain;
+    p.cancelScheduledValues(now);
+    c.env.forEach(([t, v], i) => (i ? p.linearRampToValueAtTime(v, t) : p.setValueAtTime(v, t)));
+  }
+
+  /** Schedule the next turn shortly before it is due (timers are imprecise; ctx time is not). */
+  _previewNext(pv, when) {
+    clearTimeout(pv.timer);
+    const ctx = this.ctx;
+    pv.timer = setTimeout(() => {
+      if (this._pv !== pv || this.ctx !== ctx) return;
+      if (when - ctx.currentTime > 1) this._previewNext(pv, when);         // the context slept meanwhile
+      else this._previewCycle(pv, Math.max(when, ctx.currentTime + 0.05));
+    }, Math.max(50, (when - ctx.currentTime - 0.5) * 1000));
+  }
+
+  _endCycle(pv, c) {
+    pv.cycles.splice(pv.cycles.indexOf(c), 1);
+    c.s.onended = null;
+    try { c.s.stop(0); } catch (e) { /* ignore */ }
+    try { c.g.disconnect(); } catch (e) { /* ignore */ }
   }
 
   stopPreview(fade = 0.3) {
     const pv = this._pv;
     this._pv = null;
-    if (!pv || !this.ctx) return;
+    if (!pv) return;
     clearTimeout(pv.timer);
+    if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    for (const { s, g } of pv.nodes) {
+    for (const { s, g, env } of pv.cycles) {
       try {
-        if (typeof g.gain.cancelAndHoldAtTime === 'function') g.gain.cancelAndHoldAtTime(now);
-        else { const v = g.gain.value; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(v, now); }
-        g.gain.linearRampToValueAtTime(0, now + Math.max(0.01, fade));
+        fadeOut(g.gain, levelAt(env, now), now, Math.max(0.01, fade));
         s.stop(now + Math.max(0.01, fade) + 0.02);
       } catch (e) { /* ignore */ }
     }
   }
 
   get previewing() { return !!this._pv; }
+
+  // ---- menu sounds ----------------------------------------------------------------
+  /** 'cut': the swipe on the menu cube. 'tick': a small choice. Straight to the volume: the picture does not dance to them. */
+  sfx(kind) {
+    const ctx = this.ctx, list = SFX[kind];
+    if (!list || !ctx || ctx.state !== 'running') return;
+    try {
+      if (!this._noise) {
+        this._noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        const d = this._noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      const t = ctx.currentTime;
+      for (const [f0, f1, len, vol] of list) {
+        const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        s.buffer = this._noise;
+        f.type = 'bandpass';
+        f.Q.value = 1.4;
+        f.frequency.setValueAtTime(f0, t);
+        f.frequency.exponentialRampToValueAtTime(f1, t + len);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + len * 0.25);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        s.connect(f);
+        f.connect(g);
+        g.connect(this._master);
+        s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
+        s.start(t);
+        s.stop(t + len);
+      }
+    } catch (e) { /* a sound of the menus is never worth an error */ }
+  }
 }

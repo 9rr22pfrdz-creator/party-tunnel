@@ -30,7 +30,7 @@ const isPicture = (el) => el instanceof SVGElement || el instanceof HTMLImageEle
 
 export function createGlide(root) {
   let nodes = null;           // pieces on the move, holders before what they hold
-  let scrolls = [];           // [scroller, scrollTop]
+  let scrolls = [];           // [scroller, scrollTop, scrollLeft]
   let loose = [];             // lists that do not cut what they hold for now
 
   // ---- looking: where is everything (px from the middle of the screen, as laid out: root is not turned here)
@@ -68,7 +68,7 @@ export function createGlide(root) {
         }
         if (kind === 'text' || kind === 'one' || kind === 'fade') continue;
         let inner = me === holder ? clip : null;       // cut once, at the outermost piece in the scroller
-        if (el.hasAttribute('data-scroll') && el.scrollHeight > el.clientHeight + 1) { inner = box; scrollers.push(el); }
+        if (el.hasAttribute('data-scroll') && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) { inner = box; scrollers.push(el); }
         into(el, me, inner);
       }
     })(root, null, null);
@@ -165,7 +165,7 @@ export function createGlide(root) {
     root.classList.remove('is-turning');
     for (const el of loose) el.classList.remove('is-loose');
     loose = [];
-    for (const [el, top] of scrolls) if (el.scrollTop !== top) el.scrollTop = top;
+    for (const [el, top, left] of scrolls) { if (el.scrollTop !== top) el.scrollTop = top; if (el.scrollLeft !== left) el.scrollLeft = left; }
     nodes = null; scrolls = [];
   }
 
@@ -194,7 +194,7 @@ export function createGlide(root) {
       change();
       const { list, scrollers } = look();
       for (const n of list) n.cut = hiddenPart(n);
-      scrolls = scrollers.map((el) => [el, el.scrollTop]);
+      scrolls = scrollers.map((el) => [el, el.scrollTop, el.scrollLeft]);
       loose = [...root.querySelectorAll('[data-scroll]')].filter((el) => getComputedStyle(el).visibility === 'visible');
       for (const el of loose) el.classList.add('is-loose');
       root.classList.add('is-turning');               // scrollers stop cutting: each piece is cut by itself, on its way

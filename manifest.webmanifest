@@ -1,8 +1,8 @@
 {
   "name": "Party Tunnel",
   "short_name": "Party Tunnel",
-  "description": "Taglia le note a ritmo di musica.",
-  "lang": "it",
+  "description": "Slice the notes to the beat of the music.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

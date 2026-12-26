@@ -175,6 +175,9 @@ export function createInput(stage, { toSongTime, view = null, keepSeconds = 0.25
       tracker.keepOnly(mine);
     },
 
+    /** Speed of the song (practice): song seconds per real second. Set it before the round starts. */
+    setRate(r) { tracker.rate = r > 0 ? r : 1; },
+
     /** Re-read the stage rectangle (call after layout changes). */
     refresh: refreshRect,
 

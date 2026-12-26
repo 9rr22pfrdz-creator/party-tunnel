@@ -1,37 +1,44 @@
-// Party Tunnel UI — generated psychedelic song covers (pure CSS layers, animated with
-// transforms only). The look is derived from the song theme hues so each song is distinct.
-import { h } from './dom.js';
+// Party Tunnel UI — covers drawn in code (inline SVG): one subject for each song, in its own two colours, and one for each album.
+// songs.json says which (`art`) and the colours (`theme`). A name that is not here gets the sun.
 
-function hashString(s) {
-  let x = 2166136261;
-  for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); }
-  return x >>> 0;
+const poly = (n, r, cx = 50, cy = 50, r2 = r, off = -90) => Array.from({ length: n * 2 }, (_, i) => { const q = i % 2 ? r2 : r, t = (off + i * 180 / n) * Math.PI / 180; return `${(cx + q * Math.cos(t)).toFixed(1)},${(cy + q * Math.sin(t)).toFixed(1)}`; }).join(' ');
+const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const ln = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ci = (x, y, r, c, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const re = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+// a: bright, b: second colour, d: dark ground, m: ground a little lighter, w: near white
+const ART = {
+  sun: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + ci(50, 46, 31, a) + each(5, (i) => re(15, 50 + i * 6, 70, 1.6 + i * 0.7, m)) + re(0, 72, 100, 28, d) + each(9, (i) => ln(`M${50 + (i - 4) * 5} 72L${50 + (i - 4) * 26} 100`, b, 0.9)) + each(4, (i) => ln(`M0 ${74 + i * i * 2.4}H100`, b, 0.9)) + ln('M0 72H100', w, 1.2),
+  palm: ({ a, b, d, m, w }) => re(0, 0, 100, 100, a) + ci(64, 48, 24, w, 0.9) + `<path d="M0 74q12-6 25 0t25 0 25 0 25 0V100H0z" fill="${b}"/><path d="M0 84q12-6 25 0t25 0 25 0 25 0V100H0z" fill="${d}"/>` + ln('M34 82Q36 56 44 34', d, 5) + each(6, (i) => { const t = [-200, -160, -115, -60, -20, 20][i] * Math.PI / 180, x = 44 + 27 * Math.cos(t), y = 34 + 20 * Math.sin(t) + 8; return `<path d="M44 34Q${(44 + x) / 2 + 2} ${y - 17} ${x} ${y}Q${(44 + x) / 2} ${y - 7} 44 34z" fill="${d}"/>`; }),
+  ball: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + each(10, (i) => `<path d="M50 48L${50 + 90 * Math.cos(i * 0.628)} ${48 + 90 * Math.sin(i * 0.628)}L${50 + 90 * Math.cos(i * 0.628 + 0.25)} ${48 + 90 * Math.sin(i * 0.628 + 0.25)}z" fill="${i % 2 ? m : b}" opacity=".75"/>`) + ln('M50 0V20', w, 1.5) + ci(50, 48, 29, a) + `<g fill="none" stroke="${d}" stroke-width="1.6">` + each(3, (i) => `<ellipse cx="50" cy="48" rx="${[6, 16, 24][i]}" ry="29"/>`) + each(5, (i) => { const y = 28 + i * 10, h = Math.sqrt(Math.max(0, 29 * 29 - (y - 48) ** 2)); return `<path d="M${50 - h} ${y}H${50 + h}"/>`; }) + '</g>' + ci(39, 37, 5, w) + ci(56, 53, 3, w),
+  wheel: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + ci(18, 78, 22, w, 0.25) + ci(40, 88, 20, w, 0.35) + ci(8, 58, 16, w, 0.2) + ci(56, 48, 36, d) + `<circle cx="56" cy="48" r="31" fill="none" stroke="${b}" stroke-width="5" stroke-dasharray="5 4.7"/>` + ci(56, 48, 22, a) + each(5, (i) => ln(`M56 48L${56 + 20 * Math.cos(i * 1.257 - 1.57)} ${48 + 20 * Math.sin(i * 1.257 - 1.57)}`, d, 5)) + ci(56, 48, 6, w) + ci(20, 92, 13, w, 0.5),
+  fault: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + `<path d="M0 0H62L44 22 58 40 38 60 52 78 40 100H0z" fill="${a}"/><path d="M100 0H76L58 22 72 40 52 60 66 78 54 100H100z" fill="${b}"/>` + ln('M69 0L51 22 65 40 45 60 59 78 47 100', w, 3) + each(4, (i) => ln(`M0 ${18 + i * 22}L${[34, 40, 26, 34][i]} ${22 + i * 22}`, d, 1.6)),
+  castle: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + each(14, (i) => re((i * 37) % 96, (i * 23) % 50, 2.5, 2.5, w)) + `<g fill="${a}">` + re(16, 44, 16, 44, a) + re(68, 44, 16, 44, a) + re(32, 58, 36, 30, a) + re(42, 30, 16, 30, a) + each(3, (i) => re([16, 23, 28][i] - (i === 1 ? 1 : 0), 38, 4, 6, a) + re([68, 74, 80][i], 38, 4, 6, a)) + '</g>' + re(44, 72, 12, 16, d) + re(47, 40, 6, 8, b) + re(21, 54, 6, 8, b) + re(73, 54, 6, 8, b) + re(49, 14, 2, 16, w) + re(51, 14, 12, 8, b) + re(0, 88, 100, 12, b),
+  vase: ({ a, b, d, m, w }) => re(0, 0, 100, 100, a) + each(5, (i) => ci(50, 100, 78 - i * 13, [m, b, d, a, w][i])) + `<path d="M40 30h20l-3 10q17 8 15 27-2 17-14 21H42Q30 84 28 67q-2-19 15-27z" fill="${d}"/>` + ln('M31 58l6 7 7-7 6 7 7-7 6 7 6-7', w, 2.6) + ln('M33 74H67', b, 3),
+  rainbow: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + each(6, (i) => `<circle cx="50" cy="82" r="${66 - i * 8}" fill="none" stroke="${[a, w, b, a, w, b][i]}" stroke-width="7"/>`) + re(0, 82, 100, 18, m) + ci(16, 82, 13, w) + ci(30, 86, 11, w) + ci(4, 86, 10, w) + ci(84, 82, 13, w) + ci(70, 86, 11, w) + ci(97, 86, 10, w) + `<polygon points="${poly(5, 9, 50, 74, 4)}" fill="${w}"/>`,
+  gear: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + `<polygon points="${poly(12, 42, 50, 50, 33)}" fill="${a}" stroke="${a}" stroke-width="5" stroke-linejoin="round"/>` + ci(50, 50, 27, d) + `<polygon points="${poly(5, 22, 50, 51, 9)}" fill="${w}"/>` + each(8, (i) => ci(50 + 32 * Math.cos(i * 0.785), 50 + 32 * Math.sin(i * 0.785), 2.2, d)) + ln('M0 12H22M78 88H100', b, 5),
+  bounce: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + each(6, (i) => re(i * 17, [48, 34, 56, 40, 52, 30][i], 15, 70, d)) + each(12, (i) => re(3 + (i % 6) * 17, 62 + Math.floor(i / 6) * 12, 4, 5, b)) + ln('M-4 70Q14 10 32 74', w, 2.2) + ln('M32 74Q46 24 60 74', w, 2.2) + ln('M60 74Q68 46 78 36', w, 2.2) + ci(78, 30, 15, a) + ln('M66 24Q78 34 91 25M70 41Q78 30 86 41', d, 2) + re(0, 82, 100, 18, a),
+  waves: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + ci(68, 26, 13, w) + each(5, (i) => `<path d="M-10 ${46 + i * 11}q15 ${-15 + i} 30 0t30 0 30 0 30 0 30 0V110H-10z" fill="${[m, a, b, a, d][i]}" transform="translate(${-i * 7} 0)"/>`) + ln('M61 45H76M64 50H73', w, 1.8),
+  speaker: ({ a, b, d, m, w }) => re(0, 0, 100, 100, a) + re(8, 8, 84, 84, d, 10) + ci(50, 56, 30, b) + ci(50, 56, 25, d) + ci(50, 56, 19, a) + ci(50, 56, 9, w) + ci(24, 21, 6, b) + ci(76, 21, 6, b) + ci(50, 19, 4, w) + each(4, (i) => ci([15, 85, 15, 85][i], [86, 86, 42, 42][i], 2, w)),
+  drum: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + `<polygon points="${poly(16, 80, 50, 50, 30)}" fill="${d}" opacity=".6"/>` + ln('M14 18L66 52M86 18L34 52', w, 5) + ci(66, 52, 5, w) + ci(34, 52, 5, w) + `<path d="M18 56v24q0 12 32 12t32-12V56z" fill="${a}"/><ellipse cx="50" cy="56" rx="32" ry="11" fill="${b}"/><ellipse cx="50" cy="56" rx="25" ry="7.5" fill="${w}"/>` + ln('M18 62l12 24 13-19 8 25 9-25 12 19 10-24', d, 2.4),
+  paw: ({ a, b, d, m, w }) => re(0, 0, 100, 100, b) + each(6, (i) => `<path d="M${-10 + i * 20} 0q12 25 0 50t0 50h9q-12-25 0-50t0-50z" fill="${d}" opacity=".5"/>`) + `<ellipse cx="50" cy="66" rx="25" ry="20" fill="${a}"/>` + each(4, (i) => `<ellipse cx="${[21, 39, 61, 79][i]}" cy="${[44, 27, 27, 44][i]}" rx="9" ry="13" fill="${a}" transform="rotate(${[-22, -7, 7, 22][i]} ${[21, 39, 61, 79][i]} ${[44, 27, 27, 44][i]})"/>`) + `<path d="M54 50L39 69h10l-4 15 16-20H51z" fill="${w}"/>`,
+  planet: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + each(40, (i) => ci(50 + (6 + i * 1.5) * Math.cos(i * 0.62), 50 + (6 + i * 1.5) * Math.sin(i * 0.62), 0.6 + i * 0.05, i % 3 ? m : w)) + ci(50, 50, 24, a) + `<path d="M27 44q22 10 46-3M28 58q20 9 43 0" fill="none" stroke="${b}" stroke-width="5"/>` + `<path d="M25 58C2 70 0 80 20 76S98 40 92 28 78 34 74 40" fill="none" stroke="${w}" stroke-width="3.4" stroke-linecap="round"/>`,
+  wires: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + ln('M-5 24C40 24 20 60 52 50S70 14 105 20', a, 6) + ln('M-5 80C30 90 40 40 60 66S84 90 105 74', b, 6) + ln('M20 105C20 70 78 88 62 40', w, 4) + re(52, 24, 20, 18, w, 4) + re(56, 14, 3.4, 11, a) + re(65, 14, 3.4, 11, a) + `<polygon points="${poly(6, 10, 20, 50, 4)}" fill="${w}"/>`,
+  plane: ({ a, b, d, m, w }) => re(0, 0, 100, 100, a) + ci(76, 24, 13, w) + each(3, (i) => `<g fill="${[m, b, w][i]}" opacity="${[1, 1, 0.95][i]}">` + each(6, (k) => ci(-4 + k * 21 + i * 7, 72 + i * 11 + (k % 2) * 5, 14, 'inherit').replace(' fill="inherit"', '')) + re(0, 78 + i * 10, 100, 30, 'x').replace(' fill="x"', '') + '</g>') + `<path d="M14 52L78 22 56 66 44 54z" fill="${w}"/><path d="M78 22L44 54 45 68 52 61z" fill="${d}"/>`,
+  flower: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + each(3, (r) => each(12, (i) => `<ellipse cx="50" cy="${[14, 24, 34][r]}" rx="${[9, 7, 4.5][r]}" ry="${[19, 14, 9][r]}" fill="${[a, b, w][r]}" transform="rotate(${i * 30 + r * 15} 50 50)" opacity=".9"/>`)) + ci(50, 50, 8, d),
+  barn: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + `<path d="M50 34L-10 100H18zM50 34L32 100H68zM50 34L110 100H82z" fill="${a}" opacity=".55"/><path d="M6 100V40L50 14 94 40V100H82V48L50 28 18 48V100z" fill="${b}"/>` + each(4, (i) => re(26 + i * 13, 58, 9, 42, i % 2 ? m : w, 1)) + ci(50, 40, 5, w),
+  hat: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + ci(50, 56, 32, m) + each(2, (s) => `<g transform="${s ? 'translate(100 0) scale(-1 1)' : ''}"><path d="M0 0H42Q38 40 14 62L16 100H0z" fill="${a}"/>` + ln('M10 0Q12 40 5 60M22 0Q22 36 10 58M33 0Q30 34 13 58', d, 1.8) + ln('M4 63L16 61', w, 4) + '</g>') + re(38, 44, 24, 26, w, 1) + re(38, 62, 24, 6, b) + `<ellipse cx="50" cy="71" rx="22" ry="5" fill="${w}"/>`,
+  // the albums: whole scenes
+  sunset: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + re(0, 0, 100, 30, b) + re(0, 18, 100, 26, 'hsl(345 85% 55%)') + ci(50, 56, 27, a) + ci(50, 56, 18, w, 0.85) + re(0, 62, 100, 38, d) + each(6, (i) => re(50 - 26 + i * 4.2, 65 + i * 5.4, 52 - i * 8.4, 2.4, a, 1.2)) + ln('M12 100Q17 66 25 42', d, 5) + each(6, (i) => { const t = [-205, -165, -118, -62, -20, 22][i] * Math.PI / 180, x = 25 + 25 * Math.cos(t), y = 42 + 18 * Math.sin(t) + 7; return `<path d="M25 42Q${(25 + x) / 2 + 2} ${y - 16} ${x} ${y}Q${(25 + x) / 2} ${y - 6} 25 42z" fill="${d}"/>`; }) + ln('M66 74V58M61 58H86L82 72H65z', d, 2.6) + `<path d="M62 59H85L81.5 71H65.5z" fill="${b}"/>` + ln('M84 59L91 46', w, 2),
+  arcade: ({ a, b, d, m, w }) => re(0, 0, 100, 100, m) + each(6, (i) => ln(`M${i * 20} 0L${50 + (i - 2.5) * 60} 100`, d, 1.4)) + `<path d="M22 8H78V34L84 62V100H16V62L22 34z" fill="${d}"/>` + re(26, 12, 48, 9, b, 2) + re(28, 25, 44, 31, 'hsl(230 80% 8%)', 3) + `<g fill="${a}">` + ['0110000110', '1111001111', '1111111111', '1111111111', '0111111110', '0011111100', '0001111000'].map((r, y) => [...r].map((c, x) => (c === '1' ? re(35 + x * 3, 30 + y * 3, 3.1, 3.1, a) : '')).join('')).join('') + '</g>' + `<path d="M20 62H80L86 76H14z" fill="${a}"/>` + ln('M34 70V61', d, 3) + ci(34, 59, 5, 'hsl(345 95% 58%)') + ci(55, 69, 3.6, w) + ci(65, 67, 3.6, b) + ci(74, 70, 3.6, w) + re(42, 84, 16, 10, m, 2) + re(48.5, 86, 3, 6, a, 1),
+  night: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + each(16, (i) => ci((i * 41 + 7) % 100, (i * 17 + 4) % 40, 0.8, w)) + ci(72, 25, 13, w) + ci(66, 21, 11, d) + each(7, (i) => re(i * 15 - 3, [40, 28, 46, 34, 50, 38, 30][i], 14, 60, m)) + each(6, (i) => re(i * 18 - 4, [58, 50, 62, 54, 66, 52][i], 16, 50, 'hsl(250 60% 7%)')) + each(24, (i) => re(1 + (i % 8) * 12.4, 63 + Math.floor(i / 8) * 7, 3, 3.6, i % 3 ? a : b)) + `<path d="M0 100L42 84H58L100 100z" fill="${m}"/>` + ln('M50 86V89M50 92V97', w, 2) + each(2, (i) => ln(i ? 'M100 95Q74 86 60 84' : 'M0 95Q26 86 40 84', i ? b : 'hsl(350 95% 60%)', 2.6)),
+  stage: ({ a, b, d, m, w }) => re(0, 0, 100, 100, d) + `<path d="M20 10L-8 74H34zM80 10L108 74H66zM42 8L20 74H58zM58 8L42 74H80z" fill="${b}" opacity=".5"/><path d="M50 8L30 72H70z" fill="${w}" opacity=".5"/>` + ln('M4 9H96', w, 2.4) + each(5, (i) => re(17 + i * 15, 7, 6, 7, w, 1.5)) + re(8, 40, 13, 32, m, 2) + re(79, 40, 13, 32, m, 2) + each(2, (i) => ci(14.5 + i * 71, 48, 4, a) + ci(14.5 + i * 71, 62, 5, a)) + re(30, 57, 40, 15, a, 2) + ci(40, 57, 5, d) + ci(60, 57, 5, d) + ci(50, 43, 6, a) + `<path d="M41 60Q41 49 50 49T59 60z" fill="${a}"/>` + ln('M57 53L67 38', a, 4) + re(0, 72, 100, 5, b) + each(9, (i) => ci(i * 13 - 2, 92 + (i % 2) * 4, 8, m)) + each(4, (i) => ln(`M${12 + i * 25} 92L${9 + i * 26} ${78 + (i % 2) * 3}`, m, 5)),
+};
+
+/** art: a name from above; ha, hb: hues; n: another framing of the same subject, when two songs share it. */
+export function cover(art, ha = 300, hb = 185, n = 0) {
+  const c = { a: `hsl(${ha} 95% 58%)`, b: `hsl(${hb} 90% 55%)`, d: `hsl(${(ha + 25) % 360} 75% 11%)`, m: `hsl(${hb} 70% 27%)`, w: `hsl(${ha} 100% 94%)` };
+  const t = ['', 'translate(100 0) scale(-1.35 1.35) translate(-14 -14)'][n] || '';
+  return `<svg class="cov" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="${t}">${(ART[art] || ART.sun)(c)}</g></svg>`;
 }
-
-/**
- * @param {object} song  catalog entry ({ id, title, theme: { hueA, hueB } })
- * @param {number} index position in the catalog (used to pick a pattern family)
- */
-export function createCover(song, index = 0) {
-  const ha = Number(song?.theme?.hueA ?? 300);
-  const hb = Number(song?.theme?.hueB ?? 185);
-  const seed = hashString(String(song?.id ?? index));
-  const variant = index % 3;               // 0 = bloom (petals), 1 = vortex (spiral), 2 = prism (stripes)
-  const spin = 14 + (seed % 9);             // seconds per revolution
-  const dir = seed & 1 ? 'normal' : 'reverse';
-  const hc = (ha + hb) / 2 + (Math.abs(ha - hb) > 180 ? 180 : 0); // third hue between the two
-
-  const el = h('div', {
-    class: `cover cover--v${variant}`,
-    'aria-hidden': 'true',
-    'data-glide': 'skip',
-    style: `--ha:${ha};--hb:${hb};--hc:${Math.round(hc) % 360};--spin:${spin}s;--spin-dir:${dir}`,
-  }, [
-    h('div', { class: 'cv-spin' }),
-    h('div', { class: 'cv-spin2' }),
-    h('div', { class: 'cv-rings' }),
-    h('div', { class: 'cv-core' }),
-    h('div', { class: 'cv-shade' }),
-  ]);
-  return el;
-}
+export const ARTS = Object.keys(ART);

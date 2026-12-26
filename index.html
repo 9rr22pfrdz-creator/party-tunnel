@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
   <title>Party Tunnel</title>
-  <meta name="description" content="Party Tunnel — taglia le note a ritmo di musica.">
+  <meta name="description" content="Party Tunnel: slice the notes to the beat of the music.">
   <meta name="theme-color" content="#05010d">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
@@ -40,14 +40,15 @@
     <div class="boot" id="boot">
       <div class="boot-logo" aria-label="Party Tunnel"><span>PARTY</span><span>TUNNEL</span></div>
       <div class="boot-bar"><i></i></div>
-      <noscript><p class="boot-msg">Per giocare attiva JavaScript.</p></noscript>
+      <noscript><p class="boot-msg">JavaScript is needed to play.</p></noscript>
       <p class="boot-msg" id="boot-msg" hidden></p>
     </div>
   </div>
+  <script src="./js/boot.js"></script>
   <script>
     // Old-browser / failed-boot fallback. The game needs ES modules + import maps (iOS 16.4+).
     (function () {
-      var msg = document.getElementById('boot-msg');
+      var msg = document.getElementById('boot-msg'), say = (window.PT_BOOT || {}).now || ['Browser not supported', 'Loading error', 'Slow loading…', 'Close the app and open it again'];
       // The app holds the page still on the glass (js/native.js): this screen too must stand the way the player holds the phone.
       function stand() {
         var v = window.PT_VIEW, ui = document.getElementById('ui');
@@ -67,13 +68,13 @@
       }
       var ok = 'noModule' in HTMLScriptElement.prototype &&
         (!HTMLScriptElement.supports || HTMLScriptElement.supports('importmap'));
-      if (!ok) { fail('Browser non supportato. Aggiorna iOS o usa un browser recente.'); return; }
+      if (!ok) { fail(say[0]); return; }
       window.addEventListener('error', function (e) {
         // Module load / syntax errors before the UI exists.
-        if (e && (e.target && e.target.tagName === 'SCRIPT')) fail('Errore di caricamento. Ricarica la pagina.');
+        if (e && (e.target && e.target.tagName === 'SCRIPT')) fail(say[1]);
       }, true);
       window.__ptBootFail = fail;
-      setTimeout(function () { fail(window.PT_NATIVE ? 'Qualcosa non va: chiudi l’app e riaprila.' : 'Caricamento lento… controlla la connessione e ricarica.'); }, 20000);
+      setTimeout(function () { fail(window.PT_NATIVE ? say[3] : say[2]); }, 20000);
     })();
   </script>
   <script type="module" src="./js/main.js"></script>

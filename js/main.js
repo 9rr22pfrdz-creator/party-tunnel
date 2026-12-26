@@ -3,25 +3,27 @@
 // Query flags (testing):
 //   ?debug=1                 overlay with fps, song time, latency, judged notes
 //   ?autoplay=1              bot plays through the real input pipeline (scores are not saved)
-//   ?song=synthwave&diff=expert&autostart=1   skip title/select (needs an autoplay-allowed
+//   ?song=synthwave&diff=expert&autostart=1   skip the menus (needs an autoplay-allowed
 //                            browser, otherwise the first tap on the title starts the song);
 //                            diff = easy | normal | hard | expert
 //   ?map=dev/test-map.json   use this chart for whatever song is started
-//   ?nopreview=1             no music on the select screen
+//   ?nopreview=1             no music in the menus
+//   ?lang=ja                 this language, without remembering it
 // window.__pt = { state(), screen, startSong(songId, diffId), session, renderer, audio, ... }
 
-import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, LEGACY_CATALOG, VERSION } from './config.js';   // LEGACY-SHELF: LEGACY_CATALOG
+import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, VERSION } from './config.js';
 import { AudioEngine } from './audio.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
-import { reducedMotion } from './ui/dom.js';
+import { reducedMotion, fmtTime } from './ui/dom.js';
+import { loadLang, matchLang, pickLang, t } from './i18n.js';
 import { createStorage } from './storage.js';
 import { NATIVE, createHaptics, nativeBackup, playing } from './native.js';
 import { Session } from './game/session.js';
 import { createAutoplay } from './game/autoplay.js';
 import { createAssets } from './game/assets.js';
-import { cleanCatalog, checkMap, pickDifficulty, pickSong } from './game/catalog.js';
-import { createShelf, knownSongIds, legacySongs } from './game/shelf.js';   // LEGACY-SHELF
+import { cleanAlbums, cleanCatalog, checkMap, pickDifficulty, pickSong } from './game/catalog.js';
+import { barsOf, createDrill, quickParts, waveOf, weakPart } from './game/practice.js';
 
 const Q = new URLSearchParams(location.search);
 const FLAGS = {
@@ -32,6 +34,7 @@ const FLAGS = {
   diff: Q.get('diff'),
   map: Q.get('map'),
   noPreview: Q.get('nopreview') === '1',
+  lang: matchLang(Q.get('lang')),
 };
 
 const RESUME_COUNTDOWN_S = 1.5;      // 3-2-1 after "Riprendi"
@@ -39,7 +42,10 @@ const FAIL_SCREEN_DELAY_MS = 1750;   // fail effect before the fail screen
 const RESULTS_DELAY_MS = 900;        // finish flash before the results
 const TUTORIAL_MAX_MS = 6500;        // the tutorial never holds the song longer than this
 const BOOT_MAPS_MAX_MS = 5000;       // the title never waits longer than this for the first charts
-const BOOT_LEGACY_MAX_MS = 2500;     // LEGACY-SHELF: nor longer than this, after songs.json, for the old catalog
+const FLY_MS = 260;                  // the page of the menus flies past before the song appears
+const DRILL_END_MS = 700;            // practice without repeating: from the last bar back to the page
+const PREVIEW_CALM_MS = 260;         // practice: the music follows the stretch once the finger rests
+const PREVIEW_MAX_S = 30;            // of a long stretch only the beginning is heard, over and over
 const EMPTY = Object.freeze([]);
 
 // ---- singletons -------------------------------------------------------------------
@@ -47,21 +53,19 @@ const storage = createStorage(undefined, nativeBackup);
 let settings = storage.getSettings();
 const haptics = createHaptics();
 haptics.setLevel(settings.haptics);
-const OLD_CATALOG = NATIVE ? null : LEGACY_CATALOG;   // LEGACY-SHELF: the app has no old songs
 const audio = new AudioEngine({ volume: settings.volume, offsetMs: settings.audioOffsetMs });
 
 let ui = null;
 let renderer = null;
 let input = null;
 let stage = null;
-let catalog = [];                    // songs.json songs
-let oldSongs = [];                   // LEGACY-SHELF: legacy/catalog.json songs ([] = not available)
-let shelf = null;                    // LEGACY-SHELF: which of the two lists is shown (null = no button)
+let catalog = [];                    // the songs, album after album
+let albums = [];
 let selSong = null;
 let selDiff = DIFFICULTY_ORDER[0];
-let phase = 'boot';                  // boot | title | select | starting | tutorial | playing | paused |
+let phase = 'boot';                  // boot | title | menu (every other page) | starting | tutorial | playing | paused |
                                      // countdown | failing | finishing | results | fail | error
-let game = null;                     // { song, diffId, map, buffer, session, autoplay, songTime, started }
+let game = null;                     // { song, diffId, map, buffer, session, drill (practice) | null, autoplay, songTime, started }
 let startToken = 0;
 let previewToken = 0;
 let autostartPending = FLAGS.autostart && !!FLAGS.song;
@@ -102,7 +106,7 @@ async function fetchJSON(url, timeoutMs = 12000) {
   }
 }
 
-function songById(id) { return catalog.find((s) => s.id === id) || oldSongs.find((s) => s.id === id) || null; }   // LEGACY-SHELF: oldSongs
+function songById(id) { return catalog.find((s) => s.id === id) || null; }
 
 /** A difficulty that can really be played on this song (?map= replaces the chart of any). */
 function playableDiff(song, wanted) {
@@ -150,12 +154,11 @@ function showFatal(message, detail) {
     color: '#fff', fontFamily: FONT_DISPLAY, pointerEvents: 'auto', touchAction: 'manipulation',
   });
   fatalEl.setAttribute('role', 'alert');
-  fatalEl.appendChild(el('div', { fontSize: 'clamp(18px, 4.6cqmin, 30px)', fontWeight: '700', letterSpacing: '0.04em', textShadow: '0 0 18px #ff2ec4' }, message));
+  fatalEl.appendChild(el('div', { fontSize: 'clamp(18px, 4.6cqmin, 30px)', fontWeight: '700' }, message));
   if (detail) fatalEl.appendChild(el('div', { fontFamily: 'Outfit, system-ui, sans-serif', fontSize: '14px', opacity: '0.6', maxWidth: '520px' }, detail));
   const btn = el('button', {
-    font: `700 16px ${FONT_DISPLAY}`, color: '#05010d', background: 'linear-gradient(90deg,#ff2ec4,#00e5ff)',
-    border: '0', borderRadius: '999px', padding: '14px 34px', letterSpacing: '0.08em', cursor: 'pointer',
-  }, 'RIPROVA');
+    font: `700 16px ${FONT_DISPLAY}`, color: '#0a0316', background: '#fff', border: '0', borderRadius: '16px', padding: '14px 30px', cursor: 'pointer',
+  }, t('tryAgain'));
   btn.addEventListener('click', () => location.reload());
   fatalEl.appendChild(btn);
   uiRoot().appendChild(fatalEl);
@@ -166,10 +169,9 @@ function showToast(message, ms = 3200) {
   if (!toastEl) {
     toastEl = el('div', {
       position: 'absolute', left: '50%', top: 'max(14px, var(--sa-t))', transform: 'translate(-50%, -12px)',
-      zIndex: '90', padding: '10px 18px', borderRadius: '999px', background: 'rgba(20,6,40,0.92)',
-      border: '1px solid rgba(255,46,196,0.55)', boxShadow: '0 0 24px rgba(255,46,196,0.35)', color: '#fff',
-      font: `600 14px ${FONT_DISPLAY}`, letterSpacing: '0.03em', pointerEvents: 'none', opacity: '0',
-      transition: 'opacity .25s ease, transform .25s ease', whiteSpace: 'nowrap', maxWidth: '92cqw', overflow: 'hidden', textOverflow: 'ellipsis',
+      zIndex: '90', padding: '11px 18px', borderRadius: '16px', background: 'rgba(11,6,32,0.95)', color: '#fff',
+      font: '600 15px/1.3 Outfit, system-ui, sans-serif', pointerEvents: 'none', opacity: '0', textAlign: 'center',
+      transition: 'opacity .25s ease, transform .25s ease', width: 'max-content', maxWidth: '88cqw',
     });
     toastEl.setAttribute('role', 'status');
     uiRoot().appendChild(toastEl);
@@ -241,7 +243,7 @@ const assets = createAssets({
     if (!url) return Promise.reject(new Error(`no map for ${song.id}:${diffId}`));
     return fetchJSON(url).then((m) => checkMap(m, diffId));
   },
-  canWarm: () => phase === 'select',         // never decode the neighbours while a song is played
+  canWarm: () => phase === 'menu',         // never decode the neighbours while a song is played
   isPinned: (id) => !!game && game.song.id === id,
   onBackgroundError: (id, what, e) => console.warn('[preload]', id, what, String((e && e.message) || e)),
   preload: saveData || FLAGS.map ? { allUpTo: 0, radius: 0 } : {},
@@ -353,9 +355,8 @@ function trackPerformance(now, dt) {
 }
 
 // ---- back-swipe trap ----------------------------------------------------------------
-// iOS Safari's edge swipe (or the browser back button) must not throw the player out of a
-// song: an extra history entry is pushed when a song is launched (inside the tap, so the
-// browser keeps it) and popping it only pauses the game.
+// iOS Safari's edge swipe (or the browser back button) must not throw the player out of the game: an extra history entry is
+// pushed (inside a touch, so the browser keeps it) and popping it is one step back: pause in a song, the page before in the menus.
 function armBackTrap() {
   if (NATIVE) return;                        // the app has no back gesture
   try { if (!history.state || history.state.pt !== 'game') history.pushState({ pt: 'game' }, ''); } catch (e) { /* ignore */ }
@@ -380,17 +381,7 @@ function releaseWakeLock() {
 }
 
 // ---- screens -------------------------------------------------------------------------
-function selectData() {
-  return {
-    songs: shelf ? shelf.songs : catalog, shelf: shelf && { open: shelf.open },     // LEGACY-SHELF: just `songs: catalog`
-    selectedSongId: selSong, selectedDiff: selDiff, best: storage.getBest(), settings: { ...settings },
-  };
-}
-
-/** LEGACY-SHELF: show the old songs or the main list, with the song and difficulty that belong to it. */
-function showShelf(open) {
-  if (shelf) ({ songId: selSong, diffId: selDiff } = shelf.show(open, { songId: selSong, diffId: selDiff }));
-}
+const GAME_PHASES = new Set(['tutorial', 'playing', 'paused', 'countdown', 'failing', 'finishing']);
 
 function goTitle() {
   phase = 'title';
@@ -402,44 +393,144 @@ function goTitle() {
 /** Give up a song that is still loading: it must not start by itself later. */
 function cancelStart() {
   startToken++;
-  if (phase === 'starting') { phase = 'select'; releaseWakeLock(); }
+  if (phase !== 'starting') return;
+  phase = 'menu';
+  releaseWakeLock();
+  ui.setWaiting(false);
 }
 
-function enterSelect() {
+/** The menus, on the tab used last or on this page. */
+function enterMenu(name) {
   cancelStart();
-  phase = 'select';
-  clearTimers();
-  hideCountdown();
-  releaseWakeLock();
-  if (input) input.setEnabled(false);
-  const song = songById(selSong) || catalog[0];
-  safe(() => renderer.setScene('menu'));
-  safe(() => renderer.setTheme(song ? song.theme || null : null));
-  ui.showSelect(selectData());
-  startPreview(selSong);
+  ui.setData({ songId: selSong, diffId: selDiff, best: storage.getBest() });
+  const before = ui.screen;
+  ui.showMenu(name);
+  if (ui.screen === before) onScreen(before, null);      // it never left (a song that did not load): the music starts again
 }
+
+/** Another page is in front (the menus find their way by themselves): the game leaves, the music follows. */
+function onScreen(name, before) {
+  if (name === 'game' || name === 'loading' || name === 'results' || name === 'fail') return;
+  if (name === 'title') { phase = 'title'; return; }
+  if (name === 'langs') return;                            // over the first screen or over the settings: nothing changes
+  if (phase !== 'menu') {
+    clearTimers();
+    hideCountdown();
+    if (game) stopGame();
+    releaseWakeLock();
+    phase = 'menu';
+    const song = songById(selSong);
+    safe(() => renderer.setScene('menu'));
+    safe(() => renderer.setTheme(song ? song.theme || null : null));
+  }
+  if (name === 'practice') previewStretch(0);
+  else if (name !== 'settings' || before !== 'langs') startPreview(selSong);
+}
+
+// ---- music in the menus ------------------------------------------------------------------
+let previewOf = null;                         // what is sounding: song, or song + stretch
+let previewTimer = 0;
 
 function startPreview(songId) {
-  const token = ++previewToken;
+  clearTimeout(previewTimer);
   const song = songById(songId);
   if (!song) return;
-  const ready = assets.hasBuffer(songId);
-  ui.setPreparing(!ready);
-  if (!ready) audio.stopPreview(0.4);        // never the music of one song with another one selected
-  assets.focus(songId, selDiff);             // this song first, its neighbours in the background
-  assets.getBuffer(songId).then((buf) => {
-    if (token !== previewToken || phase !== 'select') return;
-    ui.setPreparing(false);
-    if (!FLAGS.noPreview) {
-      const pv = song.preview || {};
-      audio.playPreview(buf, Number.isFinite(pv.start) ? pv.start : buf.duration * 0.33, Number.isFinite(pv.duration) ? pv.duration : 12);
-    }
+  const pv = song.preview || {};
+  playMusic(song, song.id, (buf) => [Number.isFinite(pv.start) ? pv.start : buf.duration * 0.33, Number.isFinite(pv.duration) ? pv.duration : 12, 1]);
+}
+
+/** Practice: the stretch that was chosen, at the speed that was chosen. */
+function previewStretch(calmMs) {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    const p = practice;
+    if (!p || !p.bars || phase !== 'menu' || ui.screen !== 'practice') return;
+    const a = p.bars.edges[p.from], b = p.bars.edges[p.to];
+    playMusic(songById(p.songId), `${p.songId} ${p.from}-${p.to}`, () => [a, Math.min(PREVIEW_MAX_S, b - a), ui.practice.speed / 100]);
+  }, calmMs);
+}
+
+function playMusic(song, key, where) {
+  if (key === previewOf) return;
+  const token = ++previewToken;
+  if (!assets.hasBuffer(song.id)) stopMusic(0.4);          // never the music of one song with another one selected
+  assets.focus(song.id, selDiff);                          // this song first, its neighbours in the background
+  assets.getBuffer(song.id).then((buf) => {
+    if (token !== previewToken || phase !== 'menu') return;
+    if (FLAGS.noPreview) return;
+    const [start, dur, rate] = where(buf);
+    previewOf = key;
+    audio.playPreview(buf, start, dur, { rate });
+    ui.setPlaying(true);
   }, (e) => {
     if (token !== previewToken) return;
     console.error(e);
-    ui.setPreparing(false);
-    if (phase === 'select') showToast(NATIVE ? 'Audio non disponibile, riprova' : 'Audio non disponibile, controlla la connessione');
+    if (phase === 'menu') showToast(t(NATIVE ? 'err.audioApp' : 'err.audioWeb'));
   });
+}
+function stopMusic(fade) {
+  previewOf = null;
+  audio.stopPreview(fade);
+  ui.setPlaying(false);
+}
+
+// ---- practice --------------------------------------------------------------------------
+let practice = null;                          // { songId, diffId, from, to (bars), bars, map } of the page
+let missed = null;                            // where the song just played went worst: { songId, diffId, from, to }
+
+async function openPractice(songId, diffId, weak) {
+  const song = songById(songId);
+  if (!song) return;
+  if (!weak) missed = null;
+  const again = practice && practice.songId === songId && practice.bars && !weak ? practice : null;     // the same song: the stretch stays
+  const p = practice = { songId, diffId, from: again ? again.from : 0, to: again ? again.to : 0, bars: again ? again.bars : null, map: null };
+  const wave = assets.hasBuffer(songId) ? undefined : null;
+  ui.showPractice({ songId, diffId, ...storage.getPractice(), ...(again ? { from: p.from, to: p.to, edges: p.bars.edges } : { from: 0, to: 0, waiting: true }), parts: [], weak: null, wave });
+  assets.getBuffer(songId).then((buf) => { if (practice === p) ui.updatePractice({ wave: waveOf(buf, ui.waves) }); }, () => {});
+  try {
+    p.map = await assets.loadMap(songId, diffId);
+  } catch (e) {
+    console.error(e);
+    if (practice === p && ui.screen === 'practice') { showToast(t('err.level')); ui.back(); }
+    return;
+  }
+  if (practice !== p) return;
+  p.bars = barsOf(p.map);
+  const spot = missed && missed.songId === songId && missed.diffId === diffId ? missed : weakPart(storage.getErrors(songId, diffId), p.bars.n);
+  if (weak && spot) { p.from = spot.from; p.to = spot.to; }
+  if (!p.to || p.to > p.bars.n) { p.from = 0; p.to = p.bars.n; }
+  ui.updatePractice({ edges: p.bars.edges, parts: quickParts(p.map), weak: spot, from: p.from, to: p.to });
+  if (ui.screen === 'practice') previewStretch(0);
+}
+
+function onPracticeChange(s, what) {
+  if (!practice) return;
+  if (what !== 'stretch') storage.setPractice({ speed: s.speed, only: s.only, loop: s.loop, auto: s.auto });
+  if (what === 'speed') safe(() => audio.setPreviewRate(s.speed / 100));
+  if (what === 'stretch' && practice.bars) { practice.from = s.from; practice.to = s.to; previewStretch(PREVIEW_CALM_MS); }
+}
+
+/** Every round is a new session over the same music. */
+function beginRound(clean) {
+  const g = game, d = g.drill;
+  g.session = d.nextSession();
+  if (g.makeBot) g.autoplay = g.makeBot(g.session);
+  g.songTime = d.from - d.leadIn;
+  haptics.begin(g.session.notes);
+  safe(() => renderer.rewind(g.map));
+  input.setRate(d.rate);
+  audio.play(g.buffer, { offset: d.from, leadIn: d.leadIn, rate: d.rate });
+  input.drain();
+  input.tracker.restamp(audio.songTime());                 // a thumb resting on the glass goes on in the new round
+  if (d.round > 1 || clean) ui.updateDrill(drillLine(g, clean));
+}
+const drillLine = (g, clean = false) => ({ speed: g.drill.speed, only: g.drill.hand || 'A', a: fmtTime(g.drill.from), b: fmtTime(g.drill.to), lap: Math.max(1, g.drill.round), clean });
+
+/** Out of the practice, back to its page: at the speed that was reached. */
+function leaveDrill() {
+  const d = game.drill;
+  if (d.auto && d.speed !== storage.getPractice().speed) storage.setPractice({ speed: d.speed });
+  openPractice(game.song.id, game.diffId, false);
 }
 
 function clearTimers() {
@@ -450,41 +541,50 @@ function clearTimers() {
 function safe(fn) { try { return fn(); } catch (e) { console.error(e); return undefined; } }
 
 // ---- game flow ------------------------------------------------------------------------
-async function startSong(songId, diffId) {
+/** stretch: null = the song; { speed, only, loop, auto, from, to } (bars) = practice. */
+async function startSong(songId, diffId, stretch = null) {
   const song = songById(songId);
-  if (!song) { showToast('Brano non trovato'); return false; }
+  if (!song) { showToast(t('err.song')); return false; }
   diffId = playableDiff(song, diffId);
   const token = ++startToken;
   clearTimers();
   hideCountdown();
   previewToken++;
   stopGame();
-  showShelf(!!shelf && shelf.has(song.id));       // LEGACY-SHELF: "Menu" goes back to the list of this song
   selSong = song.id; selDiff = diffId;
-  storage.setLast(selSong, selDiff, shelf && shelf.main);   // LEGACY-SHELF: shelf.main
+  storage.setLast(selSong, selDiff);
+  const fromMenu = ui.screen !== 'game';
   phase = 'starting';
-  if (ui.screen === 'select') ui.setPreparing(true);
+  if (fromMenu) ui.setWaiting(true);
   let map, buffer;
   assets.focus(song.id, diffId);
   try {
-    [map, buffer] = await withTimeout(Promise.all([assets.loadMap(song.id, diffId), assets.getBuffer(song.id)]), 45000, 'song');
+    [map, buffer] = await withTimeout(Promise.all([assets.loadMap(song.id, diffId), assets.getBuffer(song.id), fromMenu && sleep(FLY_MS)]), 45000, 'song');
   } catch (e) {
     if (token !== startToken) return false;
     console.error(e);
-    ui.setPreparing(false);
-    showToast(/map|mappa|HTTP 404/i.test(String(e && e.message)) ? 'Livello non disponibile' : 'Impossibile caricare il brano');
-    if (ui.screen === 'select') { phase = 'select'; releaseWakeLock(); startPreview(selSong); }
-    else enterSelect();
+    showToast(t(/map|HTTP 404/i.test(String(e && e.message)) ? 'err.level' : 'err.load'));
+    enterMenu(fromMenu && ui.screen !== 'title' && ui.screen !== 'loading' ? ui.screen : 'albums');
     return false;
   }
   if (token !== startToken) return false;
-  audio.stopPreview(0.25);
+  stopMusic(0.25);
 
-  const session = new Session(map, { difficulty: diffId, noFail: settings.noFail });
-  game = { song, diffId, map, buffer, session, autoplay: null, songTime: -PLAY.LEAD_IN, started: false };
+  let drill = null;
+  if (stretch) {
+    const { edges, n } = barsOf(map), whole = !practice || !practice.bars;
+    drill = createDrill({
+      map, difficulty: diffId, from: edges[whole ? 0 : stretch.from], to: edges[whole ? n : stretch.to],
+      hand: stretch.only === 'A' ? null : stretch.only, speed: stretch.speed, loop: stretch.loop, auto: stretch.auto,
+    });
+  }
+  const session = drill ? new Session(map, { difficulty: diffId, noFail: true, from: drill.from, to: drill.to, hand: drill.hand }) : new Session(map, { difficulty: diffId, noFail: settings.noFail });
+  game = { song, diffId, map, buffer, session, drill, autoplay: null, songTime: drill ? drill.from - drill.leadIn : -PLAY.LEAD_IN, started: false };
+  input.setRate(1);
   haptics.begin(session.notes);
   if (FLAGS.autoplay) {
-    game.autoplay = createAutoplay({ session, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
+    game.makeBot = (s) => createAutoplay({ session: s, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
+    game.autoplay = game.makeBot(session);
   }
   safe(() => renderer.setTheme(song.theme || null));
   safe(() => renderer.loadMap(map));
@@ -492,7 +592,7 @@ async function startSong(songId, diffId) {
   input.clear();
   input.setEnabled(false);
   const showTutorial = !storage.isTutorialSeen() && !FLAGS.autoplay && !FLAGS.autostart;
-  ui.showGame({ song, diffId, showTutorial });
+  ui.showGame({ song, diffId, showTutorial, drill: drill && drillLine(game) });
   pushInsets();
   acquireWakeLock();
   if (showTutorial) {
@@ -507,12 +607,13 @@ async function startSong(songId, diffId) {
 function beginPlay() {
   if (!game) return;
   clearTimeout(tutorialTimer); tutorialTimer = 0;
+  if ((document.visibilityState === 'hidden' || window.PT_AWAY) && game.drill) { leaveDrill(); return; }
   if (document.visibilityState === 'hidden' || window.PT_AWAY) { phase = 'paused'; releaseWakeLock(); ui.showPause(); return; }
   game.started = true;
-  game.songTime = -PLAY.LEAD_IN;
   armBackTrap();
   frameTimes.length = 0; slowSince = 0;
-  audio.play(game.buffer, { leadIn: PLAY.LEAD_IN });
+  if (game.drill) beginRound(false);
+  else audio.play(game.buffer, { leadIn: PLAY.LEAD_IN });
   phase = 'playing';
   input.setEnabled(true);
   safe(() => renderer.flash('start'));
@@ -532,6 +633,11 @@ function stopGame() {
 
 function pauseGame(reason) {
   if (!game) return false;
+  if (game.drill) {                         // practice has no pause: its page is one
+    if (!GAME_PHASES.has(phase)) return false;
+    leaveDrill();
+    return true;
+  }
   if (phase === 'playing' || phase === 'countdown') {
     const t = audio.pause();                // also cancels a pending resume
     if (game.started && phase === 'playing') game.songTime = t;
@@ -598,13 +704,32 @@ function onFail() {
     phase = 'fail';
     audio.stop();
     releaseWakeLock();
-    ui.showFail({ song: g.song, diffId: g.diffId, progress: g.session.progressAt(g.songTime) });
+    ui.showFail({ song: g.song, diffId: g.diffId, progress: g.session.progressAt(g.songTime), weak: worst(g) });
     safe(() => renderer.setScene('menu'));
   }, FAIL_SCREEN_DELAY_MS);
 }
 
+/** Where this song went worst, for "practise it" at the end; the mistakes are also remembered. */
+function worst(g) {
+  const bars = barsOf(g.map), errors = g.session.errorsByBar(bars), w = weakPart(errors, bars.n);
+  if (!FLAGS.autoplay) safe(() => storage.addErrors(g.song.id, g.diffId, errors));
+  missed = w && { songId: g.song.id, diffId: g.diffId, ...w };
+  return w && { a: fmtTime(bars.edges[w.from]), b: fmtTime(bars.edges[w.to]) };
+}
+
+function onRound() {
+  const g = game, r = g.drill.done(g.session);
+  if (r.again) { beginRound(r.clean); return; }
+  phase = 'finishing';
+  input.setEnabled(false);
+  if (r.clean) ui.updateDrill(drillLine(g, true));
+  clearTimeout(screenTimer);
+  screenTimer = setTimeout(() => { if (game === g && phase === 'finishing') leaveDrill(); }, DRILL_END_MS);
+}
+
 function onFinish() {
   const g = game;
+  if (g.drill) { onRound(); return; }
   phase = 'finishing';
   input.setEnabled(false);
   safe(() => renderer.flash('finish'));
@@ -614,6 +739,7 @@ function onFinish() {
     try { newRecord = storage.recordResult(g.song.id, g.diffId, r).newRecord; } catch (e) { console.error(e); }
   }
   g.results = { ...r, newRecord };
+  ui.setData({ best: storage.getBest() });
   if (newRecord || r.fullCombo) haptics.party();
   clearTimeout(screenTimer);
   screenTimer = setTimeout(() => {
@@ -623,7 +749,7 @@ function onFinish() {
     releaseWakeLock();
     ui.showResults({
       song: g.song, diffId: g.diffId, score: r.score, accuracy: r.accuracy, rank: r.rank, maxCombo: r.maxCombo,
-      hits: r.hits, misses: r.misses, badCuts: r.badCuts, total: r.total, fullCombo: r.fullCombo, newRecord,
+      hits: r.hits, misses: r.misses, badCuts: r.badCuts, total: r.total, fullCombo: r.fullCombo, newRecord, weak: worst(g),
     });
     safe(() => renderer.setScene('menu'));
   }, RESULTS_DELAY_MS);
@@ -643,7 +769,6 @@ function handleEvent(ev) {
 // ---- main loop ------------------------------------------------------------------------
 const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
 const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
-const GAME_PHASES = new Set(['tutorial', 'playing', 'paused', 'countdown', 'failing', 'finishing']);
 
 let running = false;                         // before the first frame (loading, error) nothing can move
 function frame() {
@@ -678,6 +803,7 @@ function gameFrame(now, dt) {
     const events = s.update(songTime, segs, projector);
     for (let i = 0; i < events.length; i++) handleEvent(events[i]);
     trackPerformance(now, dt);
+    if (g.session !== s) return;             // practice: the next round has begun, drawn from the next frame
   } else {
     input.drain();
   }
@@ -706,8 +832,14 @@ function menuFrame(now, dt) {
   fs.now = now;
   fs.dt = dt;
   fs.songTime = menuClock;
-  fs.levels = audio.levels();
-  if (renderer) renderer.frame(fs);
+  const lv = fs.levels = audio.levels();
+  const m = ui.menuFrame(dt, menuClock);
+  fs.blades = m.blades;
+  if (renderer) {
+    renderer.menu.shade(m.shade);
+    renderer.menu.draw(Object.assign(m.cube, { beat: lv ? Math.min(1, Math.max(0, (lv.bass || 0) - 0.35) * 1.6) : 0, now: menuClock, dt }));
+    renderer.frame(fs);
+  }
   updateDebug(now, menuClock);
 }
 
@@ -728,7 +860,9 @@ function installLifecycle() {
   window.addEventListener('pageshow', (e) => { if (e.persisted) { audio.setBackground(false); scheduleResize(); } });
   window.addEventListener('blur', () => pauseGame('blur'));
   window.addEventListener('popstate', () => {
-    if (game && GAME_PHASES.has(phase)) { pauseGame('back'); armBackTrap(); }
+    if (game && GAME_PHASES.has(phase)) { if (phase !== 'paused') pauseGame('back'); }
+    else if (ui && phase !== 'boot' && phase !== 'error') ui.back();
+    if (game || (ui && ui.canBack)) armBackTrap();
   });
   audio.onInterrupt = () => pauseGame('audio-interrupted');
 
@@ -736,47 +870,75 @@ function installLifecycle() {
   window.addEventListener('orientationchange', () => { scheduleResize(); setTimeout(resize, 600); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleResize);
   window.addEventListener('ptview', resize);                 // the app: the phone was turned
+  // The cut that starts the game happens with the finger still down, where browsers do not let the sound begin: it does as soon as it lifts.
+  const wake = () => {
+    if (audio.contextState !== 'running') audio.unlock();
+    if (ui && ui.canBack && !game) armBackTrap();
+  };
+  for (const k of ['pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(k, wake, { passive: true, capture: true });
 }
 
 // ---- UI handlers -----------------------------------------------------------------------
 const handlers = {
-  onTitleTap() {
+  onScreen,
+  onStart() {
     audio.unlock();
     if (phase !== 'title') return;
     if (autostartPending) { autostartPending = false; startSong(selSong, selDiff); return; }
-    enterSelect();
+    enterMenu();
   },
   onSelectSong(id) {
     const song = songById(id);
     if (!song) return;
     audio.unlock();
     selSong = id;
-    selDiff = playableDiff(song, selDiff);
-    if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF: old songs count once played
+    storage.setLast(selSong, selDiff);
+    if (phase !== 'menu') return;                    // "next song" at the end: the page comes in a moment
     safe(() => renderer.setTheme(song.theme || null));
-    if (phase === 'starting') cancelStart();
-    if (phase === 'select') startPreview(id);
+    startPreview(id);
   },
   onSelectDifficulty(id) {
     if (!DIFFICULTY[id]) return;
     selDiff = id;
-    if (!shelf || !shelf.open) storage.setLast(selSong, selDiff);   // LEGACY-SHELF
-    if (phase === 'starting') { cancelStart(); startPreview(selSong); }
+    storage.setLast(selSong, selDiff);
     if (songById(selSong)) assets.loadMap(selSong, id).catch(() => {});   // reported when it is played
-  },
-  onShelf(open) {                            // LEGACY-SHELF
-    if (!shelf || (phase !== 'select' && phase !== 'starting')) return;
-    audio.unlock();
-    showShelf(open);
-    if (!open) storage.setLast(selSong, selDiff);   // left on purpose: the next launch opens the new songs
-    enterSelect();
   },
   onPlay(songId, diffId) {
     audio.unlock();                          // in the gesture: the song itself starts after loading
-    acquireWakeLock();                       // requested synchronously inside the tap
-    armBackTrap();
-    if (phase !== 'select' && phase !== 'title') return;
+    acquireWakeLock();
+    if (phase === 'starting' || game && GAME_PHASES.has(phase)) return;
     startSong(songId || selSong, diffId || selDiff);
+  },
+  onOpenPractice(songId, diffId, weak) { openPractice(songId, diffId, weak); },
+  onPracticeChange,
+  onDrill(s) {
+    audio.unlock();
+    acquireWakeLock();
+    if (phase !== 'menu' || !practice) return;
+    startSong(practice.songId, practice.diffId, s);
+  },
+  onExit() { if (game && game.drill) leaveDrill(); },
+  onCancelWait() {
+    const screen = ui.screen;
+    cancelStart();
+    enterMenu(screen === 'results' || screen === 'fail' ? 'albums' : screen);
+  },
+  onNext() {
+    const next = catalog[(catalog.findIndex((s) => s.id === selSong) + 1) % catalog.length];
+    ui.select(next.id, playableDiff(next, selDiff));
+    enterMenu('albums');
+  },
+  onCut(x, y, dx, dy, color) {
+    safe(() => renderer.menu.cut(x, y, dx, dy, color));
+    safe(() => audio.sfx('cut'));
+    haptics.sample();
+  },
+  onTick() { safe(() => audio.sfx('tick')); },
+  async onLanguage(code) {
+    await loadLang(code);
+    settings = storage.saveSettings({ lang: code });
+    ui.speak();
+    setTimeout(() => { if (ui.screen === 'langs') ui.back(); }, 320);    // seen, then back where the player was
   },
   onPause() { pauseGame('button'); },
   onResume() { resumeGame(); },
@@ -784,19 +946,12 @@ const handlers = {
     audio.unlock();
     acquireWakeLock();
     armBackTrap();
-    const g = game || lastGame();
-    if (!g) { enterSelect(); return; }
-    clearTimers();
-    hideCountdown();
-    startSong(g.song.id, g.diffId);
+    if (!game) { enterMenu('albums'); return; }
+    startSong(game.song.id, game.diffId);
   },
   onMenu() {
     audio.unlock();
-    clearTimers();
-    hideCountdown();
-    if (game) rememberGame(game);
-    stopGame();
-    enterSelect();
+    enterMenu('albums');
   },
   onSettings(patch) {
     if (!patch || typeof patch !== 'object') return;
@@ -810,21 +965,26 @@ const handlers = {
   onTutorialDone() { onTutorialDone(); },
 };
 
-let remembered = null;
-function rememberGame(g) { remembered = { song: g.song, diffId: g.diffId }; }
-function lastGame() { return remembered; }
-
 // ---- boot ----------------------------------------------------------------------------
 async function boot() {
   const { gl, fx, root } = setupDom();
   installLifecycle();
 
+  try {
+    await withTimeout(loadLang(FLAGS.lang || pickLang(settings.lang, (NATIVE && NATIVE.langs) || navigator.languages || [navigator.language])), 15000, 'lang');
+  } catch (e) {
+    console.error(e);
+    if (window.__ptBootFail) window.__ptBootFail(window.PT_BOOT.now[1]);
+    return;
+  }
+
   // UI first: it owns the loading screen.
   try {
     const mod = await withTimeout(import('./ui/index.js'), 15000, 'ui');
-    ui = mod.createUI(root, handlers, { haptics: haptics.available });
+    ui = mod.createUI(root, handlers, { haptics: haptics.available, edgeBack: !!NATIVE });
+    ui.setData({ settings });
   } catch (e) {
-    showFatal('Impossibile avviare il gioco', String(e && e.message || e));
+    showFatal(t('err.start'), String(e && e.message || e));
     return;
   }
   resize();
@@ -837,7 +997,7 @@ async function boot() {
     ui.showLoading(0.25);
     renderer = mod.createRenderer({ glCanvas: gl, fxCanvas: fx, settings });
   } catch (e) {
-    showFatal('Grafica non supportata su questo dispositivo', String(e && e.message || e));
+    showFatal(t('err.graphics'), String(e && e.message || e));
     return;
   }
   applyQuality();
@@ -847,36 +1007,32 @@ async function boot() {
   requestAnimationFrame(frame);
   ui.showLoading(0.35);
 
-  // LEGACY-SHELF: asked for together with songs.json; missing, broken or late = a game without the button
-  const legacyJson = OLD_CATALOG ? fetchJSON(OLD_CATALOG).catch((e) => { console.warn('[legacy]', String(e && e.message || e)); return null; }) : null;
   try {
     const cat = await fetchJSON('songs.json');
     catalog = cleanCatalog(cat, { keepUnplayable: !!FLAGS.map });
-    if (!catalog.length) throw new Error('catalogo vuoto');
+    if (!catalog.length) throw new Error('empty catalog');
+    albums = cleanAlbums(cat, catalog);
+    catalog = albums.flatMap((a) => a.songs).map(songById);
   } catch (e) {
     console.error('[catalog]', e);
-    showFatal('Impossibile caricare i brani', NATIVE ? 'Chiudi l’app e riaprila.' : 'Controlla la connessione e riprova.');
+    showFatal(t('err.songs'), t(NATIVE ? 'err.reopen' : 'err.connection'));
     return;
   }
-  oldSongs = legacySongs(await withTimeout(Promise.resolve(legacyJson), BOOT_LEGACY_MAX_MS, 'legacy').catch(() => null), catalog);   // LEGACY-SHELF
   ui.showLoading(0.5);
 
   // Saves may name songs / difficulties of an older release: old results are forgotten, the last
   // selection falls back to something playable.
-  storage.pruneBest(knownSongIds(catalog, oldSongs, !!OLD_CATALOG), DIFFICULTY_ORDER);   // LEGACY-SHELF: catalog.map((s) => s.id)
+  storage.pruneBest(catalog.map((s) => s.id), DIFFICULTY_ORDER);
   const last = storage.getLast();
-  const lastMain = (last && last.main) || last;                    // LEGACY-SHELF: just `last`
-  selSong = pickSong(catalog, FLAGS.song, lastMain && lastMain.songId);
-  selDiff = playableDiff(songById(selSong), DIFFICULTY[FLAGS.diff] ? FLAGS.diff : lastMain && lastMain.diffId);
-  // LEGACY-SHELF: ?song=track1, or the last song played was an old one → its list opens by itself
-  shelf = createShelf(catalog, oldSongs, last && last.songId);
-  const old = shelf && shelf.boot(last, { songId: FLAGS.song, diffId: DIFFICULTY[FLAGS.diff] ? FLAGS.diff : null });
-  if (old) ({ songId: selSong, diffId: selDiff } = old);
+  selSong = pickSong(catalog, FLAGS.song, last && last.songId);
+  selDiff = playableDiff(songById(selSong), DIFFICULTY[FLAGS.diff] ? FLAGS.diff : last && last.diffId);
+  ui.setCatalog({ songs: catalog, albums });
+  ui.setData({ songId: selSong, diffId: selDiff, best: storage.getBest() });
   if (FLAGS.song && selSong !== FLAGS.song) { console.warn('[flags] unknown song', FLAGS.song); autostartPending = false; }
 
   // Only the selected song is needed to start: its charts are awaited here (its audio downloads
   // at the same time), everything else loads later in the background — see game/assets.js.
-  assets.setCatalog(catalog, oldSongs);                            // LEGACY-SHELF: oldSongs
+  assets.setCatalog(catalog);
   assets.focus(selSong, selDiff);
   const wanted = FLAGS.map ? [selDiff] : songById(selSong).difficulties.map((d) => d.id);
   let done = 0, waiting = true;
@@ -895,7 +1051,6 @@ async function boot() {
     const running = await withTimeout(audio.unlock(), 1500, 'unlock').catch(() => false);
     if (running) {
       autostartPending = false;
-      phase = 'select';                        // startSong falls back here on errors
       startSong(selSong, selDiff);
       return;
     }
@@ -915,7 +1070,7 @@ window.__pt = {
       screen: ui ? ui.screen : null,
       songId: g ? g.song.id : selSong,
       diffId: g ? g.diffId : selDiff,
-      shelf: shelf ? shelf.open : null,        // LEGACY-SHELF
+      drill: g && g.drill ? { round: g.drill.round, speed: g.drill.speed, from: g.drill.from, to: g.drill.to, hand: g.drill.hand } : null,
       songTime: g ? g.songTime : null,
       audio: audio.state,
       context: audio.contextState,
@@ -941,6 +1096,7 @@ window.__pt = {
   pause: () => pauseGame('api'),
   resume: () => resumeGame(),
   menu: () => handlers.onMenu(),
+  practice: (songId, diffId) => { selSong = songId || selSong; selDiff = diffId || selDiff; ui.practiceBack('albums'); return openPractice(selSong, selDiff, false); },
 };
 
-boot().catch((e) => showFatal('Errore imprevisto', String(e && e.message || e)));
+boot().catch((e) => showFatal(t('err.unexpected'), String(e && e.message || e)));

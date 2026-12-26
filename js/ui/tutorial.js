@@ -3,6 +3,7 @@
 // lets the touch continue to the stage. Auto-dismisses after AUTO_MS.
 import { h } from './dom.js';
 import { THUMB_SVG } from './icons.js';
+import { say } from '../i18n.js';
 
 const AUTO_MS = 4200;
 const MIN_SHOW_MS = 450;     // ignore touches right after it appears (finger still lifting)
@@ -24,7 +25,7 @@ export function createTutorial({ onDone }) {
       ]),
       h('div', { class: 'tut-thumb', html: THUMB_SVG }),
     ]),
-    h('div', { class: 'tut-text' }, 'Taglia nel verso della freccia'),
+    say(h('div', { class: 'tut-text' }), 'tutorial'),
   ]);
 
   let active = false, shownAt = 0, timer = 0;

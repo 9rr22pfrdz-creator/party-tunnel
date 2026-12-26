@@ -20,6 +20,8 @@ export class BladeTracker {
   /** @param {{ keepSeconds?: number }} [opts] keepSeconds = trail history kept per blade */
   constructor(opts = {}) {
     this.keep = opts.keepSeconds ?? 0.25;
+    /** Song seconds per real second. Samples are stamped in song time, but thumbs and trails live in real time. */
+    this.rate = 1;
     this._blades = new Map();     // id -> blade
     this._list = [];              // reused array for list()
     this._segs = [];
@@ -48,11 +50,11 @@ export class BladeTracker {
     // Direction + speed from the displacement over the last DIR_SMOOTH_MS.
     const n = pts.length;
     let k = n - 1;
-    while (k > 0 && pts[k - 1].t >= t - SMOOTH_S) k--;
+    while (k > 0 && pts[k - 1].t >= t - SMOOTH_S * this.rate) k--;
     let dts;
     if (k === n - 1) {            // no other sample inside the span: use the previous one
       k = n - 2;
-      dts = Math.min(t - pts[k].t, STALE_DT_CAP);
+      dts = Math.min(t - pts[k].t, STALE_DT_CAP * this.rate);
     } else {
       dts = t - pts[k].t;
     }
@@ -68,7 +70,7 @@ export class BladeTracker {
 
     const seg = {
       bladeId: id, side: b.side,
-      x0: last.x, y0: last.y, t0: Math.max(last.t, t - STALE_DT_CAP),   // a thumb that rested left just now
+      x0: last.x, y0: last.y, t0: Math.max(last.t, t - STALE_DT_CAP * this.rate),   // a thumb that rested left just now
       x1: x, y1: y, t1: t,
       dirX, dirY, speed,
     };
@@ -127,9 +129,9 @@ export class BladeTracker {
     return out;
   }
 
-  /** Drop points older than `songTime - keepSeconds`; remove dead blades. */
+  /** Drop points older than `songTime - keepSeconds (real)`; remove dead blades. */
   prune(songTime) {
-    const minT = songTime - this.keep;
+    const minT = songTime - this.keep * this.rate;
     for (const [id, b] of this._blades) {
       const pts = b.points;
       let cut = 0;

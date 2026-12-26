@@ -1,5 +1,5 @@
 // Party Tunnel — 2D overlay (fx canvas): thumb trails as glowing additive
-// ribbons, floating cut scores, ✕ marks for bad cuts and full-screen pulses.
+// ribbons, floating cut scores, ✕ marks for bad cuts, sparks (menus) and full-screen pulses.
 // All drawing is in CSS px; nothing is allocated per frame.
 
 import { COLORS } from '../config.js';
@@ -48,6 +48,8 @@ export function createFx2D(canvas) {
   let crossCursor = 0;
   const textCache = new Map();
 
+  const sparkles = [];              // only after a cut in the menus: 36, gone in half a second
+
   let flashKind = null, flashAge = 0;
   let quality = 'high';
 
@@ -88,11 +90,18 @@ export function createFx2D(canvas) {
     const c = crosses[crossCursor]; crossCursor = (crossCursor + 1) % CROSSES;
     c.alive = true; c.x = x; c.y = y; c.age = 0;
   }
+  /** Sparks along a swipe (dx, dy: unit vector). */
+  function sparks(x, y, dx, dy, color) {
+    for (let i = 0; i < 36; i++) {
+      const a = (Math.random() - 0.5) * 1.3, v = 250 + Math.random() * 650, c = Math.cos(a), s = Math.sin(a);
+      sparkles.push({ x, y, vx: (dx * c - dy * s) * v, vy: (dx * s + dy * c) * v, age: 0, life: 0.25 + Math.random() * 0.35, color: Math.random() < 0.4 ? '#fff' : color });
+    }
+  }
   function flash(kind) { flashKind = kind; flashAge = 0; }
   function clear() {
     for (const p of popups) p.alive = false;
     for (const c of crosses) c.alive = false;
-    flashKind = null;
+    flashKind = null; sparkles.length = 0;
     dirty = true;
   }
 
@@ -171,7 +180,7 @@ export function createFx2D(canvas) {
   function draw(fs, dt, paused) {
     const blades = fs.blades;
     const anyTrail = blades && blades.length > 0;
-    let anyPop = false;
+    let anyPop = sparkles.length > 0;
     for (let i = 0; i < POPUPS && !anyPop; i++) if (popups[i].alive) anyPop = true;
     for (let i = 0; i < CROSSES && !anyPop; i++) if (crosses[i].alive) anyPop = true;
     if (!dirty && !anyTrail && !anyPop && !flashKind) return;
@@ -224,6 +233,16 @@ export function createFx2D(canvas) {
       ctx.globalCompositeOperation = 'source-over';
     }
 
+    // sparks
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const s = sparkles[i]; s.age += dt; dirty = true;
+      if (s.age >= s.life) { sparkles.splice(i, 1); continue; }
+      s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 900 * dt;
+      ctx.globalAlpha = 1 - s.age / s.life; ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
     // ✕ marks
     for (let ci = 0; ci < CROSSES; ci++) {
       const c = crosses[ci];
@@ -274,5 +293,5 @@ export function createFx2D(canvas) {
     }
   }
 
-  return { resize, setBox, setQuality, popup, cross, flash, clear, draw };
+  return { resize, setBox, setQuality, popup, cross, sparks, flash, clear, draw };
 }

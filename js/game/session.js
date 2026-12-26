@@ -7,6 +7,7 @@
 //               const notes = s.visibleNotes(songTime);
 //   events: [{ type: 'cut'|'bad', note, info }, { type: 'miss', note, info: null },
 //            { type: 'fail' }, { type: 'finish' }]
+//   practice: new Session(map, { difficulty, noFail: true, rate: 0.7, from: 12.5, to: 27.5, hand: 'L' })
 //   info: { dirX, dirY, x, y, score, quality, cx, cy, dt, angleErr, bladeId, side, points }
 //
 // Rules: see SPEC.md "Gameplay rules" — all numbers come from js/config.js.
@@ -27,6 +28,7 @@ const RAD2DEG = 180 / Math.PI;
 export const BAD_GRACE_S = 0.22;     // follow-through grace after a good cut (per blade)
 export const REPEAT_ERROR_COST = 0.2;  // energy cost of the 2nd, 3rd… lost note of the same swing
 const SWING_EPS_S = 0.015;           // same-thumb notes this close in time are one swing (stack)
+const EDGE_S = 0.02;                 // a note this close before a bar line belongs to the bar
 const SPAWN_PAD_S = 0.15;            // notes enter visibleNotes() this much before leadTime
 const KEEP_JUDGED_S = 0.6;           // judged notes stay in visibleNotes() this long (fx)
 const TIME_EXTRAP_S = 0.05;          // max extrapolation of the center-pass time outside a segment
@@ -133,7 +135,8 @@ function assignSwings(notes) {
 export class Session {
   /**
    * @param {object} map  map JSON (SPEC format)
-   * @param {{ difficulty?: string|object, noFail?: boolean }} [opts]
+   * @param {{ difficulty?: string|object, noFail?: boolean, rate?: number, from?: number|null, to?: number|null, hand?: 'L'|'R'|null }} [opts]
+   *   rate: song seconds per real second. from / to (song seconds) and hand: only those notes are played, and the end is `to`.
    */
   constructor(map, opts = {}) {
     const diff = resolveDifficulty(opts.difficulty ?? map?.difficulty);
@@ -145,8 +148,18 @@ export class Session {
     /** Seconds before the hit at which notes start changing color (FrameState.colorShift). */
     this.colorShift = diff.colorShift > 0 ? diff.colorShift : COLOR_SHIFT.START;
     this.noFail = !!opts.noFail;
+    // Song time runs `rate` times real time. The windows stay in song time (slower = easier, on purpose); what is about
+    // thumbs and glass (speed of a swipe, delay of a touch, follow-through) is real and is converted.
+    this.rate = opts.rate > 0 ? +opts.rate : 1;
+    this.from = Number.isFinite(opts.from) ? opts.from : null;
+    this.to = Number.isFinite(opts.to) ? opts.to : null;
+    this.hand = opts.hand === 'L' || opts.hand === 'R' ? opts.hand : null;
 
     this.notes = buildNotes(map?.notes);
+    if (this.from !== null || this.to !== null || this.hand) {
+      const a = (this.from ?? -Infinity) - EDGE_S, b = (this.to ?? Infinity) - EDGE_S;
+      this.notes = this.notes.filter((n) => n.t >= a && n.t < b && (!this.hand || n.hand === this.hand));
+    }
     this.total = this.notes.length;
     const last = this.notes.length ? this.notes[this.notes.length - 1].t : 0;
     const musicEnd = Number.isFinite(map?.musicEnd) ? map.musicEnd
@@ -154,6 +167,7 @@ export class Session {
     this.musicEnd = musicEnd;
     this.songLength = Math.max(this.notes.length ? last + this.windowLate : 0, musicEnd);
     this.endTime = this.songLength + PLAY.END_PAD;
+    if (this.to !== null) this.songLength = this.endTime = this.to;     // a stretch: the next round is waiting
 
     // live state
     this.songTime = -Infinity;
@@ -194,8 +208,11 @@ export class Session {
   }
   /** Running accuracy in percent (100 before the first judged note). */
   get accuracy() { return this.judged ? (this.sumCutScores / (SCORING.MAX_CUT * this.judged)) * 100 : 100; }
-  /** Song progress 0..1. */
-  progressAt(songTime) { return this.songLength > 0 ? clamp(songTime / this.songLength, 0, 1) : 0; }
+  /** Progress 0..1 through the song, or through the stretch. */
+  progressAt(songTime) {
+    const a = this.from ?? 0, len = this.songLength - a;
+    return len > 0 ? clamp((songTime - a) / len, 0, 1) : 0;
+  }
 
   setNoFail(v) { this.noFail = !!v; }
 
@@ -224,7 +241,7 @@ export class Session {
         const n = act[i];
         if (n.state !== 'incoming') continue;
         if (n.t - this.windowEarly > this.songTime) break; // time-ordered: nothing later can be missed
-        if (this.songTime > n.t + this.windowLate + HIT.TOUCH_DELAY_S) {
+        if (this.songTime > n.t + this.windowLate + HIT.TOUCH_DELAY_S * this.rate) {
           this._judgeMiss(n, n.t + this.windowLate);
           push({ type: 'miss', note: n, info: null });
           if (this.failed) break;
@@ -282,6 +299,24 @@ export class Session {
       fullCombo: !this.failed && this.total > 0 && this.hits === this.total,
       failed: this.failed,
     };
+  }
+
+  /**
+   * How many notes of each bar were missed or badly cut.
+   * @param {{ edges: number[], n: number }} bars  from barsOf() in js/game/practice.js
+   * @returns {(number|null)[]} null = a bar that was not played (outside the stretch, or after a fail)
+   */
+  errorsByBar({ edges, n }) {
+    const out = new Array(n).fill(null);
+    for (let i = 0; i < n; i++) {
+      if (edges[i + 1] > (this.from ?? 0) + EDGE_S && edges[i] < (this.to ?? Infinity) - EDGE_S && edges[i] < this.songTime) out[i] = 0;
+    }
+    let i = 0;
+    for (const x of this.notes) {
+      while (i < n - 1 && x.t >= edges[i + 1] - EDGE_S) i++;
+      if (x.state === 'missed' || x.state === 'bad') out[i] = (out[i] || 0) + 1;
+    }
+    return out;
   }
 
   // ---- internals -----------------------------------------------------------
@@ -389,7 +424,7 @@ export class Session {
       if (!(dl > 0)) return;
     }
     dirX /= dl; dirY /= dl;
-    const fast = seg.speed >= HIT.MIN_SWIPE_SPEED;
+    const fast = seg.speed * this.rate >= HIT.MIN_SWIPE_SPEED;      // stamped in song time
     const tA = Math.min(seg.t0, seg.t1) - TIME_EXTRAP_S, tB = Math.max(seg.t0, seg.t1) + TIME_EXTRAP_S;
 
     let cuts = null, bads = null;
@@ -418,7 +453,7 @@ export class Session {
     }
     if (bads) {
       const lastCut = this._bladeLastCut.get(seg.bladeId);
-      if (lastCut != null && seg.t0 - lastCut < BAD_GRACE_S) return; // follow-through grace
+      if (lastCut != null && seg.t0 - lastCut < BAD_GRACE_S * this.rate) return; // follow-through grace
       for (const [n, h, angleErr] of bads) {
         if (this.failed) break;
         this._judgeBad(n, seg, h, angleErr, dirX, dirY, push);

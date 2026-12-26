@@ -1,17 +1,19 @@
 // Party Tunnel UI — in-game HUD. A slim top band only; the center of the screen stays
 // free for the note grid. update() runs every frame: it caches what is displayed and
 // only touches the DOM when a visible value actually changes (bars use transforms).
-import { h, svg, onTap, clamp01, fmtInt, fmtPct, toPercent, animate, reducedMotion, createDigits } from './dom.js';
+import { h, svg, onTap, clamp01, toPercent, animate, reducedMotion, createDigits } from './dom.js';
 import { ICONS } from './icons.js';
+import { textButton } from './controls.js';
+import { fmtInt, fmtPct, say, sayAria, t } from '../i18n.js';
 
 const RING_R = 19;
 const RING_C = 2 * Math.PI * RING_R;
 
-export function createHUD({ onPause }) {
+export function createHUD({ onPause, onExit }) {
   const progFill = h('i');
   const prog = h('div', { class: 'hud-prog', 'aria-hidden': 'true' }, [progFill]);
 
-  const pauseBtn = h('button', { type: 'button', class: 'hud-pause', 'aria-label': 'Pausa' }, [svg(ICONS.pause)]);
+  const pauseBtn = sayAria(h('button', { type: 'button', class: 'hud-pause' }, [svg(ICONS.pause)]), 'pause');
   onTap(pauseBtn, () => onPause && onPause(), { guardMs: 400 });
 
   const ringFg = svgEl('circle', { class: 'ring-fg', cx: 22, cy: 22, r: RING_R, 'stroke-dasharray': RING_C.toFixed(2), 'stroke-dashoffset': RING_C.toFixed(2) });
@@ -24,7 +26,7 @@ export function createHUD({ onPause }) {
 
   const comboNum = h('b', { class: 'combo-num' }, '0');
   const comboDigits = createDigits(comboNum);
-  const combo = h('div', { class: 'hud-combo is-zero' }, [comboNum, h('small', null, 'combo')]);
+  const combo = h('div', { class: 'hud-combo is-zero' }, [comboNum, say(h('small'), 'combo')]);
 
   const scoreEl = h('div', { class: 'hud-score' });
   const scoreDigits = createDigits(scoreEl);
@@ -42,7 +44,14 @@ export function createHUD({ onPause }) {
     h('div', { class: 'hud-right' }, [energy]),
   ]);
 
-  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true', 'data-glide': 'fade' }), prog, band]);
+  // practice: what is being repeated, and the way out; nothing else to touch while playing
+  const drillMain = h('b'), drillInfo = h('span'), drillClean = say(h('div', { class: 'drill-clean', 'aria-live': 'polite' }), 'cleanLap');
+  const exit = textButton('exit', { cls: 'btn-exit' });
+  onTap(exit, () => onExit && onExit(), { guardMs: 600 });
+  const drill = h('div', { class: 'drill' }, [h('p', null, [drillMain, drillInfo]), drillClean, exit]);
+  let drilling = false;
+
+  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true', 'data-glide': 'fade' }), prog, band, drill]);
 
   // ---- per-frame cache ------------------------------------------------------
   const last = {};
@@ -63,7 +72,7 @@ export function createHUD({ onPause }) {
     if (score !== last.score) { last.score = score; scoreDigits.set(fmtInt(score)); }
 
     // Accuracy (string compare → DOM only when the shown text changes)
-    const accTxt = fmtPct(toPercent(d.accuracy), 1);
+    const accTxt = fmtPct(toPercent(d.accuracy));
     if (accTxt !== last.acc) { last.acc = accTxt; accEl.textContent = accTxt; }
 
     // Combo
@@ -149,7 +158,7 @@ export function createHUD({ onPause }) {
   function insets() {
     if (!insetsCache) {
       // the combo can sit below the band (portrait layout)
-      const top = band.offsetHeight > 0 ? Math.ceil(Math.max(lowerEdge(band), lowerEdge(combo)) + 4) : 64;
+      const top = drilling ? Math.ceil(lowerEdge(drill) + 4) : band.offsetHeight > 0 ? Math.ceil(Math.max(lowerEdge(band), lowerEdge(combo)) + 4) : 64;
       insetsCache = { top, bottom: 0 };
     }
     return insetsCache;
@@ -157,7 +166,16 @@ export function createHUD({ onPause }) {
 
   function setNoFail(on) { energy.classList.toggle('is-nofail', !!on); }
 
-  return { el, update, reset, insets, invalidate() { insetsCache = null; }, setNoFail, pauseBtn };
+  /** Practice: null = off; { main: '85%, …', a, b, lap, clean: the round just done had no mistakes } */
+  function setDrill(d) {
+    if (drilling !== !!d) { drilling = !!d; el.classList.toggle('is-drill', drilling); insetsCache = null; }
+    if (!d) return;
+    drillMain.textContent = d.main;
+    drillInfo.textContent = `${d.a} – ${d.b}, ${t('lap', { n: d.lap })}`;
+    if (d.clean) animate(drillClean, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)', offset: 0.12 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 1500, easing: 'ease-out' });
+  }
+
+  return { el, update, reset, setDrill, exitBtn: exit, insets, invalidate() { insetsCache = null; }, setNoFail, pauseBtn };
 }
 
 function svgEl(tag, attrs, children) {

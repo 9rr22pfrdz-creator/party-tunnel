@@ -189,4 +189,5 @@ export const DEFAULT_SETTINGS = {
   noFail: false,
   volume: 1,
   haptics: 'strong',            // 'off' | 'light' | 'strong': only in the phone app (js/native.js)
+  lang: null,                   // 'it', 'pt-BR'…; null = the language of the phone
 };

@@ -3,7 +3,7 @@
 //   await loadLang(pickLang(saved, wanted))     // before the interface is built; again whenever the player chooses another one
 //   t('range', { a: '0:30', b: '0:45' })        // now, in the language of now
 //   say(el, 'practice') / sayAria(el, 'back')   // an element keeps its words: sayAll(root) writes them again in the new language
-//   fmtInt(12345) · fmtPct(94.2)                // numbers the way that language writes them
+//   fmtInt(12345) · fmtPct(94.2) · fmtPer(85)   // numbers the way that language writes them
 // A key missing in a language falls back to English. tests/i18n.mjs checks that all the languages have the same keys and holes.
 
 export const LANGS = [            // in their own words, the order of the list the player sees
@@ -39,7 +39,7 @@ export function pickLang(saved, wishes = []) {
 }
 
 let code = 'en', words = {}, base = {};
-let int = null, pct = null;
+let int = null, pct = null, per = null;
 
 export const lang = () => code;
 export async function loadLang(want) {
@@ -48,6 +48,7 @@ export async function loadLang(want) {
   base = en.default; words = own ? own.default : base; code = c === 'en' || own ? c : 'en';
   int = new Intl.NumberFormat(code, { maximumFractionDigits: 0, useGrouping: true });
   pct = new Intl.NumberFormat(code, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  per = new Intl.NumberFormat(code, { style: 'percent', maximumFractionDigits: 0 });
   if (typeof document !== 'undefined') document.documentElement.lang = code;
   return code;
 }
@@ -69,3 +70,5 @@ export function sayAll(root) {
 export function fmtInt(n) { n = Math.max(0, Math.round(Number(n) || 0)); return int ? int.format(n) : String(n); }
 /** 94.23 (0-100) → "94,2%" / "94.2%" / "94,2 %"; nothing to show → "—". */
 export function fmtPct(p) { return p == null || !Number.isFinite(Number(p)) ? '—' : pct ? pct.format(p / 100) : `${Number(p).toFixed(1)}%`; }
+/** 85 → "85%" / "85 %" / "%85". */
+export function fmtPer(p) { return per ? per.format(p / 100) : `${p}%`; }
