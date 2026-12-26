@@ -660,6 +660,25 @@
           "level": 13
         }
       ]
+    },
+    {
+      "id": "bigbeat",
+      "title": "Heavy Traffic",
+      "genre": "Big beat",
+      "artist": "",
+      "audio": "assets/audio/bigbeat.mp3",
+      "bpm": 134,
+      "duration": 137.8,
+      "musicEnd": 137.36,
+      "preview": {
+        "start": 71.85,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 228,
+        "hueB": 38
+      },
+      "difficulties": []
     }
   ]
 }
