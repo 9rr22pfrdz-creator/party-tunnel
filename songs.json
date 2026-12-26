@@ -12,7 +12,8 @@
         "moombahton",
         "synthwave",
         "nudisco",
-        "afrohouse"
+        "afrohouse",
+        "ambercoast"
       ]
     },
     {
@@ -26,6 +27,7 @@
         "lostcartridge",
         "chiptune",
         "jerseyclub",
+        "papercomet",
         "happyhardcore"
       ]
     },
@@ -285,6 +287,62 @@
       ]
     },
     {
+      "id": "ambercoast",
+      "title": "Amber Coast",
+      "genre": "Trance",
+      "art": "guitar",
+      "artist": "",
+      "audio": "assets/audio/ambercoast.mp3",
+      "bpm": 135.5,
+      "duration": 148.0,
+      "musicEnd": 147.65,
+      "preview": {
+        "start": 42.98,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 38,
+        "hueB": 200
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/ambercoast.easy.json",
+          "noteCount": 190,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/ambercoast.normal.json",
+          "noteCount": 328,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/ambercoast.hard.json",
+          "noteCount": 471,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/ambercoast.expert.json",
+          "noteCount": 585,
+          "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/ambercoast.expertplus.json",
+          "noteCount": 794,
+          "level": 12
+        }
+      ]
+    },
+    {
       "id": "lostcartridge",
       "title": "Lost Cartridge",
       "genre": "Glitch hop",
@@ -448,6 +506,62 @@
           "label": "Esperto+",
           "map": "maps/jerseyclub.expertplus.json",
           "noteCount": 681,
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "papercomet",
+      "title": "Paper Comet",
+      "genre": "Future bass",
+      "art": "comet",
+      "artist": "",
+      "audio": "assets/audio/papercomet.mp3",
+      "bpm": 164.5,
+      "duration": 94.36,
+      "musicEnd": 93.81,
+      "preview": {
+        "start": 58.78,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 200,
+        "hueB": 330
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/papercomet.easy.json",
+          "noteCount": 128,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/papercomet.normal.json",
+          "noteCount": 186,
+          "level": 3
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/papercomet.hard.json",
+          "noteCount": 298,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/papercomet.expert.json",
+          "noteCount": 378,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/papercomet.expertplus.json",
+          "noteCount": 568,
           "level": 13
         }
       ]
