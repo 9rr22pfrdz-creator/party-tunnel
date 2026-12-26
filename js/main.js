@@ -9,6 +9,7 @@
 //   ?map=dev/test-map.json   use this chart for whatever song is started
 //   ?nopreview=1             no music in the menus
 //   ?lang=ja                 this language, without remembering it
+//   ?open=practice           start on this page: albums | grid | campaign | settings | langs | practice
 // window.__pt = { state(), screen, startSong(songId, diffId), session, renderer, audio, ... }
 
 import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, VERSION } from './config.js';
@@ -35,6 +36,7 @@ const FLAGS = {
   map: Q.get('map'),
   noPreview: Q.get('nopreview') === '1',
   lang: matchLang(Q.get('lang')),
+  open: Q.get('open'),
 };
 
 const RESUME_COUNTDOWN_S = 1.5;      // 3-2-1 after "Riprendi"
@@ -1062,6 +1064,8 @@ async function boot() {
     }
   }
   goTitle();
+  if (FLAGS.open === 'practice') { enterMenu('albums'); openPractice(selSong, selDiff); }
+  else if (['albums', 'grid', 'campaign', 'settings', 'langs'].includes(FLAGS.open)) enterMenu(FLAGS.open);
 }
 
 // ---- test / debug handle ---------------------------------------------------------------
