@@ -1,10 +1,10 @@
 # Amber Coast, Esperto: the Difficile and what it leaves out; the reading of the song is at the top of ambercoast.hard.txt.
-# One thumb has the kick on every beat, the other the whole line: riff A 3 6 11 14 (from 12), the theme with its slide (6 7 8 10 12 14, the 7 with the thumb of the kick), the bell 15 | 3 6 9, riff B 3 6 9 14 and
+# One thumb has the kick on every beat, the other the whole line: riff A 3 6 11 14 (from 12), the theme with its slide (6 7 8 10 12 14, the 7 with the thumb of the kick), the bell 15 | 3 6 9, riff B 3 6 9 14 (B 3 6 9, then the rest) and
 # the whole walk down. The high F# that repeats goes from thumb to thumb, 6 7 9 10 12. Drop 1: right = kick; 16-23 left; 24-31 right; 32-39 left;
 # 40-47 right; 56-63 right; 64-71 left; 72-79 right, so the tune changes hands at every part and never inside one.
 # Break: both strum, then the climb 0 3 4 6 8 11 14, thumb after thumb.
 # Warnings kept. repeat 37-47: the riff comes back, the thumbs are swapped. accents, position, corner, vertical-run, density-jump: see the Difficile.
-# new-figure 6:03: the guitar plays three quick notes there. "Average player too soft": a flowing song, the hands never cross.
+# new-figure 5:11: the guitar plays quick notes there. view-portrait, view-small 17 35 43 65: the last steps of a line that falls in 8ths. "Average player too soft": a flowing song, the hands never cross.
 
 # one thumb keeps the kick, the other has the whole riff or the whole theme
 k1  = 0 D00, 4 U01, 8 D00, 12 U01
@@ -12,6 +12,7 @@ k2  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
 k3  = 0 D00, 4 UI01, 8 D10, 12 UO01
 k7  = 0 D00, 4 UI01, 7 D10, 12 UO01
 k4  = 0 DI00, 4 UO01, 8 DI00, 12 UO01
+kb  = 0 D10, 4 UO01, 8 D00, 12 U01
 sk  = 0 DO00, 4 I01, 8 UO01
 sj  = 0 DI00, 4 O11, 8 UI01
 clp = 4 D00, 12 U01
@@ -31,9 +32,9 @@ t2  = 6 U00, 8 D00, 10 U01, 12 D01, 14 U01
 t2f = 6 U02, 8 D02, 10 U01, 12 D01, 14 U01
 t3  = 0 D02, 3 U01, 6 D11, 10 U01, 14 D01
 t3s = 0 DI02, 3 UO01, 6 DI11, 10 UO01, 14 DI01
-high = 6 U02, 9 D11, 12 U02
+high = 6 U02, 9 D01, 12 U02
 hik  = 0 D00, 4 U01, 7 D11, 10 U02
-hid  = 6 D02, 9 U11, 12 D02
+hid  = 6 D02, 9 U01, 12 D02
 u1  = 3 DI02, 6 UO01, 11 DI11, 14 UO01
 u2  = 0 U01, 3 D02, 6 U02, 11 D01, 14 U00
 u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
@@ -42,7 +43,7 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
  2 | 4 D00, 8 U01, 12 D00    | 0 D01, 6 U11, 10 D02, 14 U02
  3 | 4 U01, 12 D00           | 3 D02, 6 U01, 10 D02, 14 U00
  4 | 4 U11, 8 D00, 12 U11    | 6 D01, 14 U02
- 5 | cls                     | 3 D02, 6 U00, 11 D02, 14 U01
+ 5 | cls                     | 6 D00, 8 U01, 11 D02, 14 U01
  6 | clp                     | 0 D02, 3 U01, 6 D01, 10 U02, 14 D01
  7 | 4 D00, 8 U01            | 3 U02, 6 D11, 9 U02
 # drop 1: kick + riff, first three of its strokes, from 12 whole
@@ -64,30 +65,30 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
 22 | k1                      | 0 D02, 3 U01, 6 D11, 10 U01, 15 D01
 23 | sk                      | 3 U02, 6 D11, 9 U02
 # left = theme, second strain
-24 | 0 D02, 3 U01, 6 D11     | k1
+24 | t1                      | k1
 25 | 6 U00, 8 D00, 10 U01, 12 D01, 14 U02 | k7
 26 | u1                      | k1
 27 | hid                     | hik
 28 | u2                      | k4
 29 | u3                      | k3
-30 | 4 U02, 6 D01, 14 U01    | k1
+30 | 6 U02, 10 D01, 14 U01   | k1
 31 | 7 D00, 9 U01            | 0 DI00, 4 UO01, 8 DI00, 11 UO01
 # riff B in threes, whole; every 4th bar the walk down
 32 | k1                      | 0 D02, ba
-33 | k2                      | ba
-34 | sk                      | 3 U02, 6 D02
+33 | kb                      | ba
+34 | sk                      | 0 U01, 3 D02, 6 U11, 9 D01
 35 | k4                      | walk
 36 | k1                      | bb
-37 | k2                      | bb
-38 | sk                      | 3 U02, 6 D02
+37 | kb                      | bb
+38 | sk                      | 0 U01, 3 D02, 6 U11, 9 D01
 39 | 0 DI00, 4 UO01, 8 DI00, 14 U00 | 2 U02, 4 D02, 7 U11, 10 D01, 12 U01
 40 | 3 D02, 6 UO02, 9 DI11, 14 UO01 | k1
-41 | 3 D02, 6 UO02, 9 DI11, 14 UO01 | k2
-42 | 3 D02, 6 U02            | sk
+41 | 3 D02, 6 UO02, 9 DI11, 14 UO01 | kb
+42 | 0 D01, 3 U02, 6 D11, 9 U01 | sk
 43 | 2 D02, 4 U02, 7 D11, 10 U01, 12 D01, 14 U00 | k4
 44 | 3 D02, 6 U11, 9 D01, 14 U12 | k1
-45 | 3 D02, 6 U11, 9 D01, 14 U11 | k2
-46 | 3 D02, 6 U02            | k1
+45 | 3 D02, 6 U11, 9 D01, 14 U01 | k2
+46 | 0 D01, 3 U02, 6 D11, 10 U01 | k1
 47 | 3 D02, 6 U11, 10 D01, 12 U02 | sk
 # break: strums, then the guitar climbs
 48 | 0 DI02, 3 UO01, 6 D00   | 0 DI02, 3 UO01, 6 D00
@@ -97,9 +98,9 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
 52 | 0 U01, 3 D00, 6 U01     | 0 D02, 3 U01, 6 D00
 53 | 0 D00, 4 U10, 8 D01, 14 U02 | 3 U00, 6 D01, 11 U12
 54 | 3 D02, 15 U00           | 0 D02, 6 U01, 14 D00
-55 | 1 D00, 6 U01, 12 D02    | 0 U00, 3 D01, 9 U02
+55 | 1 D00, 6 U01, 9 D02, 12 U02 | 0 U00, 3 D01, 9 U02
 # the kick is back, riff A
-56 | ra                      | k1
+56 | 0 D02, ra               | k1
 57 | rb                      | k2
 58 | ra                      | k1
 59 | 3 UO01, 6 DI11, 11 UO02 | sk
@@ -115,16 +116,16 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
 68 | k1                      | t1
 69 | k7                      | t2
 70 | k1                      | 0 DI02, 3 UO01, 6 DI11, 10 UO01, 15 DI01
-71 | sj                      | 3 UO02, 6 DI11, 9 UO02
+71 | sk                      | 3 UO02, 6 DI11, 9 UO02
 # left = theme
-72 | t3                      | 0 D02, 3 U01, 6 D00, 8 U01, 10 D00, 12 U01
+72 | t3                      | 0 D02, 3 U01, 6 D00, 8 U01, 10 D01, 12 U01
 73 | 6 U00, 8 D00, 10 U01, 12 D01, 14 U02 | k7
-74 | u1                      | k2
+74 | u1                      | k4
 75 | hid                     | hik
 76 | u2                      | k4
 77 | u3                      | k3
-78 | 4 U02, 6 D01, 10 U01, 14 D01 | k1
-79 | 3 U01, 6 D11, 10 U02    | sj
+78 | 4 U01, 6 D01, 10 U02, 14 D01 | k1
+79 | 3 U01, 6 D11, 10 U02    | sk
 # outro
 80 | 0 D01, 6 U02, 12 D01    | 3 DI01, 10 UO02, 14 D01
 81 | 0 U01, 6 D00, 10 U01    | 3 U02

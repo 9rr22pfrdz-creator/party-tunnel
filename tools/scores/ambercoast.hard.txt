@@ -7,7 +7,7 @@
 # THEME (synth, plucks, guitar; 16-31, again 64-79): two bars. It falls on 0 3 6, breathes, then slides 6 7 8 10 12 14 into the next bar.
 #   Every fourth bar one high note, F#5, struck again and again: 6 7 9 10 12 (19 27 67 75). 20-22 answer lower; 24-30 are the second strain, the
 #   slide of 25 climbs to C#5, the top of the tune. 17 and 65 fall, 21 and 69 rise. 22-23 and 70-71 close with a bell, C#5: 15 | 0 3 5 6 9. 31 is a fill, 7 9 11.
-# RIFF B (synth, 32-47): in threes across the bar, 3 6 9 14. Phrase A A B C: B is only 3 6, C (35 39 43) walks down, 2 4 7 10 12 14.
+# RIFF B (synth, 32-47): in threes across the bar, 3 6 9 14. Phrase A A B C: B is 3 6 9 and a rest (here only 3 6), C (35 39 43) walks down, 2 4 7 10 12 14.
 # BREAK. 48 and 52 the guitar strums, 0 3 6; 49 and 53 it climbs, 0 3 4 6 8 11 14; the rest hangs.
 # OUTRO. Chords, 0 3 6 10 12 14, last hit 82:00.
 #
@@ -17,11 +17,11 @@
 #   32-39  riff B   A = the thumbs share the threes (0 6 12 | 3 9 14) and turn the figure over every bar; B kick; C the walk, thumb after thumb
 #   40-47           the same on the other thumbs; 47 stops
 #   48-55  break    both thumbs strum on 0 3 6, then the climb passes from thumb to thumb
-#   56-63  return   riff A bare, four bars almost alone, four over the kick
+#   56-63  return   riff A bare, four bars almost alone, then 3 6 11 over the kick; 56 opens with both thumbs, 59 and 62 breathe
 #   64-79  last drop  the theme over a kick that plays the guitar's double pluck (7) and, once, the strum of the break with both thumbs (72)     80-82  chords, one empty beat, both
 # Warnings kept. accents: the doubles stand where parts begin and where riff and kick meet, not on the loudest hats. position: two thumbs on
 # the outer lanes read best upright. beat-owner 40: nine bars of threes in a row, that is the riff. vertical-run, corner: the theme over a kick that
-# never stops. density-jump 52: the strum after the held chord. queue, hidden-table: one place each.
+# never stops. density-jump 52: the strum after the held chord. new-figure 56: the bare riff. queue, hidden-table: one place each.
 
 # one thumb keeps the kick: down on 0 8, up on 4 12
 k1  = 0 D00, 4 U01, 8 D00, 12 U01
@@ -45,10 +45,10 @@ high = 6 U02, 9 D01, 12 U02
 hik  = 0 D00, 4 U01, 7 D11, 10 U02
 # intro: left = the soft beat on 4 and 12, right = guitar, plucks between
  1 | clp                     | 8 U02
- 2 | clp                     | 0 D01, 14 U02
- 3 | cls                     | 3 D02, 10 U01
+ 2 | clp                     | 0 D01
+ 3 | cls                     | 10 U01
  4 | clp                     | 6 D01, 14 U02
- 5 | cls                     | 6 D00, 14 U02
+ 5 | cls                     | 8 D00, 14 U02
  6 | clp                     | 3 D02, 6 U01
  7 | 4 D00, 8 U01            | 3 D02, 6 U11
 # drop 1: kick, riff on its two accents; from 12 the riff alone
@@ -67,7 +67,7 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 19 | hik                     | high
 20 | k1                      | fall
 21 | k3                      | rise
-22 | k1                      | 4 D02, 15 U01
+22 | k1                      | 6 D02, 15 U01
 23 | 0 DO00, 4 UI01          | 3 DO02, 6 I01, 9 UO02
 # left = theme, second strain
 24 | fall                    | k1
@@ -76,13 +76,13 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 27 | high                    | hik
 28 | 3 D02, 6 U01, 14 D01    | k1
 29 | 10 U02, 14 D00          | k3
-30 | 4 U02                   | k1
+30 | 10 U02                  | k1
 31 | 7 D00, 11 U01           | 0 DO00, 4 I01, 9 UO01
 # riff B in threes: the sway and its answer; every 4th bar the walk down
 32 | s1                      | 0 D02, 3 U01, 9 D11, 14 U02
 33 | s2                      | 3 D02, 9 U11, 14 D01
 34 | sk                      | 3 U02, 6 D01
-35 | 0 DO00, 4 UI01          | 2 U02, 7 D11, 10 U01, 14 D00
+35 | 0 DI00, 4 UO01          | 2 U02, 7 D11, 10 U01, 14 D00
 36 | s2                      | 3 U02, 9 D01, 14 U02
 37 | s1                      | 3 D02, 9 U11, 14 D01
 38 | sj                      | 3 U02, 6 D01
@@ -90,7 +90,7 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 40 | 3 U02, 9 D11, 14 U02    | s1
 41 | 3 D02, 9 U01, 14 D01    | s2
 42 | 3 U02, 6 D01            | sk
-43 | 2 U02, 7 D11, 10 U01, 14 D00 | 0 DO00, 4 UI01
+43 | 2 U02, 7 D11, 10 U01, 14 D00 | 0 DI00, 4 UO01
 44 | 3 U02, 9 D11, 14 U02    | s2
 45 | 3 D02, 9 U01, 14 D00    | s1
 46 | 3 U02, 6 D01            | 0 D00, 8 U01
@@ -103,16 +103,16 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 52 | 0 U01, 3 D00, 6 U01     | 0 D02, 3 U01, 6 D00
 53 | 0 D00, 6 U01, 11 D02    | 3 U00, 8 D01, 14 U02
 54 | 0 U02                   | 3 D02, 6 U01, 14 D00
-55 | 0 D00, 6 U01            | 3 U01, 9 D02
+55 | 0 D00, 6 U01            | 3 U01, 6 D11, 9 U02
 # the kick is back: riff A bare, then kick
-56 | 0 D00, 8 U02            | ra
+56 | 0 D00, 8 U02            | 0 D02, ra
 57 | 0 DI00, 8 UO02          | rb
 58 | 0 D00, 8 U02            | ra
-59 | 0 DI00, 8 UO02, 14 D00  | 3 UO01, 6 DI11, 11 UO02
-60 | 6 U02, 11 D11           | k1
-61 | 6 UO02, 11 DI11         | k2
-62 | 6 UO02, 11 DI11         | k3
-63 | 6 UO02                  | sj
+59 | 0 DI00, 8 UO02          | 3 UO01, 6 DI11, 11 UO02
+60 | 3 D01, 6 U02, 11 D11    | k1
+61 | 3 UO01, 6 DI11, 11 UO02 | k2
+62 | 3 D01, 6 U02, 11 D11    | 0 D00, 4 U01, 8 D00
+63 | 6 UO02                  | 0 UI01, 4 DO00, 8 UI01
 # last drop: right = theme
 64 | k1                      | fall
 65 | k7                      | 6 U02, 10 D01, 14 U00
@@ -120,8 +120,8 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 67 | hik                     | high
 68 | k1                      | fall
 69 | k7                      | rise
-70 | k1                      | 4 D02, 15 U01
-71 | 0 DO00, 4 UI01          | 3 DO02, 6 I01, 9 UO02
+70 | k1                      | 6 D02, 15 U01
+71 | 0 DI00, 4 UO01          | 3 DO02, 6 I01, 9 UO02
 # left = theme
 72 | 0 DI02, 3 UO01, 6 D00   | 0 DI02, 3 UO01, 6 D00, 12 U01
 73 | 6 U01, 10 D01, 14 U02   | k7
@@ -129,7 +129,7 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 75 | high                    | hik
 76 | 3 D02, 6 U01, 14 D01    | k1
 77 | 10 U02, 14 D00          | k3
-78 | 4 U02                   | k1
+78 | 10 U02                  | k1
 79 | 6 D11, 10 U02           | sk
 # outro
 80 | 0 D01, 6 U02            | 3 D01, 10 U02

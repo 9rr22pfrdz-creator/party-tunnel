@@ -1,7 +1,7 @@
 # Amber Coast, Facile: the Medio with things taken away, only 8ths, two or three hits a bar, at least a beat between two hits.
 # One thumb has the ONE of every bar, down and up; the other adds one thing, 8 = the kick, 6 = the riff or the tune, and the tune sits on the inner
 # lane. The third hit comes where the music slides: 0 6 10 in the second bar of the theme, 0 6 12 on the high note, 0 4 10 in the walk down.
-# 32-47: the bar starts with one thumb, the next with the other. Break: the strum with both, then thumb after thumb.
+# 32-47: the bar starts with one thumb, the next with the other. Break: the strum with both, then thumb after thumb. 56-63: the same hands as drop 1.
 # Warnings kept. accents: doubles where parts begin. sections: the break is nearly as full as the rest, nobody should wait. vertical-run: up and
 # down is what this level is made of.
 
@@ -67,14 +67,14 @@
 54 | 0 D02                   | 6 D11
 55 | 0 U01                   | 6 U02
 # the kick is back
-56 | 0 D00                   | 8 D00
-57 | 0 U01                   | 6 U11
-58 | 0 D00                   | 8 D00
-59 | 0 U01                   | 6 U02
-60 | 0 D00, 8 U01            | 4 D00
-61 | 0 D00                   | 6 U11
-62 | 0 U01, 8 D00            | 4 D00
-63 | 0 U01                   | 6 U02
+56 | 8 D00                   | 0 D00
+57 | 6 U11                   | 0 U01
+58 | 8 D00                   | 0 D00
+59 | 6 U02                   | 0 U01
+60 | 4 D00                   | 0 D00, 8 U01
+61 | 6 U11                   | 0 D00
+62 | 4 D00                   | 0 U01, 8 D00
+63 | 6 U02                   | 0 U01
 # last drop
 64 | 0 D00                   | 0 D02, 6 U01
 65 | 0 U01, 10 D00           | 6 D11

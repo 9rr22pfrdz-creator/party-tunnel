@@ -65,7 +65,7 @@ st   = 0 DI02, 3 O01, 6 UI00
 20 | dbs                     | t1
 21 | dsl                     | t2s
 22 | d8                      | 0 DI02, 3 UO01, 6 DI11, 10 UO01, 15 DI01
-23 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 UO02, 6 I01, 9 UO02
+23 | 0 D00, 2 U01, 4 DO00, 6 I01, 8 UO01 | 3 UO02, 5 DI02, 9 UO02
 # left = theme, second strain
 24 | t1                      | da
 25 | t2                      | dsl
@@ -105,7 +105,7 @@ st   = 0 DI02, 3 O01, 6 UI00
 56 | r                       | ks
 57 | rs                      | k
 58 | r                       | k
-59 | 0 DI02, 3 UO01, 6 DI11, 11 UO02 | k
+59 | rs                      | k
 60 | rl                      | da
 61 | rs                      | da
 62 | rl                      | d8
@@ -118,7 +118,7 @@ st   = 0 DI02, 3 O01, 6 UI00
 68 | d8s                     | t1
 69 | dsl                     | t2s
 70 | d8                      | 0 DI02, 3 UO01, 6 DI11, 10 UO01, 15 DI01
-71 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 UO02, 6 I01, 9 UO02
+71 | 0 D00, 2 U01, 4 DO00, 6 I01, 8 UO01 | 3 UO02, 5 DI02, 9 UO02
 # the strum of the break over the whole band
 72 | st, 10 D11, 14 U02      | st, 8 D00, 10 U01, 12 D00, 14 U01
 73 | 6 D00, 8 U00, 10 D01, 12 U01, 14 D02 | dsl

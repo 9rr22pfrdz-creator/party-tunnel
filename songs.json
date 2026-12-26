@@ -316,28 +316,28 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/ambercoast.normal.json",
-          "noteCount": 328,
+          "noteCount": 332,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/ambercoast.hard.json",
-          "noteCount": 470,
+          "noteCount": 471,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/ambercoast.expert.json",
-          "noteCount": 597,
+          "noteCount": 609,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/ambercoast.expertplus.json",
-          "noteCount": 796,
+          "noteCount": 800,
           "level": 12
         }
       ]

@@ -9,12 +9,13 @@ half = 0 D00, 8 U01
 hals = 0 DO00, 8 UI01
 kd   = 0 D00, 4 U01, 8 D00
 ku   = 0 U01, 4 D00, 8 U01
+kus  = 0 UI01, 4 D10, 8 UO01
 # intro: left = the soft beat, right = one note of the guitar
  1 | 4 D00, 12 U01           | 8 D02
  2 | 4 D00, 12 U01           | 0 U01
  3 | 4 D00, 12 U01           | 10 D02
  4 | 4 D10, 12 U01           | 6 U01
- 5 | 4 DO00, 12 UI01         | 6 D11, 14 U02
+ 5 | 4 DO00, 12 UI01         | 8 D11, 14 U02
  6 | 4 DO00, 12 UI01         | 6 D01
  7 | 4 D00, 8 U01            | 6 U02
 # drop 1: right = kick, left = the riff, 6 11
@@ -33,7 +34,7 @@ ku   = 0 U01, 4 D00, 8 U01
 19 | 0 D00, 4 U01            | 6 U02, 12 D11
 20 | half                    | 0 U02, 6 D11
 21 | half                    | 6 U00, 10 D01, 14 U02
-22 | hals                    | 4 D02
+22 | hals                    | 6 D02
 23 | 0 D00, 4 U01            | 6 U02
 # second strain: thumbs swapped
 24 | 0 DO02, 6 UI01          | 0 DO00, 8 UI01
@@ -42,7 +43,7 @@ ku   = 0 U01, 4 D00, 8 U01
 27 | 6 U02, 12 D02           | 0 D00, 4 U01
 28 | 6 U12, 14 D01           | half
 29 | 10 U01, 14 D00          | half
-30 | -                       | hals
+30 | 4 U02, 10 D00           | hals
 31 | 7 U01                   | 0 D00, 4 U01
 # riff B in threes: thumb after thumb, 0 3 6 9 14; the next bar starts with the other thumb
 32 | 0 D00, 6 U01, 14 D11    | 3 D02, 9 U11
@@ -78,24 +79,24 @@ ku   = 0 U01, 4 D00, 8 U01
 60 | kd                      | 0 D01, 6 U02, 11 D11
 61 | ku                      | 6 UO02, 11 DI11
 62 | kd                      | 6 U02, 11 D11
-63 | ku                      | 6 U02
+63 | kus                     | 6 U02
 # last drop: right = theme over three kicks
 64 | kd                      | 0 D02, 6 U01
 65 | 0 U01, 4 D00            | 6 D02, 10 U01, 14 D00
-66 | ku                      | 6 UO02, 14 DI01
+66 | kus                     | 6 UO02, 14 DI01
 67 | 0 D00, 4 U01            | 6 U02, 12 D11
 68 | kd                      | 0 U02, 6 D01
 69 | 0 U01, 4 D00            | 6 U00, 10 D01, 14 U02
-70 | ku                      | 4 D02
+70 | kus                     | 6 D02
 71 | 0 D00, 4 U01            | 6 U02
 # thumbs swapped
 72 | 0 DO02, 6 UI01          | 0 DO02, 6 UI01, 12 DO00
 73 | 6 D11, 10 U01, 14 D02   | 0 U01, 4 D00
-74 | 6 U02, 14 D00           | ku
+74 | 6 U02, 14 D00           | kus
 75 | 6 U02, 12 D02           | 0 D00, 4 U01
 76 | 6 U02, 14 D01           | kd
 77 | 10 U01, 14 D00          | 0 U01, 8 D00
-78 | -                       | 0 U01, 8 D00
+78 | 4 U02, 10 D00           | 0 U01, 8 D00
 79 | 6 U11                   | ku
 # outro
 80 | 0 D01, 6 U02            | 3 D01, 10 U02
