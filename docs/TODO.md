@@ -159,8 +159,8 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | electrohouse · Stampede | 11 | 705 (543) | 5.2 | 7.3 | 72–75: doppie ogni due terzi, falcate da cavallo |
 | psytrance · Acid Euphoria | 13 | 813 (580) | 6.0 | 8.5 | 68–71: gli ingranaggi, un pollice gira ogni 2 sedicesimi e l’altro ogni 3 |
 | lostcartridge · Lost Cartridge | 12 | 518 (352) | 5.4 | 7.3 | 40–43: il «codice segreto» ↑↑↓↓←→←→, prima da solo e poi sull'ultimo drop |
-@AMBER@
-@COMET@
+| ambercoast · Amber Coast | 12 | 796 (597) | 5.6 | 7.8 | 72–79: la pennata della pausa torna sull'ultimo drop, tutti e due i pollici insieme |
+| papercomet · Paper Comet | 13 | 558 (384) | 6.1 | 8.5 | 53: la cometa, un pollice sale mentre l'altro scende, sette doppie di fila |
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 
@@ -175,7 +175,8 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
 - ambercoast: Esperto (liv. 9) ed Esperto+ (12) sono morbidi per il loro livello, come moombahton: il limite è il tempo del brano. Difficile e Medio
   32-47: i due pollici si dividono il giro in tre, quindi nessuno tiene la cassa. È leggibile, ma si stacca da «un pollice tiene il tempo»: chiedere se piace.
   Esperto+ 72 e 76: la pennata della pausa ritorna sull'ultimo drop, tutti e due i pollici insieme: è il passaggio da ricordare
-@COMETNOTE@
+- papercomet: 164,5 bpm, un ottavo dura 0,18 s: un pollice solo non ne fa due di fila fino all'Esperto. Difficile è al suo massimo di tagli. Drop 24-29: Esperto ha solo 1,14
+  volte i tagli del Difficile (volevamo 1,15). Esperto+ 53 è il passaggio da ricordare
 - lostcartridge: Difficile (307 tagli) ed Esperto (352) sono vicini, perché il brano ha pochi suoni forti e il limite di densità è pieno. Se il gradino
   non si sente, alleggerire il Difficile (scende a livello 6). Medio 20:00 pollice destro: due doppie a un tempo di distanza, il punto più duro.
   Esperto+: il codice ↑↑↓↓←→←→ deve restare unico in 40 e 42, non ripeterlo se si ritoccano 8, 10 o 22
