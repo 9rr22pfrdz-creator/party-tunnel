@@ -1,3 +1,10 @@
+# Paper Comet, Esperto: the Difficile and what it leaves out; the reading of the song is at the top of papercomet.hard.txt.
+# At 164.5 BPM two 8ths of one thumb are 0.182 s, less than the Esperto allows: 8ths always go from thumb to thumb.
+# One thumb has the whole kick, the other the hook: 0 10 14 | 2 6 10 in drop 1, 0 4 8 11 14 | 2 6 10 in the last drop. 24-29 the cascade runs on through the
+# bar, 0 2 4 6 8 10 12 14. 40-43 = the hook WHOLE, 0 4 8 10 11 13 14 | 2 4 6 8 10 12 14, shared by the two thumbs, no drums to help. 32-35 the bells.
+# 7 15 23 47 55 the run up: five 8ths, left right left right left. 38 the kicks.
+# Warnings kept: as in the Difficile. "Average player too soft": straight 8ths, never a trap.
+
 k    = 0 D00, 4 U01, 8 D00, 12 U01
 ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
 kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
@@ -37,12 +44,12 @@ up2  = 2 D00, 6 U01
 18 | 2 DI02, 6 UO11, 10 DI01 | k
 19 | 2 UO02, 6 DI11, 10 UO01 | khs
 20 | 2 D02, 6 U11, 10 D01   | k
-21 | 2 U02, 6 D11, 10 U02, 14 D01 | 0 D00, 4 U01
+21 | 2 U02, 6 D11, 10 U02, 14 D11 | 0 D00, 4 U01
 22 | 6 U02, 10 D01           | 0 D00, 14 U01
 23 | up3                     | up2
 # drop 2: the cascade in 8ths
-24 | 0 D02, 4 U01, 8 D02, 12 U01 | 2 D02, 6 U00, 10 D02, 14 U01
-25 | 0 D02, 4 U01, 8 D00, 12 U01 | 2 D02, 6 U00
+24 | 0 D02, 4 U11, 8 D02, 12 U11 | 2 D02, 6 U00, 10 D02, 14 U01
+25 | 0 D02, 4 U11, 8 D00, 12 U11 | 2 D02, 6 U00
 26 | 0 DO02, 4 UI01, 8 DO02, 12 UI01 | 2 DO02, 6 UI00, 10 DO02, 14 UI01
 27 | 0 D02, 4 U01, 8 D02     | 2 D02, 6 U00
 28 | 0 U02, 4 D01, 8 U02, 12 D01 | 2 D02, 6 U00, 10 D02, 14 U01

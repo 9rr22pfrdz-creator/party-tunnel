@@ -1,3 +1,27 @@
+# Paper Comet (future bass, 164.5 BPM), Difficile. Read from the separate tracks.
+# 63 bars + the last crash on 63:12 (93.40 s), bar 0 at 0.377 s after ONE beat of upbeat. One step 0.0912 s, an 8th 0.182 s, a bar 1.459 s: a song of
+# four-bar phrases, all of them with the same end: claps in a roll on 10 11, crash on 12, then nothing until the next one.
+#
+# THE HOOK (synth, keys, chopped voice), two bars: 0 4 8 10 11 13 14 | 2 4 6 8 10 12 14. C#6 falls to F# in the first bar (0 high, 10 and 13 low), the
+#   second climbs to B5 on 10. First bar ON the beat, second bar OFF it: that is what one remembers. It is there in 0-15, 36-37, 40-45, 48-53; sung in clear in 40-45.
+# DRUMS. Groove (4-5 8-13 16-20 24-29 36-37 44-46 48-53 60-61): kick 0 4 8 12, snare 4 12, open hat 2 6 10 14. 14 = kick 0 6 10 14, 15 = kick 2 4 6 8 9 10 11;
+#   21 = 0 4 6 10 14; 38 = the kick rolls, 0 2 4 6 and from 8 every 16th into 39. The kick is gone in 6-7, 22-23, 30-34, 47, 54-59 and nearly in 40-43
+#   (40 42: 0 10 14, 41: 8 12, 43: 2 4 6 8, always with a big chord).
+# STAB (16-21): 0 2 4 6 7 9 10 14, the bass answers. CASCADE (24-29): 0 2 6 8 11 14 | 2 6 8 12, high, high, low, high.
+# BELLS (32-35), half time, snare 4 12: 0 2 6 8 10 14, in 33 and 35 also 3. 35 kick 0 3 6 8 10.
+# MUSIC BOX (56-59): the hook in soft 8ths, no drums. 60-61 the kick comes back, 62-63 last chords.
+#
+#   0-7    intro    a few chords; 4-5 groove: 10 14 | 2 10, the corners of the hook; 6-7 run up, crash
+#   8-15   drop 1   left = kick (first bar all four, second bar 0 8), right = 10 14 | 2 6 10
+#   16-23  part 2   thumbs swapped, two bars at a time: right = kick 0 8, left = the stab 2 6 10, always off the beat. 22-23 run up
+#   24-29  drop 2   the cascade in 8ths, 0 2 4 6 8, thumb after thumb, high low high; the only place where they do that
+#   30-31  break    32-35  bells: left = kick figure, 0 3 6 in 33 and 35      36-39  groove, the kicks of 38, three chords with both thumbs
+#   40-43  voice    right 0 4 8 | 2 6 10 in clear, almost no kick; 43 the four chords     44-47  groove, run up
+#   48-53  last drop  drop 1 with the thumbs swapped     54-55  stop
+#   56-59  music box  quarters, thumb after thumb     60-63  groove far away, last chords, silence, both
+# Warnings kept. drop 24: the cascade starts with one thumb, a double there would hide the second note. new-figure 33: the bells have the only quick
+# three. vertical-run, corner, position: straight song, outer lanes read best upright. view 33: one place.
+
 k    = 0 D00, 4 U01, 8 D00, 12 U01
 ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
 kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
@@ -14,7 +38,7 @@ tbs  = 2 UO02, 6 DI11, 10 UO02
  3 | 4 U01                   | 8 U02
 # groove
  4 | k                       | 10 D11, 14 U02
- 5 | kh                      | 2 D01, 10 U02
+ 5 | kh                      | 2 D11, 10 U02
  6 | 0 D00, 14 U01          | 4 D01, 8 U02
  7 | 2 D00, 6 U01           | 4 D01, 8 U02
 # drop 1
@@ -32,15 +56,15 @@ tbs  = 2 UO02, 6 DI11, 10 UO02
 18 | 2 DI02, 6 UO11, 10 DI01 | kh
 19 | 2 UO02, 6 DI11, 10 UO01 | khs
 20 | 2 D02, 6 U11, 10 D01    | kh
-21 | 6 U02, 14 D01           | 0 D00, 4 U01, 10 D00
+21 | 6 U02, 14 D11           | 0 D00, 4 U11, 10 D00
 22 | 6 U02                   | 0 U02, 10 D01
 23 | 2 D01, 8 U02            | 6 U02
 # drop 2: the cascade
-24 | 0 D02, 4 U01, 8 D02    | 2 D02, 6 U00, 12 D00
+24 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 12 D10
 25 | 0 UO02, 4 DI01, 8 UO02  | 2 UO02, 6 DI00, 12 UO01
 26 | 0 D02, 4 U01, 8 D02    | 2 D02, 6 U00, 12 D00
 27 | 0 U02, 4 D01, 8 U02     | 2 UO01, 6 DI00, 12 UO02
-28 | 0 D02, 4 U01, 8 D02    | 2 D02, 6 U00, 12 D00
+28 | 0 D02, 4 U11, 8 D02     | 2 D02, 6 U00, 12 D10
 29 | 0 UO02, 4 DI01, 8 UO02  | 2 UO02, 6 DI00, 12 UO01
 # break
 30 | 0 D00, 12 U02          | 0 D00, 8 U01
