@@ -1,0 +1,123 @@
+# one thumb keeps the kick, the other has the whole riff or the whole theme
+k1  = 0 D00, 4 U01, 8 D00, 12 U01
+k2  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+k3  = 0 D00, 4 UI01, 8 D10, 12 UO01
+k4  = 0 DI00, 4 UO01, 8 DI00, 12 UO01
+sk  = 0 DO00, 4 I01, 8 UO01
+sj  = 0 DI00, 4 O11, 8 UI01
+clp = 4 D00, 12 U01
+cls = 4 DO00, 12 UI01
+# riff A
+ra  = 3 U01, 6 D11, 11 U02, 14 D01
+rb  = 3 UO01, 6 DI11, 11 UO02, 14 DI01
+rc  = 3 D01, 6 U02, 11 D11, 14 U02
+rd  = 3 DI01, 6 UO02, 11 DI11, 14 UO02
+# riff B in threes
+ba  = 3 UO02, 6 DI11, 9 UO01, 14 D00
+bb  = 3 U02, 6 D11, 9 U01, 14 D02
+walk = 2 U02, 4 D02, 7 U11, 10 D01, 12 U01, 14 D00
+# theme
+t1  = 0 D02, 3 U01, 6 D00, 10 U01, 14 D01
+t1b = 0 D02, 3 U01, 6 D00, 14 U01
+t2  = 6 U00, 8 D00, 10 U01, 12 D01, 14 U01
+t3  = 0 D02, 3 U01, 6 D11, 10 U01, 14 D01
+t3s = 0 DI02, 3 UO01, 6 DI11, 10 UO01, 14 DI01
+t4  = 6 D00, 10 U01, 12 D01, 14 U01
+high = 6 U02, 9 D11, 12 U02
+hik  = 0 D00, 4 U01, 7 D11, 10 U02
+hid  = 6 D02, 9 U11, 12 D02
+u1  = 3 DI02, 6 UO01, 11 DI11, 14 UO01
+u2  = 0 U01, 3 D02, 6 U02, 11 D01, 14 U00
+u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
+# intro: left = the soft beat, right = guitar and plucks
+ 1 | clp                     | 8 U02
+ 2 | 4 D00, 8 U01, 12 D00    | 0 D01, 6 U11, 10 D02, 14 U02
+ 3 | 4 U01, 12 D00           | 3 D02, 6 U01, 10 D02, 14 U00
+ 4 | 4 U01, 8 D00, 12 U01    | 6 D01, 14 U02
+ 5 | cls                     | 3 D02, 6 U00, 11 D02, 14 U01
+ 6 | clp                    | 0 D02, 3 U01, 6 D01, 10 U02, 14 D01
+ 7 | 4 D00, 8 U01           | 3 U02, 6 D11, 9 U02
+# drop 1: kick + riff, first three of its strokes, from 12 whole
+ 8 | 0 D00, 3 U01, 6 D11, 14 U02 | k1
+ 9 | 3 DI01, 6 UO02, 14 D01 | k2
+10 | 3 U01, 6 D11, 14 U02   | k1
+11 | 3 DI01, 6 UO02, 11 D11 | sk
+12 | ra                     | k4
+13 | rb                     | k1
+14 | ra                     | k2
+15 | 3 U01, 6 D11, 11 U02    | sk
+# drop 2: right = theme
+16 | k1                     | t1
+17 | k3                     | t2
+18 | k1                      | t3s
+19 | hik                    | high
+20 | k1                      | t1b
+21 | k3                     | t4
+22 | k1                     | t3
+23 | sk                     | 3 U02, 7 D11, 10 U02
+# left = theme, second strain
+24 | 0 D02, 3 U01, 6 D11     | k1
+25 | 6 U00, 10 D01, 13 U02  | k3
+26 | u1                     | k1
+27 | hid                    | hik
+28 | u2                      | k4
+29 | u3                     | k3
+30 | 4 U02, 6 D01, 14 U01    | k1
+31 | 7 D00, 11 U01          | sj
+# riff B in threes, whole; every 4th bar the walk down
+32 | k1                     | 0 D02, ba
+33 | k2                     | ba
+34 | sk                     | 3 U02, 6 D02
+35 | k4                     | walk
+36 | k1                     | bb
+37 | k2                     | bb
+38 | sk                     | 3 U02, 6 D02
+39 | 0 DI00, 4 UO01, 8 DI00, 14 U00 | 2 U02, 4 D02, 7 U11, 10 D01, 12 U01
+40 | 3 D02, 6 UO02, 9 DI11, 14 UO01 | k1
+41 | 3 D02, 6 UO02, 9 DI11, 14 UO01 | k2
+42 | 3 D02, 6 U02           | sk
+43 | 2 D02, 4 U02, 7 D11, 10 U01, 12 D01, 14 U00 | k4
+44 | 3 D02, 6 U11, 9 D01, 14 U02 | k1
+45 | 3 D02, 6 U11, 9 D01, 14 U01 | k2
+46 | 3 D02, 6 U02           | k1
+47 | 3 D02, 6 U11, 10 D01, 12 U02 | sk
+# break: strums, then the guitar climbs
+48 | 0 DI02, 3 UO01, 6 D00  | 0 DI02, 3 UO01, 6 D00
+49 | 0 U00, 4 D00, 8 U01, 14 D02 | 3 U00, 6 D01, 11 U02
+50 | 3 U02                  | 0 D02, 6 U01
+51 | 0 D00                  | 0 D00, 6 U02
+52 | 0 U01, 3 D00, 6 U01    | 0 D02, 3 U01, 6 D00
+53 | 0 D00, 4 U00, 8 D01, 14 U02 | 3 U00, 6 D01, 11 U02
+54 | 3 D02, 15 U00          | 0 D02, 6 U01, 14 D00
+55 | 1 D00, 6 U01, 12 D02   | 0 U00, 3 D01, 9 U02
+# the kick is back, riff A
+56 | ra                     | k1
+57 | rb                     | k2
+58 | ra                     | k1
+59 | 3 UO01, 6 DI11, 11 UO02 | sk
+60 | rc                     | k4
+61 | rd                     | k1
+62 | rc                     | k3
+63 | 3 D01, 6 U02           | sj
+# last drop: right = theme
+64 | k1                     | t1
+65 | k3                     | t2
+66 | k1                      | t3s
+67 | hik                    | high
+68 | k1                      | t1b
+69 | k3                     | t4
+70 | k1                      | t3s
+71 | sj                      | 3 UO02, 6 DI11, 10 UO02
+# left = theme
+72 | t3                      | k1
+73 | 6 U00, 10 D01, 13 U02  | k3
+74 | u1                      | k2
+75 | hid                    | hik
+76 | u2                      | k4
+77 | u3                     | k3
+78 | 4 U02, 6 D01, 10 U01, 14 D01 | k1
+79 | 3 U01, 6 D11, 10 U02   | sj
+# outro
+80 | 0 D01, 6 U02, 12 D01    | 3 DI01, 10 UO02, 14 D01
+81 | 0 U01, 6 D00, 10 U01   | 3 U02
+82 | 0 D00                  | 0 D00

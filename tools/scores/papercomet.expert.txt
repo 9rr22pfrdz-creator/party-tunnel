@@ -1,0 +1,88 @@
+k    = 0 D00, 4 U01, 8 D00, 12 U01
+ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
+kh   = 0 D00, 8 U01
+khs  = 0 DO00, 8 UI01
+# hook: a = first bar, b = second bar
+ta   = 0 D02, 10 U01, 14 D11
+tb   = 2 U02, 6 D11, 10 U02
+tas  = 0 D02, 10 UO01, 14 DI11
+tbs  = 2 UO02, 6 DI11, 10 UO02
+# the hook with its accents 8 11 14 > 2
+ha   = 0 D02, 4 U01, 8 D01, 11 U02, 14 D11
+has  = 0 D02, 4 UO01, 8 DI01, 11 UO02, 14 DI11
+# five chords in 8ths before a drop: one thumb 0 4 8, the other 2 6
+up3  = 0 U01, 4 D00, 8 U02
+up2  = 2 D00, 6 U01
+# intro
+ 1 | 4 D00                   | 8 D02
+ 2 | 0 U02, 8 D01            | 4 U02, 10 D01, 14 U02
+ 3 | 4 U01                   | 2 D01, 8 U02
+ 4 | k                      | ta
+ 5 | ks                     | tb
+ 6 | 10 D01, 14 U01          | 0 D01, 4 U02, 8 D02
+ 7 | up2                     | up3
+# drop 1
+ 8 | k                      | ta
+ 9 | kw                     | tb
+10 | k                      | tas
+11 | khs                    | tbs
+12 | k                      | ta
+13 | ks                     | tb
+14 | 0 D00, 4 U01, 8 D11     | 2 D00, 6 U01, 10 D11, 14 U02
+15 | 2 U02, 6 D01, 10 U02    | 4 D01, 8 U02
+# off-beat: thumbs swapped
+16 | 2 D02, 6 U11, 10 D01   | k
+17 | 2 U02, 6 D11, 10 U01   | ks
+18 | 2 DI02, 6 UO11, 10 DI01 | k
+19 | 2 UO02, 6 DI11, 10 UO01 | khs
+20 | 2 D02, 6 U11, 10 D01   | k
+21 | 2 U02, 6 D11, 10 U02, 14 D01 | 0 D00, 4 U01
+22 | 6 U02, 10 D01           | 0 D00, 14 U01
+23 | up3                     | up2
+# drop 2: the cascade in 8ths
+24 | 0 D02, 4 U01, 8 D02, 12 U01 | 2 D02, 6 U00, 10 D02, 14 U01
+25 | 0 D02, 4 U01, 8 D00, 12 U01 | 2 D02, 6 U00
+26 | 0 DO02, 4 UI01, 8 DO02, 12 UI01 | 2 DO02, 6 UI00, 10 DO02, 14 UI01
+27 | 0 D02, 4 U01, 8 D02     | 2 D02, 6 U00
+28 | 0 U02, 4 D01, 8 U02, 12 D01 | 2 D02, 6 U00, 10 D02, 14 U01
+29 | 0 UI02, 4 DO01, 8 UI02  | 2 DO02, 6 UI00
+# break
+30 | 0 D00, 12 U02          | 0 D00, 8 U01
+31 | 4 D02, 12 U01          | 0 D02, 8 U01
+# half time: left = chords, right = the line in 8ths
+32 | 0 D00, 6 U01, 10 D01, 14 U01 | 0 D01, 8 U02, 12 D11
+33 | 0 DO00, 3 UI01, 6 DO00, 10 UI02 | 8 UO02, 12 DI11
+34 | 0 DO00, 6 UI01, 10 D01, 14 U01 | 8 UO02, 12 DI11
+35 | 0 D00, 3 U01, 6 D00, 10 U02 | 8 UO02
+36 | k                       | 0 D02, 6 U01, 10 D01, 14 U02
+37 | kw                      | 2 D02, 6 U11, 10 D01, 13 U02
+38 | 0 D00, 4 U01, 8 D11     | 2 D00, 6 U01, 10 D02
+39 | 0 UI01, 4 DO00, 8 UI02 | 0 UI01, 4 DO00, 8 UI02
+# vocal chops: the hook whole, thumbs in turn
+40 | 0 D02, 8 U01, 11 D01, 14 U01 | 4 D02, 10 U00, 13 D00
+41 | 4 D01, 8 U02, 12 D02    | 2 U00, 6 D00, 10 U02
+42 | 0 U02, 8 D01, 11 U01, 14 D01 | 4 D02, 10 U00, 13 D00
+43 | 4 U01                   | 2 U00, 6 D00, 12 U02
+44 | ks                     | tas
+45 | k                      | tbs
+46 | kw                     | 0 D02, 6 U02, 10 D01, 14 U01
+47 | 4 D01, 8 U02           | 2 D00, 6 U01
+# last drop: thumbs swapped, hook fuller
+48 | ha                      | k
+49 | tb                      | kw
+50 | has                     | k
+51 | tbs                     | khs
+52 | ha                      | k
+53 | tb                      | ks
+54 | 0 D00, 10 U01          | 0 D00, 6 U02, 14 D02
+55 | 0 D01, 4 U02, 8 D02     | 2 U01, 6 D01
+# music box: right = tune, left = the pedal between
+56 | 2 U00, 10 D00           | 0 U01, 4 D02, 8 U01, 12 D01
+57 | 4 U00, 14 D00           | 0 U01, 6 D02, 10 U02
+58 | 2 U00, 10 D00           | 0 D01, 4 U02, 8 D01, 12 U01
+59 | 4 U00                   | 0 D01, 8 U02
+60 | k                      | ta
+61 | ks                     | tb
+62 | 0 D00                  | 6 D02
+63 | 0 U01, 12 D00          | 4 U01, 12 D00

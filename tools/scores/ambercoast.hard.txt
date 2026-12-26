@@ -1,100 +1,111 @@
-k   = 0 D00, 4 U01, 8 D00, 12 U01
-ks  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
-kc  = 0 D00, 4 U02, 8 D00, 12 U02
-kw  = 0 D00, 4 UI01, 8 D10, 12 UO01
-kt  = 0 DI00, 4 O01, 8 UI00
+# one thumb keeps the kick: down on 0 8, up on 4 12
+k1  = 0 D00, 4 U01, 8 D00, 12 U01
+k2  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+k3  = 0 D00, 4 UI01, 8 D10, 12 UO01
 clp = 4 D00, 12 U01
 cls = 4 DO00, 12 UI01
-A   = 3 U01, 6 DO11, 14 U02
-B   = 3 D01, 6 UO11, 14 DI02
+# the sway: three strokes a bar, turned over every bar
+s1  = 0 DO10, 6 I01, 12 UO11
+s2  = 0 DI00, 6 O11, 12 UI01
+sk  = 0 DO00, 4 I01, 8 UO01
+sj  = 0 DI00, 4 O11, 8 UI01
+# riff A bare
+ra  = 3 U01, 6 D11, 11 U02, 14 D01
+rb  = 3 UO01, 6 DI11, 11 UO02, 14 D01
+# theme
 fall = 0 D02, 3 U01, 6 D00
-# intro
- 1 | clp                          | 8 D01
- 2 | clp                          | 0 U02, 8 D01
- 3 | cls                          | 3 U02, 10 D02, 14 U01
- 4 | clp                          | 3 D01, 8 U02, 14 D01
- 5 | cls                          | 6 U00, 11 D02, 14 U01
- 6 | clp                          | 3 D02, 6 U01, 14 D01
- 7 | 4 D00, 9 U01                 | 6 U02
-# drop 1
- 8 | k                            | 0 D00, A
- 9 | ks                           | B
-10 | k                            | A
-11 | ks                           | B
-12 | kc                           | A
-13 | kw                           | B
-14 | kc                           | A
-15 | 0 D00, 4 U01                 | 3 D01, 8 U02
-# drop 2: theme
-16 | k                            | fall
-17 | kw                           | 6 U02, 10 D01, 14 U01
-18 | k                            | 3 D02, 6 U01, 14 D01
-19 | 0 D00, 4 U01, 7 D11, 10 U02  | 6 U02, 9 D01, 12 U02
-20 | k                            | fall
-21 | kw                           | 6 U00, 10 D01, 14 U02
-22 | ks                           | B
-23 | kt                           | 3 U01, 6 D11, 10 U02
-24 | fall                         | k
-25 | 6 U01, 10 D02, 14 U02        | kw
-26 | 3 D11, 6 U01, 14 D00         | k
-27 | 6 U02, 9 D01, 12 U02         | 0 D00, 4 U01, 7 D11, 10 U02
-28 | 3 D02, 6 U01, 11 D01, 14 U00 | k
-29 | 3 D01, 6 U11, 10 D01, 14 U00 | kc
-30 | 6 D01, 14 U01                | ks
-31 | 7 D00, 11 U01                | 0 DI00, 4 O01, 9 UI01
-# riff in threes
-32 | k                            | 0 D01, 3 UO01, 6 DI02, 9 UO11
-33 | ks                           | 3 DI01, 6 UO02, 9 DI11, 14 UO02
-34 | kw                           | 3 D02, 6 U01
-35 | k                            | 2 D02, 7 U01, 10 D00, 14 U00
-36 | kc                           | 3 DI01, 6 UO02, 9 DI11
-37 | ks                           | 3 UO01, 6 DI02, 9 UO11, 14 DI02
-38 | kw                           | 3 U02, 6 D01
-39 | kt                           | 2 U02, 7 D02, 10 U01
-40 | 0 D01, 3 UO01, 6 DI02, 9 UO11 | k
-41 | 3 DI01, 6 UO02, 9 DI11, 14 UO02 | ks
-42 | 3 D02, 6 U01                 | kw
-43 | 2 D02, 7 U01, 10 D00, 14 U00 | k
-44 | 3 DI01, 6 UO02, 9 DI11, 14 U02 | kc
-45 | 3 D01, 6 U02, 9 D11, 14 U02  | ks
-46 | 6 D01, 14 U01                | k
-47 | 6 D01, 10 U02                | kt
-# break: strums
-48 | 0 D01, 3 U02, 6 D01          | 0 D01, 3 U02, 6 D01
-49 | 0 U00, 4 D01, 8 U01, 14 D02  | 3 U00, 6 D01, 11 U02
-50 | 3 U01, 6 D00                 | 0 D02, 3 U01, 6 D00
-51 | 0 U00                        | 6 U01
-52 | 0 D01, 3 U02, 6 D01          | 0 D01, 3 U02, 6 D01
-53 | 3 U00, 6 D01, 11 U02         | 0 U00, 4 D01, 8 U01, 14 D02
-54 | 0 D02, 3 U01, 6 D00          | 3 U01, 6 D00, 14 U00
-55 | 0 U00, 6 D01, 12 U02         | 3 D01, 9 U01
-# build: riff A bare
-56 | 0 D01, 6 U01, 11 DO00        | 3 D01, 8 U01, 14 DO00
-57 | 0 UI01, 6 DO01, 11 UI00      | 3 UI01, 8 DO01, 14 UI00
-58 | 0 D02, 6 U02, 11 DO01        | 3 D02, 8 U02, 14 DO01
-59 | 0 UI02, 6 DO02, 11 UI01      | 3 UI02, 8 DO02, 14 UI01
-60 | k                            | B
-61 | kc                           | A
-62 | kw                           | 3 D01, 6 UO11, 11 DI01, 14 U02
-63 | kt                           | 3 D01, 6 U02
-# last drop
-64 | fall, 14 U01                 | k
-65 | 6 D02, 10 U01, 14 D00        | kw
-66 | 3 U02, 6 D01, 14 U01         | k
-67 | 6 D01, 9 U02, 12 D01         | 0 D00, 4 U01, 7 D11, 10 U02
-68 | 0 U02, 3 D01, 6 U00, 14 D00  | k
-69 | 6 U00, 10 D01, 14 U02        | kw
-70 | B                            | ks
-71 | 3 U01, 6 D11, 10 U02         | kt
-72 | k                            | fall
-73 | kw                           | 6 U01, 10 D02, 14 U02
-74 | k                            | 3 D11, 6 U01, 11 D01, 14 U00
-75 | 0 D00, 4 U01, 7 D11, 10 U02  | 6 D01, 9 U02, 12 D01
-76 | kc                           | 3 U02, 6 D01, 11 U01, 14 D00
-77 | kw                           | 3 U01, 6 D11, 10 U01, 14 D00
-78 | ks                           | 6 U01, 14 D01
-79 | kt                           | 3 U01, 6 D11, 10 U02
+rise = 6 U00, 10 D01, 14 U02
+high = 6 U02, 9 D01, 12 U02
+hik  = 0 D00, 4 U01, 7 D11, 10 U02
+# intro: left = the soft beat on 4 and 12, right = guitar, plucks between
+ 1 | clp                     | 8 U02
+ 2 | clp                     | 0 D01, 14 U02
+ 3 | cls                     | 3 D02, 10 U01
+ 4 | clp                     | 6 D01, 14 U02
+ 5 | cls                     | 6 D00, 14 U02
+ 6 | clp                     | 3 D02, 6 U01
+ 7 | 4 D00, 8 U01            | 3 D02, 6 U11
+# drop 1: kick, riff on its two accents; from 12 the riff alone
+ 8 | 0 D00, 6 U02, 14 D01    | k1
+ 9 | 6 UO02, 14 DI01         | k2
+10 | 6 UO11, 14 DI02         | k1
+11 | 6 UO02, 14 D01          | k3
+12 | ra                      | 0 D00, 8 U02
+13 | ra                      | 0 D00, 8 U02
+14 | rb                      | 0 DI00, 8 UO02
+15 | 3 U02, 6 D11, 11 U01    | 0 D00, 4 U01
+# drop 2: right = theme
+16 | k1                     | fall
+17 | k3                     | 6 U11, 10 D01, 14 U02
+18 | k1                     | 3 D02, 6 U01, 14 D01
+19 | hik                    | high
+20 | k1                     | fall
+21 | k3                     | rise
+22 | k1                      | 4 D02, 14 U01
+23 | sk                     | 6 D11, 10 U02
+# left = theme, second strain
+24 | fall                   | k1
+25 | 6 U01, 10 D01, 13 U02   | k3
+26 | 3 D02, 6 U01, 14 D00   | k1
+27 | high                   | hik
+28 | 0 D02, 6 U01, 14 D01    | k1
+29 | 6 U02, 14 D00          | k3
+30 | 4 U02                   | k1
+31 | 7 D00, 11 U01          | sk
+# riff B in threes: the sway and its answer; every 4th bar the walk down
+32 | s1                     | 3 D02, 9 U11, 14 D01
+33 | s2                     | 3 U02, 9 D01, 14 U02
+34 | k1                     | 3 D02, 6 U01
+35 | sk                      | 2 D02, 7 U11, 10 D01, 14 U00
+36 | s2                     | 3 D02, 9 U11, 14 D01
+37 | s1                     | 3 U02, 9 D01, 14 U02
+38 | k1                     | 3 D02, 6 U01
+39 | 0 D00, 4 U02, 10 D00   | 2 D02, 7 U01
+40 | 3 U02, 9 D11, 14 U02   | s1
+41 | 3 D02, 9 U01, 14 D01   | s2
+42 | 3 U02, 6 D01           | k1
+43 | 2 U02, 7 D11, 10 U01, 14 D00 | sk
+44 | 3 U02, 9 D11, 14 U02   | s2
+45 | 3 D02, 9 U01, 14 D00   | s1
+46 | 6 U02, 14 D01           | 0 D00, 8 U01
+47 | 3 U02, 6 D11, 10 U02   | sk
+# break: strums, then the guitar climbs
+48 | 0 DI02, 3 UO01, 6 D00   | 0 DI02, 3 UO01, 6 D00
+49 | 0 UI00, 6 D01, 11 U02  | 3 U00, 8 D01, 14 U02
+50 | 0 D02, 6 U01           | 3 D01
+51 | 0 D00                  | 6 U02
+52 | 0 U01, 3 D00, 6 U01     | 0 D02, 3 U01, 6 D00
+53 | 0 D00, 6 U01, 11 D02   | 3 U00, 8 D01, 14 U02
+54 | 0 U02                  | 3 D02, 6 U01, 14 D00
+55 | 0 D00, 6 U01           | 3 U01, 9 D02
+# the kick is back: riff A bare, then kick
+56 | 0 D00, 8 U02           | ra
+57 | 0 DI00, 8 UO02, 14 D00  | 3 UO01, 6 DI11, 11 UO02
+58 | ra                     | 0 D00, 8 U02
+59 | rb                      | 0 DI00, 8 UO02
+60 | 6 U02, 14 D01          | k1
+61 | 6 UO02, 14 DI01        | k2
+62 | 6 UO11, 14 DI02        | k3
+63 | 6 UO02                  | sj
+# last drop: right = theme
+64 | k1                     | fall
+65 | k3                     | 6 U11, 10 D01, 14 U02
+66 | k1                     | 3 D02, 6 U01, 14 D01
+67 | hik                    | high
+68 | k1                     | fall
+69 | k3                     | rise
+70 | k1                      | 4 D02, 14 U01
+71 | sk                     | 6 D11, 10 U02
+# left = theme
+72 | fall                   | k1
+73 | 6 U01, 10 D01, 13 U02   | k3
+74 | 3 D02, 6 U01, 14 D00   | k1
+75 | high                   | hik
+76 | 0 D02, 6 U01, 14 D01    | k1
+77 | 6 U02, 14 D00           | k3
+78 | 4 U02                   | k1
+79 | 6 D11, 10 U02          | sk
 # outro
-80 | 0 D00, 6 UI01, 14 DO01       | 0 D00, 3 U01, 10 DO01
-81 | 3 I01, 6 UO02                | 0 I01, 10 UO02
-82 | 0 D00                        | 0 D00
+80 | 0 D01, 6 U02           | 3 D01, 10 U02
+81 | 0 D00, 6 U01           | 3 D02, 10 U01
+82 | 0 D00                  | 0 D00

@@ -149,6 +149,7 @@
       "file": "Paper_Comet_Future_bass_160_bpm.wav",
       "sha256": "d91956b44cefe440968238ce793e0d327e3d7bd498ac2da6f486ac9ee79cc99f",
       "bpm": 164.55,
+      "pickup": 4,
       "jump": null
     }
   }
