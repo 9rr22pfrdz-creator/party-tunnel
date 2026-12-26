@@ -31,7 +31,13 @@ function toApp(msg) {
 }
 
 /** A song is on (or not): screen awake, vibration motor ready. */
-export function playing(on) { if (NATIVE) toApp({ k: 'play', on: !!on }); }
+let songOn = false;
+export function playing(on) {
+  on = !!on;
+  if (!NATIVE || on === songOn) return;          // a second "off" would stop the motor in the middle of a tap
+  songOn = on;
+  toApp({ k: 'play', on });
+}
 
 /** Second copy of the saves, for createStorage(). null in a browser. */
 export const nativeBackup = NATIVE && {

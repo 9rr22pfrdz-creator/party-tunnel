@@ -230,10 +230,14 @@ export function createUI(root, handlers = {}, features = {}) {
     let pull = null;
     root.addEventListener('pointerdown', (e) => {
       const p = view.toBox(e.clientX, e.clientY);
-      pull = p.x < EDGE_PX && DEPTH[screen] > 1 ? { id: e.pointerId, x: p.x, y: p.y } : null;
+      // not from a control that follows the finger, nor from a row that can still go back, nor while an end screen waits for the thumbs to stop
+      const at = e.target instanceof Element ? e.target : root;
+      const busy = at.closest('.slider, .line') || scrollerOf(at, 'x')?.scrollLeft > 0 || screens[screen].dataset.armed === '0';
+      pull = !busy && p.x < EDGE_PX && DEPTH[screen] > 1 ? { id: e.pointerId, x: p.x, y: p.y, lay: lie.sin } : null;
     }, true);
     window.addEventListener('pointermove', (e) => {
       if (!pull || e.pointerId !== pull.id) return;
+      if (lie.sin !== pull.lay || root.classList.contains('is-turning')) { pull = null; return; }     // the phone is being turned
       const p = view.toBox(e.clientX, e.clientY), dx = p.x - pull.x, dy = Math.abs(p.y - pull.y);
       if (dy > 40 && dy > dx) pull = null;
       else if (dx > EDGE_PULL_PX && dx > dy * 1.5) { pull = null; ui.back(); }
@@ -256,7 +260,7 @@ export function createUI(root, handlers = {}, features = {}) {
   document.addEventListener('keydown', (e) => {
     const k = e.key, onButton = e.target instanceof HTMLButtonElement;
     if (e.defaultPrevented) return;
-    if (screen === 'albums' && k.startsWith('Arrow')) { albums.arrow(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); e.preventDefault(); return; }
+    if (!waiting && screen === 'albums' && k.startsWith('Arrow')) { albums.arrow(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); e.preventDefault(); return; }
     if (e.repeat) return;
     if (screen === 'game') {
       if (k === 'Escape' || k === 'p' || k === 'P') { (hud.el.classList.contains('is-drill') ? hud.exitBtn : pauseOpen ? pause.resumeBtn : hud.pauseBtn).click(); e.preventDefault(); }

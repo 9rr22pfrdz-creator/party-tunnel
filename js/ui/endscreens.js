@@ -64,7 +64,7 @@ function createWays(cutWord, on, withNext) {
   if (next) onTap(next, () => on.next(), { guardMs: 600 });
   return {
     slot,
-    parts: [h('div', { class: 'go end-go' }, [slot, say(h('p', { class: 'cut-word' }), cutWord)]),
+    parts: [h('div', { class: 'end-go' }, [slot, say(h('p', { class: 'cut-word' }), cutWord)]),
       h('div', { class: 'ways' }, [weak, h('nav', { class: next ? 'three' : 'two' }, [songs, albums, next])])],
     set({ diffId, weak: w }) {
       slot.dataset.color = diffId;
@@ -87,7 +87,7 @@ export function createResults(on) {
   const lineHost = h('div', { class: 'res-head' });
   const ways = createWays('again', on, true);
 
-  const el = h('section', { class: 'screen scr-end scr-results' }, [
+  const el = h('section', { class: 'screen scr-end scr-results go' }, [
     h('div', { class: 'end-top' }, [rankEl, h('div', { class: 'res-info' }, [lineHost, scoreEl, badges, h('div', { class: 'res-stats' }, [sAcc.el, sCombo.el, sNotes.el])])]),
     ...ways.parts,
   ]);
@@ -136,7 +136,7 @@ export function createFail(on) {
   const lineHost = h('div', { class: 'fail-song' });
   const title = say(h('h2', { class: 'fail-title' }), 'failed');
   const ways = createWays('retry', on, false);
-  const el = h('section', { class: 'screen scr-end scr-fail' }, [
+  const el = h('section', { class: 'screen scr-end scr-fail go' }, [
     h('div', { class: 'end-top fail-top' }, [title, lineHost, h('div', { class: 'fail-prog' }, [h('div', { class: 'fail-bar' }, [fill]), pctEl])]),
     ...ways.parts,
   ]);

@@ -363,18 +363,22 @@ function armBackTrap() {
 }
 
 // ---- wake lock ------------------------------------------------------------------------
-let wakeLock = null;
+let wakeLock = null, lockWanted = false, lockAsked = false;
 async function acquireWakeLock() {
   if (NATIVE) { playing(true); return; }
+  lockWanted = true;
+  if (wakeLock || lockAsked || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  lockAsked = true;
   try {
-    if (wakeLock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
     const lock = await navigator.wakeLock.request('screen');
+    if (!lockWanted) { lock.release(); return; }
     wakeLock = lock;
     lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
-  } catch (e) { /* not allowed / unsupported */ }
+  } catch (e) { /* not allowed / unsupported */ } finally { lockAsked = false; }
 }
 function releaseWakeLock() {
   if (NATIVE) { playing(false); return; }
+  lockWanted = false;
   const l = wakeLock;
   wakeLock = null;
   if (l) { try { l.release(); } catch (e) { /* ignore */ } }
@@ -410,6 +414,7 @@ function enterMenu(name) {
 
 /** Another page is in front (the menus find their way by themselves): the game leaves, the music follows. */
 function onScreen(name, before) {
+  if ((name === 'results' || name === 'fail') && before === 'practice') { clearTimeout(previewTimer); previewToken++; stopMusic(0.4); }
   if (name === 'game' || name === 'loading' || name === 'results' || name === 'fail') return;
   if (name === 'title') { phase = 'title'; return; }
   if (name === 'langs') return;                            // over the first screen or over the settings: nothing changes
@@ -481,7 +486,6 @@ let missed = null;                            // where the song just played went
 async function openPractice(songId, diffId, weak) {
   const song = songById(songId);
   if (!song) return;
-  if (!weak) missed = null;
   const again = practice && practice.songId === songId && practice.bars && !weak ? practice : null;     // the same song: the stretch stays
   const p = practice = { songId, diffId, from: again ? again.from : 0, to: again ? again.to : 0, bars: again ? again.bars : null, map: null };
   const wave = assets.hasBuffer(songId) ? undefined : null;
@@ -491,7 +495,7 @@ async function openPractice(songId, diffId, weak) {
     p.map = await assets.loadMap(songId, diffId);
   } catch (e) {
     console.error(e);
-    if (practice === p && ui.screen === 'practice') { showToast(t('err.level')); ui.back(); }
+    if (practice === p && ui.screen === 'practice') { showToast(t('err.level')); cancelStart(); ui.back(); }
     return;
   }
   if (practice !== p) return;
@@ -506,7 +510,7 @@ async function openPractice(songId, diffId, weak) {
 function onPracticeChange(s, what) {
   if (!practice) return;
   if (what !== 'stretch') storage.setPractice({ speed: s.speed, only: s.only, loop: s.loop, auto: s.auto });
-  if (what === 'speed') safe(() => audio.setPreviewRate(s.speed / 100));
+  if (what === 'speed' && previewOf !== practice.songId) safe(() => audio.setPreviewRate(s.speed / 100));
   if (what === 'stretch' && practice.bars) { practice.from = s.from; practice.to = s.to; previewStretch(PREVIEW_CALM_MS); }
 }
 
@@ -572,7 +576,7 @@ async function startSong(songId, diffId, stretch = null) {
 
   let drill = null;
   if (stretch) {
-    const { edges, n } = barsOf(map), whole = !practice || !practice.bars;
+    const { edges, n } = barsOf(map), whole = !(stretch.to > 0);
     drill = createDrill({
       map, difficulty: diffId, from: edges[whole ? 0 : stretch.from], to: edges[whole ? n : stretch.to],
       hand: stretch.only === 'A' ? null : stretch.only, speed: stretch.speed, loop: stretch.loop, auto: stretch.auto,
@@ -767,8 +771,8 @@ function handleEvent(ev) {
 }
 
 // ---- main loop ------------------------------------------------------------------------
-const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
-const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, paused: false };
+const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
+const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
 
 let running = false;                         // before the first frame (loading, error) nothing can move
 function frame() {
@@ -816,6 +820,7 @@ function gameFrame(now, dt) {
   fs.colorShift = s.colorShift;
   fs.notes = s.visibleNotes(g.songTime);
   fs.blades = input.blades(g.songTime);
+  fs.rate = g.drill ? g.drill.rate : 1;
   fs.levels = audio.levels();
   fs.combo = s.combo;
   fs.multiplier = s.multiplier;
@@ -872,7 +877,7 @@ function installLifecycle() {
   window.addEventListener('ptview', resize);                 // the app: the phone was turned
   // The cut that starts the game happens with the finger still down, where browsers do not let the sound begin: it does as soon as it lifts.
   const wake = () => {
-    if (audio.contextState !== 'running') audio.unlock();
+    audio.unlock();
     if (ui && ui.canBack && !game) armBackTrap();
   };
   for (const k of ['pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(k, wake, { passive: true, capture: true });
@@ -909,19 +914,19 @@ const handlers = {
     if (phase === 'starting' || game && GAME_PHASES.has(phase)) return;
     startSong(songId || selSong, diffId || selDiff);
   },
-  onOpenPractice(songId, diffId, weak) { openPractice(songId, diffId, weak); },
+  onOpenPractice(songId, diffId, weak) { if (!weak) missed = null; openPractice(songId, diffId, weak); },
   onPracticeChange,
   onDrill(s) {
     audio.unlock();
     acquireWakeLock();
     if (phase !== 'menu' || !practice) return;
-    startSong(practice.songId, practice.diffId, s);
+    startSong(practice.songId, practice.diffId, practice.bars ? s : { ...s, from: 0, to: 0 });   // chart not here yet: the whole song
   },
   onExit() { if (game && game.drill) leaveDrill(); },
   onCancelWait() {
     const screen = ui.screen;
     cancelStart();
-    enterMenu(screen === 'results' || screen === 'fail' ? 'albums' : screen);
+    enterMenu(screen === 'results' || screen === 'fail' || screen === 'loading' ? 'albums' : screen);
   },
   onNext() {
     const next = catalog[(catalog.findIndex((s) => s.id === selSong) + 1) % catalog.length];
@@ -935,7 +940,8 @@ const handlers = {
   },
   onTick() { safe(() => audio.sfx('tick')); },
   async onLanguage(code) {
-    await loadLang(code);
+    const got = await loadLang(code);
+    if (got !== code) { if (got) showToast(t(NATIVE ? 'tryAgain' : 'err.connection')); return; }     // null: another one was chosen meanwhile
     settings = storage.saveSettings({ lang: code });
     ui.speak();
     setTimeout(() => { if (ui.screen === 'langs') ui.back(); }, 320);    // seen, then back where the player was

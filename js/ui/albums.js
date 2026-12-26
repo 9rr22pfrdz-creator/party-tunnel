@@ -86,7 +86,7 @@ export function createAlbums(m, on) {
     if (builtAlbums !== m.albums) {
       builtAlbums = m.albums; listed = null;
       row.replaceChildren(...m.albums.map((a) => {
-        const b = h('button', { type: 'button', class: 'alb', 'data-id': a.id }, [art(a)]);
+        const b = h('button', { type: 'button', class: 'alb', 'data-id': a.id, 'data-glide': 'one' }, [art(a)]);
         onTap(b, () => { if (a !== albumOf()) on.song(a.songs[0]); }, { guardMs: 120 });
         return b;
       }));

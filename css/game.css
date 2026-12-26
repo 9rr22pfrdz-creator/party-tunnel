@@ -381,7 +381,7 @@
   flex-wrap: wrap;
 }
 .btn-row--pause { margin-top: 6px; }
-.btn-row--pause .btn-resume { min-height: 60px; min-width: 176px; font-size: 15px; }
+.btn-row--pause .btn-resume { min-height: 62px; min-width: 176px; }
 @container ui (orientation: portrait) {
   .btn-row--pause { flex-direction: column; align-items: stretch; width: min(300px, 78cqw); }
   .btn-row--pause .btn-resume { order: -1; }
@@ -654,4 +654,18 @@
   .stat small { font-size: 17px; }
   .badge { font-size: 17px; padding: 8px 15px; }
   .fail-pct { font-size: 24px; }
+}
+/* the results where the width is not enough for everything in a row */
+@container ui (min-width: 700px) and (min-height: 700px) and (orientation: landscape) and (max-width: 1400px) {
+  .scr-results .end-top { flex-direction: column; }
+  .res-info { align-items: center; }
+  .cut-word { max-width: 200px; }
+  .ways { flex-basis: 230px; }
+}
+@container ui (orientation: landscape) and (max-width: 640px) {
+  .scr-results .res-rank { width: 64px; }
+  .res-rank-txt, .res-rank.rk-SS .res-rank-txt { font-size: 40px; }
+  .res-score { font-size: 24px; }
+  .ways { flex-basis: 130px; }
+  .scr-fail .fail-bar { width: 90px; }
 }

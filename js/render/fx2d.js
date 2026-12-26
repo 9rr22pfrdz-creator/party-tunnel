@@ -106,10 +106,11 @@ export function createFx2D(canvas) {
   }
 
   // ---- trails ---------------------------------------------------------------
+  let trail = TRAIL_S;                   // in song time: practice can be slower or faster
   function drawTrail(blade, now) {
     const pts = blade.points;
     if (!pts || pts.length < 2) return false;
-    const tMin = now - TRAIL_S;
+    const tMin = now - trail;
     // first point inside the window (keep one older point to anchor the tail)
     let s = pts.length - 1;
     while (s > 0 && pts[s - 1].t >= tMin) s--;
@@ -126,10 +127,10 @@ export function createFx2D(canvas) {
         const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * u + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * u2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * u3);
         const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * u + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * u2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * u3);
         const t = p1.t + (p2.t - p1.t) * u;
-        px[n] = x; py[n] = y; pa[n] = 1 - (now - t) / TRAIL_S; n++;
+        px[n] = x; py[n] = y; pa[n] = 1 - (now - t) / trail; n++;
       }
     }
-    px[n] = last.x; py[n] = last.y; pa[n] = 1 - (now - last.t) / TRAIL_S; n++;
+    px[n] = last.x; py[n] = last.y; pa[n] = 1 - (now - last.t) / trail; n++;
     if (n < 2) return false;
     // ribbon edges
     const base = 9 * scaleUI;
@@ -229,6 +230,7 @@ export function createFx2D(canvas) {
     if (anyTrail) {
       ctx.globalCompositeOperation = 'lighter';
       const now = fs.songTime;
+      trail = TRAIL_S * (fs.rate || 1);
       for (let i = 0; i < blades.length; i++) if (drawTrail(blades[i], now)) dirty = true;
       ctx.globalCompositeOperation = 'source-over';
     }

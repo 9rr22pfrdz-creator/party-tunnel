@@ -52,13 +52,18 @@ const MAX_LATENCY = 0.5;
 
 const FADE_IN_S = 0.25;          // a song that starts in the middle comes up in this time
 const FADE_OUT_S = 0.06;         // a song that is replaced goes away in this time
+const AHEAD_S = 0.03;            // a song that must sound at once begins this much ahead, and this much further on: "now" may be over already
+const BEND_S = 0.01;             // a ramp that is being heard changes its course this much ahead
 const AWAY_S = 3;                // hidden longer than this: the context is not trusted any more
 const STUCK_S = 0.4;             // a running context whose clock stood still this long is dead
+const LOOK_S = 0.25;             // between two looks at the clock no more than this counts: the page may have been the slow one
 const STALL_S = 0.7;             // the same during a song, where a slow phone must not be taken for it
 const WAKE_MS = [500, 350];      // time for the context to run, and for the new one that takes its place
 const CLOSE_MS = 150;            // time for the old context to go before the new one is made
 const WATCH_MS = 700;            // sound was asked for: look again after this long
-const MAX_REBUILDS = 2;          // in a row without a tap and without a sign of life: then only a tap tries again
+const MAX_REBUILDS = 2;          // in a row without a tap: then only a tap tries again
+const PROVEN_S = 5;              // a new context that still runs after this long was a good one: the count starts again
+const ASKED_S = 0.4;             // a tap asked for sound: the taps that follow (one touch makes several) wait this long
 const TAP_REBUILD_S = 1;         // and taps no more often than this
 const DECODE_MAX_MS = 15000;     // an old context waits this long for the songs it is still decoding
 
@@ -70,14 +75,6 @@ const SFX = {                    // bands of noise: [from Hz, to Hz, seconds, vo
   tick: [[4200, 2200, 0.06, 0.16]],
 };
 
-/** Fade out from `level`, where the gain is now. (Said by us: cancelAndHoldAtTime() writes no event on a flat stretch, and
- *  the ramp would then start from a point in the past, with a click.) */
-function fadeOut(param, level, now, dur) {
-  param.cancelScheduledValues(now);
-  param.setValueAtTime(level, now);
-  param.linearRampToValueAtTime(0, now + dur);
-}
-
 /** Value of the ramps [[time, value], ...] at time t. */
 function levelAt(env, t) {
   for (let i = 1; i < env.length; i++) {
@@ -85,6 +82,31 @@ function levelAt(env, t) {
     if (t < b) return t <= a || b <= a ? x : x + ((y - x) * (t - a)) / (b - a);
   }
   return env[env.length - 1][1];
+}
+
+/**
+ * The ramps `env` of a sound end here: from a moment ahead they go on another way. Ahead, and with what is before left alone:
+ * to take away the ramp that is being heard leaves one silent sample in Chromium, a click. (cancelAndHoldAtTime() writes no
+ * event on a flat stretch: the next ramp would start from a point in the past, with a click too.)
+ * @returns {[number, number]} the moment, and the value there
+ */
+function bend(param, env, now) {
+  const at = now + BEND_S, v = levelAt(env, at);
+  if (env.length > 1 && env[0][0] <= at) {
+    param.cancelScheduledValues(at);
+    param.linearRampToValueAtTime(v, at);
+    return [at, v];
+  }
+  param.cancelScheduledValues(0);                    // no ramp, or none that has begun
+  param.setValueAtTime(v, now);
+  return [now, v];
+}
+
+/** Fade out, whatever the ramps `env` are doing now. @returns {number} when it is over */
+function fadeOut(param, env, now, dur) {
+  const [at] = bend(param, env, now);
+  param.linearRampToValueAtTime(0, at + dur);
+  return at + dur;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -104,7 +126,8 @@ export class AudioEngine {
     this.ctx = null;
     this.supported = !!AC;
     this.unlocked = false;
-    /** Called when the system suspends/interrupts the context while a song is playing. */
+    /** Called once when a song that plays loses its sound: with the state of the context, or 'stalled' (its clock stopped), or
+     *  'dead' (there has been no sound since the start, after the tries). */
     this.onInterrupt = null;
     /** Contexts made so far (debug overlay): more than 1 means that one had to be replaced. */
     this.contexts = 0;
@@ -147,12 +170,13 @@ export class AudioEngine {
     this._awayAt = 0;             // Date.now() when it was last seen in front (performance.now() may stand still while the phone sleeps)
     this._seenAt = 0;             // Date.now() of the last frame
     this._awayTimer = 0;
-    this._beatRaw = -1;           // last currentTime seen, and when it last changed (performance seconds)
-    this._beatAt = 0;
+    this._beatRaw = -1;           // last currentTime seen, when (performance seconds), and for how long it has stood still
+    this._lookAt = 0;
+    this._stood = 0;
     this._alive = false;          // this context has been seen running
-    this._asked = false;          // resume() was asked of this context inside a tap
+    this._askedAt = 0;            // when resume() was first asked of it inside a tap, since it last ran (0 = never)
     this._builtAt = -Infinity;
-    this._rebuilds = 0;           // since the last sign of life
+    this._rebuilds = 0;           // in a row, see MAX_REBUILDS
     this._waking = null;          // the attempt under way: promise of "is it running"
     this._watchTimer = 0;
     this._wait = 0;               // real seconds that the song must still wait, while there is no context
@@ -175,9 +199,10 @@ export class AudioEngine {
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { ctx = new AC(); }
     this.ctx = ctx;
     this.contexts++;
-    this._alive = this._asked = false;
-    this._builtAt = this._beatAt = performance.now() / 1000;
-    this._beatRaw = ctx.currentTime;
+    this._alive = false;
+    this._askedAt = 0;
+    this._builtAt = performance.now() / 1000;
+    this._beat();
 
     // music / preview → mix → analyser (pass-through, before the volume so levels do not
     // depend on it) → master volume → speakers
@@ -214,15 +239,15 @@ export class AudioEngine {
     ctx.onstatechange = () => {
       if (ctx !== this.ctx) return;
       this._resetClock();
-      this._beatRaw = ctx.currentTime;
-      this._beatAt = performance.now() / 1000;
+      this._beat();
       const st = ctx.state, before = was;
       was = st;
-      if (st === 'running') { this._told = false; return; }
+      if (st === 'running') { this._told = false; this._askedAt = 0; return; }
       if (this._bgSuspended) return;
       if (this.state === 'playing') this._interrupted(st);
-      // the call is over, but nobody starts the context again for us
-      if (st === 'suspended' && before === 'interrupted') this._wake(false);
+      // The call is over, but nobody starts the context again for us. Or our own suspend() took effect only now that the
+      // page is back in front.
+      if (st === 'suspended' && before !== 'suspended') this._wake(false);
     };
     if (this._bgSuspended) this._suspend();          // made for a decode while nobody is looking: no sound yet
     this._revive();
@@ -307,15 +332,26 @@ export class AudioEngine {
   _suspend() { try { quiet(this.ctx.suspend()); } catch (e) { /* ignore */ } }
 
   // ---- is it alive? -----------------------------------------------------------
+  /** The clock moves, or starts again. */
+  _beat() {
+    this._beatRaw = this.ctx.currentTime;
+    this._lookAt = performance.now() / 1000;
+    this._stood = 0;
+  }
   /** Note whether the context's clock moves. @returns {number} for how many seconds it has stood still */
   _still() {
-    const raw = this.ctx.currentTime, p = performance.now() / 1000;
-    if (raw !== this._beatRaw) {
-      this._beatRaw = raw;
-      this._beatAt = p;
-      if (this.ctx.state === 'running') { this._alive = true; this._rebuilds = 0; }
+    const p = performance.now() / 1000;
+    if (this.ctx.currentTime !== this._beatRaw) {
+      this._beat();
+      if (this.ctx.state === 'running') {
+        this._alive = true;
+        if (p - this._builtAt > PROVEN_S) this._rebuilds = 0;      // one that runs for a moment and dies again must not count as a cure
+      }
+    } else {
+      this._stood += Math.min(p - this._lookAt, LOOK_S);
+      this._lookAt = p;
     }
-    return p - this._beatAt;
+    return this._stood;
   }
   /** Running, and not known to stand still. */
   _healthy() { return this.isRunning() && this._still() < STUCK_S; }
@@ -324,19 +360,21 @@ export class AudioEngine {
   _frame() {
     if (this._bgSuspended) return;
     this._seenAt = Date.now();
-    if (!this.isRunning() || this._still() < STALL_S || this.dead) return;
+    if (!this.isRunning() || this._still() < STALL_S) return;
     if (this.state === 'playing' && this._alive) this._interrupted('stalled');
-    if (this.state === 'playing' || this._pv) this._wake(false);
+    if (!this.dead && (this.state === 'playing' || this._pv)) this._wake(false);
   }
 
-  /** Sound is wanted: is it coming? */
+  /** Sound is wanted: is it coming? A song that gets none says so ('dead'), or its notes would stand still without a word. */
   _expect() {
     if (this._bgSuspended || !this.ctx) return;
     this._still();
     clearTimeout(this._watchTimer);
     this._watchTimer = setTimeout(() => {
       if (this._bgSuspended || !this.ctx || this._healthy()) return;
-      if (this.state === 'playing' || this._pv) this._wake(false);
+      if (this.state === 'playing' || this._pv) {
+        this._wake(false).then((ok) => { if (!ok && !this._bgSuspended && this.state === 'playing') this._interrupted('dead'); });
+      }
     }, WATCH_MS);
   }
 
@@ -367,7 +405,7 @@ export class AudioEngine {
   _replaceable() {
     const st = this.ctx.state;
     if (st === 'running') return this._still() >= STUCK_S;
-    return st !== 'suspended' || this._asked;
+    return st !== 'suspended' || (this._askedAt > 0 && performance.now() / 1000 - this._askedAt >= ASKED_S);
   }
 
   _resume(tap) {
@@ -381,7 +419,7 @@ export class AudioEngine {
         s.connect(ctx.destination);
         s.start(0);
       } catch (e) { /* ignore */ }
-      this._asked = true;
+      if (!this._askedAt) this._askedAt = performance.now() / 1000;
     }
     if (ctx.state !== 'running') { try { quiet(ctx.resume()); } catch (e) { /* ignore */ } }
   }
@@ -418,6 +456,7 @@ export class AudioEngine {
       }
       if (ctx.state === 'running' && ctx.currentTime !== raw) { this._still(); return true; }
       if (ctx.state === 'closed' || this._bgSuspended) return false;
+      this._still();
       await sleep(25);
       if (performance.now() - t0 > ms) break;
     }
@@ -655,6 +694,9 @@ export class AudioEngine {
     const ctx = this.ctx;
     this._killSource();
     this._T0 = whenCtx - songPos / this._rate;
+    // The sound card asks for its samples in batches: a start in the middle of one comes late, and the whole round with it.
+    const wait = ctx.currentTime + AHEAD_S - whenCtx;
+    if (wait > 0 && songPos > 0) { whenCtx += wait; songPos += wait * this._rate; }
     if (songPos >= buffer.duration) return;          // past the end: the clock alone keeps running
     const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = buffer;
@@ -664,6 +706,7 @@ export class AudioEngine {
     this._env = [[whenCtx, 1]];
     if (fade > 0 && songPos > 0) {
       this._env = [[whenCtx, 0], [whenCtx + fade, 1]];
+      g.gain.value = 0;                              // also before whenCtx: the first sample may come a hair earlier, and at full volume it clicks
       g.gain.setValueAtTime(0, whenCtx);
       g.gain.linearRampToValueAtTime(1, whenCtx + fade);
     }
@@ -680,9 +723,9 @@ export class AudioEngine {
     if (!s) return;
     const now = this.ctx.currentTime;
     try {
-      fadeOut(g.gain, levelAt(this._env, now), now, FADE_OUT_S);
+      const end = fadeOut(g.gain, this._env, now, FADE_OUT_S);
       s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
-      s.stop(now + FADE_OUT_S + 0.02);
+      s.stop(end + 0.02);
     } catch (e) { try { s.disconnect(); } catch (e2) { /* ignore */ } }
   }
 
@@ -880,13 +923,13 @@ export class AudioEngine {
         next = next === null ? c.t0 : Math.min(next, c.t0);
         continue;
       }
-      const done = c.pos + (now - c.at) * c.rate, level = levelAt(c.env, now);
+      const done = c.pos + (now - c.at) * c.rate;
       c.pos = done; c.at = now; c.rate = r;
       c.end = now + Math.max(0.05, (pv.len - done) / r);
       try {
         c.s.playbackRate.cancelScheduledValues(now);
         c.s.playbackRate.setValueAtTime(r, now);
-        this._fades(c, now, level);
+        this._fades(c, ...bend(c.g.gain, c.env, now));
       } catch (e) { /* ignore */ }
       if (next === null) next = c.end + PV_GAP;
     }
@@ -905,6 +948,8 @@ export class AudioEngine {
     s.connect(g);
     const c = { s, g, t0: when, at: when, pos: 0, rate: pv.rate, end: when + pv.len / pv.rate, up: 0, env: null };
     c.up = when + Math.min(PV_IN, (c.end - when) * 0.3);
+    g.gain.value = 0;                                // as in _startSource()
+    g.gain.setValueAtTime(0, when);
     this._fades(c, when, 0);
     s.start(when, pv.st, pv.len);
     pv.cycles.push(c);
@@ -916,17 +961,15 @@ export class AudioEngine {
     this._previewNext(pv, c.end + PV_GAP);
   }
 
-  /** The gain of a turn from `now` on: up to full by c.up, down to nothing at c.end. */
-  _fades(c, now, level) {
-    const down = Math.max(now, c.end - Math.min(PV_OUT, (c.end - c.t0) * 0.4));
+  /** The gain of a turn from the moment `at`, where it is `level`: up to full by c.up, down to nothing at c.end. */
+  _fades(c, at, level) {
+    const down = Math.max(at, c.end - Math.min(PV_OUT, (c.end - c.t0) * 0.4));
     const up = Math.min(c.up, down);
-    c.env = [[now, level]];
-    if (up > now) c.env.push([up, 1]);
-    if (down > Math.max(up, now)) c.env.push([down, up > now ? 1 : level]);
+    c.env = [[at, level]];
+    if (up > at) c.env.push([up, 1]);
+    if (down > Math.max(up, at)) c.env.push([down, up > at ? 1 : level]);
     c.env.push([c.end, 0]);
-    const p = c.g.gain;
-    p.cancelScheduledValues(now);
-    c.env.forEach(([t, v], i) => (i ? p.linearRampToValueAtTime(v, t) : p.setValueAtTime(v, t)));
+    for (const [t, v] of c.env.slice(1)) c.g.gain.linearRampToValueAtTime(v, t);
   }
 
   /** Schedule the next turn shortly before it is due (timers are imprecise; ctx time is not). */
@@ -956,8 +999,7 @@ export class AudioEngine {
     const now = this.ctx.currentTime;
     for (const { s, g, env } of pv.cycles) {
       try {
-        fadeOut(g.gain, levelAt(env, now), now, Math.max(0.01, fade));
-        s.stop(now + Math.max(0.01, fade) + 0.02);
+        s.stop(fadeOut(g.gain, env, now, Math.max(0.01, fade)) + 0.02);
       } catch (e) { /* ignore */ }
     }
   }

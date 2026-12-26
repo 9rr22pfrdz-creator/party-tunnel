@@ -73,6 +73,10 @@ export function createPractice(m, on) {
   });
   for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) line.addEventListener(k, (e) => { if (held && e.pointerId === held.id) held = null; });
   const quick = h('div', { class: 'quick', 'data-scroll': 'x' });
+  quick.addEventListener('wheel', (e) => {                            // a mouse without a sideways wheel
+    if (e.deltaX || !e.deltaY || e.ctrlKey || quick.scrollWidth - quick.clientWidth < 2) return;
+    quick.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
 
   // ---- repeating
   const loopText = h('span'), autoText = say(h('span'), 'auto'), autoNote = h('small', { class: 'dim' });

@@ -10,11 +10,13 @@ let nextMode = null;                   // how the contexts made from now on beha
 let session = null;                    // navigator.audioSession, with the types it was given
 
 class Param {
-  constructor(v) { this.value = v; }
-  setValueAtTime(v, t) { this.value = v; (this.log ||= []).push([t, v]); }
-  linearRampToValueAtTime(v, t) { this.value = v; (this.log ||= []).push([t, v]); }
+  constructor(v) { this.v = v; }
+  get value() { return this.v; }
+  set value(v) { this.v = v; this.first ??= v; }         // what it was before any event
+  setValueAtTime(v, t) { this.v = v; (this.log ||= []).push([t, v]); }
+  linearRampToValueAtTime(v, t) { this.v = v; (this.log ||= []).push([t, v]); }
   exponentialRampToValueAtTime(v) { this.value = v; }
-  cancelScheduledValues() { this.log = []; } setTargetAtTime(v) { this.value = v; }
+  cancelScheduledValues(t) { this.log = (this.log || []).filter((e) => e[0] < t); } setTargetAtTime(v) { this.value = v; }
 }
 class Node { connect(n) { this.to = n; } disconnect() { this.cut = true; } }
 class Source extends Node {
@@ -34,12 +36,13 @@ class FakeAC {
     this._audio = 0;               // audio clock seconds
     this._lastReal = realT;
     this.onstatechange = null;
-    this.mode = nextMode || {};    // { stuck: running with a clock that stands still, hang: resume() never settles, deaf: and never works }
+    this.mode = nextMode || {};    // { stuck: running with a clock that stands still, hang: resume() never settles, deaf: and never works,
+                                   //   dies: the clock stops after so many seconds, lag: resume() and suspend() take so many ms, as in a browser }
     this.closes = 0;
     made.push(this);
   }
   _tick() {
-    if (this.state === 'running' && !this.mode.stuck) this._audio += realT - this._lastReal;
+    if (this.state === 'running' && !this.mode.stuck) this._audio += Math.min(realT - this._lastReal, Math.max(0, (this.mode.dies ?? Infinity) - this._audio));
     this._lastReal = realT;
   }
   get currentTime() { this._tick(); return Math.floor(this._audio / CHUNK) * CHUNK; }
@@ -47,9 +50,10 @@ class FakeAC {
   resume() {
     if (this.state === 'closed') return Promise.reject(new Error('closed'));
     if (this.mode.hang || this.mode.deaf) return new Promise(() => {});
-    this._set('running'); return Promise.resolve();
+    return this._soon(() => this._set('running'));
   }
-  suspend() { if (this.state !== 'interrupted') this._set('suspended'); return Promise.resolve(); }
+  suspend() { return this._soon(() => { if (this.state !== 'interrupted' && this.state !== 'closed') this._set('suspended'); }); }
+  _soon(fn) { if (!this.mode.lag) { fn(); return Promise.resolve(); } return new Promise((r) => setTimeout(() => { fn(); r(); }, this.mode.lag)); }
   close() { this.closes++; this._set('closed'); return this.mode.hang ? new Promise(() => {}) : Promise.resolve(); }
   createGain() { const n = new Node(); n.gain = new Param(1); return n; }
   createAnalyser() {
@@ -246,7 +250,9 @@ export function audioClockTests({ ok, eq, near }) {
         a.play(buffer, { leadIn: 1.2, offset: 30, rate });
         const src = ctx.sources[ctx.sources.length - 1];
         eq(a.rate, rate); eq(src.playbackRate.value, rate, 'playbackRate');
-        near(src.startArgs.offset, 28.8, 1e-9, 'the run-in is music'); eq(src.startArgs.when, ctx.currentTime, 'at once');
+        const ahead = src.startArgs.when - ctx.currentTime;
+        ok(ahead > 0.02 && ahead < 0.05, 'at once, but not in a moment that may be over already');
+        near(src.startArgs.offset, 28.8 + ahead * rate, 1e-9, 'the run-in is music, and that moment is counted');
         near(a.songTime(), 28.8 - (LAT + 0.04) * rate, CHUNK * rate + 0.002, 'latency and offset are real seconds');
         const t0 = realT, s0 = a.songTime();
         let prev = s0;
@@ -254,7 +260,7 @@ export function audioClockTests({ ok, eq, near }) {
         near(prev - s0, (realT - t0) * rate, 0.004 + CHUNK * rate, 'song seconds per real second');
         near(a.perfToSongTime(realT * 1000 - 20), a.songTime() - 0.02 * rate, 0.0005 * rate + 1e-6, 'a touch of 20 ms ago');
         // heard = position of the source, minus latency and offset
-        const heard = 28.8 + (ctx.currentTime - src.startArgs.when - LAT - 0.04) * rate;
+        const heard = src.startArgs.offset + (ctx.currentTime - src.startArgs.when - LAT - 0.04) * rate;
         near(a.songTime(), heard, CHUNK * rate + 0.004, 'in step with the source');
         a.setOffsetMs(-60); near(a.songTime(), heard + 0.1 * rate, CHUNK * rate + 0.004, 'offset changed live');
         const p = a.pause();
@@ -286,16 +292,36 @@ export function audioClockTests({ ok, eq, near }) {
       const ctx = current;
       a.play(buffer, { leadIn: 1.5, offset: 20, rate: 0.8 });
       const old = a._src, oldGain = a._gain;
-      eq(oldGain.gain.log[0][1], 0, 'starts silent'); near(oldGain.gain.log[1][0] - ctx.currentTime, 0.25, 1e-9);
+      eq(oldGain.gain.log[0][1], 0, 'starts silent'); near(oldGain.gain.log[1][0] - ctx.currentTime, 0.28, 1e-9);
       realT += 5; a.songTime();
       a.play(buffer, { leadIn: 1.5, offset: 20, rate: 0.85 });
       const now = ctx.currentTime;
-      eq(oldGain.gain.log.length, 2); eq(oldGain.gain.log[0][1], 1, 'from where it is'); eq(oldGain.gain.log[1][1], 0);
-      near(oldGain.gain.log[1][0] - now, 0.06, 1e-9); ok(old.stopAt > now + 0.05 && old.stopAt < now + 0.15, 'then it stops');
-      ok(a._src !== old && a._src.startArgs.when === now, 'the new one is already there'); near(a.songTime(), 18.5 - LAT * 0.85, 0.02);
+      const [hold, end] = oldGain.gain.log.slice(-2); eq(hold[1], 1, 'from where it is'); eq(end[1], 0);
+      near(end[0] - now, 0.07, 1e-9); ok(old.stopAt > now + 0.05 && old.stopAt < now + 0.15, 'then it stops');
+      ok(a._src !== old && a._src.startArgs.when < now + 0.05, 'the new one is already there'); near(a.songTime(), 18.5 - LAT * 0.85, 0.02);
       a.play(buffer, { leadIn: 2 });
       eq((a._gain.gain.log || []).length, 0, 'a whole song from its start has no fade');
       a.stop();
+    }],
+    ['audio: a fade out that begins inside the fade in bends it a moment ahead and leaves its past alone (or it clicks)', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.unlock(); realT += 0.1;
+      const ctx = current;
+      a.play(buffer, { leadIn: 1, offset: 20 });
+      const g = a._gain.gain, t0 = g.log[0][0]; realT += 0.1;
+      a.play(buffer, { leadIn: 1, offset: 20 });
+      eq(g.log.length, 3); eq(g.log[0].join(), `${t0},0`, 'the start of the ramp is still there');
+      const at = ctx.currentTime + 0.01; near(g.log[1][0], at, 1e-9); near(g.log[1][1], (at - t0) / 0.25, 1e-9, 'on the same line as before');
+      near(g.log[2][0], at + 0.06, 1e-9); eq(g.log[2][1], 0);
+      a.stop(); a.playPreview(buffer, 10, 12);
+      const c = a._pv.cycles[0], v = c.g.gain; realT += 0.4;
+      eq(g.first, 0, 'silent also before the ramp: a source may come a sample early'); eq(v.first, 0);
+      a.setPreviewRate(1.2); eq(v.log[0].join(), `${c.t0},0`); near(v.log[1][1], (v.log[1][0] - c.t0) / 0.9, 1e-9); realT += 0.1;
+      a.stopPreview(0.3); eq(v.log.length, 4, 'start, two bends, end'); near(v.log[3][0], ctx.currentTime + 0.31, 1e-9); ok(c.s.stopAt > v.log[3][0]);
+      a.playPreview(buffer, 10, 12);                     // stopped before it began
+      const w = a._pv.cycles[0].g.gain; a.stopPreview(); ok(w.log.every((e) => e[1] === 0), 'nothing to hear');
     }],
     ['audio: the speed of a preview changes while it sounds, and the loop stays in order', async () => {
       const AudioEngine = await loadEngine();
@@ -309,9 +335,9 @@ export function audioClockTests({ ok, eq, near }) {
       eq(c.s.startArgs.offset, 40); eq(c.s.startArgs.dur, 12, 'song seconds'); near(c.end - c.t0, 24, 1e-9, 'real seconds');
       realT += 6.06; a.setPreviewRate(1);                      // 3 of 12 song seconds are gone
       eq(c.s.playbackRate.value, 1); near(c.end - ctx.currentTime, 9, 0.03, 'the rest at full speed');
-      const log = c.g.gain.log; near(log[log.length - 1][0], c.end, 1e-9, 'silent exactly at the end'); eq(log[log.length - 1][1], 0); eq(log[0][1], 1);
+      const log = c.g.gain.log; near(log[log.length - 1][0], c.end, 1e-9, 'silent exactly at the end'); eq(log[log.length - 1][1], 0); eq(log.at(-3)[1], 1);
       realT += 8.8; a.setPreviewRate(1.5);                     // inside the fade out
-      const v = c.g.gain.log[0][1]; ok(v > 0.1 && v < 0.25, `from the level of now (${v})`); near(c.end - ctx.currentTime, 0.2 / 1.5, 0.03);
+      const v = c.g.gain.log.at(-2)[1]; ok(v > 0.1 && v < 0.25, `from the level of now (${v})`); near(c.end - ctx.currentTime, 0.2 / 1.5, 0.03);
       await run(a, 1, { speed: 4 });
       c.s.onended();
       eq(a._pv.cycles.length, 1, 'the next turn'); const d = a._pv.cycles[0];
@@ -398,7 +424,7 @@ export function audioClockTests({ ok, eq, near }) {
         await run(a, 1.6, { frame: () => { a.levels(); a.songTime(); } });
         eq(old.closes, 1, `replaced (${JSON.stringify(mode)})`); eq(made.length, 2); eq(openContexts(), 1);
         ok(a.isRunning() && a.state === 'playing' && !a.dead); ok(a.songTime() > p + 0.2, 'the song goes on'); ok(a.songTime() < p + 2);
-        near(a._src.startArgs.offset, p + LAT, 0.13, 'from where it was');
+        near(a._src.startArgs.offset, p + LAT, 0.16, 'from where it was');       // the clock may have been 0.12 ahead
         a.stop();
       }
     }],
@@ -465,6 +491,52 @@ export function audioClockTests({ ok, eq, near }) {
       await run(a, 0.5, { frame: () => a.songTime() });
       a._drop(); a.ensureContext();
       eq(a.songTime(), p); near(a._src.startArgs.when - current.currentTime, 1.5, 0.12); near(a._src.startArgs.offset, p + LAT, 1e-6);
+      a.stop();
+    }],
+    ['audio: one touch makes several events, and a context takes a moment to wake: it is not thrown away meanwhile', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      nextMode = { lag: 60 };
+      const a = new AudioEngine();
+      a.ensureContext(); await run(a, 1.2);              // made at the start, first tap later
+      for (let i = 0; i < 3; i++) { a.unlock(); await run(a, 0.02); }
+      await run(a, 0.2); eq(made.length, 1, 'first tap'); eq(a.contextState, 'running');
+      await run(a, 0.9);
+      a.setBackground(true); await run(a, 0.2); a.setBackground(false); await run(a, 0.02); a.unlock();
+      await run(a, 0.3); eq(made.length, 1, 'a tap just after a short look elsewhere'); eq(a.contextState, 'running');
+      a.setBackground(true); a.setBackground(false);     // back before suspend() has taken effect
+      await run(a, 0.3); eq(a.contextState, 'running', 'it does not stay asleep'); eq(made.length, 1);
+    }],
+    ['audio: contexts that run for a moment and die are not made for ever', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.unlock(); await run(a, 0.2);
+      a.playPreview(buffer, 10, 12);
+      nextMode = { dies: 0.1 }; current.mode = { stuck: true };
+      await run(a, 5);
+      eq(made.length, 3, 'two tries'); ok(a.dead); eq(openContexts(), 1);
+      nextMode = null; eq((await until(a, a.unlock()))[0], true); ok(!a.dead);
+      a._rebuilds = 2; await run(a, 0.3); eq(a._rebuilds, 2); realT += 5; await run(a, 0.1); eq(a._rebuilds, 0, 'proven good: the count starts again');
+      a.stopPreview(0);
+    }],
+    ['audio: a page that stood still is not a dead clock; a song without sound says so', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine(), told = [];
+      a.onInterrupt = (why) => { told.push(why); };
+      a.unlock(); await run(a, 0.2);
+      a.play(buffer, { leadIn: 0.5 }); await run(a, 0.2);
+      const t = current.currentTime;                     // some browsers tell the page the new time only after its next picture
+      Object.defineProperty(current, 'currentTime', { get: () => t, configurable: true });
+      realT += 1.5; a.levels(); delete current.currentTime;
+      await run(a, 0.2); eq(told.length, 0); eq(made.length, 1);
+      a._rebuilds = 2; a._builtAt = realT; current.mode = { stuck: true };
+      await run(a, 1); eq(told.join(), 'stalled', 'also when no try is left'); eq(made.length, 1);
+      a.stop(); told.length = 0; a._rebuilds = 0;
+      nextMode = { deaf: true }; current.mode = nextMode; current._set('interrupted');
+      a.play(buffer, { leadIn: 0.5 }); await run(a, 2.4);
+      eq(told.join(), 'dead', 'a song that never gets going'); eq(openContexts(), 1);
       a.stop();
     }],
     ['audio: in a browser a new context may sleep until the next tap: it is not replaced again and again', async () => {

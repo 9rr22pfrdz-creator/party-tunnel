@@ -39,12 +39,15 @@ export function pickLang(saved, wishes = []) {
 }
 
 let code = 'en', words = {}, base = {};
-let int = null, pct = null, per = null;
+let int = null, pct = null, per = null, asked = 0;
 
 export const lang = () => code;
+/** → the language now in use; null when another one was asked for meanwhile. One that does not load changes nothing (English at the first start). */
 export async function loadLang(want) {
-  const c = known(want) ? want : 'en';
+  const c = known(want) ? want : 'en', n = ++asked;
   const [en, own] = await Promise.all([import('./lang/en.js'), c === 'en' ? null : import(`./lang/${c}.js`).catch((e) => { console.error('[lang]', c, e); return null; })]);
+  if (n !== asked) return null;
+  if (c !== 'en' && !own && int) return code;
   base = en.default; words = own ? own.default : base; code = c === 'en' || own ? c : 'en';
   int = new Intl.NumberFormat(code, { maximumFractionDigits: 0, useGrouping: true });
   pct = new Intl.NumberFormat(code, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
