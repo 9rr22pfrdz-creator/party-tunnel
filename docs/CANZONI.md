@@ -4,12 +4,12 @@ Le genera il cliente con Suno (piano Pro) e le manda **una per volta: brano inte
 24 dicembre 2026 su quello che avevano insegnato le prime sei. **Provati sei (Chiptune, Afro house, Happy hardcore, Cyber metal, Jersey
 club, Drum and bass): funzionano così come sono**, riff chiaro, due o tre drop. Quattro erano già lunghe giuste; Happy hardcore e Jersey club uscite di 1:21, allungate qui.
 
-## Nel gioco (15)
+## Nel gioco (16)
 
 1 Synthwave (Neon Horizon) · 2 Moombahton (Tropic Voltage) · 4 Nu-disco (Mirrorball Fever) · 8 Drift phonk, due versioni (Midnight
 Cowbell, Ghost Drift) · 13 Melodic dubstep (Gravity Bloom) · 17 Chiptune (Pixel Rush) · 5 Afro house (Marimba Moon) · 19 Happy
-hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede). I titoli dal chiptune in poi sono
-provvisori. Arrivata, mappe in lavorazione: 14 Psytrance (Acid Euphoria, titolo del cliente).
+hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede) · 14 Psytrance (Acid Euphoria, titolo del cliente). I titoli dal chiptune in poi sono
+provvisori.
 
 Da sapere su Chiptune e Afro house, se si rileggono: in Chiptune la melodia **non è nelle tracce separate** nelle battute 0–23 e 67–74, in Afro
 house la marimba manca nelle battute 16–19: nel brano intero c'è, quindi va letta lì. In `analysis/chiptune.json` i due «drop» sono stati

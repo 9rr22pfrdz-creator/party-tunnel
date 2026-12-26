@@ -1,0 +1,122 @@
+# Acid Euphoria (psytrance, 144 BPM), Esperto. What the song does, bar by bar, is written at the top of psytrance.hard.txt. Same cuts as
+# Difficile, same parts for the thumbs (from 80 as well), plus what Difficile leaves out:
+#   the theme whole     60-61 and its returns: all ten notes, three 16ths apart, under one thumb while the other keeps the four kicks. The
+#                       thumb draws THE HELIX: every cut turns the same way round (down, up-in, out, down-in, up, down-out, in, up-out ...),
+#                       so that no two are alike and none comes back to where it was. 64-65 the other thumb, mirrored; in 68-69 the
+#                       helix turns the other way, with the claps
+#   the gallop          62 66 70 71 80 81: the kick thumb adds the step 2 before the kick 4 (0 2 4), the other one taps the 3: 2-3-4, ba-da-DUM,
+#                       climbing the rows; in 70 80 81 also 10-11-12. Never in the first two bars of a drop
+#   the acid riff       32-39: 3 6 11 (and 14 in the odd bars), from 36 also the 8, kick and D# together, 36-38 climb with the filter
+#   fills               19 21 = 3 6 9 11 14; 23 = three groups of three against the kick, then air
+#   the hook            28-31 whole, in canon, both thumbs together on the 8 (closing, up, up)
+#   the hammer          52-53 every chord change is a pair of 16ths, 56-57 (after the impact) also threes, 58-59 pairs, then four in a row up
+#                       the rows, 59:06 alone where the synth holds, 8-9-10 and into 59:12; nothing on the steps where the synth does not strike
+#   48-51               the staircase of three, in 51 the kick doubles its pace
+#   final               76 78 the clap with both thumbs and then the stab 15; 80 the gallop under it, the fullest bar; 79 the accents 9 11; 82-83 the hook
+# Runs of 16ths: threes, two of them a bar at most, and the one run of four (59:00). No longer ones: the sixteenths of this song are carpet.
+# One empty beat at least every four bars: 32-39 on the held 11-12, 63 before the stab, 67, 71:08, 75, 78:08, 79, 83:08.
+# Warnings kept: riff 30 % = the tune in threes, two bars long, with a fill in the second (see Difficile); corner = low pairs of the kick
+# thumb in place; hidden-table = no arrow is hidden in the full sum, upright and small screens included; queue 56:06 = the hammer after
+# the impact, for a moment; outer lanes 89 % = the thumb on the kick keeps out of the way of the helix.
+k   = 0 D00, 4 U01, 8 D00, 12 U01
+kc  = 0 D00, 4 U02, 8 D00, 12 U01
+kw  = 0 D00, 4 UI01, 8 D10, 12 UO01
+kt  = 0 DI00, 4 O01, 8 UI00
+ku  = 0 DI00, 4 UO01, 8 D10, 12 UO01
+g5  = 0 DO00, 2 UI01, 4 DO01, 8 UI02, 12 DO01
+g6  = 0 DO00, 2 UI00, 4 DO01, 8 UI01, 10 DO01, 12 UI02
+h1  = 0 D00, 3 UI01, 6 O02, 9 DI01, 12 U11, 15 DO02
+h2  = 2 I01, 5 UO11, 8 D01, 11 UI00, 14 O10
+c1  = 0 D00, 3 UO01, 6 I02, 9 DO11, 12 U02, 15 DI02
+c2  = 2 O11, 5 UI01, 8 D01, 11 UO00, 14 I00
+# intro
+ 2 | 2 D01, 14 U01                | 8 D01
+ 3 | 7 D01, 12 U02                | 4 U01, 10 D01, 12 U02
+ 4 | 4 DO01, 10 UI01              | 1 DO01, 7 UI01, 13 D02
+ 5 | 0 D02, 6 U01, 12 D00         | 3 U11, 9 DO01
+ 6 | 4 U01, 12 DO00               | 0 UI01, 8 DO00, 14 UI01
+ 7 | 0 UI01, 8 DO01, 14 UI02      | 4 D00, 12 U01
+ 8 | 6 D01, 14 UO01               | k
+9 | 6 DI01, 14 U01               | kw
+10 | 0 D02, 8 U11, 14 D11         | 4 D02, 12 U11
+11 | 3 U01, 8 D00, 10 U00         | 0 D01, 6 U00
+12 | 6 DO01, 14 UI01              | kw
+13 | 6 DO01, 14 UI02              | k
+14 | 2 DO01, 6 UI02, 10 DO01, 14 UI11 | kw
+15 | 6 D01, 10 U02                | kt
+# drop 1
+16 | k                            | 0 D00, 3 U01, 6 D02, 14 U02
+17 | kw                           | 3 D01, 6 U01, 14 D02
+18 | ku                           | 4 U01, 7 DI02, 10 UO11, 13 D01
+19 | kw                           | 3 U11, 6 D02, 9 U01, 11 D01, 14 UO02
+20 | k                            | 4 DI01, 7 UO11, 10 D02, 13 U01
+21 | kw                           | 3 DO01, 6 UI02, 9 DO01, 11 UI01, 14 DO02
+22 | k                            | 4 U01, 7 D11, 10 U02, 13 D01
+23 | 0 D00, 2 U00, 4 D00, 6 U01, 8 D01 | 3 UO02, 7 D11, 10 U00
+24 | 2 U01, 6 D11, 10 U02, 15 D02 | k
+25 | 2 U01, 6 D11, 10 UO01, 14 DI02 | kw
+26 | 2 U01, 6 D01, 10 UO11, 15 D02 | k
+27 | 2 UO01, 5 D11, 14 U02        | 0 D00, 4 U01, 8 D00, 14 U02
+# break
+28 | 5 DO01, 8 I01, 11 UO02       | 2 DO02, 8 I01, 14 UO02
+29 | 2 D02, 8 UI01, 14 O11        | 5 D01, 8 UI01, 11 O11
+30 | 2 DI02, 8 U11, 14 DO02       | 5 DI01, 8 U01, 11 DO02
+31 | 5 I01, 11 UO02               | 2 I02, 8 UO11
+# drop 2
+32 | kw                           | 0 D00, 3 UO01, 6 DI02, 11 O11
+33 | kc                           | 3 UI01, 6 DO02, 11 I01, 14 DO01
+34 | kw                           | 3 U01, 6 DI02, 11 O11
+35 | kc                           | 3 UI01, 6 DO02, 11 I02, 14 DO01
+36 | kw                           | 3 U11, 6 DI00, 8 UO01, 11 DI11
+37 | kc                           | 3 UO01, 6 DI01, 8 UO02, 11 DI01, 14 O11
+38 | k                            | 3 UI11, 6 DO01, 8 UI02, 11 DO01
+39 | kt                           | 3 UI01, 6 DO01, 8 UI02, 11 O02
+40 | 0 D00, 2 U01, 5 D11, 8 U01, 10 D02, 13 U01 | 0 DI00, 4 U01, 8 D00, 12 U01
+41 | 0 D00, 6 UO02, 12 DI01, 14 UO02 | k
+42 | 2 D01, 4 U01, 8 D01, 10 U02, 14 D01 | k
+43 | 0 U02, 6 D02, 10 U02         | kt
+# chords
+44 | 0 D00, 5 UI00, 11 DO01       | 0 D00, 8 U02, 14 D11
+45 | 1 UI00, 7 D10, 13 UI01       | 4 U02, 10 D11
+46 | 0 DO00, 3 UI00, 9 DO01, 15 UI00 | 0 U02, 6 DO02, 12 UI11
+47 | 5 DO00, 11 UI01              | 2 D02, 8 U11, 14 D01
+48 | 0 D00, 8 U01                 | 4 U02, 10 D02, 14 U01
+49 | 0 D00, 8 U01                 | 2 DI00, 6 UO02, 10 DI01, 14 UO00
+50 | 0 D00, 8 U01                 | 2 DI02, 6 UO01, 10 DI00, 14 UO02
+51 | 0 D00, 4 U01, 8 D01, 10 U01  | 2 D01, 6 U00
+# build
+52 | 0 DO01, 6 UI02, 10 DO01, 14 UI02 | 0 DO01, 7 UI02, 11 DO01, 15 UI02
+53 | 1 D01, 8 U01, 12 D00         | 2 D01, 9 U01
+54 | 4 U02, 10 D00                | 4 D00, 10 U02
+55 | 0 U02, 6 D00, 11 U01         | 0 D00, 6 U02, 10 D01, 12 U02
+56 | 0 D00, 7 UI01, 10 DO01, 14 UI02 | 0 D00, 6 UI01, 8 DO01, 11 UI01, 15 DO02
+57 | 1 DO02, 9 UI01               | 2 UI02, 8 DO01, 10 UI01, 12 DO01
+58 | 4 DO00, 10 UI00, 13 DO00     | 5 UI00, 12 DO00
+59 | 1 UI00, 3 DO01, 8 UI01, 10 DO01, 12 UI02 | 0 UI00, 2 DO01, 6 UI01, 9 DO01, 12 UI02
+# big drop
+60 | kw                           | h1
+61 | k                            | h2
+62 | g5                           | 3 UI01, 7 D11, 11 U02
+63 | 0 UI01, 4 DO00, 8 UI01       | 3 DO01, 7 UI01, 14 D02
+64 | h1                           | 4 U01, 8 D00, 12 U01
+65 | h2                           | k
+66 | 3 UI01, 7 D11, 11 U02        | g5
+67 | 3 DO01, 7 UI02               | 0 UI01, 4 DO00, 8 UI01
+68 | kc                           | c1
+69 | kw                           | c2
+70 | g6                           | 3 UO01, 7 D02, 11 U01, 15 D02
+71 | g5                           | 3 U01, 7 DO11, 14 I02
+# lighter
+72 | 0 UO01, 6 D02, 12 UI01       | 3 UO02, 9 D01, 12 UI01, 15 O11
+73 | 2 O11, 8 DI01, 14 U02        | 5 DI01, 11 U02
+74 | 3 D01, 7 U01, 11 D02         | k
+75 | 3 U01, 7 D01, 10 U02         | 0 D00, 4 U01
+# final drop
+76 | 0 D00, 3 U01, 7 D11, 12 U01, 15 D02 | kc
+77 | 2 U02, 7 DO01, 10 I01        | kw
+78 | 3 UO02, 7 D11, 12 U01, 15 D02 | kc
+79 | 2 UI01, 9 D01, 11 U02        | kw
+80 | g6                           | 0 D00, 3 U01, 7 D01, 11 U01, 15 D02
+81 | g6                           | 3 U01, 7 D11, 11 U01
+82 | k                            | 5 D01, 8 U02, 11 D11, 14 U02
+83 | kt, 12 D00                   | 1 D02, 5 U01, 12 D00

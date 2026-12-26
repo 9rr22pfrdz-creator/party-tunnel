@@ -1,0 +1,128 @@
+# Acid Euphoria (psytrance, 144 BPM), Esperto+. The header of psytrance.hard.txt reads the song bar by bar. Every hit of Esperto is here. An 8th lasts
+# 0.21 s, a 16th 0.104 s. THE KEY of the song, a tune that moves every THREE 16ths over a kick that never leaves 0 4 8 12, becomes the test of this level:
+# in the drops one thumb is the whole drum in 8ths (kick going down to the inner lane, the hat or the bass after it going up to the outer one), the other the tune.
+#   2-15    intro   the slides from thumb to thumb; from 8 the 8ths of the hats; 10-11 both thumbs glide from the ceiling to the floor; 14 the first pump; 15 in doubles
+#   16-23   drop 1  L kick and bass, R swells 1 4 7 10 13 and the fills; 23 the fill whole, a run of nine, then air
+#   24-27   gallop  R the whole drum for the first time, L the end of each group of three (3 7 11 15), the laser falls from the ceiling on 15
+#   28-31   break   the hook alone, both thumbs, quarter turns (down, out, up / up, in, down): slow, round, no drums. It breathes
+#   32-39   drop 2  THE FILTER OPENS: 32-33 the 3 6 11 of the riff, 34-35 also 5 7, dark again in 36-37, 38, and in 39 every stroke, twelve 16ths and the clap
+#   40-43           R drum, L the notes that leave the C; doubles in 8ths
+#   44-51   chords  the hook in two voices, then the staircase of 4; 51 the plucks run up to the hole
+#   52-59   build   the synth hammers each chord: threes in 52-53, longer in 56-57, 54-55 a see-saw with a quarter turn inside; 58-59 eleven 16ths climb from the
+#                   floor to the ceiling, both hands up, the stop. On the steps where the synth holds nothing is cut
+#   60-71   drop 3  the theme whole, ten notes, L drum R theme; 64-67 thumbs swapped; 62 66 the gallop as a run of nine; 63 the stab alone
+#   72-75   lighter the theme once more as the helix of Esperto, over the four kicks: rest for the eyes
+#   76-83   final   76 77 80 81 drum and gallop, 78 the run of thirteen that climbs, 79 the accents 9 11 13 against the drum, 82-83 the hook, one empty beat, the last hit of Esperto
+# THE SIGNATURE, THE GEARS (68-71, only there). The small wheel (L) turns every 2, the big one (R) every 3 and with a quarter turn at each tooth: down on the
+#   floor, out, up at the ceiling, in, down again. Their teeth meet every 6 (68:0 6 12, 69:2 8 14): always a double, both down, both up. 60-61 and 64-65 have the same
+#   rhythm without the quarter turns: whoever learnt it there can read it here. 70: the wheels lock and climb together, thirteen 16ths; 71 both burst open.
+# Same riff = same rhythm: 60 64 68, 61 65 69, 62 66, 18 20 22, 19 21, 32 36, 33 37, 34 38.
+# Left out on purpose: the bass and the hats on 1 5 9 13 (carpet) but in the runs, where the synth strikes them too; 14 of 31 and 67, the air before the drops;
+# 1 of 23, 6 of 27, 6 and 14 of 40 (hats), 10 of 60 64 68 (one tooth less, a thumb in 8ths needs a breath every two bars).
+# Warnings kept. Riff 27 %: a tune in threes closes its circle in two bars and every second bar is a fill (Esperto 31 %). Accents: the kick is equally loud
+#   everywhere; the doubles are where kick and tune meet. Corner: the low kick, 0.4 s apart. New figure 43:04: two hats alone at the end of the phrase, one
+#   thumb that has played 8ths since 24. Set-flat 27-31: the hook has five notes and no more; there the growth is in the doubles.
+# --- the kick
+k    = 0 D00, 4 U01, 8 D00, 12 U01
+kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
+# --- kick and open hat: the whole drum in 8ths, down to the inner lane, up to the outer one
+drum = 0 D10, 2 UO01, 4 D11, 6 U01, 8 D10, 10 UO01, 12 D11, 14 U01
+dru7 = 0 D10, 2 UO01, 4 D11, 6 U01, 8 D10, 10 UO01, 12 D11
+und7 = 0 UO01, 2 D11, 4 U01, 6 D10, 8 UO01, 10 D11, 12 U01
+# --- kick with the 16th before it (2 3 4, 10 11 12; the 3 and the 11 are the other thumb's)
+gal  = 0 D00, 2 U01, 4 D10, 8 UO01, 10 D11, 12 U01
+# --- the gears: seven strokes that keep step with the threes of the tune, eight for its second bar
+gea1 = 0 D10, 2 U01, 4 D10, 6 U01, 8 DO01, 12 DI01, 14 U01
+gea2 = 0 D10, 2 U01, 4 D10, 6 UO01, 8 D11, 10 U01, 12 D10, 14 UO01
+# intro
+ 2 | 2 D01, 14 U01                                      | 8 D01
+ 3 | 7 D01, 10 U02, 12 D02                              | 4 U01, 8 D01, 10 U02, 12 D02
+ 4 | 0 U01, 4 D01, 8 U01, 12 D01                        | 1 U01, 4 DO01, 7 UI01, 10 DO11, 13 UO02
+ 5 | 0 U02, 4 D01, 8 UO11, 12 D00                       | 0 D01, 3 U11, 6 DO01, 9 UI02
+ 6 | 0 U02, 4 D10, 8 U01, 12 D00                        | 0 D02, 6 U01, 12 D01, 14 U02
+ 7 | 0 U01, 4 D11, 8 U02                                | 0 D11, 6 U01, 12 D11, 14 UO02
+ 8 | kw                                                 | 2 D01, 6 U01, 10 D11, 14 UO02
+ 9 | 0 D00, 4 UO01, 8 D10, 12 U01                       | 2 DI01, 6 O01, 10 UI01, 14 D02
+10 | 0 D02, 4 UO11, 8 D01, 12 UO10, 14 D00                | 0 U02, 4 DO01, 8 U01, 12 DO00, 14 U00
+11 | 0 U01, 4 D01, 8 U01                                | 0 D00, 3 U00, 6 D10, 10 U00
+12 | kw                                                 | 2 DO02, 6 UI01, 10 DO01, 14 UI02
+13 | 2 D01, 6 U02, 10 D11, 14 UO01                        | 0 D11, 4 U01, 8 D10, 12 UO01
+14 | 0 D11, 2 UO01, 4 D11, 6 U01, 8 D10, 10 UO01, 14 D10  | k
+15 | 0 U01, 4 D01, 6 U02, 8 D11, 10 UO02                | 0 D00, 4 U00, 6 D10, 8 UO01
+# drop 1
+16 | 0 D00, 4 U01, 8 D00, 10 U00, 12 D10                  | 0 D00, 3 U01, 6 D11, 8 UO02, 11 D11, 14 UO02
+17 | 0 UI01, 4 D10, 8 UO01, 10 D11, 12 UO01               | 3 D01, 6 U01, 8 D11, 11 UO01, 14 D02
+18 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D10                  | 1 UO01, 4 DI01, 7 UO02, 10 D11, 13 UO02
+19 | 0 U01, 2 D10, 4 UO01, 8 D10, 10 U01, 12 D11          | 3 D11, 6 UO02, 9 D01, 11 U01, 14 DO02
+20 | 0 U01, 4 D00, 8 U01, 10 D10, 12 UO01                 | 1 UI01, 4 DO01, 7 UI02, 10 DO01, 13 UO01
+21 | gal                                                  | 3 D01, 6 UI02, 9 DO01, 11 UI02, 14 DO11
+22 | 0 D00, 4 U01, 8 D00, 10 U01, 12 D10                  | 1 U01, 4 D01, 7 UO02, 10 D11, 13 UO02
+23 | 0 U01, 2 D11, 4 UO01, 6 D11, 8 UO01, 10 D11          | 3 D01, 5 U01, 7 D01, 9 U02
+24 | 3 U01, 7 D02, 11 U02, 15 D02                         | drum
+25 | 2 UO02, 5 D01, 7 U11, 11 D01, 14 UO02              | dru7
+26 | 0 D02, 3 U01, 7 D02, 11 U02, 15 D02                  | und7, 14 D10
+27 | 2 U02, 5 D01, 14 U02                                 | 0 U01, 2 D11, 4 UO01, 8 D10, 14 UO02
+# break
+28 | 2 D01, 5 O01, 8 U11, 14 D02                        | 2 D01, 8 U01, 11 O01, 14 D02
+29 | 2 U02, 8 D01, 11 I01, 14 U02                       | 2 U01, 5 I01, 8 D01, 14 U01
+30 | 2 D01, 8 U01, 11 O01, 14 D02                       | 2 D01, 5 O01, 8 U11, 14 D02
+31 | 2 U02, 8 D01, 11 U02                               | 2 U02, 5 I01, 8 D00, 11 U01
+# drop 2
+32 | 0 D00, 2 U01, 4 D10, 8 UO01, 10 D11, 12 U01          | 0 D00, 3 UO01, 6 DI02, 11 O01
+33 | gal                                                | 3 UI01, 6 DO02, 11 I01, 14 DO01
+34 | dru7                                                 | 3 U01, 5 D01, 7 UO02, 11 D01
+35 | und7                                               | 3 UI01, 5 DO01, 7 UI02, 11 O01, 14 DI02
+36 | gal                                                  | 3 UO01, 6 DI00, 8 UO01, 11 D01
+37 | gal                                                | 3 UO01, 6 DI01, 8 UO02, 11 DI01, 14 O11
+38 | dru7                                                 | 3 UI01, 5 D01, 7 UI02, 11 DO01
+39 | 0 U01, 2 D11, 4 UO01, 6 D11, 8 UO01, 10 D11, 12 UO01 | 1 UI01, 3 DO01, 5 UI01, 7 DO01, 9 UI02, 11 O02
+40 | 0 D01, 2 U01, 5 O01, 8 D01, 10 U02, 13 D01           | 0 D10, 2 UO01, 4 D11, 8 U01, 10 D10, 12 UO01
+41 | 0 U01, 4 D01, 6 UO02, 12 D00, 14 U01                 | 0 D10, 2 UO01, 4 D11, 6 U01, 8 D10, 12 UO01
+42 | 2 D01, 4 U01, 8 D01, 10 U02, 14 D01                | drum
+43 | 0 U02, 6 D11, 10 UO02                                | 0 D10, 2 UO01, 4 D11, 6 U01, 8 D10, 10 UO01
+# chords
+44 | 0 D00, 5 U01, 8 O01, 11 D00, 14 U01                  | 0 D00, 2 U01, 8 O01, 14 D11
+45 | 1 D01, 4 U01, 7 D10, 10 U01, 13 D00                | 4 U02, 7 DO01, 10 UI02
+46 | 0 U01, 3 I01, 6 D00, 9 O01, 12 U02, 15 D11         | 0 D01, 6 U02, 12 D01
+47 | 5 UO01, 8 DI01, 11 O01                             | 2 U02, 8 D01, 11 UO01, 14 D01
+48 | k                                                  | 4 U02, 10 D02, 14 U01
+49 | k                                                  | 2 DI00, 6 UO02, 10 DI01, 14 UO00
+50 | kw                                                   | 2 DI02, 6 UO01, 10 DI00, 14 UO01
+51 | 0 D00, 2 U01, 4 D10, 6 UO01, 8 D11, 10 U01           | 0 D11, 2 UO01, 5 D01, 7 U01, 9 D01, 11 U02
+# build
+52 | 0 DO01, 6 UI02, 8 DO02, 11 UI00, 14 DO02           | 0 DO01, 7 UI02, 10 DO00, 12 UI00, 15 DO02
+53 | 0 UI02, 2 D11, 9 U01                                 | 1 UI02, 8 D01, 10 U01, 12 D10
+54 | 4 D00, 7 I01, 10 U02                                 | 4 U02, 6 D11, 8 UO01, 10 D10
+55 | 0 D00, 3 I01, 6 U02, 10 D11, 12 UO01                 | 0 U02, 2 D11, 4 UO01, 6 D10, 11 UO01
+56 | 0 D00, 4 U01, 6 D11, 8 UO02, 11 D00, 14 U02          | 0 D00, 5 U01, 7 D01, 10 UO00, 12 DI00, 15 UO02
+57 | 0 D11, 2 UO01, 8 D01, 10 U01, 12 D10                 | 1 D02, 9 U01, 11 D11
+58 | 4 U00, 6 D10, 9 UO00, 12 D00, 14 U00               | 5 U00, 8 D10, 10 UO01, 13 D00, 15 U00
+59 | 0 D01, 2 U01, 4 D02, 6 U02, 9 D01, 12 UI02         | 1 D01, 3 U01, 5 D02, 8 U01, 10 D01, 12 UI02
+# big drop
+60 | gea1                                                 | 0 D00, 3 UI01, 6 O02, 9 DI01, 12 U11, 15 DO02
+61 | gea2                                                 | 2 I01, 5 UO11, 8 D01, 11 UI00, 14 O10
+62 | 0 D11, 2 U01, 4 D11, 6 UO01, 8 D11, 12 UO01          | 1 UI00, 3 DO00, 5 UI01, 7 DO01, 11 UI02
+63 | 0 D10, 2 UO01, 4 D11, 6 U01, 8 D10, 14 U01           | 3 DO01, 5 UI01, 7 DO01, 14 U01
+64 | 0 D01, 3 UI01, 6 O02, 9 DI01, 12 U11, 15 DO02        | gea1
+65 | 2 I01, 5 UO11, 8 D01, 11 UI00, 14 O10                | gea2
+66 | 1 UI00, 3 DO00, 5 UI01, 7 DO01, 11 UI02              | 0 D11, 2 U01, 4 D11, 6 UO01, 8 D11, 12 UO01
+67 | 0 DO01, 3 UI01, 5 DO01, 7 UI02                       | 0 D10, 2 UO01, 4 D11, 8 UO01
+# the passage
+68 | gea1                                                 | 0 D00, 3 O01, 6 U02, 9 I01, 12 D00, 15 O01
+69 | 0 D10, 2 U01, 4 D10, 6 U01, 8 D10, 10 U01, 12 D10, 14 U01 | 2 U02, 5 I01, 8 D00, 11 O01, 14 U02
+70 | 0 D10, 2 U00, 4 D01, 6 U01, 8 D02, 10 U02, 12 D02    | 1 D00, 3 U00, 5 D01, 7 U01, 9 D02, 11 U02, 15 D11
+71 | 0 UO01, 2 D11, 4 UO01, 6 D11, 8 UO01, 12 D11, 14 UO01 | 3 U01, 5 D01, 7 U02, 12 D01, 14 UO01
+# lighter
+72 | 0 D01, 3 UO01, 6 I02, 9 DO11, 12 U02, 15 DI02        | 0 D10, 4 U01, 8 D10, 12 UO01
+73 | 2 O11, 5 UI01, 8 D01, 11 UO00, 14 I00                | 0 D10, 4 U01, 8 D10, 12 UO01
+74 | 3 UO01, 7 D11, 11 UO02                               | 0 D11, 2 UO01, 4 D11, 8 UO01, 12 D00
+75 | 0 D01, 3 U01, 7 D11, 10 UO02                       | 0 U01, 4 D00, 10 U01
+# final drop
+76 | 0 D00, 3 U01, 7 D11, 12 UO01, 15 D02               | drum
+77 | 2 U02, 5 D01, 7 UO01, 10 D11                         | dru7
+78 | 1 U00, 3 D00, 5 U01, 7 D01, 9 U02, 11 D02, 15 UO02   | 0 UO01, 2 D11, 4 UO01, 6 D11, 8 UO01, 10 D11, 12 UO01
+79 | 2 D01, 9 U01, 11 D01, 13 U02                         | 0 D10, 4 UO01, 8 D10, 10 UO01, 12 D11
+80 | drum                                                 | 0 U01, 3 D01, 7 UO02, 11 D02, 15 UO02
+81 | dru7                                               | 3 D01, 5 U01, 7 D11, 11 UO02
+82 | 0 U01, 4 D00, 8 U01, 12 D00                        | 2 D01, 5 O01, 8 U02, 11 I01, 14 D10
+83 | 0 U01, 4 D01, 8 U02, 12 D00                        | 1 U01, 5 D01, 8 U02, 12 D00

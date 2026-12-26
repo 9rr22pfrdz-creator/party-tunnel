@@ -1,0 +1,110 @@
+# Acid Euphoria, Facile: the Medio with things taken away (every hit exists there), only 8ths, at least a beat between hits, only up and down
+# and a few sideways cuts where the thumb has a long time to turn. The reading of the song is in psytrance.hard.txt.
+# THE KEY: the tune of this song goes every three 16ths. Every second note of it, every SIX, falls on the 8ths: that is the Facile. When the
+# tune leads, the thumbs take turns every six, evenly, across the bar lines; when the drums lead, they play kicks.
+#   2-5     every six: the hook, 2 8 14 | 4 | 4 10 | 0 6
+#   6-15    0 and 8, left and right; the thumbs open and close on 8-9, fall from the top on 10-11; 12-14 one more on 12; 15 the lift
+#   THE LIFT, before four of the drops (15, 59, 67, 75): both thumbs up, silence, both down on the one
+#   16-27   drop 1: three a bar. One thumb has the one, the other answers twice: 0 6 12, or 0 4 10 where the acid swells (18 20 22) and in 24-27
+#   28-31   the hook, every six: 2 8 14 | 2 8, then again 2 8 14 | 2 and air before the drop
+#   32-39   drop 2: kick clap kick, 0 4 8, one thumb kick, the other clap (sideways in 34 35 37 38); 36 the thumbs swap
+#   40-43   the notes that leave the C: 0 4 10 | 0 6 12 | 2 8 | 0 4
+#   44-48   every six without a stop from 44:8 to 48:10: the high voice right and left in turn; 49-51 one two three, wait, and in 51 only one two
+#   52-59   where the chord changes, 0 6 10 14 | 8 12; 54-55 two cuts outwards, two up
+#   60-71   drop 3: the theme every six (0 6 12 | 2 8 14), answered by the kicks 4 8 12 | 0 4. 71:14 the stab
+#   72-75   the theme lighter, cut sideways, one clap in each hand, the lift
+#   76-83   kick 0 8 12 | 4 8 12; at the end every six again, 82:8 14 83:4, and the last double
+# Warnings kept: start-density = the hook is every six from its first note, one single cut each 0.6 s; density-jump 12:08 = the third kick enters
+# after the drone; queue 61:14 = one place, the theme runs into the kicks; accents = the doubles sit on the drops, on the hits 44 52 56, on the
+# lifts and at the end, where the whole mix is not at its loudest.
+# intro
+ 2 | 2 D01, 14 U01                | 8 D01
+ 3 | 12 D00                       | 4 U01
+ 4 | 10 U01                       | 4 D01
+ 5 | 6 D01                        | 0 U01
+ 6 | 0 U01                        | 8 D00
+ 7 | 0 D00                        | 8 U01
+ 8 | 0 O01                        | 8 O01
+ 9 | 0 I01                        | 8 I01
+10 | 0 D02                        | 8 D02
+11 | 0 U01                        | 6 U00
+12 | 0 D00, 12 U01                | 8 D01
+13 | 8 D00                        | 0 U01, 12 D00
+14 | 0 U01, 12 D00                | 8 U01
+15 | 4 U02                        | 4 U02
+# drop 1
+16 | 0 D00                        | 0 D00, 6 U11, 12 D01
+17 | 0 U01                        | 6 U11, 12 D01
+18 | 0 D00                        | 4 U02, 10 D11
+19 | 0 U01                        | 6 U11, 12 D01
+20 | 0 O01                        | 4 U02, 10 D11
+21 | 0 I01                        | 6 U11, 12 D01
+22 | 0 D00                        | 4 U02, 10 D11
+23 | 0 U01                        | 6 U01
+24 | 4 D01, 10 U11                | 0 D00
+25 | 4 D01, 10 U11                | 0 O01
+26 | 4 D01, 10 U11                | 0 I01
+27 | 4 D01, 14 U02                | 0 U01
+# break
+28 | 8 D01                        | 2 O01, 14 D02
+29 | 2 U02                        | 8 U11
+30 | 2 D01, 14 U02                | 8 D01
+31 | -                            | 2 U02
+# drop 2
+32 | 0 D00, 8 U01                 | 0 D00
+33 | 0 D00, 8 U01                 | 4 U11
+34 | 0 D00, 8 U01                 | 4 O11
+35 | 0 D00, 8 U01                 | 4 I11
+36 | 4 D11                        | 0 D00, 8 U01
+37 | 4 O11                        | 0 D00, 8 U01
+38 | 4 I11                        | 0 D00, 8 U01
+39 | 4 U11                        | 0 D00
+40 | 0 D00, 10 U02                | 4 U01
+41 | 6 D02                        | 0 D01, 12 U01
+42 | 2 O02                        | 8 D01
+43 | 0 U01                        | 4 U01
+# chords
+44 | 0 D00, 14 U01                | 0 D00, 8 U02
+45 | 10 O11                       | 4 D02
+46 | 6 I01                        | 0 U02, 12 D11
+47 | 2 D01, 14 U01                | 8 U02
+48 | 10 D11                       | 4 O01
+49 | 6 U02                        | 2 U01, 10 D01
+50 | 6 D01                        | 2 U02, 10 D00
+51 | 2 U01                        | 6 U01
+# build
+52 | 0 D00, 6 U02, 14 D02         | 0 D00, 10 U01
+53 | 12 U01                       | 8 D11
+54 | 10 O01                       | 4 O01
+55 | 6 U02                        | 0 U02
+56 | 0 D00, 10 U01                | 0 D00, 6 U02, 14 D02
+57 | 8 D11                        | 12 U01
+58 | 4 O01                        | 10 D01
+59 | 6 U02                        | 6 U02
+# big drop
+60 | 0 D00, 12 U01                | 0 D00, 6 U02
+61 | 8 D11                        | 2 D01, 14 U01
+62 | 4 U01, 12 D00                | 8 D00
+63 | 4 U01                        | 0 U01
+64 | 0 D00, 12 U01                | 6 O02
+65 | 8 D11                        | 2 D01, 14 U01
+66 | 4 U01, 12 D00                | 8 D00
+67 | 4 U02                        | 4 U02
+68 | 0 D00, 6 U02                 | 0 D00, 12 U01
+69 | 2 D01, 14 U01                | 8 D11
+70 | 8 D00                        | 4 U01, 12 D00
+71 | 0 U01, 14 D02                | 4 U11
+# lighter
+72 | 12 U01                       | 6 O02
+73 | 8 O01                        | 2 I01
+74 | 12 D01                       | 4 D01
+75 | 4 U02                        | 4 U02
+# final drop
+76 | 0 D00, 12 U01                | 0 D00, 8 U01
+77 | 8 D00                        | 4 D00, 12 U01
+78 | 0 U01, 12 D00                | 8 D00
+79 | 8 U01                        | 4 U01, 12 D00
+80 | 0 D00, 12 U01                | 8 U01
+81 | 8 D00                        | 4 D00, 12 U01
+82 | 0 U01, 14 O01                | 8 D01
+83 | 12 D00                       | 4 U01, 12 D00

@@ -843,7 +843,43 @@
         "hueA": 68,
         "hueB": 175
       },
-      "difficulties": []
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/psytrance.easy.json",
+          "noteCount": 223,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/psytrance.normal.json",
+          "noteCount": 326,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/psytrance.hard.json",
+          "noteCount": 449,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/psytrance.expert.json",
+          "noteCount": 580,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/psytrance.expertplus.json",
+          "noteCount": 813,
+          "level": 13
+        }
+      ]
     }
   ]
 }
