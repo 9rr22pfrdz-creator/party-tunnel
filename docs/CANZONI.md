@@ -39,6 +39,8 @@ finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'e
 
 ## Da generare (5), nell'ordine consigliato
 
+Questa lista il cliente la legge nell'artefatto «Prompt Suno mancanti»: quando arriva una canzone, toglierla **anche da lì**.
+
 1. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`
 2. **n. 11 Trance**: `uplifting trance, 138 bpm, driving kick and offbeat bass, catchy plucked supersaw melody, short intro, short euphoric breakdown, snare roll build-ups, two massive emotional drops, instrumental`
 3. **n. 15 Future bass**: `future bass, 150 bpm, bright supersaw chord stabs, catchy plucky synth lead, punchy drums, big snare, colorful and playful, snare roll build-ups, two euphoric drops, short intro, instrumental`
