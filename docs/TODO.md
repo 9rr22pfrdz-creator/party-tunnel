@@ -202,7 +202,12 @@ Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti 
 - app per Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
 
-## Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
+## Menu: si riparte (26 dicembre 2026, terza tornata) — nel gioco non toccare niente finché non sceglie
+Provato il menu tutto a tagli qui sotto, il cliente dice: **troppo tagliare**, concetto da rivedere. Il taglio resta solo in due punti: schermata d'inizio, e avvio della
+canzone (dopo aver scelto album, brano, difficoltà, sentito l'anteprima e visto il punteggio). Tutto il resto si tocca e si scorre. Restano valide: anteprime, niente
+tagli dal bordo sinistro, gesto indietro dal bordo, fine canzone con Riprova / Prossima / Brani / Album. Mostrate quattro impostazioni, si aspetta la scelta.
+
+## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
 Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
 **solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
 Percorso: avvio («Taglia per iniziare») → Album → canzoni → difficoltà (tagliarla fa partire). Se si tocca: schermo scuro, dito finto, «Non toccare: taglia!».
