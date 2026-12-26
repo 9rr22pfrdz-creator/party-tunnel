@@ -337,6 +337,7 @@ export function createUI(root, handlers = {}, features = {}) {
     showGame({ song = null, diffId = null, showTutorial = false, drill = null } = {}) {
       ui.setWaiting(false);
       gameCtx = { song, diffId };
+      if (song) { model.songId = song.id; model.diffId = diffId; }      // whoever started it: the menus open on this song
       if (pauseOpen) ui.hidePause();
       hud.reset();
       ui.updateDrill(drill);
