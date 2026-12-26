@@ -1,7 +1,8 @@
 // Catalog helpers and the loading policy (js/game/catalog.js, js/game/assets.js) with fake downloads.
 import { DIFFICULTY, DIFFICULTY_ORDER } from '../js/config.js';
-import { cleanCatalog, checkMap, pickDifficulty, pickSong, preloadOrder } from '../js/game/catalog.js';
+import { cleanAlbums, cleanCatalog, checkMap, pickDifficulty, pickSong, preloadOrder } from '../js/game/catalog.js';
 import { createAssets } from '../js/game/assets.js';
+import { ARTS } from '../js/ui/covers.js';
 import { loadJSON } from './helpers.mjs';
 
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
@@ -42,6 +43,18 @@ export function catalogTests({ ok, eq }) {
         eq(s.difficulties.map((d) => d.id).join(), DIFFICULTY_ORDER.join(), id);
       }
       ok(!songs.some((s) => /^track\d/.test(s.id)), 'no test songs left');
+    }],
+    ['catalog: every song is in one album, every song and album has its drawing', () => {
+      const json = loadJSON('songs.json'), songs = cleanCatalog(json), albums = cleanAlbums(json, songs);
+      eq(json.albums.flatMap((x) => x.songs).join(), songs.map((s) => s.id).join(), 'the albums name each song once, in the order of the catalog');
+      eq(albums.flatMap((x) => x.songs).length, songs.length);
+      for (const x of [...songs, ...json.albums]) ok(ARTS.includes(x.art), `${x.id}: no drawing "${x.art}"`);
+    }],
+    ['catalog: albums with songs that are gone, twice, or in no album', () => {
+      const songs = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+      eq(cleanAlbums({ albums: [null, { id: 'x', songs: ['a', 'gone'] }, { id: 'y', songs: ['a'] }, { id: 'x', songs: ['b'] }, { id: 'z', songs: ['b'] }] }, songs).map((x) => `${x.id}:${x.songs}`).join(' '), 'x:a z:b,c');
+      eq(cleanAlbums(null, songs)[0].songs.join(), 'a,b,c');
+      eq(cleanAlbums(null, []).length, 0);
     }],
     ['catalog: broken entries are dropped, difficulties sorted and completed', () => {
       const songs = cleanCatalog({ songs: [null, { id: 'a' }, { id: 'x', audio: 'x.mp3', difficulties: [{ id: 'expert', map: 'e' }, { id: 'insane', map: 'i' }, { id: 'easy', map: 'f', label: 'Super' }, { id: 'hard' }] },
