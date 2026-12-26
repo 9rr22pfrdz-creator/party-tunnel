@@ -25,6 +25,8 @@ vero, dopo il silenzio), e la 64 è diventata l'ultimo drop.
 In `analysis/cybermetal.json` parti e «drop» sono scritti a mano (battute 8, 32, 60 e 72): quelli automatici cadevano una battuta prima.
 In `analysis/drumandbass.json` il secondo «drop» è stato spostato dalla battuta 28 alla 32, e i due colpi grossi del finale sono 64 e 68.
 
+In `analysis/hardstyle.json` i «drop» sono messi a mano sui colpi veri: battute 11, 37 e 71 (alla 69 torna solo la cassa).
+
 ## Da generare (9), nell'ordine consigliato
 
 1. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`

@@ -712,7 +712,22 @@
         "hueA": 290,
         "hueB": 105
       },
-      "difficulties": []
+      "difficulties": [
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/hardstyle.hard.json",
+          "noteCount": 439,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/hardstyle.expert.json",
+          "noteCount": 556,
+          "level": 9
+        }
+      ]
     },
     {
       "id": "electrohouse",

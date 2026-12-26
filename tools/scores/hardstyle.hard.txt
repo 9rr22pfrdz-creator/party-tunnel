@@ -1,0 +1,148 @@
+# Iron Sunrise (euphoric hardstyle, 152 BPM), Difficile. Read from the separate tracks and from the whole song, every attack measured,
+# and compared with two other readings made without seeing this one. 89 bars, bar 0 at 0.0 s. D minor.
+#
+# THE TUNE, a form of four bars. Its new notes come on steps 6 and 14, one 8th before the beat: the kick has the beat, the tune leans over it.
+#   A  Dm    F5 on 0 (4), E 6, F 8 (12), then up to C 14
+#   B  Bb F  D5 0 2 4, C 6 8, held; on 12 only drums; F4 G4 on 14 15 lead into the next bar
+#   C  F     A4 0 4, C 6 8, slides down over 10-11, F4 12 14
+#   D  C Dm  G4 0 2 4, F 6, A 8, D 12, E 14: it climbs into the next A
+#   E        G4 0 2 4, F 6 8, held: the end. Big snare and crash on 12, nothing on 13-15
+# Sixteen bars: A B C D | A B C E | A B C D | A B C E, at 13-28, 37-52 and 71-86. The third line, from its pick-up on, is an octave higher
+# (22:14-24:8, 46:14-48:8, 80:14-82:8). Before every start (12 36 70) the call A D E on 10 12 14.
+# THE KICK: 0 4 8 12, no snare on the back beat. The swell after each kick is its tail, not a stroke. Light hats on 6 and 14, in the second bar
+# also on 2; one more kick on 14 in 16 24 40 48 74 82, three in a row 14 15 0 at the end of 26 and 50.
+#   0-3    intro   a line fades in; 1 = D 0 4, C 6 8; 2 crash 0, A 4, C 8, F 12 (it bends, no stroke on 14); 3 G held, drum fill 8 10 11 12 14
+#   4-7            F 0 4 6 8, 12 to 15 | A 0 2 4, F 6, G 8, fill 12 14 15 | D 0 4, C 6 7, F 8, C 10, F 12 (bends) | G held, snares from 14
+#   8-10   build   claps on 8ths, then a roll of 16ths under a siren
+#   11-12  kick    11:00 the drop (17.4 s): crash and bare kicks; 12 the call
+#   13-28  tune 1  whole tune with the kick. 27 = the kick stops after 0, claps with the tune on 4 6 8 12 14. 28 kicks 0 4 6 8
+#   29-32  arp     29:00 stop and boom. Low notes on 0 and 8, an A between (2 6 10 14), E on 4 and 12: F A E A F A E A; open hats 0 4 8 12.
+#                  In 32 the A becomes C5 on 10
+#   33-36  build   33-34 raw kick on the beat, bass between (2 6 10 14); 35 roll of kicks 2-15; 36 kicks 0 4 8, claps and call 10 12 14
+#   37-52  drop 1  37:00 the drop (58.5 s): the sixteen bars again, bigger. 51 as 27, 52 as 28
+#   53-60  break   53:00 hit, then nothing until C on 14; 54-60 the tune alone, B C D | A B C E, thinner (no 14 in 55 and 59; 56 = G 0, D 12,
+#                  E 14; 57:04 soft); big snare 60:12
+#   61-64  brass   hit held for a whole bar (61 63), then three blows, 0 4 8, and kicks or D E on 12 14 (62 64)
+#   65-68          65-66 F 0, E 6, F 8, E 14, kicks 0 8, bass blows on 4 6 12 14 | 67 kick on the beat, gallop between | 68 roll of kicks
+#   69-70  kick    69:00 (109.1 s) the bare kick comes back, 70 the call
+#   71-86  drop 2  71:00 the last drop (112.2 s): the sixteen bars a third time. No kick in 83-85: claps with the tune, 83 = 4 6 8 12 14,
+#                  84 = 0 2 4 6 8 14 15, 85 = 0 4 6 8 12 14. 86 kicks 0 4 6 8
+#   87             one last hit on 0
+#
+# The parts. One thumb is the kick, the other the tune.
+#   Kick thumb: low, all four kicks, two gestures that turn each other round: "out" 0 4 8 with the third stroke sideways, "beatu" 0 4 8 12. In the
+#   tune's B and D (and all through tune 1) the 12 is left out, so the kick thumb breathes for two beats and the tune's 14 stands alone.
+#   Tune thumb: only the notes that lean, where the kick is not: A 6 14, B and D 2 6 14 (tune 1: 6 14), C 6 12 (last drop: 6 14). Same rhythm at every
+#   return, high notes high, down for the falling ones, out for the held ones. The notes on the beat are under the kick.
+#   Right = kick 11-20, 28-32, 37-44, 79-82; left = kick 21-27, 45-51, 71-78; 83-86 shared: the thumbs change with the lines of the tune.
+#   27 51     claps: the kick is gone, both thumbs together on 4 8 12. 83-85 the same claps, but hand to hand: the song runs to its end
+#   29-32     pendulum, sideways: one thumb 0 and 8, the other 4 and 12. The only place that swings from side to side
+#   53-60     the tune goes from thumb to thumb, note by note, with air after every held note
+#   62 64     the three blows: both thumbs, in, out, in | up, down, up
+# Doubles, 36: every start (11 21 29 37 45 53 61 63 65 69 71 79 87), the call 36:00, the blows, the claps, the big snare of 20 44 78,
+# the low F of bar C with the kick (39 43 47) and the last notes of 55 and 85. Never both to the same side.
+# Breathers: 6 steps or more at least every 4 bars, after the held note of B (the build 31:08 to 36:00 is a little longer); the longest 7:00, 53:00, 56:00, 61:00, 63:00.
+# Not played on purpose: rolls 7:14, 9-10, 35, 68 (only their 8ths or beats); the 8 of the tune as a stroke of its own (it is the kick);
+# the pick-up on 15; the A's of the arpeggio (Esperto has half of them); bass blows of 65-66; the kick on 12 of B D E: 3.25 swings a second, nothing more fits.
+# Warnings kept. Accents: the kick is equally loud on every beat, so no place is stronger than chance; the doubles follow the form. Corner 27:00: the
+# last kicks before the claps are low on purpose, each at least 4 steps from the next. Density jump 64:00: stop, blows, stop, blows.
+
+beat = 0 D10, 4 U01, 8 D00, 12 U01
+beatu = 0 DI10, 4 UO01, 8 DI00, 12 U01
+out = 0 DO10, 4 UI01, 8 O00
+in = 0 DI10, 4 UO01, 8 I00
+# intro
+ 1 | 8 D01                              |
+ 2 | 8 U01                              | 0 D01, 12 U01
+ 3 | 0 D01                              | 8 D01
+ 4 | 12 U02                             | 0 U01, 8 D02
+ 5 | 4 D02, 8 U01                       | 0 U02
+ 6 | 0 D01, 8 U02                       | 0 D01, 12 U01
+ 7 | 0 D02                              | 0 D02
+ 8 | 0 U00, 8 D01                       | 4 U00, 12 D01
+ 9 | 0 U01, 8 D02                       | 4 U01, 12 D02
+10 | 0 U00, 4 D01, 8 U02                | 2 U02
+# kick alone
+11 | 0 D02                              | 0 D02, 4 U01, 8 D00, 12 U01
+12 | 4 U01, 10 D01, 14 U02              | 0 DI00, 8 O00, 12 UI01
+# first statement
+13 | 6 DI02, 14 O01                     | out
+14 | 6 DI02, 14 UO01                    | in
+15 | 6 I02, 12 DO00                     | out
+16 | 6 UI01, 14 O02                     | in
+17 | 6 DI02, 14 O01                     | out
+18 | 6 DI01, 14 UO01                    | in
+19 | 6 I02, 12 DO00                     | out
+20 | 2 UI01, 6 O00, 12 UI02             | 0 DI10, 4 UO01, 8 DI00, 12 U02
+21 | 0 D01, 4 UO02, 8 I00               | 0 DO01, 6 UI02, 14 DO11
+22 | out                                | 6 UI01, 14 O01
+23 | in                                 | 6 DI02, 12 O00
+24 | out                                | 6 DI01, 14 UO02
+25 | in                                 | 6 DI02, 14 O01
+26 | out                                | 6 UI02, 14 O01
+27 | 0 DI00, 4 U02, 8 DO01, 12 I00      | 4 UI02, 8 DO01, 12 I00
+28 | 2 UO01, 6 I00                      | 0 UO01, 4 DI00, 8 UO01
+# pendulum
+29 | 0 DO02, 4 I01, 12 O01              | 0 D02, 8 UI01
+30 | 4 I01, 12 O01                      | 0 O02, 8 I02
+31 | 4 DI01                             | 0 O02, 8 I02
+32 | 4 O01, 12 UI01                     | 0 UO02, 8 DI01, 14 UO02
+33 | 0 D00, 8 U01                       | 4 D00, 12 U01
+34 | 0 D00, 12 U01                      | 4 D00, 8 U01, 14 D01
+35 | 0 D00, 4 U01, 8 D11, 12 U02        | 10 U02
+36 | 0 D01, 12 U01                      | 0 D01, 10 U01
+# drop 1
+37 | 0 D02, 6 UI02, 14 DO11             | 0 D02, 4 U01, 8 D00, 12 U01
+38 | 2 UI02, 6 DO11, 14 I01             | out
+39 | 6 UO02, 12 DI00                    | beatu
+40 | 2 UO01, 6 DI00, 14 UO02            | out
+41 | 6 DI02, 14 O01                     | beatu
+42 | 2 UI02, 6 DO11, 14 I01             | out
+43 | 6 UO02, 12 DI00                    | beatu
+44 | 6 O00, 12 UI02                     | 0 D10, 4 U01, 8 D00, 12 U02
+45 | 0 D01, 4 U02, 8 D00, 12 U01        | 0 D01, 6 UO02, 14 DI01
+46 | out                                | 2 UO02, 6 DI01, 14 O01
+47 | beatu                              | 6 UI02, 12 DO01
+48 | out                                | 2 UI02, 6 DO01, 14 UI02
+49 | beatu                              | 6 DO02, 14 I01
+50 | out                                | 2 UO02, 6 DI01, 14 O01
+51 | 0 DI00, 4 U02, 8 D01, 12 U00       | 4 UI02, 8 D01, 12 U00
+52 | 2 D01, 6 U00                       | 0 DO01, 4 I00, 8 UO01
+# breakdown
+53 | 0 DO02                             | 0 D02, 14 UO01
+54 | 0 UI02, 6 DO01, 14 UI01            | 8 DI01
+55 | 4 O01, 8 UI02, 12 D00              | 0 UO01, 6 D02, 12 U00
+56 | 0 UI01, 14 O02                     | 12 DI01
+57 | 6 DI02, 12 UO02                    | 0 UO02, 8 I01, 14 DO11
+58 | 0 I01, 8 DO11                      | 2 UI02, 6 DO11, 14 UI01
+59 | 0 UI01, 6 O02                      | 4 O01, 12 DI00
+60 | 0 I01, 4 UO02, 8 I00               | 2 UO01, 6 I00, 12 UO01
+# brass
+61 | 0 DO02                             | 0 D02
+62 | 0 I01, 4 O02, 8 I01                | 0 UI01, 4 O02, 8 I01
+63 | 0 DO02                             | 0 DO02
+64 | 0 UI01, 4 DO00, 8 UI02             | 0 UI01, 4 DO00, 8 UI02
+65 | 0 D02, 6 U01, 14 D01               | 0 D02, 8 U01
+66 | 6 U02                              | 0 D00, 8 U01
+67 | 7 D02, 12 U01                      | 0 D00, 4 U01, 8 D10
+68 | 2 D02, 6 U01                       | 0 U02, 4 D01, 8 U02
+# last drop
+69 | 0 D02, 4 U01, 12 D00               | 0 D02, 8 U01
+70 | 0 U01, 8 D00, 12 U01               | 4 D01, 10 U02
+71 | 0 D02, 4 U01, 8 D00, 12 U01        | 0 D01, 6 UI02, 14 DO11
+72 | out                                | 2 UI02, 6 DO11, 14 I01
+73 | beatu                              | 6 UO02, 14 DI00
+74 | out                                | 2 UO01, 6 DI00, 14 UO02
+75 | beatu                              | 6 DI02, 14 O01
+76 | out                                | 2 UI02, 6 DO11, 14 I01
+77 | beatu                              | 6 UO02, 14 DI00
+78 | 0 D10, 4 U01, 8 D00, 12 U02        | 6 O00, 12 UI02
+79 | 0 D01, 6 UI02, 14 DO11             | 0 D01, 4 U02, 8 D00, 12 U01
+80 | 2 UI02, 6 DO11, 14 I01             | out
+81 | 6 UO02, 14 DI01                    | beatu
+82 | 2 UO02, 6 DI01, 14 UO02            | 0 DO10, 4 UI01, 8 DO00, 12 U01
+83 | 4 DI02, 8 UO01, 14 DI01            | 0 D02, 6 U01, 12 D01
+84 | 2 UO02, 6 DI01, 14 UO01            | 0 U02, 4 D01, 8 U00
+85 | 4 I01, 8 O02, 12 DI00              | 0 D01, 6 U02, 12 D00
+86 | 0 U01, 4 D00, 8 U01                | 2 UI01, 6 O00
+87 | 0 D00                              | 0 D00
