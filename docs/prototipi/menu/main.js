@@ -14,7 +14,7 @@ const LEVELS = [['Facile', '#2fe3e8'], ['Medio', '#9dff1f'], ['Difficile', '#ffb
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, num = (n) => n.toLocaleString('it-IT');
 
 // ---- what is chosen, and sample results ------------------------------------------------------------------------------
-const S = { a: 0, s: 0, l: 1, page: 'start', speed: 100, only: 'A', from: 0, to: 0, loop: true, auto: false, stage: 4, back: 'one' };
+const S = { a: 0, s: 0, l: 1, page: 'start', speed: 100, only: 'A', from: 0, to: 0, loop: true, auto: false, stage: 4, tab: 'one', back: 'one' };
 const song = (s = S.s) => ALBUMS[S.a][4][s];
 const level = (a, s, l) => [1 + (a + s) % 3, 3 + (a * 3 + s) % 3, 6 + (a + s * 2) % 3, 8 + (a * 2 + s) % 3, 11 + (a + s) % 3][l];
 function result(a, s, l) {
@@ -35,7 +35,8 @@ const facts = (s) => `${song(s)[1]} bpm, ${time(song(s)[2])}`;
 const slotHtml = '<div class="slot" role="button" aria-label="Taglia verso destra per giocare"></div>';
 const page = (id, inner) => `<div class="page" id="${id}">${inner}</div>`;
 const GEAR = 'M4 7h9m5 0h2M4 17h2m5 0h9M15.5 4.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5M8.500 14.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5';
-const ONE = page('one', `<div class="pickers"><div class="top">${icon(BACK, 'start', 'Menu iniziale')}<h1>Album</h1><button class="btn all" data-do="grid"><svg viewBox="0 0 24 24"><path d="${GRID}"/></svg>Mostra tutti</button></div>
+const tabs = (on) => `<div class="tabs">${[['one', 'Album'], ['camp', 'Campagna']].map(([k, n]) => `<button data-tab="${k}" class="${k === on ? 'on' : ''}" aria-current="${k === on}">${n}</button>`).join('')}</div>`;
+const ONE = page('one', `<div class="pickers"><div class="top">${tabs('one')}${icon(GRID, 'grid', 'Mostra tutti gli album')}${icon(GEAR, 'settings', 'Impostazioni')}</div>
     <div class="albs scr">${ALBUMS.map((a, i) => `<button data-a="${i}" aria-label="${a[0]}">${art(i)}</button>`).join('')}</div>
     <header><h2 data-t="album"></h2><p class="dim" data-t="genre"></p></header>
     <div class="list scr" data-list="row"></div></div>
@@ -47,18 +48,18 @@ const PRACTICE = page('practice', `<div class="head">${icon(BACK, 'unpractice', 
     <section><h3>Velocità<b data-p="speed"></b></h3><div class="speed"><button class="icon" data-v="-5" aria-label="Più lenta">−</button><input type="range" min="50" max="150" step="5" aria-label="Velocità"><button class="icon" data-v="5" aria-label="Più veloce">+</button></div></section>
     <section><h3>Note</h3><div class="seg"><button data-o="A">${cubeIcon('#ff2d6b')}${cubeIcon('#2f8dff')}Tutte</button><button data-o="L">${cubeIcon('#ff2d6b')}Solo rosse</button><button data-o="R">${cubeIcon('#2f8dff')}Solo blu</button></div></section>
     <section><h3>Tratto<b data-p="part"></b></h3><div class="line"><div class="wave"></div><div class="win"></div><i class="grip a"></i><i class="grip b"></i></div><div class="quick scr"></div></section>
-    <section class="tog"><button data-x="loop"><span>Ripeti il tratto</span><i></i></button><button data-x="auto"><span>Accelera da sola<small class="dim">+5% a ogni giro senza errori</small></span><i></i></button></section>
+    <section class="tog"><button data-x="loop"><span>Ripeti il tratto</span><i></i></button><button data-x="auto"><span>Accelera da sola<small class="dim"></small></span><i></i></button></section>
   </div>
   <div class="dock"><div class="go"><div class="rec2"><b data-p="sum"></b><span class="dim">In pratica non si perde e il record non cambia</span></div>${slotHtml}</div></div>`);
 // the campaign: only a sketch of the place it will have
 const STAGES = [[0, 0, 'Finisci il brano'], [1, 0, 'Finisci il brano'], [2, 0, 'Precisione 85%'], [3, 0, 'Solo note rosse'], [4, 0, 'Combo di 80'], [5, 0, 'Precisione 90%'], [6, 0, 'Velocità 110%'], [7, 0, 'Finisci il brano'], [8, 0, 'Solo note blu'], [9, 0, 'Combo di 150']];
-const CAMP = page('camp', `<div class="head">${icon(BACK, 'start', 'Menu iniziale')}<div><h2>Campagna</h2><p class="dim">Solo uno schizzo, per ora</p></div></div>
+const CAMP = page('camp', `<div class="top">${tabs('camp')}${icon(GEAR, 'settings', 'Impostazioni')}</div>
   <div class="road scr">${STAGES.map(([a, s], i) => `<button data-st="${i}" class="${i < 4 ? 'done' : i > 4 ? 'shut' : ''}" style="--x:${Math.round(Math.sin(i * 1.15) * 26)}%" aria-label="Tappa ${i + 1}">${art(a, s)}<span>${i < 4 ? '★★' + (i % 2 ? '☆' : '★') : i + 1}</span></button>`).join('')}</div>
   <div class="dock"><div class="go"><div class="rec2"><span class="dim" data-t="stage"></span><b data-t="goal"></b><span class="dim" data-t="stsong"></span></div>${slotHtml}</div></div>`);
 const LIST = {
   row: (s, i) => `<button class="row" data-s="${i}" style="--h:hsl(${s[3]} 90% 50%)">${art(S.a, i)}<div><b>${s[0]}</b><span class="dim">${facts(i)}</span></div>${EQ}<span class="rank"></span></button>`,
 };
-const SHARED = page('start', `<h1>PARTY<br>TUNNEL</h1><div class="modes"><div class="go" data-to="camp">${slotHtml.replace('class', 'data-c="#ff2d6b" class')}<div><h2>Campagna</h2><p class="dim">Tappa 5 di 40</p></div></div><div class="go" data-to="one">${slotHtml.replace('class', 'data-c="#2f8dff" class')}<div><h2>Brani</h2><p class="dim">20 album, pratica</p></div></div><p class="cut">Taglia quello che vuoi giocare</p></div>${icon(GEAR, 'settings', 'Impostazioni')}`)
+const SHARED = page('start', `<h1>PARTY<br>TUNNEL</h1><div class="go">${slotHtml.replace('class', 'data-c="#ff2ec4" class')}<p class="big play">Gioca</p></div>`)
   + PRACTICE + CAMP
   + page('settings', `<div class="head">${icon(BACK, 'unset', 'Indietro')}<div><h2>Impostazioni</h2></div></div><div class="sets">${[['Ritardo audio', '0 ms'], ['Grafica', 'Auto'], ['Vibrazione', 'Forte'], ['Senza fallimento', 'No'], ['Volume', '100%']].map(([a, b]) => `<p>${a}<span class="dim">${b}</span></p>`).join('')}<p class="dim">In questa prova le voci si vedono soltanto.</p></div>`)
   + page('grid', `<div class="head">${icon(BACK, 'ungrid', 'Indietro')}<div><h2>Tutti gli album</h2></div></div><div class="in scr">${ALBUMS.map((a, i) => `<button data-g="${i}">${art(i)}<b>${a[0]}</b><span class="dim">${played(i)} di 6 giocati</span></button>`).join('')}</div>`)
@@ -103,6 +104,7 @@ function practice() {
   $$('[data-o]').forEach((el) => el.classList.toggle('on', el.dataset.o === S.only));
   $$('[data-x]').forEach((el) => { el.classList.toggle('on', S[el.dataset.x]); el.setAttribute('aria-pressed', S[el.dataset.x]); });
   $$('[data-q]').forEach((el, i) => { const [x, y] = QUICK[i][1](); el.classList.toggle('on', x === S.from && y === S.to); });
+  const slow = S.speed < 100, au = ui.querySelector('[data-x=auto]'); au.disabled = !slow; au.querySelector('small').textContent = slow ? '+5% ogni volta che lo fai senza errori, fino al 100%' : 'Serve una velocità sotto il 100%';
   ui.querySelector('[data-x=loop] span').textContent = whole ? 'Ripeti il brano' : 'Ripeti il tratto';
   tune();
 }
@@ -124,11 +126,13 @@ const DEPTH = { start: 0, one: 1, camp: 1, grid: 2, settings: 2, end: 2, practic
 function show(id) {
   const d = DEPTH[id]; S.page = id; hintOff();
   for (const el of $$('.page')) { el.classList.toggle('now', el.id === id); el.classList.toggle('past', DEPTH[el.id] < d); el.classList.toggle('ahead', DEPTH[el.id] > d); }
+  if (id === 'one' || id === 'camp') S.tab = id;
   place(); music(); tune();
 }
 /** Bring the album and the song that are chosen into sight. */
 function place(gentle) {
   const how = { behavior: gentle ? 'smooth' : 'instant' }, al = ui.querySelector('.albs .on'), so = ui.querySelector('.list .on');
+  if (S.page === 'camp') { const el = $$('[data-st]')[S.stage], b = el.parentElement; $$('[data-st]').forEach((q) => q.classList.toggle('on', q === el)); b.scrollTo({ left: el.offsetLeft - b.offsetLeft - b.clientWidth / 2 + el.offsetWidth / 2, top: el.offsetTop - b.offsetTop - b.clientHeight / 2 + el.offsetHeight / 2, ...how }); }
   if (al) { const b = al.parentElement; b.scrollTo({ left: al.offsetLeft - (b.clientWidth - al.offsetWidth) / 2, ...how }); }
   if (so) { const b = so.parentElement, y = so.offsetTop - b.offsetTop; if (y < b.scrollTop + 4 || y + so.offsetHeight > b.scrollTop + b.clientHeight - 24) b.scrollTo({ top: y - (b.clientHeight - so.offsetHeight) / 2, ...how }); }
 }
@@ -136,7 +140,7 @@ function pickAlbum(i, s = 0) { S.a = (i + 20) % 20; S.s = s; paint(); place(true
 function pickSong(i) { S.s = i; paint(); music(); }
 
 // ---- touch ---------------------------------------------------------------------------------------------------------------
-const DO = { camp: () => { const el = ui.querySelector('[data-st].on') || $$('[data-st]')[S.stage], b = el.parentElement; el.classList.add('on'); b.scrollTop = b.scrollHeight - el.offsetTop > 0 ? el.offsetTop - b.offsetTop - b.clientHeight / 2 + 50 : 0; }, start: () => show('start'), practice: () => openPractice('one'), weak: () => openPractice('end', weak()), unpractice: () => show(S.back), grid: () => show('grid'), settings: () => { S.back = S.page; show('settings'); }, unset: () => show(S.back), ungrid: () => show('one'), songs: () => show('one'), albums: () => show('grid'), after: () => { S.s = (S.s + 1) % 6; paint(); show('one'); } };
+const DO = { practice: () => openPractice('one'), weak: () => openPractice('end', weak()), unpractice: () => show(S.back), grid: () => show('grid'), settings: () => { S.back = S.page; show('settings'); }, unset: () => show(S.back), ungrid: () => show('one'), songs: () => show('one'), albums: () => show('grid'), after: () => { S.s = (S.s + 1) % 6; paint(); show('one'); } };
 ui.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || flying) return;
   const d = b.dataset;
@@ -145,7 +149,8 @@ ui.addEventListener('click', (e) => {
   else if (d.l) { S.l = +d.l; paint(); tick(); }
   else if (d.v) setSpeed(S.speed + +d.v); else if (d.o) { S.only = d.o; practice(); tick(); } else if (d.x) { S[d.x] = !S[d.x]; if (d.x === 'auto' && S.auto) S.loop = true; if (d.x === 'loop' && !S.loop) S.auto = false; practice(); tick(); }
   else if (d.q) { [S.from, S.to] = QUICK[+d.q][1](); practice(); tick(); }
-  else if (d.st) { if (+d.st < 5) { S.stage = +d.st; paint(); } $$('[data-st]').forEach((el, i) => el.classList.toggle('on', i === S.stage)); }
+  else if (d.st) { if (+d.st < 5) { S.stage = +d.st; paint(); place(true); tick(); } }
+  else if (d.tab) { if (d.tab !== S.page) { show(d.tab); tick(); } }
   else if (d.g) { S.a = +d.g; S.s = 0; paint(); show('one'); }
 });
 const paths = new Map(); let sparks = [];
@@ -179,7 +184,7 @@ let flying = null;
 function slice(x, y, dx, dy, el) {
   for (let i = 0; i < 36; i++) { const a = (Math.random() - 0.5) * 1.3, v = 250 + Math.random() * 650; sparks.push({ x, y, vx: (dx * Math.cos(a) - dy * Math.sin(a)) * v, vy: (dx * Math.sin(a) + dy * Math.cos(a)) * v, t: 0, life: 0.25 + Math.random() * 0.35, c: Math.random() < 0.4 ? '#fff' : colour(el) }); }
   navigator.vibrate?.(18); cubes[slots().indexOf(el)].split(dx, -dy); whoosh();
-  if (S.page === 'start') { show(el.closest('.go').dataset.to); if (S.page === 'camp') DO.camp(); gone = 0; return; }
+  if (S.page === 'start') { show(S.tab); gone = 0; return; }
   if (S.page === 'practice') { drill(1); return; }
   if (S.page === 'camp') { [S.a, S.s, S.l] = [STAGES[S.stage][0], 0, 1]; paint(); }
   const P = [[1, 1, 'D', 'L'], [2, 1, 'D', 'R'], [0, 0, 'L', 'L'], [3, 0, 'R', 'R'], [1, 1, 'U', 'L'], [2, 1, 'U', 'R'], [0, 1, 'D', 'L'], [3, 1, 'D', 'R'], [1, 0, 'R', 'L'], [2, 0, 'L', 'R'], [0, 1, 'UL', 'L'], [3, 1, 'UR', 'R'], [1, 1, 'D', 'L'], [2, 1, 'D', 'R']];
@@ -194,7 +199,7 @@ function drill(round) {
   ui.classList.add('fly'); $('hud').hidden = false; hud();
 }
 function hud() { $('hud').querySelector('p').innerHTML = `<b>${S.speed}%</b><span>${barTime(S.from)} – ${barTime(S.to)}, giro ${flying.drill}</span>`; }
-$('hud').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !flying) return; if (b.dataset.v) { setSpeed(S.speed + +b.dataset.v); hud(); } else drilled(); });
+$('hud').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !flying) return; drilled(); });
 function drilled() { flying = null; ui.classList.remove('fly'); $('hud').hidden = true; show('practice'); }
 
 // ---- sound -----------------------------------------------------------------------------------------------------------------
@@ -218,7 +223,7 @@ const packs = new Map(), bad = new Map(); let later = 0;
 function hush(sec = 0.3) { wanted = null; clearTimeout(later); if (!deck) return; const { src, gain } = deck, t = ac.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + sec); src.stop(t + sec + 0.05); deck = null; }
 /** The preview of the chosen song, wherever one is; a short wait, so that scrolling fast does not start them all. */
 function music() {
-  if (S.page === 'start' || S.page === 'end' || flying || document.hidden) { hush(); return; }
+  if (S.page === 'start' || S.page === 'end' || S.page === 'camp' || flying || document.hidden) { hush(); return; }
   const title = song()[0]; if (!ac || wanted === title) return;
   clearTimeout(later); later = setTimeout(() => listen(title), 160);
 }
@@ -256,7 +261,7 @@ function frame(ms) {
   const c = all.length && box(all[hinted] || all[0]);
   R.frame({ now: ms, dt, songTime: clock, leadTime: 2, colorShift: 0.65, notes: flying ? flying.notes : [], blades: [], levels: { bass: 0, mid: 0, high: 0, rms: 0 }, combo: 0, multiplier: 1, energy: 0.6, paused: false });
   // the sketch of the cut: after a touch, or when nothing happens for a while
-  if (c && hint < 0 && (idle += dt) > (S.page === 'start' ? 3 : 9)) { hintOn(all.length > 1 ? (hinted + 1) % all.length : 0); idle = 0; }
+  if (c && hint < 0 && (idle += dt) > (S.page === 'start' ? 1.3 : 9)) { hintOn(all.length > 1 ? (hinted + 1) % all.length : 0); idle = 0; }
   if (hint >= 0 && c) { hint += dt / 1.2; const t = hint % 1, d = (smooth(0.12, 0.62, t) - 0.5) * c.r * 2.2; $('finger').style.transform = `translate(${c.x + d}px, ${c.y}px)`; $('finger').style.opacity = smooth(0, 0.12, t) * (1 - smooth(0.7, 0.9, t)); $('tip').style.transform = `translate(${c.x - 60}px, ${c.y - c.r - 30}px)`; $('tip').style.opacity = S.page !== 'start' && S.page !== 'end' ? Math.min(1, hint * 6, (2 - hint) * 6) : 0; if (hint > 2) hintOff(); }
   trail(dt);
 }

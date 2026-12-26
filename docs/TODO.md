@@ -226,6 +226,11 @@ Da verificare sul telefono: se lo stesso gesto scatta anche mentre si gioca, con
   `offset`; mancano `playbackRate` nell'orologio, la fine del tratto e il conto alla rovescia prima di ogni giro.
 - la campagna nel prototipo è solo uno schizzo del posto che avrà.
 
+**Risposta dell'utente (26/12):** pratica approvata («dove sbagli di più», sezioni, accelera da sola: il giro è il tratto scelto); **no** ai tasti di velocità mentre si suona. No ai due
+cubi all'inizio: la prima schermata ha un solo cubo «Gioca» con il cenno del taglio, poi si entra negli album; **in alto due linguette, Album e Campagna** (quella non attiva piccola e
+opaca). «Mostra tutti» è ora un'icona accanto alle impostazioni. Ogni schermata deve avere senso in verticale e in orizzontale (campagna: percorso in su da dritto, di lato da coricato).
+Tutto poi va rifatto nativo per iOS: niente nei menu che non si possa fare lì. Sta guardando questa versione; se va bene si passa al gioco vero.
+
 ## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
 Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
 **solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
