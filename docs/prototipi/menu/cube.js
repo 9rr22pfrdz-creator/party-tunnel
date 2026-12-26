@@ -38,9 +38,9 @@ void main() {
 const boxGeo = new RoundedBoxGeometry(1, 1, 1, 4, 0.17), quadGeo = new THREE.PlaneGeometry(1, 1);
 const DIM_VERT = 'void main() { gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }', DIM = 'uniform float uAlpha; void main() { gl_FragColor = vec4(0.004, 0.001, 0.012, uAlpha); }';
 
-function arrow() {                                            // it always points down: the same gesture everywhere
+function arrow() {                                            // it always points right: the same gesture everywhere
   const S = 256, c = document.createElement('canvas'), g = c.getContext('2d');
-  c.width = c.height = S; g.translate(S / 2, S / 2); g.rotate(Math.PI / 2); g.lineCap = g.lineJoin = 'round';
+  c.width = c.height = S; g.translate(S / 2, S / 2); g.lineCap = g.lineJoin = 'round';
   for (const [w, col] of [[0.21, '#05010d99'], [0.145, '#fff']]) { g.lineWidth = S * w; g.strokeStyle = col; g.beginPath(); g.moveTo(-S * 0.29, -S * 0.3); g.lineTo(-S * 0.13, 0); g.lineTo(-S * 0.29, S * 0.3); g.stroke(); }
   const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; return x;
 }

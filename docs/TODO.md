@@ -211,6 +211,11 @@ Le quattro: 1 Tutto insieme (album in fila, sei brani, difficoltà, record e cub
 volta (ogni brano a tutto schermo, si scorre in su), 4 Giradischi (disco da girare, cubo al centro). Consiglio nostro: album come nella 2, brani come nella 1. Prototipo: artefatto
 «Menu Party Tunnel, quattro idee»; copia del codice in `docs/prototipi/menu/` (le copertine disegnate per i venti album sono in `covers.js`). Punteggi inventati.
 
+**Scelta dell'utente (26/12): la 1, «Tutto insieme»**, rifinita così: titolo «Album» con il tasto «Mostra tutti» e le impostazioni, album grandi, brani che scorrono, difficoltà
+uguali, cubo in basso a destra. Il taglio va **verso destra**: verso il basso, vicino al bordo, fa scattare «Accesso facilitato» (Reachability) dell'iPhone. Pronta anche coricata e
+su iPad. In `docs/prototipi/menu/` ora c'è questa versione (le altre tre sono nella storia di git). Si aspetta l'ok per portarla nel gioco.
+Da verificare sul telefono: se lo stesso gesto scatta anche mentre si gioca, con le note basse da tagliare in giù (l'app chiede già a iOS di rimandare i gesti dei bordi).
+
 ## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
 Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
 **solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
