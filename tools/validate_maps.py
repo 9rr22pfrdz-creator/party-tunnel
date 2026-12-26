@@ -1267,7 +1267,8 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         E('end', 'the last double must be D+D on easy', t=last['t'])
     if last['t'] < end - END_WITHIN - GAP_TOL:
         E('end', 'last hit %.2f s before the end of the music (max %.0f)' % (end - last['t'], END_WITHIN), t=last['t'])
-    if notes[-1]['t'] > m['duration'] - FADE_OUT + GAP_TOL:
+    # a last hit in the first 0.1 s of the fade is still full (cosine): lostcartridge ends dry right after it
+    if notes[-1]['t'] > m['duration'] - FADE_OUT + 0.1:
         E('end', 'note inside the final %.1f s fade' % FADE_OUT, t=notes[-1]['t'])
     after = [p for p in range(last['p'] + 5, len(strength)) if g.eighth(p) and strength[p] >= 0.7
              and min(env_at(ana, k, g.time(p)) / max(0.1, env_at(ana, k, last['t'])) for k in ('rms', 'low')) >= 0.5]

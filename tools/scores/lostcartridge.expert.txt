@@ -1,0 +1,83 @@
+# Lost Cartridge, Esperto. The Difficile chart (same hits, same thumb on the drums, same thumb on the tune: the reading of the song is at
+# the top of lostcartridge.hard.txt) + sounds it leaves out. The song has few strong sounds for its length, so the border is 3.69 swings a
+# second: what is added goes to the moments that count, and the verse 4-10 stays almost that of Difficile, on purpose.
+#   3, 11, 27   the walk-up as 12 13 14, quicker, thumbs in turn; before it one thumb taps 4 6 8 (11, 27)
+#   7           the whole pushing bass, 3>4 7>8 11>12, and the 14
+#   12, 14      the stutter: 3 4 5 around the snare, 7 before the kick, then a jerk sideways on 13 (the console glitches)
+#   16, 17      push 7>8, one up one down on the snare 12
+#   18          stutter 3 4 5, 7 8, then the freeze; 19 train and the roll: 10 11, instead of the double on 12 the last snare stands alone
+#   22          the theme now with its F5 on 4, against the snare: one up, one down
+#   23          C#5 on 7; 25 the growl never stops
+#   29          the chip hops in 8ths, 6 8 10 12
+#   32, 34      7 8 9 around the kick, one up one down on 12, 14; 33 and 35 are the plain answer
+#   36          break kit whole, 10 11 12; 37 the high notes 8 11 14 whole; 38 clean > growl also at the end, 13 14
+#   39          THE walk-up: all six steps, 10 to 15, and the seventh lands alone on 40:00, falling from the top; then a beat of nothing
+#   42          the wall: the thumb on the theme runs in 8ths from 0 to 10, hole on 12, then 13 14 15 into the next bar, while the other keeps kick,
+#               snare and bass; the densest place of the song. 43 the picture upside down
+# Same hole on 12, same freezes, same empty beats before 32:00, 42:00 and 46:00.
+# Warnings kept: riff, accents, drop, wind-down for the reasons written in the Difficile. new-figure: the first taps of one thumb (11: 4 6 8) lie
+# in the calmest bar of the groove, 0.265 s apart, one row or lane at a time. "Too soft for expert": at 113 BPM one thumb never goes faster than 0.265 s, and the border of density
+# does not let in more hits. "end, final fade": see the Difficile.
+
+# the thumb on the drums (s = slanted)
+k4  = 0 D00, 4 U01, 8 D00, 12 U01
+k4s = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+# intro: the riff, thumbs in turn; 3 = walk-up
+ 1 | 0 D00, 10 U01                      | 6 U01, 14 D02
+ 2 | 4 D01, 8 U02                       | 2 U01, 6 D11, 11 U02
+ 3 | 0 D00, 6 U11, 8 D02, 13 U01        | 0 D00, 4 U01, 12 D00, 14 U01
+# groove: left = drums, right = bass; it pushes into the beat
+ 4 | 0 D02, 4 U01, 8 D00, 12 U01        | 0 D02, 3 U10, 7 D11
+ 5 | k4s                                | 11 UO02, 14 DI01
+ 6 | k4                                 | 3 UO10, 7 DI11
+ 7 | k4s                                | 3 UO10, 7 DI11, 11 UO02, 14 DI01
+# right = lead; 11 = chord, walk-up
+ 8 | k4                                 | 6 UO02, 13 DI11
+ 9 | k4s                                | 11 UO02, 14 DI01
+10 | k4                                 | 6 UO02, 13 DI11
+11 | 0 D00, 4 U01, 6 D02, 8 U11, 12 D00, 14 U01 | 0 U01, 10 D00, 13 U01
+# drop 1: right = drums, left = answers after the snare, sideways
+12 | 0 D02, 3 U01, 5 D02, 7 U11, 10 D01, 13 O11 | 0 D02, 4 U01, 8 D00, 12 U01
+13 | 2 I01, 6 O11, 10 D01, 13 UO11      | k4s
+14 | 0 DI01, 3 UO01, 5 DI02, 7 UO11, 10 D01, 13 O11 | k4
+15 | 2 I01, 6 O11, 10 D01, 13 UO02      | k4s
+# drop 1b: both on the snare; 18 stutter and freeze; 19 train, stop and hang
+16 | 0 DI02, 4 U01, 7 D11, 10 U01, 12 D02, 14 U11 | k4
+17 | 7 D11, 10 U01, 12 D02, 14 U11      | k4
+18 | 0 D02, 3 U01, 5 D02, 7 U11         | 0 D00, 4 U01, 8 D00, 10 U01
+19 | 2 D01, 6 U02, 10 D01, 12 U02       | 0 D01, 4 U02, 8 D01, 11 U01
+# the theme: left = drums and bass, right = tune
+20 | 0 D00, 4 U01, 8 D00, 11 U01        | 0 D01, 2 U02, 6 D11, 10 U02, 13 D01
+21 | k4s                                | 2 U02, 6 DI11, 11 UO02, 14 DI01
+22 | 0 D00, 4 UI01, 8 DO00, 11 UI01     | 2 UO02, 4 DI11, 6 UO02, 10 DI11, 13 UO02
+23 | 0 D00, 8 U01                       | 0 D01, 5 U01, 7 D02, 13 U01
+# growl: left = bass, right = drums; 27 train and walk-up
+24 | 0 D01, 5 UO00, 7 DI01, 10 UO02     | 0 D02, 4 UI01, 8 DO00, 12 UI01
+25 | 5 DI01, 7 UO02, 11 DI00, 14 UO01   | 0 DO00, 4 UI01, 8 DO00, 12 UI01
+26 | 0 D02, 5 UO00, 7 DI01, 10 UO02     | k4s
+27 | 2 DI02, 4 U11, 10 D00, 13 U01      | 0 DO00, 4 U01, 6 D02, 8 U11, 12 D00, 14 U01
+# break: right = chip notes, high and low; 30 = both out; 31 = stabs
+28 | 0 D02, 12 U00                      | 0 D02, 6 U02, 9 D10, 14 U02
+29 | 0 D00, 4 U01, 13 DI02              | 3 D10, 6 U02, 8 D11, 10 U01, 12 DI02
+30 | 0 O01, 12 U00                      | 0 O01, 6 UI02, 9 D10, 14 U02
+31 | 0 D00, 4 U01, 8 D01, 12 U02        | 10 D01, 12 U02
+# drop 2: right = drums, left = answers 5 and 9
+32 | 0 D01, 5 UO11, 7 DI01, 9 UO11, 12 DI02, 14 UO11 | k4
+33 | 2 DI01, 5 UO02, 9 DI11, 14 UO02    | k4
+34 | 0 DI01, 5 UO11, 7 DI01, 9 UO11, 12 DI02, 14 UO11 | k4
+35 | 2 DI01, 5 UO02, 9 DI11, 14 UO02    | k4s
+# variation: high notes; 38 clean against growl; 39 train and walk-up
+36 | 0 D02, 5 U01, 11 D11, 14 U02       | 0 D00, 4 U01, 10 D00, 12 U01
+37 | 3 D11, 8 U02, 11 D11, 14 U02       | k4s
+38 | 2 D01, 6 U02, 10 D01, 14 U02       | 0 D01, 3 U00, 7 D11, 13 U01
+39 | 2 D01, 4 U02, 6 D11, 10 U00, 12 D01, 14 U02 | 0 D02, 4 U01, 8 D10, 11 U00, 13 D01, 15 U02
+# the theme alone; 41 = the impacts
+40 | 0 D02, 4 U01, 8 D02, 11 U01        | 6 DI01, 10 UO02
+41 | 0 DI00, 4 UO01, 8 D01, 12 U02      | 8 DI01, 12 UO02
+# last drop: left = drums and bass, right = theme; 43 upside down
+42 | 0 DO00, 4 UI01, 8 DO00, 11 UI01, 14 DO00 | 0 D01, 2 U02, 4 D11, 6 U02, 8 D11, 10 U02, 13 D01, 15 U02
+43 | 0 UI01, 4 DO00, 8 UI01, 11 DO00, 14 UI01 | 2 D11, 6 U02, 10 D11, 12 U01
+# closing, one long breath, last hit
+44 | 0 DO02, 4 UI01, 8 DO00, 11 UI01    | 6 DI11
+45 | 0 DO00, 4 UI01, 8 DO10, 11 UI01    | 6 UO02
+46 | 0 D00                              | 0 D00
