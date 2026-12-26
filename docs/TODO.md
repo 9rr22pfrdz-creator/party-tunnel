@@ -210,3 +210,8 @@ Fine canzone, quattro cubi: Riprova, Prossima, Album (quello della canzone), Men
 Indietro: tasto in alto a sinistra **e gesto dell'iPhone dal bordo sinistro**, che segue il dito (nel gioco; nella prova è spento, `EDGE` in main.js).
 Proposte nostre: si tocca solo per indietro, pausa e impostazioni; negli elenchi le frecce sono solo di lato, così su e giù scorre;
 cubo «Continua da dove eri» in cima agli album. Prova giocabile: artefatto «Menu nel tunnel, prova» (usa js/render del gioco, stanze disegnate in 3D e non in HTML).
+Decisioni del 26 dicembre, seconda tornata: i cubi arrivano **sfalsati e in ordine casuale** (mai a onda dall'alto in basso) e si stampano uno alla volta; passaggio
+rapido (0,55 s, ultimo cubo a 0,78 s); al tocco solo la parola «Taglia» e il disegno; fine canzone: Riprova, Prossima, **Brani** (canzoni dell'album), **Album** (tutti).
+**Nessun taglio può partire dal bordo sinistro** (lì c'è il gesto indietro): niente frecce verso destra nella metà sinistra dello schermo.
+Anteprime (approvate): in Album e nell'elenco delle canzoni la musica parte da sola e gira ogni 12 s circa, il cubo che suona batte a tempo; toccare un cubo lo fa
+sentire e resta su quello; tagliarlo lo sceglie e nelle difficoltà la musica continua. In questi due elenchi toccare non mostra «Taglia»: il taglio si disegna ogni tanto sul cubo che suona.
