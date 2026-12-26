@@ -1,0 +1,95 @@
+@font-face { font-family: Unbounded; src: url(fonts/unbounded-var-latin.woff2) format('woff2'); font-weight: 200 900 }
+@font-face { font-family: Outfit; src: url(fonts/outfit-var-latin.woff2) format('woff2'); font-weight: 100 900 }
+:root { color-scheme: dark; --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0; background: #05010d; color: #f6f1ff; font: 16px/1.4 Outfit, system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+
+#phone { position: absolute; inset: 0; margin: auto; overflow: hidden; overflow: clip }
+#phone.framed { border-radius: 30px; box-shadow: 0 0 0 1px #ffffff24 }
+#phone > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; touch-action: manipulation }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3, .big { font-family: Unbounded, sans-serif; font-weight: 800; line-height: 1.12; text-wrap: balance }
+.dim { color: #cfc4ee }
+.cov { display: block; width: 100%; aspect-ratio: 1; border-radius: 12% }
+.scr { scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch } .scr::-webkit-scrollbar { display: none }
+#fail:not([hidden]) { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center }
+/* the bar that changes idea: not part of the game, so it is plain */
+#ideas { position: absolute; z-index: 9; top: 0; left: 0; right: 0; padding: calc(var(--sat) + 6px) 8px 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #000000f2 }
+#ideas button { height: 44px; border-radius: 9px; text-align: center; font-size: 13px; line-height: 1.12; font-weight: 500; color: #b9b9b9; padding: 0 2px }
+#ideas .on { background: #fff; color: #000; font-weight: 700 }
+#ui { position: absolute; inset: 0; --bar: calc(var(--sat) + 56px); transition: opacity .28s, transform .45s cubic-bezier(.5,0,.9,.4); --lv: #9dff1f }
+#ui.fly { opacity: 0; transform: scale(1.9); pointer-events: none }
+.page { position: absolute; inset: var(--bar) 0 0; display: flex; flex-direction: column; padding-bottom: calc(14px + var(--sab)) }
+.page:not(.now) { visibility: hidden; opacity: 0; pointer-events: none }
+.page { transition: opacity .22s, transform .32s cubic-bezier(.2,.8,.2,1), visibility .3s }
+.page.ahead { transform: scale(.82) } .page.past { transform: scale(1.25) }
+/* where the cube stands */
+.slot { touch-action: none; display: block; cursor: grab }
+.cut { text-align: center; font-weight: 600; font-size: 15px; color: #fff }
+/* difficulties: name, level and best result of each one, always in sight */
+.lv { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px }
+.lv button { border-radius: 13px; padding: 7px 0 6px; text-align: center; background: #0b0620cc; border: 1.5px solid #ffffff24; line-height: 1.15; transition: background .15s, color .15s }
+.lv b { display: block; font: 800 19px/1.2 Unbounded, sans-serif; color: var(--c) }
+.lv span { display: block; font-size: 13px; letter-spacing: -.01em }
+.lv i { font-style: normal; display: block; font-weight: 700; font-size: 13px; color: #cfc4ee }
+.lv .on { background: var(--c); border-color: var(--c); color: #0a0316 } .lv .on b, .lv .on i { color: #0a0316 }
+.rec b { font: 800 25px/1.15 Unbounded, sans-serif; display: block } .rec { font-size: 15px }
+.icon { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #0b0620b3; border: 1px solid #ffffff2e }
+.icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.eq { display: none; gap: 2.5px; align-items: flex-end; height: 16px } .on > .eq, .on .eq { display: flex }
+.eq i { width: 3.5px; height: 100%; background: currentColor; border-radius: 2px; transform-origin: bottom; animation: eq .5s infinite alternate } .eq i:nth-child(2) { animation-duration: .37s } .eq i:nth-child(3) { animation-duration: .61s }
+@keyframes eq { from { transform: scaleY(.25) } }
+.rank { font: 800 17px Unbounded, sans-serif; min-width: 30px; text-align: center }
+/* start and end */
+#start, #end { align-items: center; justify-content: space-evenly; text-align: center }
+#start h1 { font-size: clamp(40px, 15.5vw, 66px); font-weight: 900; line-height: 1.12; background: linear-gradient(90deg, #ff1fb4, #7b2cff, #12c8ff); -webkit-background-clip: text; background-clip: text; color: transparent }
+#start .slot { width: 150px; height: 150px }
+#end .slot { width: 104px; height: 104px; margin: 0 auto } #end h1 { font-size: clamp(80px, 17vh, 130px); line-height: 1; color: #ffd21f }
+#end nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: calc(100% - 32px) }
+.btn { min-height: 52px; border-radius: 16px; text-align: center; font-weight: 700; background: #0b0620cc; border: 1.5px solid #ffffff33; padding: 6px 10px } .btn.hot { background: #fff; color: #0a0316; border-color: #fff }
+/* 1: everything on one screen */
+#one .albs { display: flex; gap: 10px; overflow-x: auto; padding: 12px 16px 10px; flex: none }
+#one .albs button { width: 62px; flex: none; opacity: .5; transition: .2s } #one .albs .on { opacity: 1; outline: 2.5px solid #fff; outline-offset: 2.5px; border-radius: 11px }
+#one header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 16px 8px } #one header h2 { font-size: 21px }
+#one .list { flex: 1; overflow-y: auto; padding: 0 10px; display: flex; flex-direction: column; min-height: 100px }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; flex: 1 0 50px; max-height: 66px; padding: 4px 8px; border-radius: 14px } .row .cov { width: 42px; flex: none }
+.row div { flex: 1; line-height: 1.2 } .row b { font-weight: 600; font-size: 17px; display: block } .row div span { font-size: 14px }
+.row.on { background: color-mix(in srgb, var(--h) 30%, #0b0620d0) }
+#one .dock { padding: 10px 16px 0; flex: none } #one .go { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px } #one .slot { width: 104px; height: 104px; margin: 0 22px 0 0 } #one .rec { flex: 1 }
+/* 2: covers */
+#two .car { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 21%; flex: none; perspective: 700px } #two .car button { flex: 0 0 100%; scroll-snap-align: center; will-change: transform } #two .car .cov { width: min(100%, 42vh); margin: auto; border-radius: 9%; box-shadow: 0 18px 50px #000a }
+#two { justify-content: center } #two .txt { text-align: center; padding: 14px 20px; display: grid; gap: 5px } #two .txt h2 { font-size: 30px }
+.bar { height: 6px; border-radius: 3px; background: #ffffff2e; width: 170px; margin: 7px auto 0; overflow: hidden } .bar i { display: block; height: 100%; background: #fff; border-radius: 3px }
+#two nav { display: flex; gap: 10px; justify-content: center; padding-top: 8px } #two nav .btn { min-width: 136px }
+.head { display: flex; gap: 12px; align-items: center; padding: 10px 16px; flex: none } .head h2 { font-size: 20px } .head > .cov { width: 58px } .head > div { flex: 1 }
+.tiles { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px 14px; padding: 4px 18px; overflow-y: auto; align-content: center }
+.tiles button { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.2 } .tiles .cov { height: clamp(90px, 15.5vh, 142px); width: auto } .tiles b { font-weight: 600; font-size: 16px; margin-top: 6px } .tiles span { font-size: 14px }
+.dots { display: flex; gap: 4px; margin-top: 5px } .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--c) } .dots .y { background: var(--c) }
+#song2 { justify-content: space-between } #song2 .top { text-align: center; padding: 0 20px } #song2 .top .cov { width: clamp(100px, 19vh, 170px); margin: 0 auto 10px } #song2 .top h2 { font-size: 26px } #song2 .lv { margin: 0 16px } #song2 .rec { text-align: center } #song2 .slot { width: 128px; height: 122px; margin: auto }
+/* 3: one song at a time */
+#three { padding: 0 } #three .feed { flex: 1; overflow-y: auto; scroll-snap-type: y mandatory }
+#three section { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 0 16px calc(12px + var(--sab)) }
+#three section > .cov { position: absolute; left: 0; top: 0; border-radius: 0; height: 60%; width: 100%; aspect-ratio: auto; -webkit-mask: linear-gradient(#000 52%, #0000); mask: linear-gradient(#000 52%, #0000) }
+#three h2 { font-size: 33px } #three .t { position: relative; text-shadow: 0 2px 14px #05010d, 0 0 3px #05010d } #three .t p { font-size: 17px } #three .lv { position: relative }
+#three .go { display: flex; align-items: center; justify-content: space-between } #three .slot { width: 104px; height: 104px; margin-right: 22px }
+#three .chips { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px } .chips button { flex: none; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 15px 0 7px; border-radius: 22px; background: #05010dc4; font-weight: 600 } .chips .cov { width: 31px; border-radius: 50% } .chips .on { background: #fff; color: #0a0316 }
+#three .side { position: absolute; z-index: 2; right: 10px; top: 24%; display: grid; gap: 7px } .side i { width: 9px; height: 9px; border-radius: 5px; background: #ffffff80; box-shadow: 0 0 0 1.5px #05010d80 } .side .on { height: 24px; background: #fff }
+/* 4: the record */
+#four { justify-content: space-between } #four .pick { display: flex; align-items: center; gap: 8px; padding: 10px 14px 0 } #four .pick button:nth-child(2) { flex: 1; text-align: center; line-height: 1.2 } #four .pick b { display: block; font: 700 17px Unbounded, sans-serif }
+#four .t { text-align: center; padding: 0 16px } #four .t h2 { font-size: 29px } #four .lv { margin: 0 14px }  #four .rec { text-align: center }
+.disc { position: relative; width: min(94vw, 47vh, 384px); aspect-ratio: 1; margin: 0 auto; touch-action: none; flex: none }
+.disc .vinyl { position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, #07030f 0 3px, #1d1236 3px 4px); box-shadow: 0 0 0 2px #ffffff30; -webkit-mask: radial-gradient(circle, #0000 27.5%, #000 28%); mask: radial-gradient(circle, #0000 27.5%, #000 28%) }
+.disc .shine { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#fff0 0 8%, #ffffff2b 13%, #fff0 18% 58%, #ffffff22 63%, #fff0 68%); -webkit-mask: radial-gradient(circle, #0000 27.5%, #000 28%); mask: radial-gradient(circle, #0000 27.5%, #000 28%) }
+.disc .ring { position: absolute; inset: 0 } .disc .ring button { position: absolute; width: 23%; aspect-ratio: 1; left: 38.5%; top: 38.5% } .disc .ring .cov { border-radius: 50%; opacity: .62; transition: opacity .2s } .disc .ring .on .cov { opacity: 1; box-shadow: 0 0 0 3px #fff, 0 0 26px var(--h) }
+.disc .slot { position: absolute; left: 34%; top: 34%; width: 32%; height: 32% }
+/* all the albums */
+#grid { background: #05010de8; z-index: 5 } #grid .in { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 11px; padding: 6px 16px 20px } #grid .in button { line-height: 1.18; align-self: start } #grid .in b { display: block; font-weight: 600; font-size: 15px; margin-top: 6px } #grid .in span { font-size: 13px }
+#finger { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px; border-radius: 50%; opacity: 0; z-index: 7; pointer-events: none; background: radial-gradient(circle, #fff 25%, #ffffff66 45%, #fff0 70%) } #finger i { position: absolute; right: 22px; top: 15px; height: 14px; width: 80px; border-radius: 7px; background: linear-gradient(90deg, #fff0, #ffffffd0) }
+#note { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center }
+@media (max-height: 700px) { .rec b { font-size: 21px } #one .slot, #three .slot { width: 88px; height: 88px } #two .txt h2 { font-size: 26px } #song2 .slot { width: 100px; height: 96px } #one .albs button { width: 52px } #one .albs { padding: 8px 16px } #three h2 { font-size: 28px } .lv b { font-size: 17px } }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none } .page, #ui { transition: opacity .1s } }
+.disc .vinyl, .disc .shine { pointer-events: none }
+#turn { display: none }
+@media (orientation: landscape) and (max-height: 500px) { #turn { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: #05010d; text-align: center; padding: 30px } }

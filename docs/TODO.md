@@ -207,6 +207,10 @@ Provato il menu tutto a tagli qui sotto, il cliente dice: **troppo tagliare**, c
 canzone (dopo aver scelto album, brano, difficoltà, sentito l'anteprima e visto il punteggio). Tutto il resto si tocca e si scorre. Restano valide: anteprime, niente
 tagli dal bordo sinistro, gesto indietro dal bordo, fine canzone con Riprova / Prossima / Brani / Album. Mostrate quattro impostazioni, si aspetta la scelta.
 
+Le quattro: 1 Tutto insieme (album in fila, sei brani, difficoltà, record e cubo in una schermata), 2 Copertine (album da sfogliare → sei brani → scheda del brano), 3 Una alla
+volta (ogni brano a tutto schermo, si scorre in su), 4 Giradischi (disco da girare, cubo al centro). Consiglio nostro: album come nella 2, brani come nella 1. Prototipo: artefatto
+«Menu Party Tunnel, quattro idee»; copia del codice in `docs/prototipi/menu/` (le copertine disegnate per i venti album sono in `covers.js`). Punteggi inventati.
+
 ## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
 Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
 **solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
