@@ -1,0 +1,33 @@
+[
+ {"id": "sunset", "add": [
+   ["trance", "Amber Coast", "Una chitarra spagnola al tramonto sulla spiaggia, calda e leggera. È la prima trance del gioco."]]},
+ {"id": "arcade", "add": [
+   ["futurebass", "Paper Comet", "Un carillon tenero e suoni da giocattolo: buffa e zuccherosa. È la prima future bass del gioco."]]},
+ {"id": "night", "add": [
+   ["techno", "Last Exit", "Un piano elettrico caldo ed elegante, come un giro in auto a tarda notte. È la prima techno del gioco."]]},
+ {"id": "stage", "add": []},
+ {"id": "jungle", "name": "Giungla segreta", "about": "Strumenti di legno, templi e tamburi, da una notte calma alla corsa finale.", "add": [
+   ["moombahton", "Hidden Serpent", "Flauto di legno misterioso e tamburi profondi, nella giungla di notte."],
+   ["afrohouse", "Obsidian Mask", "Suoni elettronici scuri e tamburi pesanti, ai piedi di un vulcano."],
+   ["dubstep", "Lazy Volcano", "Una tastierina a fiato dal sapore giamaicano: rilassata, con bassi che ondeggiano."],
+   ["psytrance", "Temple Spiral", "Un sitar indiano che ipnotizza, dentro un tempio misterioso."],
+   ["drumandbass", "Kalimba Jungle", "La kalimba, strumento africano a lamelle, in una foresta umida: la corsa finale."]]},
+ {"id": "castle", "name": "Castello stregato", "about": "Organi, campane e giocattoli a molla: paurosa, ma divertente.", "add": [
+   ["synthwave", "Phantom Motel", "Un organo da brividi, come in un vecchio film dell'orrore."],
+   ["electroswing", "Clockwork Circus", "Uno xilofono matto: giocattoli a molla che impazziscono. È la prima electro swing del gioco."],
+   ["chiptune", "Crystal Dungeon", "Un clavicembalo da videogioco nei sotterranei del castello."],
+   ["cybermetal", "Violet Thunder", "Un violino elettrico sopra le chitarre pesanti, con aria di tempesta."],
+   ["jerseyclub", "Frozen Basement", "Campane fredde e inquietanti, veloce e scura."]]},
+ {"id": "space", "name": "Stazione spaziale", "about": "Dal galleggiare lento tra le stelle alla velocità della luce.", "add": [
+   ["nudisco", "Cosmic Gondola", "La più lenta: un sintetizzatore gommoso che galleggia nello spazio."],
+   ["techno", "Glass Orbit", "Dolce: campanelle di vetro che brillano nel buio."],
+   ["trance", "Laser Canyon", "Scura e secca: un organo elettronico a colpi brevi in un mondo futuristico."],
+   ["hardstyle", "Fragile Star", "Un pianoforte malinconico sopra colpi potenti."],
+   ["happyhardcore", "Candy Saturn", "Campanelle dolci e velocissime sotto un cielo di stelle."]]},
+ {"id": "chase", "name": "Inseguimento", "about": "Una fuga da film: l'ascensore, il tunnel, le spie, le curve di montagna, i tetti al tramonto.", "add": [
+   ["glitchhop", "Smoky Elevator", "La più lenta: vibrafono e contrabbasso, si entra senza farsi notare."],
+   ["electrohouse", "Copper Snake", "Suoni metallici e un basso che ringhia, giù nel tunnel."],
+   ["bigbeat", "Velvet Getaway", "Fiati decisi e passo furtivo: un inseguimento tra spie."],
+   ["phonk", "Crimson Katana", "Tesa e tagliente: corde giapponesi e una corsa tra le curve di montagna."],
+   ["futurebass", "Summer Rooftop", "Il finale: chitarra pulita sui tetti, al tramonto."]]}
+]

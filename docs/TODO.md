@@ -212,4 +212,6 @@ tutto il resto si tocca e si scorre. Di quattro impostazioni ha scelto la 1, tut
 Desideri che valgono sempre: niente cornici; passaggi rapidi; toccando un cubo da tagliare solo la parola «Taglia» e il gesto disegnato; anteprime (la musica parte da sola, si tocca un
 brano per sentirlo); il cubo si divide come in partita; ogni schermata deve avere senso in verticale, in orizzontale e su iPad, e potersi rifare nativa per iOS.
 Da verificare sul telefono: se «Accesso facilitato» scatta anche mentre si gioca, con le note basse da tagliare in giù.
+**Campagna, idea del cliente (26 dicembre 2026), non ancora da fare («ma quello poi vedremo»)**: più campagne come **tappe di un tour**. Se ne fa una, poi man mano che
+escono brani nuovi si aggiunge la tappa dopo, anche con qualche canzone già nota e scritte diverse, «in modo che la campagna non diventi obsoleta».
 Idee per la campagna: gli obiettivi delle tappe possono usare le regole della pratica (velocità, un colore, un tratto).

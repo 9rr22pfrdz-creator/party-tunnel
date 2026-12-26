@@ -4,11 +4,11 @@ Le genera il cliente con Suno (piano Pro) e le manda **una per volta: brano inte
 24 dicembre 2026 su quello che avevano insegnato le prime sei. **Provati sei (Chiptune, Afro house, Happy hardcore, Cyber metal, Jersey
 club, Drum and bass): funzionano così come sono**, riff chiaro, due o tre drop. Quattro erano già lunghe giuste; Happy hardcore e Jersey club uscite di 1:21, allungate qui.
 
-## Nel gioco (16)
+## Nel gioco (17)
 
 1 Synthwave (Neon Horizon) · 2 Moombahton (Tropic Voltage) · 4 Nu-disco (Mirrorball Fever) · 8 Drift phonk, due versioni (Midnight
 Cowbell, Ghost Drift) · 13 Melodic dubstep (Gravity Bloom) · 17 Chiptune (Pixel Rush) · 5 Afro house (Marimba Moon) · 19 Happy
-hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede) · 14 Psytrance (Acid Euphoria, titolo del cliente). I titoli dal chiptune in poi sono
+hardcore (Sugar Rocket) · 18 Cyber metal (Chrome Riot) · 12 Jersey club (Rubber City) · 20 Drum and bass (Night Circuit) · 10 Big beat (Heavy Traffic) · 16 Hardstyle (Iron Sunrise) · 7 Electro house (Stampede) · 14 Psytrance (Acid Euphoria, titolo del cliente) · Glitch hop (Lost Cartridge). I titoli dal chiptune in poi sono
 provvisori.
 
 Da sapere su Chiptune e Afro house, se si rileggono: in Chiptune la melodia **non è nelle tracce separate** nelle battute 0–23 e 67–74, in Afro
@@ -41,14 +41,19 @@ finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'e
 (`swing` in `song_edits.json`, `MAPPING.md` §3.13) e comincia un sedicesimo prima della battuta 0 (`pickup`). In `analysis/lostcartridge.json` parti e «drop»
 (battute 12, 32 e 42) sono scritti a mano: rifacendo l'analisi vanno rimessi.
 
-## Da generare: un album per genere (idea del cliente, 26 dicembre 2026)
+## Da generare: album misti da cinque canzoni (26 dicembre 2026)
 
-Venti album da sei canzoni, stesso genere ma ognuna diversa: 16 sono nel gioco, 104 da fare. Titoli, tempi e prompt sono in `docs/album.json`;
-il cliente li legge nell'artefatto «Album Party Tunnel» (prima «Prompt Suno mancanti»), pagina apposta semplice, fatta da `tools/album_page.py`.
-**Quando una canzone entra nel gioco**: toglierla da `album.json`, rifare la pagina e ripubblicarla, sempre.
-Prima i cinque generi che mancano: Glitch hop, Trance, Future bass, Techno, Electro swing (ultimo: lo swing leggero gli strumenti non lo seguono).
-Di trance vera non è mai arrivata nessuna: la vecchia Mandala Drive e Acid Euphoria sono psytrance.
-Dal 26 dicembre 2026 nel gioco gli album sono **misti** (il cliente può scaricare solo 20 canzoni al mese): un album per genere resta l'elenco dei prompt, non quello che si vede. A 5,5 MB l'una 120 canzoni sono circa 650 MB: ne va parlato col cliente.
+Come nel gioco: album misti, cinque canzoni l'uno. 17 sono nel gioco. **Al cliente restano 3 download questo mese** e sono le tre che completano i primi quattro album:
+Amber Coast (trance, Festa al tramonto), Paper Comet (future bass, Sala giochi), Last Exit (techno, Città di notte); Palco principale è completo.
+Poi quattro album nuovi, 20 canzoni come i 20 download di un mese, ogni genere una volta sola: Giungla segreta, Castello stregato, Stazione spaziale, Inseguimento
+(nomi provvisori). Il cinque l'abbiamo scelto noi per questi conti: il cliente non ha dato un numero.
+
+- `docs/album_misti.json`: gli album e quali canzoni mancano a ognuno. `docs/album.json`: tutti i prompt (103), per genere: è il magazzino, 80 non sono in nessun album.
+- Il cliente li legge nell'artefatto «Album Party Tunnel», pagina apposta semplice, fatta da `tools/album_page.py`.
+- **Quando una canzone entra nel gioco**: aggiungerla al suo album in `songs.json`, toglierla da `album.json` e da `album_misti.json`, rifare la pagina e aggiornare
+  l'artefatto, sempre.
+- Di trance vera non è mai arrivata nessuna: la vecchia Mandala Drive e Acid Euphoria sono psytrance.
+- A 5,5 MB l'una 40 canzoni sono circa 220 MB: prima degli store ne va parlato col cliente.
 
 ## Perché sono scritti così
 
@@ -56,8 +61,8 @@ Dal 26 dicembre 2026 nel gioco gli album sono **misti** (il cliente può scarica
   acid e bassi continui riempiono ogni sedicesimo e nascondono il motivo (successo con synthwave).
 - **Niente rullate, stutter o arpeggi veloci da 150 bpm in su**: un sedicesimo dura 100 ms o meno, due pollici non ci stanno.
 - **Niente parole che portano voci o folla** (festival, rave, tribal, chopped, scratch).
-- **Niente terzine e swing**: cadono fuori dalla nostra griglia (swing a 124 bpm: 29–57 ms). Per l'electro swing, ultimo apposta, prima
-  va insegnato lo swing agli strumenti (`tools/analyze.py`, `tools/stems.py`).
+- **Niente terzine e swing**: cadono fuori dalla nostra griglia (swing a 124 bpm: 29–57 ms). Da Lost Cartridge gli strumenti
+  seguono lo swing (`MAPPING.md` §3.13), ma i prompt lo chiedono comunque dritto.
 - **Pausa centrale corta**: su Facile e Medio nessuno deve aspettare più di 2 s.
 
 ## Impostazioni e consegna
