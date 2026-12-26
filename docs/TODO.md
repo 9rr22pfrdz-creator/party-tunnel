@@ -196,3 +196,10 @@ Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti 
 
 - app per Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
+
+## Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
+Le schermate stanno una dietro l'altra nel tunnel. Si sceglie tagliando un cubo con la freccia: la schermata si apre in due lungo il taglio e si va avanti fino alla
+successiva; il tasto in alto a sinistra riporta indietro e la schermata si richiude. Avvio («Taglia per iniziare») → Album → canzoni → difficoltà (tagliarla fa partire).
+Se si tocca invece di tagliare: schermo scuro, dito finto che taglia, «Non toccare: taglia!».
+Proposte nostre: si taglia per andare avanti, si tocca per indietro, pausa e impostazioni; negli elenchi le frecce sono solo di lato, così su e giù scorre;
+cubo «Continua da dove eri» in cima agli album. Prova giocabile: artefatto «Menu nel tunnel, prova» (usa js/render del gioco, stanze disegnate in 3D e non in HTML).
