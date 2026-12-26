@@ -1,6 +1,6 @@
 # Amber Coast, Facile: the Medio with things taken away, only 8ths, two or three hits a bar, at least a beat between two hits.
-# One thumb has the ONE of every bar, down and up; the other adds one thing, 8 = the kick, 6 = the riff or the tune. The third hit comes where the
-# music slides: 0 6 10 in the second bar of the theme, 0 6 12 on the high note, 0 4 10 in the walk down.
+# One thumb has the ONE of every bar, down and up; the other adds one thing, 8 = the kick, 6 = the riff or the tune, and the tune sits on the inner
+# lane. The third hit comes where the music slides: 0 6 10 in the second bar of the theme, 0 6 12 on the high note, 0 4 10 in the walk down.
 # 32-47: the bar starts with one thumb, the next with the other. Break: the strum with both, then thumb after thumb.
 # Warnings kept. accents: doubles where parts begin. sections: the break is nearly as full as the rest, nobody should wait. vertical-run: up and
 # down is what this level is made of.
@@ -15,36 +15,36 @@
  7 | 4 U01                   | 8 U01
 # drop 1: right = the one of every bar, left = kick on 8, riff on 6
  8 | 0 D02, 8 U01            | 0 D02
- 9 | 6 D02                   | 0 U01
+ 9 | 6 D11                   | 0 U01
 10 | 8 U01                   | 0 D00
-11 | 6 D02, 12 U01           | 0 U01
-12 | 8 D00                   | 0 D00
-13 | 6 U02                   | 0 U01
+11 | 6 D02                   | 0 U01
+12 | 8 O01                   | 0 D00
+13 | 6 U11                   | 0 U01
 14 | 8 D00                   | 0 D00
 15 | 4 U01                   | 0 U01
 # drop 2: left = beat, right = theme
 16 | 0 D00                   | 0 D02, 6 U01
-17 | 0 U01, 10 D00           | 6 D01
+17 | 0 U01, 10 D00           | 6 D11
 18 | 0 U01                   | 6 U02
 19 | 0 D00                   | 6 D02, 12 U11
-20 | 0 U01                   | 6 D01
-21 | 0 D00, 10 U01           | 6 U01
+20 | 0 U01                   | 6 D11
+21 | 0 D00, 10 U01           | 6 U11
 22 | 0 D00                   | 8 D00
 23 | 0 U01                   | 6 U02
 # thumbs swapped
 24 | 0 DO02, 6 UI01          | 0 DO00
-25 | 6 D02                   | 0 U01, 10 D00
-26 | 6 U02                   | 0 U01
+25 | 6 D11                   | 0 U01, 10 D00
+26 | 6 U11                   | 0 U01
 27 | 6 D02, 12 U11           | 0 D00
-28 | 6 D01                   | 0 U01
-29 | 6 U02                   | 0 D00
-30 | 4 D02                   | 0 U01
+28 | 6 D11                   | 0 U01
+29 | 10 U02                  | 0 D00
+30 | 8 D02                   | 0 U01
 31 | 4 U01                   | 0 D00
 # riff B: 0 6, the next bar starts with the other thumb
 32 | 0 D00                   | 6 U02
 33 | 6 U02                   | 0 D00
 34 | 0 D00                   | 8 U01
-35 | 4 U01                   | 0 D00, 10 U01
+35 | 4 U11                   | 0 D00, 10 U01
 36 | 0 DO00                  | 6 DO02
 37 | 6 UI02                  | 0 UI01
 38 | 0 DO00                  | 8 DO00
@@ -52,7 +52,7 @@
 40 | 0 D00, 6 U02            | 0 D00
 41 | 0 D00                   | 6 U02
 42 | 8 U01                   | 0 D00
-43 | 0 D00, 10 U01           | 4 U01
+43 | 0 D00, 10 U01           | 4 U11
 44 | 6 DO02                  | 0 DO00
 45 | 0 UI01                  | 6 UI02
 46 | 8 DO00                  | 0 DO00
@@ -60,37 +60,37 @@
 # break: the strum with both, then thumb after thumb
 48 | 0 D02                   | 0 D02
 49 | 0 U01                   | 6 U02
-50 | 0 D02                   | 6 D01
+50 | 0 D02                   | 6 D11
 51 | 0 U01                   | 6 U02
 52 | 0 DO02                  | 0 DO02
 53 | 0 UI01                  | 6 UI02
-54 | 0 D02                   | 6 D01
+54 | 0 D02                   | 6 D11
 55 | 0 U01                   | 6 U02
 # the kick is back
 56 | 0 D00                   | 8 D00
-57 | 0 U01                   | 6 U02
+57 | 0 U01                   | 6 U11
 58 | 0 D00                   | 8 D00
 59 | 0 U01                   | 6 U02
 60 | 0 D00, 8 U01            | 4 D00
-61 | 0 D00                   | 6 U02
+61 | 0 D00                   | 6 U11
 62 | 0 U01, 8 D00            | 4 D00
 63 | 0 U01                   | 6 U02
 # last drop
 64 | 0 D00                   | 0 D02, 6 U01
-65 | 0 U01, 10 D00           | 6 D01
+65 | 0 U01, 10 D00           | 6 D11
 66 | 0 U01, 8 D00            | 4 U01
 67 | 0 U01                   | 6 D02, 12 U11
-68 | 0 D00                   | 6 D01
-69 | 0 U01, 10 D00           | 6 U01
+68 | 0 D00                   | 6 D11
+69 | 0 U01, 10 D00           | 6 U11
 70 | 0 U01, 8 D00            | 4 D00
 71 | 0 U01                   | 4 U01
-72 | 0 DO02, 6 UI01          | 0 DO00
-73 | 6 D02                   | 0 U01, 10 D00
+72 | 0 DO02, 6 UI01          | 0 DO02
+73 | 6 D11                   | 0 U01, 10 D00
 74 | 4 U01                   | 0 U01, 8 D00
 75 | 6 D02, 12 U11           | 0 U01
 76 | 4 D01                   | 0 D00, 8 U01
-77 | 6 U02                   | 0 D00
-78 | 4 D02                   | 0 U01
+77 | 10 U02                  | 0 D00
+78 | 8 D02                   | 0 U01
 79 | 4 U01                   | 0 D00, 8 U01
 # outro
 80 | 0 D01                   | 6 D02

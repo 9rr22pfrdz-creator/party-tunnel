@@ -1,6 +1,6 @@
 # Amber Coast, Esperto+. The Esperto chart and what the song still has; the reading of the song is at the top of ambercoast.hard.txt.
 # The drum thumb gets the open hat between the kicks (2 6 10 14), the clap up in the top row; the other thumb the complete line:
-#   8-15   riff A, from 12 whole: 0 3 6 8 11 14. 15 = the kick is gone, then half a beat of nothing
+#   8-15   riff A, from 12 whole: 0 3 6 8 11 14, the drums sideways in 11 and 15. 15 = the kick is gone, then half a beat of nothing
 #   16-31  the theme whole. The slide 6 7 8 passes from thumb to thumb and back, 7 is the only cut of the drum thumb off its 8ths; so does the high F#, 6 7 9 10 12
 #   32-47  riff B whole, 0 3 6 9 12 14: THREES AGAINST THE 8THS of the other thumb, the hard part of this chart. 36 and 44 turn it sideways
 #   48-55  the break breathes. 48 and 52: the STRUM, both thumbs together, closing down, open flat, closing up (52 the other way round)
@@ -34,6 +34,7 @@ bl   = 0 DO01, 3 I01, 6 UO02, 9 DI11, 12 O01, 14 UI01
 t1   = 0 D02, 3 U01, 6 D00, 10 U01, 14 D01
 t1s  = 0 DI02, 3 UO01, 6 DI11, 10 UO01, 14 DI01
 t2   = 6 U00, 8 D00, 10 U01, 12 D01, 14 U02
+t2f  = 6 U02, 8 D02, 10 U01, 12 D01, 14 U00
 t2s  = 6 UO00, 8 DI00, 10 UO01, 12 DI01, 14 UO02
 hi   = 6 U02, 9 D11, 12 U02
 hd   = 6 D02, 9 U11, 12 D02, 14 U01
@@ -41,37 +42,37 @@ hd   = 6 D02, 9 U11, 12 D02, 14 U01
 st   = 0 DI02, 3 O01, 6 UI00
 # intro
  1 | 4 D00, 12 U01           | 8 U02
- 2 | 4 D00, 8 U01, 12 D00    | 0 D01, 6 U11, 10 D02, 14 U02
- 3 | 0 U01, 4 D00, 8 U01, 12 D00 | 3 D02, 6 U01, 10 D02, 14 U00
- 4 | 4 U01, 8 D00, 12 U01    | 0 D01, 2 U02, 6 D01, 14 U02
+ 2 | 4 D00, 8 U01, 12 D10    | 0 D01, 6 U11, 10 D02, 14 U02
+ 3 | 0 U01, 4 D10, 8 U01, 12 D00 | 3 D02, 6 U01, 10 D12, 14 U00
+ 4 | 4 U11, 8 D00, 12 U11    | 0 D01, 2 U02, 6 D01, 14 U02
  5 | 4 D00, 9 U01, 12 D00    | 3 D02, 6 U00, 8 D11, 11 U02, 14 D01
  6 | 4 U01, 8 D00, 12 U01    | 0 U02, 3 D01, 6 U01, 10 D01, 14 U02
- 7 | 4 D00, 8 U01            | 3 D11, 7 U02, 9 D02, 11 U02
+ 7 | 4 D00, 8 U01            | 3 D11, 6 U02, 9 D02, 11 U02
 # drop 1: left = riff, right = drums
- 8 | 0 D02, 3 U01, 6 D11, 14 U02 | da
+ 8 | 0 D02, 3 U01, 6 D11, 11 U02 | da
  9 | 3 DI01, 6 UO02, 11 DI11, 14 UO02 | da
 10 | 3 DI01, 6 UO02, 11 DI11, 14 UO02 | d8
-11 | 3 DI01, 6 UO02, 8 D11, 11 UO02 | k
+11 | 3 DI01, 6 UO02, 8 D11, 11 UO02 | ks
 12 | r                       | da
 13 | rs                      | da
 14 | r                       | d8
-15 | 3 D01, 6 U02, 8 D11, 11 U02 | 0 D00, 2 U01, 4 D00, 8 U01
+15 | 3 D01, 6 U02, 8 D11, 11 U02 | 0 DO00, 2 UI01, 4 DO00, 8 UI01
 # drop 2: right = theme
 16 | da                      | t1
-17 | dsl                     | t2s
+17 | dsl                     | t2f
 18 | da                      | t1s
 19 | dhi                     | hi
 20 | dbs                     | t1
 21 | dsl                     | t2s
-22 | d8                      | t1s
-23 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 U02, 7 D11, 10 U02
+22 | d8                      | 0 DI02, 3 UO01, 6 DI11, 10 UO01, 15 DI01
+23 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 UO02, 6 I01, 9 UO02
 # left = theme, second strain
 24 | t1                      | da
 25 | t2                      | dsl
 26 | 3 D02, 6 U01, 11 D11, 14 U01 | d8s
 27 | hd                      | dhi
 28 | 0 D02, 3 U01, 6 D11, 11 U02, 14 D01 | dbs
-29 | 3 UO01, 6 DI11, 10 UO01, 12 DI01, 14 UO02 | dbs
+29 | 3 UO02, 6 DI11, 10 UO01, 12 DI01, 14 UO00 | dbs
 30 | 4 D02, 6 U01, 10 D11, 14 U02 | da
 31 | 7 D00, 9 U01            | 0 D00, 4 U01, 8 D01, 11 U02
 # riff B: threes against the 8ths of the drums
@@ -82,7 +83,7 @@ st   = 0 DI02, 3 O01, 6 UI00
 36 | db                      | bl
 37 | db                      | bs
 38 | da                      | 0 D02, 3 U01, 6 D11, 9 U02
-39 | 0 D00, 4 U01, 8 D00, 10 U01 | 2 D02, 4 U02, 7 D11, 12 U01
+39 | k                       | 2 D02, 4 U01, 7 D11, 10 U01, 12 D01, 14 U00
 40 | b                       | dbs
 41 | bs                      | db
 42 | 0 D02, 3 U01, 6 D11, 9 U02 | da
@@ -93,11 +94,11 @@ st   = 0 DI02, 3 O01, 6 UI00
 47 | 3 D02, 6 U11, 10 D01, 12 U02 | 0 D00, 2 U01, 4 D00, 8 U01
 # break: the strum with both thumbs, then the climb, thumb after thumb
 48 | st                      | st
-49 | 0 D00, 4 U00, 8 D01, 14 U02 | 3 D00, 6 U01, 11 D02
+49 | 0 D00, 4 U10, 8 D01, 14 U02 | 3 D00, 6 U01, 11 D12
 50 | 3 D01                   | 0 U02, 6 D01
 51 | 0 U00, 6 D01            | 0 U00, 4 D01
 52 | 0 UI00, 3 DO01, 6 I02   | 0 UI00, 3 DO01, 6 I02
-53 | 0 UO00, 4 D00, 8 U01, 14 D02 | 3 DO00, 6 UI01, 11 DO02
+53 | 0 UO00, 4 D10, 8 U01, 14 D12 | 3 DO00, 6 UI01, 11 DO02
 54 | 3 U02, 15 D00           | 0 U02, 6 D01, 14 U00
 55 | 1 U00, 6 D01, 12 U02    | 0 D00, 3 U01, 9 D02, 12 U02
 # the kick is back, riff A whole
@@ -111,15 +112,15 @@ st   = 0 DI02, 3 O01, 6 UI00
 63 | 0 D02, 3 U01, 6 D11, 8 U02 | 0 D00, 2 U01, 4 D00, 8 U01
 # last drop: right = theme, left = every 8th
 64 | d8s                     | t1
-65 | dsl                     | t2
+65 | dsl                     | t2f
 66 | d8                      | t1s
 67 | dhi                     | hi
 68 | d8s                     | t1
 69 | dsl                     | t2s
-70 | d8                      | t1s
-71 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 U02, 6 D11, 10 U02
+70 | d8                      | 0 DI02, 3 UO01, 6 DI11, 10 UO01, 15 DI01
+71 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 UO02, 6 I01, 9 UO02
 # the strum of the break over the whole band
-72 | st, 10 D01, 14 U02      | st, 8 D00, 10 U01, 12 D00, 14 U01
+72 | st, 10 D11, 14 U02      | st, 8 D00, 10 U01, 12 D00, 14 U01
 73 | 6 D00, 8 U00, 10 D01, 12 U01, 14 D02 | dsl
 74 | 3 U02, 6 D11, 11 U01, 14 D01 | d8s
 75 | 6 U02, 9 D11, 12 U02    | dhi
@@ -128,6 +129,6 @@ st   = 0 DI02, 3 O01, 6 UI00
 78 | 4 U02, 6 D01, 10 U11, 14 D01 | da
 79 | 3 U01, 6 D11, 10 U02    | 0 D00, 2 U01, 4 D00, 8 U01
 # outro
-80 | st, 12 D01              | st, 10 D02, 14 U01
-81 | 0 U01, 6 D00, 10 U01    | 3 D02, 6 U02
+80 | st, 12 D11              | st, 10 D02, 14 U01
+81 | 0 U01, 6 D10, 10 U01    | 3 D02, 6 U02
 82 | 0 D00                   | 0 D00
