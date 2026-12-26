@@ -48,7 +48,7 @@ il cliente li legge nell'artefatto «Album Party Tunnel» (prima «Prompt Suno m
 **Quando una canzone entra nel gioco**: toglierla da `album.json`, rifare la pagina e ripubblicarla, sempre.
 Prima i cinque generi che mancano: Glitch hop, Trance, Future bass, Techno, Electro swing (ultimo: lo swing leggero gli strumenti non lo seguono).
 Di trance vera non è mai arrivata nessuna: la vecchia Mandala Drive e Acid Euphoria sono psytrance.
-Nel gioco gli album non esistono ancora (oggi il menu è un elenco solo) e a 5,5 MB l'una 120 canzoni sono circa 650 MB: ne va parlato col cliente.
+Dal 26 dicembre 2026 nel gioco gli album sono **misti** (il cliente può scaricare solo 20 canzoni al mese): un album per genere resta l'elenco dei prompt, non quello che si vede. A 5,5 MB l'una 120 canzoni sono circa 650 MB: ne va parlato col cliente.
 
 ## Perché sono scritti così
 

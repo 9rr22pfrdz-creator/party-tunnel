@@ -11,7 +11,8 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 - Taglia quando la nota **cambia colore**: è il momento giusto.
 
 Diciassette brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
-Nelle impostazioni: ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
+Quattro album; in **Pratica** si rallenta, si sceglie un tratto e lo si ripete, anche con le note di un colore solo. Il gioco parla quattordici lingue.
+Nelle impostazioni: lingua, ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 
 Consiglio: in verticale le note si leggono meglio. Su iPhone, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.
 
@@ -52,13 +53,14 @@ La generazione è deterministica: gli stessi file di analisi producono sempre le
 - `js/render/` — grafica WebGL (Three.js) del tunnel e delle note
 - `js/main.js`, `js/audio.js`, `js/input.js`, `js/game/` — motore di gioco, audio, input touch
 - `js/view.js`, `js/ui/glide.js`, `js/ui/scroll.js` — passaggio fluido tra verticale e orizzontale, uguale per tutte le schermate (regole in `SPEC.md`)
-- `maps/`, `songs.json` — mappe dei livelli e catalogo brani
+- `js/i18n.js`, `js/lang/` — i testi, una lingua per file (cambiando un testo `boot.*`: `node tools/boot_text.mjs`)
+- `maps/`, `songs.json` — mappe dei livelli, catalogo dei brani e degli album
 - `analysis/` — analisi dei brani (battiti, sezioni, suoni) da cui nascono le mappe
 - `tools/` — analisi audio, generazione e controllo delle mappe
 - `tests/` — test della logica di gioco, delle regole delle mappe e pollici simulati
 - `docs/` — regole delle mappe (`MAPPING.md`) e altre note di progetto
 - `app/` — l'app per iPhone: lo stesso gioco con la vibrazione (`app/LEGGIMI.md`)
-- `legacy/` — i quattro brani vecchi con le loro mappe (provvisorio)
+- `legacy/` — i quattro brani di prova dell'inizio con le loro mappe: tenuti da parte, il gioco non li usa
 - `dev/` — pagine di prova per lo sviluppo (non usate dal gioco)
 
 ## Crediti

@@ -53,7 +53,7 @@ Con l'Apple ID gratuito l'app **scade dopo 7 giorni**: ricollega l'iPhone e ripe
 
 - `ios/PartyTunnel/`: guscio in Swift (UIKit + WKWebView), senza librerie. `GameFiles` serve i file del gioco, `Haptics` suona la vibrazione,
   `GameViewController` tiene insieme tutto. Le regole della vibrazione stanno nel gioco: `js/native.js`, provate da `tests/native.mjs`.
-- A ogni compilazione `ios/copy-game.sh` copia il gioco nell'app: niente da aggiornare a mano. Le canzoni «Vecchie» restano fuori.
+- A ogni compilazione `ios/copy-game.sh` copia il gioco nell'app: niente da aggiornare a mano. La cartella `legacy/` resta fuori.
 - Prova su un Mac con Xcode, dalla cartella del progetto: compilare per il simulatore (`xcodebuild … -configuration Debug
   -destination "generic/platform=iOS Simulator" -derivedDataPath app/ios/build build`), poi `mkdir -p out` e
   `APP=com.partytunnel.prova sh app/ios/trial.sh`: apre l'app in un iPhone Air simulato, gioca da solo, lascia foto e registri in `out/`

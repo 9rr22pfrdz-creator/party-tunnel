@@ -750,13 +750,15 @@ export class AudioEngine {
   resume({ delay = 0 } = {}) {
     if (this.state !== 'paused' || !this._buffer) return Promise.resolve(false);
     const token = ++this._resumeToken;
+    const asked = performance.now();
     return this.resumeContext().then((running) => {
       if (token !== this._resumeToken || this.state !== 'paused') return false;
       if (!running || !this.ctx) return false;
       const ctx = this.ctx;
       this._lat = null;
       const lat = this._latency();
-      const when = ctx.currentTime + Math.max(0, delay);
+      // counted from the call: the context may have taken a moment, and the player is watching a countdown
+      const when = ctx.currentTime + Math.max(0, delay - (performance.now() - asked) / 1000);
       const pos = this._frozen + (lat + this._offset) * this._rate;  // music position heard at songTime = frozen
       this._resetClock();
       this._startSource(this._buffer, pos, when);

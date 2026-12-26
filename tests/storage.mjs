@@ -46,8 +46,38 @@ export function storageTests({ ok, eq }) {
       eq(s.pruneBest(['synthwave', 'nudisco'], ['easy', 'normal', 'hard', 'expert']), 3, 'removed');
       s = createStorage('old.key');                                   // persisted
       eq(Object.keys(s.getBest()).join(), 'synthwave:hard'); eq(s.getBest()['synthwave:hard'].score, 30);
-      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, volume: 0.5, haptics: 'strong' }), 'settings kept');
+      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, volume: 0.5, haptics: 'strong', lang: null }), 'settings kept');
       ok(s.isTutorialSeen(), 'tutorial flag kept'); eq(s.getLast().diffId, 'hard', 'favourite difficulty kept');
+    }],
+    ['storage: language, weak spots and practice choices are kept, checked and forgotten with the songs', async () => {
+      globalThis.window = globalThis.window || {};
+      const ls = fakeLS();
+      Object.defineProperty(window, 'localStorage', { value: ls, configurable: true, writable: true });
+      const { createStorage } = await import('../js/storage.js');
+      let s = createStorage('p.key');
+      const again = () => (s = createStorage('p.key'));
+      const same = (a, b, msg) => eq(JSON.stringify(a), JSON.stringify(b), msg);
+      eq(s.getSettings().lang, null, 'the language of the phone');
+      for (const [l, want] of [['it', 'it'], ['pt-BR', 'pt-BR'], ['zh-Hans', 'zh-Hans'], ['IT', null], ['<b>', null], [7, null], [null, null]]) {
+        s.saveSettings({ lang: l }); eq(again().getSettings().lang, want, `lang ${l}`);
+      }
+      same(s.getPractice(), { speed: 100, only: 'A', loop: true, auto: false });
+      s.setPractice({ speed: 72, only: 'L' }); s.setPractice({ auto: true });
+      same(again().getPractice(), { speed: 70, only: 'L', loop: true, auto: true });
+      s.setPractice({ speed: 900, only: 'X', loop: 'yes' }); same(s.getPractice(), { speed: 150, only: 'A', loop: true, auto: true });
+
+      eq(s.getErrors('phonk1', 'hard'), null);
+      s.addErrors('phonk1', 'hard', [0, 2, 0, 1, 0, 0]); same(s.getErrors('phonk1', 'hard'), [0, 2, 0, 1], 'no zeros at the end');
+      s.addErrors('phonk1', 'hard', [1, 1, null, null, null, 3]); same(again().getErrors('phonk1', 'hard'), [1, 2, 0, 1, 0, 3], 'half of the old; not played: as it was');
+      s.addErrors('phonk1', 'hard', [0, 0, 0]); same(s.getErrors('phonk1', 'hard'), [0.5, 1, 0, 1, 0, 3], 'a shorter list');
+      for (let i = 0; i < 9; i++) s.addErrors('phonk1', 'hard', [0, 0, 0, 0, 0, 0]);
+      eq(s.getErrors('phonk1', 'hard'), null, 'learnt: forgotten'); ok(!ls.getItem('p.key').includes('phonk1:hard'));
+      s.addErrors('gone', 'hard', [1]); s.addErrors('phonk1', 'easy', [1]); s.addErrors('bad key', 'x', [1]);
+      s.recordResult('gone', 'hard', { score: 5 });
+      eq(s.pruneBest(['phonk1'], ['easy', 'hard']), 1, 'results removed'); eq(again().getErrors('gone', 'hard'), null); same(s.getErrors('phonk1', 'easy'), [1]);
+      ls.setItem('p.key', JSON.stringify({ errors: { 'a:b': ['x', -3, 1e9, 1.234567, null], 'c d': [1], 'e:f': 'no', 'g:h': [0, 0] }, practice: 5, settings: { lang: 'x' } }));
+      again(); same(s.getErrors('a', 'b'), [0, 0, 99, 1.23]); eq(s.getErrors('g', 'h'), null); eq(s.getPractice().speed, 100);
+      s.reset(); eq(again().getErrors('a', 'b'), null, 'reset'); eq(s.getSettings().volume, 1);
     }],
     ['storage: throwing localStorage (private mode) falls back to memory', async () => {
       Object.defineProperty(window, 'localStorage', { get() { throw new Error('SecurityError'); }, configurable: true });

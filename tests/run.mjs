@@ -6,6 +6,7 @@ import { rig, through, simulateBot, loadJSON, listCharts, chartDifficulty, oneNo
 import { DENSITY, TIGHT_TEMPOS, makeChart, minThumbGap, swingsOf } from './synth.mjs';
 import { audioClockTests } from './audio-clock.mjs';
 import { storageTests } from './storage.mjs';
+import { practiceTests } from './practice.mjs';
 import { catalogTests } from './catalog.mjs';
 import { inputTests } from './input.mjs';
 import { nativeTests } from './native.mjs';
@@ -594,6 +595,7 @@ test('BladeTracker: direction and speed over the smoothing span', () => {
 // ---------------------------------------------------------------------------
 for (const [name, fn] of audioClockTests(assert)) test(name, fn);
 for (const [name, fn] of storageTests(assert)) test(name, fn);
+for (const [name, fn] of practiceTests(assert)) test(name, fn);
 for (const [name, fn] of catalogTests(assert)) test(name, fn);
 for (const [name, fn] of inputTests(assert)) test(name, fn);
 for (const [name, fn] of nativeTests(assert)) test(name, fn);

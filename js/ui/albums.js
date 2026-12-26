@@ -23,6 +23,14 @@ function createTabs(on, onTab) {
   return el;
 }
 
+/** Long words of some languages on a narrow phone: the two tabs get smaller together. */
+export function fitTabs(root) {
+  for (const el of root.querySelectorAll('.tabs')) {
+    el.style.removeProperty('--fit');
+    if (el.scrollWidth > el.clientWidth && el.clientWidth) el.style.setProperty('--fit', ((el.clientWidth - 2) / el.scrollWidth).toFixed(3));
+  }
+}
+
 /** Brings a chosen piece of a scrolling row (or column) into sight. */
 function bringIn(el, gentle, middle) {
   const box = el && el.parentElement;

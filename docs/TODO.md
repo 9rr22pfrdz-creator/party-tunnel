@@ -1,20 +1,24 @@
 # Da fare / da ricordare
 
-## Da rimuovere in futuro: il sottomenu con le 4 canzoni vecchie
+## Versione 1.7.0: i menu nuovi, gli album, la pratica, le lingue (26 dicembre 2026)
 
-Le quattro canzoni di prova (`track1`–`track4`: Acid Bloom, Neon Vortex, Liquid Voltage, Mandala Drive) sono state
-tenute su richiesta, in un sottomenu a parte aperto da un tastino con un simbolo nella schermata delle canzoni.
-È **temporaneo**: va tolto quando verrà deciso, e comunque da ricordare prima di pubblicare il gioco sugli store.
+**Com'è fatto** (approvato dal cliente sul prototipo, `docs/prototipi/menu/`):
+- Inizio: un cubo solo, «Gioca», da tagliare **in giù**: «visto che è in centro allo schermo non ha problemi con gesture di sistema di iOS». In alto a destra la lingua.
+  Regola per ogni cubo dei menu: **al centro in giù, in basso a destra verso destra**. In giù vicino al bordo scatta «Accesso facilitato». Anche a fine brano il cubo sta al
+  centro: in giù (deciso da noi con la stessa regola). Nessun taglio parte dal bordo sinistro: lì c'è «indietro», nell'app anche come gesto.
+- In alto due linguette, Album e Campagna. La campagna per ora dice solo «In arrivo».
+- Album misti: i brani si scaricano da Suno al massimo venti al mese, quindi un album per genere non si riempie. Il genere è scritto accanto a ogni brano. Quattro album:
+  Festa al tramonto, Sala giochi, Città di notte, Palco principale (nomi provvisori, `songs.json` → `albums`, nomi nelle lingue in `js/lang`).
+- Pratica: velocità 50–150 % (il tono cambia con la velocità), tutte le note o di un colore solo (**mai nominare la mano nei testi**), tratto agganciato alle battute, scelte rapide
+  dalle sezioni, «Dove sbagli di più», ripeti, «Accelera da sola» (+5 % a ogni giro senza errori, fino al 100 %). Niente sconfitta né record, niente tasti di velocità mentre si suona.
+- Quattordici lingue (`js/lang`), quella del telefono all'inizio. Le traduzioni sono nostre, ricontrollate da un secondo agente: prima degli store farle leggere a chi le parla.
+- Le quattro canzoni vecchie non sono più nel gioco: i file restano in `legacy/` («tienile lì da qualche parte»).
+- Il cliente usa solo l'app di prova a 120 sui suoi dispositivi, e il gioco online a 60: quella a 60 non si aggiorna più.
 
-Per toglierlo:
+**Audio muto tornando nell'app** (segnalato il 26 dicembre: dopo un po' di tempo in altre app bisognava chiuderla del tutto): iOS lascia il motore audio in uno stato da cui
+`resume()` non lo riporta su. Ora, dopo una lunga assenza o se non riparte, il motore si rifà da zero (`js/audio.js`, `tests/audio-clock.mjs`). **Da confermare dal cliente sul telefono.**
 
-1. cancellare la cartella `legacy/` (catalogo, mappe, audio);
-2. in `js/config.js` mettere `LEGACY_CATALOG = null` (il tastino sparisce da solo);
-3. per pulizia, cancellare `js/game/shelf.js` e `tests/legacy-shelf.mjs` e togliere il codice segnato `LEGACY-SHELF`
-   (`grep -rn LEGACY-SHELF js css tests dev index.html`);
-4. togliere il paragrafo «Vecchie» da `SPEC.md` e questa voce.
-
-I record salvati di quelle canzoni si cancellano da soli all'avvio successivo.
+**Si aspetta il suo parere su**: nomi degli album; se il taglio in giù dell'inizio e quello verso destra vanno bene in mano; la campagna, tutta da decidere.
 
 ## Freccia sul cubo: scelta (versione 1.2.3)
 
@@ -195,52 +199,17 @@ Niente Capacitor: sul Mac servirebbe altro da installare, e la sua vibrazione no
 - [ ] poi Android: Core Haptics non c'è, la vibrazione va rifatta (`VibrationEffect`, i telefoni economici vibrano 40 ms e più)
 
 Da sapere: 60 fotogrammi al secondo anche sugli iPhone a 120 Hz, 30 in Risparmio energetico (limite di WebKit). Gli iPad non vibrano.
-Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti in `js/`; avviso e opzione per i lampi; nome definitivo dell'app.
+Prima degli store: via i nomi di altri giochi dai commenti in `js/`; avviso e opzione per i lampi; nome definitivo dell'app.
 
 ## Più avanti (non iniziare senza il via del cliente)
 
 - app per Android, campagna, versione completa a pagamento, 20–25 canzoni (elenco e prompt: `CANZONI.md`)
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
 
-## Menu: si riparte (26 dicembre 2026, terza tornata) — nel gioco non toccare niente finché non sceglie
-Provato il menu tutto a tagli qui sotto, il cliente dice: **troppo tagliare**, concetto da rivedere. Il taglio resta solo in due punti: schermata d'inizio, e avvio della
-canzone (dopo aver scelto album, brano, difficoltà, sentito l'anteprima e visto il punteggio). Tutto il resto si tocca e si scorre. Restano valide: anteprime, niente
-tagli dal bordo sinistro, gesto indietro dal bordo, fine canzone con Riprova / Prossima / Brani / Album. Mostrate quattro impostazioni, si aspetta la scelta.
-
-Le quattro: 1 Tutto insieme (album in fila, sei brani, difficoltà, record e cubo in una schermata), 2 Copertine (album da sfogliare → sei brani → scheda del brano), 3 Una alla
-volta (ogni brano a tutto schermo, si scorre in su), 4 Giradischi (disco da girare, cubo al centro). Consiglio nostro: album come nella 2, brani come nella 1. Prototipo: artefatto
-«Menu Party Tunnel, quattro idee»; copia del codice in `docs/prototipi/menu/` (le copertine disegnate per i venti album sono in `covers.js`). Punteggi inventati.
-
-**Scelta dell'utente (26/12): la 1, «Tutto insieme»**, rifinita così: titolo «Album» con il tasto «Mostra tutti» e le impostazioni, album grandi, brani che scorrono, difficoltà
-uguali, cubo in basso a destra. Il taglio va **verso destra**: verso il basso, vicino al bordo, fa scattare «Accesso facilitato» (Reachability) dell'iPhone. Pronta anche coricata e
-su iPad. In `docs/prototipi/menu/` ora c'è questa versione (le altre tre sono nella storia di git). Si aspetta l'ok per portarla nel gioco.
-Da verificare sul telefono: se lo stesso gesto scatta anche mentre si gioca, con le note basse da tagliare in giù (l'app chiede già a iOS di rimandare i gesti dei bordi).
-
-**Campagna e pratica (chieste dall'utente il 26/12, nel prototipo; si aspetta il suo parere):**
-- chiesto da lui: campagna nel gioco completo; pratica nei brani con velocità ridotta o aumentata, solo le note di un colore, inizio e fine del tratto, ripetizione. **Mai nominare la
-  mano nei testi**: si dice «solo rosse» / «solo blu».
-- proposto da noi: la schermata iniziale ha due cubi, Campagna e Brani (nessuna schermata in più); «Pratica» è un tasto accanto al cubo nei brani, non una modalità a parte; velocità
-  50–150 %; tratto agganciato alle battute (`downbeats`) con scelte rapide dalle `sections`; «dove sbagli di più» (servono gli errori per battuta salvati a fine brano); «accelera da
-  sola» +5 % a giro pulito; niente sconfitta e niente record; a fine brano «Allena dove hai sbagliato di più»; le stesse regole possono diventare gli obiettivi delle tappe.
-- da decidere: cambiando velocità cambia anche il tono (come nel prototipo) oppure lo si tiene fermo (più lavoro, può suonare un po' artefatto). Nel motore: `audio.play` ha già
-  `offset`; mancano `playbackRate` nell'orologio, la fine del tratto e il conto alla rovescia prima di ogni giro.
-- la campagna nel prototipo è solo uno schizzo del posto che avrà.
-
-**Risposta dell'utente (26/12):** pratica approvata («dove sbagli di più», sezioni, accelera da sola: il giro è il tratto scelto); **no** ai tasti di velocità mentre si suona. No ai due
-cubi all'inizio: la prima schermata ha un solo cubo «Gioca» con il cenno del taglio, poi si entra negli album; **in alto due linguette, Album e Campagna** (quella non attiva piccola e
-opaca). «Mostra tutti» è ora un'icona accanto alle impostazioni. Ogni schermata deve avere senso in verticale e in orizzontale (campagna: percorso in su da dritto, di lato da coricato).
-Tutto poi va rifatto nativo per iOS: niente nei menu che non si possa fare lì. Sta guardando questa versione; se va bene si passa al gioco vero.
-
-## (superato) Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
-Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
-**solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
-Percorso: avvio («Taglia per iniziare») → Album → canzoni → difficoltà (tagliarla fa partire). Se si tocca: schermo scuro, dito finto, «Non toccare: taglia!».
-Fine canzone, quattro cubi: Riprova, Prossima, Album (quello della canzone), Menu (tutti gli album).
-Indietro: tasto in alto a sinistra **e gesto dell'iPhone dal bordo sinistro**, che segue il dito (nel gioco; nella prova è spento, `EDGE` in main.js).
-Proposte nostre: si tocca solo per indietro, pausa e impostazioni; negli elenchi le frecce sono solo di lato, così su e giù scorre;
-cubo «Continua da dove eri» in cima agli album. Prova giocabile: artefatto «Menu nel tunnel, prova» (usa js/render del gioco, stanze disegnate in 3D e non in HTML).
-Decisioni del 26 dicembre, seconda tornata: i cubi arrivano **sfalsati e in ordine casuale** (mai a onda dall'alto in basso) e si stampano uno alla volta; passaggio
-rapido (0,55 s, ultimo cubo a 0,78 s); al tocco solo la parola «Taglia» e il disegno; fine canzone: Riprova, Prossima, **Brani** (canzoni dell'album), **Album** (tutti).
-**Nessun taglio può partire dal bordo sinistro** (lì c'è il gesto indietro): niente frecce verso destra nella metà sinistra dello schermo.
-Anteprime (approvate): in Album e nell'elenco delle canzoni la musica parte da sola e gira ogni 12 s circa, il cubo che suona batte a tempo; toccare un cubo lo fa
-sentire e resta su quello; tagliarlo lo sceglie e nelle difficoltà la musica continua. In questi due elenchi toccare non mostra «Taglia»: il taglio si disegna ogni tanto sul cubo che suona.
+## Come si è arrivati ai menu di adesso (26 dicembre 2026)
+Prima idea del cliente: menu tutto a tagli, nel tunnel. Provata e scartata: «troppo tagliare». Il taglio resta in due punti, l'inizio e l'avvio di una canzone (e per rigiocarla);
+tutto il resto si tocca e si scorre. Di quattro impostazioni ha scelto la 1, tutto insieme in una schermata. Due cubi all'inizio (Campagna, Brani): scartati, uno solo e due linguette.
+Desideri che valgono sempre: niente cornici; passaggi rapidi; toccando un cubo da tagliare solo la parola «Taglia» e il gesto disegnato; anteprime (la musica parte da sola, si tocca un
+brano per sentirlo); il cubo si divide come in partita; ogni schermata deve avere senso in verticale, in orizzontale e su iPad, e potersi rifare nativa per iOS.
+Da verificare sul telefono: se «Accesso facilitato» scatta anche mentre si gioca, con le note basse da tagliare in giù.
+Idee per la campagna: gli obiettivi delle tappe possono usare le regole della pratica (velocità, un colore, un tratto).

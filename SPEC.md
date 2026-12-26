@@ -23,11 +23,7 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 
 **v1.1 addendum (overrides anything below that disagrees)**
 - Song ids: `synthwave moombahton nudisco phonk1 phonk2 dubstep` (the only songs of `songs.json`).
-- **"Vecchie" shelf (TEMPORARY, wanted by the client, keep it working)**: the four old test songs `track1`…`track4`
-  live in `legacy/` (`legacy/catalog.json`, same format as `songs.json`, plus `legacy/audio`, `legacy/maps`) and are
-  reached from a small icon button on the song screen. They have only `easy` and `hard`, and their charts stay exactly
-  as they are: `tools/*`, `docs/MAPPING.md` and `tests/playable.mjs` do not apply to them. All code for the shelf is
-  marked `LEGACY-SHELF`; how to remove it one day is in `docs/TODO.md`.
+- The four test songs of the beginning (`legacy/`) are kept in the repo but the game does not use them.
 - `js/config.js`: `DIFFICULTY` has four entries, each with `colorShift`; `DIFFICULTY_ORDER` gives their order;
   `colorShiftMix(timeUntilHit, start)` takes the start from the difficulty. FrameState gains
   `colorShift` (s) next to `leadTime`; the renderer passes it to `colorShiftMix`.
@@ -52,9 +48,10 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 - Cutting is generous: wide blade, wide timing window, wide angle tolerance — but not a free-for-all.
 - Color change of notes: late, gradual then fast, completes exactly at the perfect time (`colorShiftMix`).
 - Combo + multiplier that depends on streak **and** cut accuracy. Accuracy shown.
-- Interface NOT verbose. Menus with minimal text. Italian UI strings.
-- All the usual screens: loading, title ("PARTY TUNNEL"), song + difficulty select, settings, HUD,
-  pause, results, fail.
+- Interface NOT verbose. Menus with minimal text. Every word in fourteen languages (`js/i18n.js`, `js/lang/`); texts never say which hand to use.
+- Screens: loading, start (one cube, cut downwards), albums (songs, difficulties, record), all albums, campaign ("coming soon"),
+  practice, settings, languages, HUD, pause, results, fail. Only starting and playing are cuts; everything else is a tap.
+- A cube of the menus: in the middle of the screen it is cut down, near the bottom right corner to the right (Reachability). Never from the left edge.
 
 ## Tech
 - Vanilla ES modules, no bundler, no framework. Three.js r187 vendored:
@@ -76,7 +73,7 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 | `tools/generate_maps.py`, `tools/validate_maps.py`, `maps/`, `songs.json` (fill fields) | map agent |
 | `js/main.js`, `js/audio.js`, `js/input.js`, `js/storage.js`, `js/game/*.js`, `tests/` , `dev/test-map.json` | core agent |
 | `js/render/*.js`, `dev/render-demo.html` | render agent |
-| `index.html`, `css/`, `js/ui/*.js`, `assets/fonts/`, `assets/icons/`, `manifest.webmanifest`, `dev/ui-demo.html` | UI agent |
+| `index.html`, `css/`, `js/ui/*.js`, `assets/fonts/`, `assets/icons/`, `manifest.webmanifest`, `js/i18n.js`, `js/lang/` | UI agent |
 
 Audio files: never modify or re-encode them. Times in maps refer to the decoded file from t = 0.
 
@@ -84,8 +81,10 @@ Audio files: never modify or re-encode them. Times in maps refer to the decoded 
 
 ### `songs.json` (catalog)
 ```json
-{ "version": 1, "songs": [ {
-  "id": "synthwave", "title": "Neon Horizon", "genre": "Synthwave", "artist": "", "audio": "assets/audio/synthwave.mp3",
+{ "version": 1,
+  "albums": [ { "id": "sunset", "art": "sunset", "theme": { "hueA": 325, "hueB": 35 }, "songs": ["moombahton", "synthwave"] } ],   // name: 'album.sunset' in js/lang
+  "songs": [ {
+  "id": "synthwave", "title": "Neon Horizon", "genre": "Synthwave", "art": "sun", "artist": "", "audio": "assets/audio/synthwave.mp3",
   "bpm": 126.0, "duration": 179.1, "musicEnd": 178.4,
   "preview": { "start": 60.0, "duration": 12 },
   "theme": { "hueA": 300, "hueB": 185 },
@@ -152,6 +151,8 @@ renderer.setQuality('high' | 'low')
 renderer.setTheme(theme | null)          // song theme {hueA,hueB}; null = menu theme
 renderer.setScene('menu' | 'game')       // menu = attract-mode tunnel behind the UI
 renderer.loadMap(map)                    // beats/downbeats/sections/events for env sync; clears notes/fx
+renderer.rewind(map)                     // practice: the same chart from an earlier point
+renderer.menu.shade(a) / .draw(cube) / .cut(x, y, dx, dy, color)   // the cube to cut in the menus (js/render/menucube.js)
 renderer.getProjector()                  // see above
 renderer.frame(fs)                       // once per animation frame: update + draw WebGL + fx canvas
 renderer.noteCut(note, info)             // info { dirX, dirY, x, y, score, quality }
@@ -166,25 +167,18 @@ leadTime, notes: Note[] (incoming + just judged), blades: Blade[], levels: { bas
 In `menu` scene `notes` is empty and `songTime` is a free-running clock.
 
 ### UI — `js/ui/index.js`
-```js
-export function createUI(root, handlers) // returns ui
-// handlers (all optional): onTitleTap(), onSelectSong(songId), onSelectDifficulty(diffId),
-//   onPlay(songId, diffId), onPause(), onResume(), onRestart(), onMenu(), onSettings(patch),
-//   onTutorialDone()
-ui.showLoading(progress)                 // 0..1
-ui.showTitle()
-ui.showSelect({ songs, selectedSongId, selectedDiff, best, settings })
-//   best: { 'synthwave:easy': { score, accuracy, rank, fullCombo } , ... }
-ui.setPreparing(bool)                    // song audio is decoding: spinner on the play button
-ui.showGame({ song, diffId, showTutorial })
-ui.updateHUD({ score, combo, multiplier, multProgress, accuracy, energy, progress }) // every frame; diff before touching the DOM
-ui.showPause() / ui.hidePause()
-ui.showResults({ song, diffId, score, accuracy, rank, maxCombo, hits, misses, badCuts, total, fullCombo, newRecord })
-ui.showFail({ song, diffId, progress })
-ui.showSettings(settings)
-ui.fit(view, change, smooth); ui.turn(view)   // the player's screen has a new shape, see "Turning the phone"
-ui.getHUDInsets()                        // { top, bottom } px the HUD occupies (renderer keeps the grid clear of them)
-```
+`createUI(root, handlers, features)`; handlers and methods are described at the top of each in the file itself. How it fits together:
+- The menus find their own way (tabs, back, all albums, settings); `js/main.js` hears `onScreen(name, before)` and moves game and music accordingly.
+  `ui.setCatalog({ songs, albums })` once, then `ui.setData({ songId, diffId, best, settings })` whenever something changes.
+- Pages: `start.js` (loading, start, languages), `albums.js` (albums, all albums, campaign), `practice.js`, `settings.js`, `endscreens.js` (pause, results, fail).
+- `cut.js`: a page puts `<div class="slot" data-dir="R|D">` inside a `.go` area; the finger may start anywhere in that area. The renderer draws the cube there:
+  every frame `ui.menuFrame(dt, clock)` gives `{ cube, shade, blades }`. The tunnel is darkened with `shade`, never with a page background (the cube is in the canvas).
+- Lists scroll with `data-scroll="y"` or `"x"` (`scroll.js`): without it nothing scrolls. Words: `say(el, key)` / `t(key)`, never a literal.
+- During practice (`ui.showGame({ …, drill })`) the HUD is one line and "Exit"; `ui.updateDrill()` at every round.
+
+### Practice — `js/game/practice.js`
+Pure logic: bars, quick parts, weak spot, rounds (`createDrill`). A round is a new `Session` with `{ noFail, rate, from, to, hand }` over `audio.play(buffer, { offset, leadIn, rate })`.
+Song time always runs in song seconds; `input.setRate(rate)` keeps the speed of a swipe real. Mistakes per bar of whole songs are kept by `storage.addErrors`.
 
 ### Turning the phone — `js/view.js`, `js/ui/glide.js`
 One mechanism for every screen, also the ones still to come. `js/view.js` is the only place that knows the size of the glass, the
@@ -212,10 +206,10 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
 - `js/audio.js` — `AudioEngine`: `unlock()` (inside a user gesture: create/resume context, play a
   silent buffer, `navigator.audioSession.type = 'playback'` when available so the iPhone silent
   switch does not mute the game), `fetchSong(url, onProgress)`, `decode(arrayBuffer)` (with Safari
-  callback-form fallback), `play(buffer, { leadIn })`, `pause()`, `resume()`, `stop()`,
+  callback-form fallback), `play(buffer, { leadIn, offset, rate })`, `pause()`, `resume()`, `stop()`,
   `songTime()` (smooth, monotonic, compensated by `outputLatency|baseLatency` and the user offset),
   `perfToSongTime(perfMs)`, `levels()` (AnalyserNode → bass/mid/high/rms 0..1),
-  `playPreview(buffer, start, dur)`, `failEffect()` (pitch/rate ramp down + fade).
+  `playPreview(buffer, start, dur, { rate })`, `sfx('cut' | 'tick')`, `failEffect()` (pitch/rate ramp down + fade).
 - `js/input.js` — pointer events on the stage (touch-action none, preventDefault), blades + segments.
 - `js/game/session.js` — **pure logic, no DOM, no Three.js** (unit-testable in Node).
 - `js/game/autoplay.js` — `?autoplay=1` bot that injects synthetic swipes into the real input
@@ -276,14 +270,9 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
 - 60 fps on iPhone: pooled objects, few draw calls, DPR ≤ 2 (high) / 1.25 (low), bloom at reduced
   resolution, `auto` quality downgrades if frames are slow.
 
-## UI text (Italian, minimal)
-Title "PARTY TUNNEL" + "tocca per iniziare". Select: song cards (title, BPM, duration), difficulty
-toggle "FACILE / DIFFICILE", best rank + score, "GIOCA", gear icon. Settings: "Ritardo audio" (ms
-slider −300…+300 with a tap-test optional), "Grafica" (Auto/Alta/Bassa), "Senza fallimento",
-"Volume". Pause: "PAUSA" · "Riprendi" · "Ricomincia" · "Menu". Results: big rank letter, score,
-"Precisione", "Combo max", "Note x/y", "NUOVO RECORD", "FULL COMBO", "Riprova" · "Menu". Fail:
-"FALLITO" · "Riprova" · "Menu". First-play hint (once): animated thumb swiping through an arrow
-note + "Taglia nel verso della freccia". No "rotate your phone" hint: portrait reads better.
+## UI text
+`js/lang/en.js` is the reference: every other language has the same keys and `{holes}` (`tests/i18n.mjs`). Add a word there first, then in all the languages; short, no jargon.
+After changing a `boot.*` text run `node tools/boot_text.mjs`. First-play hint (once): animated thumb + "slice in the direction of the arrow". No "rotate your phone" hint.
 
 ## Testing conventions
 - Serve with `python3 -m http.server <port>` from the project root. Ports: integration 8100, core

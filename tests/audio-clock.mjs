@@ -5,17 +5,22 @@ const LAT = 0.025;
 
 let realT = 0;                         // "wall clock" seconds driving both clocks
 let current = null;
+let made = [];                         // every context since loadEngine()
+let nextMode = null;                   // how the contexts made from now on behave: see FakeAC.mode
+let session = null;                    // navigator.audioSession, with the types it was given
 
 class Param {
   constructor(v) { this.value = v; }
-  setValueAtTime(v) { this.value = v; } linearRampToValueAtTime(v) { this.value = v; }
-  cancelScheduledValues() {} setTargetAtTime(v) { this.value = v; } cancelAndHoldAtTime() {}
+  setValueAtTime(v, t) { this.value = v; (this.log ||= []).push([t, v]); }
+  linearRampToValueAtTime(v, t) { this.value = v; (this.log ||= []).push([t, v]); }
+  exponentialRampToValueAtTime(v) { this.value = v; }
+  cancelScheduledValues() { this.log = []; } setTargetAtTime(v) { this.value = v; }
 }
-class Node { connect() {} disconnect() {} }
+class Node { connect(n) { this.to = n; } disconnect() { this.cut = true; } }
 class Source extends Node {
   constructor(ctx) { super(); this.ctx = ctx; this.playbackRate = new Param(1); this.buffer = null; this.startArgs = null; this.stopped = false; }
   start(when = 0, offset = 0, dur) { this.startArgs = { when, offset, dur }; this.ctx.sources.push(this); }
-  stop() { this.stopped = true; }
+  stop(when = 0) { this.stopped = true; this.stopAt = when; }
 }
 class FakeAC {
   constructor() {
@@ -29,15 +34,23 @@ class FakeAC {
     this._audio = 0;               // audio clock seconds
     this._lastReal = realT;
     this.onstatechange = null;
+    this.mode = nextMode || {};    // { stuck: running with a clock that stands still, hang: resume() never settles, deaf: and never works }
+    this.closes = 0;
+    made.push(this);
   }
   _tick() {
-    if (this.state === 'running') this._audio += realT - this._lastReal;
+    if (this.state === 'running' && !this.mode.stuck) this._audio += realT - this._lastReal;
     this._lastReal = realT;
   }
   get currentTime() { this._tick(); return Math.floor(this._audio / CHUNK) * CHUNK; }
   _set(st) { this._tick(); if (this.state !== st) { this.state = st; if (this.onstatechange) this.onstatechange(); } }
-  resume() { this._set('running'); return Promise.resolve(); }
-  suspend() { this._set('suspended'); return Promise.resolve(); }
+  resume() {
+    if (this.state === 'closed') return Promise.reject(new Error('closed'));
+    if (this.mode.hang || this.mode.deaf) return new Promise(() => {});
+    this._set('running'); return Promise.resolve();
+  }
+  suspend() { if (this.state !== 'interrupted') this._set('suspended'); return Promise.resolve(); }
+  close() { this.closes++; this._set('closed'); return this.mode.hang ? new Promise(() => {}) : Promise.resolve(); }
   createGain() { const n = new Node(); n.gain = new Param(1); return n; }
   createAnalyser() {
     const n = new Node();
@@ -45,17 +58,52 @@ class FakeAC {
       getByteFrequencyData(a) { a.fill(200); }, getByteTimeDomainData(a) { a.fill(160); } });
     return n;
   }
-  createBuffer() { return { duration: 0 }; }
+  createBiquadFilter() { const n = new Node(); n.frequency = new Param(1); n.Q = new Param(1); return n; }
+  createBuffer(ch, len) { return { duration: 0, getChannelData: () => new Float32Array(len) }; }
   createBufferSource() { return new Source(this); }
-  decodeAudioData(ab, ok) { const b = { duration: 180 }; setTimeout(() => ok(b), 0); return Promise.resolve(b); }
+  decodeAudioData(ab, ok) {
+    if (this.mode.slowDecode) return new Promise((r) => { this.decoded = () => r({ duration: 180 }); });
+    const b = { duration: 180 }; setTimeout(() => ok(b), 0); return Promise.resolve(b); }
 }
 
 async function loadEngine() {
   globalThis.window = globalThis.window || {};
   globalThis.window.AudioContext = FakeAC;
   Object.defineProperty(globalThis, 'performance', { value: { now: () => realT * 1000 }, configurable: true, writable: true });
+  made = []; nextMode = null;
+  session = { types: [], _t: 'auto', get type() { return this._t; }, set type(v) { this._t = v; this.types.push(v); } };
+  if (!globalThis.navigator) Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true, writable: true });     // Node < 21
+  Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true });
   const { AudioEngine } = await import('../js/audio.js');
   return AudioEngine;
+}
+
+/** Let real time pass (timers run, the fake clocks advance `speed` times as fast), one frame of the game after the other. */
+async function run(a, seconds, { speed = 1, frame = () => a.levels() } = {}) {
+  const t0 = Date.now(), r0 = realT;
+  while (Date.now() - t0 < (seconds * 1000) / speed) {
+    await new Promise((r) => setTimeout(r, 5));
+    realT = r0 + ((Date.now() - t0) / 1000) * speed;
+    frame();
+  }
+}
+/** The same while waiting for a promise: [its value, how many seconds it took]. */
+async function until(a, p) {
+  let done = false, v;
+  const t0 = Date.now();
+  p.then((x) => { done = true; v = x; });
+  while (!done && Date.now() - t0 < 3000) await run(a, 0.01);
+  return [done ? v : 'never', (Date.now() - t0) / 1000];
+}
+const openContexts = () => made.filter((c) => c.state !== 'closed').length;
+/** Hidden for so many seconds of the calendar: the page is frozen, no timer runs. */
+function away(a, seconds) {
+  a.setBackground(true);
+  const real = Date.now;
+  const back = real() + seconds * 1000;
+  realT += Math.min(seconds, 2);                   // performance.now() may stand still while the phone sleeps
+  Date.now = () => back;
+  try { a.setBackground(false); } finally { Date.now = real; }
 }
 
 export function audioClockTests({ ok, eq, near }) {
@@ -186,6 +234,252 @@ export function audioClockTests({ ok, eq, near }) {
         a.stop();
         eq(a._buffer, null, 'no decoded song kept'); eq(a._failSrc, null);
       }
+    }],
+    // ---- practice: speed and stretches -------------------------------------------------------------
+    ['audio: at any speed the clock says what is heard (lead-in, offset, touches)', async () => {
+      const AudioEngine = await loadEngine();
+      for (const rate of [0.5, 0.75, 1, 1.5]) {
+        realT += 100;
+        const a = new AudioEngine({ offsetMs: 40 });
+        a.unlock(); realT += 0.1;
+        const ctx = current;
+        a.play(buffer, { leadIn: 1.2, offset: 30, rate });
+        const src = ctx.sources[ctx.sources.length - 1];
+        eq(a.rate, rate); eq(src.playbackRate.value, rate, 'playbackRate');
+        near(src.startArgs.offset, 28.8, 1e-9, 'the run-in is music'); eq(src.startArgs.when, ctx.currentTime, 'at once');
+        near(a.songTime(), 28.8 - (LAT + 0.04) * rate, CHUNK * rate + 0.002, 'latency and offset are real seconds');
+        const t0 = realT, s0 = a.songTime();
+        let prev = s0;
+        for (let i = 0; i < 600; i++) { realT += 1 / 60; const st = a.songTime(); ok(st >= prev, 'monotonic'); prev = st; }
+        near(prev - s0, (realT - t0) * rate, 0.004 + CHUNK * rate, 'song seconds per real second');
+        near(a.perfToSongTime(realT * 1000 - 20), a.songTime() - 0.02 * rate, 0.0005 * rate + 1e-6, 'a touch of 20 ms ago');
+        // heard = position of the source, minus latency and offset
+        const heard = 28.8 + (ctx.currentTime - src.startArgs.when - LAT - 0.04) * rate;
+        near(a.songTime(), heard, CHUNK * rate + 0.004, 'in step with the source');
+        a.setOffsetMs(-60); near(a.songTime(), heard + 0.1 * rate, CHUNK * rate + 0.004, 'offset changed live');
+        const p = a.pause();
+        a.setOffsetMs(40); near(a.songTime(), p - 0.1 * rate, 1e-9, 'offset changed in pause');
+        const q = a.songTime();
+        await a.resume({ delay: 1 });
+        const s2 = ctx.sources[ctx.sources.length - 1];
+        eq(s2.playbackRate.value, rate, 'resume keeps the speed');
+        near(s2.startArgs.offset, q + (LAT + 0.04) * rate, 1e-6); near(s2.startArgs.when - ctx.currentTime, 1, 1e-9);
+        for (let i = 0; i < 180; i++) { realT += 1 / 60; a.songTime(); }
+        near(a.songTime(), q + 2 * rate, CHUNK * rate + 0.004, 'goes on from the frozen time');
+        a.failEffect(); near(s2.playbackRate.log[1][1], 0.32 * rate, 1e-9, 'the fail slows down from the speed of now');
+        a.play(buffer); eq(a.rate, 1, 'a normal song after a slow one'); a.stop();
+      }
+      // lead-in before the first bar: counted in song seconds
+      realT += 100;
+      const a = new AudioEngine();
+      a.unlock(); realT += 0.1;
+      a.play(buffer, { leadIn: 1, rate: 0.5 });
+      const src = current.sources[current.sources.length - 1];
+      eq(src.startArgs.offset, 0); near(src.startArgs.when - current.currentTime, 2, 1e-9, '1 song second at half speed');
+      a.stop();
+    }],
+    ['audio: the next round of a loop fades in over the old one, which fades out', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.unlock(); realT += 0.1;
+      const ctx = current;
+      a.play(buffer, { leadIn: 1.5, offset: 20, rate: 0.8 });
+      const old = a._src, oldGain = a._gain;
+      eq(oldGain.gain.log[0][1], 0, 'starts silent'); near(oldGain.gain.log[1][0] - ctx.currentTime, 0.25, 1e-9);
+      realT += 5; a.songTime();
+      a.play(buffer, { leadIn: 1.5, offset: 20, rate: 0.85 });
+      const now = ctx.currentTime;
+      eq(oldGain.gain.log.length, 2); eq(oldGain.gain.log[0][1], 1, 'from where it is'); eq(oldGain.gain.log[1][1], 0);
+      near(oldGain.gain.log[1][0] - now, 0.06, 1e-9); ok(old.stopAt > now + 0.05 && old.stopAt < now + 0.15, 'then it stops');
+      ok(a._src !== old && a._src.startArgs.when === now, 'the new one is already there'); near(a.songTime(), 18.5 - LAT * 0.85, 0.02);
+      a.play(buffer, { leadIn: 2 });
+      eq((a._gain.gain.log || []).length, 0, 'a whole song from its start has no fade');
+      a.stop();
+    }],
+    ['audio: the speed of a preview changes while it sounds, and the loop stays in order', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.playPreview(buffer, 40, 12); ok(!a.previewing, 'nothing before the first unlock');
+      a.unlock(); realT += 0.1;
+      const ctx = current;
+      a.playPreview(buffer, 40, 12, { rate: 0.5 });
+      const c = a._pv.cycles[0];
+      eq(c.s.startArgs.offset, 40); eq(c.s.startArgs.dur, 12, 'song seconds'); near(c.end - c.t0, 24, 1e-9, 'real seconds');
+      realT += 6.06; a.setPreviewRate(1);                      // 3 of 12 song seconds are gone
+      eq(c.s.playbackRate.value, 1); near(c.end - ctx.currentTime, 9, 0.03, 'the rest at full speed');
+      const log = c.g.gain.log; near(log[log.length - 1][0], c.end, 1e-9, 'silent exactly at the end'); eq(log[log.length - 1][1], 0); eq(log[0][1], 1);
+      realT += 8.8; a.setPreviewRate(1.5);                     // inside the fade out
+      const v = c.g.gain.log[0][1]; ok(v > 0.1 && v < 0.25, `from the level of now (${v})`); near(c.end - ctx.currentTime, 0.2 / 1.5, 0.03);
+      await run(a, 1, { speed: 4 });
+      c.s.onended();
+      eq(a._pv.cycles.length, 1, 'the next turn'); const d = a._pv.cycles[0];
+      eq(d.s.playbackRate.value, 1.5); near(d.t0 - c.end, 0.35, 0.03, 'after the pause');
+      a._endCycle(a._pv, d); a._previewCycle(a._pv, ctx.currentTime + 0.3); a.setPreviewRate(0.5);
+      eq(a._pv.cycles.length, 0, 'a turn that was only scheduled is made again');
+      await run(a, 0.4);
+      eq(a._pv.cycles.length, 1); eq(a._pv.cycles[0].rate, 0.5);
+      a.stopPreview(); ok(!a.previewing);
+    }],
+    ['audio: menu sounds go to the volume, not to the lights, and never fail', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.sfx('cut'); a.ensureContext(); a.sfx('cut'); eq(current.sources.length, 0, 'asleep: nothing');
+      a.unlock(); const n = current.sources.length;
+      a.sfx('cut'); a.sfx('tick'); a.sfx('no such sound');
+      eq(current.sources.length - n, 3);
+      const last = current.sources[current.sources.length - 1];
+      eq(last.to.to.to, a._master, 'past the analyser'); near(last.stopAt - last.startArgs.when, 0.06, 1e-9);
+    }],
+    // ---- a context that dies (the client's iPhone, back from the background) -------------------------
+    ['audio: back after a while: a new context, the old one closed, the session of iOS let go in between', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine({ offsetMs: 30, volume: 0.6 });
+      const [first] = await until(a, a.unlock()); eq(first, true);
+      a.play(buffer, { leadIn: 1, offset: 50, rate: 0.75 });
+      await run(a, 0.2, { frame: () => { a.levels(); a.songTime(); } });
+      const old = current, p = a.pause();
+      let interrupts = 0; a.onInterrupt = () => interrupts++;
+      a.setBackground(true);
+      eq(old.state, 'suspended'); eq(session.type, 'auto', 'hidden: the session may go');
+      a.setBackground(false); eq(session.type, 'playback');
+      await run(a, 0.1); eq(current, old, 'a short look elsewhere changes nothing'); eq(old.state, 'running');
+      session.types.length = 0;
+      away(a, 40);
+      ok(old.closes === 1 && a.ctx !== old, 'the old one goes at once'); eq(a.songTime(), p, 'the song waits where it was');
+      const [good, took] = await until(a, a.resume({ delay: 1.5 }));
+      eq(good, true, 'running again'); ok(took < 1, `in ${took} s`);
+      eq(session.types.join(), 'auto,playback'); eq(made.length, 2); eq(openContexts(), 1); eq(interrupts, 0, 'our own doing is no interruption');
+      const src = a._src;
+      eq(src.ctx, current); eq(src.buffer, buffer, 'the same decoded song'); eq(src.playbackRate.value, 0.75);
+      near(src.startArgs.offset, p + (LAT + 0.03) * 0.75, 1e-6, 'same instant'); near(src.startArgs.when - current.currentTime, 1.5 - took, 0.06, 'the wait counts as countdown');
+      eq(a._master.gain.value, 0.6, 'volume');
+      a.stop();
+    }],
+    ['audio: a page that stays awake while hidden closes the context by itself; a decode is waited for', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      a.unlock(); a.playPreview(buffer, 10, 12); realT += 0.1;
+      const old = current;
+      old.mode = { slowDecode: true };
+      const song = a.decode(new ArrayBuffer(8));
+      away(a, 60);
+      await run(a, 0.3);
+      ok(a.ctx !== old && a.isRunning(), 'a new one'); eq(old.closes, 0, 'the old one still decodes');
+      old.decoded(); ok((await song).duration === 180, 'the song is not lost');
+      await run(a, 0.2); eq(old.closes, 1, 'then it goes'); eq(openContexts(), 1);
+      eq(a._pv.cycles.length, 1, 'the preview sounds again'); eq(a._pv.cycles[0].s.ctx, a.ctx);
+      const second = a.ctx;
+      a.setBackground(true);
+      await run(a, 3.2, { frame: () => {} });
+      eq(second.state, 'closed', 'hidden for long'); eq(openContexts(), 0); eq(a.contextState, 'none'); eq(a.levels().bass >= 0, true);
+      await a.decode(new ArrayBuffer(8)); ok(current.state !== 'running' && session.type === 'auto', 'a decode wakes nothing');
+      a.setBackground(false); await run(a, 0.4);
+      ok(a.isRunning() && a._pv.cycles.length === 1); eq(openContexts(), 1);
+      a.stopPreview(0);
+    }],
+    ['audio: running with a clock that stands still, or a resume() that never settles: replaced within a second', async () => {
+      const AudioEngine = await loadEngine();
+      for (const mode of [{ stuck: true }, { hang: true }]) {
+        realT += 100; made = [];
+        const a = new AudioEngine();
+        await until(a, a.unlock());
+        a.play(buffer, { leadIn: 0.05 });
+        await run(a, 0.3, { frame: () => { a.levels(); a.songTime(); } });
+        const p = a.pause(), old = current;
+        old.mode = mode; if (mode.hang) old._set('suspended');
+        await run(a, 0.05);
+        const [good, took] = await until(a, a.resume({ delay: 0 }));
+        if (mode.hang) { eq(good, true); ok(took < 1.2, `${took} s`); }          // stuck for 0.05 s only: the watch finds it below
+        await run(a, 1.6, { frame: () => { a.levels(); a.songTime(); } });
+        eq(old.closes, 1, `replaced (${JSON.stringify(mode)})`); eq(made.length, 2); eq(openContexts(), 1);
+        ok(a.isRunning() && a.state === 'playing' && !a.dead); ok(a.songTime() > p + 0.2, 'the song goes on'); ok(a.songTime() < p + 2);
+        near(a._src.startArgs.offset, p + LAT, 0.13, 'from where it was');
+        a.stop();
+      }
+    }],
+    ['audio: an iPhone that gives no sound at all: a few tries, then only taps, never a leak or an endless wait', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      await until(a, a.unlock());
+      nextMode = { stuck: true };
+      let told = [];
+      a.onInterrupt = (st) => told.push(st);
+      a.play(buffer, { leadIn: 0.5 });
+      await run(a, 0.2);
+      current.mode = { deaf: true };
+      current._set('interrupted'); current._set('suspended'); current._set('interrupted');
+      eq(told.join(), 'interrupted', 'told once'); a.pause();
+      const [good, took] = await until(a, a.resume());
+      eq(good, false, 'the truth'); ok(took < 1.3, `${took} s`); eq(a.state, 'paused');
+      a.playPreview(buffer, 10, 12);
+      await run(a, 4);
+      ok(made.length <= 4, `${made.length} contexts in all`); eq(openContexts(), 1); ok(a.dead, 'dead, and it knows');
+      const n = made.length;
+      await run(a, 1.5); eq(made.length, n, 'no more tries by itself');
+      const last = current;
+      nextMode = null;
+      const tap = a.unlock();
+      ok(current !== last && last.closes === 1 && current.state === 'running', 'a tap makes a new one, inside the tap');
+      eq((await until(a, tap))[0], true); ok(!a.dead); eq(openContexts(), 1); eq(told.length, 1);
+      await run(a, 0.2);
+      const m = made.length, s0 = current.sources.length;
+      for (let i = 0; i < 20; i++) a.unlock();
+      eq(made.length, m); eq(current.sources.length, s0, 'taps cost nothing while all is well');
+      a.stopPreview(0);
+    }],
+    ['audio: a context closed by the system, and a clock that stops during a song', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      await until(a, a.unlock());
+      const told = []; let p = 0;
+      a.onInterrupt = (st) => { told.push(st); p = a.pause(); };
+      a.play(buffer, { leadIn: 0.5 });
+      await run(a, 0.3);
+      current._set('closed');
+      eq(told.join(), 'closed'); await run(a, 1.1);
+      const tap = a.unlock(), again = a.resume({ delay: 0.2 });           // as main.js does
+      eq((await until(a, tap))[0], true); eq((await until(a, again))[0], true); eq(openContexts(), 1); near(a._src.startArgs.offset < 0 ? 0 : a.songTime(), p, 0.05);
+      await run(a, 0.6);
+      current.mode = { stuck: true };
+      await run(a, 1.2);
+      eq(told.join(), 'closed,stalled', 'told once, though nobody announced it'); eq(a.state, 'paused');
+      const b = a.unlock(); eq(current.state, 'running'); eq((await until(a, b))[0], true); eq((await until(a, a.resume()))[0], true);
+      eq(openContexts(), 1); a.stop();
+    }],
+    ['audio: replaced during the countdown of a resume, the rest of the countdown is kept', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      await until(a, a.unlock());
+      a.play(buffer, { leadIn: 0.1 });
+      await run(a, 0.5, { frame: () => a.songTime() });
+      const p = a.pause();
+      await until(a, a.resume({ delay: 2 }));
+      await run(a, 0.5, { frame: () => a.songTime() });
+      a._drop(); a.ensureContext();
+      eq(a.songTime(), p); near(a._src.startArgs.when - current.currentTime, 1.5, 0.12); near(a._src.startArgs.offset, p + LAT, 1e-6);
+      a.stop();
+    }],
+    ['audio: in a browser a new context may sleep until the next tap: it is not replaced again and again', async () => {
+      const AudioEngine = await loadEngine();
+      realT += 100;
+      const a = new AudioEngine();
+      await until(a, a.unlock());
+      a.playPreview(buffer, 10, 12);
+      nextMode = { deaf: true };
+      away(a, 100);
+      await run(a, 3);
+      eq(made.length, 2); eq(openContexts(), 1); eq(a.contextState, 'suspended'); eq(a._pv.cycles.length, 1, 'one turn waits, not a pile of them');
+      current.mode = {};
+      eq((await until(a, a.unlock()))[0], true); eq(made.length, 2, 'the tap wakes it');
+      a.stopPreview(0);
     }],
   ];
 }

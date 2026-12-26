@@ -144,9 +144,9 @@ p { margin: 0; }
 .scr-albums, .scr-campaign { display: flex; flex-direction: column; padding-top: var(--pad-t); }
 .pickers { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 .top { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 var(--pad-r) 2px var(--pad-l); }
-.tabs { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
-.tabs button { font: 800 16px/44px var(--f-display); opacity: 0.58; transition: opacity 0.15s; }
-.tabs .is-on { font-size: 26px; opacity: 1; }
+.tabs { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: calc(14px * var(--fit, 1)); white-space: nowrap; --on: 26px; --off: 16px; }
+.tabs button { font: 800 calc(var(--off) * var(--fit, 1))/44px var(--f-display); opacity: 0.58; transition: opacity 0.15s; }
+.tabs .is-on { font-size: calc(var(--on) * var(--fit, 1)); opacity: 1; }
 .albs { flex: none; display: flex; gap: 12px; padding: 9px var(--pad-r) 11px var(--pad-l); }
 .alb { flex: none; width: clamp(100px, 19cqh, 172px); opacity: 0.55; transition: opacity 0.2s; border-radius: 14px; }
 .alb.is-on { opacity: 1; outline: 3px solid #fff; outline-offset: 3px; }
@@ -164,6 +164,7 @@ p { margin: 0; }
 .song-facts { font-size: 14px; }
 .song.is-on { background: color-mix(in srgb, var(--h) 30%, #0b0620d0); }
 .rank { flex: none; min-width: 30px; text-align: center; font: 800 17px/1 var(--f-display); color: var(--dc); }
+.rank:empty { display: none; }
 .eq { display: none; flex: none; gap: 2.5px; align-items: flex-end; height: 16px; }
 .song.is-on .eq { display: flex; }
 .eq i { width: 3.5px; height: 100%; background: currentColor; border-radius: 2px; transform-origin: bottom; animation: eq 0.5s infinite alternate paused; }
@@ -271,8 +272,7 @@ p { margin: 0; }
   .now-on { position: static; opacity: 1; }
   .now-on h2 { font-size: 25px; }
   .scr-albums .top, .scr-albums .alb-head { padding-right: 6px; }
-  .tabs .is-on { font-size: 21px; }
-  .tabs button:not(.is-on) { font-size: 15px; }
+  .tabs { --on: 21px; --off: 15px; }
   .alb { width: 74px; }
   .albs { padding-top: 6px; padding-bottom: 9px; }
   .alb-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 3px; white-space: nowrap; }
@@ -282,11 +282,25 @@ p { margin: 0; }
   .song .cover { width: 42px; }
   .grid { grid-template-columns: repeat(4, 1fr); }
   .langs { grid-template-columns: repeat(2, minmax(0, 420px)); gap: 0 16px; }
-  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; align-content: space-evenly; }
+  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; align-content: space-evenly; }
   .quick { margin: 0; padding: 12px 0 2px; }
   .head { padding-bottom: 4px; }
   .scr-practice .dock { padding-top: 0; }
   .scr-practice .dock .slot { width: 84px; height: 84px; }
+}
+
+/* a small phone lying down */
+@container ui (orientation: landscape) and (max-width: 740px) {
+  .rec b { font-size: 18px; }
+  .rec { font-size: 13px; }
+  .dock .slot { width: 80px; height: 80px; margin-right: 4px; }
+  .dock .btn-prac { padding: 0 9px; font-size: 15px; }
+  .dock .go { gap: 6px; }
+  .now-on h2 { font-size: 21px; }
+  .lvl-name { font-size: 11.5px; }
+  .song-facts { font-size: 13px; }
+  .seg--notes .seg-btn { font-size: 13px; gap: 4px; }
+  .alb-head h2 { font-size: 14px; }
 }
 
 /* ---- tablets --------------------------------------------------------------------------------------------------- */
@@ -294,8 +308,7 @@ p { margin: 0; }
   .start-go .slot { width: 230px; height: 230px; }
   .play-word { font-size: 60px; }
   .lang-pill { min-height: 56px; border-radius: 28px; font-size: 20px; padding: 0 22px 0 18px; }
-  .tabs .is-on { font-size: 40px; }
-  .tabs button:not(.is-on) { font-size: 24px; }
+  .tabs { --on: 40px; --off: 24px; }
   .tabs button { line-height: 56px; }
   .icon-btn:not(.icon-btn--sm) { width: 56px; height: 56px; }
   .alb { width: 21cqh; border-radius: 20px; }

@@ -12,7 +12,7 @@
 import { DEFAULT_SETTINGS } from '../config.js';
 import { h, lie, setLie, onTap } from './dom.js';
 import { createLoading, createStart, createLanguages } from './start.js';
-import { createAlbums, createGrid, createCampaign } from './albums.js';
+import { createAlbums, createGrid, createCampaign, fitTabs } from './albums.js';
 import { createPractice, onlyName } from './practice.js';
 import { createSettings } from './settings.js';
 import { createHUD } from './hud.js';
@@ -246,7 +246,11 @@ export function createUI(root, handlers = {}, features = {}) {
   window.addEventListener('resize', invalidate);
   window.addEventListener('orientationchange', invalidate);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', invalidate);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(invalidate).catch(() => {});
+  if (document.fonts && document.fonts.ready) {
+    const fit = () => { invalidate(); fitTabs(root); };
+    document.fonts.ready.then(fit).catch(() => {});
+    document.fonts.addEventListener?.('loadingdone', fit);          // another alphabet has arrived
+  }
 
   // ---- keyboard (desktop testing convenience) -------------------------------------
   document.addEventListener('keydown', (e) => {
@@ -384,6 +388,7 @@ export function createUI(root, handlers = {}, features = {}) {
     speak() {
       sayAll(root);
       for (const k in parts) if (parts[k].paint) parts[k].paint();
+      fitTabs(root);
       hud.invalidate();
     },
 
@@ -412,6 +417,7 @@ export function createUI(root, handlers = {}, features = {}) {
       const reshape = () => {
         change();
         root.style.width = `${v.w}px`; root.style.height = `${v.h}px`;
+        fitTabs(root);
         if (screen === 'albums') albums.place(false);
         hud.invalidate();
       };

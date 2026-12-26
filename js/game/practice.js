@@ -133,7 +133,7 @@ export function waveOf(buffer, n) {
   const out = new Float32Array(n);
   const chans = Array.from({ length: Math.min(2, buffer.numberOfChannels || 1) }, (_, i) => buffer.getChannelData(i));
   const slice = chans[0].length / n;
-  const step = Math.max(1, Math.floor(slice / 1500) | 1);
+  const step = Math.max(1, Math.floor(slice / 700) | 1);
   let max = 0;
   for (let i = 0; i < n; i++) {
     let sum = 0, k = 0;
