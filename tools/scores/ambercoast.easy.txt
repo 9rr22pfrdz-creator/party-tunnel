@@ -1,3 +1,10 @@
+# Amber Coast, Facile: the Medio with things taken away, only 8ths, two or three hits a bar, at least a beat between two hits.
+# One thumb has the ONE of every bar, down and up; the other adds one thing, 8 = the kick, 6 = the riff or the tune. The third hit comes where the
+# music slides: 0 6 10 in the second bar of the theme, 0 6 12 on the high note, 0 4 10 in the walk down.
+# 32-47: the bar starts with one thumb, the next with the other. Break: the strum with both, then thumb after thumb.
+# Warnings kept. accents: doubles where parts begin. sections: the break is nearly as full as the rest, nobody should wait. vertical-run: up and
+# down is what this level is made of.
+
 # intro: the soft beat, thumb after thumb
  1 | 4 D00                   | 12 D01
  2 | 4 U01                   | 12 U02

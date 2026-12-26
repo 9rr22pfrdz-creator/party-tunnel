@@ -1,3 +1,28 @@
+# Amber Coast (trance with a nylon guitar, 135.5 BPM), Difficile. Read from the separate tracks.
+# 82 bars + the last hit on 82:00, bar 0 at 0.426 s after ONE beat of upbeat, B flat minor. Straight 16ths, one step 0.111 s.
+#
+# DRUMS. Kick 0 4 8 12 from 8 to 47 and from 56 to 79, clap 4 12, open hat on the off-beat 2 6 10 14. The kick stops at 15:4 (claps 4 8 12 14 15),
+#   gets lighter in 30-31 and 46-47, is gone in 48-55 (drum fill 54:14 to 55:12) and in 80-82. From 74 one more percussion.
+# RIFF A (synth, 8-15 and, bare, 56-63): 0 3 6 8 11 14. The strong strokes are 3 6 11 14, the 11 falls.
+# THEME (synth, plucks, guitar; 16-31, again 64-79): two bars. It falls on 0 3 6, breathes, then slides 6 7 8 10 12 14 into the next bar.
+#   Every fourth bar one high note, F#5, struck again and again: 6 7 9 10 12 (19 27 67 75). 20-22 answer lower; 24-30 are the second strain, the
+#   slide of 25 climbs to C#5, the top of the tune. 23 and 71 close with 3 6/7 10, 31 is a fill, 7 9 11.
+# RIFF B (synth, 32-47): in threes across the bar, 3 6 9 14. Phrase A A B C: B is only 3 6, C (35 39 43) walks down, 2 4 7 10 12 14.
+# BREAK. 48 and 52 the guitar strums, 0 3 6; 49 and 53 it climbs, 0 3 4 6 8 11 14; the rest hangs.
+# OUTRO. Chords, 0 3 6 10 12 14, last hit 82:00.
+#
+#   0-7    intro    soft beat on 4 and 12, a few notes of the guitar; 7 stops half way
+#   8-15   drop 1   kick on the right, the riff on the left: first its two accents, from 12 the riff alone, the kick only on 0 and 8
+#   16-23  drop 2   thumbs swapped, right = theme     24-31  left = theme, second strain
+#   32-39  riff B   A = the thumbs share the threes (0 6 12 | 3 9 14) and turn the figure over every bar; B kick; C the walk, thumb after thumb
+#   40-47           the same on the other thumbs; 47 stops
+#   48-55  break    both thumbs strum on 0 3 6, then the climb passes from thumb to thumb
+#   56-63  return   riff A bare, four bars almost alone, four over the kick
+#   64-79  last drop  the theme as in 16-31      80-82  chords, one empty beat, both
+# Warnings kept. accents: the doubles stand where parts begin and where riff and kick meet, not on the loudest hats. position: two thumbs on
+# the outer lanes read best upright. beat-owner 40: nine bars of threes in a row, that is the riff. vertical-run, corner: the theme over a kick that
+# never stops. density-jump 52: the strum after the held chord. queue, hidden-table: one place each.
+
 # one thumb keeps the kick: down on 0 8, up on 4 12
 k1  = 0 D00, 4 U01, 8 D00, 12 U01
 k2  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
@@ -45,7 +70,7 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 23 | sk                     | 6 D11, 10 U02
 # left = theme, second strain
 24 | fall                   | k1
-25 | 6 U01, 10 D01, 13 U02   | k3
+25 | 6 U01, 10 D01, 14 U02   | k3
 26 | 3 D02, 6 U01, 14 D00   | k1
 27 | high                   | hik
 28 | 0 D02, 6 U01, 14 D01    | k1
@@ -98,7 +123,7 @@ hik  = 0 D00, 4 U01, 7 D11, 10 U02
 71 | sk                     | 6 D11, 10 U02
 # left = theme
 72 | fall                   | k1
-73 | 6 U01, 10 D01, 13 U02   | k3
+73 | 6 U01, 10 D01, 14 U02   | k3
 74 | 3 D02, 6 U01, 14 D00   | k1
 75 | high                   | hik
 76 | 0 D02, 6 U01, 14 D01    | k1

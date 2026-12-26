@@ -1,0 +1,133 @@
+# Amber Coast, Esperto+. The Esperto chart and what the song still has; the reading of the song is at the top of ambercoast.hard.txt.
+# The drum thumb gets the open hat between the kicks (2 6 10 14), the clap up in the top row; the other thumb the complete line:
+#   8-15   riff A, from 12 whole: 0 3 6 8 11 14. 15 = the kick is gone, then half a beat of nothing
+#   16-31  the theme whole. The slide 6 7 8 passes from thumb to thumb and back, 7 is the only cut of the drum thumb off its 8ths; so does the high F#, 6 7 9 10 12
+#   32-47  riff B whole, 0 3 6 9 12 14: THREES AGAINST THE 8THS of the other thumb, the hard part of this chart. 36 and 44 turn it sideways
+#   48-55  the break breathes. 48 and 52: the STRUM, both thumbs together, closing down, open flat, closing up (52 the other way round)
+#   56-63  riff A whole and bare over the kick, from 60 with everything
+#   64-71  the theme over all eight 8ths
+#   72-79  THE SIGNATURE: the strum of the break comes back over the whole band, 72 and 76, then the thumbs part again. The passage to film
+# Left out on purpose: the kick on 4 of 72 and 76 (the strum covers it), the second step of the flams, the weak notes of the arpeggio.
+# Warnings kept. off-sound 50:06 53:14 54:00: soft notes of the guitar, one hears them because nothing else plays. new-figure 4:02: the first three
+# quick notes of the guitar. "Good player too soft": the tempo is the ceiling, as in moombahton. The rest as in the Difficile.
+
+k    = 0 D00, 4 U01, 8 D00, 12 U01
+ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+# drums: kick, clap (4 12, high), open hat on the off-beat
+da   = 0 D00, 4 U02, 8 D00, 10 U01, 12 D02, 14 U01
+db   = 0 D00, 2 U01, 4 D00, 6 U01, 8 D00, 12 U01
+dbs  = 0 DO00, 2 UI01, 4 DO00, 6 UI01, 8 DO00, 12 UI01
+d8   = 0 D00, 2 U01, 4 D02, 6 U01, 8 D00, 10 U01, 12 D02, 14 U01
+d8s  = 0 DO00, 2 UI01, 4 DO00, 6 UI01, 8 DO00, 10 UI01, 12 DO00, 14 UI01
+# round the slide 6 7 8 and round the high note 6 7 9 10 12
+dsl  = 0 D00, 2 U01, 4 D00, 7 U01, 10 D00, 12 U01
+dhi  = 0 D00, 2 U01, 4 D00, 7 U01, 10 D00, 14 U01
+# riff A whole
+r    = 0 D02, 3 U01, 6 D11, 8 U02, 11 D11, 14 U01
+rs   = 0 D02, 3 UO01, 6 DI11, 8 UO02, 11 DI11, 14 U01
+rl   = 0 DO01, 3 I01, 6 UO02, 8 D11, 11 O01, 14 UI01
+# riff B in threes, whole
+b    = 0 D02, 3 U01, 6 D11, 9 U02, 12 D11, 14 U02
+bs   = 0 D02, 3 UO01, 6 DI11, 9 UO02, 12 D11, 14 U02
+bl   = 0 DO01, 3 I01, 6 UO02, 9 DI11, 12 O01, 14 UI01
+# theme: fall, slide, high note
+t1   = 0 D02, 3 U01, 6 D00, 10 U01, 14 D01
+t1s  = 0 DI02, 3 UO01, 6 DI11, 10 UO01, 14 DI01
+t2   = 6 U00, 8 D00, 10 U01, 12 D01, 14 U02
+t2s  = 6 UO00, 8 DI00, 10 UO01, 12 DI01, 14 UO02
+hi   = 6 U02, 9 D11, 12 U02
+hd   = 6 D02, 9 U11, 12 D02, 14 U01
+# the strum of the break
+st   = 0 DI02, 3 O01, 6 UI00
+# intro
+ 1 | 4 D00, 12 U01           | 8 U02
+ 2 | 4 D00, 8 U01, 12 D00    | 0 D01, 6 U11, 10 D02, 14 U02
+ 3 | 0 U01, 4 D00, 8 U01, 12 D00 | 3 D02, 6 U01, 10 D02, 14 U00
+ 4 | 4 U01, 8 D00, 12 U01    | 0 D01, 2 U02, 6 D01, 14 U02
+ 5 | 4 D00, 9 U01, 12 D00    | 3 D02, 6 U00, 8 D11, 11 U02, 14 D01
+ 6 | 4 U01, 8 D00, 12 U01    | 0 U02, 3 D01, 6 U01, 10 D01, 14 U02
+ 7 | 4 D00, 8 U01            | 3 D11, 7 U02, 9 D02, 11 U02
+# drop 1: left = riff, right = drums
+ 8 | 0 D02, 3 U01, 6 D11, 14 U02 | da
+ 9 | 3 DI01, 6 UO02, 11 DI11, 14 UO02 | da
+10 | 3 DI01, 6 UO02, 11 DI11, 14 UO02 | d8
+11 | 3 DI01, 6 UO02, 8 D11, 11 UO02 | k
+12 | r                       | da
+13 | rs                      | da
+14 | r                       | d8
+15 | 3 D01, 6 U02, 8 D11, 11 U02 | 0 D00, 2 U01, 4 D00, 8 U01
+# drop 2: right = theme
+16 | da                      | t1
+17 | dsl                     | t2s
+18 | da                      | t1s
+19 | dhi                     | hi
+20 | dbs                     | t1
+21 | dsl                     | t2s
+22 | d8                      | t1s
+23 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 U02, 7 D11, 10 U02
+# left = theme, second strain
+24 | t1                      | da
+25 | t2                      | dsl
+26 | 3 D02, 6 U01, 11 D11, 14 U01 | d8s
+27 | hd                      | dhi
+28 | 0 D02, 3 U01, 6 D11, 11 U02, 14 D01 | dbs
+29 | 3 UO01, 6 DI11, 10 UO01, 12 DI01, 14 UO02 | dbs
+30 | 4 D02, 6 U01, 10 D11, 14 U02 | da
+31 | 7 D00, 9 U01            | 0 D00, 4 U01, 8 D01, 11 U02
+# riff B: threes against the 8ths of the drums
+32 | dbs                     | b
+33 | db                      | bs
+34 | da                      | 0 D02, 3 U01, 6 D11, 9 U02
+35 | k                       | 2 D02, 4 U01, 7 D11, 10 U01, 12 D01, 14 U00
+36 | db                      | bl
+37 | db                      | bs
+38 | da                      | 0 D02, 3 U01, 6 D11, 9 U02
+39 | 0 D00, 4 U01, 8 D00, 10 U01 | 2 D02, 4 U02, 7 D11, 12 U01
+40 | b                       | dbs
+41 | bs                      | db
+42 | 0 D02, 3 U01, 6 D11, 9 U02 | da
+43 | 2 D02, 4 U01, 7 D11, 10 U01, 12 D01, 14 U00 | k
+44 | bl                      | db
+45 | bs                      | d8
+46 | 0 D02, 3 U01, 6 D11, 9 U02 | da
+47 | 3 D02, 6 U11, 10 D01, 12 U02 | 0 D00, 2 U01, 4 D00, 8 U01
+# break: the strum with both thumbs, then the climb, thumb after thumb
+48 | st                      | st
+49 | 0 D00, 4 U00, 8 D01, 14 U02 | 3 D00, 6 U01, 11 D02
+50 | 3 D01                   | 0 U02, 6 D01
+51 | 0 U00, 6 D01            | 0 U00, 4 D01
+52 | 0 UI00, 3 DO01, 6 I02   | 0 UI00, 3 DO01, 6 I02
+53 | 0 UO00, 4 D00, 8 U01, 14 D02 | 3 DO00, 6 UI01, 11 DO02
+54 | 3 U02, 15 D00           | 0 U02, 6 D01, 14 U00
+55 | 1 U00, 6 D01, 12 U02    | 0 D00, 3 U01, 9 D02, 12 U02
+# the kick is back, riff A whole
+56 | r                       | ks
+57 | rs                      | k
+58 | r                       | k
+59 | 0 DI02, 3 UO01, 6 DI11, 11 UO02 | k
+60 | rl                      | da
+61 | rs                      | da
+62 | rl                      | d8
+63 | 0 D02, 3 U01, 6 D11, 8 U02 | 0 D00, 2 U01, 4 D00, 8 U01
+# last drop: right = theme, left = every 8th
+64 | d8s                     | t1
+65 | dsl                     | t2
+66 | d8                      | t1s
+67 | dhi                     | hi
+68 | d8s                     | t1
+69 | dsl                     | t2s
+70 | d8                      | t1s
+71 | 0 D00, 2 U01, 4 D00, 8 U01 | 3 U02, 6 D11, 10 U02
+# the strum of the break over the whole band
+72 | st, 10 D01, 14 U02      | st, 8 D00, 10 U01, 12 D00, 14 U01
+73 | 6 D00, 8 U00, 10 D01, 12 U01, 14 D02 | dsl
+74 | 3 U02, 6 D11, 11 U01, 14 D01 | d8s
+75 | 6 U02, 9 D11, 12 U02    | dhi
+76 | st, 11 D01, 14 U02      | st, 8 D00, 10 U01, 12 D00, 14 U01
+77 | 3 D01, 6 U02, 10 D11, 12 U01, 14 D01 | d8s
+78 | 4 U02, 6 D01, 10 U11, 14 D01 | da
+79 | 3 U01, 6 D11, 10 U02    | 0 D00, 2 U01, 4 D00, 8 U01
+# outro
+80 | st, 12 D01              | st, 10 D02, 14 U01
+81 | 0 U01, 6 D00, 10 U01    | 3 D02, 6 U02
+82 | 0 D00                   | 0 D00

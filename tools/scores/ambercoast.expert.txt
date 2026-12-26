@@ -1,3 +1,11 @@
+# Amber Coast, Esperto: the Difficile and what it leaves out; the reading of the song is at the top of ambercoast.hard.txt.
+# One thumb has the kick on every beat, the other the whole line: riff A 3 6 11 14, the theme with its slide (6 8 10 12 14), riff B 3 6 9 14 and
+# the whole walk down. The high F# that repeats goes from thumb to thumb, 6 7 9 10 12. Drop 1: right = kick; 16-23 left; 24-31 right; 32-39 left;
+# 40-47 right; 56-63 right; 64-71 left; 72-79 right, so the tune changes hands at every part and never inside one.
+# Break: both strum, then the climb 0 3 4 6 8 11 14, thumb after thumb.
+# Warnings kept. repeat 37-47: the riff comes back, the thumbs are swapped. accents, position, corner, vertical-run, density-jump: see the Difficile.
+# new-figure 6:03: the guitar plays three quick notes there. "Average player too soft": a flowing song, the hands never cross.
+
 # one thumb keeps the kick, the other has the whole riff or the whole theme
 k1  = 0 D00, 4 U01, 8 D00, 12 U01
 k2  = 0 DO00, 4 UI01, 8 DO00, 12 UI01
@@ -57,7 +65,7 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
 23 | sk                     | 3 U02, 7 D11, 10 U02
 # left = theme, second strain
 24 | 0 D02, 3 U01, 6 D11     | k1
-25 | 6 U00, 10 D01, 13 U02  | k3
+25 | 6 U00, 10 D01, 14 U02   | k3
 26 | u1                     | k1
 27 | hid                    | hik
 28 | u2                      | k4
@@ -110,7 +118,7 @@ u3  = 3 D02, 6 UO01, 10 DI00, 12 UO00, 14 D00
 71 | sj                      | 3 UO02, 6 DI11, 10 UO02
 # left = theme
 72 | t3                      | k1
-73 | 6 U00, 10 D01, 13 U02  | k3
+73 | 6 U00, 10 D01, 14 U02   | k3
 74 | u1                      | k2
 75 | hid                    | hik
 76 | u2                      | k4

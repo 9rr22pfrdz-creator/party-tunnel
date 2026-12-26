@@ -1,3 +1,10 @@
+# Amber Coast, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
+# One thumb has two or three kicks a bar, the other the notes one sings:
+#   8-15   riff A as 6 14, then 6 11     16-31  the theme: 0 6 | 6 10 14 | 6 14 | 6 12     32-47  riff B whole, 0 3 6 9 14, strictly thumb after
+#   thumb: with five notes the next bar starts with the other thumb. That is the thing to remember of this level; B rests, C walks down
+#   48-55  two strums with both, then left right left right     56-63  riff A, then a third kick     64-79  the theme over three kicks
+# Warnings kept: like the Difficile. hidden-table 33: the threes come down one row, 5 steps apart.
+
 half = 0 D00, 8 U01
 hals = 0 DO00, 8 UI01
 kd   = 0 D00, 4 U01, 8 D00
