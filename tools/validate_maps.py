@@ -449,6 +449,22 @@ class Grid:
         d0 = ana['downbeats'][0]
         self.p0 = min(range(len(self.P)), key=lambda i: abs(self.P[i] - d0))
         self.nbars = (len(self.P) - self.p0) // 16
+        self.three = [tuple(x) for x in ana['grid'].get('triplets', ())]        # bars [from, to) with the beat in three
+
+    def in_three(self, p):
+        """This pulse is in a bar whose beat is in three: its steps 0 1 3 are the thirds of the beat (tools/analyze.py)."""
+        return any(a <= p // 16 < b for a, b in self.three)
+
+    def eighth(self, p):
+        """On the 8ths: the even steps; where the beat is in three, the beat and its last third (the swinging 8th)."""
+        return p % 4 in (0, 3) if self.in_three(p) else p % 2 == 0
+
+    def neighbours(self, p, q, step):
+        """q is the next grid place after p; where the beat is in three, the next third."""
+        if self.in_three(p) and self.in_three(q):
+            third = {0: 0, 1: 1, 2: 1.5, 3: 2}
+            return q // 4 * 3 + third[q % 4] - p // 4 * 3 - third[p % 4] <= 1
+        return q - p == step
 
     def _i(self, t):
         P, i = self.P, bisect.bisect_left(self.P, t)
@@ -877,12 +893,12 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         h['p'] = g.pulse(h['t'])
 
     # ---- the music (§2 last row, §3.1) --------------------------------------
-    off = [h for h in hits if g.off(h['t']) > 0.002 or h['p'] % R['grid']]
+    off = [h for h in hits if g.off(h['t']) > 0.002 or (R['grid'] == 2 and not g.eighth(h['p']))]
     for h in off[:12]:
         E('grid', 'hit off the %s grid' % ('16th' if R['grid'] == 1 else '8th'), t=h['t'])
     if len(off) > 12:
         E('grid', '%d more hits off the grid' % (len(off) - 12))
-    st['off8Pct'] = round(pct(sum(h['p'] % 2 for h in hits), len(hits)), 1)
+    st['off8Pct'] = round(pct(sum(not g.eighth(h['p']) for h in hits), len(hits)), 1)
     if st['off8Pct'] > R.get('offGrid', 100) + PCT_TOL:
         E('grid', '%.0f %% of the hits are off the 8ths (max %d, and only to follow the riff)' % (st['off8Pct'], R['offGrid']))
     miss = [s for s in swings if not near(onsets, s['t0'], ONSET_TOL)]
@@ -1253,7 +1269,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         E('end', 'last hit %.2f s before the end of the music (max %.0f)' % (end - last['t'], END_WITHIN), t=last['t'])
     if notes[-1]['t'] > m['duration'] - FADE_OUT + GAP_TOL:
         E('end', 'note inside the final %.1f s fade' % FADE_OUT, t=notes[-1]['t'])
-    after = [p for p in range(last['p'] + 5, len(strength)) if p % 2 == 0 and strength[p] >= 0.7
+    after = [p for p in range(last['p'] + 5, len(strength)) if g.eighth(p) and strength[p] >= 0.7
              and min(env_at(ana, k, g.time(p)) / max(0.1, env_at(ana, k, last['t'])) for k in ('rms', 'low')) >= 0.5]
     if len(after) >= 2:
         W('end-early', '%d strong sounds after the last hit, up to %.2f s, drums and bass still on: the song goes on without the player' % (len(after), g.time(after[-1])), t=last['t'])
@@ -1301,7 +1317,7 @@ def check_runs(hits, diff, R, R_, g, m, st):
         return
     runs, cur = [], [hits[0]]
     for h in hits[1:]:
-        if h['p'] - cur[-1]['p'] == step:
+        if g.neighbours(cur[-1]['p'], h['p'], step):
             cur.append(h)
         else:
             runs.append(cur)
@@ -1321,7 +1337,7 @@ def check_runs(hits, diff, R, R_, g, m, st):
                 if diff == 'easy' and b['t'] - a['t'] < 0.25 - GAP_TOL:
                     E('pairs', 'two hits %.3f s apart (min 0.25)' % (b['t'] - a['t']), t=b['t'])
         for bar, l in sorted(pairs.items()):
-            most = 1 if diff == 'easy' else 3 if bar + 1 in drops else 2
+            most = 1 if diff == 'easy' else 4 if g.in_three(16 * bar) else 3 if bar + 1 in drops else 2       # in three: the gallop, one a beat
             if len(l) > most:
                 E('pairs', '%d pairs of %ss in one bar (max %d)' % (len(l), name, most), t=l[0]['t'])
         return
@@ -1704,7 +1720,7 @@ def validate_set(maps, ana=None, results=None):
                 R_.W('set-drop', '%s has %.2f x the hits and %.2f x the swings of %s in this drop (aim 1.15 or 1.25)' % (hi, q, n[hi] / n[lo], lo), t=s['t0'])
     # drop downbeats, impacts and the final hit are in all charts
     for e in maps[order[0]]['events']:
-        if e['type'] in ('drop', 'impact') and g.off(e['t']) < 0.03 and g.pulse(e['t']) % 2 == 0:
+        if e['type'] in ('drop', 'impact') and g.off(e['t']) < 0.03 and g.eighth(g.pulse(e['t'])):
             miss = [d for d in order if not near(hit_ts[d], e['t'], 0.03)]
             if miss and hit_ts[order[0]][0] < e['t'] < hit_ts[order[0]][-1]:
                 R_.E('set-accents', 'no hit on the %s in: %s' % (e['type'], ', '.join(miss)), t=e['t'])
@@ -1914,7 +1930,7 @@ def main(argv):
         with open(f, encoding='utf-8') as fh:
             m = json.load(fh)
         songs.setdefault(m.get('song', '?'), []).append((m.get('difficulty'), f, m))
-    order = ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass', 'bigbeat', 'hardstyle']
+    order = ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass', 'bigbeat', 'hardstyle', 'electrohouse']
     rank = lambda s: (order.index(s) if s in order else 99, s)
     rows, bad, sets_bad = [], 0, 0
     for song in sorted(songs, key=rank):

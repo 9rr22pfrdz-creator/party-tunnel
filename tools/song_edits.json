@@ -1,5 +1,5 @@
 {
-  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool). pickup = 16ths before the first bar line (the song starts with an upbeat): the bars of analysis/ and of the scores count from there.",
+  "_about": "Edit list for tools/extend_songs.py. Bars are 0-based and start at t = 0 of the downloaded file. {from: b, to: a} = play up to bar b, then jump back to bar a and go on to the end: bars a..b-1 are heard twice. Optional: pulse = exact switch instant in 16ths after the bar line, nudgeMs = fine alignment (see the tool). pickup = 16ths before the first bar line (the song starts with an upbeat): the bars of analysis/ and of the scores count from there. triplets = bars [from, to) whose beat is in three (steps 0 1 3 of each beat are its thirds, see MAPPING.md); such a song also needs bpmPath = its tempo, roughly, [[second, bpm], ...].",
   "songs": {
     "nudisco": {
       "file": "nu-disco__french_house__120_bpm.wav",
@@ -110,6 +110,14 @@
       "file": "euphoric_hardstyle__150_bpm.wav",
       "sha256": "a800c07cb133640e4253c05231a6b24964dadb4912c740bc4bc6ad5c99b28d44",
       "bpm": 150,
+      "jump": null
+    },
+    "electrohouse": {
+      "file": "electro_house__big_room__128_bpm.wav",
+      "sha256": "02cb7db615018f2a7d8b5d80a8a1385604ce990dc2c268e034b5426ef26af996",
+      "bpm": 131.5,
+      "bpmPath": [[0, 128.1], [60, 130.6], [90, 133], [105, 133.3], [118, 134.9], [140, 135.1]],
+      "triplets": [[24, 77]],
       "jump": null
     }
   }

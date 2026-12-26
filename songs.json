@@ -678,7 +678,22 @@
         "hueA": 228,
         "hueB": 38
       },
-      "difficulties": []
+      "difficulties": [
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/bigbeat.hard.json",
+          "noteCount": 440,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/bigbeat.expert.json",
+          "noteCount": 585,
+          "level": 9
+        }
+      ]
     },
     {
       "id": "hardstyle",
@@ -696,6 +711,25 @@
       "theme": {
         "hueA": 290,
         "hueB": 105
+      },
+      "difficulties": []
+    },
+    {
+      "id": "electrohouse",
+      "title": "Stampede",
+      "genre": "Electro house",
+      "artist": "",
+      "audio": "assets/audio/electrohouse.mp3",
+      "bpm": 131,
+      "duration": 140.96,
+      "musicEnd": 140.69,
+      "preview": {
+        "start": 124.59,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 15,
+        "hueB": 205
       },
       "difficulties": []
     }

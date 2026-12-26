@@ -346,6 +346,59 @@ def fit_pulse_grid(t: np.ndarray, w: np.ndarray, t_lo: float, t_hi: float, P0: f
             "Pl_c": centers, "Pl": Pl, "supported": (float(g[ilo]), float(g[ihi]))}
 
 
+def comb_grid(f: Features, t_lo: float, t_hi: float, path: list) -> dict:
+    """Pulse grid of a song that `fit_pulse_grid` cannot follow because part of it is in triplets (the hits lie on thirds
+    of the beat, so "the nearest 16th" lies). The beat is found first, on its own: every second, the comb of quarter notes
+    that collects most attacks, within +-2 BPM of `path` ([[time, bpm], ...] in song_edits.json, "bpmPath"); then a smooth
+    curve through the beats. Same dict as fit_pulse_grid, four equal parts per beat (see `warp_triplets`)."""
+    o = sum(f.flux[b] / (np.percentile(f.flux[b], 99) + 1e-9) for b in ("low", "mid", "high"))
+    o = nd.gaussian_filter1d(o.astype(float), 1.5)
+    T, half, found = np.arange(len(o)) / FPS, 2.5, []
+    for c in np.arange(t_lo + half, t_hi - half, 1.0):
+        best = (-1.0, 0.0, 0.0)
+        for bpm in np.interp(c, *zip(*path)) + np.arange(-2, 2.01, 0.1):
+            per = 60.0 / bpm
+            q = c - half + np.arange(0, per, 0.004)[:, None] + per * np.arange(int(2 * half / per))[None]
+            v = np.interp(q, T, o).mean(1) + 0.3 * np.interp(q + per / 2, T, o).mean(1)
+            i = int(np.argmax(v))
+            if v[i] > best[0]:
+                best = (float(v[i]), 60.0 / per, float(q[i][np.abs(q[i] - c).argmin()]))
+        found.append(best)
+    # count the beats from one place to the next; a comb caught by an off-beat does not fit a whole number of beats
+    n, at = [0], [found[0][2]]
+    for (_, a, _), (_, b, t) in zip(found, found[1:]):
+        d = (t - at[-1]) * (a + b) / 120.0
+        if abs(d - round(d)) < 0.1 and round(d) > 0:
+            n.append(n[-1] + round(d))
+            at.append(t)
+    n, at = np.array(n, float), np.array(at)
+    spl = si.make_smoothing_spline(n, at, lam=30.0)
+    r = at - spl(n)
+    lo, hi = int(math.ceil(n[0] - (at[0] - t_lo) * 3)) - 2, int(n[-1] + (t_hi - at[-1]) * 3) + 2
+    beats = spl(np.arange(lo, hi + 1))
+    k = np.arange(4 * lo, 4 * hi + 1)
+    g = np.interp(k / 4.0, np.arange(lo, hi + 1), beats)
+    keep = (g > t_lo - 0.3) & (g < t_hi + 0.3)
+    k, g = k[keep] - k[keep][0], g[keep]
+    log(f"beat found on its own: {len(at)} of {len(found)} places agree, off the curve by {1000 * np.abs(r).max():.1f} ms at most")
+    return {"k": k, "g": g, "resid": r, "sigma": float(1.4826 * np.median(np.abs(r))), "phi_t": g, "phi": k.astype(float),
+            "Pl_c": g[:-1], "Pl": np.diff(g), "supported": (float(at[0]), float(at[-1]))}
+
+
+def warp_triplets(G: dict, bars: list, pickup: int):
+    """In the bars [from, to) of `bars` ("triplets" in song_edits.json) the beat is in three: of its four steps the 2nd goes on
+    the first third and the 4th on the second third; the 3rd stays on the half, for the odd straight sound."""
+    g = G["g"].copy()
+    k0 = int(np.argmin(np.abs(g)))
+    at = np.arange(len(g)) - k0 + pickup
+    beat = np.where(at % 4 == 0)[0]
+    for i in beat[:-1]:
+        if i + 4 < len(g) and any(a <= at[i] // 16 < b for a, b in bars):
+            g[i + 1] = g[i] + (g[i + 4] - g[i]) / 3
+            g[i + 3] = g[i] + (g[i + 4] - g[i]) * 2 / 3
+    G["g"] = g
+
+
 def nearest_idx(g: np.ndarray, t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Index of the nearest grid point and the signed residual t - g[idx]."""
     t = np.asarray(t, dtype=float)
@@ -354,7 +407,7 @@ def nearest_idx(g: np.ndarray, t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return n, t - g[n]
 
 
-def build_grid_and_calibrate(f: Features, raw: dict, t_lo: float, t_hi: float, P0: float):
+def build_grid_and_calibrate(f: Features, raw: dict, t_lo: float, t_hi: float, P0: float, edit: dict | None = None):
     """Fit the pulse grid on raw full-band onsets, move it onto the true attack time
     (measured on sharp mid/high transients with refine_attacks), then remove each
     band detector's latency so every onset list is expressed as attack times.
@@ -366,7 +419,11 @@ def build_grid_and_calibrate(f: Features, raw: dict, t_lo: float, t_hi: float, P
     win = 4.0
     loc_max = np.array([s[(t >= x - win) & (t <= x + win)].max() for x in t])
     strong = (s >= np.percentile(s, 40)) | (s >= 0.5 * loc_max)
-    G = fit_pulse_grid(t[strong], s[strong], t_lo, t_hi, P0)
+    if edit and "triplets" in edit:
+        G = comb_grid(f, t_lo, t_hi, edit["bpmPath"])
+        warp_triplets(G, edit["triplets"], edit.get("pickup", 0))
+    else:
+        G = fit_pulse_grid(t[strong], s[strong], t_lo, t_hi, P0)
     g = G["g"]
     # reference attack time from the 1 ms band envelopes of sharp mid/high hits
     ref_off = []
@@ -771,7 +828,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
         a0, a1 = int(0.97 * h * FPS), int(math.ceil(1.03 * h * FPS)) + 1
         i = int(np.argmax(ac[a0:a1]))
         P0 = (a0 + i) / FPS if 0 < i < a1 - a0 - 1 else h   # no peak inside the range: trust the hint
-    G, cal, latency = build_grid_and_calibrate(f, raw, ms, me, P0)
+    G, cal, latency = build_grid_and_calibrate(f, raw, ms, me, P0, EDITS.get(track))
     g, K = G["g"], G["k"]
     log(f"pulse P0 {P0 * 1000:.1f} ms; grid fit sigma {G['sigma'] * 1000:.2f} ms; attack shift "
         f"{G['attackShift'] * 1000:+.2f} ms; band latency (ms) " +
@@ -895,7 +952,9 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
     prof = rhythm_profile(G, cal, d, sections, bar_starts)
     feel, kick_steps, mid_steps = describe_feel(prof)
     # tempo summary
-    per = np.diff(pulses)
+    per = np.diff(np.interp(np.arange(len(pulses)), np.nonzero((pk - d) % 4 == 0)[0], beats)) if "triplets" in EDITS.get(track, {}) \
+        else np.diff(pulses)
+    per = per[per > 1e-3]
     bpm_curve = 15.0 / per
     sm = nd.uniform_filter1d(bpm_curve, 33, mode="nearest")
     tempo = {
@@ -939,6 +998,7 @@ def analyze_track(track: str, scratch: Path, plots: bool) -> dict:
         "grid": {"confidence": conf["full"]["strongPct"], "confidenceByBand": conf,
                  "toleranceMs": GRID_TOL * 1000, "fitSigmaMs": round(G["sigma"] * 1000, 2),
                  "barPhase": {"pulseMod16": d, "margin": round(bev["margin"], 2)},
+                 **({"triplets": EDITS[track]["triplets"]} if "triplets" in EDITS.get(track, {}) else {}),
                  "pulses": [r4(x) for x in pulses]},
         "beats": [r4(x) for x in beats],
         "downbeats": [r4(x) for x in downbeats],

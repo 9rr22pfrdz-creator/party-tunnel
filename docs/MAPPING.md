@@ -291,6 +291,12 @@ From dubstep, synthwave, moombahton, drumandbass and jerseyclub: the ceiling dep
 
 Player limits (`tests/playable.mjs`): expert preset ≥ 99 %, good ≥ 95 % and does not fail, no place that stops the good player in 85 % of the runs, average expected to fail (above 90 % is a warning: too soft). The level number may go above 10.
 
+### 3.12 A beat in three (triplets, shuffle), since electrohouse
+Some songs turn to a beat in three (electrohouse: bars 0-23 straight, from bar 24 on a gallop, long-short: 0, 2/3). There the score keeps its 16 steps a bar, but **of the four steps of each beat, 0 1 3 are the three thirds**; step 2 stays on the half, for the odd straight sound, and is hardly ever used. So the gallop is 0 3 4 7 8 11 12 15, the whole triplet run 0 1 3 4 5 7 8 9 11 12 13 15. `tools/song_edits.json` says in which bars (`triplets`, with `bpmPath` when the tempo drifts), `analyze.py` moves the grid, and every other tool (`stems.py`, `arrange.py`, the checks) follows by itself.
+- One third lasts more than a 16th and less than an 8th (at 131-135 BPM 0.15 s; 0→3 is 0.30 s, 3→0 0.15 s): judge by seconds, not by steps. One thumb cannot take 3 and the next 0 except on expertplus; between two thumbs it is the gallop, a figure that everybody feels.
+- "On the 8ths" there means steps 0 and 3 of the beat. Hard may have one pair 3→0 on every beat; expert may run in thirds. An odd number of strokes per beat turns the arrows of a thumb over: count them.
+- The bar where the beat changes must be felt: the first gallop on easy hands, the figure simple, then it grows.
+
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
 Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Since 1.2.4 landscape is seen a little from above (vanishing point just above the grid, client: «alza la visuale»): it hides less than the table says, so the table is on the safe side. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).

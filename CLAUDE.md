@@ -7,7 +7,7 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 
 - `docs/TODO.md` — a che punto siamo, cosa aspetta il parere del cliente, cosa NON iniziare senza il suo via.
 - `docs/CANZONI.md` — canzoni fatte, prompt di quelle da generare, come arrivano le tracce.
-- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**.
+- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**, §3.12 terzine.
 - `app/LEGGIMI.md` — l'app per iPhone (guscio Swift, vibrazione): come si prova e come è fatta.
 - `SPEC.md` — formato dei file e del gioco. `README.md` — comandi.
 
