@@ -3,30 +3,33 @@
 #
 # The one idea: THE TUNE LANDS. In Difficile the tune thumb plays only the notes that lean over the beat (6 and 14). Here, from the first drop on, it
 # also plays where they fall: 6-8 and 14-0, two cuts of one thumb an 8th apart, the second always the way back of the first, on the kick of the other
-# thumb. So the massive beat is hit by both thumbs, and the tune is heard whole: A 0 6 8 14, B 2 6 8 14, C 0 6 12 14, D 2 6 8 14.
+# thumb. So the massive beat is hit by both thumbs, and the tune is heard whole: A 0 6 8 14, B 2 6 8 14, C 0 6 12, D 2 6 8 14.
+# In the last drop the low notes come in pairs as well: A 0 6 8 12 14 (from 75), C 0 6 12 14, D 2 6 8 12 14.
 #   0-10    intro   the line whole, 8ths where Difficile has beats; the fill 3:08 10 12 14; the claps of 8 with their 14; roll 9-10 in 8ths to 10:08
 #   11-28   tune 1  still without the landings, so that the drop has something to add. New: the pick-up 14 15 0, tune thumb and then kick thumb, into C
 #                   (14 18 22 26); the kick on 12 of the D bars (16 24); 27 all the claps, 4 6 8 12 14
-#   29-32   arp     the left thumb swings 4 6 12 14, E and the A after it, in place, out and back (29 without the 6, 31 stops after it); in 32 the C on 10
+#   29-32   arp     29:00 the boom, and two beats of nothing. Then the left thumb swings 4 6 12 14, E and the A after it, in place, out and back (31 stops
+#                   after the 6); in 32 the C on 10
 #   33-36   build   the off-beat bass (2 6 10 14) between the kicks, 33 has the 6 and 14, 34 the 2 as well; 35 the roll in 8ths, each thumb every second one,
 #                   up to 12, then air; 36 the call whole, 8 10 12 14
 #   37-52   drop 1  the landings. Kick thumb 0 4 8 12 (0 4 8 15 before C, 4 8 12 in C, where the tune has the 0)
 #   53-60   break   the tune whole, hand to hand in 8ths, both thumbs on the notes that open a bar or close a line; air after every held note
 #   61-64   brass   the blows, and after them the D E on 12 14, one thumb each, crossed the second time
 #   65-68           66 the E on 14; 67 the gallop, 3 7 11, one 16th before the kick; 68 the first 8ths of the roll, then two empty beats
-#   69-86   drop 2  as drop 1, and more: the climb of D has all its notes, 2 6 8 12 14 (74 82), over all four kicks. 83-85 the claps of the end: the drum
-#                   thumb goes on under them, on the notes of the tune. The fullest bars are 74 and 82
-# Swings per bar: intro 4.6 | tune 1 6.5 | arp and build 6.1 | drop 1 7.6 | break 5.6 | brass 5.1 | drop 2 7.6, its bars D 9.
+#   69-86   drop 2  as drop 1, and more: the pairs on 12 14 in every A (from 75), C and D, over all four kicks. 83-85 the claps of the end: the drum
+#                   thumb goes on under them, on the notes of the tune. The fullest bars are 74 75 79 82 83, the peak 79-82
+# Swings per bar: intro 4.6 | tune 1 6.6 | arp 5.2, build 6.5 | drop 1 7.6 | break 5.6 | brass 5.0 | 71-74 8.0, 75-78 7.8, 79-82 8.3, 83-86 7.5.
+# The big snare of bar E (12) is a double every time, 20 28 44 52 78; only 86:12 is left out, for the air before the last hit.
 #
-# Doubles, 70: all of Difficile's but 27:08 and 51:08 (there the claps on 6 and 8 are split between the thumbs), and the landings. Never both to the
+# Doubles, 74: all of Difficile's but 27:08 and 51:08 (there the claps on 6 and 8 are split between the thumbs), and the landings. Never both to the
 # same side, never at the cost of the way back of a thumb.
-# Breathers: 6 steps or more at the end of every B and after 28 52 86, so at least every 4 bars (but 31:08 to 36:00); the longest 7:00, 53:00, 56:00, 61:00, 63:00.
+# Breathers: 6 steps or more at the end of every B and after 29:00 53:00 86:08, so at least every 4 bars (but 31:08 to 36:00); the longest 7:00, 53:00, 56:00, 61:00, 63:00.
 # Not played on purpose: the kick on 12 of B (the held C rings, and the pick-up needs the hand); the second of each two equal notes (2 4 of B and D: only
-# the 2, the 4 is the kick); the first two A's of 29-31 (2 and 10); the bass blows on 4 and 12 of 65-66 (calm before the end); the 16ths of all the
-# rolls. 4.11 swings a second, the top of the range: nothing can be added without taking something away.
-# Warnings kept. Drop 37:00: the call A D E runs into the drop, its E on 14 is the tune; the empty beats are before it, 36:00 to 36:08. Corner 39:14: the
-# tune's low F in bar C goes from 12 to 14 at the bottom, in place, the same thumb rests before and after. With --set: drop 1 has 1.13 x the hits and
-# 1.24 x the swings of Difficile (aim 1.15 or 1.25), one swing short: it would have to come out of the last drop.
+# the 2, the 4 is the kick); the first two A's of 29-31 (2 and 10); the bass blows on 4 and 12 of 65-66 (calm before the end); the E on 29:04 (the boom rings);
+# the second low F of bar C in drop 1 (39:14 43:14 47:14, kept for the last drop); the 16ths of all the
+# rolls. 4.12 swings a second, the limit: nothing can be added without taking something away.
+# Warnings kept. Drop 37:00: the call A D E runs into the drop, its E on 14 is the tune; the empty beats are before it, 36:00 to 36:08. Corner 60:08: the
+# tune's low F ends on the floor, in place, and the same thumb rests before and after.
 
 beat = 0 D10, 4 U01, 8 D10, 12 U01
 beato = 0 DO10, 4 UI01, 8 DO00, 12 UI01
@@ -63,9 +66,9 @@ restout = 4 DO01, 8 I00, 12 UO01
 25 | beato                              | 6 U01, 14 DO11
 26 | pick                               | 2 UI02, 6 DO01, 14 I00
 27 | 4 D02, 8 U01, 12 D00               | 0 UO01, 4 I01, 6 UO02, 12 D00, 14 U00
-28 | 0 UI01, 4 DO00, 8 UI01             | 2 D01, 6 U00
+28 | 0 UI01, 4 O00, 8 DI01, 12 U02      | 2 DO01, 6 I00, 12 UO02
 # pendulum
-29 | 0 DO02, 4 I01, 12 O01, 14 UI02     | 0 D02, 8 UI02
+29 | 0 DO02, 12 I01                     | 0 D02, 8 UI02
 30 | 4 O01, 6 UI02, 12 O01, 14 UI02     | 0 O02, 8 I02
 31 | 4 O01, 6 UI02                      | 0 O02, 8 I02
 32 | 4 O01, 6 UI02, 12 O01, 14 UI02     | 0 O02, 8 I01, 10 UO02
@@ -76,20 +79,20 @@ restout = 4 DO01, 8 I00, 12 UO01
 # drop 1
 37 | 0 DI01, 6 O01, 8 UI02, 14 D11      | 0 DI02, 4 UO01, 8 D10, 12 U01
 38 | 2 U02, 6 D01, 8 UO01, 14 I00       | pick
-39 | 0 UO01, 6 I02, 12 DO00, 14 I00     | restout
-40 | 2 UO01, 6 I00, 8 UO01, 14 I01      | beat
-41 | 0 UO02, 6 I01, 8 UO02, 14 D11      | beato
+39 | 0 UO01, 6 I02, 12 DO00             | restout
+40 | 2 UI01, 6 O00, 8 UI01, 14 O01      | beat
+41 | 0 UI02, 6 O01, 8 UI02, 14 D11      | beat
 42 | 2 U02, 6 D01, 8 UO01, 14 I00       | pick
-43 | 0 UO01, 6 I02, 12 DO00, 14 I00     | restout
-44 | 2 UO01, 6 I00, 12 UO02             | 0 D10, 4 U01, 8 D00, 12 U02
+43 | 0 UO01, 6 I02, 12 DO00             | restout
+44 | 2 UI01, 6 O00, 12 UI02             | 0 D10, 4 U01, 8 D00, 12 U02
 45 | 0 D02, 4 U01, 8 D10, 12 U01        | 0 DI02, 6 O01, 8 UI02, 14 D11
 46 | pick                               | 2 U02, 6 D01, 8 UO01, 14 I01
-47 | restout                            | 0 UO02, 6 D12, 12 UO01, 14 I01
-48 | beat                               | 2 UO02, 6 I01, 8 UO02, 14 I01
-49 | beato                              | 0 UO02, 6 I01, 8 UO02, 14 D11
+47 | restout                            | 0 UO02, 6 D12, 12 UO01
+48 | beat                               | 2 DI02, 6 O01, 8 UI02, 14 D01
+49 | beato                              | 0 UO01, 6 I01, 8 UO02, 14 D11
 50 | pick                               | 2 U02, 6 D01, 8 UI01, 14 O00
 51 | 4 D02, 8 U01, 12 D00               | 0 UI01, 4 O01, 6 UI02, 12 D00, 14 U00
-52 | 0 U01, 4 D10, 8 U01                | 2 DO01, 6 I00, 8 UO01
+52 | 0 U01, 4 DI00, 8 O01, 12 UI02      | 2 DO01, 6 UI01, 8 O01, 12 UI02
 # breakdown
 53 | 0 D02                              | 0 D02, 14 I01
 54 | 0 UO02, 6 DI01, 14 O00             | 4 UO02, 8 DI01, 15 UO01
@@ -110,21 +113,21 @@ restout = 4 DO01, 8 I00, 12 UO01
 68 | 2 DO01, 6 I01, 8 UO02              | 0 D00, 4 U01
 # last drop
 69 | 0 D02, 4 U01, 8 D10, 12 U01        | 0 D02, 8 U02
-70 | beat                               | 0 D02, 10 UI01, 14 O01
+70 | beat                               | 10 I01, 14 O01
 71 | 0 D02, 4 U01, 8 D10, 12 U01        | 0 DI01, 6 O01, 8 UI02, 14 D11
 72 | pick                               | 2 U02, 6 D01, 8 UI01, 14 O00
 73 | restin                             | 0 UI01, 6 O02, 12 DI00, 14 O00
 74 | beat                               | 2 UI01, 6 O00, 8 UI01, 12 O00, 14 UI01
-75 | beato                              | 0 O02, 6 I01, 8 UO02, 14 D11
-76 | pick                               | 2 U02, 6 D01, 8 UO01, 14 I00
+75 | beato                              | 0 O02, 6 I01, 8 UO02, 12 DI01, 14 O01
+76 | pick                               | 2 UI02, 6 D01, 8 UO01, 14 I00
 77 | restout                            | 0 UO01, 6 I02, 12 DO00, 14 I00
 78 | 0 D10, 4 U01, 8 D00, 12 U02        | 2 UO01, 6 I00, 12 UO02
-79 | 0 DI02, 6 O01, 8 UI02, 14 D11      | 0 D02, 4 U01, 8 D10, 12 U01
-80 | 2 U02, 6 D01, 8 UO01, 14 I01       | pick
-81 | 0 UO02, 6 D12, 12 UO01, 14 I01     | restout
+79 | 0 DI02, 6 O01, 8 UI02, 12 DO01, 14 I01 | 0 D02, 4 U01, 8 D10, 12 U01
+80 | 2 UO02, 6 D01, 8 UO01, 14 I01      | pick
+81 | 0 UO02, 6 D12, 12 UO01, 14 I01        | restout
 82 | 2 UO02, 6 I01, 8 UO02, 12 I00, 14 UO01 | beat
-83 | 0 I02, 6 O01, 8 UI02, 14 D11       | 0 D00, 4 U01, 8 D10, 12 U01
-84 | 2 U02, 6 D01, 8 UI01, 14 O00       | pick
+83 | 0 I02, 6 O01, 8 UI02, 12 DO01, 14 I01 | 0 D00, 4 U01, 8 D10, 12 U01
+84 | 2 UO02, 6 D01, 8 UI01, 14 O00      | pick
 85 | 0 UI01, 6 O02, 12 DI00, 14 O00     | 4 D01, 8 U02, 12 D00
 86 | 2 UI01, 6 O00, 8 UI01              | 0 U01, 4 D10, 8 U01
 87 | 0 D00                              | 0 D00

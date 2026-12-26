@@ -32,20 +32,27 @@
 # The parts. One thumb is the kick, the other the tune.
 #   Kick thumb: low, all four kicks, two gestures that turn each other round: "out" 0 4 8 with the third stroke sideways, "beatu" 0 4 8 12. In the
 #   tune's B and D (and all through tune 1) the 12 is left out, so the kick thumb breathes for two beats and the tune's 14 stands alone.
-#   Tune thumb: only the notes that lean, where the kick is not: A 6 14, B and D 2 6 14 (tune 1: 6 14), C 6 12 (last drop: 6 14). Same rhythm at every
-#   return, high notes high, down for the falling ones, out for the held ones. The notes on the beat are under the kick.
+#   Tune thumb: only the notes that lean, where the kick is not, one more each time the sixteen bars come back:
+#     tune 1     A 6 14 | B 6 14   | C 6 12 | D 6 14      over 0 4 8
+#     drop 1     A 6 14 | B 6 14   | C 6 12 | D 2 6 14    over 0 4 8 12 in A and C; bar C has both thumbs on the low F
+#     last drop  A 6 14 | B 2 6 14 | C 6 14 | D 2 6 14    the fullest, 79-82 the peak (6.5 swings a bar; tune 1 5.4, drop 1 6.0)
+#   High notes high, down for the falling ones, out for the held ones. The notes on the beat are under the kick.
+#   Bar E: 6, then the big snare of 12 with both thumbs, U; in 28 and 52 it throws them into the boom of 29 and 53. Only 86:12 is left out: the air
+#   before the last hit is worth more.
 #   Right = kick 11-20, 28-32, 37-44, 79-82; left = kick 21-27, 45-51, 71-78; 83-86 shared: the thumbs change with the lines of the tune.
 #   27 51     claps: the kick is gone, both thumbs together on 4 8 12. 83-85 the same claps, but hand to hand: the song runs to its end
 #   29-32     pendulum, sideways: one thumb 0 and 8, the other 4 and 12. The only place that swings from side to side
 #   53-60     the tune goes from thumb to thumb, note by note, with air after every held note
-#   62 64     the three blows: both thumbs, in, out, in | up, down, up
-# Doubles, 36: every start (11 21 29 37 45 53 61 63 65 69 71 79 87), the call 36:00, the blows, the claps, the big snare of 20 44 78,
+#   62 64     the three blows, both thumbs, and then the kick of 12, the loudest stroke of the bar, low and alone: right thumb first, then left.
+#             Its twin on 14 is too near the double of the next bar (Esperto has it)
+# Doubles, 38: every start (11 21 29 37 45 53 61 63 65 69 71 79 87), the call 36:00, the blows, the claps, the big snare of 20 28 44 52 78,
 # the low F of bar C with the kick (39 43 47) and the last notes of 55 and 85. Never both to the same side.
-# Breathers: 6 steps or more at least every 4 bars, after the held note of B (the build 31:08 to 36:00 is a little longer); the longest 7:00, 53:00, 56:00, 61:00, 63:00.
+# Breathers: 6 steps or more at least every 4 bars, after the held note of B and after the boom of 29:00 (the build 31:08 to 36:00 is a little longer);
+# the longest 7:00, 53:00, 56:00, 61:00, 63:00.
 # Not played on purpose: rolls 7:14, 9-10, 35, 68 (only their 8ths or beats); the 8 of the tune as a stroke of its own (it is the kick);
-# the pick-up on 15; the A's of the arpeggio (Esperto has half of them); bass blows of 65-66; the kick on 12 of B D E: 3.25 swings a second, nothing more fits.
+# the pick-up on 15; the A's of the arpeggio (Esperto has half of them); bass blows of 65-66; the kick on 12 of B and D: 3.26 swings a second, nothing more fits.
 # Warnings kept. Accents: the kick is equally loud on every beat, so no place is stronger than chance; the doubles follow the form. Corner 27:00: the
-# last kicks before the claps are low on purpose, each at least 4 steps from the next. Density jump 64:00: stop, blows, stop, blows.
+# last kicks before the claps are low on purpose, each at least 4 steps from the next. Density jump 8:00: the held G of bar 7, then the claps.
 
 beat = 0 D10, 4 U01, 8 D00, 12 U01
 beatu = 0 DI10, 4 UO01, 8 DI00, 12 U01
@@ -53,9 +60,9 @@ out = 0 DO10, 4 UI01, 8 O00
 in = 0 DI10, 4 UO01, 8 I00
 # intro
  1 | 8 D01                              |
- 2 | 8 U01                              | 0 D01, 12 U01
- 3 | 0 D01                              | 8 D01
- 4 | 12 U02                             | 0 U01, 8 D02
+ 2 | 4 U01, 12 D01                      | 0 D01, 8 U01
+ 3 | 0 U02                              | 8 D01
+ 4 | 4 D01, 12 U02                      | 0 U02, 8 D02
  5 | 4 D02, 8 U01                       | 0 U02
  6 | 0 D01, 8 U02                       | 0 D01, 12 U01
  7 | 0 D02                              | 0 D02
@@ -73,7 +80,7 @@ in = 0 DI10, 4 UO01, 8 I00
 17 | 6 DI02, 14 O01                     | out
 18 | 6 DI01, 14 UO01                    | in
 19 | 6 I02, 12 DO00                     | out
-20 | 2 UI01, 6 O00, 12 UI02             | 0 DI10, 4 UO01, 8 DI00, 12 U02
+20 | 6 I01, 12 UO02                     | 0 DI10, 4 UO01, 8 DI00, 12 U02
 21 | 0 D01, 4 UO02, 8 I00               | 0 DO01, 6 UI02, 14 DO11
 22 | out                                | 6 UI01, 14 O01
 23 | in                                 | 6 DI02, 12 O00
@@ -81,9 +88,9 @@ in = 0 DI10, 4 UO01, 8 I00
 25 | in                                 | 6 DI02, 14 O01
 26 | out                                | 6 UI02, 14 O01
 27 | 0 DI00, 4 U02, 8 DO01, 12 I00      | 4 UI02, 8 DO01, 12 I00
-28 | 2 UO01, 6 I00                      | 0 UO01, 4 DI00, 8 UO01
+28 | 2 O01, 6 DI00, 12 U02              | 0 UO01, 4 DI00, 8 O01, 12 UI02
 # pendulum
-29 | 0 DO02, 4 I01, 12 O01              | 0 D02, 8 UI01
+29 | 0 D01, 12 O01                      | 0 DO01, 8 UI01
 30 | 4 I01, 12 O01                      | 0 O02, 8 I02
 31 | 4 DI01                             | 0 O02, 8 I02
 32 | 4 O01, 12 UI01                     | 0 UO02, 8 DI01, 14 UO02
@@ -93,23 +100,23 @@ in = 0 DI10, 4 UO01, 8 I00
 36 | 0 D01, 12 U01                      | 0 D01, 10 U01
 # drop 1
 37 | 0 D02, 6 UI02, 14 DO11             | 0 D02, 4 U01, 8 D00, 12 U01
-38 | 2 UI02, 6 DO11, 14 I01             | out
-39 | 6 UO02, 12 DI00                    | beatu
+38 | 6 UI01, 14 DO00                    | out
+39 | 6 U02, 12 DI00                     | beatu
 40 | 2 UO01, 6 DI00, 14 UO02            | out
 41 | 6 DI02, 14 O01                     | beatu
-42 | 2 UI02, 6 DO11, 14 I01             | out
-43 | 6 UO02, 12 DI00                    | beatu
+42 | 6 UI01, 14 DO00                    | out
+43 | 6 U02, 12 DI00                     | beatu
 44 | 6 O00, 12 UI02                     | 0 D10, 4 U01, 8 D00, 12 U02
 45 | 0 D01, 4 U02, 8 D00, 12 U01        | 0 D01, 6 UO02, 14 DI01
-46 | out                                | 2 UO02, 6 DI01, 14 O01
-47 | beatu                              | 6 UI02, 12 DO01
+46 | out                                | 6 UO01, 14 DI02
+47 | beatu                              | 6 UO02, 12 D11
 48 | out                                | 2 UI02, 6 DO01, 14 UI02
 49 | beatu                              | 6 DO02, 14 I01
-50 | out                                | 2 UO02, 6 DI01, 14 O01
+50 | out                                | 6 UO01, 14 D11
 51 | 0 DI00, 4 U02, 8 D01, 12 U00       | 4 UI02, 8 D01, 12 U00
-52 | 2 D01, 6 U00                       | 0 DO01, 4 I00, 8 UO01
+52 | 2 DI01, 6 O00, 12 UI02             | 0 DO01, 4 UI00, 8 DO01, 12 U02
 # breakdown
-53 | 0 DO02                             | 0 D02, 14 UO01
+53 | 0 DO01                             | 0 D01, 14 UO01
 54 | 0 UI02, 6 DO01, 14 UI01            | 8 DI01
 55 | 4 O01, 8 UI02, 12 D00              | 0 UO01, 6 D02, 12 U00
 56 | 0 UI01, 14 O02                     | 12 DI01
@@ -119,9 +126,9 @@ in = 0 DI10, 4 UO01, 8 I00
 60 | 0 I01, 4 UO02, 8 I00               | 2 UO01, 6 I00, 12 UO01
 # brass
 61 | 0 DO02                             | 0 D02
-62 | 0 I01, 4 O02, 8 I01                | 0 UI01, 4 O02, 8 I01
-63 | 0 DO02                             | 0 DO02
-64 | 0 UI01, 4 DO00, 8 UI02             | 0 UI01, 4 DO00, 8 UI02
+62 | 0 I01, 4 O02, 8 UI01               | 0 UI01, 4 O02, 8 DI01, 12 UO00
+63 | 0 DO02                             | 0 D02
+64 | 0 UI01, 4 O02, 8 DI01, 12 UO00     | 0 UI01, 4 DO00, 8 UI02
 65 | 0 D02, 6 U01, 14 D01               | 0 D02, 8 U01
 66 | 6 U02                              | 0 D00, 8 U01
 67 | 7 D02, 12 U01                      | 0 D00, 4 U01, 8 D10

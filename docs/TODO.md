@@ -123,6 +123,8 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | cybermetal · Chrome Riot (25 dicembre, 1.4.0; Facile e Medio ritoccati nella 1.4.1) | fatta | fatta | fatta | fatta |
 | jerseyclub · Rubber City (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 | drumandbass · Night Circuit (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
+| bigbeat · Heavy Traffic (26 dicembre, 1.6.0) | fatta | fatta | fatta | fatta |
+| hardstyle · Iron Sunrise (26 dicembre, 1.6.0) | fatta | fatta | fatta | fatta |
 
 - [x] parere del cliente sull'Esperto (25 dicembre 2026): riesce a finire le canzoni senza fallire, vuole un gradino in più «per i super pro
   che sia veramente da fuori di testa»
@@ -143,8 +145,15 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | cybermetal · Chrome Riot | 13 | 801 (509) | 6.5 | 9.0 | 77–80: doppia cassa con un pollice, poi un otto sdraiato, poi insieme |
 | jerseyclub · Rubber City | 13 | 681 (481) | 6.1 | 8.0 | 56–59 e 64–65: la doppia stella sui cinque colpi |
 | drumandbass · Night Circuit | 13 | 580 (381) | 6.1 | 8.5 | 56–57: cinque terzine lanciate da un pollice all’altro |
+| bigbeat · Heavy Traffic | 13 | 829 (587) | 6.2 | | 68–71: l’ultimo drop, che sterza a ogni battuta |
+| hardstyle · Iron Sunrise | 12 | 774 (557) | 5.7 | 8.5 | 83–86: l’alba, i due pollici cantano la melodia insieme e i raggi salgono |
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
+
+- bigbeat Facile 40-46: il riff più bello ha solo due tagli a battuta; se sembra vuoto, Medio 0 4 7 9 12 e Facile con il 4. Difficile 48:14-49:00:
+  un pollice poi l'altro, da provare. Esperto+ 68-71: i due cubi si spostano dalla stessa parte (le frecce no): dire se piace
+- hardstyle Esperto+: al limite del morbido per un giocatore bravo; se serve più duro, doppie incrociate in 45-52. Medio: se stanca, togliere il 14 in 16, 24, 40, 48
+- psytrance: ascoltare la giunta a 74,0 s (1:14)
 
 - le quattro canzoni del 25 dicembre sono controllate solo da misure e simulazioni, nessuno le ha ancora giocate
 - happyhardcore Esperto: 16 e 67-72 (doppie fitte nell'ultimo ritornello); il taglio sul 7 nei ritornelli A è su un suono debole

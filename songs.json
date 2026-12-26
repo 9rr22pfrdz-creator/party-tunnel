@@ -680,6 +680,20 @@
       },
       "difficulties": [
         {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/bigbeat.easy.json",
+          "noteCount": 211,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/bigbeat.normal.json",
+          "noteCount": 319,
+          "level": 4
+        },
+        {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/bigbeat.hard.json",
@@ -690,8 +704,15 @@
           "id": "expert",
           "label": "Esperto",
           "map": "maps/bigbeat.expert.json",
-          "noteCount": 585,
+          "noteCount": 587,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/bigbeat.expertplus.json",
+          "noteCount": 829,
+          "level": 13
         }
       ]
     },
@@ -714,18 +735,39 @@
       },
       "difficulties": [
         {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/hardstyle.easy.json",
+          "noteCount": 209,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/hardstyle.normal.json",
+          "noteCount": 324,
+          "level": 4
+        },
+        {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/hardstyle.hard.json",
-          "noteCount": 439,
+          "noteCount": 441,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/hardstyle.expert.json",
-          "noteCount": 556,
+          "noteCount": 557,
           "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/hardstyle.expertplus.json",
+          "noteCount": 774,
+          "level": 12
         }
       ]
     },

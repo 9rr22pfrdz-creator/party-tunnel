@@ -1,0 +1,122 @@
+# Iron Sunrise (euphoric hardstyle, 152 BPM), Facile: the Medio with things taken away, every hit exists there. The song is described at the top of
+# the hard score. At this speed an 8th is too fast: at least a beat between two hits, six 16ths for one thumb.
+# THE RULE: one thumb has the "one", the other answers on the 6, the note of the tune that leans over the kick: "DUM . . TA". The kick thumb cuts
+# down in one bar and up in the next.
+#   1-10   intro   one cut a bar, then two; 7 = one up one down, held; 8-10 the build, down, out, up
+#   11-12  kick    both down on the drop, then 8 12, 0 and the 10 of the call; the same in 69-70, and the 10 also in 36
+#   13-28  tune 1  the rule: 0 6 | 0 6 | 0 6 12 | 0 6. The third bar of the line says one word more, the low F. 20 ends on the big snare, 12
+#                  27 = the kick stops, both up on the 8; 28 = 0 8, kick thumb alone
+#   29-36          29 stop. 30-32 pendulum, F and F: both thumbs out, both in, both out, one after the other. 33-34 two kicks a bar, 35 all four
+#   37-52  drop 1  0 6 | 0 6 | 0 6 12 | 0 4 8: new, the fourth bar on the beat, thumb, other thumb, thumb. The second bar holds its note:
+#                  both cuts sideways, outwards. Thumbs change on 45
+#   53-60  break   the tune from thumb to thumb with the bars of tune 1; 56 = 0 12
+#   61-64  brass   hit; three blows, left right left; hit, one up one down; three blows again
+#   65-68          0 8 | 0 8 | 0 4 8 | 0 4 8
+#   71-86  drop 2  0 6 | 0 4 8 | 0 6 12 | 0 4 8: now every second bar is on the beat, to the end of 84
+#   87             both down
+# Hits per bar: intro 1.6, tune 1 2.2, drop 1 2.4, last drop 2.7, breaks 2.1.
+# Up and down; sideways only on held notes, on the pendulum, and where a thumb must turn with more than a bar of time (9, 66, 76, 80). No diagonals.
+# No thumb cuts the same way twice in a row. Doubles, 13, where a part starts or stops: down on 11 29 37 51 61 65 69 71 87, up on 27 53, one up
+# one down on 7 63.
+# Longest wait one bar (1.6 s), only in the intro and after the hits of 7 29 53 61 63.
+# Warnings kept, both 19-20: the end of the first eight bars, 0 6 12 twice in a row, comes after two bars with a rest; five hits on the screen for a
+# moment.
+
+# intro
+ 1 | 8 D01                 | -
+ 2 | -                     | 0 D01
+ 3 | 0 U01                 | -
+ 4 | 8 D02                 | 0 U02
+ 5 | 0 U02                 | 8 D01
+ 6 | 0 D01                 | 8 U01
+ 7 | 0 U02                 | 0 D02
+ 8 | 8 D01                 | 0 U01
+ 9 | 8 O01                 | 0 O01
+10 | 8 U01                 | 0 U01
+# kick alone
+11 | 0 D02, 12 U01         | 0 D02, 8 U01
+12 | -                     | 0 D00, 10 U02
+# first statement: right = kick, left = tune
+13 | 6 D02                 | 0 D10
+14 | 6 O01                 | 0 U01
+15 | 6 U02, 12 D11         | 0 D10
+16 | 6 U01                 | 0 U01
+17 | 6 D02                 | 0 D10
+18 | 6 I01                 | 0 U01
+19 | 6 U02, 12 D11         | 0 D10
+20 | 6 U01                 | 0 U01, 12 D02
+# thumbs swapped
+21 | 0 D00                 | 6 U02
+22 | 0 U01                 | 6 O01
+23 | 0 D10                 | 6 U02, 12 D11
+24 | 0 U01                 | 6 U01
+25 | 0 D10                 | 6 D02
+26 | 0 U01                 | 6 I01
+27 | 0 D00, 8 U02          | 8 U02
+28 | -                     | 0 D00, 8 U01
+# pendulum, build
+29 | 0 D02                 | 0 D02
+30 | 0 O01                 | 8 O01
+31 | 0 I01                 | 8 I01
+32 | 0 O01                 | 8 O01
+33 | 0 D00                 | 8 D00
+34 | 0 U01                 | 8 U01
+35 | 0 D00, 8 U02          | 4 D00, 12 U02
+36 | 0 D01, 10 U02         | -
+# drop 1: right = kick
+37 | 0 D02, 6 U02          | 0 D02
+38 | 6 O01                 | 0 O01
+39 | 6 U02, 12 D11         | 0 U01
+40 | 4 U11                 | 0 D00, 8 U01
+41 | 6 D02                 | 0 D10
+42 | 6 O01                 | 0 O01
+43 | 6 U02, 12 D11         | 0 U01
+44 | 6 U01                 | 0 D00, 12 U02
+# thumbs swapped
+45 | 0 D10                 | 6 D02
+46 | 0 O01                 | 6 O01
+47 | 0 U01                 | 6 U02, 12 D11
+48 | 0 D00, 8 U01          | 4 U11
+49 | 0 D10                 | 6 D02
+50 | 0 O01                 | 6 O01
+51 | 0 U01, 8 D02          | 8 D02
+52 | -                     | 0 U01, 8 D00
+# breakdown
+53 | 0 U02                 | 0 U02
+54 | 0 D01                 | 6 D01
+55 | 0 U01, 12 D01         | 6 U02
+56 | 12 U01                | 0 D01
+57 | 6 D02                 | 0 U02
+58 | 6 O01                 | 0 O01
+59 | 6 D02                 | 0 U01, 12 D01
+60 | 0 U01                 | 6 U02
+# brass
+61 | 0 D02                 | 0 D02
+62 | 0 U01, 8 D02          | 4 U01
+63 | 0 U02                 | 0 D02
+64 | 0 D01, 8 U01          | 4 U01
+65 | 0 D02                 | 0 D02, 8 U01
+66 | 0 O01                 | 8 D00
+67 | 0 U01, 8 D00          | 4 U01
+68 | 4 U11                 | 0 D00, 8 U01
+# the kick comes back; last drop: left = kick
+69 | 0 D02, 12 U01         | 0 D02, 8 U01
+70 | -                     | 0 D00, 10 U02
+71 | 0 D02                 | 0 D02, 6 U02
+72 | 0 U01, 8 D00          | 4 D01
+73 | 0 U01                 | 6 U02, 12 D11
+74 | 0 D00, 8 U01          | 4 U11
+75 | 0 D10                 | 6 D02
+76 | 0 U01, 8 D00          | 4 O01
+77 | 0 U01                 | 6 U02, 12 D01
+78 | 0 D00, 12 U01         | 6 U02
+# thumbs swapped
+79 | 6 D02                 | 0 D00
+80 | 4 O01                 | 0 U01, 8 D00
+81 | 6 U02, 12 D11         | 0 U01
+82 | 4 U11                 | 0 D00, 8 U01
+83 | 6 D02                 | 0 D10
+84 | 4 U01                 | 0 U01, 8 D00
+85 | 0 D01, 12 U01         | 6 U02
+86 | -                     | 0 D00, 8 U01
+87 | 0 D00                 | 0 D00

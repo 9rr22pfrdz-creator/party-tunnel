@@ -25,52 +25,55 @@
 #   48-50   alone   blues riff, chord against lick; drums only on 48:00, 48:14 (a loud push into the bar), 49:00, 50:00
 #   51      fill    snare 0 3 6 9 12, kicks on all the steps between
 #   52-55   build   break with kick 0 2 10 over one G of the bass, strong hats; 55 stop after 12
-#   56-63   lead    guitar solo over break + bass form 1, twice four bars: D held and picked again and again (56-57), falls on 57:13 14
-#                   (A# G); 58 tune A# 0, G 4, F 5, D 6, F 7, G 9 11, A# rising to B 14; 59 chords, F 0, C 7. 60-63 the same
+#   56-63   lead    guitar solo over break + bass form 1, twice four bars: D held and not picked again (56-57), falls on 57:13 14
+#                   (A# G); 58 tune A# 0, G 4, F 5, D 6, F 7, G 9 (held), A# rising to B 14; 59 chords, F 0, C 7. 60-63 the same
 #   64-67   chops   no drums but the kick on 64:00 65:00: chord 0 2, dry chops 5 6 into the chord 7, 9 10, dry chops 13 14 15; 66 four
 #                   kicks 0 4 8 12; 67 kicks 0 2 4 6, 8 9 10 11, snare 12, chops 13 14 15
 #   68-71   last drop, bass form 2, the snare harder than ever
 #   72-75   lick over the break; in 72 and 74 the bass stops after the first note; 73 and 75 chord C on 8, A# 13; last hit 76:00
 #
 # The parts. One thumb is the drums, the other bass or guitar, swapped at the lines between the parts:
-#   A left = break, right = bass (7) and kick (10), then the pickup 15 | lick left = lick, bends up, falling notes down, right = snares |
+#   A left = break, right = bass (7) and kick (10), the same in every bar | lick left = lick, bends up, falling notes down, right = snares; in 19
+#   the guitar plays no lick but chords (0 2 3 5 6, 8 11 12, 14): there left = 0 4 7 12, right = kick 10 and the chord on 14 |
 #   heavy left = break, right = the bass on 7 and the snare 12 with both thumbs | push right = break, left = chords, both thumbs together on 7
-#   where the chord changes | hook the two hands chop in turn, 5 7 9 11, left first; from 44 right first | alone right = lick, left = chord |
-#   build left = kicks, right = snares | lead left = break, right = solo | chops in turn | last drop right = break, left = chords, both
-#   thumbs on 0 and on 7; then left = lick, both thumbs on the snare 4.
+#   where the chord changes | hook the two hands chop in turn, 5 7 9 11, left first; 43 both on the snare; from 44 right first,
+#   and in 44 45 the big snare 4 comes in as well | alone right = lick, left = chord |
+#   build left = kicks, right = snares | lead left = break, right = solo | chops in turn | last drop right = break, left = chords with their
+#   last note (14 | 13), both thumbs on 0 (68, 70) and on 7; then left = lick, both thumbs on the snare 4.
 # The intro shares the riff between the thumbs, always in turn; the first thumb changes at every bar.
 # Special moments, each its own figure: 7 = a see-saw every three 16ths; 15:12 and 16:00 the two thumbs cross, one up one down and back;
-# 23 and 67 the kicks as a train of 8ths; 48:14 both thumbs on the push, then nothing until 49:04; 51 = three and four together (left on the snares
+# 23 and 67 the kicks as a train of 8ths; 48:14 right and 49:00 left, the push and the crash, ba-DUM; 51 = three and four together (left on the snares
 # 3 6 9 12, right 0 4 10); 56:00 opening, 64:00 closing, 68:00 falls from the top row; the last double D+D at the bottom after an empty beat.
-# Breathers: 7:09 -> 8:00, 15:07 -> 15:12, 22, 30, 39:07 -> 39:12 -> 40:00, 48:00 -> 48:07, 48:14 -> 49:04, 56:00 -> 56:06, 64, 65, 67:10 -> 68:00.
-# Not played on purpose (for Esperto): the 9 of the break in some bars, 13 and 15 of the bass, the second chop of each pair, the dry chops before
+# Breathers: 7:09 -> 8:00, 15:07 -> 15:12, 22, 30, 38-39 (few cuts, before the hook), 48:00 -> 48:07, 56:00 -> 56:06, 63:10 -> 64:00, 64, 65, 67:10 -> 68:00.
+# Not played on purpose (for Esperto): the 9 of the break in some bars, 13 and 15 of the bass in most, the snare 4 of the hook in
+# 40-42 and 46, the second chop of each pair, the dry chops before
 # the drops (the empty beat is worth more), the rolls, the 2 of the kick and of the guitar chords, the snares 12 of 55 and 67.
 # For the other levels: the analysis has impacts on 48:14, 51:04 and 73:08 (all three real): every level must have a hit there.
 # 3.28 swings a second (border 3.3): the break runs, whole, in about 50 of the 77 bars.
 # Warning kept: accents = the drums strike as hard on every 8th of this song; the doubles are on the starts of the parts, on the snares and on
-# the chord changes. 19:13 is on no onset of the analysis: it is the A# of the lick, as in 16-21.
+# the chord changes. Queue 44:04 = the hook with its snare, the fullest place, for a moment.
 # intro: the blues riff, thumbs in turn; 4 = the kick enters; 7 = groups of three
  1 | 0 D01, 12 U01                      | 4 D01
  2 | 7 D01                              | 0 U01, 12 D01
  3 | 0 U01, 7 D02, 12 UI01              | 4 U00, 9 D01
  4 | 4 DO01, 9 UI01                     | 0 U01, 7 D02, 12 UO01
- 5 | 0 DO00, 7 U11, 12 DO01             | 4 D00, 9 UI01, 15 DO00
- 6 | 0 UI01, 7 D11, 12 UO02             | 4 UI01, 9 DO00, 15 UI01
+ 5 | 0 DO00, 7 U11, 12 DO01             | 4 D00, 9 UI01
+ 6 | 0 UI01, 7 D11, 12 UO02             | 4 DO01, 9 UI02
  7 | 0 D00, 6 U01                       | 3 DO01, 9 UI02
 # A: left = the break; right = bass and kick 10; 12 = phrase 2; 15 = fill, the drums change thumb
  8 | 0 D00, 4 U01, 9 D01, 12 UO02       | 0 D00, 7 U11, 10 D01
- 9 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 UI11
-10 | 0 D00, 4 U01, 9 D01, 12 UO02       | 10 DO01
+ 9 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 U11, 10 D01
+10 | 0 D00, 4 U01, 9 D01, 12 UO02       | 7 UI11, 10 DO01
 11 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 UI11, 10 DO01
 12 | 0 D00, 4 U01, 9 D01, 12 UO02       | 7 UI11, 10 DO01, 15 UI01
 13 | 0 D00, 4 U01, 9 D01, 12 UO02       | 7 DI11, 10 UO02
-14 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 10 D01, 15 UO01
+14 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 DI11, 10 UO02
 15 | 0 D00, 7 U11, 12 D01               | 4 D01, 12 U01
 # lick: left = guitar, right = drums; 22 long chord; 23 the kicks
 16 | 0 U01, 7 D11, 10 UO02, 13 D00      | 0 D00, 4 U01, 12 D01
 17 | 0 UI01, 7 DO01, 10 UI11, 13 DO00   | 4 U02, 12 D01
 18 | 0 U01, 7 D11, 10 UO02, 13 D00      | 4 UO01, 12 DI01
-19 | 0 UI01, 7 DO01, 10 UI11, 13 DO00   | 4 U02, 12 D01
+19 | 0 U01, 4 DO01, 7 UI11, 12 DO01     | 10 UO02, 14 DI01
 20 | 0 U01, 7 D11, 10 UO02, 13 D00      | 4 UO01, 12 DI01
 21 | 0 UI01, 7 DO01, 10 UI11, 13 DO00   | 4 U02, 12 D01
 22 | 0 U02                              | 4 U01, 10 D00
@@ -79,9 +82,9 @@
 24 | 0 DO01, 4 UI01, 7 D11, 12 U02      | 0 DO01, 12 U02
 25 | 0 D00, 4 U01                       | 7 DI11, 12 UO02
 26 | 0 D00, 4 U01, 9 D11, 12 U02        | 7 D11, 12 U02
-27 | 0 D00, 4 U01                       | 7 DI11, 12 UO02
+27 | 0 D00, 4 UI01, 10 DO01, 13 UI11    | 7 DI11, 12 UO02
 28 | 0 D00, 4 U01, 9 D11, 12 U02        | 7 D11, 12 U02
-29 | 0 D00, 4 UI01, 9 DO01, 13 UI11     | 7 DI11, 12 UO02
+29 | 0 D00, 4 UI01, 10 DO01, 13 UI11    | 7 DI11, 12 UO02
 30 | 0 D01, 4 U02, 12 D00               | 10 D00
 31 | 0 U01, 7 D11, 12 U02               | 4 U01
 # push: right = the break, left = chords; 38-39 the break alone
@@ -89,23 +92,23 @@
 33 | 7 U01, 13 D11                      | 0 D00, 4 U01, 7 D00, 12 UI02
 34 | 7 U01, 10 D11                      | 0 D00, 4 U01, 7 D00, 12 UO02
 35 | 7 U01, 13 D11                      | 0 D00, 4 U01, 7 D00, 12 UI02
-36 | 7 U01, 10 D11, 15 UO02             | 0 D00, 4 U01, 7 D00, 12 UO02
-37 | 7 D01, 13 U11                      | 0 D00, 4 U01, 7 D00, 12 UI02
-38 | 7 D11, 12 U01                      | 0 D00, 4 U01, 10 D00
-39 | 2 D01, 7 U11                       | 0 U01, 4 D00, 12 U02
+36 | 7 U01, 10 D11                      | 0 D00, 4 U01, 7 D00, 12 UO02
+37 | 7 U01, 13 D11                      | 0 D00, 4 U01, 7 D00, 12 UI02
+38 | 12 U01                             | 0 D00, 4 U01, 10 D00
+39 | -                                  | 0 U01, 4 D00, 12 U02
 # hook: 5 7 9 11; 43 the answer; from 44 the thumbs are swapped; 47 roll
 40 | 0 D01, 5 UO01, 9 DI11, 12 UO02     | 0 D01, 7 UI01, 11 DO00, 14 U02
 41 | 0 D00, 5 UO01, 9 DI11, 12 U01      | 7 DI01, 11 UO01, 14 D00
 42 | 0 D00, 5 UO01, 9 DI11, 12 UO02     | 7 UI01, 11 DO00, 14 U02
-43 | 0 D00, 4 U01, 9 D01                | 7 D11, 12 UO02
-44 | 7 UI01, 11 DO00, 14 U02            | 0 D00, 5 UO01, 9 DI11, 12 UO02
-45 | 7 DI01, 11 UO01, 14 D00            | 0 D00, 5 UO01, 9 DI11, 12 U01
+43 | 0 D00, 4 U01, 10 D01               | 7 D11, 12 UO02
+44 | 4 U02, 7 DI01, 11 UO02, 14 D01     | 0 D00, 5 UO01, 9 DI11, 12 UO02
+45 | 4 U02, 7 DI01, 11 UO01, 14 D00     | 0 D00, 5 UO01, 9 DI11, 12 U01
 46 | 7 UI01, 11 DO00, 14 U02            | 0 D00, 5 UO01, 9 DI11, 12 UO02
 47 | 6 D01, 10 U02                      | 0 D00, 4 U01, 8 D01, 12 U02
 # alone: left = chord, right = lick; 48:14 the push; 51 fill in threes
-48 | 0 D01, 10 U02, 14 D01              | 0 D01, 7 U02, 14 D01
-49 | 9 O01                              | 4 UI01, 7 DO02, 12 UI11
-50 | 0 I01, 9 U01                       | 4 DO01, 7 UI02, 12 DO01
+48 | 0 D01, 9 U02                       | 0 D01, 7 U02, 14 D01
+49 | 0 D01, 9 U01                       | 4 UI01, 7 DO02, 12 UI11
+50 | 0 D01, 9 U01                       | 4 DO01, 7 UI02, 12 DO01
 51 | 3 D02, 6 U01, 9 D00, 12 U01        | 0 U02, 4 D01, 10 U00
 # build
 52 | 0 D00, 10 UI11                     | 4 DO01, 12 UI01
@@ -115,25 +118,25 @@
 # lead: left = the break, right = solo; 60 = second time
 56 | 0 DO01, 12 U01                     | 0 DO01, 6 U01, 10 DI11, 14 UO02
 57 | 0 D00, 4 U01, 9 D11, 12 U01        | 6 DI02, 10 UO01, 13 D00
-58 | 4 D01, 12 U01                      | 0 U02, 4 D01, 7 U11, 11 D01, 14 UO02
-59 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 D11, 13 U01
+58 | 4 D01, 12 U01                      | 0 U02, 4 D01, 7 U11, 10 D01, 14 UO02
+59 | 0 D00, 4 UI01, 9 DO01, 12 UI02     | 7 D11, 10 U01
 60 | 4 D01, 12 U01                      | 0 D02, 6 UO01, 10 DI11, 14 UO02
 61 | 0 D00, 4 U01, 9 D11, 12 U01        | 6 DI02, 10 UO01, 13 D00
-62 | 4 D01, 12 U01                      | 0 U02, 4 D01, 7 U11, 11 D01, 14 UO02
-63 | 0 D00, 4 U01, 9 D01, 12 U02        | 7 D11, 10 U01
+62 | 4 D01, 12 U01                      | 0 U02, 4 D01, 7 U11, 10 D01, 14 UO02
+63 | 0 D00, 4 U01                       | 7 D11, 10 U01
 # chops: guitar alone; 66 four kicks; 67 the kicks run
 64 | 0 DI01, 7 UO02, 13 DI01            | 0 DI01, 5 UO00, 15 DO01
 65 | 0 UO02, 7 DI11, 12 UO02            | 5 UI01, 10 DO01
 66 | 0 D00, 4 U01, 8 D00                | 7 UO02, 12 DI01
 67 | 0 U01, 4 D01, 8 U02                | 2 UO01, 6 D01, 10 U02
 # last drop: right = the break, left = chords
-68 | 0 D02, 7 UO01, 10 DI11             | 0 D02, 4 U01, 7 DO00, 12 UI02
-69 | 7 UO01, 10 DI11, 13 UO02           | 0 D00, 4 U01, 7 DO00, 12 UI02
-70 | 0 D01, 7 UO01, 10 DI11             | 0 D00, 4 U01, 7 DO00, 12 UI02
+68 | 0 D02, 7 UO01, 10 DI11, 14 UO02    | 0 D02, 4 U01, 7 DO00, 12 UI02
+69 | 7 DO01, 10 UI11, 13 DO01           | 0 D00, 4 U01, 7 DO00, 12 UI02
+70 | 0 U02, 7 DO01, 10 UI11, 14 DO01    | 0 D00, 4 U01, 7 DO00, 12 UI02
 71 | 7 UO01, 10 DI11, 13 UO02           | 0 D00, 4 U01, 7 DO00, 12 UI02
 # the lick comes back; last hit 76:00
-72 | 0 D01, 4 U02, 7 D11, 10 UO02, 14 D00 | 0 D01, 4 U02, 12 D01
+72 | 0 D01, 4 U02, 7 D11, 10 UO02, 15 D00 | 0 D01, 4 U02, 12 D01
 73 | 4 U01, 8 D01, 13 U02               | 0 U01, 4 D00, 12 U01
-74 | 0 D01, 4 U02, 7 D11, 10 UO02, 14 D00 | 4 D00, 12 U01
+74 | 0 D01, 4 U02, 7 D11, 10 UO02, 15 D00 | 4 D00, 12 U01
 75 | 4 U01, 8 D01, 12 U02               | 0 D01, 4 U02, 9 D01, 12 U02
 76 | 0 D00                              | 0 D00

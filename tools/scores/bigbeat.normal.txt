@@ -1,0 +1,113 @@
+# Heavy Traffic (big beat / breakbeat, 134 BPM), Medio: the Difficile with things taken away (every hit exists there). The song is described
+# at the top of the hard score. New here, against the Facile: the bass and the riff off the 8ths, on 7 almost everywhere and 5 7 9 in the
+# hook (one hit in four), the snare 12 with both thumbs, the diagonals. Never two fast cuts for one thumb: at least a beat between them.
+#   1-7     intro   two bars of one and snare; then the riff 0 4 7 12 with the thumbs in turn, two notes low, two high, as the tune rises;
+#                   7 = groups of three, a see-saw
+#   8-15    A       left = kick and snare, 0 4; right = the bass on 7 and the snare 12. From 11 the second kick (10) for the left. 15 stop after 7
+#   16-21   lick    left = chord 0 and C 7; right = the two bends, up on 4, down on 10; from 20 the diagonals turn round
+#   22 30 38        the long chord: one slow sideways cut for each thumb
+#   23 47           four cuts that hurry, 0 4 8 10, thumb after thumb, then the drop (47: the stop of 48)
+#   24-29   heavy   left = the snares and the one, 0 4 12; right = the chord change on 7 and the snare 12 with both thumbs; 29 without; 31 fill
+#   32-37   push    a riff of two bars: right = the break, 0 4 10 | 0 4 12; left = the chords, 7, and on the even bars the C of the guitar on 12
+#   39      two cuts and a long stop before the hook
+#   40-46   hook    0 5 7 9 12: left = 0 5 9, right = 7 and the high note 12; 43 the answer; from 44 the thumbs are swapped
+#   48-51   alone   48:14 the push with both thumbs, one up one down; 49-50 the lick, 4 7 12, two low, one high; 51 = kick 4, snares 0 9 12
+#   52-55   build   left = kicks 0 10, right = snares 4 12; 55 the hits come closer, 0 4 7 9, and stop
+#   56-63   lead    left = one and snares; right = the solo: the held note picked in 56-57, 0 6 10; tune A sharp up, F down in 58; chord 7 in 59.
+#                   60-63 the same
+#   64-67   chops   both thumbs close, chops in turn, 5 7; 65 0 5 7 10; 66 the four kicks; 67 0 4 8, then an empty beat
+#   68-71   last drop, the push again, now with both thumbs on the one of every bar and the snares from the top | 72-75 lick, right = drums
+#   76      after an empty beat, both down
+# A thumb with three strokes in a bar turns its arrows over every bar: the riffs are two bars long (G | A sharp or F), so the arrows go with them.
+# Left to the Difficile: 9 and 10 beside the 7, 13 of the lick, 11 and 14 of the hook, the doubles on 7, the pairs of the fills.
+# Doubles 22: the starts of the parts, the snares 12 of 24-28, the ones of 34 36, 69-71 and 72; down, one up one down, open, closed, up.
+# Breathers (0.75 s and more): 15, 22, 30, 38, 39, 55, 63, 64, 67, 75.
+
+# intro
+ 1 | 0 D01                              | 12 D01
+ 2 | 0 U01                              | 12 U01
+ 3 | 0 D00, 7 U11                       | 4 D01, 12 U02
+ 4 | 0 D00, 7 U11                       | 4 D01, 12 U02
+ 5 | 0 DO00, 7 UI11                     | 4 DI01, 12 UO02
+ 6 | 0 DO00, 7 UI11                     | 4 DI01, 12 UO02
+ 7 | 0 D00, 6 U01                       | 3 D01, 9 U02
+# A
+ 8 | 0 D00, 4 U01                       | 0 D00, 7 U11, 12 D01
+ 9 | 0 D00, 4 UI01                      | 7 UI11, 12 DO01
+10 | 0 D00, 4 U01                       | 7 U11, 12 D01
+11 | 0 D00, 4 U01, 10 D00               | 7 UI11, 12 DO01
+12 | 0 U01, 4 D00, 10 U01               | 7 U11, 12 D01
+13 | 0 D00, 4 U01, 10 D00               | 7 UI11, 12 DO01
+14 | 0 U01, 4 D00, 10 U02               | 7 U11, 12 D01
+15 | 0 D00, 4 U01                       | 7 U11
+# lick
+16 | 0 D00, 7 U11                       | 0 D00, 4 U01, 10 D01
+17 | 0 D00, 7 U11                       | 4 UO02, 10 DI01
+18 | 0 D00, 7 U11                       | 4 UO02, 10 DI01
+19 | 0 D00, 7 U11                       | 4 UO02, 10 DI01
+20 | 0 DO00, 7 UI11                     | 4 UI02, 10 DO01
+21 | 0 DO00, 7 UI11                     | 4 UI02, 10 DO01
+22 | 0 O01                              | 10 I01
+23 | 0 D00, 8 U02                       | 4 D01, 10 U02
+# heavy
+24 | 0 D00, 4 U01, 12 D02               | 0 D00, 7 U11, 12 D02
+25 | 0 U01, 4 D00, 12 UO01              | 7 UI11, 12 DO01
+26 | 0 D00, 4 U01, 12 D02               | 7 U11, 12 D02
+27 | 0 U01, 4 D00, 12 UO01              | 7 UI11, 12 DO01
+28 | 0 D00, 4 U01, 12 D02               | 7 U11, 12 D02
+29 | 0 U01, 4 D00, 12 UO02              | 7 U11
+30 | 0 I01                              | 10 O01
+31 | 0 U01, 7 D11, 12 U02               | 4 U01
+# push
+32 | 0 D00, 7 UI11, 12 DO02             | 0 D00, 4 U01, 10 D01
+33 | 7 UI11                             | 0 U01, 4 D00, 12 U01
+34 | 0 DO00, 7 UI11, 12 DO02            | 0 DO00, 4 U01, 10 D01
+35 | 7 UI11                             | 0 U01, 4 D00, 12 U01
+36 | 0 D00, 7 UI11, 12 DO02             | 0 D00, 4 U01, 10 D01
+37 | 7 UI11                             | 0 U01, 4 D00, 12 UO02
+38 | 10 O02                             | 0 I01
+39 | 4 U01                              | 0 D00
+# hook
+40 | 0 D00, 5 UO01, 9 DI02              | 0 U01, 7 DI11, 12 UO02
+41 | 0 UO01, 5 DI00, 9 U01              | 7 DI11, 12 U01
+42 | 0 D00, 5 UO01, 9 DI02              | 7 DI11, 12 UO02
+43 | 0 U01, 4 D00, 12 U02               | 7 D11
+44 | 7 DI11, 12 UO02                    | 0 UO01, 5 DI00, 9 U01
+45 | 7 DI11, 12 U01                     | 0 D00, 5 UO01, 9 DI02
+46 | 7 DI11, 12 UO02                    | 0 UO01, 5 DI00, 9 U01
+47 | 4 D01, 10 U02                      | 0 D00, 8 U01
+# alone
+48 | 0 D00, 14 U02                      | 0 D00, 7 U01, 14 D01
+49 | 4 DO01, 12 UI02                    | 7 U11
+50 | 4 DO01, 12 UI02                    | 0 D00, 7 U11
+51 | 4 D01, 12 U01                      | 0 D00, 9 U02
+# build
+52 | 0 D00, 10 UI01                     | 4 DO01, 12 UI01
+53 | 0 DO00, 10 UI01                    | 4 DO01, 12 UI01
+54 | 0 DO00, 10 UI02                    | 4 DO01, 12 UI02
+55 | 0 DO00, 7 U11                      | 4 DO01, 9 U02
+# lead
+56 | 0 DO01, 12 U02                     | 0 DO01, 6 U02, 10 D01
+57 | 0 D00, 12 U01                      | 6 U02, 10 D01
+58 | 4 D01, 12 U01                      | 0 U02, 7 D11
+59 | 0 D00, 4 U01, 12 D01               | 7 U11
+60 | 12 U02                             | 0 DO01, 6 U02, 10 D01
+61 | 0 D00, 12 U01                      | 6 U02, 10 D01
+62 | 4 D01, 12 U01                      | 0 U02, 7 D11
+63 | 0 D00, 4 U01                       | 7 UO02
+# chops
+64 | 0 DI01, 7 UO02                     | 0 DI01, 5 UO01
+65 | 5 DI01, 10 UO01                    | 0 DI01, 7 UO02
+66 | 4 D01, 12 U02                      | 0 D00, 8 U01
+67 | 4 O02                              | 0 D00, 8 U01
+# last drop
+68 | 0 D00, 7 UI11, 12 DO02             | 0 D00, 4 U01, 10 D01
+69 | 0 U01, 7 D11                       | 0 U01, 4 D00, 12 U02
+70 | 0 U01, 7 D11, 12 U02               | 0 D00, 4 UI01, 10 DO01
+71 | 0 D01, 7 UI11                      | 0 U02, 4 D01, 12 U02
+# lick
+72 | 0 D00, 7 UO02                      | 0 D00, 4 U02, 10 D01
+73 | 4 D01, 12 U01                      | 0 U01, 8 D01
+74 | 0 D00, 7 U11                       | 4 U02, 10 D01
+75 | 0 D00, 8 U02                       | 4 U01
+76 | 0 D00                              | 0 D00

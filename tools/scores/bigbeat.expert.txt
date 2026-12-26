@@ -2,12 +2,13 @@
 # All the hits of Difficile + the sounds it leaves out. Each thumb now plays its instrument whole:
 #   intro    the riff with its pickup 15, from 4 the kick on 2; 7 = the real snares, in pairs 0 1, 3 4, 6 7, 9 10, and 12
 #   A        the bass complete: 7 10 15 | 7 10 13 15, against the break of the other thumb; phrase 2 adds the guitar stroke on 2
-#   lick     even bars: lick + full break; odd bars: the lick with the chord strokes 0 2 and the bend on 4, the other thumb only the snares
+#   lick     even bars: lick + full break; odd bars: the lick with the chord strokes 0 2 and the bend on 4, the other thumb only the
+#            snares; 19 = chords, 12 and 14
 #   heavy    even bars: both thumbs on both snares; odd bars: the bass complete. 31 = the snare roll 12 13 14
 #   push     7 10 12 15 with both thumbs on the snare 12 (the tune), 7 10 13 15 (the bass)
 #   hook     ONE thumb plays all the chops 5 7 9 11 14, the other the drums 0 4 10 12: from 9 to 12 they lock into four 16ths. Swapped at 44
 #   alone    chord against lick, 48:14 both thumbs; 51 = one thumb the snares 0 3 6 9 12, the other the kicks 2 4 8 10 14: three against two
-#   lead     the held D is picked in 8ths 6 8 10 12 14 like the guitar does, then the tune falls
+#   lead     over the held D the bass and the break (6 7 9 10 12 14; the 8 has only a hat), then the tune falls; 59 63 chords 2 5 7 10
 #   chops    5 6 into 7 and 13 14 15 into 0, da-da-DUM, thumb after thumb
 #   last drop  the peak: the drum thumb runs 0 4 7 9 12 14, the other 7 10 13 15: 12 13 14 15 and the kick on 0, five in a row, only here.
 #            Then the lick over the full break, both thumbs on every snare 4; both up on 75:12, one empty beat, both down.
@@ -39,7 +40,7 @@
 16 | 0 U01, 7 D11, 10 UO02, 13 D00      | 0 D00, 4 U01, 9 D01, 12 U02
 17 | 0 U01, 2 D01, 4 UI02, 7 DO01, 10 U11, 13 D01 | 4 D01, 12 UO01
 18 | 0 U01, 7 D11, 10 UO02, 13 D00      | 0 D00, 4 U01, 9 D01, 12 U02
-19 | 0 U01, 2 D01, 4 UI02, 7 DO01, 10 U11, 13 D01 | 4 D01, 12 UO01
+19 | 0 U01, 2 D01, 4 UI02, 7 DO01, 10 UI01, 12 DO01 | 4 D01, 14 UO00
 20 | 0 U01, 7 D11, 10 UO02, 13 D00      | 0 D00, 4 U01, 9 D01, 12 U02
 21 | 0 U01, 2 D01, 4 UI02, 7 DO01, 10 U11, 13 D01 | 4 D01, 12 UO01
 22 | 0 U02, 7 D11, 12 U01               | 0 D00, 4 U01, 10 D00
@@ -70,7 +71,7 @@
 44 | 5 U00, 7 D01, 9 UO01, 11 DI01, 14 UO02 | 0 D01, 4 U11, 10 D01, 12 U01
 45 | 5 D01, 7 U01, 9 DI01, 11 UO01, 14 D00 | 0 D00, 4 U11, 10 D01, 12 U01
 46 | 5 U00, 7 D01, 9 UO01, 11 DI01, 14 UO02 | 0 D00, 4 U11, 10 D01, 12 U01
-47 | 6 D00, 8 U00, 10 D01, 12 U02       | 0 D00, 4 U01, 9 D01, 11 U02
+47 | 6 D00, 8 U00, 10 D01, 12 U02               | 0 D00, 4 U01, 9 D01, 11 U02
 # alone: left = chord, right = lick; 48:14 the push; 51 fill in threes
 48 | 0 D01, 9 U01, 14 D01               | 0 D01, 7 U02, 10 D01, 12 U01, 14 D01
 49 | 0 U01, 9 O01                       | 4 UI01, 7 DO02, 10 UI01, 12 DO01
@@ -82,14 +83,14 @@
 54 | 2 D01, 7 UI11, 14 DO01             | 0 D00, 4 U01, 10 D01, 12 U01
 55 | 2 U01, 7 D11, 12 U02               | 0 D00, 4 U01, 9 D01, 12 U02
 # lead: left = the break, right = solo; 60 = second time
-56 | 0 DO01, 12 U01                     | 0 DO01, 6 UI01, 8 D01, 10 U01, 12 D01, 14 U02
-57 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D02, 6 UO01, 8 DI01, 10 UO01, 13 D00
-58 | 0 D00, 4 U01, 9 D11, 12 UO02       | 0 U02, 4 DI01, 7 UO01, 11 DI01, 14 UO02
-59 | 0 D00, 4 U01, 9 D11, 12 UO02       | 7 D11, 13 U01
-60 | 4 D01, 12 U01                      | 0 D01, 6 U01, 8 D01, 10 U01, 12 D01, 14 U02
-61 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D02, 6 UO01, 8 DI01, 10 UO01, 13 D00
-62 | 0 D00, 4 U01, 9 D11, 12 UO02       | 0 U02, 4 DI01, 7 UO01, 11 DI01, 14 UO02
-63 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D01, 7 U01, 10 D01, 13 U02
+56 | 0 DO01, 7 UI01, 9 DO01, 12 U02     | 0 DO01, 6 UI01, 10 DO01, 14 U02
+57 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D01, 4 UO01, 6 DI01, 10 UO01, 13 D00
+58 | 0 D00, 4 U01, 9 D11, 12 UO02       | 0 U02, 4 DI01, 7 UO01, 10 DI01, 14 UO02
+59 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D01, 5 UI01, 7 D11, 10 U01
+60 | 4 D01, 7 U01, 9 D01, 12 U02        | 0 D01, 6 UI01, 10 DO01, 14 U02
+61 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D01, 4 UO01, 6 DI01, 10 UO01, 13 D00
+62 | 0 D00, 4 U01, 9 D11, 12 UO02       | 0 U02, 4 DI01, 7 UO01, 10 DI01, 14 UO02
+63 | 0 D00, 4 U01, 9 D11, 12 UO02       | 2 D01, 5 UI01, 7 D11, 10 U02
 # chops: guitar alone; 66 four kicks; 67 the kicks run
 64 | 0 DI01, 6 UO01, 10 DI11, 14 UO01   | 0 DI01, 5 UO01, 7 DI01, 13 UO01, 15 DI01
 65 | 0 DI01, 6 UO01, 10 DI11, 14 UO01   | 5 UO01, 7 DI01, 12 UO02
@@ -101,8 +102,8 @@
 70 | 7 DO01, 10 UI11, 15 DO01           | 0 DO01, 4 UI02, 7 DO01, 9 UI01, 12 DO01, 14 UI01
 71 | 7 UO01, 10 DI11, 13 UO01, 15 DI01  | 0 DO01, 4 UI02, 7 DO01, 9 UI01, 12 DO01, 14 UI01
 # the lick comes back; last hit 76:00
-72 | 4 U02, 7 D01, 10 UO02, 14 D00      | 0 D01, 4 U02, 9 D11, 12 UO02
+72 | 4 U02, 7 D01, 10 UO02, 15 D00      | 0 D01, 4 U02, 9 D11, 12 UO02
 73 | 4 U01, 8 D01, 10 UO01, 13 DI01     | 0 D00, 4 U01, 9 D11, 12 UO02
-74 | 4 U02, 7 D01, 10 UO02, 14 D00      | 0 D01, 4 U02, 9 D11, 12 UO02
+74 | 4 U02, 7 D01, 10 UO02, 15 D00      | 0 D01, 4 U02, 9 D11, 12 UO02
 75 | 4 U01, 8 D01, 12 U02               | 0 D01, 4 U02, 9 D11, 12 U02
 76 | 0 D00                              | 0 D00

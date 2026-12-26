@@ -1,0 +1,113 @@
+# Heavy Traffic (big beat / breakbeat, 134 BPM), Facile: the Medio with things taken away (every hit exists there). At this speed an 8th is too
+# fast and the level has no hit off the 8ths: at least a beat between two hits, and of the song only the kicks on 0 and 10 and the snares
+# on 4 and 12 are left. The song is described at the top of the hard score.
+# Each part has one rule that the player gets after a bar:
+#   1-7     intro   first one cut on the one and one on the snare 12, thumb after thumb; from 4 the riff walks, 0 4 12, always the other thumb;
+#                   7 the drums alone, both thumbs up
+#   8-14    A       BOOM tack TACK, 0 4 12: left = the kick, right = the two snares
+#   16-21   lick    0 4 10: left = kick down, kick up; right = the bent note of the guitar, a slap out, a slap in
+#   22 30 38        the long chord: one thumb, then the other, sideways (out; in 22 the right one goes in)
+#   15 23 31 39     the end of a part: two cuts (23 three), then nothing until the drop, which is always both thumbs down
+#   24-29   heavy   0 4 12 with the thumbs swapped: right = kick, left = snares
+#   32-37   push    a riff of two bars: 0 4 10 | 0 4 12, right = kicks, left = snares; the second time upside down
+#   40-46   hook    the riff opens and closes: 0 at the bottom, 12 where the note jumps, up high for the A sharp (40 42 44), down for the F sharp
+#                   (41 45); 43 the answer, 0 4 12; from 44 the thumbs are swapped; 47 the roll, 0 4 8, no longer waits
+#   48-51   alone   48:00 both down, 48:14 both up on the push; then the lick walks from thumb to thumb; 51 kick 4 and snares 0 12
+#   52-55   build   0 4 10, left = kicks, right = snare; 55 stop
+#   56-63   lead    the held note counts in slow threes, 0 6 12, thumb after thumb; then its tune, 0 4 (A sharp, G), and the chords. Twice
+#   64-67   chops   both thumbs close; one cut, one cut; then a cut on every beat, the four kicks and the run into the drop
+#   68-71   last drop, the push with the thumbs swapped | 72-75 the lick once more, 73 on every beat with the chord on 8
+#   76      after an empty beat, both down
+# Arrows up and down, sideways only where the thumb has time to turn. Doubles only on the hits that open a part, the push 48:14 and the end:
+# seven down, 48:14 up, 16 one up one down, 56 open, 64 closed. The longest wait is a bar (1.8 s), 64 -> 65, where the drums stop too.
+# The chops of the hook (5 7 9 11) and the bass on 7 are off the 8ths: they come with the Medio. That is why 40-46 have two cuts a bar.
+# Warnings kept: sections = the "verses" (48-54, 66-67, 72-75) have the drums at full; density-jump 46:12 = the roll after the wide steps of
+# the hook, wanted; queue 66:00 = the four kicks, one cut a beat, come into sight, once.
+
+# intro: the riff walks from thumb to thumb; 7 = both thumbs go up
+ 1 | 0 D01                  | 12 D01
+ 2 | 0 U01                  | 12 U01
+ 3 | 0 D01                  | 12 D01
+ 4 | 0 U01, 12 D01          | 4 U02
+ 5 | 4 U01                  | 0 D01, 12 U02
+ 6 | 0 O01, 12 D01          | 4 D01
+ 7 | 6 U02                  | 0 U01
+# A
+ 8 | 0 D00                  | 0 D00, 12 U01
+ 9 | 0 U01                  | 4 D01, 12 U02
+10 | 0 D00                  | 4 D01, 12 U02
+11 | 0 U01                  | 4 D01, 12 U02
+12 | 0 D00                  | 4 D11, 12 U11
+13 | 0 U01                  | 4 D11, 12 U11
+14 | 0 D00                  | 4 D11, 12 U11
+15 | 0 U01                  | 4 D01
+# lick
+16 | 0 D00, 10 U02          | 0 U01
+17 | 0 D00, 10 U02          | 4 O01
+18 | 0 D00, 10 U02          | 4 I01
+19 | 0 D00, 10 U02          | 4 O01
+20 | 0 D00, 10 U02          | 4 I01
+21 | 0 D00, 10 U02          | 4 O01
+22 | 10 O01                 | 0 I01
+23 | 4 I01                  | 0 D00, 8 U01
+# heavy
+24 | 0 D00, 12 U02          | 0 D00
+25 | 4 D01, 12 U02          | 0 U01
+26 | 4 D11, 12 U11          | 0 D00
+27 | 4 D11, 12 U11          | 0 U01
+28 | 4 D01, 12 U02          | 0 D00
+29 | 4 D01, 12 U02          | 0 U01
+30 | 10 O01                 | 0 O01
+31 | 4 I01                  | 0 I01
+# push
+32 | 0 D00                  | 0 D00, 10 U02
+33 | 4 U11, 12 D01          | 0 D00
+34 | 4 U11                  | 0 U01, 10 D02
+35 | 4 D11, 12 U01          | 0 U01
+36 | 4 D11                  | 0 D00, 10 U02
+37 | 4 U11, 12 D01          | 0 D00
+38 | 10 O01                 | 0 O01
+39 | 4 I01                  | 0 I01
+# hook
+40 | 0 D00                  | 0 D00, 12 U02
+41 | 0 U01                  | 12 D01
+42 | 0 D00                  | 12 U02
+43 | 0 U01, 12 D01          | 4 D11
+44 | 12 U02                 | 0 U01
+45 | 12 D01                 | 0 D00
+46 | 12 O02                 | 0 U01
+47 | 4 I01                  | 0 D00, 8 U01
+# alone
+48 | 0 D00, 14 U02          | 0 D00, 14 U02
+49 | 4 D01                  | 12 D01
+50 | 0 U01, 12 D01          | 4 U11
+51 | 4 U01                  | 0 D00, 12 U02
+# build
+52 | 0 D00, 10 U11          | 4 D01
+53 | 0 D01, 10 U11          | 4 U01
+54 | 0 D01, 10 U11          | 4 D01
+55 | 0 D01                  | 4 U02
+# lead
+56 | 0 O01, 12 U02          | 0 O01, 6 I01
+57 | 6 D01                  | 0 O01, 12 D00
+58 | 0 U02, 12 D01          | 4 U01
+59 | 4 U01                  | 0 D00, 12 U02
+60 | 0 D01, 12 U02          | 6 D11
+61 | 6 D01                  | 0 U02, 12 D00
+62 | 0 U02, 12 D01          | 4 U01
+63 | 4 U01                  | 0 D00
+# chops
+64 | 0 I01                  | 0 I01
+65 | 0 U01                  | 10 D01
+66 | 0 D00, 8 U01           | 4 U01, 12 D02
+67 | 0 D00, 8 U02           | 4 U02
+# last drop
+68 | 0 D00, 10 U02          | 0 D00
+69 | 0 D00                  | 4 U11, 12 D01
+70 | 0 U01, 10 D02          | 4 U11
+71 | 0 U01                  | 4 D11, 12 U11
+72 | 0 D00, 10 U02          | 4 D01
+73 | 0 D00, 8 U01           | 4 U01, 12 D01
+74 | 0 D00, 10 U02          | 4 U01
+75 | 0 D00, 8 U02           | 4 O01
+76 | 0 D00                  | 0 D00

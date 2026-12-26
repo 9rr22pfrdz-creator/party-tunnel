@@ -1,0 +1,130 @@
+# Heavy Traffic, Esperto+. The song is read at the top of bigbeat.hard.txt; two later readings by measurement added this:
+#   the cell of the whole song, guitar and bass, is 0 2 4 6 7 9 10 12 14 (Esperto leaves out 2 6 14), and the chord changes ON 7, off the beat;
+#   the drums strike 0 4 7 9 10 12 15; bars 7 and 51 are snare snare kick / snare kick kick on every 16th; 47 is a roll on every 16th 0-11.
+# One thumb is the whole break, the other the riff whole, so nearly every bar has the cell. The 15 leads into the next bar: the thumb that takes
+# it cannot be on the 0, so doubles on the one stand at the starts of the parts and on the crashes.
+#   intro    the riff shared; 7 = all the 16ths, the kicks (every third) at the bottom
+#   A        left break, right bass; from 12 also both thumbs on the snares 4 and 12; 13 14 15 run into the next bar
+#   lick     left lick, right break; 17 21 (and 72 74) the lick steers, a 90 degree turn every three 16ths; 19 = the chords 2 5 8 11 14 against the drums
+#   heavy    left kick, snare and hat, right the riff: it turns sideways on 7, where the chord changes, outward on G, inward on F
+#   push     swapped: right break, left riff, both thumbs together on 7
+#   hook     one thumb the eight chops, the other drums; 42 the four loud chops become a horn, in out in out; 45 the other thumb;
+#            46 both thumbs on every chop, the drums left out: closed, open, closed, open
+#   47       the roll: every cut of each thumb turns 135 degrees while it climbs
+#   alone    chord against lick, 9 10 11 12 together; 51 = sixteenths, the snares 0 3 6 9 12 slanted on top, the kicks below (three against two)
+#   lead     the solo over the break, thumbs swapped at 60; 56 57 the cell under the held note; 58 62 the tune falls on 4 6 and climbs back on 9
+#   chops    5 6 7 and 13 14 15 climb and fall; 66 four kicks and the chops, 67 both thumbs in 8ths, then the kicks run
+# THE SIGNATURE, "changing lanes" (68-71, only there): three doubles 0 2 4 on which the two cubes swerve together like cars, both one lane to
+# the right, then both to the left (the arrows stay up and down), then on 6 7 8 9 10 one thumb climbs or dives through its two lanes past the
+# other, which turns on the 7; in 68 and 70 the doubles 12 14 swerve again. Every bar begins on the other side. 71 runs 12 13 14 15 into 72.
+# The 8 there is the hat, loudest in these bars. The end is that of Esperto: both up, one empty beat, both down.
+# Left out: 15 of 27 35 68 69 70 72 74 and the snares and kick of 46 (room for the doubles), 16ths of hats alone.
+# Warnings kept: drop 32:00 = the snare roll runs into it, as in Esperto. New figure 40:09 = the chops of the hook are 8ths of one thumb.
+# Corner 55:04 = the bass starts low and climbs, for a moment. Too soft 99.5 % = at 134 BPM no move is out of reach; no hits without a sound.
+# --- the thumb on the drums (D = starts down, U = starts up)
+drum    = 0 D00, 4 U01, 7 D01, 9 U01, 12 DI01, 14 UO02
+drumx   = 0 D00, 4 UO01, 7 DI01, 9 UO02, 12 DI01, 14 UO01
+drumi   = 0 D00, 4 UI01, 7 DO01, 9 UI11, 12 DO01, 14 UI02
+drumi2  = 0 D00, 4 UI01, 7 DI01, 9 UO02, 12 D01, 14 U02
+heavy   = 0 D00, 4 U01, 6 D11, 10 U02, 12 D01, 14 U02
+heavyx  = 0 D00, 4 UO02, 6 DI11, 10 UO01, 12 DI01, 14 UO02
+stab    = 0 D01, 2 U01, 4 D01, 10 U02, 12 D01, 14 U02
+stabx   = 0 D01, 2 UO02, 4 DI01, 10 UO01, 12 DI01, 14 U02
+solo    = 0 D01, 2 U01, 4 D00, 7 U01, 9 D01, 12 U02
+solox   = 0 D01, 2 UI02, 4 DO00, 7 UI11, 9 DO01, 12 U02
+# --- the thumb on the tune
+lick    = 0 U01, 2 D01, 4 UI02, 7 DO01, 10 U11, 13 D01
+lickt   = 0 U01, 2 D01, 4 UI02, 7 O01, 10 U02, 13 I11
+chopd   = 0 D01, 2 U01, 5 D11, 7 UO02, 9 DI11, 11 UO02, 14 D00
+chopu   = 0 U01, 2 D01, 5 U11, 7 DO01, 9 UI11, 11 DO00, 14 UI02
+horn2   = 0 U01, 2 D01, 5 I01, 7 O02, 9 I01, 11 O02, 14 U02
+horn    = 0 D01, 2 U01, 5 I01, 7 O02, 9 I01, 11 O02, 14 D01
+
+# intro
+ 1 | 0 D01, 12 U01                      | 4 D01
+ 2 | 4 D01, 9 U01, 15 D01               | 0 U01, 7 D02, 12 UO01
+ 3 | 2 U01, 4 D01, 9 UO02, 15 DI01      | 0 D00, 7 U11, 10 D01, 12 U01
+ 4 | 2 UO02, 4 DI01, 9 O01, 12 U02      | 0 D00, 7 U11, 10 D01
+ 5 | 0 D00, 4 U01, 7 D01, 10 U01, 12 D01 | 2 UO02, 6 D01, 9 U01, 12 D00, 15 U01
+ 6 | 0 U01, 2 D01, 7 U02, 10 D01        | 4 D01, 9 U02, 12 D01, 15 U01
+ 7 | 0 U01, 2 D00, 4 U01, 6 D01, 8 U00, 10 D01, 12 U02 | 1 D01, 3 U01, 5 D00, 7 U01, 9 D01, 11 U00
+# A
+ 8 | drum                               | 0 D00, 2 U00, 6 D01, 10 U11, 15 D00
+ 9 | drum                               | 2 U01, 6 D11, 10 U02, 13 DI11, 15 UO02
+10 | drumx                              | 2 D00, 6 U01, 10 D11, 15 U01
+11 | drumi                              | 2 D01, 6 UI11, 10 DO01, 13 UI11, 15 DO01
+12 | drum                               | 2 U01, 4 D01, 6 U01, 10 D11, 12 U02, 15 D10
+13 | drumx                              | 2 U01, 4 D01, 6 UO02, 10 D11, 13 U11, 15 D01
+14 | drumi                              | 2 U01, 4 D01, 6 UO02, 10 DI01, 12 U02, 15 D00
+15 | 0 D00, 4 U01, 7 D01, 10 U02, 12 D01 | 2 U01, 4 D01, 6 U02, 9 D01, 12 U02
+# lick
+16 | lick                               | drum
+17 | lickt                              | drumi
+18 | lick                               | drum
+19 | 0 U01, 2 D01, 5 UO02, 8 DI01, 11 UO02, 14 D01 | 0 D00, 4 U01, 7 O02, 10 D01, 12 U02
+20 | lick                               | drum
+21 | lickt                              | drumi
+22 | 0 U02, 2 D02, 7 U11, 10 D01        | 0 D00, 4 U01, 9 D01, 12 U02
+23 | 0 U01, 4 D11, 6 U02, 9 D11, 11 U02 | 0 D00, 2 U02, 4 D01, 8 U00, 10 D01, 12 U02
+# heavy
+24 | heavy                              | 0 D01, 2 U01, 4 D01, 7 O02, 9 DI01, 12 U11, 14 D01
+25 | 0 D00, 4 U01, 6 D11, 10 U02, 12 DI01, 14 UO02 | 0 U01, 2 D01, 4 U02, 7 I01, 9 DO01, 13 UI11, 15 DO02
+26 | heavyx                             | 2 U01, 4 D01, 7 UO02, 9 DI01, 12 U11, 14 D01
+27 | 0 D00, 4 U01, 6 D11, 10 U02, 12 DI01, 14 UO02 | 0 U01, 2 D01, 4 U02, 7 I01, 9 DO01, 13 UI11
+28 | heavy                              | 0 D02, 2 U02, 4 D01, 7 O02, 9 DI01, 12 U02, 14 D01
+29 | heavyx                             | 0 U01, 2 D01, 4 U02, 7 I01, 9 DO01, 13 UI11, 15 DO02
+30 | 0 D00, 4 U02, 9 D01, 12 U02        | 2 U02, 7 D11, 10 U02, 12 D01
+31 | 0 D00, 4 U11, 9 D01, 13 U02        | 0 U02, 2 D11, 7 U02, 10 D11, 12 U02
+# push
+32 | 0 D01, 2 U01, 4 D01, 7 U11, 10 D01, 12 UI11, 15 DO01 | drum
+33 | 2 U01, 4 D01, 7 I01, 10 O02, 13 U11, 15 D01 | drum
+34 | 2 U01, 4 D01, 7 U11, 10 D01, 12 U11, 15 DO01 | drumi
+35 | 2 U01, 4 D01, 7 I01, 10 O02, 13 U02 | drumi2
+36 | 0 D02, 2 U02, 4 D01, 7 U11, 10 D01, 12 UI11, 15 DO01 | drum
+37 | 2 U01, 4 D01, 7 I01, 10 O02, 13 U02 | drumi2
+38 | 2 D01, 7 U11, 10 D01, 15 U01       | 0 D00, 4 U01, 9 D01, 12 U02
+39 | 2 DI01, 4 UO01, 7 DI11, 10 UO02    | 0 D00, 4 U01, 9 D01, 12 U02
+# hook
+40 | stab                               | chopd
+41 | stabx                              | chopu
+42 | stabx                              | horn
+43 | 0 D00, 4 UO01, 9 DI11, 12 U02      | 0 U01, 2 D11, 4 UO02, 7 D11, 10 UO02, 12 DI11, 14 UO02
+44 | chopd                              | stab
+45 | horn2                              | 0 D01, 2 U01, 4 D01, 10 U02, 12 D01
+46 | 0 D01, 2 U01, 5 I01, 7 O02, 9 I01, 11 O02, 14 D01 | 0 U01, 2 D01, 5 I01, 7 O02, 9 I01, 11 O02, 14 U02
+47 | 0 U01, 2 DI01, 4 O01, 6 UI02, 8 D02, 10 UO02, 12 I02 | 1 D01, 3 UI01, 5 O01, 7 DI01, 9 UO02, 11 I02
+# alone
+48 | 0 D01, 9 U01, 14 D01               | 0 D01, 7 U02, 10 D01, 12 U01, 14 D01
+49 | 0 U01, 6 D10, 9 U01, 11 D00        | 4 UI01, 7 DO02, 10 UI01, 12 DO01
+50 | 0 U01, 6 D10, 9 U01, 11 D00        | 4 UI01, 7 DO02, 10 UI01, 12 DO01, 14 UI02
+51 | 0 UO02, 2 D01, 4 U01, 6 DO02, 8 U01, 10 D01, 12 UO02, 14 D01 | 1 D01, 3 UO02, 5 D01, 7 U01, 9 DO02, 11 U01, 13 D01
+# build
+52 | 0 U01, 7 D11, 9 U01, 14 D11        | 4 U01, 10 D11, 12 U01
+53 | 2 U01, 7 D11, 9 U01, 15 D01        | 0 D01, 4 U01, 10 D11, 12 U01
+54 | 2 UO01, 7 DI11, 9 UO01, 11 DI01, 14 UO12 | 0 D01, 4 U01, 10 D01, 12 U01
+55 | 2 D00, 4 UI00, 6 DO11, 8 UI02, 10 DO11, 12 U02 | 0 D01, 4 U01, 7 D01, 9 U02
+# lead
+56 | solo                               | 0 DO02, 4 UI02, 6 DO11, 10 UI02, 12 D02, 14 U02
+57 | solo                               | 2 D02, 4 UO02, 6 DI11, 10 UO01, 13 D00
+58 | 0 D00, 2 U01, 7 D01, 10 U11, 12 D01, 14 U02 | 0 U02, 4 DI02, 6 UO01, 9 DI01, 12 UO01, 14 D01
+59 | 0 D00, 4 U01, 9 D01, 12 U02        | 0 U01, 2 D01, 5 U02, 7 D01, 10 U02
+60 | 0 DO02, 4 U02, 6 DO01, 10 UI11, 12 D01, 14 U02  | solox
+61 | 2 D02, 4 UO02, 6 DI11, 10 UO01, 13 D00 | 0 D00, 2 U01, 4 D01, 7 U01, 9 D01, 12 U01
+62 | 0 U02, 4 DI02, 6 UO01, 9 DI01, 12 UO01, 14 D01 | 0 D01, 2 U01, 7 D11, 10 U01, 12 D01, 14 U02
+63 | 0 U01, 2 D01, 5 U02, 7 D01, 10 U02 | 0 D00, 4 U01, 9 D01, 12 U01
+# chops
+64 | 0 DI02, 6 UO01, 9 DI01, 14 UO01    | 0 DI02, 2 UO02, 5 DI00, 7 UO01, 10 DI01, 13 UO01, 15 DI00
+65 | 0 DI02, 6 UO01, 14 DI01            | 5 UO00, 7 I01, 10 U02, 12 D01
+66 | 0 U01, 4 D00, 6 U01, 8 D00, 10 U02, 12 D00, 14 U01 | 0 U01, 2 D01, 5 U00, 7 D02, 9 U11, 13 D01
+67 | 0 D00, 2 U02, 4 D01, 6 U02, 9 D00, 11 U02 | 0 U02, 2 D00, 4 U02, 6 D01, 8 U00, 10 D01, 12 U02
+# last drop
+68 | 0 D02, 2 U11, 4 DO01, 6 UI00, 8 DO11, 10 UI02, 12 DO01, 14 UI11 | 0 D02, 2 U02, 4 D11, 7 O02, 9 DI01, 12 U11, 14 D01
+69 | 0 D01, 2 UO02, 4 DI11, 6 UO02, 8 DI11, 10 UO00, 12 DI01, 14 UO11 | 0 U01, 2 D11, 4 U02, 7 I01, 9 DO01, 13 U02
+70 | 0 D01, 2 UO11, 4 D01, 6 UO02, 8 DI11, 10 UO00, 12 DI01, 14 UO11 | 0 D02, 2 U02, 4 D11, 7 O01, 9 DI02, 12 U11, 14 D01
+71 | 0 D01, 2 UO02, 4 DI11, 6 UO02, 8 DI00, 10 UO01, 12 DI01, 14 UO02 | 0 U01, 2 D11, 4 U02, 7 I01, 9 DO01, 13 UI11, 15 DO02
+# the lick comes back
+72 | 0 D01, 4 UI02, 7 O01, 10 U02, 14 D01    | 2 UO01, 4 D01, 7 U11, 9 D01, 12 UO02
+73 | 0 U01, 2 D01, 4 UI02, 8 DO01, 10 UI01, 13 DO01 | drumi
+74 | 0 U01, 2 D01, 4 UI02, 7 O01, 10 U02, 12 D01, 14 U02  | drum
+75 | 0 D01, 2 U11, 4 DO01, 8 UI11, 10 DO01, 12 U02 | 0 D00, 4 UO01, 9 DI01, 12 U02
+76 | 0 D00                              | 0 D00
