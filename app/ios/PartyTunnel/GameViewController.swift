@@ -160,6 +160,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         let info: [String: Any] = [
             "platform": "ios",
             "haptics": Haptics.available,
+            "langs": Locale.preferredLanguages,
             "save": UserDefaults.standard.object(forKey: Self.saveKey) ?? NSNull(),
         ]
         let json = (try? JSONSerialization.data(withJSONObject: info)).flatMap { String(data: $0, encoding: .utf8) }

@@ -1,7 +1,7 @@
 // Party Tunnel — the bridge to the phone app (app/ios). In a browser there is no app: nothing here does anything.
 //
 // Before the page starts the app sets
-//   window.PT_NATIVE = { platform: 'ios', haptics: bool, save: string | null }
+//   window.PT_NATIVE = { platform: 'ios', haptics: bool, langs: ['it-IT', …], save: string | null }
 // It sets window.PT_AWAY while it is not in front (a phone call, the Control Centre).
 // The page never turns inside the app: when the player turns the phone, the app holds the page still on the glass, sets
 //   window.PT_VIEW = { glass: [width, height], angle: 0 | 90 | 180 | 270, insets: [top, right, bottom, left] }
