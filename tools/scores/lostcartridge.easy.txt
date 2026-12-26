@@ -9,15 +9,14 @@
 #   24-26  growl: left has snare and bass, 4 10 (25: 4 14), right one long sideways cut on each one
 #   28-30  break: the chip note on 6, always the right thumb. 28 both down from the top, 30 both OUT, and a breath
 #   32-35  drop 2: every beat, right left right left: kick and snare, nothing else. The second half slants
-#   36-38  the high note on 14, wide spaces; 38 clean 6 10
+#   36-38  the high note: 36 on 8, 37 on 14, the kick between them; 38 clean 6 10
 #   40-41  both up on the crash, one note, kick, both up. 42-43 last drop: kicks, theme, snare. 44-45 closing
 # The call before a big one, always the same: 8-10, a beat and a half of silence, BOTH (11, 27, 31, 39).
 # The gesture to remember: both up, then both down (41 > 42).
 # Arrows up and down; sideways only where the thumb has more than a second to turn; slanted only in the second half of a drop and
-# in 30. Doubles where a part begins, on two impacts and at the end; one is crossed (36: one up, one down), with 1 s free before it
-# and nearly 2 s after it.
+# in 30. Doubles where a part begins, on two impacts and at the end; one is crossed (36: one up, one down), with 1 s free on both sides.
 # Warnings kept. accents: the doubles stand on section starts. sections: intro, break and closing are nearly as full as the rest,
-# because the beat never leaves for long and nobody should wait; the longest wait is 1.9 s (36).
+# because the beat never leaves for long and nobody should wait.
 
  1 | 0 D00                 | 6 D01
  2 | 2 U01                 | 6 U01
@@ -54,8 +53,8 @@
 33 | 4 D01, 12 U01                  | 0 D10, 8 U01
 34 | 4 DI01, 12 UO01       | 0 DO00, 8 UI01
 35 | 4 DI01                         | 0 DO10, 8 UI01
-36 | 0 U01, 14 D11         | 0 D01
-37 | 14 U02                | 0 U01, 8 D00
+36 | 0 U01                 | 0 D01, 8 U11
+37 | 0 D01, 14 U02         | 8 D00
 38 | 6 D11                 | 0 U01, 10 D01
 39 | 4 U01, 10 D00         | 0 U01, 8 D00
 40 | 0 U01                 | 0 U01, 6 D11

@@ -127,6 +127,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | hardstyle · Iron Sunrise (26 dicembre, 1.6.0) | fatta | fatta | fatta | fatta |
 | electrohouse · Stampede (26 dicembre, 1.6.1) | fatta | fatta | fatta | fatta |
 | psytrance · Acid Euphoria (26 dicembre, 1.6.2) | fatta | fatta | fatta | fatta |
+| lostcartridge · Lost Cartridge (26 dicembre, 1.6.3) | fatta | fatta | fatta | fatta |
 
 - [x] parere del cliente sull'Esperto (25 dicembre 2026): riesce a finire le canzoni senza fallire, vuole un gradino in più «per i super pro
   che sia veramente da fuori di testa»
@@ -151,6 +152,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | hardstyle · Iron Sunrise | 12 | 774 (557) | 5.7 | 8.5 | 83–86: l’alba, i due pollici cantano la melodia insieme e i raggi salgono |
 | electrohouse · Stampede | 11 | 705 (543) | 5.2 | 7.3 | 72–75: doppie ogni due terzi, falcate da cavallo |
 | psytrance · Acid Euphoria | 13 | 813 (580) | 6.0 | 8.5 | 68–71: gli ingranaggi, un pollice gira ogni 2 sedicesimi e l’altro ogni 3 |
+| lostcartridge · Lost Cartridge | 12 | 518 (352) | 5.4 | 7.3 | 40–43: il «codice segreto» ↑↑↓↓←→←→, prima da solo e poi sull'ultimo drop |
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 
@@ -162,6 +164,9 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
   per tempo e non quattro, ma i limiti di densità ne contano quattro; se il cliente li vuole più duri, prima un limite apposta per le terzine.
   Provare i due tagli rapidi dello stesso pollice (0,15 s) in 32-49 dell'Esperto+, soprattutto alla 35. Ultimo drop 69 e 73: ritmo diverso dal primo galoppo, voluto
 
+- lostcartridge: Difficile (307 tagli) ed Esperto (352) sono vicini, perché il brano ha pochi suoni forti e il limite di densità è pieno. Se il gradino
+  non si sente, alleggerire il Difficile (scende a livello 6). Medio 20:00 pollice destro: due doppie a un tempo di distanza, il punto più duro.
+  Esperto+: il codice ↑↑↓↓←→←→ deve restare unico in 40 e 42, non ripeterlo se si ritoccano 8, 10 o 22
 - le quattro canzoni del 25 dicembre sono controllate solo da misure e simulazioni, nessuno le ha ancora giocate
 - happyhardcore Esperto: 16 e 67-72 (doppie fitte nell'ultimo ritornello); il taglio sul 7 nei ritornelli A è su un suono debole
 - cybermetal Difficile (3,27 tagli/s) e jerseyclub Difficile (3,26): i più pieni; nell'Esperto di cybermetal, 71:12 la chitarra al contrario resta senza tagli apposta

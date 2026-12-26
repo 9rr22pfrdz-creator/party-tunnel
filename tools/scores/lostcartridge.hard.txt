@@ -43,19 +43,21 @@
 #   left = drums   1-11, 20-23 (there with the bass: 0 4 8 11), 28-31, 40-45
 #   right = drums  12-19, 24-27 (left keeps the bass, which becomes the tune), 32-39
 # Every return of the groove has its own hop, and that is the plan of the whole song:
-#   4-7    the push INTO the beat, 3>4 7>8, then the cell 11 14          8-10  chord on 6, step after the snare on 13
+#   4-7    the push INTO the beat, 7>8, then the cell 11 14              8-10  chord on 6, then the cell again
 #   12-15  the answer AFTER the snare, 4>5 12>13, with cuts sideways     16-17 both thumbs on the snare 4, rows that climb
 #   20-22  the theme, 2 6 10-11 (hole) 13                                24-26 growl 5 7 10: out-up, in-down, bubbling
-#   28-30  chip notes high and low, 6 9 12 14, two rows apart            32-35 answers 5 and 9, both thumbs on the snare 12
-#   36-39  11 14 up high; 38 clean > growl, 2>3 6>7; 39 the train        42    the theme again + the bass 14: 10-11 (hole) 13-14
+#   28-30  chip notes high and low, 6 9 12 14, two rows apart            32-35 answers 5 and 9 (35: 5 and 10, there is no sound on 9), both thumbs on the snare 12
+#   36-39  8 11 14 up high (37 only 11 14); 38 clean > growl, 2>3 6>7; 39 the train        42    the theme again + the bass 14: 10-11 (hole) 13-14
 # Special moments, each its own figure: the walk-up climbs the rows, thumbs in turn, into a double that falls from the top row,
 # and it grows: 12 14 (bar 3), 10 12 14 (11, 27), 10-11 13-14 (39). 11:00 one up one down on the held chord. 18 freezes after 10. 19 the train goes
 # up and down, both thumbs up on the last snare and they hang there. 23 opens with one down one up, then almost nothing. 28:00 both down from the top;
 # 30:00 both thumbs OUT, the only double cut straight sideways. 31 stab, stab, both; one empty beat before drop 2. 41 the impacts 8 and 12 with both
 # thumbs, one empty beat before the last drop. 43:00 both up: the last bar of the drop stands on its head (kicks up, snares down).
-# Breathers: 1:00, 3:00 -> 3:06, 11:00 -> 11:06, 18:10 -> 19:00, 23:00 -> 23:05, 28:00 -> 28:06, 30:00 -> 30:06, 36:00 -> 36:05, 45:11 -> 46:00.
-# Left out on purpose, for Esperto: the bass 11 14 in the pushing bars, stutters 12:03 18:05, F5 (4) of the theme in 22 and 42, the chip 8 10 of 29, the
-# 13 of the walk-ups. For Esperto+: all of the growl, the whole theme with 14 15, hats, the kicks 13, the 9 and 11 of the leads.
+# Breathers: 1:00, 3:00 -> 3:06, 11:00 -> 11:06, 18:10 -> 19:00, 23:00 -> 23:05, 28:00 -> 28:06, 30:00 -> 30:06, 36:00 -> 36:08, 45:10 -> 46:00.
+# Left out on purpose, for Esperto: the 3>4 of the pushing bars, the 13 of 8 and 10, the snare 4 of 28 and 30 (here the breath after the two loudest beats),
+# stutter 12:03, F5 (4) of the theme in 22 and 42, the
+# 13 of the walk-ups. For Esperto+: the bass 11 14 in 4 and 6, the chip 8 10 of 29, all of the growl, the whole theme with 14 15, hats, the kicks 13, the 9 and 11 of the leads.
+# 45: 8 10 are the two kicks, 10 also the loudest chord of the bar. The level is 7 by very little: whoever takes a note away here gets a 6.
 # For Medio and Facile: keep the doubles of 12 20 28 32 42 46, the hop only where it is the riff, the walk-up as 10 12 14 or 12 14, the holes.
 # Warnings kept. riff: the song changes its hop every four bars and has a stop in every eighth; inside a phrase the rhythm does repeat.
 # accents: the loudest strokes of this mix are chords on weak steps; the doubles are on starts, impacts and snares. drop: no empty beat before
@@ -72,27 +74,27 @@ k4i = 0 D00, 4 U01, 8 D10, 12 U01
  2 | 4 D01, 8 U02                       | 2 U01, 6 D11, 11 U02
  3 | 0 D00, 6 U01, 8 D02, 14 U01        | 0 D00, 12 U00
 # groove: left = drums, right = bass; it pushes into the beat
- 4 | 0 D02, 4 U01, 8 D00, 12 U01        | 0 D02, 3 U10, 7 D11
- 5 | k4s                                | 11 UO02, 14 DI01
- 6 | k4                                 | 3 UO10, 7 DI11
+ 4 | 0 D02, 4 U01, 8 D00, 12 U01        | 0 D02, 7 U11
+ 5 | k4s                                | 11 DI11, 14 UO02
+ 6 | k4                                 | 7 DI11
  7 | k4s                                | 11 UO02, 14 DI01
 # right = lead; 11 = chord, walk-up
- 8 | k4                                 | 6 UO02, 13 DI11
- 9 | k4s                                | 11 UO02, 14 DI01
-10 | k4                                 | 6 UO02, 13 DI11
+ 8 | k4                                 | 6 UO02
+ 9 | k4s                                | 11 DI11, 14 UO02
+10 | k4                                 | 6 DI11
 11 | 0 D00, 6 U01, 8 D02, 12 U00        | 0 U01, 10 D00, 14 U01
 # drop 1: right = drums, left = answers after the snare, sideways
 12 | 0 D02, 5 UO11, 10 DI01, 13 O11     | 0 D02, 4 U01, 8 D00, 12 U01
 13 | 2 I01, 6 O11, 10 DI01, 13 UO11     | k4s
-14 | 0 DI01, 5 UO11, 10 DI01, 13 O11    | k4
+14 | 0 DI01, 5 UO11, 10 DI01, 13 O11    | k4i
 15 | 2 I01, 6 O11, 10 DI01, 13 UO11     | k4s
 # drop 1b: both on the snare; 18 stutter and freeze; 19 train, stop and hang
-16 | 0 DI02, 4 U01, 10 D01, 14 U02      | k4i
+16 | 0 DI02, 4 U01, 10 D11, 14 U02      | k4i
 17 | 10 D11, 14 U01                     | k4i
 18 | 0 D02, 3 U01, 7 D11                | 0 D00, 4 U01, 8 D00, 10 U01
 19 | 2 U01, 6 D11, 12 U02               | 0 D01, 4 U02, 8 D01, 12 U02
 # the theme: left = drums and bass, right = tune
-20 | 0 D00, 4 U01, 8 D00, 11 U01        | 0 D01, 2 U02, 6 D11, 10 U02, 13 D01
+20 | 0 D00, 4 U01, 8 D00, 11 U01        | 0 D01, 2 U02, 6 D11, 10 U02, 13 D11
 21 | k4s                                | 2 U02, 6 DI11, 11 UO02, 14 DI01
 22 | 0 D00, 4 UO01, 8 DI10, 11 UO01     | 2 UO02, 6 DI11, 10 UO02, 13 DI11
 23 | 0 D00, 8 U01                       | 0 U01, 5 D01, 13 U02
@@ -110,9 +112,9 @@ k4i = 0 D00, 4 U01, 8 D10, 12 U01
 32 | 0 D01, 5 UO11, 9 DI01, 12 UO02     | 0 D01, 4 U01, 8 D00, 12 U01
 33 | 2 DI01, 5 UO02, 9 DI11, 14 UO01    | k4
 34 | 0 DI02, 5 UO11, 9 DI01, 12 UO02    | k4
-35 | 2 DI01, 5 UO02, 9 DI11, 14 UO01    | k4s
+35 | 2 DI01, 5 UO02, 10 DI11, 14 UO01   | k4s
 # variation: high notes; 38 clean against growl; 39 train and walk-up
-36 | 0 DI02, 5 U01, 11 D11, 14 U02      | 0 D00, 12 U01
+36 | 0 DI02, 8 U02, 11 D11, 14 U02      | 0 D00, 12 U01
 37 | 11 D11, 14 U02                     | k4i
 38 | 2 D01, 6 U02, 10 D01               | 0 D01, 3 U00, 7 D01, 13 U00
 39 | 2 U02, 6 D01, 8 U02, 11 D00, 14 U01 | 0 D01, 4 U02, 10 D00, 13 U01
@@ -120,9 +122,9 @@ k4i = 0 D00, 4 U01, 8 D10, 12 U01
 40 | 0 D02, 4 UO01, 8 DI02, 11 UO01     | 0 D02, 6 UO02
 41 | 0 DI00, 4 UO01, 8 D01, 12 U02      | 8 D01, 12 U02
 # last drop: left = drums and bass, right = theme; 43 upside down
-42 | 0 D00, 4 U01, 8 D00, 11 U01, 14 D00 | 0 D01, 2 U02, 6 D11, 10 U02, 13 D01
+42 | 0 D00, 4 U01, 8 D00, 11 U01, 14 D00 | 0 D01, 2 U02, 6 D11, 10 U02, 13 D11
 43 | 0 U01, 4 D00, 8 U01, 11 D00, 14 U01 | 0 U02, 6 D11, 12 U02
 # closing, one long breath, last hit
 44 | 0 DI02, 4 UO01, 8 DI00, 11 UO01    | 6 D11
-45 | 0 DI00, 4 UO01, 8 DI10, 11 UO01    | 6 U02
+45 | 0 DI00, 4 UO01, 8 DI00, 10 UO01    | 6 U02
 46 | 0 D00                              | 0 D00

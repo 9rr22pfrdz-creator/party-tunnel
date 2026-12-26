@@ -898,7 +898,43 @@
         "hueA": 108,
         "hueB": 345
       },
-      "difficulties": []
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/lostcartridge.easy.json",
+          "noteCount": 147,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/lostcartridge.normal.json",
+          "noteCount": 221,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/lostcartridge.hard.json",
+          "noteCount": 307,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/lostcartridge.expert.json",
+          "noteCount": 352,
+          "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/lostcartridge.expertplus.json",
+          "noteCount": 518,
+          "level": 12
+        }
+      ]
     }
   ]
 }

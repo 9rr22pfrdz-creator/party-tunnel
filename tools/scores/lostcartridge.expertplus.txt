@@ -5,10 +5,10 @@
 #   8-10   the lead on 2 4 6 8 11; in 8 and 10 it turns out and in on 4 6: first taste of the four directions
 #   11 27 39  the walk-up, thumbs in turn, climbing: five steps, then a double (11, 27); 39 all six, and the seventh alone on 40:00
 #   12 14  drums and hats in 8ths, the stutter 3 5 7 between them   13 the cross: right two rows up and down, left only sideways   15 the cross turns round
-#   16 17  both thumbs on the snares, burst 6-10    18 the console hangs: both thumbs hammer on the spot, then freeze    19 the pistons of the train
+#   16 17  both thumbs on the snares, burst 6-10    18 the console hangs: both thumbs hammer on the spot, open on 10, then freeze    19 the pistons of the train
 #   20 22  the theme whole, 14 15 too, hole on 12   21 its answer, C#6 on top   23 the drum fill 10-14
 #   24-26  the whole growl: it turns in the mouth, down, in, out, in, out, down, while the drums run in 8ths: 10 hits without a gap, then 12
-#   28-31  break: B5 high on one thumb, B4 low on the other, sides swapped in 30; 31 three stabs that fall a row each, an empty beat
+#   28-31  break: B5 high on one thumb with the snare 4, B4 low on the other, sides swapped in 30; 31 three stabs that fall a row each, an empty beat
 #   32-34  5 7 9 inside the 8ths, 33 with two-row jumps; 35 = the fill, no stop here
 #   36 37  threes against the kit: 5 8 11 14, in 37 from 2, the high notes always up on top; 38 clean = sideways up high, growl = slanted down low
 #   39     doubles on the kicks, one thumb climbs while the other falls
@@ -19,10 +19,10 @@
 # 16 hits, 42:13 to 43:12 (the pedal F# strikes on every odd step), left with the turn of the growl, and both thumbs up on 14. 40-43 is the passage to film.
 # Nobody else in the song gets the code: 8, 10, 22 have only down-out-in-up.
 # Left out on purpose: snare 42:12 (the hole of the theme), 42:06 with both thumbs (four such doubles in a row cannot be read), kick 43:13, steps 1, the 15 before
-# a double, swells after the kicks, hats in the break. Of Esperto are missing 35:09 (nothing sounds there) and 37:03 (the threes pass on 2 and 5).
+# a double, swells after the kicks, hats in the break. All of Esperto is here.
 # Warnings kept. riff: a layer more every bar, the hop inside a phrase is the same. accents: the mix is loudest on weak steps. new-figure: the hats
 # of bar 7 are the eighths that start in 5. drop: the walk-up leads into 12:00. corner: walk-up from the floor, low B of the break. off-sound: 12:03 14:03
-# are the bass stutter, 12:04 the snare, 18:05 the held D5 (as in Esperto), 40:02 the slide up to B5, first arrow of the code.
+# are the bass stutter, 12:04 the snare, 40:02 the slide up to B5, first arrow of the code.
 # "Good player too soft": the tempo is the ceiling, as in moombahton.
 
 # intro: the riff, thumbs in turn; 3 = walk-up
@@ -47,7 +47,7 @@
 # drop 1b: both on the snare; 18 the picture hangs; 19 the pistons
 16 | 0 DI02, 4 U01, 7 D11, 9 U02, 12 D11, 14 U02 | 0 D00, 2 U02, 4 D00, 6 U02, 8 D00, 10 U02, 12 D01, 14 U02
 17 | 0 D02, 4 UO01, 7 DI01, 9 UO02, 12 DI01, 14 UO11 | 0 DO00, 2 UI01, 4 DO11, 6 UI02, 8 DO11, 10 UI01, 12 D00, 14 U02
-18 | 0 D02, 3 U02, 5 D02, 7 U02, 10 D02 | 0 D01, 2 U01, 4 D01, 6 U01, 8 D01, 10 U01
+18 | 0 D02, 3 U02, 7 DI02, 10 O02       | 0 D01, 2 U01, 4 D01, 6 U01, 8 D01, 10 O01
 19 | 0 U02, 2 D00, 4 U02, 6 D00, 8 U02, 10 D01, 12 U02 | 0 D00, 2 U02, 4 D00, 6 U02, 8 D00, 11 U01
 # the theme whole: left = drums and bass, right = tune
 20 | 0 D00, 4 U01, 8 D00, 11 U01, 14 D00 | 0 D01, 2 U02, 4 D00, 6 U02, 8 D11, 10 U02, 13 D00, 15 U02
@@ -60,9 +60,9 @@
 26 | 0 D02, 3 UI01, 5 O11, 7 DI01, 9 UO11, 11 D01, 13 U02 | 0 D02, 4 UI01, 6 DO01, 8 UI02, 10 DO01, 12 UI01, 14 D01
 27 | 0 D00, 2 U02, 4 D00, 6 U02, 8 D00, 10 U00, 12 D01, 14 U02 | 0 U01, 4 D02, 8 U02, 11 D00, 13 U01
 # break: high notes against low notes; 30 = both out; 31 = stabs
-28 | 0 D02, 5 U00, 7 D00, 9 U00, 12 D01 | 0 D02, 6 UO02, 10 DI02, 14 UO02
+28 | 0 D02, 5 U00, 7 D00, 9 U00, 12 D01 | 0 D02, 4 UI01, 6 O02, 10 DI02, 14 UO02
 29 | 0 U00, 3 D00, 7 U00, 12 D02, 14 U00 | 4 D01, 6 U02, 8 D00, 10 U02, 13 D01
-30 | 0 O01, 6 UI02, 10 DO02, 14 UI02    | 0 O01, 5 UI00, 7 DO00, 9 UI00, 12 D01
+30 | 0 O01, 4 UI01, 6 O02, 10 DI02, 14 UO02 | 0 O01, 5 UI00, 7 DO00, 9 UI00, 12 D01
 31 | 0 D00, 4 U01, 6 D02, 8 U02, 10 D01, 12 U00 | 2 U02, 5 D00, 8 U02, 10 D01, 12 U00
 # drop 2: right = drums and hats, left = answers
 32 | 0 D02, 5 UO01, 7 DI02, 9 UO11, 12 DI02, 14 UO11 | 0 D00, 2 U01, 4 D11, 6 U02, 8 D00, 10 U01, 12 D01, 14 U02
@@ -82,5 +82,5 @@
 43 | 0 UO11, 2 D01, 4 UI01, 6 O11, 8 DI01, 10 UO11, 12 D01, 14 U02 | 1 UI00, 3 DO01, 5 UI01, 7 DO02, 9 UI01, 11 D01, 14 U02
 # closing, one long breath, last hit
 44 | 0 DI00, 4 UO01, 8 DI10, 11 UO01    | 2 D01, 6 U02, 10 D11, 14 U02
-45 | 0 DO00, 4 UI01, 8 DO10, 11 UI01    | 2 D01, 6 U02
+45 | 0 DO00, 4 UI01, 8 DO00, 10 UI01    | 2 D01, 6 U02
 46 | 0 D00                              | 0 D00

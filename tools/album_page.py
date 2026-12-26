@@ -5,12 +5,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 e=html.escape
 ORD=['synthwave','moombahton','nudisco','phonk','dubstep','chiptune','afrohouse','happyhardcore','cybermetal','jerseyclub','drumandbass','bigbeat','hardstyle','electrohouse','psytrance','glitchhop','trance','futurebass','techno','electroswing']
-MISS=ORD[15:]
 NAME=dict(phonk='Drift phonk',nudisco='Nu-disco',dubstep='Melodic dubstep',glitchhop='Glitch hop',futurebass='Future bass',electroswing='Electro swing',trance='Trance',techno='Techno')
 A={a['id']:a for a in json.load(open(ROOT/'docs/album.json'))}
 G={}
 for s in json.load(open(ROOT/'songs.json'))['songs']:
-    k='phonk' if s['id'].startswith('phonk') else s['id']; NAME.setdefault(k,s['genre']); G.setdefault(k,[]).append(s)
+    k={n:i for i,n in NAME.items()}.get(s['genre'],s['id'])      # new songs take their id from the title, not from the genre
+    k='phonk' if s['id'].startswith('phonk') else k; NAME.setdefault(k,s['genre']); G.setdefault(k,[]).append(s)
 cop='<button type="button">%s</button>'
 def alb(k):
     a=A[k]; g=G.get(k,[]); n=len(g); tot=n+len(a['songs']); o=[]
@@ -20,7 +20,7 @@ def alb(k):
         o.append(f'<li id="{k}-{i}"><b>{i}. {e(s["title"])}</b> <span>{s["bpm"]} bpm</span><p class="s">Da fare</p>{note}<p>{e(s["idea"])}</p><pre>{e(s["prompt"])}</pre>{cop%"Copia prompt"}</li>')
     st=f'{n} nel gioco, {tot-n} da fare' if n else f'{tot} da fare'
     return f'<details id="{k}"><summary><b>{e(NAME[k])}</b> <span>«{e(a["album"])}»</span><em class="{"has" if n else ""}">{st}</em></summary><ul class="l">{"".join(o)}</ul></details>',n,tot
-B=[alb(k) for k in ORD]; ing=sum(b[1] for b in B); tot=sum(b[2] for b in B)
+B=[alb(k) for k in ORD]; MISS=[k for k,b in zip(ORD,B) if not b[1]]; ing=sum(b[1] for b in B); tot=sum(b[2] for b in B)
 first=''.join(f'<li><a href="#{k}">{e(NAME[k])}</a>: {e(A[k]["songs"][0]["title"])}</li>' for k in MISS)
 page=f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Album Party Tunnel</title>

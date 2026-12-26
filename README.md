@@ -10,7 +10,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 - Striscia il pollice **attraverso la nota, nel verso della freccia** (le note con il pallino accettano qualsiasi verso). Pollice sinistro per le note magenta, destro per quelle azzurre.
 - Taglia quando la nota **cambia colore**: è il momento giusto.
 
-Sedici brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
+Diciassette brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Nelle impostazioni: ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 
 Consiglio: in verticale le note si leggono meglio. Su iPhone, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.
