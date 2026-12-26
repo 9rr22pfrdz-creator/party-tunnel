@@ -198,8 +198,10 @@ Prima degli store: via le canzoni vecchie e i nomi di altri giochi dai commenti 
 - idee emerse: prova guidata del ritardo audio, «Riprova da qui» dopo un fallimento
 
 ## Menu nel tunnel (idea del cliente, 26 dicembre 2026) — SOLO PROPOSTA, nel gioco non toccare niente finché non dà il via
-Le schermate stanno una dietro l'altra nel tunnel. Si sceglie tagliando un cubo con la freccia: la schermata si apre in due lungo il taglio e si va avanti fino alla
-successiva; il tasto in alto a sinistra riporta indietro e la schermata si richiude. Avvio («Taglia per iniziare») → Album → canzoni → difficoltà (tagliarla fa partire).
-Se si tocca invece di tagliare: schermo scuro, dito finto che taglia, «Non toccare: taglia!».
-Proposte nostre: si taglia per andare avanti, si tocca per indietro, pausa e impostazioni; negli elenchi le frecce sono solo di lato, così su e giù scorre;
+Le schermate stanno una dietro l'altra nel tunnel; una schermata è solo le sue icone, **senza cornice**. Si sceglie tagliando un cubo con la freccia: si taglia
+**solo il cubo**, con l'animazione di taglio della partita, e si vola avanti fino alle icone dopo. Indietro: le icone di prima tornano già intere.
+Percorso: avvio («Taglia per iniziare») → Album → canzoni → difficoltà (tagliarla fa partire). Se si tocca: schermo scuro, dito finto, «Non toccare: taglia!».
+Fine canzone, quattro cubi: Riprova, Prossima, Album (quello della canzone), Menu (tutti gli album).
+Indietro: tasto in alto a sinistra **e gesto dell'iPhone dal bordo sinistro**, che segue il dito (nel gioco; nella prova è spento, `EDGE` in main.js).
+Proposte nostre: si tocca solo per indietro, pausa e impostazioni; negli elenchi le frecce sono solo di lato, così su e giù scorre;
 cubo «Continua da dove eri» in cima agli album. Prova giocabile: artefatto «Menu nel tunnel, prova» (usa js/render del gioco, stanze disegnate in 3D e non in HTML).
