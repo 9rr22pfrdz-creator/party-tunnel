@@ -1,0 +1,16 @@
+k    = 0 D00, 4 U01, 8 D00, 12 U01
+ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+kh   = 0 D00, 8 U01
+# drums: kick, snare (4 12), hat on the off-beat
+da   = 0 D00, 4 U01, 6 D00, 8 U01, 12 D00, 14 U01
+das  = 0 DO00, 4 UI01, 6 DO00, 8 UI01, 12 DO00, 14 UI01
+db   = 0 D00, 2 U01, 4 D00, 8 U01, 10 D00, 12 U01
+dbs  = 0 DO00, 2 UI01, 4 DO00, 8 UI01, 10 DO00, 12 UI01
+d8   = 0 D00, 2 U01, 4 D00, 6 U01, 8 D00, 10 U01, 12 D00, 14 U01
+# the hook whole: 0 4 8 10 (11) 13 | 2 4 6 8 10 12 14; the 11 and the 14 of the first bar on the drum thumb
+ha   = 0 D02, 4 U01, 8 D01, 10 U01, 13 D11
+hb   = 2 U01, 4 D01, 6 U01, 8 D01, 10 U02, 12 D01, 14 U01
+has  = 0 DI02, 4 UO01, 8 DI01, 10 UO01, 13 DI11
+hbs  = 2 UO01, 4 DI01, 6 UO01, 8 DI01, 10 UO02, 12 DI01, 14 UO01
+ka   = 0 D00, 4 U01, 8 D00, 11 U01, 14 D01
+kb   = 0 U01, 4 D00, 8 U01, 12 D00
