@@ -1,0 +1,71 @@
+# Lost Cartridge, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
+# The song swings: a step from odd to even is only 0.110 s, too fast here even between two thumbs, so the hops of the Difficile (3>4,
+# 7>8, 12>13, 10-11) are gone. Of each pair stays the note the section is about. Hits off the 8ths: 11 %, all notes of tune or bass.
+# One thumb keeps the drums, the other ends the bar. Each section has one rule:
+#   0-3    the theme far away, 2 6 11; 3 the last snare from the top, then the walk-up, thumbs in turn, 12 14 > 0
+#   4-7    left = kick snare kick, 0 4 8; right ends the bar: the snare 12, then the bass cell 11 14. Question, answer
+#   8-10   the same with the bright chord on 6, and the left thumb takes all four beats. 11 the held chord: one up one down
+#   12-15  drop 1, right = drums. 12 14: the bass is silent on the snare 12 and comes back one 16th later: the left thumb cuts THAT, 13.
+#          13 15: four beats and the chords 6 10 between them
+#   16-17  thinner, slanted: 10 14 climb and fall. 18 the stutters 3 7 10, then it freezes; 19 the train in 8ths, both up, hang
+#   20-22  the theme in clear: 6 10 13 (21: 6 11 14, the top of the song), nothing on 12; left only the kicks. 23 held, almost nothing
+#   24-26  growl, the bass is the tune: 7 10, 7 11 14, in the holes between the drums 0 4 12
+#   28-30  break: the high chip note on 6 from the top row, 14 low; 28 both down from the top, 30 both OUT, the only sideways double
+#   32-35  drop 2: right = all four beats without a stop; left = both thumbs on the snare 12, then a chord just after the one (2) and one
+#          just before the next (14)
+#   36-37  the high notes 11 14; 38 clean 2 6 10, growl 13; 39 the train again, one hit more, into both thumbs
+#   40-41  almost nothing; the three impacts 0 8 12, the last with both thumbs up
+#   42-43  last drop: theme, kicks and snare together, the fullest bars after the trains. 44-45 closing, one empty beat, the end
+# The call before a big one: last drum on 8, walk-up 10 12, one empty beat, BOTH (11, 27, 31). 39 alone goes on, 10 13 BOTH.
+# The gesture to remember: both up, then both down: 19 > 20, 41 > 42.
+# Strokes: the drum thumb has three in many bars, so the kick is down one bar and up the next; the rhythm does not change.
+# Warnings kept. riff: 28 %, like the Difficile: the song changes its figure every four bars; inside a phrase the rhythm repeats two bars
+# later. accents: the loudest strokes of this mix are chords on weak steps; the doubles are on starts, impacts, stops and snares.
+# queue 38:13: the train of 39, single notes, left and right in turn.
+
+ 1 | 0 D00, 10 U01                  | 6 D01
+ 2 | -                              | 2 U01, 6 D11, 11 U02
+ 3 | 0 D00, 12 U00                  | 8 D02, 14 U01
+ 4 | 0 D00, 4 U01, 8 D10            | 12 D01
+ 5 | 0 U01, 4 D00, 8 U01            | 11 UO00, 14 DI01
+ 6 | 0 D00, 4 U01, 8 D10            | 12 U01
+ 7 | 0 U01, 4 D00, 8 U01            | 11 DI00, 14 UO01
+ 8 | 0 D00, 4 U01, 8 D00, 12 U01    | 6 DI11
+ 9 | 0 DO00, 4 UI01, 8 DO00         | 11 UO00, 14 DI01
+10 | 0 U01, 4 D00, 8 U01, 12 D00    | 6 UO02
+11 | 0 U01, 8 D00, 12 U00           | 0 D01, 10 U00
+12 | 0 D02, 13 UO11                 | 0 D02, 4 U01, 8 D00
+13 | 6 DI01, 10 UO02                | 0 U01, 4 D00, 8 U01, 12 D10
+14 | 0 D01, 13 UI01                 | 0 U01, 4 D00, 8 U01
+15 | 6 DO11, 10 UI02                | 0 D00, 4 U01, 8 D10, 12 U01
+16 | 0 DO01, 10 UI01, 14 DO02       | 0 DO01, 4 UI01, 8 DO00
+17 | 10 UI01, 14 DO02               | 0 UI01, 4 DO10, 8 UI01
+18 | 3 U01, 7 D11                   | 0 D00, 10 U01
+19 | 2 U01, 6 D11, 12 U02           | 0 D01, 4 U02, 8 D01, 12 U02
+20 | 0 D00, 8 U01                   | 0 D01, 6 U11, 10 D02, 13 U01
+21 | 0 D00, 8 U01                   | 6 DI11, 11 UO01, 14 DI02
+22 | 0 D00, 8 U01                   | 6 UO11, 10 DI02, 13 UO11
+23 | 0 D01                          | 0 D01, 8 U01
+24 | 0 U01, 7 DI01, 10 UO02         | 0 D00, 4 U01, 12 D00
+25 | 7 DI01, 11 UO00, 14 DI01       | 0 U01, 4 D00
+26 | 7 UO00, 10 DI01                | 0 U01, 4 D10, 12 U01
+27 | 10 U00                         | 0 D00, 4 U01, 8 D00, 12 U01
+28 | 0 D02, 12 U00                  | 0 D02, 6 U02, 14 D10
+29 | 0 D00, 4 U01                   | 6 U02, 12 DI02
+30 | 0 O01, 12 U00                  | 0 O01, 6 UI02, 14 D10
+31 | 0 D00, 4 U01, 8 D10, 12 U02    | 10 U01
+32 | 0 D01, 12 U02                  | 0 D01, 4 U01, 8 D00, 12 U02
+33 | 2 DI01, 14 UO01                | 0 D00, 4 U01, 8 D10, 12 U01
+34 | 12 D01                         | 0 D00, 4 U01, 8 D00, 12 U01
+35 | 2 UO01                         | 0 DO00, 4 UI01, 8 DO00, 12 UI01
+36 | 0 D01, 5 U11, 11 D01, 14 U02   | 0 D01
+37 | 11 D01, 14 U02                 | 0 U01, 4 D00, 8 U01
+38 | 2 D01, 6 U02, 10 D01           | 0 D00, 13 U00
+39 | 2 U02, 6 D01, 10 U00           | 0 D01, 4 U02, 8 D01, 13 U00
+40 | 0 D00, 8 U01                   | 0 D01, 6 U11
+41 | 0 D00, 12 U02                  | 8 D01, 12 U02
+42 | 0 D00, 4 U01, 8 D00            | 0 D01, 6 U11, 10 D02, 13 U01
+43 | 0 U01, 4 D00, 8 U11            | 6 D11, 11 U01, 14 D02
+44 | 0 DO00, 4 UI01, 8 DO00         | 6 UO02, 11 DI11
+45 | 0 UI01, 4 DO00, 8 UI01         | 6 U02
+46 | 0 D00                          | 0 D00

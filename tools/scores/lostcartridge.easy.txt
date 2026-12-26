@@ -1,0 +1,67 @@
+# Lost Cartridge, Facile: the Medio with things taken away (every hit exists there), only 8ths, at most one quick pair in a bar.
+# The reading of the song is at the top of the Difficile. A thumb never cuts twice in less than six steps (0.80 s).
+# One thumb has the kick, 0 and 8, down and up, almost all the time; the other adds ONE thing, and that thing tells the parts apart:
+#   4-7    left = kick. Right: the snare 12, then the bass that leads home, 14 > 0. Out, in, out, down
+#   8-10   the bright chord on 6, high; 9 the 14 again
+#   12-15  drop 1, thumbs swapped. The snare 4, every second bar with the chord on 10
+#   16-17  8-10 without the snare, slanted. 18 stutter, freeze; 19 the train in beats, then silence
+#   20-22  the theme, 6 10 (21: 6 14); 22 no kick on 8. 23 almost nothing
+#   24-26  growl: left has snare and bass, 4 10 (25: 4 14), right one long sideways cut on each one
+#   28-30  break: the chip note on 6, always the right thumb. 28 both down from the top, 30 both OUT, and a breath
+#   32-35  drop 2: every beat, right left right left: kick and snare, nothing else. The second half slants
+#   36-38  the high note on 14, wide spaces; 38 clean 6 10
+#   40-41  both up on the crash, one note, kick, both up. 42-43 last drop: kicks, theme, snare. 44-45 closing
+# The call before a big one, always the same: 8-10, a beat and a half of silence, BOTH (11, 27, 31, 39).
+# The gesture to remember: both up, then both down (41 > 42).
+# Arrows up and down; sideways only where the thumb has more than a second to turn; slanted only in the second half of a drop and
+# in 30. Doubles where a part begins, on two impacts and at the end; one is crossed (36: one up, one down), with 1 s free before it
+# and nearly 2 s after it.
+# Warnings kept. accents: the doubles stand on section starts. sections: intro, break and closing are nearly as full as the rest,
+# because the beat never leaves for long and nobody should wait; the longest wait is 1.9 s (36).
+
+ 1 | 0 D00                 | 6 D01
+ 2 | 2 U01                 | 6 U01
+ 3 | 0 D00, 8 U01          | 14 D01
+ 4 | 0 D00, 8 U01          | 12 O01
+ 5 | 0 D00, 8 U01          | 14 I01
+ 6 | 0 D00, 8 U01          | 12 O01
+ 7 | 0 D00, 8 U01          | 14 D01
+ 8 | 0 D01, 8 U02                   | 6 U12
+ 9 | 0 D01, 8 U02                   | 14 D01
+10 | 0 D01, 8 U02                   | 6 U12
+11 | 0 D01, 8 U01          | 0 D01, 10 U00
+12 | 0 D02                 | 0 D02, 8 U01
+13 | 4 U01, 10 D01         | 0 D00, 8 U01
+14 | 4 O01                          | 0 D00, 8 U01
+15 | 4 D01, 10 U02                  | 0 D10, 8 U01
+16 | 0 DO01, 10 UI01       | 0 DO01, 8 UI01
+17 | 10 DO01                        | 0 DO10, 8 UI01
+18 | -                     | 0 D00, 10 U01
+19 | 4 U02                 | 0 D01, 8 U02
+20 | 0 D00, 10 U02         | 0 D01, 6 U11
+21 | 0 D00                 | 6 D11, 14 U02
+22 | 0 I01, 10 D01         | 6 D11
+23 | 0 U01                 | 8 U01
+24 | 0 D01, 10 U11                  | 0 D01
+25 | 4 D01, 14 U11                  | 0 I01
+26 | 4 D01, 10 U11                  | 0 O01
+27 | 4 D01, 10 U00         | 0 D00, 8 U01
+28 | 0 D02, 12 U00         | 0 D02, 6 U02
+29 | 4 D00                          | 0 D01, 6 U02
+30 | 0 O01                          | 0 O01, 6 UI02
+31 | 4 D01, 10 U01         | 0 D00, 8 U01
+32 | 0 D01, 12 U01         | 0 D01, 8 U01
+33 | 4 D01, 12 U01                  | 0 D10, 8 U01
+34 | 4 DI01, 12 UO01       | 0 DO00, 8 UI01
+35 | 4 DI01                         | 0 DO10, 8 UI01
+36 | 0 U01, 14 D11         | 0 D01
+37 | 14 U02                | 0 U01, 8 D00
+38 | 6 D11                 | 0 U01, 10 D01
+39 | 4 U01, 10 D00         | 0 U01, 8 D00
+40 | 0 U01                 | 0 U01, 6 D11
+41 | 0 D00, 8 U02          | 8 U02
+42 | 0 D00, 8 U01          | 0 D01, 6 U11
+43 | 0 D00, 8 U01          | 4 D01, 14 U02
+44 | 0 D00, 8 U01          | 6 D11
+45 | 0 D00, 8 U01          | 6 U02
+46 | 0 D00                 | 0 D00
