@@ -1,0 +1,850 @@
+[
+ {
+  "id": "synthwave",
+  "album": "Sunset Machines",
+  "songs": [
+   {
+    "title": "Coral Arcade",
+    "bpm": 116,
+    "lead": "FM bell synth",
+    "idea": "Campanelle elettroniche allegre, da sala giochi anni 80 in piena estate.",
+    "prompt": "synthwave pop, 116 bpm, catchy riff of short separate notes on bright FM bell synth, bouncy octave bass, crisp drum machine and claps, sunny 80s arcade mood, short intro, short build-up, two bright drops, instrumental"
+   },
+   {
+    "title": "Palm Avenue",
+    "bpm": 104,
+    "lead": "tenor saxophone",
+    "idea": "La più rilassata: un sassofono caldo al tramonto, in riva al mare.",
+    "prompt": "laid-back synthwave, 104 bpm, catchy tenor saxophone riff with short separate notes, warm round synth bass, big snare on two and four, sunset by the sea, short intro, short breakdown, two smooth drops, instrumental"
+   },
+   {
+    "title": "Turbo Canyon",
+    "bpm": 124,
+    "lead": "palm-muted electric guitar",
+    "idea": "Chitarra elettrica secca e veloce, come un inseguimento in auto nel deserto.",
+    "prompt": "outrun synthwave, 124 bpm, catchy palm-muted electric guitar riff with short separate notes, pulsing bass, driving kick and tom fills, desert car chase, short intro, short build-up, three energetic drops, instrumental"
+   },
+   {
+    "title": "Phantom Motel",
+    "bpm": 130,
+    "lead": "pipe organ",
+    "idea": "Un organo da brividi, come in un vecchio film dell'orrore.",
+    "prompt": "horror synthwave, 130 bpm, creepy catchy pipe organ riff with short staccato notes, growling analog bass, dry punchy kick and snare, haunted motel mood, short intro, short breakdown, two dramatic drops, instrumental"
+   },
+   {
+    "title": "Black Turbine",
+    "bpm": 140,
+    "lead": "distorted square-wave synth",
+    "idea": "La più cattiva e veloce: suoni sporchi e colpi di metallo, come macchine infuriate.",
+    "prompt": "darksynth, 140 bpm, aggressive catchy riff of short notes on distorted square-wave synth lead, heavy gritty bass, pounding kick and sharp metallic snare, menacing machines, short intro, short build-up, three brutal drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "nudisco",
+  "album": "Glitter Floor",
+  "songs": [
+   {
+    "title": "Golden Rollers",
+    "bpm": 116,
+    "lead": "clean funk guitar",
+    "idea": "Chitarrina funk e battiti di mani, aria da pista di pattinaggio al sole.",
+    "prompt": "funky nu-disco, 116 bpm, catchy clean funk guitar riff with short separate notes, round bass guitar, tight live drums and handclaps, sunny roller rink mood, short intro, short breakdown, two groovy drops, instrumental"
+   },
+   {
+    "title": "Velvet Ballroom",
+    "bpm": 120,
+    "lead": "staccato string section",
+    "idea": "Violini a note brevi e scattanti, eleganti come una grande sala da ballo.",
+    "prompt": "orchestral nu-disco, 120 bpm, catchy staccato string section riff with short separate notes, warm octave bass, open hi-hats and congas, glamorous ballroom mood, short intro, short build-up, two lush drops, instrumental"
+   },
+   {
+    "title": "Cosmic Gondola",
+    "bpm": 112,
+    "lead": "squelchy analog mono synth",
+    "idea": "La più lenta: un sintetizzatore gommoso che galleggia nello spazio.",
+    "prompt": "space disco, 112 bpm, catchy riff of short separate notes on squelchy analog mono synth lead, deep hypnotic bass, steady kick and cowbell, weightless cosmic mood, short intro, short breakdown, two spacey drops, instrumental"
+   },
+   {
+    "title": "Riviera Lights",
+    "bpm": 126,
+    "lead": "glockenspiel",
+    "idea": "Discoteca italiana anni 80: campanellini brillanti e notte romantica al mare.",
+    "prompt": "modern Italo disco, 126 bpm, catchy glockenspiel riff with short separate notes, bouncing octave synth bass, electronic toms and snappy claps, romantic seaside night, short intro, short build-up, three shiny drops, instrumental"
+   },
+   {
+    "title": "Piano Tornado",
+    "bpm": 130,
+    "lead": "hammering piano",
+    "idea": "La più scatenata: un pianoforte martellante che non molla mai.",
+    "prompt": "disco house, 130 bpm, catchy hammering piano riff with short separate chords, chunky bass, hard four-on-the-floor kick and bright tambourine, wild euphoric mood, short intro, short build-up, three explosive drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "electrohouse",
+  "album": "Power Zoo",
+  "songs": [
+   {
+    "title": "Jelly Robot",
+    "bpm": 124,
+    "lead": "clavinet",
+    "idea": "Una tastiera funky e un basso gommoso: un robot buffo che balla.",
+    "prompt": "funky electro house, 124 bpm, catchy clavinet riff with short separate notes, fat rubbery synth bass, punchy kick and crisp claps, playful robot dance mood, short intro, short breakdown, two funky drops, instrumental"
+   },
+   {
+    "title": "Kangaroo Kick",
+    "bpm": 128,
+    "lead": "synth flute",
+    "idea": "Un flauto dispettoso sopra un basso che salta, da cartone animato.",
+    "prompt": "Melbourne bounce, 128 bpm, catchy synth flute riff with short separate notes, bouncy offbeat bass, tight kick and woodblock percussion, cheeky cartoon mood, short intro, short build-up, three jumping drops, instrumental"
+   },
+   {
+    "title": "Copper Snake",
+    "bpm": 126,
+    "lead": "metallic FM synth",
+    "idea": "Scura e sotterranea: suoni metallici e un basso profondo che ringhia.",
+    "prompt": "bass house, 126 bpm, catchy metallic FM synth riff with short separate notes, deep growling sub bass, dry kick and snappy closed hi-hats, dark underground tunnel mood, short intro, short breakdown, two heavy drops, instrumental"
+   },
+   {
+    "title": "Laser Parrot",
+    "bpm": 130,
+    "lead": "squeaky sine synth",
+    "idea": "Un suono acutissimo e pazzo, come un pappagallo elettronico nella giungla.",
+    "prompt": "Dutch house, 130 bpm, catchy squeaky high-pitched sine lead riff with short separate notes, booming low bass, hard kick with timbales and bongos, crazy tropical mood, short intro, short build-up, three wild drops, instrumental"
+   },
+   {
+    "title": "Factory Gorilla",
+    "bpm": 134,
+    "lead": "distorted electric guitar",
+    "idea": "La più dura: chitarra elettrica sporca e colpi pesanti da fabbrica.",
+    "prompt": "hard electro house, 134 bpm, aggressive catchy distorted electric guitar riff with short separate notes, snarling saw bass, crushing kick and metallic snare, concrete factory mood, short intro, short build-up, three massive drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "electroswing",
+  "album": "Grand Cabaret",
+  "songs": [
+   {
+    "title": "Boogie Hotel",
+    "bpm": 124,
+    "lead": "clarinet",
+    "idea": "Clarinetto allegro e trombe d'epoca: gli anni Venti con un ritmo di oggi.",
+    "prompt": "electro swing, 124 bpm, straight four-on-the-floor beat, punchy vintage brass stabs, catchy clarinet riff, upright bass, playful and bouncy, short intro, short breakdown, two big drops, instrumental"
+   },
+   {
+    "title": "Paris Rooftop",
+    "bpm": 118,
+    "lead": "acoustic guitar",
+    "idea": "Chitarra acustica leggera e solare, come in un caffè di Parigi.",
+    "prompt": "acoustic electro swing, 118 bpm, straight house beat with brushed snare, catchy jazz acoustic guitar riff with few short separate notes, warm upright bass, sunny Paris cafe mood, short intro, short breakdown, two light drops, instrumental"
+   },
+   {
+    "title": "Foggy Detective",
+    "bpm": 108,
+    "lead": "muted trumpet",
+    "idea": "La più lenta: tromba misteriosa e passi furtivi, da film giallo.",
+    "prompt": "noir electro swing, 108 bpm, straight heavy downtempo beat with fat snare, catchy muted trumpet riff with short separate notes, sneaky plucked upright bass, foggy detective mood, short intro, short breakdown, two sly drops, instrumental"
+   },
+   {
+    "title": "Banana Chase",
+    "bpm": 128,
+    "lead": "honky-tonk piano",
+    "idea": "Pianoforte da saloon e basso tuba: un inseguimento comico da film muto.",
+    "prompt": "ragtime electro swing, 128 bpm, straight pumping kick and claps, catchy honky-tonk piano riff with short separate notes, bouncy tuba bass, silent movie chase mood, short intro, short build-up, three frantic drops, instrumental"
+   },
+   {
+    "title": "Clockwork Circus",
+    "bpm": 134,
+    "lead": "xylophone",
+    "idea": "Uno xilofono matto: giocattoli a molla che impazziscono al circo.",
+    "prompt": "circus electro swing, 134 bpm, straight stomping kick and marching snare, catchy xylophone riff with short separate notes, wobbly synth bass, mad clockwork toy mood, short intro, short build-up, three crazy drops, instrumental"
+   },
+   {
+    "title": "Gangster Express",
+    "bpm": 172,
+    "lead": "baritone saxophone",
+    "idea": "La più veloce: un sassofono grosso e grintoso in fuga su un treno.",
+    "prompt": "electro swing drum and bass, 172 bpm, straight clear breakbeat with hard snare, catchy baritone saxophone riff with short separate notes, deep sub bass, vintage train escape mood, short intro, short build-up, three furious drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "trance",
+  "album": "Sky Voyage",
+  "songs": [
+   {
+    "title": "Golden Altitude",
+    "bpm": 138,
+    "prompt": "uplifting trance, 138 bpm, driving kick and offbeat bass, catchy plucked supersaw melody, short intro, short euphoric breakdown, snare roll build-ups, two massive emotional drops, instrumental",
+    "idea": "La più classica: melodia luminosa di sintetizzatore che ti solleva in aria.",
+    "lead": "plucked supersaw"
+   },
+   {
+    "title": "Rainy Window",
+    "bpm": 130,
+    "prompt": "progressive trance, 130 bpm, round steady kick, warm offbeat bass, catchy staccato piano riff with short separated notes, rainy city mood, crisp claps and shakers, short intro, short gentle breakdown, two smooth drops, instrumental",
+    "idea": "La più calma dell'album: un pianoforte a note staccate in una città sotto la pioggia.",
+    "lead": "staccato piano"
+   },
+   {
+    "title": "Amber Coast",
+    "bpm": 134,
+    "prompt": "balearic trance, 134 bpm, light punchy kick, bouncy offbeat bass, bright nylon guitar riff with short plucked notes, sunset beach mood, congas and tambourine, short intro, short warm breakdown, two uplifting drops, instrumental",
+    "idea": "Una chitarra spagnola al tramonto sulla spiaggia, calda e leggera.",
+    "lead": "nylon guitar"
+   },
+   {
+    "title": "Crystal Summit",
+    "bpm": 136,
+    "prompt": "orchestral trance, 136 bpm, solid kick and driving bass, heroic staccato violin riff with short clear notes, snowy mountain mood, timpani hits and big claps, short intro, short dramatic build-up, two epic drops, instrumental",
+    "idea": "Violini eroici e grandi tamburi, come arrivare in cima a una montagna.",
+    "lead": "staccato violins"
+   },
+   {
+    "title": "Laser Canyon",
+    "bpm": 140,
+    "prompt": "tech trance, 140 bpm, hard dry kick, gritty offbeat bass, simple cold electronic organ riff with short separated notes, dark futuristic mood, sharp hi-hats and dry claps, short intro, short tense build-up, three punchy drops, instrumental",
+    "idea": "Più scura e secca: un organo elettronico a colpi brevi in un mondo futuristico.",
+    "lead": "electronic organ"
+   },
+   {
+    "title": "Vertical Storm",
+    "bpm": 146,
+    "prompt": "hard trance, 146 bpm, heavy distorted kick, pounding offbeat bass, bold brassy synth stab riff with few short notes on the beat, stormy aggressive mood, loud claps and crash cymbals, short intro, short breakdown, three fierce drops, instrumental",
+    "idea": "La più veloce e cattiva: un suono ruvido e potente in mezzo alla tempesta.",
+    "lead": "brassy synth stabs"
+   }
+  ]
+ },
+ {
+  "id": "psytrance",
+  "album": "Inner Cosmos",
+  "songs": [
+   {
+    "title": "Emerald Canopy",
+    "bpm": 138,
+    "prompt": "progressive psytrance, 138 bpm, soft deep kick, smooth rolling bass, catchy bamboo flute riff with short separated notes, green rainforest mood, bongos and wooden percussion, short intro, short airy breakdown, two groovy drops, instrumental",
+    "idea": "Un flauto di bambù nella giungla: la più morbida e facile da seguire.",
+    "lead": "bamboo flute"
+   },
+   {
+    "title": "Temple Spiral",
+    "bpm": 142,
+    "prompt": "goa trance, 142 bpm, steady round kick, warm driving bass, hypnotic sitar riff with short plucked notes, mystical temple mood, tambourine and finger cymbals, short intro, short mysterious breakdown, two spiraling drops, instrumental",
+    "idea": "Un sitar indiano che ipnotizza, dentro un tempio misterioso.",
+    "lead": "sitar"
+   },
+   {
+    "title": "Solar Surf",
+    "bpm": 146,
+    "prompt": "full-on psytrance, 146 bpm, punchy kick, tight rolling bass, twangy electric guitar riff with few short clear notes up front, sunny playful mood, bright claps and open hi-hats, short intro, short build-up, three energetic drops, instrumental",
+    "idea": "Una chitarra elettrica squillante, solare e piena di energia.",
+    "lead": "twangy electric guitar"
+   },
+   {
+    "title": "Phantom Castle",
+    "bpm": 148,
+    "prompt": "twilight psytrance, 148 bpm, dry hard kick, dark pulsating bass, spooky harpsichord riff with short separated notes, haunted castle mood, sharp snares and ticking hi-hats, short intro, short eerie breakdown, two sinister drops, instrumental",
+    "idea": "Buia e veloce: un clavicembalo suona da solo in un castello infestato.",
+    "lead": "harpsichord"
+   },
+   {
+    "title": "Alien Engine",
+    "bpm": 154,
+    "prompt": "dark psytrance, 154 bpm, heavy relentless kick, simple driving bass, robotic laser synth riff with few short notes on the beat, alien spaceship mood, metallic snare hits, short intro, short tense build-up, three brutal drops, instrumental",
+    "idea": "La più estrema: colpi di laser robotici a bordo di un'astronave aliena.",
+    "lead": "robotic laser synth"
+   }
+  ]
+ },
+ {
+  "id": "techno",
+  "album": "Warehouse",
+  "songs": [
+   {
+    "title": "Concrete Pulse",
+    "bpm": 132,
+    "prompt": "peak-time techno, 132 bpm, pounding four-on-the-floor kick, hypnotic short synth stab riff, industrial percussion, touches of acid, short intro, tense build-ups, two dark drops, instrumental",
+    "idea": "Scura e decisa: colpi secchi di sintetizzatore che si ripetono e ipnotizzano.",
+    "lead": "synth stabs"
+   },
+   {
+    "title": "Glass Orbit",
+    "bpm": 124,
+    "prompt": "melodic techno, 124 bpm, soft punchy kick, deep warm bass, catchy glass bell riff with short separated notes, starry space mood, gentle shakers and rimshots, short intro, short floating breakdown, two emotional drops, instrumental",
+    "idea": "La più lenta e dolce: campanelle di vetro che brillano nello spazio.",
+    "lead": "glass bells"
+   },
+   {
+    "title": "Amber Highway",
+    "bpm": 128,
+    "prompt": "detroit techno, 128 bpm, crisp vintage drum machine beat, funky synth bass, mellow electric piano riff with short chord hits, late night drive mood, snappy claps and open hi-hats, short intro, short breakdown, two warm drops, instrumental",
+    "idea": "Piano elettrico caldo ed elegante, come un giro in auto a tarda notte.",
+    "lead": "electric piano"
+   },
+   {
+    "title": "Toxic Lemon",
+    "bpm": 136,
+    "prompt": "acid techno, 136 bpm, bouncy dry kick, simple low bass, squelchy acid synth riff with short separated notes and clear gaps, quirky playful mood, cowbell and sharp claps, short intro, short filter build-up, three wild drops, instrumental",
+    "idea": "Un suono elettronico aspro come un limone, buffo e un po' matto.",
+    "lead": "squelchy acid synth"
+   },
+   {
+    "title": "Steel Cathedral",
+    "bpm": 142,
+    "prompt": "industrial techno, 142 bpm, massive distorted kick, rumbling low bass, tuned metal pipe riff with short ringing hits, abandoned factory mood, anvil and heavy snare hits, short intro, short menacing breakdown, two crushing drops, instrumental",
+    "idea": "La melodia la fanno dei tubi di metallo, in una fabbrica abbandonata.",
+    "lead": "tuned metal pipes"
+   },
+   {
+    "title": "Last Alarm",
+    "bpm": 150,
+    "prompt": "hard techno, 150 bpm, fast pounding distorted kick, simple offbeat bass, urgent alarm synth riff with few short notes on the beat, red alert mood, hard claps and noisy hi-hats, short intro, short build-up, three explosive drops, instrumental",
+    "idea": "La più veloce e dura: un allarme che suona a tempo mentre tutto trema.",
+    "lead": "alarm synth"
+   }
+  ]
+ },
+ {
+  "id": "hardstyle",
+  "album": "Battle Drums",
+  "songs": [
+   {
+    "title": "Rubber Hammer",
+    "bpm": 145,
+    "prompt": "early hardstyle, 145 bpm, hard kick with bouncy reverse bass, playful hoover synth riff with short separated notes, retro cheeky mood, simple claps and open hi-hats, short intro, short build-up, three bouncy drops, instrumental",
+    "idea": "Stile primi anni 2000: rimbalza tutto ed è la più allegra e sfacciata.",
+    "lead": "hoover synth"
+   },
+   {
+    "title": "Fragile Star",
+    "bpm": 148,
+    "prompt": "melodic hardstyle, 148 bpm, punchy pitched kick, warm offbeat bass, emotional grand piano riff with short clear notes, bittersweet starlit mood, clean snares and soft cymbals, short intro, short tender breakdown, two uplifting drops, instrumental",
+    "idea": "Dolce e malinconica: un pianoforte emozionante sopra colpi potenti.",
+    "lead": "grand piano"
+   },
+   {
+    "title": "Paper Samurai",
+    "bpm": 150,
+    "prompt": "psystyle, 150 bpm, solid hardstyle kick, tight driving psytrance bass, exotic koto riff with short plucked notes, Japanese temple night mood, taiko hits and woodblocks, short intro, short mysterious breakdown, two hypnotic drops, instrumental",
+    "idea": "Corde giapponesi pizzicate e tamburi taiko, misteriosa e ipnotica.",
+    "lead": "koto"
+   },
+   {
+    "title": "Dragon Fortress",
+    "bpm": 154,
+    "prompt": "cinematic hardstyle, 154 bpm, huge distorted kick, deep offbeat bass, triumphant staccato brass riff with short bold notes, heroic battlefield mood, war drums and big cymbals, short intro, short dramatic build-up, two epic drops, instrumental",
+    "idea": "Trombe e tamburi di guerra, come una grande battaglia al cinema.",
+    "lead": "staccato brass"
+   },
+   {
+    "title": "Savage Thunder",
+    "bpm": 158,
+    "prompt": "rawstyle, 158 bpm, brutal distorted kicks, dark gritty bass, aggressive screech synth riff with few short notes on the beat, savage monster mood, sharp snares and metal impacts, short intro, short menacing build-up, three merciless drops, instrumental",
+    "idea": "La più feroce e veloce: suoni che graffiano come gli artigli di un mostro.",
+    "lead": "screech synth"
+   }
+  ]
+ },
+ {
+  "id": "dubstep",
+  "album": "Fault Lines",
+  "songs": [
+   {
+    "title": "Silver Tide",
+    "bpm": 140,
+    "prompt": "melodic dubstep, 140 bpm, steady half-time beat, short catchy piano riff with separated notes, warm chord stabs, round sub bass, crisp snare, hopeful sunrise mood, short intro, short build-up, two uplifting drops, instrumental",
+    "idea": "Pianoforte luminoso su un ritmo lento e pesante: calda, piena di speranza.",
+    "lead": "piano"
+   },
+   {
+    "title": "Lazy Volcano",
+    "bpm": 136,
+    "prompt": "reggae dubstep, 136 bpm, steady straight half-time beat, short catchy melodica riff with separated notes, offbeat organ stabs, deep wobble bass, dry rimshot, heavy kick, relaxed tropical mood, short intro, short breakdown, two bouncy drops, instrumental",
+    "idea": "Una tastierina a fiato dal sapore giamaicano: rilassata, con bassi che ondeggiano.",
+    "lead": "melodica"
+   },
+   {
+    "title": "Frozen Lighthouse",
+    "bpm": 142,
+    "prompt": "deep dubstep, 142 bpm, steady half-time beat, short sparkling glockenspiel riff with separated notes, sparse icy synth stabs, clean sub bass, sharp clap snare, magical winter mood, short intro, short build-up, three bright drops, instrumental",
+    "idea": "Campanellini limpidi e aria d'inverno: magica, fredda e scintillante.",
+    "lead": "glockenspiel"
+   },
+   {
+    "title": "Marble Palace",
+    "bpm": 147,
+    "prompt": "orchestral dubstep, 147 bpm, steady half-time beat, short staccato violin riff, low brass hits, growling bass, thunderous cinematic drums, dark heroic mood, short intro, short build-up, two epic drops, instrumental",
+    "idea": "Violini secchi e ottoni cupi: sembra la battaglia finale di un'avventura.",
+    "lead": "staccato violins"
+   },
+   {
+    "title": "Titan Jaw",
+    "bpm": 150,
+    "prompt": "brostep, 150 bpm, hard half-time beat, short aggressive distorted square synth riff with separated notes, metallic bass stabs, massive snare, menacing robotic mood, short intro, short build-up, three brutal drops, instrumental",
+    "idea": "La più cattiva: suoni robotici distorti e colpi di batteria enormi.",
+    "lead": "distorted square synth"
+   }
+  ]
+ },
+ {
+  "id": "futurebass",
+  "album": "Soft Explosion",
+  "songs": [
+   {
+    "title": "Candy Skyline",
+    "bpm": 150,
+    "prompt": "future bass, 150 bpm, bright supersaw chord stabs, catchy plucky synth lead, punchy drums, big snare, colorful and playful, snare roll build-ups, two euphoric drops, short intro, instrumental",
+    "idea": "Allegra e coloratissima, con una melodia pizzicata che resta subito in testa.",
+    "lead": "plucky synth"
+   },
+   {
+    "title": "Coral Lagoon",
+    "bpm": 140,
+    "prompt": "tropical future bass, 140 bpm, steady beat, short catchy steelpan riff with separated notes, soft supersaw chord stabs, warm sub bass, claps and shakers, sunny beach mood, short intro, short build-up, two breezy drops, instrumental",
+    "idea": "Tamburi d'acciaio dei Caraibi: la più solare e tranquilla dell'album.",
+    "lead": "steelpan"
+   },
+   {
+    "title": "Summer Rooftop",
+    "bpm": 145,
+    "prompt": "indie future bass, 145 bpm, steady driving beat, short catchy clean electric guitar riff, wide synth chord stabs, live-sounding drums, warm bass, nostalgic summer evening mood, short intro, short breakdown, two uplifting drops, instrumental",
+    "idea": "Chitarra elettrica pulita e batteria quasi dal vivo, nostalgia di fine estate.",
+    "lead": "clean electric guitar"
+   },
+   {
+    "title": "Porcelain Garden",
+    "bpm": 154,
+    "prompt": "Japanese future bass, 154 bpm, steady strong beat, short plucked koto riff with separated notes, bright supersaw chord stabs, deep taiko hits, tight snare, elegant garden mood, short intro, short breakdown, three powerful drops, instrumental",
+    "idea": "Il koto, strumento giapponese a corde, incontra grandi tamburi: elegante ma potente.",
+    "lead": "koto"
+   },
+   {
+    "title": "Paper Comet",
+    "bpm": 160,
+    "prompt": "kawaii future bass, 160 bpm, steady bouncy beat, short cute music box riff with separated notes, sweet supersaw chord stabs, toy percussion, snappy claps, cheerful cartoon mood, short intro, short build-up, two sparkling drops, instrumental",
+    "idea": "Un carillon tenero e suoni da giocattolo: veloce, buffa e zuccherosa.",
+    "lead": "music box"
+   },
+   {
+    "title": "Turbo Rainbow",
+    "bpm": 172,
+    "prompt": "futurecore, 172 bpm, straight four-on-the-floor hard kick, short catchy bright piano riff with separated notes, supersaw chord stabs, offbeat bass, crisp claps, joyful racing mood, short intro, short breakdown, three explosive drops, instrumental",
+    "idea": "Pianoforte allegro a tutta velocità su un battito duro: la più scatenata.",
+    "lead": "bright piano"
+   }
+  ]
+ },
+ {
+  "id": "glitchhop",
+  "album": "Loose Wires",
+  "songs": [
+   {
+    "title": "Funky Magnet",
+    "bpm": 110,
+    "prompt": "glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental",
+    "idea": "Chitarra funky e piccoli disturbi elettronici: giocosa e piena di ritmo.",
+    "lead": "funky guitar"
+   },
+   {
+    "title": "Disco Toaster",
+    "bpm": 106,
+    "prompt": "electro-funk glitch hop, 106 bpm, straight steady groove, short bouncy clavinet riff, rubbery synth bass, tight kick and handclaps, retro disco mood, light glitch fills, short intro, short breakdown, two funky drops, instrumental",
+    "idea": "Tastiera funky anni Settanta che rimbalza, con battiti di mani e aria da disco.",
+    "lead": "clavinet"
+   },
+   {
+    "title": "Bamboo Machine",
+    "bpm": 100,
+    "prompt": "organic glitch hop, 100 bpm, straight steady beat, short catchy kalimba riff with separated notes, wooden percussion, deep round bass, soft glitch clicks, curious rainforest mood, short intro, short build-up, two warm drops, instrumental",
+    "idea": "Kalimba e percussioni di legno: una giungla curiosa, morbida e un po' misteriosa.",
+    "lead": "kalimba"
+   },
+   {
+    "title": "Smoky Elevator",
+    "bpm": 95,
+    "prompt": "jazzy glitch hop, 95 bpm, straight heavy beat, short staccato vibraphone riff with separated notes, upright bass, crisp drum break, dry snare, smoky late-night mood, playful glitch fills, short intro, short breakdown, two smooth drops, instrumental",
+    "idea": "Vibrafono e contrabbasso: la più lenta, da locale fumoso di notte.",
+    "lead": "vibraphone"
+   },
+   {
+    "title": "Lost Cartridge",
+    "bpm": 112,
+    "prompt": "chiptune glitch hop, 112 bpm, straight punchy beat, short catchy 8-bit square wave riff with separated notes, buzzing bass, crunchy lo-fi drums, mischievous arcade mood, short intro, short build-up, three lively drops, instrumental",
+    "idea": "Suoni da vecchio videogioco, dispettosa e vivace, con batteria ruvida.",
+    "lead": "8-bit square wave"
+   },
+   {
+    "title": "Metal Spider",
+    "bpm": 115,
+    "prompt": "neurohop, 115 bpm, straight hard beat, short snarling distorted bass riff with separated notes, cold synth stabs, metallic snare, mechanical glitch fills, dark laboratory mood, short intro, short build-up, three heavy drops, instrumental",
+    "idea": "Qui la melodia la fa un basso ringhiante: fredda, meccanica e pesante.",
+    "lead": "distorted bass synth"
+   }
+  ]
+ },
+ {
+  "id": "bigbeat",
+  "album": "Loud Engines",
+  "songs": [
+   {
+    "title": "Vintage Garage",
+    "bpm": 116,
+    "prompt": "funky big beat, 116 bpm, straight strong breakbeat, short catchy rock organ riff with separated notes, fat bass guitar, tambourine and claps, sunny sixties garage mood, short intro, short breakdown, two groovy drops, instrumental",
+    "idea": "Organo rock anni Sessanta e tamburello: allegra, calda, da garage soleggiato.",
+    "lead": "rock organ"
+   },
+   {
+    "title": "Velvet Getaway",
+    "bpm": 122,
+    "prompt": "big beat, 122 bpm, straight punchy breakbeat, short bold brass section riff with separated notes, sneaky bass line, crisp live drums, stylish spy chase mood, short intro, short build-up, two explosive drops, instrumental",
+    "idea": "Fiati decisi e passo furtivo: un inseguimento tra spie, elegante e teso.",
+    "lead": "brass section"
+   },
+   {
+    "title": "Desert Diesel",
+    "bpm": 127,
+    "prompt": "western rock big beat, 127 bpm, straight stomping beat, short gritty harmonica riff with separated notes, fuzzy bass, big kick and handclaps, dusty desert road mood, short intro, short breakdown, two rowdy drops, instrumental",
+    "idea": "Armonica graffiante e battiti di mani: un viaggio polveroso nel deserto.",
+    "lead": "harmonica"
+   },
+   {
+    "title": "Liquid Dynamite",
+    "bpm": 131,
+    "prompt": "acid big beat, 131 bpm, straight driving breakbeat, short squelchy acid synth riff with separated notes, solid sub bass, crunchy compressed drums, wild psychedelic mood, short intro, short build-up, three intense drops, instrumental",
+    "idea": "Un suono elettronico liquido che si contorce: folle, colorata e molto intensa.",
+    "lead": "squelchy acid synth"
+   },
+   {
+    "title": "Rusty Giant",
+    "bpm": 140,
+    "prompt": "industrial big beat, 140 bpm, straight pounding breakbeat, short distorted synth horn riff with separated notes, grinding bass stabs, metal percussion, huge kick, angry factory mood, short intro, short build-up, three crushing drops, instrumental",
+    "idea": "Un clacson distorto e colpi di metallo: la più veloce e rabbiosa, da fabbrica.",
+    "lead": "distorted synth horn"
+   }
+  ]
+ },
+ {
+  "id": "moombahton",
+  "album": "Island Heat",
+  "songs": [
+   {
+    "title": "Coconut Harbor",
+    "bpm": 106,
+    "lead": "steel drum",
+    "idea": "Allegra e solare: il suono caraibico dei tamburi d'acciaio in un porto assolato.",
+    "prompt": "Moombahton, 106 bpm, catchy steel drum riff with short separated notes, steady dembow beat, crisp snare, round sub bass, sunny seaside mood, short intro, short build-up, two drops, clean punchy mix, instrumental"
+   },
+   {
+    "title": "Scarlet Lagoon",
+    "bpm": 100,
+    "lead": "nylon guitar",
+    "idea": "La più lenta e romantica: una chitarra latina pizzicata al tramonto.",
+    "prompt": "Latin moombahton, 100 bpm, plucked nylon guitar riff with short separated notes, slow heavy dembow kick, congas and woodblock, warm deep bass, romantic sunset mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Brass Balcony",
+    "bpm": 109,
+    "lead": "staccato trumpet",
+    "idea": "Una tromba decisa e squillante, aria di città calda e piena di vita.",
+    "prompt": "Moombahton, 109 bpm, bold staccato trumpet riff, short separated notes, hard dembow beat, bright timbales, crisp snare, punchy sub bass, hot city street mood, short intro, short build-up, three drops, instrumental"
+   },
+   {
+    "title": "Hidden Serpent",
+    "bpm": 102,
+    "lead": "wooden flute",
+    "idea": "Flauto di legno misterioso e tamburi profondi, come una giungla di notte.",
+    "prompt": "Dark moombahton, 102 bpm, mysterious wooden flute riff with short separated notes, deep dembow drums, big low toms, dry rimshots, growling sub bass, night rainforest mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Concrete Jaguar",
+    "bpm": 112,
+    "lead": "distorted square synth",
+    "idea": "La più veloce e cattiva: un suono ruvido e minaccioso, come un felino a caccia.",
+    "prompt": "Moombahcore, 112 bpm, aggressive distorted square synth riff, short separated stabs, massive dembow kick and metallic snare, gritty wobble bass under a clear lead, menacing mood, short intro, short build-up, three drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "afrohouse",
+  "album": "Terracotta",
+  "songs": [
+   {
+    "title": "Mango Savanna",
+    "bpm": 121,
+    "lead": "clean electric guitar",
+    "idea": "La più gioiosa e immediata: una chitarra elettrica pulita e brillante.",
+    "prompt": "Afro house, 121 bpm, bright clean electric guitar riff in highlife style, short separated notes, steady four on the floor kick, shakers and congas, round bass, joyful sunny mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Saffron Street",
+    "bpm": 123,
+    "lead": "tenor saxophone",
+    "idea": "Un sassofono a note brevi, vivace, con un tocco di jazz.",
+    "prompt": "Afro house with jazz touch, 123 bpm, staccato tenor saxophone riff, short separated notes, solid four on the floor kick, crisp claps and bongos, bouncy bass, lively street mood, short intro, short build-up, three drops, instrumental"
+   },
+   {
+    "title": "Sleepy Baobab",
+    "bpm": 118,
+    "lead": "Rhodes electric piano",
+    "idea": "La più lenta e rilassata: un piano elettrico morbido in una sera tranquilla.",
+    "prompt": "Deep afro house, 118 bpm, mellow Rhodes electric piano riff, short separated notes, soft steady four on the floor kick, light shaker and rimshot, warm deep bass, calm evening mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Desert Lantern",
+    "bpm": 120,
+    "lead": "plucked oud",
+    "idea": "Un liuto arabo nella notte del deserto: malinconica e misteriosa.",
+    "prompt": "Melodic afro house, 120 bpm, plucked oud riff in a minor key, short separated notes, steady deep kick, frame drum and dry claps, dark sub bass, mysterious desert night mood, short intro, short build-up, two drops, instrumental"
+   },
+   {
+    "title": "Obsidian Mask",
+    "bpm": 126,
+    "lead": "analog synth pluck",
+    "idea": "La più dura e veloce: suoni elettronici scuri e tamburi pesanti.",
+    "prompt": "Afro tech, 126 bpm, dark dry analog synth pluck riff, short separated notes, hard driving four on the floor kick, djembe and heavy toms, gritty bass, tense volcanic night mood, short intro, short breakdown, three drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "phonk",
+  "album": "Tire Smoke",
+  "songs": [
+   {
+    "title": "Silent Garage",
+    "bpm": 124,
+    "lead": "detuned piano",
+    "idea": "La più tranquilla: un pianoforte cupo e un po' stonato su una strada di notte.",
+    "prompt": "Phonk house, 124 bpm, detuned dark piano riff, short separated notes, steady four on the floor kick, crisp claps, smooth sliding 808 bass, lo-fi tape texture, cool late night driving mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Crimson Katana",
+    "bpm": 140,
+    "lead": "plucked koto",
+    "idea": "Tesa e tagliente: corde giapponesi e una corsa tra le curve di montagna.",
+    "prompt": "Drift phonk, 140 bpm, sharp plucked koto riff, short separated notes, punchy distorted kick, snappy snare, open hi-hats, sliding 808 bass, tense mountain road mood, short intro, short build-up, two drops, instrumental"
+   },
+   {
+    "title": "Rio Rebel",
+    "bpm": 134,
+    "lead": "square wave beep",
+    "idea": "Versione brasiliana: un bip acuto e insistente su un ritmo spezzato e caldo.",
+    "prompt": "Brazilian phonk, 134 bpm, piercing square wave synth beep riff, short separated notes, heavy syncopated kick pattern, dry tom hits, overdriven 808 bass, wild hot mood, short intro, short build-up, three drops, instrumental"
+   },
+   {
+    "title": "Angry Asphalt",
+    "bpm": 150,
+    "lead": "distorted trombone",
+    "idea": "La più veloce e furiosa: un trombone distorto e colpi martellanti.",
+    "prompt": "Aggressive drift phonk, 150 bpm, bold distorted trombone riff, short separated notes, pounding hard clipped kick on every beat, sharp industrial snare, crushed 808 bass, furious mood, short intro, short breakdown, three drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "jerseyclub",
+  "album": "Bounce Avenue",
+  "songs": [
+   {
+    "title": "Cherry Sneakers",
+    "bpm": 138,
+    "lead": "toy piano",
+    "idea": "Dolce e allegra, la più immediata: la melodia la fa un pianoforte giocattolo.",
+    "prompt": "Jersey club, 138 bpm, playful toy piano riff, short separated notes, bouncy five-kick club pattern with a straight feel, bright claps, round 808 bass, sweet cheerful mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Purple Subway",
+    "bpm": 140,
+    "lead": "clavinet",
+    "idea": "Sfacciata e saltellante: tastiera funky e tamburello in giro per la città.",
+    "prompt": "Funky jersey club, 140 bpm, percussive clavinet riff, short separated notes, bouncy kick pattern with a straight feel, tight live snare, tambourine, elastic funk bass, cheeky city mood, short intro, short build-up, three drops, instrumental"
+   },
+   {
+    "title": "Silk Umbrella",
+    "bpm": 134,
+    "lead": "plucked harp",
+    "idea": "La più lenta e tenera: arpa delicata e schiocchi di dita in una sera di pioggia.",
+    "prompt": "Smooth jersey club, 134 bpm, delicate plucked harp riff, short separated notes, soft bouncy kick pattern with a straight feel, finger snaps, warm sub bass, tender rainy evening mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Frozen Basement",
+    "bpm": 145,
+    "lead": "tubular bells",
+    "idea": "Campane fredde e inquietanti, veloce e scura, quasi da brivido.",
+    "prompt": "Dark jersey club, 145 bpm, cold tubular bell riff in a minor key, short separated notes, hard bouncy kick pattern with a straight feel, dry rimshots, sliding 808 bass, icy eerie mood, short intro, short breakdown, two drops, instrumental"
+   },
+   {
+    "title": "Broken Trampoline",
+    "bpm": 154,
+    "lead": "distorted sawtooth synth",
+    "idea": "La più veloce ed estrema: suoni elettronici graffianti e colpi pesanti.",
+    "prompt": "Hard jersey club, 154 bpm, distorted sawtooth synth stab riff, short separated notes, heavy clipped kick pattern with a straight feel, loud claps, rough 808 bass, frantic mood, short intro, short build-up, three drops, instrumental"
+   }
+  ]
+ },
+ {
+  "id": "chiptune",
+  "album": "Cartridge Kingdom",
+  "songs": [
+   {
+    "title": "Pocket Disco",
+    "bpm": 116,
+    "prompt": "Chip funk, 116 bpm, catchy short riff on 8-bit slap bass, separated notes, tight disco drum machine, bright chord stabs, playful retro mood, short intro, short breakdown, two big drops, clean punchy mix, instrumental",
+    "idea": "Un basso a scatti da vecchio videogioco, allegro e ballabile, senza fretta.",
+    "lead": "8-bit slap bass"
+   },
+   {
+    "title": "Bubble Arcade",
+    "bpm": 128,
+    "prompt": "Chiptune house, 128 bpm, bouncy short riff on 8-bit xylophone, clearly separated notes, four on the floor kick, crisp claps, round square wave bass, sunny toy shop mood, short intro, short build-up, two drops, instrumental",
+    "idea": "Uno xilofono giocattolo, solare e saltellante, come in un negozio di giochi.",
+    "lead": "8-bit xylophone"
+   },
+   {
+    "title": "Crystal Dungeon",
+    "bpm": 140,
+    "prompt": "Chiptune electro, 140 bpm, spooky catchy riff on 8-bit harpsichord, short staccato notes, straight electro breakbeat, heavy snare, deep triangle wave bass, haunted dungeon mood, short intro, short breakdown, two drops, instrumental",
+    "idea": "Suoni da clavicembalo nei sotterranei di un castello: un po' paurosa, ma divertente.",
+    "lead": "8-bit harpsichord"
+   },
+   {
+    "title": "Lantern Quest",
+    "bpm": 150,
+    "prompt": "Japanese chiptune, 150 bpm, memorable short riff on 8-bit koto, plucked separated notes, steady kick and snare, bitcrushed taiko accents, offbeat pulse bass, lantern-lit adventure mood, short intro, short build-up, three drops, instrumental",
+    "idea": "Le corde pizzicate del koto giapponese, per un'avventura tra le lanterne.",
+    "lead": "8-bit koto"
+   },
+   {
+    "title": "Dragon Level",
+    "bpm": 170,
+    "prompt": "Chiptune hardcore, 170 bpm, heroic short riff on FM synth trumpet, few punchy separated notes, distorted straight kick, noise snare on the backbeat, growling 8-bit bass, final battle mood, short intro, short breakdown, three drops, instrumental",
+    "idea": "Una tromba eroica e una batteria durissima: sembra lo scontro finale.",
+    "lead": "FM synth trumpet"
+   }
+  ]
+ },
+ {
+  "id": "happyhardcore",
+  "album": "Rainbow Overdrive",
+  "songs": [
+   {
+    "title": "Bouncy Castle",
+    "bpm": 160,
+    "prompt": "Bouncy techno, 160 bpm, happy hardcore feel, cheerful short riff on bright electronic organ, staccato notes, round bouncy kick, offbeat bass, open hi-hats, playful funfair mood, short intro, short breakdown, two drops, instrumental",
+    "idea": "Un organo allegro da luna park: la più tranquilla di un album velocissimo.",
+    "lead": "electronic organ"
+   },
+   {
+    "title": "Candy Comet",
+    "bpm": 165,
+    "prompt": "Happy hardcore, 165 bpm, sweet catchy riff on toy glockenspiel, short sparkling separated notes, steady punchy kick, bright claps, bouncy offbeat bass, starry candy mood, short intro, short build-up, two uplifting drops, instrumental",
+    "idea": "Un carillon di campanelle dolci e brillanti, sotto un cielo di stelle.",
+    "lead": "toy glockenspiel"
+   },
+   {
+    "title": "Jelly Planet",
+    "bpm": 168,
+    "prompt": "Breakbeat happy hardcore, 168 bpm, cheeky short riff on pizzicato strings, clear plucked notes, crisp straight breakbeat over a solid kick, warm sub bass, old school 90s mood, short intro, short breakdown, two drops, instrumental",
+    "idea": "Violini pizzicati e batteria spezzata, con il sapore degli anni Novanta.",
+    "lead": "pizzicato strings"
+   },
+   {
+    "title": "Skyline Kiss",
+    "bpm": 174,
+    "prompt": "UK hardcore, 174 bpm, euphoric short riff on supersaw stabs, clearly separated notes, hard clean kick, snappy snare, driving offbeat bass, emotional night skyline mood, short intro, short build-up, three big drops, instrumental",
+    "idea": "Accordi enormi ed emozionanti, come correre di notte sopra la città.",
+    "lead": "supersaw stabs"
+   },
+   {
+    "title": "Blossom Hurricane",
+    "bpm": 182,
+    "prompt": "J-core, 182 bpm, bold clear short riff on shamisen, few plucked separated notes, hard distorted kick on every beat, sharp claps, heavy offbeat bass, wild cherry blossom mood, short intro, short breakdown, three drops, instrumental",
+    "idea": "La più veloce dell'album: scatenata, con le corde secche dello shamisen giapponese.",
+    "lead": "shamisen"
+   }
+  ]
+ },
+ {
+  "id": "cybermetal",
+  "album": "Steel Republic",
+  "songs": [
+   {
+    "title": "Robot Boulevard",
+    "bpm": 126,
+    "prompt": "Industrial dance metal, 126 bpm, groovy short riff on distorted bass guitar, separated punchy notes, stomping four on the floor kick, metallic claps, tight guitar chugs, robot street mood, short intro, short breakdown, two drops, instrumental",
+    "idea": "Un basso sporco e una marcia da robot: pesante, ma fa muovere la testa.",
+    "lead": "distorted bass guitar"
+   },
+   {
+    "title": "Violet Thunder",
+    "bpm": 140,
+    "prompt": "Melodic cyber metal, 140 bpm, bold catchy riff on electric violin, short bowed separated notes, big straight rock drums, palm-muted guitars, dark synth bass, stormy sky mood, short intro, short build-up, two heavy drops, instrumental",
+    "idea": "Un violino elettrico sopra le chitarre pesanti, con aria di tempesta.",
+    "lead": "electric violin"
+   },
+   {
+    "title": "Titanium Scorpion",
+    "bpm": 148,
+    "prompt": "Middle Eastern cyber metal, 148 bpm, hypnotic short riff on hammered dulcimer, clear separated notes, heavy steady rock drums, low tuned guitar chugs, electronic percussion, desert machine mood, short intro, short breakdown, two drops, instrumental",
+    "idea": "Corde martellate dal suono orientale, come macchine giganti nel deserto.",
+    "lead": "hammered dulcimer"
+   },
+   {
+    "title": "Black Requiem",
+    "bpm": 156,
+    "prompt": "Dark cyber metal, 156 bpm, dramatic short riff on pipe organ, staccato separated notes, steady pounding kick, cracking snare, tight palm-muted guitars, grim engine room mood, short intro, short build-up, three heavy drops, instrumental",
+    "idea": "Un organo da cattedrale, cupo e solenne, spinto da chitarre pesanti.",
+    "lead": "pipe organ"
+   },
+   {
+    "title": "Blast Furnace",
+    "bpm": 176,
+    "prompt": "Industrial thrash metal, 176 bpm, menacing short riff on tubular bells, few clear separated notes, fast straight thrash beat, hard snare, razor sharp guitar chugs, burning factory mood, short intro, short breakdown, three brutal drops, instrumental",
+    "idea": "Campane minacciose dentro una fabbrica in fiamme: la più feroce di tutte.",
+    "lead": "tubular bells"
+   }
+  ]
+ },
+ {
+  "id": "drumandbass",
+  "album": "Deep Current",
+  "songs": [
+   {
+    "title": "Morning Ferry",
+    "bpm": 170,
+    "prompt": "Liquid drum and bass, 170 bpm, warm catchy riff on Rhodes electric piano, short separated notes, crisp steady two-step drums, smooth sub bass, bright seaside morning mood, short intro, short breakdown, two smooth drops, instrumental",
+    "idea": "Un pianoforte elettrico caldo e rilassato, come una mattina al mare.",
+    "lead": "electric piano"
+   },
+   {
+    "title": "Papaya Street",
+    "bpm": 172,
+    "prompt": "Latin drum and bass, 172 bpm, lively short riff on nylon guitar, plucked separated notes, straight two-step drums, light conga accents, round deep bass, colorful summer street mood, short intro, short build-up, two drops, instrumental",
+    "idea": "Una chitarra classica allegra e percussioni latine, in una strada d'estate.",
+    "lead": "nylon guitar"
+   },
+   {
+    "title": "Kalimba Jungle",
+    "bpm": 166,
+    "prompt": "Jungle drum and bass, 166 bpm, hypnotic short riff on wooden kalimba, clear separated notes, crisp straight breakbeat, strong steady snare, deep dub bass, humid rainforest night mood, short intro, short breakdown, two heavy drops, instrumental",
+    "idea": "La kalimba, strumento africano a lamelle, risuona in una foresta umida di notte.",
+    "lead": "kalimba"
+   },
+   {
+    "title": "Blazing Velocity",
+    "bpm": 174,
+    "prompt": "Dancefloor drum and bass, 174 bpm, triumphant short riff on bright trumpet, staccato separated notes, powerful two-step drums, huge snare, punchy reese bass, golden sunset mood, short intro, short build-up, three big drops, instrumental",
+    "idea": "Una tromba trionfale e luminosa, con una batteria potente al tramonto.",
+    "lead": "bright trumpet"
+   },
+   {
+    "title": "Monster Harbor",
+    "bpm": 178,
+    "prompt": "Jump up drum and bass, 178 bpm, rude catchy riff on foghorn bass, short separated notes with clear gaps, hard two-step drums, cracking snare, dirty sub hits, foggy harbor mood, short intro, short build-up, three savage drops, instrumental",
+    "idea": "Un basso che suona come la sirena di una nave: sfacciato e cattivo.",
+    "lead": "foghorn bass"
+   }
+  ]
+ }
+]

@@ -37,15 +37,14 @@ dai file di prima: zero campioni, quindi le mappe non cambiano. Se un brano pesa
 finale (giunta a 74,0 s). Il cliente pensava al drop di 2:27 come fine; dopo c'era un finale più forte con una chiusura vera.
 **Electro house (Stampede)** accelera da 128 a 135 bpm e dalla battuta 24 va in terzine: `triplets` e `bpmPath`, `MAPPING.md` §3.12.
 
-## Da generare (5), nell'ordine consigliato
+## Da generare: un album per genere (idea del cliente, 26 dicembre 2026)
 
-Questa lista il cliente la legge nell'artefatto «Prompt Suno mancanti»: quando arriva una canzone, toglierla **anche da lì**.
-
-1. **n. 3 Glitch hop**: `glitch hop, 110 bpm, straight 16th groove, punchy breakbeat, short catchy funky guitar riff, plucky synth stabs, tight bass, playful glitch fills, short intro, two energetic drops, instrumental`
-2. **n. 11 Trance**: `uplifting trance, 138 bpm, driving kick and offbeat bass, catchy plucked supersaw melody, short intro, short euphoric breakdown, snare roll build-ups, two massive emotional drops, instrumental`
-3. **n. 15 Future bass**: `future bass, 150 bpm, bright supersaw chord stabs, catchy plucky synth lead, punchy drums, big snare, colorful and playful, snare roll build-ups, two euphoric drops, short intro, instrumental`
-4. **n. 9 Techno**: `peak-time techno, 132 bpm, pounding four-on-the-floor kick, hypnotic short synth stab riff, industrial percussion, touches of acid, short intro, tense build-ups, two dark drops, instrumental`
-5. **n. 6 Electro swing**: `electro swing, 124 bpm, straight four-on-the-floor beat, punchy vintage brass stabs, catchy clarinet riff, upright bass, playful and bouncy, short intro, short breakdown, two big drops, instrumental`
+Venti album da sei canzoni, stesso genere ma ognuna diversa: 16 sono nel gioco, 104 da fare. Titoli, tempi e prompt sono in `docs/album.json`;
+il cliente li legge nell'artefatto «Album Party Tunnel» (prima «Prompt Suno mancanti»), pagina apposta semplice, fatta da `tools/album_page.py`.
+**Quando una canzone entra nel gioco**: toglierla da `album.json`, rifare la pagina e ripubblicarla, sempre.
+Prima i cinque generi che mancano: Glitch hop, Trance, Future bass, Techno, Electro swing (ultimo: lo swing leggero gli strumenti non lo seguono).
+Di trance vera non è mai arrivata nessuna: la vecchia Mandala Drive e Acid Euphoria sono psytrance.
+Nel gioco gli album non esistono ancora (oggi il menu è un elenco solo) e a 5,5 MB l'una 120 canzoni sono circa 650 MB: ne va parlato col cliente.
 
 ## Perché sono scritti così
 
