@@ -2,7 +2,7 @@
 // limits. No DOM: every fetch / decode is injected, so the policy is Node-testable.
 //
 //   const assets = createAssets({ fetchBytes, decode, fetchMap, canWarm });
-//   assets.setCatalog(songs, oldSongs);  // two separate lists, one memory budget (oldSongs: LEGACY-SHELF)
+//   assets.setCatalog(songs);
 //   assets.focus(songId, diffId)      // the player is looking at this song: load it first, then neighbours
 //   assets.loadMap(songId, diffId)    // Promise<map>          (cached; a failure can be retried)
 //   assets.getBuffer(songId)          // Promise<AudioBuffer>  (cached; downloads if needed)
@@ -40,7 +40,6 @@ export function createAssets({
   decodedBudget = DECODED_BUDGET,
 } = {}) {
   let songs = [];
-  let oldSongs = [];           // LEGACY-SHELF: never in the same background run as `songs`
   let focusId = null;
   let calmSince = 0;           // when the player last moved to a song
   let generation = 0;          // background run in charge (older ones stop at their next step)
@@ -50,7 +49,7 @@ export function createAssets({
   const audio = new Map();     // songId -> { bytes, done, job, progress, buffer, decoding, used }
   const maps = new Map();      // 'song:diff' -> { promise, done }
 
-  const song = (id) => songs.find((s) => s.id === id) || oldSongs.find((s) => s.id === id) || null;   // LEGACY-SHELF: oldSongs
+  const song = (id) => songs.find((s) => s.id === id) || null;
   function entry(id) {
     let a = audio.get(id);
     if (!a) { a = { bytes: null, done: false, job: null, progress: 0, buffer: null, decoding: null, used: 0 }; audio.set(id, a); }
@@ -175,8 +174,7 @@ export function createAssets({
   // ---- background ---------------------------------------------------------------------
   async function background(gen) {
     const stale = () => gen !== generation;
-    const list = oldSongs.some((s) => s.id === focusId) ? oldSongs : songs;   // LEGACY-SHELF: just `songs`
-    const order = preloadOrder(list, focusId, preload);
+    const order = preloadOrder(songs, focusId, preload);
     for (const id of order) {
       const s = song(id);
       await Promise.all(s.difficulties.map((d) => loadMap(id, d.id).catch((e) => { onBackgroundError(id, `map ${d.id}`, e); })));
@@ -211,7 +209,7 @@ export function createAssets({
   }
 
   return {
-    setCatalog(list, old = []) { songs = Array.isArray(list) ? list : []; oldSongs = old; },   // LEGACY-SHELF: old
+    setCatalog(list) { songs = Array.isArray(list) ? list : []; },
     focus, loadMap, getBuffer,
     hasBuffer(id) { const a = audio.get(id); return !!(a && a.buffer); },
     /** Snapshot for tests / debugging. */

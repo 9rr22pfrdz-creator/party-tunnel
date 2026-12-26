@@ -10,7 +10,6 @@
 //   store.recordResult(songId, diffId, results) -> { newRecord, best }
 //   store.isTutorialSeen() / store.setTutorialSeen()
 //   store.getLast() -> { songId, diffId } | null ; store.setLast(songId, diffId)
-//     LEGACY-SHELF: + main: { songId, diffId }, the main list's selection, when the song is an old one
 
 import { STORAGE_KEY, DEFAULT_SETTINGS } from './config.js';
 
@@ -84,8 +83,6 @@ export function createStorage(key = STORAGE_KEY, backup = null) {
     data.tutorialSeen = !!parsed.tutorialSeen;
     if (parsed.last && typeof parsed.last === 'object' && typeof parsed.last.songId === 'string') {
       data.last = { songId: parsed.last.songId, diffId: typeof parsed.last.diffId === 'string' ? parsed.last.diffId : 'easy' };
-      const m = parsed.last.main;                 // LEGACY-SHELF
-      if (m && typeof m === 'object') data.last.main = { songId: String(m.songId), diffId: String(m.diffId) };
     }
   }
   let rev = Math.max(num(main && main.rev, 0), num(copy && copy.rev, 0));
@@ -163,8 +160,8 @@ export function createStorage(key = STORAGE_KEY, backup = null) {
     setTutorialSeen(v = true) { data.tutorialSeen = !!v; persist(); },
 
     getLast() { return data.last ? { ...data.last } : null; },
-    setLast(songId, diffId, main = null) {              // LEGACY-SHELF: main
-      data.last = main ? { songId, diffId, main } : { songId, diffId };
+    setLast(songId, diffId) {
+      data.last = { songId, diffId };
       persist();
     },
 

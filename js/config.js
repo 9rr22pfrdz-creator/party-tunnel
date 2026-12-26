@@ -183,9 +183,6 @@ export function colorShiftMix(timeUntilHit, start = COLOR_SHIFT.START) {
 
 // ---- Misc -------------------------------------------------------------------
 export const STORAGE_KEY = 'partytunnel.v1';
-// LEGACY-SHELF (temporary, see docs/TODO.md): catalog of the four old songs, reached from a small button
-// on the song screen. null = no button, nothing fetched, their saved results are forgotten.
-export const LEGACY_CATALOG = 'legacy/catalog.json';
 export const DEFAULT_SETTINGS = {
   audioOffsetMs: 0,             // + = notes later (use with Bluetooth headphones)
   quality: 'auto',              // 'auto' | 'high' | 'low'

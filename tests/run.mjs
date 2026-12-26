@@ -10,7 +10,7 @@ import { catalogTests } from './catalog.mjs';
 import { inputTests } from './input.mjs';
 import { nativeTests } from './native.mjs';
 import { viewTests } from './view.mjs';
-import { legacyShelfTests } from './legacy-shelf.mjs';   // LEGACY-SHELF
+import { i18nTests } from './i18n.mjs';
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -598,7 +598,7 @@ for (const [name, fn] of catalogTests(assert)) test(name, fn);
 for (const [name, fn] of inputTests(assert)) test(name, fn);
 for (const [name, fn] of nativeTests(assert)) test(name, fn);
 for (const [name, fn] of viewTests(assert)) test(name, fn);
-for (const [name, fn] of legacyShelfTests(assert, chartChecks)) test(name, fn);   // LEGACY-SHELF
+for (const [name, fn] of await i18nTests(assert)) test(name, fn);
 
 // ---------------------------------------------------------------------------
 const filter = process.argv[2];

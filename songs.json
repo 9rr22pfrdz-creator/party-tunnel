@@ -1,65 +1,70 @@
 {
   "version": 1,
-  "songs": [
+  "albums": [
     {
-      "id": "synthwave",
-      "title": "Neon Horizon",
-      "genre": "Synthwave",
-      "artist": "",
-      "audio": "assets/audio/synthwave.mp3",
-      "bpm": 110,
-      "duration": 92.72,
-      "musicEnd": 92.53,
-      "preview": {
-        "start": 26.27,
-        "duration": 12
-      },
+      "id": "sunset",
+      "art": "sunset",
       "theme": {
-        "hueA": 325,
-        "hueB": 190
+        "hueA": 28,
+        "hueB": 325
       },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/synthwave.easy.json",
-          "noteCount": 136,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/synthwave.normal.json",
-          "noteCount": 194,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/synthwave.hard.json",
-          "noteCount": 281,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/synthwave.expert.json",
-          "noteCount": 349,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/synthwave.expertplus.json",
-          "noteCount": 495,
-          "level": 12
-        }
+      "songs": [
+        "moombahton",
+        "synthwave",
+        "nudisco",
+        "afrohouse"
       ]
     },
+    {
+      "id": "arcade",
+      "art": "arcade",
+      "theme": {
+        "hueA": 150,
+        "hueB": 300
+      },
+      "songs": [
+        "lostcartridge",
+        "chiptune",
+        "jerseyclub",
+        "happyhardcore"
+      ]
+    },
+    {
+      "id": "night",
+      "art": "night",
+      "theme": {
+        "hueA": 255,
+        "hueB": 190
+      },
+      "songs": [
+        "phonk1",
+        "phonk2",
+        "bigbeat",
+        "drumandbass"
+      ]
+    },
+    {
+      "id": "stage",
+      "art": "stage",
+      "theme": {
+        "hueA": 340,
+        "hueB": 45
+      },
+      "songs": [
+        "dubstep",
+        "electrohouse",
+        "psytrance",
+        "hardstyle",
+        "cybermetal"
+      ]
+    }
+  ],
+  "songs": [
     {
       "id": "moombahton",
       "title": "Tropic Voltage",
       "genre": "Moombahton",
+      "art": "palm",
       "artist": "",
       "audio": "assets/audio/moombahton.mp3",
       "bpm": 104,
@@ -112,9 +117,66 @@
       ]
     },
     {
+      "id": "synthwave",
+      "title": "Neon Horizon",
+      "genre": "Synthwave",
+      "art": "sun",
+      "artist": "",
+      "audio": "assets/audio/synthwave.mp3",
+      "bpm": 110,
+      "duration": 92.72,
+      "musicEnd": 92.53,
+      "preview": {
+        "start": 26.27,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 325,
+        "hueB": 190
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/synthwave.easy.json",
+          "noteCount": 136,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/synthwave.normal.json",
+          "noteCount": 194,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/synthwave.hard.json",
+          "noteCount": 281,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/synthwave.expert.json",
+          "noteCount": 349,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/synthwave.expertplus.json",
+          "noteCount": 495,
+          "level": 12
+        }
+      ]
+    },
+    {
       "id": "nudisco",
       "title": "Mirrorball Fever",
       "genre": "Nu-disco",
+      "art": "ball",
       "artist": "",
       "audio": "assets/audio/nudisco.mp3",
       "bpm": 123,
@@ -167,9 +229,290 @@
       ]
     },
     {
+      "id": "afrohouse",
+      "title": "Marimba Moon",
+      "genre": "Afro house",
+      "art": "vase",
+      "artist": "",
+      "audio": "assets/audio/afrohouse.mp3",
+      "bpm": 124,
+      "duration": 106.12,
+      "musicEnd": 105.88,
+      "preview": {
+        "start": 77.6,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 12,
+        "hueB": 78
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/afrohouse.easy.json",
+          "noteCount": 148,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/afrohouse.normal.json",
+          "noteCount": 228,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/afrohouse.hard.json",
+          "noteCount": 333,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/afrohouse.expert.json",
+          "noteCount": 433,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/afrohouse.expertplus.json",
+          "noteCount": 605,
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "lostcartridge",
+      "title": "Lost Cartridge",
+      "genre": "Glitch hop",
+      "art": "wires",
+      "artist": "",
+      "audio": "assets/audio/lostcartridge.mp3",
+      "bpm": 113,
+      "duration": 98.64,
+      "musicEnd": 98.16,
+      "preview": {
+        "start": 25.6,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 108,
+        "hueB": 345
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/lostcartridge.easy.json",
+          "noteCount": 147,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/lostcartridge.normal.json",
+          "noteCount": 221,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/lostcartridge.hard.json",
+          "noteCount": 307,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/lostcartridge.expert.json",
+          "noteCount": 352,
+          "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/lostcartridge.expertplus.json",
+          "noteCount": 518,
+          "level": 12
+        }
+      ]
+    },
+    {
+      "id": "chiptune",
+      "title": "Pixel Rush",
+      "genre": "Chiptune",
+      "art": "castle",
+      "artist": "",
+      "audio": "assets/audio/chiptune.mp3",
+      "bpm": 155,
+      "duration": 120.4,
+      "musicEnd": 120.07,
+      "preview": {
+        "start": 96.06,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 130,
+        "hueB": 215
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/chiptune.easy.json",
+          "noteCount": 172,
+          "level": 1
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/chiptune.normal.json",
+          "noteCount": 272,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/chiptune.hard.json",
+          "noteCount": 385,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/chiptune.expert.json",
+          "noteCount": 492,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/chiptune.expertplus.json",
+          "noteCount": 742,
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "jerseyclub",
+      "title": "Rubber City",
+      "genre": "Jersey club",
+      "art": "bounce",
+      "artist": "",
+      "audio": "assets/audio/jerseyclub.mp3",
+      "bpm": 142,
+      "duration": 115.4,
+      "musicEnd": 115.14,
+      "preview": {
+        "start": 13.51,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 85,
+        "hueB": 255
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/jerseyclub.easy.json",
+          "noteCount": 169,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/jerseyclub.normal.json",
+          "noteCount": 259,
+          "level": 5
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/jerseyclub.hard.json",
+          "noteCount": 365,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/jerseyclub.expert.json",
+          "noteCount": 481,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/jerseyclub.expertplus.json",
+          "noteCount": 681,
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "happyhardcore",
+      "title": "Sugar Rocket",
+      "genre": "Happy hardcore",
+      "art": "rainbow",
+      "artist": "",
+      "audio": "assets/audio/happyhardcore.mp3",
+      "bpm": 177,
+      "duration": 103.25,
+      "musicEnd": 103.02,
+      "preview": {
+        "start": 47.99,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 335,
+        "hueB": 55
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/happyhardcore.easy.json",
+          "noteCount": 149,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/happyhardcore.normal.json",
+          "noteCount": 230,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/happyhardcore.hard.json",
+          "noteCount": 329,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/happyhardcore.expert.json",
+          "noteCount": 436,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/happyhardcore.expertplus.json",
+          "noteCount": 622,
+          "level": 13
+        }
+      ]
+    },
+    {
       "id": "phonk1",
       "title": "Midnight Cowbell",
       "genre": "Drift phonk",
+      "art": "wheel",
       "artist": "",
       "audio": "assets/audio/phonk1.mp3",
       "bpm": 130,
@@ -225,6 +568,7 @@
       "id": "phonk2",
       "title": "Ghost Drift",
       "genre": "Drift phonk",
+      "art": "wheel",
       "artist": "",
       "audio": "assets/audio/phonk2.mp3",
       "bpm": 130,
@@ -277,394 +621,10 @@
       ]
     },
     {
-      "id": "dubstep",
-      "title": "Gravity Bloom",
-      "genre": "Melodic dubstep",
-      "artist": "",
-      "audio": "assets/audio/dubstep.mp3",
-      "bpm": 141,
-      "duration": 95.34,
-      "musicEnd": 95.15,
-      "preview": {
-        "start": 27.34,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 205,
-        "hueB": 320
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/dubstep.easy.json",
-          "noteCount": 133,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/dubstep.normal.json",
-          "noteCount": 197,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/dubstep.hard.json",
-          "noteCount": 262,
-          "level": 6
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/dubstep.expert.json",
-          "noteCount": 338,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/dubstep.expertplus.json",
-          "noteCount": 549,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "chiptune",
-      "title": "Pixel Rush",
-      "genre": "Chiptune",
-      "artist": "",
-      "audio": "assets/audio/chiptune.mp3",
-      "bpm": 155,
-      "duration": 120.4,
-      "musicEnd": 120.07,
-      "preview": {
-        "start": 96.06,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 130,
-        "hueB": 215
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/chiptune.easy.json",
-          "noteCount": 172,
-          "level": 1
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/chiptune.normal.json",
-          "noteCount": 272,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/chiptune.hard.json",
-          "noteCount": 385,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/chiptune.expert.json",
-          "noteCount": 492,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/chiptune.expertplus.json",
-          "noteCount": 742,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "afrohouse",
-      "title": "Marimba Moon",
-      "genre": "Afro house",
-      "artist": "",
-      "audio": "assets/audio/afrohouse.mp3",
-      "bpm": 124,
-      "duration": 106.12,
-      "musicEnd": 105.88,
-      "preview": {
-        "start": 77.6,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 12,
-        "hueB": 78
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/afrohouse.easy.json",
-          "noteCount": 148,
-          "level": 1
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/afrohouse.normal.json",
-          "noteCount": 228,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/afrohouse.hard.json",
-          "noteCount": 333,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/afrohouse.expert.json",
-          "noteCount": 433,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/afrohouse.expertplus.json",
-          "noteCount": 605,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "happyhardcore",
-      "title": "Sugar Rocket",
-      "genre": "Happy hardcore",
-      "artist": "",
-      "audio": "assets/audio/happyhardcore.mp3",
-      "bpm": 177,
-      "duration": 103.25,
-      "musicEnd": 103.02,
-      "preview": {
-        "start": 47.99,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 335,
-        "hueB": 55
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/happyhardcore.easy.json",
-          "noteCount": 149,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/happyhardcore.normal.json",
-          "noteCount": 230,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/happyhardcore.hard.json",
-          "noteCount": 329,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/happyhardcore.expert.json",
-          "noteCount": 436,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/happyhardcore.expertplus.json",
-          "noteCount": 622,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "cybermetal",
-      "title": "Chrome Riot",
-      "genre": "Cyber metal",
-      "artist": "",
-      "audio": "assets/audio/cybermetal.mp3",
-      "bpm": 163,
-      "duration": 126.8,
-      "musicEnd": 126.12,
-      "preview": {
-        "start": 87.92,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 185,
-        "hueB": 5
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/cybermetal.easy.json",
-          "noteCount": 194,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/cybermetal.normal.json",
-          "noteCount": 288,
-          "level": 5
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/cybermetal.hard.json",
-          "noteCount": 400,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/cybermetal.expert.json",
-          "noteCount": 509,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/cybermetal.expertplus.json",
-          "noteCount": 801,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "jerseyclub",
-      "title": "Rubber City",
-      "genre": "Jersey club",
-      "artist": "",
-      "audio": "assets/audio/jerseyclub.mp3",
-      "bpm": 142,
-      "duration": 115.4,
-      "musicEnd": 115.14,
-      "preview": {
-        "start": 13.51,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 85,
-        "hueB": 255
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/jerseyclub.easy.json",
-          "noteCount": 169,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/jerseyclub.normal.json",
-          "noteCount": 259,
-          "level": 5
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/jerseyclub.hard.json",
-          "noteCount": 365,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/jerseyclub.expert.json",
-          "noteCount": 481,
-          "level": 9
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/jerseyclub.expertplus.json",
-          "noteCount": 681,
-          "level": 13
-        }
-      ]
-    },
-    {
-      "id": "drumandbass",
-      "title": "Night Circuit",
-      "genre": "Drum and bass",
-      "artist": "",
-      "audio": "assets/audio/drumandbass.mp3",
-      "bpm": 175,
-      "duration": 98.92,
-      "musicEnd": 98.57,
-      "preview": {
-        "start": 65.82,
-        "duration": 12
-      },
-      "theme": {
-        "hueA": 155,
-        "hueB": 300
-      },
-      "difficulties": [
-        {
-          "id": "easy",
-          "label": "Facile",
-          "map": "maps/drumandbass.easy.json",
-          "noteCount": 143,
-          "level": 2
-        },
-        {
-          "id": "normal",
-          "label": "Medio",
-          "map": "maps/drumandbass.normal.json",
-          "noteCount": 219,
-          "level": 4
-        },
-        {
-          "id": "hard",
-          "label": "Difficile",
-          "map": "maps/drumandbass.hard.json",
-          "noteCount": 303,
-          "level": 7
-        },
-        {
-          "id": "expert",
-          "label": "Esperto",
-          "map": "maps/drumandbass.expert.json",
-          "noteCount": 381,
-          "level": 8
-        },
-        {
-          "id": "expertplus",
-          "label": "Esperto+",
-          "map": "maps/drumandbass.expertplus.json",
-          "noteCount": 580,
-          "level": 13
-        }
-      ]
-    },
-    {
       "id": "bigbeat",
       "title": "Heavy Traffic",
       "genre": "Big beat",
+      "art": "speaker",
       "artist": "",
       "audio": "assets/audio/bigbeat.mp3",
       "bpm": 134,
@@ -717,57 +677,114 @@
       ]
     },
     {
-      "id": "hardstyle",
-      "title": "Iron Sunrise",
-      "genre": "Hardstyle",
+      "id": "drumandbass",
+      "title": "Night Circuit",
+      "genre": "Drum and bass",
+      "art": "waves",
       "artist": "",
-      "audio": "assets/audio/hardstyle.mp3",
-      "bpm": 152,
-      "duration": 139.96,
-      "musicEnd": 139.65,
+      "audio": "assets/audio/drumandbass.mp3",
+      "bpm": 175,
+      "duration": 98.92,
+      "musicEnd": 98.57,
       "preview": {
-        "start": 109.05,
+        "start": 65.82,
         "duration": 12
       },
       "theme": {
-        "hueA": 290,
-        "hueB": 105
+        "hueA": 155,
+        "hueB": 300
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/hardstyle.easy.json",
-          "noteCount": 209,
+          "map": "maps/drumandbass.easy.json",
+          "noteCount": 143,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
-          "map": "maps/hardstyle.normal.json",
-          "noteCount": 324,
+          "map": "maps/drumandbass.normal.json",
+          "noteCount": 219,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/hardstyle.hard.json",
-          "noteCount": 441,
+          "map": "maps/drumandbass.hard.json",
+          "noteCount": 303,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
-          "map": "maps/hardstyle.expert.json",
-          "noteCount": 557,
+          "map": "maps/drumandbass.expert.json",
+          "noteCount": 381,
+          "level": 8
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/drumandbass.expertplus.json",
+          "noteCount": 580,
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "dubstep",
+      "title": "Gravity Bloom",
+      "genre": "Melodic dubstep",
+      "art": "fault",
+      "artist": "",
+      "audio": "assets/audio/dubstep.mp3",
+      "bpm": 141,
+      "duration": 95.34,
+      "musicEnd": 95.15,
+      "preview": {
+        "start": 27.34,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 205,
+        "hueB": 320
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/dubstep.easy.json",
+          "noteCount": 133,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/dubstep.normal.json",
+          "noteCount": 197,
+          "level": 4
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/dubstep.hard.json",
+          "noteCount": 262,
+          "level": 6
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/dubstep.expert.json",
+          "noteCount": 338,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
-          "map": "maps/hardstyle.expertplus.json",
-          "noteCount": 774,
-          "level": 12
+          "map": "maps/dubstep.expertplus.json",
+          "noteCount": 549,
+          "level": 13
         }
       ]
     },
@@ -775,6 +792,7 @@
       "id": "electrohouse",
       "title": "Stampede",
       "genre": "Electro house",
+      "art": "paw",
       "artist": "",
       "audio": "assets/audio/electrohouse.mp3",
       "bpm": 131,
@@ -830,6 +848,7 @@
       "id": "psytrance",
       "title": "Acid Euphoria",
       "genre": "Psytrance",
+      "art": "planet",
       "artist": "",
       "audio": "assets/audio/psytrance.mp3",
       "bpm": 144,
@@ -882,57 +901,114 @@
       ]
     },
     {
-      "id": "lostcartridge",
-      "title": "Lost Cartridge",
-      "genre": "Glitch hop",
+      "id": "hardstyle",
+      "title": "Iron Sunrise",
+      "genre": "Hardstyle",
+      "art": "drum",
       "artist": "",
-      "audio": "assets/audio/lostcartridge.mp3",
-      "bpm": 113,
-      "duration": 98.64,
-      "musicEnd": 98.16,
+      "audio": "assets/audio/hardstyle.mp3",
+      "bpm": 152,
+      "duration": 139.96,
+      "musicEnd": 139.65,
       "preview": {
-        "start": 25.6,
+        "start": 109.05,
         "duration": 12
       },
       "theme": {
-        "hueA": 108,
-        "hueB": 345
+        "hueA": 290,
+        "hueB": 105
       },
       "difficulties": [
         {
           "id": "easy",
           "label": "Facile",
-          "map": "maps/lostcartridge.easy.json",
-          "noteCount": 147,
-          "level": 1
+          "map": "maps/hardstyle.easy.json",
+          "noteCount": 209,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
-          "map": "maps/lostcartridge.normal.json",
-          "noteCount": 221,
+          "map": "maps/hardstyle.normal.json",
+          "noteCount": 324,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
-          "map": "maps/lostcartridge.hard.json",
-          "noteCount": 307,
+          "map": "maps/hardstyle.hard.json",
+          "noteCount": 441,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
-          "map": "maps/lostcartridge.expert.json",
-          "noteCount": 352,
-          "level": 8
+          "map": "maps/hardstyle.expert.json",
+          "noteCount": 557,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
-          "map": "maps/lostcartridge.expertplus.json",
-          "noteCount": 518,
+          "map": "maps/hardstyle.expertplus.json",
+          "noteCount": 774,
           "level": 12
+        }
+      ]
+    },
+    {
+      "id": "cybermetal",
+      "title": "Chrome Riot",
+      "genre": "Cyber metal",
+      "art": "gear",
+      "artist": "",
+      "audio": "assets/audio/cybermetal.mp3",
+      "bpm": 163,
+      "duration": 126.8,
+      "musicEnd": 126.12,
+      "preview": {
+        "start": 87.92,
+        "duration": 12
+      },
+      "theme": {
+        "hueA": 185,
+        "hueB": 5
+      },
+      "difficulties": [
+        {
+          "id": "easy",
+          "label": "Facile",
+          "map": "maps/cybermetal.easy.json",
+          "noteCount": 194,
+          "level": 2
+        },
+        {
+          "id": "normal",
+          "label": "Medio",
+          "map": "maps/cybermetal.normal.json",
+          "noteCount": 288,
+          "level": 5
+        },
+        {
+          "id": "hard",
+          "label": "Difficile",
+          "map": "maps/cybermetal.hard.json",
+          "noteCount": 400,
+          "level": 7
+        },
+        {
+          "id": "expert",
+          "label": "Esperto",
+          "map": "maps/cybermetal.expert.json",
+          "noteCount": 509,
+          "level": 9
+        },
+        {
+          "id": "expertplus",
+          "label": "Esperto+",
+          "map": "maps/cybermetal.expertplus.json",
+          "noteCount": 801,
+          "level": 13
         }
       ]
     }
