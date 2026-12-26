@@ -293,7 +293,7 @@
       "art": "guitar",
       "artist": "",
       "audio": "assets/audio/ambercoast.mp3",
-      "bpm": 135.5,
+      "bpm": 135,
       "duration": 148.0,
       "musicEnd": 147.65,
       "preview": {
@@ -517,7 +517,7 @@
       "art": "comet",
       "artist": "",
       "audio": "assets/audio/papercomet.mp3",
-      "bpm": 164.5,
+      "bpm": 164,
       "duration": 94.36,
       "musicEnd": 93.81,
       "preview": {
