@@ -9,17 +9,16 @@
 #   53     THE SIGNATURE, the paper comet: both thumbs on every 8th, one climbs while the other falls, up against down, seven doubles; it lands on 54:00. The passage to film
 #   56-63  the music box breathes, then the groove far away
 # Left out on purpose: the soft notes of the arpeggio on odd steps, the second clap of the flams, the hat under a double.
-# Warnings kept. off-sound 3:11 3:12 47:12: the roll of claps and the crash. view-portrait/small: 8ths of one thumb at this speed show each arrow 0.32 s before the cut,
+# Warnings kept. off-sound 3:11 3:12 47:11 47:12: the roll of claps and the crash. view-portrait/small: 8ths of one thumb at this speed show each arrow 0.32 s before the cut,
 # the level allows 0.28. position, vertical-run: this fast, straight strokes in the outer lanes are the ones that can be read.
 
 k    = 0 D00, 4 U01, 8 D00, 12 U01
 ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
+kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
 # drums: kick, snare 4 12, open hat 10 14 (2 6)
 da   = 0 D00, 4 U01, 8 D00, 10 U01, 12 D00, 14 U01
 das  = 0 DO00, 4 UI01, 8 DO00, 10 UI01, 12 DO00, 14 UI01
 d8   = 0 D00, 2 U01, 4 D00, 6 U01, 8 D00, 10 U01, 12 D00, 14 U01
-dc   = 0 D00, 2 U01, 4 D00, 8 U01, 10 D00, 12 U01
-dcs  = 0 DO00, 2 UI01, 4 DO00, 8 UI01, 10 DO00, 12 UI01
 # the hook whole: 0 4 8 (10) 11 13 (14) | 2 4 6 8 10 12 14
 ha   = 0 D02, 4 U01, 8 D01, 11 U01, 13 D01
 hb   = 2 U00, 4 D01, 6 U00, 8 D01, 10 U02, 12 D01, 14 U01
@@ -48,10 +47,10 @@ upa  = 0 D00, 4 U01, 8 D01, 11 U02
  8 | das                     | ha
  9 | ks                      | hb
 10 | da                      | has
-11 | ks                      | 2 U00, 4 D01, 6 U00, 8 D01, 12 U02
+11 | kw                      | 2 U00, 4 D01, 6 U00, 8 D01, 12 U02
 12 | da                      | ha
 13 | k                       | hbs
-14 | 0 D00, 4 U01, 8 D01, 10 U02, 14 D11 | 2 D11, 6 U02, 10 D02, 14 U01
+14 | 0 D00, 4 U01, 10 D01, 12 UI01, 14 D11 | 2 D11, 6 U02, 10 D02, 14 U01
 15 | 4 U01, 9 D00, 11 U01    | 2 D01, 6 U01, 8 D01, 10 U02, 12 D02
 # second half: right = kick, left = stab, the run 6 7 8 9 10 between them
 16 | s1                      | 0 U11, 4 D00, 7 U01, 9 D01, 12 U01
@@ -59,16 +58,16 @@ upa  = 0 D00, 4 U01, 8 D01, 11 U02
 18 | s1s                     | g2
 19 | 2 U02, 6 D11, 10 U02, 14 D11 | k
 20 | s2                      | g1
-21 | 2 D02, 6 U11, 10 D02, 14 U01 | 0 U01, 4 D00, 6 U01, 10 D00, 14 U11
+21 | 2 D02, 6 U11, 10 D02, 14 U01 | 0 U01, 4 D00, 10 U01, 12 D01, 14 U01
 22 | k                       | 2 D00, 6 U10, 10 D01, 14 U11
 23 | upa                     | 2 D01, 6 U11, 10 D01, 12 U02
 # drop 2: the cascade over the whole kit
-24 | dcs                     | ca
-25 | k                       | 2 D02, 4 U01, 6 D00, 12 U01
-26 | dc                      | cas
-27 | ks                      | 2 D02, 4 U01, 6 D00, 12 U01
-28 | dcs                     | ca
-29 | ks                      | 2 D02, 4 U01, 6 D00, 12 U01
+24 | das                     | ca
+25 | k                       | 2 D02, 6 U00, 8 D01, 12 U01
+26 | da                      | cas
+27 | kw                      | 2 D02, 6 U00, 8 D01, 12 U01
+28 | das                     | ca
+29 | ks                      | 2 D02, 6 U00, 8 D01, 12 U01
 # break
 30 | 0 D00, 12 U12           | 0 D00, 4 U11, 8 D01, 14 U01
 31 | 4 D02, 12 U11           | 0 D02, 8 U01
@@ -90,7 +89,7 @@ upa  = 0 D00, 4 U01, 8 D01, 11 U02
 44 | das                     | ha
 45 | k                       | hbs
 46 | k                       | 0 D02, 6 U02, 10 D11, 14 U02
-47 | 4 D01, 8 U02            | 2 D10, 6 U01, 10 D01, 12 U02
+47 | 4 D01, 6 U01, 8 D01, 11 U02 | 2 D10, 6 U01, 10 D01, 12 U02
 # last drop: thumbs swapped; 53 = one thumb climbs while the other falls
 48 | ha                      | das
 49 | hb                      | ks

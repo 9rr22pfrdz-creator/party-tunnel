@@ -54,7 +54,7 @@
 42 | 4 D01                   | 0 U02, 8 D01
 43 | 6 U02                   | -
 44 | 0 DO00                  | 8 UO01
-45 | 0 UI01                  | 10 DI01
+45 | 0 UI01                  | 6 DI01
 46 | 0 D00                   | 8 U01
 47 | 4 U01                   | -
 # last drop: thumbs swapped

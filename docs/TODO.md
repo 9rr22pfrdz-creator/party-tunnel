@@ -160,7 +160,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | psytrance · Acid Euphoria | 13 | 813 (580) | 6.0 | 8.5 | 68–71: gli ingranaggi, un pollice gira ogni 2 sedicesimi e l’altro ogni 3 |
 | lostcartridge · Lost Cartridge | 12 | 518 (352) | 5.4 | 7.3 | 40–43: il «codice segreto» ↑↑↓↓←→←→, prima da solo e poi sull'ultimo drop |
 | ambercoast · Amber Coast | 12 | 800 (609) | 5.6 | 7.8 | 72–79: la pennata della pausa torna sull'ultimo drop, tutti e due i pollici insieme |
-| papercomet · Paper Comet | 13 | 558 (384) | 6.1 | 8.5 | 53: la cometa, un pollice sale mentre l'altro scende, sette doppie di fila |
+| papercomet · Paper Comet | 13 | 560 (386) | 6.1 | 8.5 | 53: la cometa, un pollice sale mentre l'altro scende, sette doppie di fila |
 
 Punti da guardare quando il cliente prova (ritocchi già pensati, battute contate da 0):
 

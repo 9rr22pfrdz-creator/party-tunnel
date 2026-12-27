@@ -131,7 +131,7 @@
     {"id": 87, "t": 64.6113, "lane": 0, "row": 0, "hand": "L", "dir": "DL", "chain": null},
     {"id": 88, "t": 65.3406, "lane": 3, "row": 1, "hand": "R", "dir": "UR", "chain": null},
     {"id": 89, "t": 66.0695, "lane": 0, "row": 1, "hand": "L", "dir": "UR", "chain": null},
-    {"id": 90, "t": 66.9805, "lane": 3, "row": 1, "hand": "R", "dir": "DL", "chain": null},
+    {"id": 90, "t": 66.6161, "lane": 3, "row": 1, "hand": "R", "dir": "DL", "chain": null},
     {"id": 91, "t": 67.5267, "lane": 0, "row": 0, "hand": "L", "dir": "D", "chain": null},
     {"id": 92, "t": 68.2547, "lane": 3, "row": 1, "hand": "R", "dir": "U", "chain": null},
     {"id": 93, "t": 69.3467, "lane": 0, "row": 1, "hand": "L", "dir": "U", "chain": null},

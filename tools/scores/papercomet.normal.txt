@@ -1,8 +1,9 @@
 # Paper Comet, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
-# One thumb has the kick, 0 and 8, the other ONE note of the hook in every bar: 14 | 6, the one that leaves the beat. Part 2: 2 10 | 6, the stab right after the kick.
+# One thumb has the kick, 0 and 8, the other ONE note of the hook in every bar: 14 | 6, the one that leaves the beat; the second phrase starts with one more, 4 14 (12 52),
+# and the last bar of a phrase has the high note on 12 (11 51). Part 2: 2 10 | 6, the stab right after the kick.
 # 24-29 the cascade on the beat, thumb after thumb, high and low. 32-35 bells 0 6 12. 40-43 the voice, thumb after thumb, 0 4 8 | 2 6 10. 56-59 two notes a bar.
 # After every crash a rest: 7 15 23 31 39 47 55.
-# Warnings kept. drop 24: see the Difficile. accents: the doubles stand where parts begin. sections: the kick never leaves for long.
+# Warnings kept. drop 24: see the Difficile. density-jump 10: 11 and 12 have one note more than 8-10, the end of a phrase and the start of the next. accents: the doubles stand where parts begin. sections: the kick never leaves for long.
 
 half = 0 D00, 8 U01
 hals = 0 DO00, 8 UI01
@@ -18,8 +19,8 @@ hals = 0 DO00, 8 UI01
  8 | half                    | 0 D02, 14 U02
  9 | half                    | 6 D11
 10 | hals                    | 14 UO02
-11 | hals                    | 6 DI01
-12 | half                    | 14 U02
+11 | hals                    | 6 DI01, 12 UO02
+12 | half                    | 4 D11, 14 U02
 13 | half                    | 6 D11
 14 | 0 D00, 10 U01           | 6 U02, 14 D02
 15 | 2 D01                   | 6 U02
@@ -34,9 +35,9 @@ hals = 0 DO00, 8 UI01
 23 | 2 U01                   | 6 D01
 # drop 2: the cascade, thumb after thumb on the beat
 24 | 0 D02, 8 U02            | 4 U11, 14 D01
-25 | 0 DI02, 8 UO02          | 4 UO01
-26 | 0 D02, 8 U02            | 4 D01, 14 U01
-27 | 0 DI02, 8 UO02          | 4 DI01
+25 | 0 DI02, 8 UO02          | 4 UO01, 12 DI01
+26 | 0 D02, 8 U02            | 4 U11, 14 D01
+27 | 0 DI02, 8 UO02          | 4 UO01, 12 DI01
 28 | 0 D02, 8 U02            | 4 U11, 14 D01
 29 | 0 DI02, 8 UO02          | 4 UO01
 # break
@@ -45,29 +46,29 @@ hals = 0 DO00, 8 UI01
 # half time: the bells
 32 | 0 D00, 6 U11            | 0 D01, 12 U12
 33 | 0 DO00, 6 UI01          | 12 D01
-34 | 0 D00                   | 6 U12
-35 | 0 U01                   | 6 D01
-36 | half                    | 6 U12
+34 | 0 D00                   | 6 U02, 12 D11
+35 | 0 U01                   | 6 U12
+36 | half                    | 6 D11, 12 U02
 37 | half                    | 6 D01
-38 | 0 D00                   | 4 U01, 10 D02
-39 | 0 U01                   | 0 U01
+38 | 0 D00, 8 U01            | 4 U01, 10 D02
+39 | 0 D01, 8 U02            | 0 U01, 8 D01
 # the voice: thumb after thumb
-40 | 4 D11                   | 0 D02, 8 U01
-41 | 2 U02, 12 D01           | 8 D11
-42 | 4 U01, 14 D01           | 0 U02, 8 D01
-43 | 6 U02                   | 2 U01, 12 D02
-44 | hals                    | 14 UO02
-45 | hals                    | 10 DI01
+40 | 4 D11                   | 0 U02, 8 D01
+41 | 2 U02, 12 D01           | 8 U11
+42 | 4 U01, 14 D01           | 0 D02, 8 U01
+43 | 6 U02                   | 2 D01, 12 U02
+44 | hals                    | 4 DI01, 14 UO02
+45 | hals                    | 6 DI01
 46 | half                    | 4 U01, 12 D01
 47 | -                       | 4 U01
 # last drop: thumbs swapped, the tune gets one note more
 48 | 0 D02, 14 U02           | half
 49 | 6 D11                   | half
 50 | 0 UO02, 14 DI02         | hals
-51 | 6 UO01                  | hals
-52 | 0 D02, 14 U02           | half
-53 | 6 D11                   | half
-54 | 0 U01                   | 0 D00, 6 U02, 14 D02
+51 | 6 UO01, 12 DI02         | hals
+52 | 4 UO01, 14 D02          | half
+53 | 6 U11                   | half
+54 | 0 D00, 10 U01           | 0 D00, 6 U02, 14 D02
 55 | -                       | 4 U01
 # music box
 56 | 0 D01, 8 U01            | 4 D02

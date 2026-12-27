@@ -540,28 +540,28 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/papercomet.normal.json",
-          "noteCount": 188,
+          "noteCount": 200,
           "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/papercomet.hard.json",
-          "noteCount": 300,
+          "noteCount": 301,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/papercomet.expert.json",
-          "noteCount": 384,
+          "noteCount": 386,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/papercomet.expertplus.json",
-          "noteCount": 558,
+          "noteCount": 560,
           "level": 13
         }
       ]
