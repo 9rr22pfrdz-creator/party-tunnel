@@ -76,7 +76,7 @@ async function song(id) {
 const tick = createClock(); let floor = -9;
 function time(at) { if (!node) return clock; const p = performance.now() / 1000, t = tick.now(ac.currentTime, p, at) - tick.latency(ac) - startAt; return at ? floor = Math.max(floor, t) : t; }      // at: the instant of this picture; pictures never go backwards
 /** When a touch happened, not when we got to know of it. */
-const when = (e) => { const late = performance.now() - e.timeStamp; return time() - (late > 0 && late < 100 ? late / 1000 : 0); };
+const when = (e) => { const late = performance.now() - e.timeStamp; return time() - (late > 0 && late < 1000 ? late / 1000 : 0); };
 function stopSound() { if (node) { try { node.stop(); } catch (e) { /* already over */ } node = null; } }
 async function begin(lead = 0.05) {
   const my = ++loading; stopSound(); newRound();
