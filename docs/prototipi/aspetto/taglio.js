@@ -1,5 +1,5 @@
 // The cut of the player. There is only one ribbon: the path of the thumb. When a block is cut that same path swells, starts a little before the
-// point where the thumb began and shoots a little past the fingertip, then goes out quickly. A good streak makes it longer and wider.
+// point where the thumb began and shoots a little past the fingertip, then goes out quickly. A good streak makes it longer, hardly wider.
 const KEEP = 0.15, GROW = 0.055, FADE = 0.17, N = 26, out = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
 export function createCuts() {
@@ -42,7 +42,7 @@ export function createCuts() {
         }
         const a = t - s.t0, g = out(a / GROW), u = s.live ? 0 : Math.max(0, (t - s.end) / (s.fade || FADE)); if (u >= 1) { s.gone = true; continue; } any = true;
         const k = s.power, R = trace(s.P, box * (0.40 + 0.75 * k) * g, box * (0.38 + 0.85 * k) * g + box * 0.35 * out(u), box * 0.5); if (!R) continue;
-        const W = box * (0.085 + 0.075 * k) * Math.pow(1 - u, 1.2), tail = 0.6 * u * u;
+        const W = box * (0.060 + 0.028 * k) * Math.pow(1 - u, 1.2), tail = 0.6 * u * u;
         ribbon(c, R, (p) => { const q = (p.s - tail) / (1 - tail); if (q <= 0 || q >= 1) return 0; const now = Math.pow(Math.sin(Math.PI * Math.pow(q, 1.5)), 0.75) * W, was = 7 * Math.min(1, Math.max(0, 1 - (s.t0 - p.t) / KEEP)) * Math.min(1, (1 - q) * 6); return was + (now - was) * g; }, skin(colors[s.hand]));
       }
       strokes = strokes.filter((s) => !s.gone);
