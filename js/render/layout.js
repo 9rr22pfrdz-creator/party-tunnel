@@ -5,7 +5,7 @@
 // camera down (which would keystone the grid) we use an off-axis projection
 // ("lens shift"): the vanishing point of the corridor is placed where we want
 // it on screen, above the grid, so the floor is visible and the notes fan out
-// from the far end exactly like the Beat Saber view — while the hit grid stays
+// from the far end — while the hit grid stays
 // an undistorted rectangle that we can size precisely per aspect ratio.
 //
 // Screen mapping of a world point (X, Y, z):  d = CAM_DIST - drawZ(z)

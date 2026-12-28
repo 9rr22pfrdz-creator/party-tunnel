@@ -1,5 +1,14 @@
 # Da fare / da ricordare
 
+## Aspetto nuovo (prototipo, in attesa del parere del cliente)
+
+Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vedersi, al gioco per visore che lo ha ispirato. Vuole mondi ispirati agli album, «ma devono essere fighi»; i blocchi che si dividono in due gli piacciono, cerchi, esagoni e semicerchi no. **Il gioco non si tocca** finché non sceglie.
+
+- Prototipo in `docs/prototipi/aspetto/`: `kit.js` (disegno piatto, strada che curva), `note.js` (cinque note: pacco regalo, pixel, lanterna, caramella, gelatina), `mondi/` (uno per album), `prova.js` (pagina: suona da sola o si prova con i pollici, con le regole vere).
+- `python3 docs/prototipi/aspetto/prepara.py` taglia i pezzi di canzone; `sh docs/prototipi/aspetto/pagina.sh CARTELLA` fa la cartella da aprire ovunque.
+- Colori delle mani: arancio → giallo a sinistra, petrolio → menta a destra (non più rosso e blu). Restano la freccia bianca bassa e larga dal lato dove parte il taglio e una striscia lungo il taglio.
+- Se piace, da portare nel gioco: `environment.js`, `notes.js`, `fx2d.js`, cubo dei menu, colori nei testi della pratica («solo rossi / solo blu»), icona, nomi di Esperto ed Esperto+, prova con occhi daltonici, prove di velocità sul telefono.
+
 ## Versione 1.7.0: i menu nuovi, gli album, la pratica, le lingue (26 dicembre 2026)
 
 **Com'è fatto** (approvato dal cliente sul prototipo, `docs/prototipi/menu/`):
