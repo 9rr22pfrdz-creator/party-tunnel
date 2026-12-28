@@ -9,25 +9,28 @@ float fb(vec3 p,int o){float a=.5,s=0.;for(int i=0;i<9;i++){if(i>=o)break;s+=a*n
 float rd(vec3 p,int o){float a=.5,s=0.;for(int i=0;i<9;i++){if(i>=o)break;s+=a*(1.-abs(n3(p)*2.-1.));p=p*2.07+vec3(5.3,11.7,2.1);a*=.5;}return s;}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 `;
+/** Smaller pictures for slow machines. */
+export const BAKE = { k: 1 };
 const cam = new THREE.Camera(), quad = new THREE.PlaneGeometry(2, 2);
 /** Paints a picture once. frag writes o (rgba) from uv; ball: P is the point of the sphere under uv (a skin to wrap). */
-function paint(gl, w, h, frag, { ball = false, float = false, uni = {}, near = false } = {}) {
+export function paint(gl, w, h, frag, { ball = false, float = false, uni = {}, near = false } = {}) {
+  if (!float) { w = Math.round(w * BAKE.k); h = Math.round(h * BAKE.k); }
   const t = new THREE.WebGLRenderTarget(w, h, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer: false, generateMipmaps: !float, minFilter: float ? (near ? THREE.NearestFilter : THREE.LinearFilter) : THREE.LinearMipmapLinearFilter, magFilter: near ? THREE.NearestFilter : THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: ball ? THREE.ClampToEdgeWrapping : THREE.MirroredRepeatWrapping, anisotropy: float ? 1 : 8 });
   const m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: uni, vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `${NOISE}varying vec2 vU;${Object.keys(uni).map((k) => `uniform sampler2D ${k};`).join('')}void main(){vec2 uv=vU;vec4 o=vec4(0.,0.,0.,1.);${ball ? 'float lo=uv.x*6.28318,la=(uv.y-.5)*3.14159;vec3 P=vec3(sin(lo)*cos(la),sin(la),cos(lo)*cos(la));' : ''}${frag}gl_FragColor=o;}` });
   const s = new THREE.Scene(); s.add(new THREE.Mesh(quad, m)); s.children[0].frustumCulled = false;
-  gl.setRenderTarget(t); gl.render(s, cam); gl.setRenderTarget(null); m.dispose(); return t.texture;
+  gl.setRenderTarget(t); gl.render(s, cam); gl.setRenderTarget(null); m.dispose(); t.texture.userData = { rt: t }; return t.texture;
 }
-const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (a) => new THREE.Vector3(...a);
+export const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (a) => new THREE.Vector3(...a);
 /** A square on the sky, uSize wide each way from uPos (in widths of the short side, from the point the notes come from). */
-function plate(frag, uni, order, head = '') {
+export function plate(frag, uni, order, head = '') {
   const m = new THREE.Mesh(quad, new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...U, uOff: { value: V2(0, 0) }, ...uni },
-    vertexShader: 'uniform vec2 uRes,uHor,uPos,uOff;uniform float uSize;varying vec2 vQ;varying vec2 vP;void main(){vQ=position.xy*uSize;float s=min(uRes.x,uRes.y),w=max(1.,uRes.x/s*.9);float k=clamp((1.-uHor.y)*uRes.y/s/.78,.5,1.);vP=uPos*vec2(w,k)+(uOff+vQ)*k;gl_Position=vec4((vP*s/uRes+uHor)*2.-1.,1.,1.);}',
-    fragmentShader: `precision highp float;uniform float uTime,uBeat,uKick,uMid,uProg;varying vec2 vQ,vP;mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}${head}void main(){vec3 c=vec3(0.);float a=0.;${frag} gl_FragColor=vec4(c,a);}` }));
+    vertexShader: 'uniform vec2 uCam;uniform vec2 uRes,uHor,uPos,uOff;uniform float uSize;varying vec2 vQ;varying vec2 vP;void main(){vQ=position.xy*uSize;float s=min(uRes.x,uRes.y),w=max(1.,uRes.x/s*.9);float k=clamp((1.-uHor.y)*uRes.y/s/.78,.5,1.);vP=uPos*vec2(w,k)+(uOff+vQ)*k;float cR=cos(uCam.y),sR=sin(uCam.y);vec2 z=mat2(cR,sR,-sR,cR)*vP*uCam.x;gl_Position=vec4((z*s/uRes+uHor)*2.-1.,1.,1.);}',
+    fragmentShader: `precision highp float;uniform float uTime,uBeat,uBar,uCount,uKick,uMid,uProg,uFly,uGo,uWarp,uFlash,uShock,uMode;uniform vec3 uA,uB;varying vec2 vQ,vP;float hx(float n){return fract(sin(n*127.1)*43758.5453);}mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}${head}void main(){vec3 c=vec3(0.);float a=0.;${frag} gl_FragColor=vec4(c,a);}` }));
   m.frustumCulled = false; m.renderOrder = order; return m;
 }
 /** A planet: skin (rgb + height), light from L, air, and rings if any. extra: more shader (N, day, u, v are there). */
-function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 14, spin = 0.004, start = 0, tilt = 0, lat = 0, bump = 0, ring = null, extra = '', move = null, order = -80 }) {
+export function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 14, spin = 0.004, start = 0, tilt = 0, lat = 0, bump = 0, ring = null, extra = '', move = null, order = -80 }) {
   const uni = { tM: { value: skin }, tX: { value: more || skin }, uPos: { value: V2(...pos) }, uSize: { value: r * (ring ? ring.out + 0.1 : 1.6) }, uR: { value: r }, uL: { value: V3(L).normalize() }, uAir: { value: V3(air) }, uTurn: { value: V3([start, tilt, lat]) } };
   const m = plate(/* glsl */`
   vec2 q=vQ/uR; float r=length(q),px=fwidth(r)*1.2; vec3 L=uL;
@@ -42,6 +45,7 @@ function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 14, spin
   ${ring ? `vec2 w=rR*q; float wy=w.y/sin(rT),k=length(vec2(w.x,wy)); if(k>${ring.in.toFixed(2)}&&k<${ring.out.toFixed(2)}&&(w.y<0.||r>1.)){ vec3 P3=vec3(w.x,w.y,-wy*cos(rT)); float dl=dot(P3,Lr); float sh=dl<0.&&length(P3-Lr*dl)<1.?.06:1.; float D=band1(k); vec3 rc=mix(${glsl(ring.c1)},${glsl(ring.c2)},fract(sin(floor(k*38.)*12.9)*437.5)*.6+.2)*(.35+.65*D)*sh; c=mix(c,rc,D*.92); a=max(a,D*.92);}` : ''}`,
   uni, order, ring ? `uniform sampler2D tM,tX;uniform float uR;uniform vec3 uL,uAir,uTurn;float hh(float n){return fract(sin(n*127.1)*43758.5);}float nn(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hh(i),hh(i+1.),f);}
     float band1(float k){float x=(k-${ring.in.toFixed(2)})/${(ring.out - ring.in).toFixed(2)};float d=.25+.75*nn(k*22.);d*=.55+.45*nn(k*90.);d*=smoothstep(0.,.05,x)*smoothstep(1.,.95,x);d*=1.-.9*smoothstep(.59,.6,x)*smoothstep(.66,.65,x);return clamp(d*1.15,0.,1.);}` : 'uniform sampler2D tM,tX;uniform float uR;uniform vec3 uL,uAir,uTurn;');
+  m.uni = uni;
   if (move) m.onBeforeRender = () => { const k = U.uProg.value, e = k * k * (3 - 2 * k); uni.uPos.value.set(pos[0] + (move[0] - pos[0]) * e, pos[1] + (move[1] - pos[1]) * e); };
   return m;
 }
@@ -52,7 +56,7 @@ const deep = (tex, { neb = 1, drift = 0.05, tint = '#dfe8ff' } = {}) => {
   m.material.uniforms.tN = { value: tex }; return m;
 };
 /** The dark in the middle: nothing bright behind the notes. */
-const hush = (k = 0.6) => plate(`float d=exp(-pow(vP.x/(.2-.22*min(0.,vP.y)),2.)*1.1)*smoothstep(.13,-.03,vP.y); a=d*${k.toFixed(2)};`, { uPos: { value: V2(0, 0) }, uSize: { value: 5 } }, -40);
+export const hush = (k = 0.6) => plate(`float d=exp(-pow(vP.x/(.2-.22*min(0.,vP.y)),2.)*1.1)*smoothstep(.13,-.03,vP.y); a=d*${k.toFixed(2)};`, { uPos: { value: V2(0, 0) }, uSize: { value: 5 } }, -40);
 /** The way: dark glass with thin lines. It takes the colour of what is around, softly, from the side where that is. */
 function way(scene, { a, b, side = 0 }) {
   const g = new THREE.Group(); g.name = 'path'; scene.add(g);
@@ -63,12 +67,12 @@ function way(scene, { a, b, side = 0 }) {
     float hL=uHit.x*step(x,0.)+uHit.y*step(0.,x); c+=mix(uHandL,uHandR,step(0.,x))*hL*.16*(1.-smoothstep(0.,20.,d)); a*=step(e,1.255)*fz;` }));
 }
 const dust = (tint, n = 90) => { const R = rng(5), I = []; for (let i = 0; i < n; i++) { const s = R() < 0.5 ? -1 : 1; I.push({ x: s * (2.2 + R() * 9), y: -3 + R() * 11, z: R() * 100, s: 0.5 + R() }); } return stream(new Solid().box(0.018, 0.018, 0.55, { c: tint, glow: 1 }).geo(), I, 100, { transparent: true, frag: 'a=.5*smoothstep(95.,50.,vD);' }); };
-function rock(seed) {
+export function rock(seed) {
   const g = new THREE.SphereGeometry(1, 22, 15), P = g.attributes.position, r = rng(seed), K = Array.from({ length: 9 }, () => [r() * 6 - 3, r() * 6 - 3, r() * 6 - 3, r() * 6.3, 0.05 + r() * 0.1]);
   for (let i = 0; i < P.count; i++) { let [x, y, z] = [P.getX(i), P.getY(i), P.getZ(i)], k = 1; for (const [a, b, c, f, m] of K) k += m * Math.sin(a * x * 1.4 + b * y * 1.4 + c * z * 1.4 + f); k = 0.75 + (k - 0.75) * 0.9; P.setXYZ(i, x * k * 1.25, y * k * 0.85, z * k); }
   g.computeVertexNormals(); return g;
 }
-const base = { fog: '#04050b', fogR: [55, 100], shade: '#0b0f1c', ui: '#0a0e1c', step: 6, flat: true, bend: 0.00028, dark: true };
+export const base = { fog: '#04050b', fogR: [55, 100], shade: '#0b0f1c', ui: '#0a0e1c', step: 6, flat: true, bend: 0.00028, dark: true };
 
 // ---- 1. dawn over the Earth
 export const terra = { look: { ...base, notes: 'cristallo', sun: [0.7, 0.3, -0.2] }, async build(scene, gl) {
@@ -110,10 +114,12 @@ export const anelli = { look: { ...base, notes: 'cristallo', sun: [-0.75, 0.55, 
   scene.add(dust('#ffd9bf', 60));
 } };
 
+/** Where each ray ends after passing by the hole: the disc seen directly, and seen again bent over it. */
+export const bent = (gl) => paint(gl, 1280, 1280, `vec2 s=(uv*2.-1.)*9.; float inc=.155; vec3 ro=vec3(0.,sin(inc),cos(inc))*26.; vec3 f=-normalize(ro),r=vec3(1.,0.,0.),up=cross(r,f); up=-up; vec3 rd=normalize(f*26.+r*s.x+up*s.y); vec3 p=ro+rd*14.,v=rd; float hh=dot(cross(p,v),cross(p,v)); vec2 A=vec2(0.),B=vec2(0.); int k=0;
+    for(int i=0;i<420;i++){ float R=length(p); if(R<1.02||R>40.)break; float dt=clamp(R*.035,.02,.35); vec3 ac=-1.5*hh*p/pow(R,5.); v+=ac*dt; vec3 q=p+v*dt; if(q.y*p.y<0.){ vec2 h=mix(p,q,p.y/(p.y-q.y)).xz; float hr=length(h); if(hr>2.4&&hr<8.6){ if(k==0)A=h; else if(k==1)B=h; k++; } } p=q; } o=vec4(A,B);`, { float: true, near: true });
 // ---- 3. the black hole: the light bends around it and shows the back of the disc above and below
 export const buco = { look: { ...base, notes: 'cristallo', sun: [0, 0.8, -0.3] }, build(scene, gl) {
-  const hits = paint(gl, 1280, 1280, `vec2 s=(uv*2.-1.)*9.; float inc=.155; vec3 ro=vec3(0.,sin(inc),cos(inc))*26.; vec3 f=-normalize(ro),r=vec3(1.,0.,0.),up=cross(r,f); up=-up; vec3 rd=normalize(f*26.+r*s.x+up*s.y); vec3 p=ro+rd*14.,v=rd; float hh=dot(cross(p,v),cross(p,v)); vec2 A=vec2(0.),B=vec2(0.); int k=0;
-    for(int i=0;i<420;i++){ float R=length(p); if(R<1.02||R>40.)break; float dt=clamp(R*.035,.02,.35); vec3 ac=-1.5*hh*p/pow(R,5.); v+=ac*dt; vec3 q=p+v*dt; if(q.y*p.y<0.){ vec2 h=mix(p,q,p.y/(p.y-q.y)).xz; float hr=length(h); if(hr>2.4&&hr<8.6){ if(k==0)A=h; else if(k==1)B=h; k++; } } p=q; } o=vec4(A,B);`, { float: true, near: true });
+  const hits = bent(gl);
   const fire = paint(gl, 1024, 1024, `vec3 p=vec3(cos(uv.x*6.28318)*1.6,sin(uv.x*6.28318)*1.6,uv.y*9.); float a=fb(p+vec3(0.,0.,fb(p*2.,5)*1.2),8),b=fb(vec3(cos(uv.x*6.28318)*4.,sin(uv.x*6.28318)*4.,uv.y*34.),7); o=vec4(vec3(clamp(a*.75+b*.55-.12,0.,1.)),1.);`);
   const neb = paint(gl, 1024, 1024, `vec3 p=vec3(uv*3.,9.); float w=fb(p+fb(p*1.6,6)*1.6,8); o.rgb=vec3(.008,.009,.018)+vec3(.09,.045,.03)*pow(w,3.)*1.6+vec3(.02,.04,.08)*pow(fb(p*1.4+3.,7),3.)*1.4;`);
   scene.add(deep(neb, { drift: 0.03, tint: '#fff0dd' }));

@@ -11,6 +11,8 @@ import * as arcade from './mondi/arcade.js';
 import * as notte from './mondi/notte.js';
 import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
+import * as grandi from './mondi/viaggio.js';
+import { createLight } from './luce.js';
 
 const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
 const WORLDS = [
@@ -23,6 +25,8 @@ const WORLDS = [
   { id: 'notte', name: 'Città di notte', art: ['night', 255, 190], song: 'Midnight Cowbell', mod: notte },
   { id: 'palco', name: 'Palco principale', art: ['stage', 340, 45], song: 'Stampede', mod: palco },
 ].filter((w) => w.mod.build);
+for (const w of WORLDS) if (w.space) w.grand = grandi[w.id];
+const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio']];
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
 const Q = new URLSearchParams(location.search);
@@ -30,6 +34,7 @@ const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPre
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
 const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
+const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'viaggio')));
 let picked = false, group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
 let session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
 const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
@@ -71,14 +76,38 @@ async function show(id, noteStyle) {
   world = WORLDS.find((w) => w.id === id) || WORLDS[0];
   const my = ++turn, w = world, src = w.brano || w.id; stopSound(); session = null; body.classList.add('wait');
   if (!data[w.id]) data[w.id] = await (await fetch(`./brani/${src}.json`)).json();
-  if (!scenes[world.id]) { const s = new THREE.Scene(); await w.mod.build(s, gl); scenes[w.id] = s; }
+  const mod = take && w.grand ? w.grand : w.mod, key = w.id + (mod === w.mod ? '' : '+');
+  if (!scenes[key]) { const s = new THREE.Scene(); try { await mod.build(s, gl); } catch (e) { console.error(e); $('#msg').textContent = 'Uno sfondo non si è caricato: ricarica la pagina.'; } scenes[key] = s; }
   if (my !== turn) return; group = w.space || 0;
-  scene = scenes[world.id]; look = world.mod.look; for (const s of Object.values(scenes)) if (s !== scene) s.remove(noteScene); scene.add(noteScene);
+  tidy(key); scene = scenes[key]; look = mod.look; for (const s of Object.values(scenes)) s.remove(noteScene); if (!look.hdr) scene.add(noteScene);
+  U.uMode.value = take === 2 ? 1 : 0; if (look.a) { U.uA.value.copy(col(look.a)); U.uB.value.copy(col(look.b)); }
   U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize(); U.uBend.value.y = look.bend ?? 0.0005;
   document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
   const st = noteStyle || (STYLES[notes.style].any || (picked && !!STYLES[notes.style].space === !!w.space) ? notes.style : look.notes); notes.setSpace(w.space); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
 }
+/** Phones have little room for pictures: only the last two skies stay. */
+const seen = [];
+function tidy(key) {
+  const i = seen.indexOf(key); if (i >= 0) seen.splice(i, 1); seen.push(key);
+  while (seen.length > 2) { const k = seen.shift(), s = scenes[k]; delete scenes[k]; s.remove(noteScene); s.traverse((o) => { if (!o.material) return; o.geometry.dispose(); for (const u of Object.values(o.material.uniforms || {})) if (u.value && u.value.isTexture) { u.value.userData.rt?.dispose(); u.value.dispose(); } o.material.dispose(); }); }
+}
+/** The ship: how fast we go, when the light bursts. Quiet between, stronger as the song climbs, everything at the drop. */
+const J = { go: 0.6, warp: 0, flash: 0, shock: 9, amp: 0, last: 0 };
+function drive(dt, t, b) {
+  const hard = U.uMode.value, E = map.events || []; if (t < J.last) J.last = t - 1e-3;
+  for (const e of E) if (e.t > J.last && e.t <= t) {
+    if (e.type === 'drop') { J.flash = hard ? 1 : 0.6; J.shock = 0; J.amp = hard ? 1 : 0.55; J.go = hard ? 5 : 3; J.warp = hard ? 1 : 0.35; }
+    else if (e.type !== 'build') { J.flash = hard ? 0.6 : 0.3; J.shock = 0; J.amp = hard ? 0.7 : 0.35; J.go = hard ? 3 : 2; J.warp = Math.max(J.warp, hard ? 0.5 : 0.12); }
+  }
+  J.last = t;
+  const nx = E.find((e) => e.t > t && e.type === 'drop'), up = E.filter((e) => e.t <= t && e.type === 'build').pop(), k = nx && up && t < nx.t ? (t - up.t) / (nx.t - up.t) : 0;
+  if (hard && !k && Math.floor(b / 8) !== Math.floor((b - dt * map.bpm / 60) / 8) && J.shock > 1.5) { J.shock = 0; J.amp = 0.4; J.flash = Math.max(J.flash, 0.3); J.warp = Math.max(J.warp, 0.3); J.go = Math.max(J.go, 2); }
+  const want = 0.45 + 0.55 * lv.kick + (hard ? 0.4 : 0) + k * k * (hard ? 2.6 : 1.3); J.go += (want - J.go) * (1 - Math.exp(-1.2 * dt)); J.warp += (k * k * (hard ? 0.6 : 0.15) - J.warp) * (1 - Math.exp(-(hard ? 0.75 : 1.3) * dt)); J.flash *= Math.exp(-2.8 * dt); J.shock += dt;
+  U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uWarp.value = J.warp; U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp;
+  U.uCam.value.set(1 + 0.010 * U.uBeat.value * (1 + hard) + 0.28 * J.warp * J.warp, 0.035 * Math.sin(U.uTime.value * 0.17) + hard * 0.03 * Math.sin(b * Math.PI / 16));
+}
 function marks() {
+  for (const x of document.querySelectorAll('[data-v]')) x.setAttribute('aria-pressed', +x.dataset.v === take);
   body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
@@ -87,7 +116,7 @@ function marks() {
 }
 function layout() {
   W = innerWidth; H = innerHeight; const dpr = Math.min(devicePixelRatio || 1, 2);
-  gl.setPixelRatio(dpr); gl.setSize(W, H); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  gl.setPixelRatio(dpr); gl.setSize(W, H); if (look.hdr) light.size(W * Math.max(1, dpr * 0.75), H * Math.max(1, dpr * 0.75), Q.has('fermo') ? 0 : 4); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
   const panel = playing || body.classList.contains('clean') ? 0 : $('#panel').offsetHeight;
   L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L);
   U.uLane.value = L.laneSpacing / 0.625; U.uRes.value.set(W, H);
@@ -121,7 +150,8 @@ function step(dt, t) {
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
   sway += dt; U.uBend.value.x = (look.flat ? 0.5 : 1) * 0.00075 * Math.sin(sway * 0.23) + 0.0003 * Math.sin(sway * 0.61);
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
-  gl.render(scene, camera); over(dt, t);
+  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else gl.render(scene, camera);
+  over(dt, t);
 }
 function over(dt, t) {
   c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
@@ -161,6 +191,8 @@ $('#colors').oninput = (e) => { const k = e.target.dataset.c; if (!k) return; CO
 $('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.paint(); marks(); keep(); };
 $('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAttribute('aria-pressed', body.classList.contains('colors')); layout(); };
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
+$('#takes').innerHTML = TAKES.map((q, i) => `<button data-v="${i}">${q[1]}</button>`).join('');
+$('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; show(world.id, notes.style); } };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };

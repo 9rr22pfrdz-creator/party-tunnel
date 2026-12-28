@@ -1,0 +1,39 @@
+// Light for the space trips: the sky is painted with room above white, then what is bright spills around it, flashes and waves pass over it.
+// The blocks are drawn afterwards, untouched: they stay sharp and the dark around them stays dark.
+import { THREE, U } from './kit.js';
+const HEAD = 'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 px;';
+export function createLight(gl) {
+  const cam = new THREE.Camera(), sc = new THREE.Scene(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+  const mat = (frag, uni = {}, add = false) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: add, blending: add ? THREE.CustomBlending : THREE.NoBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, uniforms: { ...U, t: { value: null }, px: { value: new THREE.Vector2() }, ...uni }, vertexShader: 'varying vec2 v;void main(){v=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: HEAD + frag });
+  const down = mat('uniform float k;vec3 s(vec2 o){vec3 c=min(texture2D(t,v+o*px).rgb,vec3(12.));float l=max(c.r,max(c.g,c.b));return k>.5?c*smoothstep(.55,1.3,l)/(1.+l*.12):c;}void main(){gl_FragColor=vec4((s(vec2(-1.,-1.))+s(vec2(1.,-1.))+s(vec2(-1.,1.))+s(vec2(1.,1.)))*.2+s(vec2(0.))*.2,1.);}', { k: { value: 0 } });
+  const up = mat('uniform float w;void main(){vec3 c=texture2D(t,v).rgb*4.;c+=(texture2D(t,v+vec2(px.x,0.)).rgb+texture2D(t,v-vec2(px.x,0.)).rgb+texture2D(t,v+vec2(0.,px.y)).rgb+texture2D(t,v-vec2(0.,px.y)).rgb)*2.;c+=texture2D(t,v+px).rgb+texture2D(t,v-px).rgb+texture2D(t,v+vec2(px.x,-px.y)).rgb+texture2D(t,v+vec2(-px.x,px.y)).rgb;gl_FragColor=vec4(c/16.*w,1.);}', { w: { value: 1 } }, true);
+  const last = mat(/* glsl */`uniform sampler2D b;uniform vec2 uRes,uHor,uHit;uniform vec3 uA,uB,uHandL,uHandR;uniform float uTime,uBeat,uKick,uFlash,uShock,uWarp,uMode,uAmp;
+    float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    void main(){ float mn=min(uRes.x,uRes.y); vec2 d=(v-uHor)*uRes/mn; float r=length(d); vec2 n=d/max(r,1e-4)*mn/uRes;
+      float R=uShock*1.5,w=exp(-pow((r-R)/(.05+.10*uShock),2.))*uAmp*exp(-uShock*1.6); vec2 o=-n*w*.055;                                    // the wave bends what is behind it
+      vec2 ca=n*(r*r*.0022+w*.012+uWarp*.010*r); vec3 c=vec3(texture2D(t,v+o+ca).r,texture2D(t,v+o).g,texture2D(t,v+o-ca).b);
+      vec3 bl=texture2D(b,v+o).rgb; if(uWarp>.02){ vec3 z=vec3(0.); for(int i=1;i<7;i++) z+=texture2D(b,uHor+(v-uHor)*(1.-float(i)*.055*uWarp)).rgb; bl=mix(bl,z/6.,.7*uWarp); }
+      float m=exp(-pow(d.x/(.17+.28*max(0.,-d.y)),2.)*1.1)*smoothstep(.17,-.02,d.y);                                                          // where the blocks come from: no light may enter
+      float bt=uBeat*mix(.16,.34,uMode); c*=1.+(bt+uFlash*.8)*(1.-m); c+=bl*(.40+bt*1.2+uFlash*1.2)*(1.-.78*m);
+      c+=mix(uA,vec3(1.),.35)*w*.55*(1.-m); c+=mix(uB,uA,smoothstep(-.4,.9,d.y))*uFlash*uFlash*.42*smoothstep(.05,1.1,r)*(1.-m);
+      float el=exp(-v.x*mn/uRes.y*9.*uRes.x/mn),er=exp(-(1.-v.x)*mn/uRes.y*9.*uRes.x/mn),low=smoothstep(.75,.1,v.y); c+=(uHandL*uHit.x*el+uHandR*uHit.y*er)*low*mix(.16,.34,uMode);
+      float l=dot(c,vec3(.3,.55,.15)); c=mix(vec3(l),c,1.10); c=max(c,0.); vec3 k=max(c-.58,0.); c=min(c,.58)+.42*(1.-exp(-k/.42)); c=mix(c,vec3(1.),smoothstep(1.4,5.,l)*.6);
+      c*=1.-.30*smoothstep(.55,1.35,length((v-.5)*vec2(1.,1.15)*2.)); c+=(hh(v*uRes*2.+fract(uTime))-.5)*.014; gl_FragColor=vec4(c,1.); }`, { b: { value: null }, uAmp: { value: 0 } });
+  const q = new THREE.Mesh(g, down); q.frustumCulled = false; sc.add(q);
+  let main = null, mips = [], W = 0, H = 0;
+  const pass = (m, src, to) => { q.material = m; m.uniforms.t.value = src; gl.setRenderTarget(to); gl.render(sc, cam); };
+  return {
+    amp: last.uniforms.uAmp,
+    size(w, h, msaa = 4) {
+      w = Math.round(w); h = Math.round(h); if (w === W && h === H) return; W = w; H = h; main?.dispose(); mips.forEach((m) => m.dispose()); mips = [];
+      const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }; main = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: msaa });
+      for (let i = 0; i < 6; i++) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); mips.push(new THREE.WebGLRenderTarget(w, h, o)); }
+    },
+    draw(scene, camera, over) {
+      const ac = gl.autoClear; gl.autoClear = true; gl.setRenderTarget(main); gl.render(scene, camera); gl.autoClear = false;
+      let s = main; mips.forEach((m, i) => { down.uniforms.k.value = i ? 0 : 1; down.uniforms.px.value.set(1 / s.width, 1 / s.height); pass(down, s.texture, m); s = m; });
+      for (let i = mips.length - 1; i > 0; i--) { up.uniforms.w.value = 0.86; up.uniforms.px.value.set(1 / mips[i].width, 1 / mips[i].height); pass(up, mips[i].texture, mips[i - 1]); }
+      last.uniforms.b.value = mips[0].texture; pass(last, main.texture, null); gl.clearDepth(); gl.render(over, camera); gl.autoClear = ac;
+    },
+  };
+}

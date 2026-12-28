@@ -6,7 +6,7 @@ for w, s, drop, bars in (('tramonto', 'moombahton', 32.4791, 16), ('arcade', 'ch
     a = db[i]; b = min(db[min(len(db) - 1, i + 2 + bars)], m['duration']); out = {}
     for d in ('normal', 'hard', 'expert'):
         x = json.load(open(f'maps/{s}.{d}.json'))
-        out[d] = {'difficulty': d, 'bpm': x['bpm'], 'leadTime': x['leadTime'], 'duration': round(b - a, 3), 'musicEnd': round(b - a, 3), 'first': 0.0,
+        out[d] = {'difficulty': d, 'bpm': x['bpm'], 'leadTime': x['leadTime'], 'duration': round(b - a, 3), 'musicEnd': round(b - a, 3), 'first': 0.0, 'events': [{'t': round(e['t'] - a, 3), 'type': e['type']} for e in x['events'] if a - 0.1 <= e['t'] < b],
                   'notes': [{**n, 't': round(n['t'] - a, 4)} for n in x['notes'] if a + 0.8 < n['t'] < b - 0.35]}
     json.dump(out, open(f'{OUT}/{w}.json', 'w'), separators=(',', ':'))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a}', '-t', f'{b - a}', '-i', f'assets/audio/{s}.mp3', '-af', f'afade=t=in:d=0.02,afade=t=out:st={b - a - 0.25}:d=0.25', '-b:a', '160k', '-map_metadata', '-1', f'{OUT}/{w}.mp3'], check=True)
