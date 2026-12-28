@@ -17,7 +17,7 @@ export const STYLES = {
   pacco: { name: 'Pacco regalo', bits: 'paper', fill: CREAM, build() {
     const s = new Solid().add(rb(1, 1, 1), { tint: 1 });
     s.add(rb(0.3, 1.05, 1.05, 0.05), { c: INK });
-    for (const k of [-1, 1]) s.tube([[0, 0.5, 0.1], [k * 0.2, 0.74, 0.1], [k * 0.4, 0.68, 0.1], [k * 0.3, 0.52, 0.1], [0, 0.5, 0.1]], 0.055, { c: INK }, 18, 5);
+    for (const k of [-1, 1]) s.tube([[0, 0.5, 0.1], [k * 0.16, 0.74, 0.1], [k * 0.38, 0.73, 0.1], [k * 0.33, 0.56, 0.1], [0, 0.5, 0.1]], 0.075, { c: INK }, 18, 5);
     s.ball(0.1, { c: INK, at: [0, 0.54, 0.1] }, 8);
     return arrow(s, 0.535).geo();
   }, hull: () => new Solid().add(rb(1.13, 1.13, 1.1, 0.16)).geo() },
@@ -70,7 +70,7 @@ float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x)
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
   if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
-  if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?uFill:vCol*.5,1.); return; }
+  if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(uFill,vCol,.18+.22*step(.5,fract((vP.y+vP.z)*3.))):vCol*.5,1.); return; }
   bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
   vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
   if(vI.y>.9){ c=hand;

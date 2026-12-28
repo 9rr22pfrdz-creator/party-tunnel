@@ -1,1 +1,43 @@
-export const look = null;
+// «Città di notte»: a wet avenue under a big moon. The windows are the music, paper lanterns hang across, the elevated train goes by.
+import { Solid, stream, ground, sky, lights, glsl, rng, THREE } from '../kit.js';
+export const look = { fog: '#3f4f9c', fogR: [24, 104], shade: '#6a6fc0', sun: [-0.4, 0.6, 0.55], notes: 'lanterna', ui: '#161d4f', step: 6 };
+export function build(scene) {
+  const R = rng(21), add = (m) => { scene.add(m); return m; };
+  add(sky({ head: `float roof(float x,float w,float a,float s){float i=floor(x/w);return a*(.35+.65*h1(i+s));}
+vec3 town(vec3 c,vec2 p,float w,float a,float s,vec3 body,vec3 lit,float on){float h=roof(p.x+9.,w,a,s);float i=floor((p.x+9.)/w);h+=step(.6,h1(i+s+3.))*step(abs(fract((p.x+9.)/w)-.5),.03)*.05; if(p.y<h){c=body;vec2 g=vec2(fract((p.x+9.)/w)*4.,p.y*62.);vec2 f=fract(g),k=floor(g);if(f.x>.28&&f.x<.76&&f.y>.3&&f.y<.78&&h2(k+i*7.+s)>on-.25*uMid)c=lit;}return c;}`,
+  frag: `float y=p.y; c=mix(${glsl('#ff9f8a')},${glsl('#8a5fc0')},smoothstep(-.02,.16,y)); c=mix(c,${glsl('#3a3f9e')},smoothstep(.1,.42,y)); c=mix(c,${glsl('#151c52')},smoothstep(.38,.95,y));
+  vec2 s=floor(p*70.); vec2 sf=fract(p*70.)-.5; c=mix(c,vec3(1.),step(.982,h2(s))*step(length(sf),.22+.1*sin(uTime*3.+h1(s.x)*20.))*smoothstep(.25,.5,y)*.9);
+  vec2 m=p-vec2(.2,.44); float r=length(m); c=mix(c,${glsl('#8d86dd')},.45*smoothstep(.42+.05*uKick,.15,r)); vec3 mo=mix(${glsl('#fff4d2')},${glsl('#ffdca0')},S(.02,-m.x*.5-m.y*.6)); mo=mix(mo,${glsl('#f2c98d')},1.-S(.03,length(m-vec2(.05,.03)))); mo=mix(mo,${glsl('#f2c98d')},1.-S(.018,length(m-vec2(-.04,-.06)))); mo=mix(mo,${glsl('#f2c98d')},1.-S(.012,length(m-vec2(-.03,.07)))); c=mix(c,mo,1.-S(.145,r));
+  for(int i=0;i<3;i++){float f=float(i);float cy=.36+f*.12,w=.02+.012*f;float n=n2(vec2(p.x*2.2+uTime*.02*(1.+f)+f*13.,f))-.42;c=mix(c,mix(${glsl('#5a56b5')},${glsl('#7e6cc8')},f*.5),band(cy-max(0.,n)*w*2.,cy+max(0.,n)*w*2.4,y)*step(.001,n)*.85);}
+  c=town(c,p,.115,.30,2.,${glsl('#5b51a8')},${glsl('#ffc79a')},.80); c=town(c,p+vec2(.03,.0),.085,.17,17.,${glsl('#3b3a86')},${glsl('#ffd98a')},.70); if(y<0.)c=${glsl('#3f4f9c')};` }));
+  add(ground({ y: -0.12, frag: `float ln=1.-smoothstep(20.,80.,d); c=mix(${glsl('#1c2560')},${glsl('#232f73')},n2(q*vec2(1.5,.7)));
+  float ax=abs(q.x); c=mix(c,${glsl('#3a4390')},S(3.0,ax)); c=mix(c,${glsl('#ffd98a')},band(2.86,2.95,ax)*.8*ln);
+  float pud=smoothstep(.52,.6,n2(q*vec2(.55,.3)+3.)); vec3 refl=mix(${glsl('#5b51b8')},${glsl('#ff9f8a')},smoothstep(8.,50.,d)); c=mix(c,refl,pud*.42*(1.-S(3.,ax))); float col=exp(-pow((q.x-.2-d*.05)/(.5+d*.05),2.)); c=mix(c,${glsl('#ffe3b0')},col*(.18+.5*pud)*band(.25,.7,fract(q.y*.6+.12*sin(q.x*5.+uTime*3.)))*smoothstep(3.,14.,d));
+  float dr=0.; for(int i=0;i<2;i++){vec2 g=q*(1.6+float(i)*.7);vec2 id=floor(g);float ph=fract(uTime*1.3+h2(id+float(i)*9.));float rr=length((fract(g)-.5)*vec2(1.,1.));dr+=band(ph*.42-.03,ph*.42,rr)*(1.-ph)*step(.55,h2(id+4.));} c=mix(c,${glsl('#a9b4ff')},dr*.55*(1.-smoothstep(6.,22.,d))); c=mix(c,${glsl('#6a5fb8')},smoothstep(40.,108.,d));` }));
+  const path = new THREE.Group(); path.name = 'path'; scene.add(path);
+  for (const k of [-1, 1]) path.add(ground({ width: 1.16, x: k * 0.625, y: -0.1, order: 1, transparent: true, frag: `float x=(q.x/uLane-(${(k * 0.625).toFixed(3)}))/.58,e=abs(x),ln=1.-smoothstep(30.,95.,d); vec3 A=${glsl(k < 0 ? '#ffb02e' : '#2fd6d0')}; c=A; a=.2; float ch=abs(x)*.8+fract(q.y/3.)*1.6; a+=.16*band(.75,1.15,ch)*ln; float edge=band(.86,.97,e); a=mix(a,.95,edge*(.45+.55*step(.3,fract(q.y/2.)))); a+=uHit.${k < 0 ? 'x' : 'y'}*.6*(1.-smoothstep(0.,16.,d)); a*=1.-S(.98,e); a*=.35+.65*ln;` }));
+  // houses: a different window plan for each, lit by the music
+  const box = new Solid().box(1, 1, 1, { tint: 1, at: [0, 0.5, 0] }).geo(), B = [], cols = ['#4a4fae', '#6a4fb0', '#3b62b5', '#8a4f9e', '#3f7fb0'];
+  for (let i = 0; i < 24; i++) for (const s of [-1, 1]) { const w = 3.2 + R() * 1.4; B.push({ x: s * (4.1 + w / 2 + (R() * 0.7)), y: -0.1, z: i * 5 + R(), s: [w, 5.5 + R() * 8.5, 4.7], tint: cols[(i * 3 + (s > 0 ? 2 : 0)) % 5], seed: R() }); }
+  add(stream(box, B, 120, { head: 'varying vec3 vSz;', fhead: 'varying vec3 vSz;', deform: 'vSz=scl; p.y*=1.+.012*uBeat;', frag: `vec2 q=abs(n.x)>.5?vec2(vP.z*vSz.z,vP.y*vSz.y):vec2(vP.x*vSz.x,vP.y*vSz.y); if(abs(n.y)<.5){ vec2 g=q*vec2(1.25,1.05)+vec2(20.5,0.); vec2 f=fract(g),k=floor(g); float hh=h2(k+floor(vS*90.)); float win=band(.2,.8,f.x)*band(.24,.82,f.y)*step(1.,k.y);
+      float lev=hh<.4?uKick:(hh<.7?uMid*1.2:uHigh*1.6); float lit=smoothstep(.35,.6,h1(hh*77.)*.75+lev*.55-(k.y/vSz.y)*.35); vec3 L=mix(${glsl('#ffcf6b')},mix(${glsl('#ff8f6b')},${glsl('#8ff0e6')},step(.8,h1(hh*31.))),step(.62,h1(hh*13.))); c=mix(c,mix(c*.55,L,lit),win); glow=max(glow,win*lit); c=mix(c,L*1.05,win*lit*band(.46,.52,f.x)*0.); 
+      if(k.y<1.){ float sh=band(.12,.88,f.x)*band(.1,.72,f.y); vec3 SC=mix(${glsl('#ffb35c')},${glsl('#ff7f9e')},step(.5,h1(k.x+vS*50.))); c=mix(c,SC,sh); glow=max(glow,sh*.95); c=mix(c,mix(${glsl('#e8453c')},${glsl('#fff1cf')},step(.5,fract(q.x*2.5))),band(.74,.96,f.y)); } c=mix(c,c*1.35,step(.965,vP.y)); } else c*=.8;` }));
+  // street lamps, with their halo and the light they leave on the wet road
+  const lamp = new Solid().cyl(0.05, 0.08, 4.4, 7, { c: '#141a45', at: [0, 2.1, 0] }).tube([[0, 4.2, 0], [0.12, 4.6, 0], [0.5, 4.7, 0], [0.85, 4.62, 0]], 0.045, { c: '#141a45' }, 10, 6).cyl(0.1, 0.28, 0.2, 10, { c: '#141a45', at: [0.9, 4.58, 0] }).ball(0.16, { c: '#fff0b8', glow: 1, at: [0.9, 4.45, 0] }, 10), LP = [], HA = [], PO = [];
+  for (let i = 0; i < 10; i++) for (const s of [-1, 1]) { const z = i * 12 + 6; LP.push({ x: s * 3.15, z, ry: s > 0 ? Math.PI : 0 }); HA.push({ x: s * 2.25, y: 4.4, z, s: 3, tint: '#ffb35c', seed: 0.2 }); }
+  add(stream(lamp.geo(), LP, 120)); add(lights(HA, 120, { power: 0.6, deform: 'p*=.85+.25*uBeat;' }));
+  // paper lanterns on wires
+  const W = 3.1, wire = new Solid(), lan = new Solid().ball(0.3, { tint: 1, glow: 0.85, s: [1, 0.86, 1] }, 14).cyl(0.13, 0.13, 0.08, 8, { c: '#141a45', at: [0, 0.27, 0] }).cyl(0.13, 0.13, 0.08, 8, { c: '#141a45', at: [0, -0.27, 0] }).box(0.05, 0.22, 0.05, { c: '#ffd98a', glow: 1, at: [0, -0.42, 0] }), WI = [], LA = [], LG = [];
+  const cat = (t) => [(-1 + 2 * t) * W, 5.0 - 0.75 * (1 - Math.pow(2 * t - 1, 2)), 0]; wire.tube([0, 0.17, 0.33, 0.5, 0.67, 0.83, 1].map(cat), 0.018, { c: '#141a45' }, 24, 4);
+  for (let i = 0; i < 10; i++) { WI.push({ z: i * 12 }); for (let j = 1; j < 8; j++) { const [x, y] = cat(j / 8), t = ['#ff5a4a', '#ff8a3d', '#ffc24a'][(i + j) % 3]; LA.push({ x, y: y - 0.3, z: i * 12, tint: t, s: 0.9 + 0.25 * (j % 2) }); LG.push({ x, y: y - 0.3, z: i * 12, s: 1.7, tint: t }); } }
+  add(stream(wire.geo(), WI, 120)); add(stream(lan.geo(), LA, 120, { deform: 'p.xy=rot(.12*sin(uTime*1.7+seed*20.))*p.xy; p*=1.+.10*uBeat;', frag: 'c=mix(c,vec3(1.,.95,.75),.55*smoothstep(.2,-.12,vP.y)); c*=1.-.14*step(.5,fract(vP.y*13.));' })); add(lights(LG, 120, { power: 0.38, deform: 'p*=.8+.5*uBeat;' }));
+  // the elevated train on the left, taxis on the right
+  const rail = new Solid().box(0.9, 0.22, 12, { c: '#2a2f78', at: [0, 3.2, 0] }).box(0.28, 3.4, 0.4, { c: '#2a2f78', at: [0, 1.5, 0] }); add(stream(rail.geo(), Array.from({ length: 10 }, (_, i) => ({ x: -5.2, z: i * 12 })), 120));
+  const car = new Solid().box(0.95, 1.1, 5.4, { c: '#ff6a5a', at: [0, 3.95, 0] }).box(0.97, 0.42, 5.0, { c: '#fff0b8', glow: 1, at: [0, 4.1, 0] }).box(0.99, 0.12, 5.4, { c: '#fff1cf', at: [0, 3.66, 0] }); for (let i = -3; i <= 3; i++) car.box(0.99, 0.46, 0.14, { c: '#ff6a5a', at: [0, 4.1, i * 0.72] });
+  add(stream(car.geo(), Array.from({ length: 7 }, (_, i) => ({ x: -5.2, z: i * 5.7 })), 240, { speed: 1.9 }));
+  const taxi = new Solid().box(1.0, 0.42, 2.1, { c: '#ffc233', at: [0, 0.4, 0] }).box(0.86, 0.36, 1.1, { c: '#2b356f', at: [0, 0.78, -0.05] }).box(0.88, 0.05, 1.0, { c: '#ffc233', at: [0, 0.98, -0.05] }).box(0.36, 0.14, 0.14, { c: '#fff6e0', glow: 1, at: [0, 1.08, 0] }); for (const x of [-0.38, 0.38]) taxi.box(0.2, 0.12, 0.05, { c: '#ff3d3d', glow: 1, at: [x, 0.45, 1.06] }).box(0.16, 0.34, 0.4, { c: '#0f1438', at: [x, 0.17, 0.65] }).box(0.16, 0.34, 0.4, { c: '#0f1438', at: [x, 0.17, -0.65] });
+  add(stream(taxi.geo(), [{ x: 2.35, z: 30, y: -0.1 }, { x: 2.35, z: 78, y: -0.1 }, { x: -2.3, z: 104, y: -0.1 }], 120, { speed: 0.45, deform: 'off.y+=.02*uBeat;' }));
+  // rain
+  const rain = new Solid().box(0.012, 0.6, 0.012, { c: '#b9c4ff', glow: 1 }), RN = []; for (let i = 0; i < 260; i++) RN.push({ x: (R() - 0.5) * 14, y: R() * 9, z: R() * 60 });
+  add(stream(rain.geo(), RN, 60, { transparent: true, order: 6, deform: 'off.y=9.-mod(uTime*(11.+seed*4.)+aOff.y,9.5); p.x+=p.y*.12;', frag: 'a=.38;' }));
+}

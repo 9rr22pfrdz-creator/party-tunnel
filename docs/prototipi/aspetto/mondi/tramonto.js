@@ -5,7 +5,7 @@ export function build(scene) {
   const R = rng(4), add = (m) => { scene.add(m); return m; };
   add(sky({ head: `
 float hill(float x,float s,float a){return a*(n2(vec2(x*s,s))*.65+n2(vec2(x*s*2.3,s+9.))*.35);}
-float puff(vec2 p,float y,float sp,float sd){float x=p.x*1.6+uTime*sp+sd;float h=pow(n2(vec2(x*1.3,sd)),2.)*.13+n2(vec2(x*5.,sd))*.03;return band(y,y+h,p.y)*S(.035,h);}`,
+float puff(vec2 p,float y,float sp,float sd){float x=p.x*1.6+uTime*sp+sd;float h=(smoothstep(.45,.95,n2(vec2(x*1.4,sd)))*.8+smoothstep(.4,.9,n2(vec2(x*3.1,sd+4.)))*.45)*.085;return band(y-h*.12,y+h,p.y)*smoothstep(.004,.012,h);}`,
   frag: `float y=p.y; c=mix(${glsl('#ffd07a')},${glsl('#ff8d5c')},smoothstep(.0,.22,y)); c=mix(c,${glsl('#e2487c')},smoothstep(.18,.5,y)); c=mix(c,${glsl('#7a2a85')},smoothstep(.45,.85,y)); c=mix(c,${glsl('#3d1a63')},smoothstep(.8,1.2,y));
   vec2 s=p-vec2(.0,.135); float r=length(s),k=.27+.012*uBeat;
   for(int i=3;i>0;i--){float q=k+float(i)*(.075+.018*uKick);c=mix(c,${glsl('#ffe9b0')},.13*(1.-S(q,r)));}
