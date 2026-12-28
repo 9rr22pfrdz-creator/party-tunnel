@@ -62,12 +62,12 @@ function decor() {
 }
 /** The gates of this family: a black frame with lit borders, one on every beat; the first of the bar is full of colour. */
 function gates() {
-  const g = new THREE.InstancedBufferGeometry(), [P, S, I] = ribbon(2.7, 2.9, 0.75, 0.30); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 2)); g.setIndex(I);
+  const g = new THREE.InstancedBufferGeometry(), [P, S, I] = ribbon(2.7, 2.9, 0.75, 0.24); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 2)); g.setIndex(I);
   g.setAttribute('aI', new THREE.InstancedBufferAttribute(Float32Array.from({ length: SLOTS }, (_, i) => i - BACK), 1)); g.instanceCount = SLOTS;
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vK,vA,vB,vF;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vK,vA,vB,vF,vD;
     void main(){ float id=mod(uTi+aI+512.,512.),z=(uT-aI)*uPer; vX=aS.x; vK=step(uFront,-z); vB=1.-min(1.,mod(id,8.)); vec2 p=rot(.62*sin(id*.0981748))*position.xy; p*=1.+.035*vB*uBeat; vec3 w=vec3(p+uMid2,z); w.y-=uEye; w.xy=rot(-uCam.y)*w.xy; w.y+=uEye; float d=max(0.,-z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d;
-      vF=smoothstep(24.,70.,-z); vA=smoothstep(-72.,-50.,z)*smoothstep(9.,6.5,z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); if(mod(id,2.)>.5) gl_Position=vec4(2.,2.,2.,1.); }`,
-    fragmentShader: HEAD + /* glsl */`varying float vX,vK,vA,vB,vF; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(Lg,vec3(1.),.6),smoothstep(.70-w,.70+w,x));
+      vF=smoothstep(24.,70.,-z); vD=smoothstep(5.,24.,-z); vA=smoothstep(-72.,-50.,z)*smoothstep(8.,4.,z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); if(mod(id,2.)>.5) gl_Position=vec4(2.,2.,2.,1.); }`,
+    fragmentShader: HEAD + /* glsl */`varying float vX,vK,vA,vB,vF,vD; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.70-w,.70+w,x));                      // white borders only far away: near and wide they would flicker
       c=mix(c,vec3(0.),uInv*.9*step(x,.7)); c=mix(c,D*(1.-.9*uHold),vF); gl_FragColor=vec4(c,vA*(1.-smoothstep(1.-w*1.5,1.,x))); }` })); m.frustumCulled = false; m.renderOrder = 0.4; m.name = 'gates'; return m;
 }
 const GATE = v(new THREE.Vector2(0, 2));
@@ -86,8 +86,8 @@ export function flash(o) {
     marks.forEach((m, i) => { const end = marks[i + 1]?.t ?? map.duration; for (let t = m.t, k = 0; t < end - four * 0.45 || !k; t += four, k++) P.push({ t, drop: !k && m.type === 'drop' }); });
     const at = (i) => PAL[o.pal[((i % o.pal.length) + o.pal.length) % o.pal.length]], shots = [];
     P.forEach((p, i) => { const pat = o.pat[i % o.pat.length], end = P[i + 1]?.t ?? map.duration, put = (t, pal, pop, q = {}) => shots.push({ t, pal, pat, pop, from: p.t, end, ...q });
-      if (p.drop) { put(p.t, at(i + 1), 1, { drop: true }); put(p.t + beat, at(i + 3), 0.8); put(p.t + beat * 2, at(i + 1), 0.8); put(p.t + beat * 3, at(i), 1); }
-      else { if (i && p.t - P[i - 1].t > beat * 7) { const was = o.pat[(i - 1) % o.pat.length], f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.6, from: f, end: p.t }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.6, from: f, end: p.t }); } put(p.t, at(i), i ? 0.9 : 0); } });
+      if (p.drop) { put(p.t, at(i + 1), 1, { drop: true }); put(p.t + beat, at(i + 3), 0.55); put(p.t + beat * 2, at(i + 1), 0.55); put(p.t + beat * 3, at(i), 0.8); }
+      else { if (i && p.t - P[i - 1].t > beat * 7) { const was = o.pat[(i - 1) % o.pat.length], f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.45, from: f, end: p.t }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.45, from: f, end: p.t }); } put(p.t, at(i), i ? 0.8 : 0); } });
     return shots.sort((a, b) => a.t - b.t);
   };
   const shades = (u, p, age) => { for (let k = 0; k < 4; k++) { tint.set(...rgb(p[k])); if (k < 2) tint.offsetHSL(p[4] / 360 * age, 0, k ? 0.05 * age : 0.015 * age); u.value[k].set(tint.r, tint.g, tint.b); } };
@@ -99,14 +99,14 @@ export function flash(o) {
     },
     tick({ map, t, b, S, K, L, light, rh }) {
       if (of !== map) { of = map; plan = make(map); } let i = 0; while (i + 1 < plan.length && plan[i + 1].t <= t + 0.004) i++; const now = plan[i], next = plan.slice(i + 1).find((q) => q.drop), w = next ? 1 - (next.t - t) / WALL : -1, beat = 60 / map.bpm;
-      const size = L.gridW * 7 + L.portrait; if (shape !== size) { shape = size; const rx = Math.max(L.gridW / 2 + 1.5, 2.8), [p] = ribbon(rx, Math.max(rx * (L.portrait ? 1.08 : 0.86), 2.7), 0.75, 0.30); this.gates.geometry.attributes.position.array.set(p); this.gates.geometry.attributes.position.needsUpdate = true; } GATE.value.copy(rh.u.uMid2.value);
+      const size = L.gridW * 7 + L.portrait; if (shape !== size) { shape = size; const rx = Math.max(L.gridW / 2 + 1.5, 2.8), [p] = ribbon(rx, Math.max(rx * (L.portrait ? 1.08 : 0.86), 2.7), 0.75, 0.24); this.gates.geometry.attributes.position.array.set(p); this.gates.geometry.attributes.position.needsUpdate = true; } GATE.value.copy(rh.u.uMid2.value);
       const held = (t - now.from) / Math.max(1, now.end - now.from); shades(F.uP0, now.pal, held); F.uPt.value.x = now.pat; F.uCutL.value = light.cutL; F.uCutR.value = light.cutR;
       if (w > 0) { shades(F.uP1, next.pal, 0); F.uPt.value.y = next.pat; const z = 64 - 66 * w, d = z + 9.5, mn = Math.min(L.w, L.h); F.uFront.value = z; F.uWallR.value = L.f * 3 / d / mn; F.uWallC.value = (rh.u.uMid2.value.y - L.eyeY) * L.f / d / mn; } else { F.uFront.value = 999; F.uWallR.value = 0; }
       const f = b - Math.floor(b), age = t - now.t; F.uStepB.value = Math.floor(b) + quick(f); F.uSeed.value = Math.round(now.from * 3.7) % 97; F.uLv.value += (K.lv - F.uLv.value) * 0.1; F.uAmp.value = 0.52 + 0.20 * S.on + 0.16 * K.lv;
       // the falls into the black: a whole beat before a drop, half a beat before the quick colours of a plain change
       const turn = plan[i + 1]; F.uHold.value = next && next.t - t < beat ? S.pull : turn && turn.from === now.from && turn.pop && turn.t - t < beat * 0.5 && age > beat * 2 ? 0.7 * (1 - (turn.t - t) / beat * 2) : 0;
       F.uHold.value = Math.max(F.uHold.value, 0.8 * K.brake);                 // a mistake: the light goes down for a moment
-      let hit = now.pop * Math.exp(-(now.t === now.from ? 3 : 4.5) * age); for (const [q, k] of map.bass || []) if (q <= t && t - q < 0.9) hit = Math.max(hit, k * (0.30 + 0.30 * K.lv) * Math.exp(-5 * (t - q))); F.uPop.value = hit;
+      let hit = now.pop * Math.exp(-(now.t === now.from ? 3 : 4.5) * age); for (const [q, k] of map.bass || []) if (q <= t && t - q < 0.9 && !plan.some((p) => p.pop && Math.abs(p.t - q) < 0.6)) hit = Math.max(hit, k * (0.25 + 0.20 * K.lv) * Math.exp(-5 * (t - q))); F.uPop.value = hit;
       F.uInv.value = now.drop ? (age < 0.09 ? 1 : Math.exp(-(age - 0.09) * 9)) : 0; F.uEye.value = L.eyeY; F.uMix.value.set(...o.mix); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
       const near = w > 0.72 ? next.pal : now.pal; U.uA.value.set(...rgb(near[2])); U.uB.value.set(...rgb(near[3])); light.brake.value = 0;
     },

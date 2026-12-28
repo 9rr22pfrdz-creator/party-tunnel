@@ -169,7 +169,8 @@ function rhythm(dt, t, b) {
   U.uCam.value.set(1 + punch - 0.10 * S.pull + 0.014 * pulse, 0.035 * Math.sin(U.uTime.value * 0.17) + roll);
   U.uMode.value = Math.min(1, 0.32 + 0.30 * K.lv + 0.5 * S.hot); U.uBoost.value = K.lv; U.uWarp.value = 0; U.uGo.value = 0.8; U.uFlash.value = J.flash; light.brake.value = K.brake * 0.55; light.cutL.w += dt; light.cutR.w += dt;
   U.uFly.value += dt * 26 * (1.1 + 3.5 * k * Math.exp(-2.2 * a)); U.uRock.value += dt * speed; U.uPace.value = 6 / (speed * beat); rh.run(b, speed, map.bpm, dt);
-  const q = rh.u; q.uGlow.value = (0.60 + 0.26 * S.on + 0.20 * K.lv + 0.45 * S.hot + 0.2 * rise) * (1 - 0.88 * S.pull) * (1 - 0.5 * K.brake); q.uHalf.value = 0.26 + 0.16 * S.on + 0.30 * rise; q.uDense.value = Math.min(1, 0.36 + 0.50 * K.lv + 0.30 * S.hot); q.uWhite.value = k * Math.exp(-2.4 * a); q.uStep.value = S.step;
+  const q = rh.u; q.uGlow.value = (0.60 + 0.26 * S.on + 0.20 * K.lv + 0.12 * S.hot + 0.2 * rise) * (1 - 0.88 * S.pull) * (1 - 0.5 * K.brake); q.uHalf.value = (0.26 + 0.16 * S.on + 0.30 * rise) * (1 - 0.9 * k * Math.exp(-0.9 * a));      // after the blow only one gate a beat: the flash must stay one
+   q.uDense.value = Math.min(1, 0.36 + 0.50 * K.lv + 0.30 * S.hot); q.uWhite.value = k * Math.exp(-2.4 * a); q.uStep.value = S.step;
 }
 function marks() {
   body.classList.toggle('combo', row()); $('#slip').innerHTML = `Se sbagli: <b>${take === 4 || look.flash ? (gentle ? 'scendi di un gradino' : 'riparti da zero') : gentle ? 'rallenti' : 'ti fermi'}</b>`;

@@ -24,15 +24,16 @@ export function createRhythm() {
   gg.setAttribute('position', new THREE.BufferAttribute(P, 3)); gg.setAttribute('aS', new THREE.BufferAttribute(S, 2)); gg.setIndex(I);
   gg.setAttribute('aI', new THREE.InstancedBufferAttribute(Float32Array.from({ length: GATES }, (_, i) => i - BACK), 1)); gg.instanceCount = GATES;
   // id: which half beat it stands for. Even = on the beat, 0 modulo 8 = the first of the bar
-  group.add(make(gg, /* glsl */`attribute vec2 aS; attribute float aI; varying vec2 vS; varying vec3 vC,vD; varying float vK,vI;
+  group.add(make(gg, /* glsl */`attribute vec2 aS; attribute float aI; varying vec2 vS; varying vec3 vC,vD; varying float vK,vI,vG;
     void main(){ float id=mod(uTi+aI+512.,512.),z=(uT-aI)*uPer; vS=aS; vI=id; float beat=1.-mod(id,2.),bar=1.-min(1.,mod(id,8.));
       float tilt=.62*sin(id*.0981748)+.05*sin(id*1.7); vec2 p=rot(tilt)*position.xy; p*=1.+.03*bar*uBeat; vec4 w=vec4(bend(vec3(p+uMid2,z)),1.);
-      float far=smoothstep(-70.,-9.,z),near=.12+.88*smoothstep(3.,-6.,z),gone=smoothstep(9.1,7.,z); vK=(beat>.5?mix(.80,1.25,bar):uHalf)*far*far*far*near*gone*uGlow*(1.+.45*uKick);
-      float h=id*.5; vC=mix(uA,uB,.5+.5*sin(h*1.9)); vD=mix(uB,uA,.5+.5*sin(h*1.9+.7)); gl_Position=projectionMatrix*viewMatrix*w; }`, /* glsl */`
-    varying vec2 vS; varying vec3 vC,vD; varying float vK,vI;
-    void main(){ float x=vS.x,u=vS.y*6.2831853,core=exp(-x*x*20.),glow=exp(-x*x*3.2)*(1.-x*x)*.34; vec3 k=mix(vC,vD,smoothstep(.30,.70,.5+.5*sin(u+vI*.9)));
+      float far=smoothstep(-70.,-9.,z),near=beat>.5?.10+.90*smoothstep(1.,-9.,z):smoothstep(-5.,-15.,z),gone=smoothstep(9.1,7.,z); vK=(beat>.5?mix(.80,1.25,bar):uHalf)*far*far*far*near*gone*uGlow*(1.+.45*uKick);
+      float h=id*.5; vG=smoothstep(-2.,-12.,z); vC=mix(uA,uB,.5+.5*sin(h*1.9)); vD=mix(uB,uA,.5+.5*sin(h*1.9+.7)); gl_Position=projectionMatrix*viewMatrix*w; }`, /* glsl */`
+    varying vec2 vS; varying vec3 vC,vD; varying float vK,vI,vG;
+    void main(){ float x=vS.x,u=vS.y*6.2831853,core=exp(-x*x*20.),glow=exp(-x*x*3.2)*(1.-x*x)*.34*vG;          // close to us only the thin line is left: wide and bright, twice a beat, it would flicker
+      vec3 k=mix(vC,vD,smoothstep(.30,.70,.5+.5*sin(u+vI*.9)));
       float n=.5+.5*sin(u*3.+vI*2.1-uTime*1.3)*sin(u*5.-vI*1.3+uTime*.9),run=pow(.5+.5*sin(u*2.-uTime*3.2+vI),14.);                      // it burns unevenly, and a spark runs around it
-      k=mix(k,vec3(1.),uWhite); vec3 c=k*(core*(.75+.65*n)+glow*(.7+.6*n))+mix(k,vec3(1.),.6)*core*core*(.30+.55*run+.8*uWhite+.5*uStep); if(uFlat>.5){ float w=fwidth(x); c=mix(vC,vec3(1.),uWhite)*(1.-smoothstep(.42-w,.42+w,abs(x)))+vD*exp(-x*x*3.)*(1.-x*x)*.30; gl_FragColor=vec4(c*min(1.,vK*1.5),1.); return; } gl_FragColor=vec4(c*vK*(1.+1.2*uWhite+.5*uStep),1.); }`, 0.4));
+      k=mix(k,vec3(1.),uWhite); vec3 c=k*(core*(.75+.65*n)+glow*(.7+.6*n))+mix(k,vec3(1.),.6)*core*core*(.30+.55*run+.8*uWhite+.5*uStep); if(uFlat>.5){ float w=fwidth(x); c=mix(vC,vec3(1.),uWhite)*(1.-smoothstep(.42-w,.42+w,abs(x)))+vD*exp(-x*x*3.)*(1.-x*x)*.30; gl_FragColor=vec4(c*min(1.,vK*1.5),1.); return; } gl_FragColor=vec4(c*vK*(1.+.35*uWhite+.5*uStep),1.); }`, 0.4));
 
   const q = rng(19), B = new THREE.BoxGeometry(1, 1, 1), sg = new THREE.InstancedBufferGeometry(), A = [], C = [];
   for (const k of ['position']) sg.setAttribute(k, B.attributes[k]); sg.setIndex(B.index);
