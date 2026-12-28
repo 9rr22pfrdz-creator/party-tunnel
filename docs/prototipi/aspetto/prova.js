@@ -15,7 +15,7 @@ import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
 import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
-import { scatole, vortice, torri, frecce, pianeti, voragine, spirale, labirinto, onde } from './mondi/flash.js';
+import { scatole, vortice, torri, scie, incrocio, circuito, frecce, labirinto, onde } from './mondi/flash.js';
 import { createLight } from './luce.js';
 import { createRhythm } from './ritmo.js';
 import { WORLD } from '../../../js/config.js';
@@ -32,14 +32,14 @@ const WORLDS = [
   { id: 'gemelli', space: 1, name: 'Anelli alieni', svg: ico('<circle cx="34" cy="21" r="12" fill="#3fc9a4"/><path d="M24 16h20M23 23h22" stroke="#b9ffe2" stroke-width="2.5"/><ellipse cx="34" cy="21" rx="28" ry="7" fill="none" stroke="#e58be0" stroke-width="2.6" transform="rotate(28 34 21)" stroke-dasharray="80 30" stroke-dashoffset="-2"/><circle cx="68" cy="14" r="3" fill="#b9a3ff"/>'), song: 'Neon Horizon', mod: grandi.gemelli },
   { id: 'stella', space: 1, name: 'La stella', svg: ico('<circle cx="24" cy="4" r="26" fill="#2f8bff"/><circle cx="24" cy="4" r="22" fill="#a8ddff"/><path d="M44 21q12 0 8-13" fill="none" stroke="#ff5f97" stroke-width="2.5"/><circle cx="58" cy="32" r="5" fill="#0b1226" stroke="#a8ddff"/>'), song: 'Iron Sunrise', mod: stella },
   { id: 'nebulosa', space: 1, name: 'La nebulosa', svg: ico('<rect width="80" height="46" fill="#123a66"/><path d="M20 46V20q4-14 11-4l4 12 3 18zM42 46V28q5-9 10 0v18z" fill="#4a2230"/><path d="M31 16l4 12 3 18M52 28v18" fill="none" stroke="#ffb36b" stroke-width="2"/><circle cx="54" cy="9" r="2.4" fill="#fff"/><circle cx="64" cy="15" r="1.5" fill="#fff"/>'), song: 'Gravity Bloom', mod: nebulosa },
-  { id: 'pianeti', space: 2, brano: 'luna', name: 'Pianeti', svg: tile('#0a0638', '<circle cx="40" cy="22" r="13" fill="#3a2bd6"/><path d="M30 14q10 5 21 1M28 24q12 6 24 1" stroke="#0a0638" stroke-width="3" fill="none"/><ellipse cx="40" cy="22" rx="25" ry="6" transform="rotate(-22 40 22)" fill="none" stroke="#ff6a3d" stroke-width="3"/><circle cx="68" cy="34" r="5" fill="#000" stroke="#fff" stroke-width="1.6"/><path d="M10 9h3v3h-3zM66 8h2v2h-2zM16 34h2v2h-2z" fill="#fff"/>'), song: 'Marimba Moon', mod: pianeti },
-  { id: 'voragine', space: 2, brano: 'gemelli', name: 'Voragine', svg: tile('#24013f', '<g fill="#8a1fd0">' + [0, 72, 144, 216, 288].map((a) => `<path d="M40 23q18-20 44-14-22 2-30 22z" transform="rotate(${a} 40 23)"/>`).join('') + '</g><circle cx="40" cy="23" r="9" fill="#000" stroke="#fff" stroke-width="2"/><path d="M18 27q22 9 44-6" stroke="#ff7a3d" stroke-width="3" fill="none"/>'), song: 'Neon Horizon', mod: voragine },
-  { id: 'spirale', space: 2, brano: 'nebulosa', name: 'Spirale', svg: tile('#02283a', '<g transform="rotate(-24 40 23) translate(40 23) scale(1 .55)" fill="none" stroke-linecap="round"><path d="M0-4c18-10 30 8 14 20s-44 4-44-16M0 4c-18 10-30-8-14-20s44-4 44 16" stroke="#0a7fb0" stroke-width="9"/><path d="M0-4c18-10 30 8 14 20M0 4c-18 10-30-8-14-20" stroke="#c6f0ff" stroke-width="3"/><circle r="6" fill="#fff" stroke="none"/></g>'), song: 'Gravity Bloom', mod: spirale },
+  { id: 'torri', space: 2, brano: 'notte', name: 'Torri', svg: tile('#2d0208', '<path d="M0 0h80v46H0z" fill="#8f0b1e"/><path d="M27 0h26v46H27z" fill="#2d0208"/><g fill="#000" stroke="#fff" stroke-width="2"><path d="M-3 20h14v30H-3zM11 28h12v22H11zM57 24h12v26H57zM69 15h14v35H69zM8-4h13v14H8zM61-4h13v10H61z"/></g>'), song: 'Midnight Cowbell', mod: torri },
+  { id: 'scie', space: 2, name: 'Scie', svg: tile('#100306', '<g fill="none" stroke-width="5"><path d="M-4 12q22-14 44 0t44 0" stroke="#ff1f3a" stroke-dasharray="34 12"/><path d="M-4 23q22-14 44 0t44 0" stroke="#8a1226" stroke-dasharray="20 9"/><path d="M-4 34q22-14 44 0t44 0" stroke="#fff" stroke-dasharray="12 40"/><path d="M-4 45q22-14 44 0t44 0" stroke="#ff1f3a" stroke-dasharray="44 14"/></g>'), song: 'Ghost Drift', mod: scie },
+  { id: 'incrocio', space: 2, name: 'Incrocio', svg: tile('#0fae58', '<path d="M0 16h80v14H0zM33 0h14v46H33z" fill="#01100a"/><g fill="#d4ffe6"><path d="M6 20h16v6H6zM58 20h16v6H58zM37 3h6v10h-6zM37 34h6v10h-6z"/></g>'), song: 'Heavy Traffic', mod: incrocio },
+  { id: 'circuito', space: 2, name: 'Circuito', svg: tile('#020617', '<g fill="none" stroke="#1f5cff" stroke-width="4"><path d="M4 2h72v42H4z"/><path d="M16 9h48v28H16z"/><path d="M26 15h28v16H26z"/></g><path d="M0 40h22V28h20V14h38" fill="none" stroke="#fff" stroke-width="3"/>'), song: 'Night Circuit', mod: circuito },
   { id: 'labirinto', space: 2, brano: 'stella', name: 'Labirinto', svg: tile('#38000f', '<g fill="none" stroke="#e0123a" stroke-width="6">' + [0, 1, 2, 3, 4].map((x) => [0, 1, 2].map((y) => `<path d="${(x * 3 + y * 5) % 2 ? 'M8 0A8 8 0 0 1 0 8M16 8A8 8 0 0 0 8 16' : 'M8 0A8 8 0 0 0 16 8M0 8A8 8 0 0 1 8 16'}" transform="translate(${x * 16} ${y * 16})"/>`).join('')).join('') + '</g>'), song: 'Iron Sunrise', mod: labirinto },
   { id: 'onde', space: 2, brano: 'tramonto', name: 'Onde', svg: tile('#410237', '<g fill="#b50c90">' + [14, 24, 32, 20, 9, 18, 30, 26].map((h, i) => `<path d="M${i * 10 + 1} 46v-${h}h8v${h}z"/>`).join('') + '</g><g fill="#fff">' + [14, 24, 32, 20, 9, 18, 30, 26].map((h, i) => `<path d="M${i * 10 + 1} ${43 - h}h8v2h-8z"/>`).join('') + '</g>'), song: 'Tropic Voltage', mod: onde },
   { id: 'scatole', space: 2, brano: 'palco', name: 'Scatole', svg: tile('#3a0d8c', '<path d="M0 0h80v46H0z" fill="#15013a"/><rect x="17" y="1" width="46" height="46" rx="8" transform="rotate(12 40 23)" fill="#3a0d8c"/><rect x="26" y="9" width="28" height="28" rx="6" transform="rotate(20 40 23)" fill="#15013a"/><rect x="4" y="25" width="15" height="15" rx="2" transform="rotate(-14 11 32)" fill="#000" stroke="#fff" stroke-width="2"/><rect x="62" y="6" width="13" height="13" rx="2" transform="rotate(18 68 12)" fill="#ff3fc8" stroke="#fff" stroke-width="2"/>'), song: 'Stampede', mod: scatole },
   { id: 'vortice', space: 2, brano: 'alieno', name: 'Vortice', svg: tile('#01231a', '<g fill="#056b48">' + [0, 60, 120, 180, 240, 300].map((a) => `<path d="M40 23q26 4 34 40h-22q2-24-12-40z" transform="rotate(${a} 40 23)"/>`).join('') + '</g><rect x="34" y="17" width="12" height="12" rx="3" fill="#000" stroke="#c8ffe2" stroke-width="2"/>'), song: 'Acid Euphoria', mod: vortice },
-  { id: 'torri', space: 2, brano: 'notte', name: 'Torri', svg: tile('#2d0208', '<path d="M0 0h80v46H0z" fill="#8f0b1e"/><path d="M27 0h26v46H27z" fill="#2d0208"/><g fill="#000" stroke="#fff" stroke-width="2"><path d="M-3 20h14v30H-3zM11 28h12v22H11zM57 24h12v26H57zM69 15h14v35H69zM8-4h13v14H8zM61-4h13v10H61z"/></g>'), song: 'Midnight Cowbell', mod: torri },
   { id: 'frecce', space: 2, brano: 'arcade', name: 'Frecce', svg: tile('#020f45', '<g fill="none" stroke="#0b32b4" stroke-width="8"><path d="M-4 38 40-2l44 40M-4 60 40 20l44 40M-4 16 40-24l44 40"/></g><rect x="7" y="27" width="13" height="13" rx="2" fill="#000" stroke="#fff" stroke-width="2"/><rect x="60" y="5" width="13" height="13" rx="2" fill="#ff4f9a" stroke="#fff" stroke-width="2"/>'), song: 'Pixel Rush', mod: frecce },
   { id: 'tramonto', name: 'Festa al tramonto', art: ['sunset', 28, 325], song: 'Tropic Voltage', mod: tramonto },
   { id: 'arcade', name: 'Sala giochi', art: ['arcade', 150, 300], song: 'Pixel Rush', mod: arcade },
@@ -207,12 +207,15 @@ const hex = (h, a) => h + Math.round(Math.max(0, Math.min(1, a)) * 255).toString
 let sharp = 1, slow = 0, since = 0; // if the pictures come late, the sky gets a little softer; the blocks never do
 let inked = true;                   // is there anything on the upper sheet to wipe away?
 let lastT = 0, lastBeat = -1, sway = 0;
+/** How smooth it was: pictures that came late, how many of them just after a thumb came down, how long our own work takes. Shown at the end of a play. */
+const lates = { n: 0, late: 0, tn: 0, tl: 0, work: 0, top: 0, down: -1e9, was: 0, each: 16.7 };
+function measure(now, work) { const d = now - lates.was; lates.was = now; if (!playing || !(d < 250)) return; const touch = now - lates.down < 110; lates.n++; lates.work += work; lates.top = Math.max(lates.top, work); if (touch) lates.tn++; if (d > lates.each * 1.4) { lates.late++; if (touch) lates.tl++; } lates.each += (Math.min(d, 20) - lates.each) * 0.02; }
 function frame(now) {
   requestAnimationFrame(frame);
   if (!session || !L) return;
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; if (!node) clock += dt;
   if (look.hdr) { slow += ((dt > 0.0215 ? 1 : 0) - slow) * 0.02; since += dt; if (since > 4 && slow > 0.35 && sharp > 0.5) { sharp -= 0.2; since = slow = 0; layout(); } }
-  step(dt, time(now / 1000));
+  const a = performance.now(); step(dt, time(now / 1000)); measure(now, performance.now() - a);
 }
 function step(dt, t) {
   if (t > map.duration) { if (playing) { finish(); } else begin(); return; }
@@ -248,12 +251,16 @@ function over(dt, t) {
 
 // ---- touch and buttons
 const xy = (e) => [e.clientX, e.clientY];
-$('#fx').addEventListener('pointerdown', (e) => { if (!playing) { sound(); if (!node) begin(); else { body.classList.toggle('clean'); layout(); } return; } e.preventDefault(); try { fx.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } tracker.start(e.pointerId, e.clientX < W / 2 ? 'L' : 'R', ...xy(e), when(e)); });
-$('#fx').addEventListener('pointermove', (e) => { if (!playing) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) tracker.move(e.pointerId, ...xy(q), when(q)); if (!e.getCoalescedEvents || !e.getCoalescedEvents().length) tracker.move(e.pointerId, ...xy(e), when(e)); });
-for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e) => { if (playing) tracker.end(e.pointerId, when(e)); });
-for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) => { if (playing && e.target === fx) e.preventDefault(); }, { passive: false });
-function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
-function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
+// A sheet of nothing takes the touches, as in the game: in the film of 28 December 32 % of the pictures were late while a
+// thumb was coming down, about 5 % just after the cut. Supposed cause, still to be confirmed on the phone: it also asks itself what the thing under the finger is, and it was the canvas.
+const glass = $('#glass');
+$('#glass').addEventListener('pointerdown', (e) => { if (!playing) { sound(); if (!node) begin(); else { body.classList.toggle('clean'); layout(); } return; } e.preventDefault(); if (e.pointerType === 'mouse') glass.setPointerCapture(e.pointerId); lates.down = performance.now(); tracker.start(e.pointerId, e.clientX < W / 2 ? 'L' : 'R', ...xy(e), when(e)); });
+glass.addEventListener('pointermove', (e) => { if (!playing) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) tracker.move(e.pointerId, ...xy(q), when(q)); if (!e.getCoalescedEvents || !e.getCoalescedEvents().length) tracker.move(e.pointerId, ...xy(e), when(e)); });
+for (const k of ['pointerup', 'pointercancel']) glass.addEventListener(k, (e) => { if (playing) tracker.end(e.pointerId, when(e)); });
+for (const k of ['touchstart', 'touchmove', 'touchend']) glass.addEventListener(k, (e) => { if (playing && e.cancelable) e.preventDefault(); }, { passive: false });
+function play(on) { sound(); playing = on; if (on) Object.assign(lates, { n: 0, late: 0, tn: 0, tl: 0, work: 0, top: 0, each: 16.7 }); body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
+function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; const m = document.createElement('small'), pc = (a, n) => `${(100 * (1 - a / Math.max(1, n))).toFixed(1).replace('.', ',')}%`; m.textContent = `Immagini in tempo ${pc(lates.late, lates.n)}, sotto il dito ${pc(lates.tl, lates.tn)}, lavoro ${(lates.work / Math.max(1, lates.n)).toFixed(1).replace('.', ',')} ms`;
+  $('#res').append(b, ` ${r.hits} note su ${r.total}`, m); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
 $('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}" class="g g${w.space || 0}">${w.svg || cover(...w.art)}<span>${w.name}</span></button>`).join('');
 $('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.any ? '' : `g g${s.space || 0}`}">${s.name}</button>`).join('');
 $('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sound(); body.classList.remove('end'); show(b.dataset.w); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
@@ -272,7 +279,7 @@ $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { lates, frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 notes.paint();
-(async () => { await show(Q.get('m') || 'pianeti', Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();
+(async () => { await show(Q.get('m') || 'torri', Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

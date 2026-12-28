@@ -6,7 +6,7 @@
 @font-face{font-family:Unbounded;src:url(../../../assets/fonts/unbounded-var-latin.woff2);font-weight:200 900}@font-face{font-family:Outfit;src:url(../../../assets/fonts/outfit-var-latin.woff2);font-weight:100 900}
 :root{--ink:#0a0e1c;--cream:#fff6e0}*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--cream);font:500 15px/1.25 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+canvas,#glass{position:fixed;inset:0;width:100%;height:100%;touch-action:none}canvas{pointer-events:none}#res small{display:block;margin-top:4px;font-size:12.5px;opacity:.75}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #top{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;pointer-events:none;font-family:Unbounded}
 #score{font-weight:800;font-size:22px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;color:#fff}#combo{font-size:12px;font-weight:700;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;min-height:16px;transform-origin:50% 0}#combo.lost{color:#ff9c6b}
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media(orientation:landscape) and (max-height:560px){#hear{left:calc((100% - 290px)/2)}#hear small{width:min(300px,42vw)}#panel{left:auto;width:290px;top:0;border-radius:22px 0 0 22px;display:flex;flex-direction:column;justify-content:center}.play #panel,.clean #panel{transform:translateX(110%)}#panel{padding:8px 0}#worlds{flex:none}#worlds button{flex:0 0 86px}#worlds svg{height:38px}#tabs,#takes,#slip{margin-bottom:8px}#takes button{font-size:12px}#styles{margin:8px 0;flex:none}#level,#paint{width:74px}}
 </style>
 <script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js","three/addons/":"../../../vendor/three/addons/"}}</script></head>
-<body><canvas id="gl"></canvas><canvas id="fx"></canvas>
+<body><canvas id="gl"></canvas><canvas id="fx"></canvas><div id="glass"></div>
 <div id="top"><div id="score">0</div><div id="combo"></div></div><button id="stop" aria-label="Smetti di giocare">✕</button>
 <button id="hear">Tocca per la musica<small>Attenzione: lampi e colori che cambiano in fretta. Chi soffre di epilessia fotosensibile non deve giocare. Se ti senti male, smetti subito.</small></button>
 <div id="panel"><div id="res"></div><div id="msg"></div><div id="tabs"><button data-g="1">Spazio</button><button data-g="2">Flash</button><button data-g="0">Illustrati</button></div><div id="takes" class="g g1"></div><button id="slip"></button><div class="row" id="worlds"></div><div class="row" id="styles"></div><div id="colors"><label><input type="color" data-c="L" aria-label="Colore di sinistra"><i></i>Sinistra</label><label><input type="color" data-c="R" aria-label="Colore di destra"><i></i>Destra</label><label><input type="color" data-c="A" aria-label="Colore della freccia"><i></i>Freccia</label><button id="reset">Azzera</button></div><div id="play"><button id="go">Provalo tu</button><button id="paint" aria-pressed="false">Colori</button><button id="level">Difficile</button></div><span id="song" hidden></span></div>

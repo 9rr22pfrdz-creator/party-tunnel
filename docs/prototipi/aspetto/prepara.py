@@ -1,5 +1,5 @@
 """Cuts a piece of four songs and of their charts for the prototype (brani/ is not kept in the project). Run from the root of the project."""
-import json, subprocess, os
+import json, subprocess, os, sys
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
 def bass(mp3, a, b, bpm, down):
@@ -23,8 +23,12 @@ OUT = 'docs/prototipi/aspetto/brani'; os.makedirs(OUT, exist_ok=True)
 PIECES = [('tramonto', 'moombahton', 32.4791, 16), ('arcade', 'chiptune', 77.9, 28), ('notte', 'phonk1', 22.1, 20), ('palco', 'electrohouse', 45.7, 20)]
 for w, q in (('luna', 'afrohouse'), ('alieno', 'psytrance'), ('gemelli', 'synthwave'), ('stella', 'hardstyle'), ('nebulosa', 'dubstep')):      # from two bars before the first drop, about 37 seconds
     m = json.load(open(f'maps/{q}.hard.json')); PIECES.append((w, q, next(e['t'] for e in m['events'] if e['type'] == 'drop'), round(37 / (240 / m['bpm']))))
-for w, s, drop, bars in PIECES:
-    m = json.load(open(f'maps/{s}.hard.json')); db = m['downbeats']; i = min(range(len(db)), key=lambda k: abs(db[k] - drop)) - 2
+# the other songs of the night album: a piece with a rise and at least two drops. The last number: how many bars before the first drop it starts
+PIECES += [('scie', 'phonk2', 15, 22, 2), ('incrocio', 'bigbeat', 29, 20, 2), ('circuito', 'drumandbass', 22, 28, 4)]
+only = sys.argv[1:]                                                            # python3 prepara.py scie circuito: only those
+for w, s, drop, bars, *early in PIECES:
+    if only and w not in only: continue
+    m = json.load(open(f'maps/{s}.hard.json')); db = m['downbeats']; i = min(range(len(db)), key=lambda k: abs(db[k] - drop)) - (early[0] if early else 2)
     a = db[i]; b = min(db[min(len(db) - 1, i + 2 + bars)], m['duration']); out = {}; blows = bass(f'assets/audio/{s}.mp3', a, b, m['bpm'], [q for q in db if a - .01 <= q <= b + .01])
     for d in ('normal', 'hard', 'expert'):
         x = json.load(open(f'maps/{s}.{d}.json'))

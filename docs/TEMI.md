@@ -42,6 +42,8 @@ Sei mappe già provate e piaciute restano, come base da arricchire. Pianeti, Vor
 
 Album futuri: stesse regole, figure da decidere quando arrivano le canzoni.
 
+**Città di notte è pronta nella pagina di prova** (28 dicembre 2026): si aspetta il suo parere.
+
 ## Ordine dei lavori proposto
 1. Lo stile nel gioco online (sfondo, cubi vuoti, taglio, avviso sui lampi, menu con i colori nuovi) con **Città di notte** completa.
 2. Il cliente la prova; poi l'app a 120 sull'iPhone, per vedere fluidità e calore prima di fare il resto.
