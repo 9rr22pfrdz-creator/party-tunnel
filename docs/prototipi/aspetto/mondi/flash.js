@@ -8,20 +8,43 @@ import { ribbon } from '../ritmo.js';
 const v = (value) => ({ value }), SLOTS = 22, BACK = 3, EACH = 6, WALL = 0.5;
 const PAL = {      // dark, tone, lit border, accent (never yellow nor sea green: those are the hands), how far the colour slides (degrees)
   viola: ['#1d0254', '#5a18cc', '#d9c6ff', '#ff3fc8', 26], fucsia: ['#410237', '#b50c90', '#ffc4f0', '#7a5bff', 24], blu: ['#03146a', '#1746e6', '#c2d6ff', '#ff4f9a', 28],
+  indaco: ['#0a0638', '#3a2bd6', '#cfd2ff', '#ff6a3d', 24], magenta: ['#3a0125', '#d3127a', '#ffd0ea', '#4f7bff', -30], ottanio: ['#02283a', '#0a7fb0', '#c6f0ff', '#ff4fa3', 22], oro: ['#3d1700', '#e06a00', '#ffe9c4', '#c23bff', -14], ghiaccio: ['#0c1430', '#5a78c8', '#ffffff', '#ff4f6d', 16], prugna: ['#24013f', '#8a1fd0', '#f0d0ff', '#ff7a3d', -26], cremisi: ['#38000f', '#e0123a', '#ffd6d6', '#7a4bff', 14], nero: ['#050509', '#17172b', '#ffffff', '#b04bff', 30],
   rosso: ['#46040f', '#c8142f', '#ffd0c4', '#ff7a4a', -24], verde: ['#023a28', '#0a9660', '#c8ffe2', '#ff5078', -22], arancio: ['#471500', '#d94f0a', '#ffe0bd', '#ff3d5e', -16], notte: ['#0b0b1a', '#34345e', '#ffffff', '#ff3057', 20],
 };
 const F = {
   uP0: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uP1: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uPt: v(new THREE.Vector2()), uFront: v(999), uWallR: v(0), uWallC: v(0), uStepB: v(0), uAmp: v(0.6), uLv: v(0), uHold: v(0), uInv: v(0),
-  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3),
+  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3), uTw: v(new THREE.Vector2(0.62, 0)), uGate: v(0),
 };
-const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uRes,uHor,uCam,uBend; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uBeat,uKick,uMid,uHigh,uTime;
+const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uRes,uHor,uCam,uBend,uTw; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uGate,uBeat,uKick,uMid,uHigh,uTime;
 mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); } float h1(float n){ return fract(sin(n*127.1)*43758.5453); } float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }`;
 const SKY = /* glsl */`varying vec2 vU;
 float S(float e,float x){ float w=fwidth(x)*.75+1e-5; return smoothstep(e-w,e+w,x); }
 /** Half and half, with clean edges even when the bands are thin. x: how far along, y: the line between the two. */
 vec2 two(float x){ float w=min(.5,fwidth(x)); float f=fract(x),t=abs(f-.5)*2.; float a=smoothstep(.5-w,.5+w,t); a=mix(a,.5,smoothstep(.30,.50,w)); return vec2(a,(1.-smoothstep(.02+w*.6,.04+w*1.8,abs(t-.5)))*(1.-smoothstep(.12,.3,w))); }
+float LT=0.,AC=0.,BK=0.;                                   // what a pattern may add: lit border, accent, black
+float cs(float a,float b,float w){ return smoothstep(a-w,a+w,b); }
+vec2 twoW(float x,float w){ w=min(.5,w); float f=fract(x),t=abs(f-.5)*2.; float a=smoothstep(.5-w,.5+w,t); return vec2(mix(a,.5,smoothstep(.30,.50,w)),0.); }
+float angW(float a){ return min(fwidth(a),fwidth(fract(a+.5))); }                 // the angle jumps behind: take the smaller step
+float starsAt(vec2 p,float n,float k){ vec2 g=p*n,i=floor(g),f=fract(g)-.5; float h=h2(i+uSeed); vec2 o=(vec2(h2(i+3.1),h2(i+7.7))-.5)*.6; float s=.05+.12*h2(i+1.3); float on=step(1.-k,h)*(.45+.55*step(.5,h2(i+floor(uStepB)))); vec2 q=abs(f-o); return on*(1.-S(s,max(q.x,q.y))); }
 float sqr(vec2 p){ p=abs(p); return pow(pow(p.x,5.)+pow(p.y,5.),.2); }
-vec2 pattern(float id,vec2 p){ float B=uStepB,r=length(p)+1e-4,tw=.35+.75*uLv;
+vec2 pattern(float id,vec2 p){ float B=uStepB,r=length(p)+1e-4,tw=.35+.75*uLv,top=(1.-uHor.y)*uRes.y/min(uRes.x,uRes.y),FB=floor(B); LT=AC=BK=0.;
+  if(id>5.5){ bool wide=uRes.x>uRes.y; vec2 c=wide?vec2(id>6.5&&id<7.5?-.60:.60,.06):vec2(0.,min(.46,top*.60)); float R=(wide?.17:clamp(top*.30,.13,.27))*(1.+.05*uBeat);      // on a wide screen the subject stands to one side
+    if(id<6.5){ vec2 q=rot(-.42)*(p-c); float d=length(q),in_=1.-S(R,d); vec2 bg=two(d*3.6-B*.5); bg.x*=.42; LT=starsAt(p,11.,.30)*(1.-in_);                             // a planet with rings; circles leave it on the beat
+      float y=q.y/R,x=q.x/R; vec2 bd=two(y*1.9+.22*sin(x*2.6+B*.7854)+.10*sin(x*6.-B*.7854)); float sh=S(1.02,length(q/R-vec2(-.42,.40))); float e=length(vec2(q.x,q.y*3.7))/R,w=fwidth(e)*.8; float ring=cs(1.38,e,w)*(1.-cs(2.35,e,w)),fr=max(1.-in_,step(q.y,0.)); vec2 rg=two(e*3.2-B*.5);
+      vec2 k=mix(bg,vec2(.55+.75*bd.x,bd.y),in_); BK=in_*sh*.72; LT=max(LT,(1.-S(.012,abs(d-R)))*(1.-ring*step(q.y,0.))); ring*=fr; k=mix(k,vec2(rg.x*1.1,rg.y),ring); BK*=1.-ring; LT=mix(LT,(1.-rg.x)*.9,ring); AC=ring*rg.x*step(1.75,e); return k; }
+    if(id<7.5){ vec2 q=p-c; float d=length(q)/R,a=atan(q.y,q.x)/6.2831853; float ld=log(d*R+.02); vec2 sw=twoW(a*5.+ld*1.7-B*.5,5.*angW(a)+1.7*fwidth(ld)); float hole=1.-S(1.,d); vec2 k=vec2(sw.x*smoothstep(4.6,1.2,d),0.);                 // a black hole: everything winds into it
+      float hl=(1.-S(1.10,d))*S(1.,d); LT=max(hl,starsAt(p,9.,.22)*(1.-hole)); vec2 z=rot(.30)*q; float e=length(vec2(z.x,z.y*5.2))/R,w=fwidth(e)*.8,ds=cs(1.25,e,w)*(1.-cs(2.9,e,w))*max(step(z.y,0.),S(1.12,d)); vec2 rg=two(e*2.4+B*.5); BK=hole; k=mix(k,vec2(1.,0.),ds); LT=mix(LT,rg.x*.95,ds); AC=ds*(1.-rg.x); BK*=1.-ds; return k; }
+    if(id<8.5){ vec2 q=rot(.50)*(p-c*.95); q.y*=1.75; float d=length(q)/(wide?.70:clamp(top*1.35,.6,1.15))+.012,a=atan(q.y,q.x)/6.2831853,f=a*2.+log(d)*.72-B*.125; float x=(.5+.5*cos(6.2831853*f))*(1.30-d*.95)+1.1*exp(-d*11.); float w=min(.2,fwidth(x)*.8+1e-4);                       // a spiral galaxy in four flat tones
+      vec2 k=vec2(.10+.32*cs(.30,x,w)+.34*cs(.58,x,w)+.44*cs(.86,x,w),0.); LT=max(cs(1.12,x,w),starsAt(p,13.,.20+.35*cs(.3,x,.1))); AC=starsAt(p*1.37+3.,10.,.12*cs(.3,x,.1)); return k; }
+    if(id<9.5){ float a=atan(p.y,p.x)/6.2831853,N=54.,aw=angW(a)*N; float i=floor(a*N),fa=abs(fract(a*N)-.5),h=h1(i*1.7+uSeed),g=log(r)*(.55+.35*h)-B*(.25+.25*step(.5,h))+h*7.; float on=step(fract(g),.30+.30*uLv)*(1.-smoothstep(.34-aw,.34+aw,fa))*smoothstep(.05,.16,r);        // the jump: flat rays that shoot past
+      vec2 k=vec2(on*(.45+.75*h),0.); LT=on*step(.80,h1(i*3.1+uSeed+floor(g))); AC=on*step(.88,h1(i*5.3+uSeed+floor(g)*2.)); return k; }
+    if(id<10.5){ float y=p.y+.050*sin(p.x*8.+B*.7854)+.032*sin(p.x*17.-B*1.5708)+.02*sin(p.x*31.+B*.7854); return two(y*(5.5+2.*uLv)-B*.5); }                                    // stripes that sway
+    if(id<11.5){ float n=13.,ix=floor(p.x*n),fx_=abs(fract(p.x*n)-.5),hh=.10+top*(.18+.62*h2(vec2(ix,FB)+uSeed))*(.55+.45*uBeat)*(.65+.35*uLv)*smoothstep(.0,3.,abs(ix+.5)); float seg=.055,yy=abs(p.y)*(p.y<0.?1.6:1.),cell=floor(yy/seg),tp=floor(hh/seg); float bx=(1.-S(.40,fx_))*(1.-S(.40,abs(fract(yy/seg)-.5)));        // bars of sound, block upon block
+      float in_=bx*step(cell,tp),cap=bx*step(abs(cell-tp-1.),.1); LT=cap; AC=in_*step(tp-2.5,cell)*step(7.,tp); return vec2(.10*step(.5,fract(ix*.5))+in_*(.45+.55*cell/max(tp,1.)),0.); }
+    if(id<12.5){ vec2 g=rot(.7854*.5)*p*4.6+vec2(0.,-B*.25),i=floor(g),f=fract(g)-.5; float h=h2(i+uSeed),tn=step(.62,h2(i*1.3+FB*.37+uSeed)); f=rot(1.5708*(floor(h*4.)+tn*(B-FB)))*f; float d=min(abs(length(f-.5)-.5),abs(length(f+.5)-.5)); float k=1.-S(.17,d); LT=(1.-S(.035,d))*uBeat*.8; return vec2(k*(.75+.35*tn),1.-S(.022,abs(d-.17))); }      // a maze whose pieces turn
+    if(id<13.5){ float n=8.5; vec2 g=(floor(p*n)+.5)/n; float x=sin(g.x*5.+B*.7854)+sin(g.y*6.-B*.3927)+sin(length(g)*10.-B*1.5708); x=fract(x*.42+.5); LT=step(.965,h2(g*31.+FB))*uBeat; return vec2(floor(x*5.)/4.*1.05,0.); }                                       // big pixels
+    if(id<14.5){ float a=atan(p.y,p.x); a=abs(mod(a+B*.0982,.7853982)-.3926991); vec2 q=r*vec2(cos(a),sin(a)); vec2 u=two(q.x*3.6-B*.5),v2=two(q.y*7.+q.x*1.5+B*.25); return vec2(abs(u.x-v2.x)*smoothstep(.02,.12,r),max(u.y,v2.y)*.6); }                             // a kaleidoscope
+    vec2 m=vec2(.24*sin(B*.3927),.16*cos(B*.3927)); vec2 a=two(sqr(p-c*.6-m)*4.4-B*.25),b=two(sqr(p-c*.6+m)*4.4-B*.25); return vec2(abs(a.x-b.x),max(a.y,b.y)*.5); }                  // two families of squares crossing
   if(id<.5){ vec2 q=rot(.35*sin(B*.3927)+tw*.55*log(r+.02))*p; return two(log(sqr(q)+.012)*1.9-B*.5); }                                     // squares inside squares, turning
   if(id<1.5){ float a=atan(p.y,p.x)/6.2831853*10.+tw*1.1*log(r+.03)*(mod(floor(B/8.),2.)*2.-1.)+B*.25; float w=fwidth(a); if(w>5.) a=0.; return two(a)*smoothstep(.02,.14,r); }      // rays that bend
   if(id<2.5){ vec2 q=rot(.12*sin(B*.3927))*p; float m=max(abs(q.x),abs(q.y))+1e-4; bool sd=abs(q.x)>abs(q.y); vec2 g=vec2(.62/m+B*.5,((sd?q.y:q.x)/m*.5+.5)*3.); vec2 i=floor(g),f=fract(g); float h=h2(i+uSeed+(sd?17.:0.)+(q.x+q.y>0.?31.:0.)),far=smoothstep(.05,.2,m); float w=max(fwidth(g.x),fwidth(g.y));
@@ -31,7 +54,7 @@ vec2 pattern(float id,vec2 p){ float B=uStepB,r=length(p)+1e-4,tw=.35+.75*uLv;
   vec2 q=rot(.62)*p; vec2 a=two(q.x*3.+B*.25); float R=.26+.05*uBeat; vec2 c=vec2(0.,.33); float d=sqr(rot(.25*sin(B*.3927))*(p-c)); float k=S(R,d); vec2 b=two(d*7.-B*.5); return mix(b,a*vec2(.7,1.),k); }                       // stripes, and a target made of squares
 /** One colour for everything. P: its four shades. */
 vec3 paintIt(vec3 P[4],float id,vec2 p,float m){ vec2 k=pattern(id,p); vec3 c=mix(P[0],P[1],clamp(k.x*uAmp+uBeat*.05*uLv,0.,1.2)); c+=(P[1]*.75+P[2]*.16)*uPop;                       // uPop: a blow lights the whole colour, then it dies c+=(P[2]*.10+P[1]*.55)*k.y*(.35+.65*uLv); c+=P[1]*.35*smoothstep(.35,1.1,length(p));
-  c*=1.-.90*m; vec3 lt=mix(mix(P[2],vec3(1.),.45),P[3],k.x*.55); c=mix(c,lt,uInv*(1.-.92*m)); return c; }
+  c=mix(c,P[3]*(.85+.3*uBeat),AC); c=mix(c,mix(P[2],vec3(1.),.25),LT); c*=1.-BK*.94; vec3 lt=mix(mix(P[2],vec3(1.),.45),P[3],k.x*.55); c*=1.-.90*m; c=mix(c,lt,uInv*(1.-.92*m)); return c; }
 void main(){ float mn=min(uRes.x,uRes.y); vec2 p0=(vU-uHor)*uRes/mn,p=rot(uCam.y)*p0/uCam.x; float dn=max(0.,-p0.y),m=exp(-pow(abs(p0.x)/(.19+.40*dn),3.))*smoothstep(.20,-.03,p0.y);      // around the lane it is always dark
   vec3 P[4]; float id=uPt.x,ed=0.; if(uWallR>0.){ float x=sqr(p0-vec2(0.,uWallC))/uWallR,w=fwidth(x); if(x<1.){ P=uP1; id=uPt.y; } else P=uP0; ed=(1.-smoothstep(.030+w,.034+w*2.5,abs(x-1.)))+.35*exp(-abs(x-1.)*9.); } else P=uP0;
   vec3 c=paintIt(P,id,p,m); c*=1.-.94*uHold*(uWallR>0.?step(1.,sqr(p0-vec2(0.,uWallC))/uWallR):1.); c+=vec3(1.)*ed*(1.-.6*m);
@@ -64,11 +87,24 @@ function decor() {
 function gates() {
   const g = new THREE.InstancedBufferGeometry(), [P, S, I] = ribbon(2.7, 2.9, 0.75, 0.24); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 2)); g.setIndex(I);
   g.setAttribute('aI', new THREE.InstancedBufferAttribute(Float32Array.from({ length: SLOTS }, (_, i) => i - BACK), 1)); g.instanceCount = SLOTS;
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vK,vA,vB,vF,vD;
-    void main(){ float id=mod(uTi+aI+512.,512.),z=(uT-aI)*uPer; vX=aS.x; vK=step(uFront,-z); vB=1.-min(1.,mod(id,8.)); vec2 p=rot(.62*sin(id*.0981748))*position.xy; p*=1.+.035*vB*uBeat; vec3 w=vec3(p+uMid2,z); w.y-=uEye; w.xy=rot(-uCam.y)*w.xy; w.y+=uEye; float d=max(0.,-z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vU,vK,vA,vB,vF,vD;
+    void main(){ float id=mod(uTi+aI+512.,512.),z=(uT-aI)*uPer; vX=aS.x; vU=aS.y; vK=step(uFront,-z); vB=1.-min(1.,mod(id,8.)); vec2 p=rot(uTw.x*sin(id*.0981748)+uTw.y*id*.0981748)*position.xy; p*=1.+.035*vB*uBeat; vec3 w=vec3(p+uMid2,z); w.y-=uEye; w.xy=rot(-uCam.y)*w.xy; w.y+=uEye; float d=max(0.,-z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d;
       vF=smoothstep(24.,70.,-z); vD=smoothstep(5.,24.,-z); vA=smoothstep(-72.,-50.,z)*smoothstep(8.,4.,z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); if(mod(id,2.)>.5) gl_Position=vec4(2.,2.,2.,1.); }`,
-    fragmentShader: HEAD + /* glsl */`varying float vX,vK,vA,vB,vF,vD; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.70-w,.70+w,x));                      // white borders only far away: near and wide they would flicker
+    fragmentShader: HEAD + /* glsl */`varying float vX,vU,vK,vA,vB,vF,vD; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.70-w,.70+w,x));                      // white borders only far away: near and wide they would flicker
+      if(uGate>.5){ float t=abs(fract(vU*4.-.12+.5)-.5),tw=fwidth(vU)*4.; if(uGate<1.5){ if(t>.23) discard; c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.205-tw,.205+tw,t)); } else if(uGate<2.5){ if(fract(vU*28.)>.62) discard; } else if(x<.45) discard; }      // corners only, dashes, two thin lines
       c=mix(c,vec3(0.),uInv*.9*step(x,.7)); c=mix(c,D*(1.-.9*uHold),vF); gl_FragColor=vec4(c,vA*(1.-smoothstep(1.-w*1.5,1.,x))); }` })); m.frustumCulled = false; m.renderOrder = 0.4; m.name = 'gates'; return m;
+}
+/** Flat planets that pass by: black discs with a lit border, stripes that slide, now and then a ring. */
+function discs() {
+  const g = new THREE.InstancedBufferGeometry(), A = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+  for (let i = 0; i < SLOTS; i++) for (const s of [-1, 1]) A.push(i - BACK, s); g.setAttribute('aI', new THREE.InstancedBufferAttribute(new Float32Array(A), 2)); g.instanceCount = A.length / 2;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, ...F }, vertexShader: HEAD + /* glsl */`attribute vec2 aI; varying vec2 vQ; varying float vK,vF,vH,vA,vR;
+    void main(){ float id=mod(uTi+aI.x+512.,512.),z=(uT-aI.x)*uPer,s=aI.y,h=h1(id*1.91+s*4.3+uSeed),k=h1(id*3.37+s*2.9+uSeed),j=h1(id*5.11+s*7.7+uSeed); float R=.45+1.25*h*h; vQ=position.xy*2.3; vH=j; vR=step(.55,k);
+      vec3 p=vec3(rot(-.5+j)*position.xy*2.3*R*(1.+.07*uBeat)+vec2(s*(2.1+R+k*3.0),3.4+j*4.8),z); p.y-=uEye; p.xy=rot(-uCam.y)*p.xy; p.y+=uEye; float d=max(0.,-z); p.y-=uBend.y*d*d; p.x+=uBend.x*d*d; vK=step(uFront,-z); vF=smoothstep(26.,74.,-z); vA=smoothstep(-76.,-56.,z)*smoothstep(7.,3.,z);
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); if(mod(id+(s>0.?1.:0.),2.)>.5) gl_Position=vec4(2.,2.,2.,1.); }`,
+    fragmentShader: HEAD + /* glsl */`varying vec2 vQ; varying float vK,vF,vH,vA,vR; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float r=length(vQ),w=fwidth(r)*.9; float in_=1.-smoothstep(1.-w,1.+w,r),e=length(vec2(vQ.x,vQ.y*4.)),ew=fwidth(e)*.9; float ring=vR*smoothstep(1.35-ew,1.35+ew,e)*(1.-smoothstep(2.1-ew,2.1+ew,e))*max(1.-in_,step(vQ.y,0.));
+      float a=max(in_,ring); if(a<.01) discard; float y=vQ.y*2.2+.25*sin(vQ.x*3.+uStepB*.7854),yw=fwidth(y),st=smoothstep(.5-yw,.5+yw,abs(fract(y+vH*7.)-.5)*2.); vec3 c=mix(vec3(.012,.008,.022),mix(T,vH>.6?A:T,.8)*(.75+.35*uBeat),st*.9); c*=mix(1.,.35,smoothstep(1.02-w,1.02+w,length(vQ-vec2(-.42,.40))));
+      vec3 lit=mix(Lg,vec3(1.),.5); c=mix(c,lit,smoothstep(.90-w,.90+w,r)); c=mix(c,mix(lit,A,step(1.72,e)),ring); c=mix(c,vec3(0.),uInv*.9*step(r,.88)*(1.-ring)); c=mix(c,D*(1.-.9*uHold),vF); gl_FragColor=vec4(c,a*vA); }` })); m.frustumCulled = false; m.renderOrder = 0.3; return m;
 }
 const GATE = v(new THREE.Vector2(0, 2));
 const lane = /* glsl */`float x=q.x/uLane,e=abs(x),qy=(q.y-uTravel)*uPace+uTravel; vec3 Lg=uP0[2],A=uP0[3],T=uP0[1]; if(uFront<900.&&d>uFront){ Lg=uP1[2]; A=uP1[3]; T=uP1[1]; } c=vec3(.010,.007,.018); a=.965; vec2 lw=vec2(fwidth(x),fwidth(qy));
@@ -82,12 +118,12 @@ export function flash(o) {
   let plan = null, of = null, shape = 0;
   /** Where the picture changes: at every event of the song, and every four bars in between. Around each change some quick colours, one on each beat. */
   const make = (map) => {
-    const E = map.events || [], beat = 60 / map.bpm, four = beat * 16, marks = [{ t: 0 }, ...E.filter((e) => e.t > 1 && e.type !== 'fill' && e.type !== 'impact')], P = [];
-    marks.forEach((m, i) => { const end = marks[i + 1]?.t ?? map.duration; for (let t = m.t, k = 0; t < end - four * 0.45 || !k; t += four, k++) P.push({ t, drop: !k && m.type === 'drop' }); });
+    const E = map.events || [], beat = 60 / map.bpm, four = beat * 16, marks = [{ t: 0 }, ...E.filter((e) => e.t > 1 && e.type !== 'fill' && e.type !== 'impact')], P = []; let shape_ = -1;
+    marks.forEach((m, i) => { const end = marks[i + 1]?.t ?? map.duration; const hot = m.type === 'drop', each = hot ? four / 2 : four; for (let t = m.t, k = 0; t < end - each * 0.45 || !k; t += each, k++) { if (!hot || k % 2 === 0) shape_++; P.push({ t, drop: !k && hot, pat: o.pat[shape_ % o.pat.length] }); } });      // after a drop the colour changes twice as often
     const at = (i) => PAL[o.pal[((i % o.pal.length) + o.pal.length) % o.pal.length]], shots = [];
-    P.forEach((p, i) => { const pat = o.pat[i % o.pat.length], end = P[i + 1]?.t ?? map.duration, put = (t, pal, pop, q = {}) => shots.push({ t, pal, pat, pop, from: p.t, end, ...q });
-      if (p.drop) { put(p.t, at(i + 1), 1, { drop: true }); put(p.t + beat, at(i + 3), 0.55); put(p.t + beat * 2, at(i + 1), 0.55); put(p.t + beat * 3, at(i), 0.8); }
-      else { if (i && p.t - P[i - 1].t > beat * 7) { const was = o.pat[(i - 1) % o.pat.length], f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.45, from: f, end: p.t }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.45, from: f, end: p.t }); } put(p.t, at(i), i ? 0.8 : 0); } });
+    P.forEach((p, i) => { const pat = p.pat, end = P[i + 1]?.t ?? map.duration, put = (t, pal, pop, q = {}) => shots.push({ t, pal, pat, pop, from: p.t, end, ...q });
+      if (p.drop) { put(p.t, at(i + 1), 1, { drop: true }); put(p.t + beat, at(i + 3), 0.8); put(p.t + beat * 2, at(i + 1), 0.8); put(p.t + beat * 3, at(i), 1); }
+      else { if (i && p.t - P[i - 1].t > beat * 7) { const was = P[i - 1].pat, f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.45, from: f, end: p.t }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.45, from: f, end: p.t }); } put(p.t, at(i), i ? 1 : 0); } });
     return shots.sort((a, b) => a.t - b.t);
   };
   const shades = (u, p, age) => { for (let k = 0; k < 4; k++) { tint.set(...rgb(p[k])); if (k < 2) tint.offsetHSL(p[4] / 360 * age, 0, k ? 0.05 * age : 0.015 * age); u.value[k].set(tint.r, tint.g, tint.b); } };
@@ -95,7 +131,7 @@ export function flash(o) {
     look: { fog: '#05030c', fogR: [90, 120], shade: '#ffffff', sun: [0.3, 0.8, 0.5], a: '#ffffff', b: '#ff3fc8', notes: 'piatto', ui: '#0b0616', step: 6, flat: true, bend: 0.00011, dark: true, flash: true },
     build(scene) {
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...F }, vertexShader: 'varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: HEAD + SKY })); sky.frustumCulled = false; sky.renderOrder = -100;
-      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.gates = gates(); shape = 0; scene.add(sky, decor(), this.gates, g);
+      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.gates = gates(); shape = 0; scene.add(sky, decor(), this.gates, g); if (o.discs) scene.add(discs());
     },
     tick({ map, t, b, S, K, L, light, rh }) {
       if (of !== map) { of = map; plan = make(map); } let i = 0; while (i + 1 < plan.length && plan[i + 1].t <= t + 0.004) i++; const now = plan[i], next = plan.slice(i + 1).find((q) => q.drop), w = next ? 1 - (next.t - t) / WALL : -1, beat = 60 / map.bpm;
@@ -106,8 +142,8 @@ export function flash(o) {
       // the falls into the black: a whole beat before a drop, half a beat before the quick colours of a plain change
       const turn = plan[i + 1]; F.uHold.value = next && next.t - t < beat ? S.pull : turn && turn.from === now.from && turn.pop && turn.t - t < beat * 0.5 && age > beat * 2 ? 0.7 * (1 - (turn.t - t) / beat * 2) : 0;
       F.uHold.value = Math.max(F.uHold.value, 0.8 * K.brake);                 // a mistake: the light goes down for a moment
-      let hit = now.pop * Math.exp(-(now.t === now.from ? 3 : 4.5) * age); for (const [q, k] of map.bass || []) if (q <= t && t - q < 0.9 && !plan.some((p) => p.pop && Math.abs(p.t - q) < 0.6)) hit = Math.max(hit, k * (0.25 + 0.20 * K.lv) * Math.exp(-5 * (t - q))); F.uPop.value = hit;
-      F.uInv.value = now.drop ? (age < 0.09 ? 1 : Math.exp(-(age - 0.09) * 9)) : 0; F.uEye.value = L.eyeY; F.uMix.value.set(...o.mix); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
+      let hit = now.pop * Math.exp(-(now.t === now.from ? 3 : 4.5) * age); for (const [q, k] of map.bass || []) if (q <= t && t - q < 0.9 && !plan.some((p) => p.pop && Math.abs(p.t - q) < 0.6)) hit = Math.max(hit, k * (0.25 + 0.20 * K.lv) * Math.exp(-5 * (t - q))); const heat = Math.max(0, (S.on - 0.8) * 5), one = Math.floor(b) % 4 === 0; hit = Math.max(hit, (heat * (one ? 0.55 : 0.36) + 0.10) * (0.65 + 0.35 * K.lv) * Math.exp(-5.5 * f * beat)); F.uPop.value = hit;      // after a drop the whole colour beats with the music
+      let inv = now.drop ? (age < 0.10 ? 1 : Math.exp(-(age - 0.10) * 8)) : 0; for (const e of map.events || []) if (e.type === 'impact' && e.t <= t && t - e.t < 0.6) inv = Math.max(inv, 0.75 * Math.exp(-9 * (t - e.t))); F.uInv.value = inv; F.uTw.value.set(...(o.tw || [0.62, 0])); F.uGate.value = o.gate || 0; F.uEye.value = L.eyeY; F.uMix.value.set(...o.mix); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
       const near = w > 0.72 ? next.pal : now.pal; U.uA.value.set(...rgb(near[2])); U.uB.value.set(...rgb(near[3])); light.brake.value = 0;
     },
   };
@@ -116,3 +152,9 @@ export const scatole = flash({ pal: ['viola', 'fucsia', 'blu', 'rosso', 'viola',
 export const vortice = flash({ pal: ['verde', 'viola', 'arancio', 'blu', 'fucsia'], pat: [0, 1, 0, 1, 5], mix: [0, 0, 0.8] });
 export const torri = flash({ pal: ['notte', 'rosso', 'viola', 'blu', 'fucsia'], pat: [5, 2, 3, 0, 4], mix: [1, 1, 0] });
 export const frecce = flash({ pal: ['blu', 'fucsia', 'viola', 'arancio', 'blu', 'rosso'], pat: [3, 4, 3, 2, 3, 1], mix: [1, 0, 0.9] });
+// one map for each song: the same rules, other shapes, colours and frames
+export const pianeti = flash({ pal: ['indaco', 'magenta', 'ottanio', 'oro', 'viola', 'cremisi'], pat: [6, 9, 6, 15, 6, 9], mix: [0, 0, 0.35], discs: true, gate: 1, tw: [0.35, 0] });
+export const voragine = flash({ pal: ['prugna', 'cremisi', 'nero', 'indaco', 'fucsia', 'ottanio'], pat: [7, 9, 7, 15], mix: [0, 0, 0.6], gate: 3, tw: [0, 1] });
+export const spirale = flash({ pal: ['ottanio', 'prugna', 'magenta', 'blu', 'oro'], pat: [8, 9, 8, 14], mix: [0, 0, 0.5], discs: true, gate: 2, tw: [0, -1] });
+export const labirinto = flash({ pal: ['cremisi', 'viola', 'verde', 'arancio', 'indaco'], pat: [12, 13, 14, 12, 15], mix: [0, 0, 1], tw: [0.62, 0] });
+export const onde = flash({ pal: ['fucsia', 'ottanio', 'arancio', 'indaco', 'rosso'], pat: [11, 10, 11, 14], mix: [0, 0, 0.7], gate: 2, tw: [0.25, 0] });
