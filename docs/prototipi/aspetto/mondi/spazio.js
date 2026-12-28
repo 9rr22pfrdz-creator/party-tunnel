@@ -30,7 +30,7 @@ export function plate(frag, uni, order, head = '') {
   m.frustumCulled = false; m.renderOrder = order; return m;
 }
 /** A planet: skin (rgb + height), light from L, air, and rings if any. extra: more shader (N, day, u, v are there). */
-export function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 14, spin = 0.004, start = 0, tilt = 0, lat = 0, bump = 0, ring = null, extra = '', move = null, order = -80 }) {
+export function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 14, spin = 0.004, start = 0, tilt = 0, lat = 0, bump = 0, ring = null, extra = '', move = null, land = null, order = -80 }) {
   const uni = { tM: { value: skin }, tX: { value: more || skin }, uPos: { value: V2(...pos) }, uSize: { value: r * (ring ? ring.out + 0.1 : 1.6) }, uR: { value: r }, uL: { value: V3(L).normalize() }, uAir: { value: V3(air) }, uTurn: { value: V3([start, tilt, lat]) } };
   const m = plate(/* glsl */`
   vec2 q=vQ/uR; float r=length(q),px=fwidth(r)*1.2; vec3 L=uL;
@@ -46,7 +46,7 @@ export function planet({ skin, more = null, pos, r, L, air = [0, 0, 0], airK = 1
   uni, order, ring ? `uniform sampler2D tM,tX;uniform float uR;uniform vec3 uL,uAir,uTurn;float hh(float n){return fract(sin(n*127.1)*43758.5);}float nn(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hh(i),hh(i+1.),f);}
     float band1(float k){float x=(k-${ring.in.toFixed(2)})/${(ring.out - ring.in).toFixed(2)};float d=.25+.75*nn(k*22.);d*=.55+.45*nn(k*90.);d*=smoothstep(0.,.05,x)*smoothstep(1.,.95,x);d*=1.-.9*smoothstep(.59,.6,x)*smoothstep(.66,.65,x);return clamp(d*1.15,0.,1.);}` : 'uniform sampler2D tM,tX;uniform float uR;uniform vec3 uL,uAir,uTurn;');
   m.uni = uni;
-  if (move) m.onBeforeRender = () => { const k = U.uProg.value, e = k * k * (3 - 2 * k); uni.uPos.value.set(pos[0] + (move[0] - pos[0]) * e, pos[1] + (move[1] - pos[1]) * e); };
+  if (move) m.onBeforeRender = () => { const k = U.uProg.value, e = k * k * (3 - 2 * k), R = U.uRes.value; if (land && R.x > R.y * 1.2) { uni.uPos.value.set(land[0], land[1] + 0.03 * e); return; } uni.uPos.value.set(pos[0] + (move[0] - pos[0]) * e, pos[1] + (move[1] - pos[1]) * e); };
   return m;
 }
 /** Deep sky: a painted nebula, three layers of stars that slide as the ship moves. */
@@ -75,13 +75,18 @@ export function rock(seed) {
 export const base = { fog: '#04050b', fogR: [55, 100], shade: '#0b0f1c', ui: '#0a0e1c', step: 6, flat: true, bend: 0.00011, dark: true };
 
 // ---- 1. dawn over the Earth
-export const terra = { look: { ...base, notes: 'cristallo', sun: [0.7, 0.3, -0.2] }, async build(scene, gl) {
+/** The Earth by day: the ground (with the seas in alpha), then clouds and the lights of the towns. */
+export const globe = async (gl) => {
   const im = await new THREE.TextureLoader().loadAsync('./terra.png'); im.wrapS = THREE.RepeatWrapping;
   const skin = paint(gl, 2048, 1024, `float ld=smoothstep(.35,.65,texture2D(tL,uv).r); float la2=abs(la)/1.5708; float h=fb(P*5.,8),m=fb(P*2.3+4.,6),mt=rd(P*7.,7);
     vec3 sea=mix(vec3(.010,.045,.13),vec3(.02,.12,.22),fb(P*3.,5)); sea=mix(sea,vec3(.04,.24,.30),smoothstep(.02,.45,texture2D(tL,uv,4.).r)*.6);
     float dry=smoothstep(.12,.3,la2)*smoothstep(.46,.3,la2); dry=clamp(dry*1.1+(m-.5)*1.5,0.,1.); vec3 g=mix(vec3(.06,.15,.05),vec3(.17,.24,.09),h),s=mix(vec3(.50,.36,.20),vec3(.68,.53,.33),h); vec3 l=mix(g,s,dry); l=mix(l,vec3(.33,.30,.24),smoothstep(.5,.66,mt)*.6); l=mix(l,vec3(.86,.9,.95),smoothstep(.72,.8,la2+h*.12-.05)+smoothstep(.66,.74,mt)*smoothstep(.3,.55,la2)*.8);
     vec3 cc=mix(sea,l,ld); cc=mix(cc,vec3(.88,.93,.98),smoothstep(.83,.87,la2+h*.08-.03)); o=vec4(cc,ld*(.4+.5*mt));`, { ball: true, uni: { tL: { value: im } } });
   const more = paint(gl, 2048, 1024, `vec3 q=P; float la3=la; q.xz=rot(.7*sin(la*3.))*q.xz; vec3 w=vec3(fb(q*2.6,5),fb(q*2.6+7.,5),fb(q*2.6+13.,5))-.5; float cl=fb(q*vec3(3.2,4.6,3.2)+w*3.2,9); float z=.5+.10*cos(la3*7.)-.06*smoothstep(.6,1.4,abs(la3)); o=vec4(smoothstep(z,z+.26,cl),texture2D(tL,uv).g,smoothstep(z-.05,z+.3,cl),1.);`, { ball: true, uni: { tL: { value: im } } });
+  return [skin, more];
+};
+export const terra = { look: { ...base, notes: 'cristallo', sun: [0.7, 0.3, -0.2] }, async build(scene, gl) {
+  const [skin, more] = await globe(gl);
   const neb = paint(gl, 1024, 1024, `vec3 p=vec3(uv*3.,1.); float w=fb(p+fb(p*1.7,5)*1.5,7); float b=exp(-pow((uv.x*.8+uv.y-.95)*3.2,2.)); o.rgb=vec3(.010,.014,.032)+vec3(.05,.07,.15)*pow(w,2.5)*b*2.6;`);
   scene.add(deep(neb));
   // the ship goes by: the Earth comes down from the top left, the sun climbs over its edge

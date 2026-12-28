@@ -12,6 +12,7 @@ import * as notte from './mondi/notte.js';
 import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
+import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
 import { createLight } from './luce.js';
 
 const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
@@ -20,6 +21,11 @@ const WORLDS = [
   { id: 'anelli', space: 1, brano: 'arcade', name: 'Gli anelli', svg: ico('<circle cx="42" cy="22" r="11" fill="#d98b6a"/><path d="M32 18h20M31 24h22" stroke="#f3d3b0" stroke-width="2.5"/><ellipse cx="42" cy="22" rx="25" ry="6" fill="none" stroke="#f1e2cd" stroke-width="2.4" transform="rotate(-16 42 22)" stroke-dasharray="72 26" stroke-dashoffset="-1"/>'), song: 'Pixel Rush', mod: anelli },
   { id: 'buco', space: 1, brano: 'notte', name: 'Il buco nero', svg: ico('<circle cx="40" cy="22" r="13" fill="none" stroke="#ff9a3d" stroke-width="4"/><circle cx="40" cy="22" r="10.5" fill="#000"/><ellipse cx="40" cy="24" rx="30" ry="2.6" fill="#ffd9a0"/>'), song: 'Midnight Cowbell', mod: buco },
   { id: 'galassia', space: 1, brano: 'palco', name: 'La galassia', svg: ico('<g transform="rotate(-24 36 22)"><ellipse cx="36" cy="22" rx="28" ry="9" fill="#5a4bd0" opacity=".55"/><ellipse cx="36" cy="22" rx="17" ry="5.5" fill="#a58bff" opacity=".7"/><ellipse cx="36" cy="22" rx="7" ry="3.6" fill="#ffe6bd"/></g><circle cx="69" cy="35" r="7" fill="#4fb3c4"/>'), song: 'Stampede', mod: galassia },
+  { id: 'luna', space: 1, name: 'Terra e Luna', svg: ico('<circle cx="44" cy="20" r="12" fill="#2f7fe0"/><path d="M36 14q6-5 11 0t9 4q-3 7-10 5t-10-1z" fill="#dff0ff" opacity=".85"/><path d="M0 40q18-9 40-7t40 2v11H0z" fill="#8f8b86"/><circle cx="18" cy="41" r="3.5" fill="#6d6965"/><circle cx="60" cy="40" r="2.6" fill="#6d6965"/>'), song: 'Marimba Moon', mod: luna },
+  { id: 'alieno', space: 1, name: 'Mondo alieno', svg: ico('<circle cx="28" cy="17" r="11" fill="#a45ad0"/><ellipse cx="28" cy="17" rx="21" ry="4" fill="none" stroke="#ffc2e6" stroke-width="2" transform="rotate(18 28 17)"/><path d="M0 36l12-10 9 8 13-14 12 13 10-7 24 12v8H0z" fill="#2b1540"/><path d="M8 46q14-9 26-4t30-6" fill="none" stroke="#ff5fbf" stroke-width="2"/>'), song: 'Acid Euphoria', mod: alieno },
+  { id: 'gemelli', space: 1, name: 'Anelli alieni', svg: ico('<circle cx="34" cy="21" r="12" fill="#3fc9a4"/><path d="M24 16h20M23 23h22" stroke="#b9ffe2" stroke-width="2.5"/><ellipse cx="34" cy="21" rx="28" ry="7" fill="none" stroke="#e58be0" stroke-width="2.6" transform="rotate(28 34 21)" stroke-dasharray="80 30" stroke-dashoffset="-2"/><circle cx="68" cy="14" r="3" fill="#b9a3ff"/>'), song: 'Neon Horizon', mod: grandi.gemelli },
+  { id: 'stella', space: 1, name: 'La stella', svg: ico('<circle cx="24" cy="4" r="26" fill="#2f8bff"/><circle cx="24" cy="4" r="22" fill="#a8ddff"/><path d="M44 21q12 0 8-13" fill="none" stroke="#ff5f97" stroke-width="2.5"/><circle cx="58" cy="32" r="5" fill="#0b1226" stroke="#a8ddff"/>'), song: 'Iron Sunrise', mod: stella },
+  { id: 'nebulosa', space: 1, name: 'La nebulosa', svg: ico('<rect width="80" height="46" fill="#123a66"/><path d="M20 46V20q4-14 11-4l4 12 3 18zM42 46V28q5-9 10 0v18z" fill="#4a2230"/><path d="M31 16l4 12 3 18M52 28v18" fill="none" stroke="#ffb36b" stroke-width="2"/><circle cx="54" cy="9" r="2.4" fill="#fff"/><circle cx="64" cy="15" r="1.5" fill="#fff"/>'), song: 'Gravity Bloom', mod: nebulosa },
   { id: 'tramonto', name: 'Festa al tramonto', art: ['sunset', 28, 325], song: 'Tropic Voltage', mod: tramonto },
   { id: 'arcade', name: 'Sala giochi', art: ['arcade', 150, 300], song: 'Pixel Rush', mod: arcade },
   { id: 'notte', name: 'Città di notte', art: ['night', 255, 190], song: 'Midnight Cowbell', mod: notte },
@@ -93,25 +99,28 @@ function tidy(key) {
   while (seen.length > 2) { const k = seen.shift(), s = scenes[k]; delete scenes[k]; s.remove(noteScene); s.traverse((o) => { if (!o.material) return; o.geometry.dispose(); for (const u of Object.values(o.material.uniforms || {})) if (u.value && u.value.isTexture) { u.value.userData.rt?.dispose(); u.value.dispose(); } o.material.dispose(); }); }
 }
 /** The ship: how fast we go, when the light bursts. Quiet between, stronger as the song climbs, everything at the drop. */
-const J = { go: 0.6, warp: 0, flash: 0, shock: 9, amp: 0, last: 0 };
+const J = { go: 0.6, warp: 0, flash: 0, quiet: 9, last: 0, w: 0 };
+/** A blow of the bass: the sky shakes and the shake runs outwards. k: how strong. */
+function boom(k) { const l = light.waves[J.w]; J.quiet = 0; if (l.x < 0.14) { l.y = Math.max(l.y, k); return; } J.w = (J.w + 1) % 4; light.waves[J.w].set(0, Math.min(1.5, k)); }
+function shake(dt, t, gain) { for (const [q, k] of map.bass || []) if (q > J.last && q <= t) boom(k * gain); let s = 0; for (const l of light.waves) { l.x += dt; s += l.y * Math.exp(-9 * l.x) * Math.min(1, l.x * 40); } light.thump.value = s; J.quiet += dt; }
 function drive(dt, t, b) {
   if (take === 3) { ride(dt, t, b); return; }
-  const hard = U.uMode.value, E = map.events || []; if (t < J.last) J.last = t - 1e-3;
+  const hard = U.uMode.value, E = map.events || []; if (t < J.last) J.last = t - 1e-3; shake(dt, t, take === 0 ? 0.4 : hard ? 0.95 : 0.65);
   for (const e of E) if (e.t > J.last && e.t <= t) {
-    if (e.type === 'drop') { J.flash = hard ? 1 : 0.6; J.shock = 0; J.amp = hard ? 1 : 0.55; J.go = hard ? 5 : 3; J.warp = hard ? 1 : 0.35; }
-    else if (e.type !== 'build') { J.flash = hard ? 0.6 : 0.3; J.shock = 0; J.amp = hard ? 0.7 : 0.35; J.go = hard ? 3 : 2; J.warp = Math.max(J.warp, hard ? 0.5 : 0.12); }
+    if (e.type === 'drop') { J.flash = hard ? 1 : 0.6; boom(hard ? 1.4 : 1); J.go = hard ? 5 : 3; J.warp = hard ? 1 : 0.35; }
+    else if (e.type !== 'build') { J.flash = hard ? 0.6 : 0.3; boom(hard ? 1 : 0.7); J.go = hard ? 3 : 2; J.warp = Math.max(J.warp, hard ? 0.5 : 0.12); }
   }
   J.last = t;
   const nx = E.find((e) => e.t > t && e.type === 'drop'), up = E.filter((e) => e.t <= t && e.type === 'build').pop(), k = nx && up && t < nx.t ? (t - up.t) / (nx.t - up.t) : 0;
-  if (hard && !k && Math.floor(b / 8) !== Math.floor((b - dt * map.bpm / 60) / 8) && J.shock > 1.5) { J.shock = 0; J.amp = 0.4; J.flash = Math.max(J.flash, 0.3); J.warp = Math.max(J.warp, 0.3); J.go = Math.max(J.go, 2); }
-  const want = 0.45 + 0.55 * lv.kick + (hard ? 0.4 : 0) + k * k * (hard ? 2.6 : 1.3); J.go += (want - J.go) * (1 - Math.exp(-1.2 * dt)); J.warp += (k * k * (hard ? 0.6 : 0.15) - J.warp) * (1 - Math.exp(-(hard ? 0.75 : 1.3) * dt)); J.flash *= Math.exp(-2.8 * dt); J.shock += dt;
-  U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uRock.value += dt * J.go * 26; U.uWarp.value = J.warp; U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp;
+  if (hard && !k && Math.floor(b / 8) !== Math.floor((b - dt * map.bpm / 60) / 8) && J.quiet > 0.4) { J.flash = Math.max(J.flash, 0.3); J.warp = Math.max(J.warp, 0.3); J.go = Math.max(J.go, 2); }
+  const want = 0.45 + 0.55 * lv.kick + (hard ? 0.4 : 0) + k * k * (hard ? 2.6 : 1.3); J.go += (want - J.go) * (1 - Math.exp(-1.2 * dt)); J.warp += (k * k * (hard ? 0.6 : 0.15) - J.warp) * (1 - Math.exp(-(hard ? 0.75 : 1.3) * dt)); J.flash *= Math.exp(-2.8 * dt);
+  U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uRock.value += dt * J.go * 26; U.uWarp.value = J.warp; U.uFlash.value = J.flash;
   U.uCam.value.set(1 + 0.010 * U.uBeat.value * (1 + hard) + 0.28 * J.warp * J.warp, 0.035 * Math.sin(U.uTime.value * 0.17) + hard * 0.03 * Math.sin(b * Math.PI / 16));
 }
 /** Combo: the notes in a row are the engine. n: thrust, one more for each note; lv: how much of it we feel, 0..1; brake: the jolt of a mistake.
  *  The blocks always come at the same speed: only what is around them runs. */
 const K = { n: 0, lv: 0, brake: 0, gear: 0, last: -9, lost: 0 }; let gentle = true;
-function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.shock = 9; }
+function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.last = 0; for (const l of light.waves) l.set(9, 0); }
 const full = () => map.notes.length / map.duration * 15;                      // fifteen seconds without mistakes, whatever the level
 function good(e) {
   K.n = Math.min(full() * 1.15, K.n + 1); light.pop.value = 0.30 + 0.85 * K.lv;
@@ -122,15 +131,15 @@ function wrong(t) {
   K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
 }
 function ride(dt, t, b) {
-  const E = map.events || [], to = Math.min(1, K.n / full()); if (t < J.last) J.last = t - 1e-3;
+  const E = map.events || [], to = Math.min(1, K.n / full()); if (t < J.last) J.last = t - 1e-3; shake(dt, t, (0.42 + 0.68 * K.lv) * (1 - 0.8 * K.brake));
   K.lv += (to - K.lv) * (1 - Math.exp(-(to > K.lv ? 2.4 : 5.5) * dt)); K.brake *= Math.exp(-1.7 * dt); K.lost = Math.max(0, K.lost - dt); const x = K.lv, beat = U.uBeat.value;
-  const g = Math.min(4, Math.floor(K.n / full() * 4)); if (g > K.gear) { K.gear = g; J.shock = 0; J.amp = 0.25 + 0.19 * g; J.flash = Math.max(J.flash, 0.12 + 0.14 * g); J.warp = Math.min(1, J.warp + 0.10 + 0.06 * g); J.go += 0.4 * g; }   // a gear up
-  for (const e of E) if (e.t > J.last && e.t <= t && e.type !== 'build') { const d = e.type === 'drop' ? 1 : 0.55; J.flash = Math.max(J.flash, d * (0.2 + 0.7 * x)); J.shock = 0; J.amp = d * (0.3 + 0.7 * x); J.go += d * 3 * x; J.warp = Math.max(J.warp, d * x); }
+  const g = Math.min(4, Math.floor(K.n / full() * 4)); if (g > K.gear) { K.gear = g; boom(0.45 + 0.2 * g); J.flash = Math.max(J.flash, 0.12 + 0.14 * g); J.warp = Math.min(1, J.warp + 0.10 + 0.06 * g); J.go += 0.4 * g; }   // a gear up
+  for (const e of E) if (e.t > J.last && e.t <= t && e.type !== 'build') { const d = e.type === 'drop' ? 1 : 0.55; J.flash = Math.max(J.flash, d * (0.2 + 0.7 * x)); boom(d * (0.7 + 0.7 * x)); J.go += d * 3 * x; J.warp = Math.max(J.warp, d * x); }
   J.last = t;
   const want = (0.30 + 0.25 * lv.kick * (1 + 2 * x) + 4.2 * Math.pow(x, 1.5)) * (1 - 0.85 * K.brake), w = Math.max(0, Math.min(1, (x - 0.22) / 0.78)), warp = w * (0.60 + 0.28 * w) * (1 - K.brake);
-  J.go += (want - J.go) * (1 - Math.exp(-(want > J.go ? 1.8 : 4.5) * dt)); J.warp += (warp - J.warp) * (1 - Math.exp(-(warp > J.warp ? 1.6 : 1.1 + 5 * K.brake) * dt)); J.flash *= Math.exp(-(2.8 + 4 * K.brake) * dt); J.shock += dt;
+  J.go += (want - J.go) * (1 - Math.exp(-(want > J.go ? 1.8 : 4.5) * dt)); J.warp += (warp - J.warp) * (1 - Math.exp(-(warp > J.warp ? 1.6 : 1.1 + 5 * K.brake) * dt)); J.flash *= Math.exp(-(2.8 + 4 * K.brake) * dt);
   U.uMode.value = U.uBoost.value = x; U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uRock.value += dt * 26 * (0.42 + 1.75 * Math.pow(x, 1.3)) * (1 - 0.7 * K.brake);   // the stones run too, less than the stars
-  U.uWarp.value = J.warp * (1 + 0.10 * beat); U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp; light.brake.value = K.brake; light.cutL.w += dt; light.cutR.w += dt;
+  U.uWarp.value = J.warp * (1 + 0.10 * beat); U.uFlash.value = J.flash; light.brake.value = K.brake; light.cutL.w += dt; light.cutR.w += dt;
   U.uCam.value.set(1 + 0.012 * beat * (1 + 1.5 * x) + 0.24 * J.warp * J.warp - 0.05 * K.brake, 0.035 * Math.sin(U.uTime.value * 0.17) + 0.04 * x * Math.sin(b * Math.PI / 16) + 0.018 * K.brake * Math.sin(U.uTime.value * 41));
 }
 function marks() {
@@ -229,7 +238,7 @@ $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { K, J, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { K, J, light, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 notes.paint();
 (async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

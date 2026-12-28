@@ -3,7 +3,7 @@
 import { THREE, U, Solid, stream, ground, rng, glsl, col } from '../kit.js';
 import { paint, planet, hush, rock, bent, base, V2 } from './spazio.js';
 
-const load = async (gl, n, { u = 'Repeat', v = 'Mirror' } = {}) => { const W = { Repeat: THREE.RepeatWrapping, Mirror: THREE.MirroredRepeatWrapping, Edge: THREE.ClampToEdgeWrapping }, t = await new THREE.TextureLoader().loadAsync(`./cielo/${n}.webp`); t.wrapS = W[u]; t.wrapT = W[v]; t.anisotropy = 8; gl.initTexture(t); return t; };
+export const load = async (gl, n, { u = 'Repeat', v = 'Mirror' } = {}) => { const W = { Repeat: THREE.RepeatWrapping, Mirror: THREE.MirroredRepeatWrapping, Edge: THREE.ClampToEdgeWrapping }, t = await new THREE.TextureLoader().loadAsync(`./cielo/${n}.webp`); t.wrapS = W[u]; t.wrapT = W[v]; t.anisotropy = 8; gl.initTexture(t); return t; };
 /** Noise that repeats, painted once: r, g soft clouds, b threads, a grains. */
 const grain = (gl) => paint(gl, 512, 512, `
   #define sm(x) ((x)*(x)*(3.-2.*(x)))
@@ -29,10 +29,11 @@ vec3 rush(vec2 p,vec2 B){ vec2 q=abs(p)/B; float m=max(q.x,q.y); if(m<.16) retur
 vec3 comet(vec2 p,float per,float sd,float wd){ float b=BT/per,id=floor(b)+sd,f=fract(b)*per/2.6; if(f>1.) return vec3(0.); float s=h1(id*3.1)<.5?-1.:1.; vec2 A=vec2(-s*(.1+.5*h1(id*7.3))*wd,.75+.25*h1(id*1.9)),D=normalize(vec2(s,-.25-.45*h1(id*5.7))); vec2 H=A+D*f*1.5*wd; vec2 q=p-H; float al=-dot(q,D),pe=length(q+D*al); float L=.55; float k=al>0.?exp(-al/L*3.2)*exp(-sq(pe/(.0022+.004*al))):0.; float fd=sin(PI*f); return mix(vec3(1.),uA,smoothstep(0.,.3,al))*(k*1.6+exp(-dot(q,q)*26000.)*6.)*fd; }
 `;
 /** The whole sky. p: place from where the blocks come from, in widths of the short side; r: the ray; wd: how wide the screen is. */
-function dome(uni, head, frag, near = null) {
+export function dome(uni, head, frag, near = null, { over = false, run = true } = {}) {      // over: painted on the planets (al: how solid); run: here pass the lines of hyperspace
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...uni }, vertexShader: 'varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,1.,1.);}',
-    fragmentShader: `${HEAD}${head}void main(){ BT=uTravel/6.; float mn=min(uRes.x,uRes.y),kk=clamp((1.-uHor.y)*uRes.y/mn/.78,.5,1.); vec2 p0=(vU-uHor)*uRes/mn/kk,p=rot(uCam.y)*p0/uCam.x; float wd=max(1.,uRes.x/mn*.9)/kk; vec3 r=normalize(vec3(p,-1.3)),c=vec3(0.); ${frag} if(uWarp>.01) c=c*(1.-.35*uWarp)+rush(p0,vec2(.5*uRes.x,max(uHor.y,1.-uHor.y)*uRes.y)/mn/kk)*uWarp*(2.2+1.1*uBoost)*(1.-.85*exp(-sq(p0.x/(.20+.46*max(0.,-p0.y))))*smoothstep(.22,-.05,p0.y)); gl_FragColor=vec4(max(c,0.),1.); }` }));
-  m.frustumCulled = false; m.renderOrder = -100; if (near) m.onBeforeRender = () => near(m.material.uniforms); return m;
+    fragmentShader: `${HEAD}${head}void main(){ BT=uTravel/6.; float mn=min(uRes.x,uRes.y),kk=clamp((1.-uHor.y)*uRes.y/mn/.78,.5,1.); vec2 p0=(vU-uHor)*uRes/mn/kk,p=rot(uCam.y)*p0/uCam.x; float wd=max(1.,uRes.x/mn*.9)/kk; vec3 r=normalize(vec3(p,-1.3)),c=vec3(0.); float al=1.; ${frag}
+ vec3 ru=vec3(0.); ${run ? `if(uWarp>.01){ c*=1.-.35*uWarp; ru=rush(p0,vec2(.5*uRes.x,max(uHor.y,1.-uHor.y)*uRes.y)/mn/kk)*uWarp*(2.2+1.1*uBoost)*(1.-.85*exp(-sq(p0.x/(.20+.46*max(0.,-p0.y))))*smoothstep(.22,-.05,p0.y)); }` : 'c*=1.-.35*uWarp;'} gl_FragColor=vec4(max(c,0.)*al+ru,al); }`, blending: over ? THREE.CustomBlending : THREE.NoBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
+  m.frustumCulled = false; m.renderOrder = over ? -70 : -100; if (near) m.onBeforeRender = () => near(m.material.uniforms); return m;
 }
 /** Dark glass with thin lines; light runs along the edges towards us, in time. */
 function way(scene, { a, b, side = 0 }) {
@@ -55,9 +56,9 @@ function traffic(scene, { a, b, stone = '#6d6a72', rocks = 1 }) {
     scene.add(stream(new Solid().add(rock(s), { c: stone }).geo(), K, 170, { fly: 'rock', speed: 0.8 + j * 0.12, uniforms: { tZ: scene.userData.tZ }, fhead: 'uniform sampler2D tZ;', deform: 'float fz=-off.z; off.x+=(off.x<0.?-1.:1.)*fz*.085; off.y+=(fract(seed*7.3)-.40)*fz*.40; scl*=smoothstep(168.,120.,fz); float ta=uTime*(.22+seed*.5)*(scl.x>2.?.25:1.)+seed*40.; p.xy=rot(ta)*p.xy; n.xy=rot(ta)*n.xy; p.yz=rot(ta*.7)*p.yz; n.yz=rot(ta*.7)*n.yz;',
       frag: 'vec3 V=normalize(cameraPosition-vW); vec2 g1=vP.xy*.32+vS,g2=vP.yz*.32+vS*3.; float t1=texture2D(tZ,g1).b*.5+texture2D(tZ,g2).b*.5,t2=texture2D(tZ,g1*3.7).r*.5+texture2D(tZ,g2*3.7).r*.5; n=normalize(n+vec3(t1-.5,t2-.5,t1-t2)*1.3); float hl=max(0.,dot(n,uSun)),rm=pow(1.-max(0.,dot(normalize(vN),V)),3.); c=c*(.35+1.1*t1*t2*1.8); c=c*(vec3(.030,.034,.05)+mix(uA,vec3(1.),.45)*hl*3.6)+uB*rm*.55*smoothstep(-.5,.4,dot(n,-uSun))+uA*uFlash*.25*c; glow=1.; c*=1.-smoothstep(85.,150.,vD);' })); });
 }
-const finish = async (scene, gl, o) => { way(scene, o); traffic(scene, o); };
-const start = async (scene, gl, neb) => { scene.userData.tZ = { value: grain(gl) }; return { tZ: scene.userData.tZ, tN: { value: await load(gl, neb, { u: 'Mirror' }) } }; };
-const G = { ...base, notes: 'cristallo', hdr: true, bend: 0.00011 };
+export const finish = async (scene, gl, o) => { way(scene, o); traffic(scene, o); };
+export const start = async (scene, gl, neb) => { scene.userData.tZ = { value: grain(gl) }; return { tZ: scene.userData.tZ, tN: { value: await load(gl, neb, { u: 'Mirror' }) } }; };
+export const G = { ...base, notes: 'energia', hdr: true, bend: 0.00011 };
 
 // ---- 1. low over the sleeping Earth, towards the dawn
 export const terra = { look: { ...G, sun: [0.55, 0.25, -0.5], a: '#ff9d5c', b: '#4fa0ff' }, async build(scene, gl) {
@@ -89,26 +90,33 @@ export const terra = { look: { ...G, sun: [0.55, 0.25, -0.5], a: '#ff9d5c', b: '
 } };
 
 // ---- 2. under the rings of a giant, among the ice
-export const anelli = { look: { ...G, sun: [-0.8, 0.45, 0.25], a: '#ffb27a', b: '#4fc7e8' }, async build(scene, gl) {
-  const uni = { ...await start(scene, gl, 'neb_anelli'), tG: { value: await load(gl, 'gigante', { v: 'Edge' }) }, tR: { value: paint(gl, 2048, 4, 'float x=uv.x; vec3 q=vec3(x*60.,1.,1.),q2=vec3(x*420.,5.,1.),q3=vec3(x*1300.,9.,1.); float d=.20+.62*n3(q)+.42*(n3(q2)-.5)+.30*(n3(q3)-.5); d*=smoothstep(.0,.05,x)*smoothstep(1.,.965,x); d*=mix(.45,1.,smoothstep(.12,.30,x)); d*=1.-.95*smoothstep(.600,.606,x)*smoothstep(.662,.656,x); d*=1.-.8*smoothstep(.885,.888,x)*smoothstep(.899,.896,x); o=vec4(clamp(d,0.,1.),n3(vec3(x*90.,3.,3.))*.7+n3(q2+4.)*.3,0.,1.);') }, uC: { value: new THREE.Vector3() }, uX: { value: new THREE.Vector3() }, uY: { value: new THREE.Vector3() }, uQ: { value: new THREE.Vector3() }, uL: { value: new THREE.Vector3(-0.80, 0.42, 0.34).normalize() } };
+const rings = (o) => ({ look: { ...G, sun: o.L || [-0.8, 0.45, 0.25], a: o.a, b: o.b }, async build(scene, gl) {
+  const uni = { ...await start(scene, gl, o.neb), tG: { value: await load(gl, 'gigante', { v: 'Edge' }) }, tR: { value: paint(gl, 2048, 4, 'float x=uv.x; vec3 q=vec3(x*60.,1.,1.),q2=vec3(x*420.,5.,1.),q3=vec3(x*1300.,9.,1.); float d=.20+.62*n3(q)+.42*(n3(q2)-.5)+.30*(n3(q3)-.5); d*=smoothstep(.0,.05,x)*smoothstep(1.,.965,x); d*=mix(.45,1.,smoothstep(.12,.30,x)); d*=1.-.95*smoothstep(.600,.606,x)*smoothstep(.662,.656,x); d*=1.-.8*smoothstep(.885,.888,x)*smoothstep(.899,.896,x); o=vec4(clamp(d,0.,1.),n3(vec3(x*90.,3.,3.))*.7+n3(q2+4.)*.3,0.,1.);') }, uC: { value: new THREE.Vector3() }, uX: { value: new THREE.Vector3() }, uY: { value: new THREE.Vector3() }, uQ: { value: new THREE.Vector3() }, uL: { value: new THREE.Vector3(...(o.L || [-0.80, 0.42, 0.34])).normalize() } };
   const luna = await load(gl, 'luna', { v: 'Edge' });
   scene.add(dome(uni, /* glsl */`uniform sampler2D tG,tR; uniform vec3 uC,uX,uY,uQ,uL; const float I=1.22,O=2.55; vec2 rg(float k){ return texture2D(tR,vec2((k-I)/(O-I),.5)).rg*step(I,k)*step(k,O); }`, /* glsl */`
-    vec2 z=p*rot(-.4)*.8+vec2(-uProg*.05,uProg*.02); vec3 g=gas(z*.42+vec2(.40,.66),vec2(.04+uProg*.05,-.03)); c=g*.07+g*g*.26; c+=stars(z); c+=comet(p,(uMode>.6?8.:16.),4.,wd);
+    vec2 z=p*rot(-.4)*.8+vec2(-uProg*.05,uProg*.02); vec3 g=gas(z*.42+vec2(.40,.66),vec2(.04+uProg*.05,-.03))${o.gas || ''}; c=g*.07+g*g*.26; c+=stars(z); c+=comet(p,(uMode>.6?8.:16.),4.,wd);
     float b=dot(uC,r),DD=dot(uC,uC),h=b*b-(DD-1.),ms=sqrt(max(0.,DD-b*b)),tP=1e5; vec3 L=uL;
-    vec3 cl=normalize(r*b-uC); c+=vec3(1.,.55,.34)*exp(-(ms-1.)*13.)*step(1.,ms)*smoothstep(-.35,.8,dot(cl,L))*.62;
+    vec3 cl=normalize(r*b-uC); c+=${o.air}*exp(-(ms-1.)*13.)*step(1.,ms)*smoothstep(-.35,.8,dot(cl,L))*.62;
     float tR0=dot(uC,uY)/dot(r,uY); vec3 X=r*tR0-uC; float k=length(X); vec2 rr=tR0>0.?rg(k):vec2(0.); vec3 rc=vec3(0.); float ra=0.;
     if(rr.x>0.){ float dl=dot(X,L),sh=dl<0.?smoothstep(.985,1.03,length(X-L*dl)):1.; float nr=smoothstep(2.2,.5,tR0); vec2 fl=vec2(dot(X,uX),dot(X,uQ)); vec4 q1=texture2D(tZ,fl*2.6),q2=texture2D(tZ,fl*11.); float gr=mix(1.,.55+.55*q1.b+.45*q2.r,nr); float fw=pow(max(0.,dot(r,L)),5.);
-      rc=mix(vec3(.52,.36,.27),vec3(1.,.90,.76),rr.y)*(.30+.95*rr.x)*gr*(.03+.97*sh)*(1.05+1.6*fw); rc+=vec3(1.,.95,.9)*step(.80,texture2D(tZ,fl*26.).a)*nr*pow(texture2D(tZ,fl*7.+uTime*.01).r,3.)*sh*2.4; ra=clamp(rr.x*1.15,0.,.97); }
+      rc=mix(${o.r1},${o.r2},rr.y)*(.30+.95*rr.x)*gr*(.03+.97*sh)*(1.05+1.6*fw); rc+=vec3(1.,.95,.9)*step(.80,texture2D(tZ,fl*26.).a)*nr*pow(texture2D(tZ,fl*7.+uTime*.01).r,3.)*sh*2.4; ra=clamp(rr.x*1.15,0.,.97); }
     vec3 pc=vec3(0.); float pa=0.;
-    if(h>0.){ tP=b-sqrt(h); vec3 N=r*tP-uC; float la=asin(clamp(dot(N,uY),-1.,1.)),lo=atan(dot(N,uX),dot(N,uQ))/6.2831853+uTime*.0022+.12; float u1=fract(lo),u2=fract(lo+.5)-.5,u=fwidth(u1)<=fwidth(u2)+1e-5?u1:u2; vec2 tu=vec2(u,la/PI+.5); vec4 dn=texture2D(tZ,tu*vec2(7.,18.)); vec3 s=texture2D(tG,tu+(dn.rg-.5)*vec2(.0030,.0016)).rgb; s*=.80+.42*dn.b;
-      float d=dot(N,L),ld=smoothstep(-.10,.62,d); float tt=-dot(N,uY)/dot(L,uY),sh=0.; if(tt>0.) sh=rg(length(N+L*tt)).x; vec3 li=mix(vec3(1.,.36,.18),vec3(1.06,1.,.95),smoothstep(-.02,.42,d))*ld; pc=s*s*1.0*li*(1.-.80*sh)*1.35+s*li*(1.-.80*sh)*.45;
-      float mu=max(0.,dot(N,-r)); pc+=vec3(1.,.58,.38)*pow(1.-mu,3.2)*smoothstep(-.25,.55,d)*1.05; pc+=s*vec3(.10,.16,.26)*.16*(1.-ld);
+    if(h>0.){ tP=b-sqrt(h); vec3 N=r*tP-uC; float la=asin(clamp(dot(N,uY),-1.,1.)),lo=atan(dot(N,uX),dot(N,uQ))/6.2831853+uTime*.0022+.12; float u1=fract(lo),u2=fract(lo+.5)-.5,u=fwidth(u1)<=fwidth(u2)+1e-5?u1:u2; vec2 tu=vec2(u,la/PI+.5); vec4 dn=texture2D(tZ,tu*vec2(7.,18.)); vec3 s=texture2D(tG,tu+(dn.rg-.5)*vec2(.0030,.0016)).rgb; s*=.80+.42*dn.b; ${o.skin || ''}
+      float d=dot(N,L),ld=smoothstep(-.10,.62,d); float tt=-dot(N,uY)/dot(L,uY),sh=0.; if(tt>0.) sh=rg(length(N+L*tt)).x; vec3 li=mix(${o.dusk},vec3(1.06,1.,.95),smoothstep(-.02,.42,d))*ld; pc=s*s*1.0*li*(1.-.80*sh)*1.35+s*li*(1.-.80*sh)*.45;
+      float mu=max(0.,dot(N,-r)); pc+=${o.air}*pow(1.-mu,3.2)*smoothstep(-.25,.55,d)*1.05; pc+=s*vec3(.10,.16,.26)*.16*(1.-ld);
       vec2 cg=tu*vec2(46.,23.),ci=floor(cg); float st=step(mix(.93,.86,uMode),h2(ci+floor(BT)*.31))*exp(-3.4*fract(BT))*(.7+.3*sin(uTime*66.)); vec2 cf=fract(cg)-.5; pc+=vec3(.62,.72,1.)*st*exp(-dot(cf,cf)*11.)*dn.b*(1.-ld)*3.4; pa=smoothstep(0.,fwidth(h)*1.6+1e-5,h); }
     if(tR0<tP){ c=mix(c,pc,pa); c=mix(c,rc,ra); } else { c=mix(c,rc,ra); c=mix(c,pc,pa); }`,
-  (m) => { const pr = U.uProg.value, e = pr * pr * (3 - 2 * pr), R = U.uRes.value, mn = Math.min(R.x, R.y), k = Math.max(0.5, Math.min(1, (1 - U.uHor.value.y) * R.y / mn / 0.78)), w = Math.max(1, R.x / mn * 0.9) / k; const y = new THREE.Vector3(-0.42 + 0.10 * e, 0.86, -0.34 + 0.16 * e).normalize(); m.uY.value.copy(y); m.uX.value.set(0, 0, 1).cross(y).normalize(); m.uQ.value.crossVectors(m.uX.value, y); m.uC.value.set((0.42 - 0.22 * e) * w, 0.52 - 0.02 * e, -1.3).normalize().multiplyScalar(2.75 - 0.35 * e); }));
-  const L = [-0.8, 0.42, 0.34]; scene.add(planet({ skin: luna, pos: [-0.47, 0.30], move: [-0.40, 0.46], r: 0.115, L, spin: 0.0015, start: 0.3, bump: 0.06, tilt: 0.3, air: [0.10, 0.10, 0.12], airK: 60 }));
-  scene.add(hush(0.66)); await finish(scene, gl, { a: '#ffbe94', b: '#5cc4e6', side: 1, stone: '#8b8078', rocks: 1.3 });
-} };
+  (m) => { const pr = U.uProg.value, e = pr * pr * (3 - 2 * pr), R = U.uRes.value, mn = Math.min(R.x, R.y), k = Math.max(0.5, Math.min(1, (1 - U.uHor.value.y) * R.y / mn / 0.78)), w = Math.max(1, R.x / mn * 0.9) / k; const [yy, cc] = o.pose(e, w), y = new THREE.Vector3(...yy).normalize(); m.uY.value.copy(y); m.uX.value.set(0, 0, 1).cross(y).normalize(); m.uQ.value.crossVectors(m.uX.value, y); m.uC.value.set(cc[0], cc[1], -1.3).normalize().multiplyScalar(cc[2]); }));
+  const L = o.L || [-0.8, 0.42, 0.34]; for (const q of o.moons(luna)) scene.add(planet({ L, ...q }));
+  scene.add(hush(0.66)); await finish(scene, gl, { a: o.la, b: o.lb, side: o.side, stone: o.stone, rocks: 1.3 });
+} });
+export const anelli = rings({ neb: 'neb_anelli', a: '#ffb27a', b: '#4fc7e8', la: '#ffbe94', lb: '#5cc4e6', side: 1, stone: '#8b8078', air: 'vec3(1.,.55,.34)', dusk: 'vec3(1.,.36,.18)', r1: 'vec3(.52,.36,.27)', r2: 'vec3(1.,.90,.76)', pose: (e, w) => [[-0.42 + 0.10 * e, 0.86, -0.34 + 0.16 * e], [(0.42 - 0.22 * e) * w, 0.52 - 0.02 * e, 2.75 - 0.35 * e]],
+  moons: (skin) => [{ skin, pos: [-0.47, 0.30], move: [-0.40, 0.46], r: 0.115, spin: 0.0015, start: 0.3, bump: 0.06, tilt: 0.3, air: [0.10, 0.10, 0.12], airK: 60 }] });
+/** A giant that does not exist: green ice and violet storms, with rings of rose. */
+export const gemelli = rings({ neb: 'neb_galassia', L: [0.66, 0.50, 0.42], a: '#8dffd0', b: '#d08bff', la: '#8dffd0', lb: '#c99bff', side: -1, stone: '#77708c', gas: '.brg*vec3(.55,.8,.9)', air: 'vec3(.22,1.,.72)', dusk: 'vec3(.55,.20,1.)', r1: 'vec3(.34,.10,.50)', r2: 'vec3(1.,.62,.86)',
+  skin: 'float lm=dot(s,vec3(.35,.45,.2)),sp=smoothstep(.06,.74,s.r-s.g*1.05); s=mix(mix(vec3(.02,.05,.20),vec3(.02,.38,.46),smoothstep(.06,.36,lm)),vec3(.62,1.,.78),smoothstep(.34,.86,lm)); s=mix(s,vec3(.62,.16,.95)*(.35+lm*1.3),sp*.85);',
+  pose: (e, w) => [[0.62 - 0.10 * e, 0.66, -0.50 + 0.20 * e], [(-0.36 + 0.20 * e) * w, 0.58 - 0.04 * e, 2.55 - 0.32 * e]],
+  moons: (skin) => [{ skin, pos: [0.36, 0.33], move: [0.30, 0.42], r: 0.075, spin: 0.002, start: 0.1, bump: 0.05, tilt: 0.5, air: [0.30, 0.12, 0.42], airK: 26, extra: 'c*=vec3(1.05,.72,1.25);' }, { skin, pos: [0.13, 0.70], move: [0.20, 0.74], r: 0.030, spin: 0.002, start: 0.7, bump: 0.05, air: [0.1, 0.3, 0.25], airK: 40, extra: 'c*=vec3(.75,1.1,.95);' }] });
 
 // ---- 3. in front of the black hole
 export const buco = { look: { ...G, sun: [0.1, 0.75, -0.55], a: '#ff8a3a', b: '#6f8dff' }, async build(scene, gl) {
@@ -127,22 +135,22 @@ export const buco = { look: { ...G, sun: [0.1, 0.75, -0.55], a: '#ff8a3a', b: '#
   scene.add(hush(0.60)); await finish(scene, gl, { a: '#ff9a4a', b: '#7f97ff', side: 0, stone: '#6a5a52', rocks: 1 });
 } };
 
-// ---- 4. over a galaxy
-export const galassia = { look: { ...G, sun: [-0.6, 0.5, -0.1], a: '#b48cff', b: '#58d3f0' }, async build(scene, gl) {
+// ---- 4. a whole spiral, seen from three quarters
+export const galassia = { look: { ...G, sun: [-0.4, 0.6, -0.4], a: '#ffc58f', b: '#6f9dff' }, async build(scene, gl) {
   const uni = { ...await start(scene, gl, 'neb_galassia'), tG: { value: await load(gl, 'galassia', { u: 'Edge', v: 'Edge' }) }, uC: { value: new THREE.Vector3() }, uX: { value: new THREE.Vector3() }, uY: { value: new THREE.Vector3() }, uQ: { value: new THREE.Vector3() } };
-  const ice = await load(gl, 'ghiaccio', { v: 'Edge' }), luna = await load(gl, 'luna', { v: 'Edge' });
-  scene.add(dome(uni, /* glsl */`uniform sampler2D tG; uniform vec3 uC,uX,uY,uQ; vec3 gx(vec2 s){ return max(abs(s.x),abs(s.y))<1.?texture2D(tG,s*.5+.5).rgb:vec3(0.); }`, /* glsl */`
-    vec2 z=p*rot(.2)*.85+vec2(uProg*.05,-uProg*.02); vec3 g=gas(z*.42+vec2(.60,.66),vec2(-.03+uProg*.05,.03)); c=g*.10+g*g*.24; c+=stars(z); c+=comet(p,(uMode>.6?8.:16.),2.,wd);
-    float dn=dot(r,uY),hC=dot(uC,uY); mat2 tr=rot(uTime*.010+uProg*.25); vec3 sum=vec3(0.);
-    for(int i=0;i<5;i++){ float o=(float(i)-2.)*.013,t=(hC+o)/dn; if(t<=0.) continue; vec3 X=r*t-uC-uY*o; vec2 s=tr*vec2(dot(X,uX),dot(X,uQ)); float rs=length(s); vec3 k=gx(s); float w=i==2?.42:(i==1||i==3?.20:.09); sum+=k*w; float nr=smoothstep(1.1,.35,t);
-      float sc=38.+float(i)*17.; vec2 a=s*sc,ii=floor(a),f=fract(a)-.5; float hh=h2(ii+float(i)*9.); vec2 oo=(vec2(h1(hh*91.),h1(hh*37.))-.5)*.7; float px=max(length(dFdx(a)),length(dFdy(a)))+1e-4,ds=length(f-oo); float e=h1(hh*53.); if(px<.5) sum+=mix(vec3(.55,.70,1.),vec3(1.,.72,.55),e)*step(.62,hh)*exp(-sq(ds/(px*(.50+.6*pow(e,5.)))))*(.16+1.5*pow(e,9.))*(.12+3.*dot(k,vec3(.4)))*smoothstep(1.,.75,rs)*smoothstep(.5,.2,px); }
-    c=c*(1.-clamp(dot(sum,vec3(.5)),0.,.8))+sum*.62+sum*sum*.38;
-    vec3 v=r*dot(uC,r)-uC; float d2=dot(v,v)+sq(dot(v,uY))*2.6; c+=vec3(1.,.74,.44)*(.0040/(d2+.0036))*.30*(1.+.35*uBeat)+vec3(1.,.93,.82)*exp(-d2*1100.)*1.9; c+=vec3(1.,.60,.36)*exp(-sqrt(d2)*8.5)*.13;
-    for(int i=0;i<3;i++){ float id=floor(BT*.5+float(i)*.5)*3.+float(i),f=fract(BT*.5+float(i)*.5)*2.; float a=h1(id*1.3)*6.283,rs=.28+.45*h1(id*2.7); vec3 T=uC+uX*cos(a)*rs+uQ*sin(a)*rs; if(T.z>-.15) continue; vec2 tp=T.xy/-T.z*1.3,q=p-tp; float I=exp(-2.3*f)*smoothstep(0.,.06,f)*(.5+.7*uMode)*smoothstep(.04,.16,length(vec2(tp.x,min(tp.y,0.)*.3+max(tp.y,0.)))); c+=mix(vec3(.70,.82,1.),vec3(1.,.70,.90),h1(id*4.4))*I*(.00030/(dot(q,q)+.00005)+exp(-abs(q.x)*700.)*exp(-abs(q.y)*26.)*2.4+exp(-abs(q.y)*700.)*exp(-abs(q.x)*26.)*2.4); }`,
-  (m) => { const pr = U.uProg.value, e = pr * pr * (3 - 2 * pr), R = U.uRes.value, mn = Math.min(R.x, R.y), k = Math.max(0.5, Math.min(1, (1 - U.uHor.value.y) * R.y / mn / 0.78)), w = Math.max(1, R.x / mn * 0.9) / k; const y = new THREE.Vector3(0.34 - 0.10 * e, 0.62, 0.92 - 0.10 * e).normalize(); m.uY.value.copy(y); m.uX.value.set(0, 0, 1).cross(y).normalize(); m.uQ.value.crossVectors(m.uX.value, y); m.uC.value.set((-0.17 + 0.10 * e) * w, 0.47, -1.3).normalize().multiplyScalar(1.34 - 0.26 * e); }));
-  const L = [-0.86, 0.30, 0.02];
-  scene.add(planet({ skin: ice, pos: [0.66, 0.74], move: [0.53, 0.68], r: 0.40, L, air: [0.30, 0.75, 1.25], airK: 15, spin: 0.0016, tilt: 0.3, bump: 0.03, start: 0.2, extra: 'c*=1.35;' }));
-  scene.add(planet({ skin: luna, pos: [0.13, 0.80], move: [0.02, 0.76], r: 0.042, L, spin: 0.003, bump: 0.05, start: 0.6 }));
-  scene.add(hush(0.72)); await finish(scene, gl, { a: '#b48cff', b: '#58d3f0', side: -1, stone: '#6b6880', rocks: 0.9 });
+  scene.add(dome(uni, /* glsl */`uniform sampler2D tG; uniform vec3 uC,uX,uY,uQ; vec3 gx(vec2 s,float l){ if(max(abs(s.x),abs(s.y))>.998) return vec3(0.); vec3 k=l>0.?texture2D(tG,s*.5+.5,l).rgb:texture2D(tG,s*.5+.5,-.4).rgb; return k*k; }`, /* glsl */`
+    vec2 z=p*rot(.2)*.85+vec2(uProg*.05,-uProg*.02); vec3 g=gas(z*.42+vec2(.60,.66),vec2(-.03+uProg*.05,.03)); c=g*.035+g*g*.09; c+=stars(z)*.9; c+=comet(p,(uMode>.6?8.:16.),2.,wd);
+    float dn=dot(r,uY),hC=dot(uC,uY); mat2 tr=rot(-uTime*.012-uProg*.30); vec3 sum=vec3(0.);
+    for(int i=0;i<3;i++){ float o=(float(i)-1.)*.020,t=(hC+o)/dn; if(t<=0.) continue; vec3 X=r*t-uC-uY*o; vec2 s=tr*vec2(dot(X,uX),dot(X,uQ)); float rs=length(s); sum+=i==1?gx(s,0.)*.80:gx(s,2.6)*.22;
+      if(i==1){ float ar=pow(.5+.5*cos(atan(s.y,s.x)*2.-log(rs+.01)*5.4+BT*1.5708),6.); sum*=1.+(.22+.75*uMode)*ar*smoothstep(.06,.3,rs)*(.35+.9*uKick); }                                             // the arms light up one after the other, in time
+      float sc=46.+float(i)*21.; vec2 a=s*sc,ii=floor(a),f=fract(a)-.5; float hh=h2(ii+float(i)*9.); vec2 oo=(vec2(h1(hh*91.),h1(hh*37.))-.5)*.7; float px=max(length(dFdx(a)),length(dFdy(a)))+1e-4,ds=length(f-oo),e=h1(hh*53.); if(px<.5) sum+=mix(vec3(.60,.78,1.),vec3(1.,.80,.62),e)*step(.55,hh)*exp(-sq(ds/(px*(.45+.6*pow(e,5.)))))*(.10+1.8*pow(e,9.))*smoothstep(.95,.5,rs)*smoothstep(.5,.2,px); }
+    c=c*(1.-clamp(dot(sum,vec3(.6)),0.,.9))+sum*1.25+sum*sum*.55;
+    vec3 v=r*dot(uC,r)-uC; float d2=dot(v,v)+sq(dot(v,uY))*2.2; c+=vec3(1.,.72,.42)*(.0026/(d2+.0036))*.42*(1.+.45*uBeat)+vec3(1.,.92,.80)*exp(-d2*900.)*1.7; c+=vec3(1.,.60,.36)*exp(-sqrt(d2)*8.)*.10;
+    { vec3 C2=normalize(vec3((-.36+.05*uProg)*wd,.95,-1.3))*7.,Y2=normalize(vec3(-.55,.30,.78)),X2=normalize(cross(Y2,vec3(0.,0.,1.))),Q2=cross(X2,Y2); float t=dot(C2,Y2)/dot(r,Y2); vec3 X=r*t-C2; vec2 s=rot(1.1)*vec2(dot(X,X2),dot(X,Q2)); vec3 k=gx(s,1.5); c+=k*vec3(.75,.9,1.25)*.9; }                      // its little sister, far away
+    for(int i=0;i<3;i++){ float id=floor(BT*.5+float(i)*.5)*3.+float(i),f=fract(BT*.5+float(i)*.5)*2.; float a=h1(id*1.3)*6.283,rs=.20+.48*h1(id*2.7); vec3 T=uC+uX*cos(a)*rs+uQ*sin(a)*rs; if(T.z>-.15) continue; vec2 tp=T.xy/-T.z*1.3,q=p-tp; float I=exp(-2.3*f)*smoothstep(0.,.06,f)*(.5+.7*uMode)*smoothstep(.04,.16,length(vec2(tp.x,min(tp.y,0.)*.3+max(tp.y,0.)))); c+=mix(vec3(.70,.82,1.),vec3(1.,.70,.90),h1(id*4.4))*I*(.00030/(dot(q,q)+.00005)+exp(-abs(q.x)*700.)*exp(-abs(q.y)*26.)*2.4+exp(-abs(q.y)*700.)*exp(-abs(q.x)*26.)*2.4); }`,
+  (m) => { const pr = U.uProg.value, e = pr * pr * (3 - 2 * pr), R = U.uRes.value, mn = Math.min(R.x, R.y), k = Math.max(0.5, Math.min(1, (1 - U.uHor.value.y) * R.y / mn / 0.78)), w = Math.max(1, R.x / mn * 0.9) / k;
+    const la = R.x > R.y * 1.2, v = new THREE.Vector3(la ? (0.30 - 0.04 * e) * w : (0.03 - 0.03 * e) * w, la ? 0.10 : 0.50 - 0.03 * e, -1.3).normalize(), up = new THREE.Vector3(0, 1, 0).addScaledVector(v, -v.y).normalize(), ri = new THREE.Vector3().crossVectors(v, up), inc = 1.03 - 0.10 * e, ro = 0.50 - 0.06 * e;   // tilted towards us, and a little on its side
+    const y = v.clone().multiplyScalar(-Math.cos(inc)).addScaledVector(up, Math.sin(inc) * Math.cos(ro)).addScaledVector(ri, Math.sin(inc) * Math.sin(ro)).normalize(); m.uY.value.copy(y); m.uX.value.set(0, 0, 1).cross(y).normalize(); m.uQ.value.crossVectors(m.uX.value, y); m.uC.value.copy(v).multiplyScalar(1.62 - 0.32 * e); }));
+  scene.add(hush(0.72)); await finish(scene, gl, { a: '#ffc58f', b: '#6f9dff', side: -1, stone: '#6b6880', rocks: 0.9 });
 } };
 export { col, V2 };

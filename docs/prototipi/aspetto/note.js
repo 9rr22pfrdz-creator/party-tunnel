@@ -32,6 +32,13 @@ function boulder(k = 1) {
   g.computeVertexNormals(); return g;
 }
 export const STYLES = {
+  energia: { name: 'Energia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.075), { tint: 1 }), 0.515, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.1)).geo() },
+  nucleo: { name: 'Nucleo', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build() {
+    const s = new Solid().add(rb(0.86, 0.86, 0.86, 0.05), { tint: 1 });
+    for (const x of [-1, 1]) for (const y of [-1, 1]) { s.add(rb(0.36, 0.13, 1, 0.03), { c: '#2a3148', c2: '#59658a', at: [x * 0.33, y * 0.445, 0] }).add(rb(0.13, 0.36, 1, 0.03), { c: '#2a3148', c2: '#59658a', at: [x * 0.445, y * 0.33, 0] }).box(0.05, 0.05, 0.03, { c: '#ffffff', glow: 1, at: [x * 0.43, y * 0.43, 0.505] }); }
+    return arrow(s, 0.52, 0.92).geo();
+  }, hull: () => new Solid().add(rb(1.09, 1.09, 1.04, 0.08)).geo() },
+  materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.045), { tint: 1 }), 0.515, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.07)).geo() },
   cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
   cubo: { name: 'Cubo', space: 1, any: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.09), { tint: 1 }), 0.505, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.12)).geo() },
   satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
@@ -88,25 +95,41 @@ export const STYLES = {
     return arrow(s, 0.52).geo();
   }, hull: () => new Solid().add(rb(1.11, 1.11, 1.06, 0.28)).geo() },
 };
-const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8, cubo: 9 };
+const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8, cubo: 9, energia: 10, nucleo: 11, materia: 12 };
 
 const VERT = /* glsl */`
 attribute vec3 color; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx;
-uniform vec2 uBend; uniform float uTime,uWob; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
-void main(){ vec3 p=position; vP=p; vN=normalize(mat3(instanceMatrix)*normal); vC=color; vI=aInfo; vCol=aCol.rgb; vCut=aCut; vF=aFx;
+uniform vec2 uBend; uniform float uTime,uWob; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF; varying vec3 vE;
+void main(){ vec3 p=position; vP=p; vE=(inverse(instanceMatrix)*vec4(cameraPosition,1.)).xyz; vN=normalize(mat3(instanceMatrix)*normal); vC=color; vI=aInfo; vCol=aCol.rgb; vCut=aCut; vF=aFx;
   if(uWob>0.){ float k=sin(uTime*11.+aFx.x*40.+p.y*3.)*.045; p.x*=1.+k; p.y*=1.-k; }
   vec4 w=instanceMatrix*vec4(p,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const FRAG = /* glsl */`
-uniform float uPat; uniform vec3 uFill,uInk,uArr,uArr2; uniform float uHull; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
+uniform float uPat; uniform vec3 uFill,uInk,uArr,uArr2; uniform float uHull,uTime,uBeat; uniform vec3 uA,uB; varying vec3 vC,vP,vN,vCol,vE; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
+/** Something that flows and never repeats: x threads of light, y how dense. */
+vec2 flow(vec3 p){ float t=uTime*1.7+vF.x*30.; p=p*3.1+vF.x*vec3(17.,31.,11.); p+=.62*sin(p.yzx*1.7+vec3(0.,t,-t*.7)); p+=.34*sin(p.zxy*3.1+vec3(t*1.3,0.,t)); float a=dot(cos(p*1.13),sin(p.zxy*1.61+1.3)); return vec2(.055/(.055+abs(a-.15)),.5+.33*a); }
+/** Looking into the cube: light gathered along the ray. in_: half the size of what glows. */
+vec3 inside(vec3 P,vec3 D,vec3 hand,float in_){ vec3 s=vec3(0.),deep=hand*hand*vec3(.50,.42,.55); float a=0.; for(int i=0;i<6;i++){ vec3 q=P+D*(.05+float(i)*.15); if(max(max(abs(q.x),abs(q.y)),abs(q.z))>in_+.02) break; vec2 f=flow(q); float k=exp(-float(i)*.42),co=exp(-dot(q,q)*5.); s+=(hand*(f.y*f.y*.46+co*.40)+mix(hand,vec3(1.),.80)*f.x*(.62+.85*co))*k; a+=k; }
+  return deep*.62+s*.52*(1.+.22*uBeat); }
+/** The face left by the cut: it burns in the middle, and cools at the rim. */
+vec3 section(vec3 P,vec3 hand,float in_){ vec2 f=flow(P*1.2); float m=max(max(abs(P.x),abs(P.y)),abs(P.z))/in_; vec3 c=mix(vec3(1.),mix(hand,vec3(1.),.35),smoothstep(.15,.75,m)); c=mix(c,hand*(.55+.6*f.y),smoothstep(.55,.95,m)); c+=vec3(1.)*f.x*.35*(1.-m*.7); return mix(c,vec3(1.),.75*smoothstep(.90,.95,m)*smoothstep(1.02,.99,m)); }
 float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x);}
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
   if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
+  if(!gl_FrontFacing&&uPat>9.5&&vCut.w>.5){ vec3 D=normalize(vP-vE); float dn=dot(D.xy,vCut.xy),t=(vCut.z-dot(vE.xy,vCut.xy))/(abs(dn)<1e-4?1e-4:dn); gl_FragColor=vec4(section(vE+D*t,vCol,uPat>10.5&&uPat<11.5?.44:.5),1.); return; }
   if(!gl_FrontFacing&&uPat>4.5&&vCut.w>.5){ float m=max(abs(vP.y),abs(vP.z)); gl_FragColor=vec4(mix(mix(vCol,vec3(1.),.88),vCol*.82,smoothstep(.02,.44,m)),1.); return; }
   if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(uFill,vCol,.18+.22*step(.5,fract((vP.y+vP.z)*3.))):vCol*.5,1.); return; }
   bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
   vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
   if(vI.y>1.5){ gl_FragColor=vec4(vI.y>2.5?uArr2:uArr,1.); return; }
+  if(uPat>9.5&&vI.y>.4){ vec3 N=normalize(vN),D=normalize(vP-vE),lr=mix(uB,uA,smoothstep(-.6,.6,N.x+N.y*.5)); float m=max(abs(vP.x),abs(vP.y)),fw=fwidth(m),up=dot(N,normalize(vec3(-.35,.8,.3)));
+    if(uPat>11.5){ vec3 g=vP*vec3(2.7,2.7,2.7)+vF.x*9.; g+=.18*sin(g.yzx*2.3); vec3 i0=floor(g),id=i0,o0=vec3(0.); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 n=i0+vec3(x,y,z),o=fract(sin(vec3(dot(n,vec3(127.1,311.7,74.7)),dot(n,vec3(269.5,183.3,246.1)),dot(n,vec3(113.5,271.9,124.6))))*43758.5),d=abs(g-n-o*.9); float e=max(max(d.x,d.y),d.z)*.6+length(d)*.5; if(e<a){ b=a; a=e; id=n; o0=o; } else if(e<b) b=e; }
+      float cr=1.-smoothstep(.02,.085+fw*2.,b-a),gl=exp(-(b-a)*7.); vec3 M=normalize(N+(o0-.5)*1.15); float li=smoothstep(-.35,.95,dot(M,normalize(vec3(-.4,.75,.55)))),sp=pow(max(0.,dot(reflect(D,M),normalize(vec3(-.3,.8,.5)))),14.);      // splinters pressed together, each with its own face; what is inside shines through the cracks
+      vec3 k=mix(hand*hand*vec3(.34,.26,.42),hand*1.02,li*(.55+.45*o0.x)); k+=mix(hand,vec3(1.),.7)*sp*.55+lr*.08*(1.-abs(N.z)); k+=hand*gl*(.35+.30*uBeat); k=mix(k,mix(hand,vec3(1.),.72+.2*uBeat),cr*.92); float ed=1.-smoothstep(.008,.008+fw*1.3,abs(m-.462)); gl_FragColor=vec4(mix(k,mix(hand,vec3(1.),.5),ed*.55*step(.93,N.z)),1.); return; }
+    float in_=uPat>10.5?.43:.5; c=inside(vP,D,hand,in_); float e1=in_-.075,ed=1.-smoothstep(.010,.010+fw*1.3,abs(m-e1)),fr=step(.93,N.z);
+    c=mix(c,mix(hand,vec3(1.),.62),ed*fr*.85); c+=hand*exp(-abs(m-e1)*16.)*.30*fr;                                                       // the edge that holds it
+    if(fr<.5){ c=mix(hand*hand*.55,mix(hand,vec3(1.),.45),smoothstep(-.5,.9,up)); c+=lr*.22*smoothstep(.2,1.,abs(N.x)+abs(N.y)); }          // the bevel takes a little of the light of the place
+    gl_FragColor=vec4(c,1.); return; }
   if(vI.y>.9){ c=hand;
     if(uPat<1.5&&uPat>.5){ float k; if(left) k=S(.5,abs(fract((q.x+q.y)*2.6)*2.-1.)); else { vec2 g=q*4.6; g.x+=mod(floor(g.y),2.)*.5; k=1.-S(.3,length(fract(g)-.5)); } c=mix(hand,lite,k*.85); }
     if(uPat>1.5&&uPat<2.5) c=mix(hand,lite,smoothstep(.75,.0,length(vP.xy-vec2(0.,-.12))));
@@ -142,16 +165,22 @@ export function createNotes(scene) {
   let L = null, set = null, style = 'pacco', floats = true, halves = [], bits = [], cur = 0;
   function pool(geo, hull, st) {
     const m = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: hull ? THREE.BackSide : THREE.DoubleSide,
-      uniforms: { uBend: U.uBend, uTime: U.uTime, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2 } }), MAX);
+      uniforms: { uBend: U.uBend, uTime: U.uTime, uBeat: U.uBeat, uA: U.uA, uB: U.uB, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2 } }), MAX);
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.renderOrder = 10;
     return m;
   }
   function make(st) {
-    if (set) for (const m of [set.body, set.hull]) { root.remove(m); m.geometry.dispose(); m.material.dispose(); }
+    if (set) for (const m of [set.body, set.hull, set.halo].filter(Boolean)) { root.remove(m); m.geometry.dispose(); m.material.dispose(); }
     style = st; const g = STYLES[st].build(), h = STYLES[st].hull();
     const at = { aCol: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aCut: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aFx: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2) };
     for (const k in at) { at[k].setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, at[k]); h.setAttribute(k, at[k]); }
-    set = { body: pool(g, false, st), hull: pool(h, true, st), at }; set.hull.instanceMatrix = set.body.instanceMatrix; root.add(set.hull, set.body); halves = []; paint();
+    set = { body: pool(g, false, st), hull: pool(h, true, st), at }; set.hull.instanceMatrix = set.body.instanceMatrix; root.add(set.hull, set.body);
+    if (STYLES[st].halo) {
+      const q = new THREE.PlaneGeometry(2.5, 2.5); for (const k in at) q.setAttribute(k, at[k]);
+      set.halo = new THREE.InstancedMesh(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uBend: U.uBend, uBeat: U.uBeat }, vertexShader: 'attribute vec4 aCol,aCut; uniform vec2 uBend; varying vec3 vC; varying vec2 vQ; varying float vK; void main(){ vQ=position.xy; vC=aCol.rgb; vK=1.-.75*aCut.w; vec4 w=instanceMatrix*vec4(position.xy,-.56,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }',
+        fragmentShader: 'uniform float uBeat; varying vec3 vC; varying vec2 vQ; varying float vK; void main(){ float m=max(0.,length(max(abs(vQ)-.42,0.))); gl_FragColor=vec4(vC*vC*(exp(-m*5.5)-.012)*(.42+.20*uBeat)*vK,1.); }' }), MAX);
+      set.halo.instanceMatrix = set.body.instanceMatrix; set.halo.frustumCulled = false; set.halo.renderOrder = 9; root.add(set.halo);
+    } halves = []; paint();
   }
   // ---- what flies out of a cut
   const bg = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.ShaderMaterial({ side: THREE.DoubleSide,
@@ -208,7 +237,7 @@ export function createNotes(scene) {
         put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - (floats ? 0 : 4.5) * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2);
       }
       halves = halves.filter((h) => h.age < 0.42);
-      set.body.count = set.hull.count = i; set.body.instanceMatrix.needsUpdate = true; for (const k in set.at) set.at[k].needsUpdate = true;
+      set.body.count = set.hull.count = i; if (set.halo) set.halo.count = i; set.body.instanceMatrix.needsUpdate = true; for (const k in set.at) set.at[k].needsUpdate = true;
       let j = 0;
       for (const p of bits) {
         if (!p.on) continue; p.age += dt; if (p.age >= p.life) { p.on = false; continue; }

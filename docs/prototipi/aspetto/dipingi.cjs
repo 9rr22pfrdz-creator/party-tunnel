@@ -24,6 +24,17 @@ const JOBS = {
   neb_anelli: [1536, 1536, cloud({ thr: .49, k: 24, gain: 3.6, A: '.04,.30,.44', B: '.52,.16,.52', C: '.55,.95,1.', star: '-.35,.45,1.6', seed: '14.,6.,3.' })],
   neb_buco: [1536, 1536, cloud({ thr: .51, k: 26, A: '.36,.07,.05', B: '.75,.26,.08', C: '1.,.70,.35', star: '.0,.2,2.', seed: '21.,8.,4.', base: '.006,.007,.013' })],
   neb_galassia: [1536, 1536, cloud({ thr: .50, k: 26, gain: 2.0, A: '.16,.10,.58', B: '.80,.16,.50', C: '1.,.62,.80', star: '.45,.60,1.4', seed: '31.,2.,9.' })],
+  // the pillars: three columns of dust, taller than worlds, worn away by the young stars above them
+  pilastri: [1536, 1536, `vec3 W;
+   float pil(vec3 p,vec3 q){float k=0.;for(int j=0;j<4;j++){vec4 a=j==0?vec4(-.26,.46,1.55,.165):j==1?vec4(.06,.12,1.75,.115):j==2?vec4(.36,-.10,1.45,.105):vec4(-.62,-.12,1.95,.14);float dy=a.y-p.y,ax=a.x+(j==2?-.16:.12)*dy+W.x*.20+sin(p.y*3.+float(j)*2.)*.035,r=a.w*(.62+.42*max(0.,dy));vec2 h=vec2(length(vec2(p.x-ax,(p.z-a.z)*.8))/r,max(0.,-dy)/(a.w*1.1));k=max(k,1.55-length(h));}
+     float f=(fb(q*2.4+W*2.,7)-.5)*2.4+(rd(q*3.1+W,7)-.42)*1.5+(rd(q*11.+W*3.,5)-.42)*.75;return smoothstep(.22,.74,k+f*.46);}
+   vec2 den(vec3 p){vec3 q=p*1.5+vec3(4.,2.,8.);W=v3(q*.9,4);vec3 g=q+W*1.9;float f=fb(g,7)*.62+rd(g*1.2+W,5)*.42;return vec2(max(0.,f-.575)*.95*smoothstep(1.05,1.6,p.z+.5*p.y),p.y>.95?0.:pil(p,q));}
+   void main(){vec2 uv=(gl_FragCoord.xy+uOffs)/uFull,s=uv*2.-1.;vec3 r=normalize(vec3(s.x,s.y,1.7)),c=vec3(0.);float T=1.,z=.95+.03*hs(vec3(gl_FragCoord.xy+uOffs,1.));vec3 S=vec3(.20,.86,1.5);
+    for(int i=0;i<42;i++){vec3 p=r*z;vec2 d=den(p);if(d.x+d.y>.002){vec3 l=S-p;float D=length(l);l/=D;vec2 a1=den(p+l*.035),a2=den(p+l*.11);float sh=a1.y*1.2+a2.y*1.9+(a1.x+a2.x)*2.2,li=exp(-sh*2.9)/(.18+D*D*1.35);
+      vec3 gas=mix(vec3(.03,.22,.42),vec3(.62,.12,.46),smoothstep(-.15,.55,-p.y+W.y*2.2+.1))*(.22+1.25*li)+vec3(1.,.70,.80)*pow(li,2.)*.10;vec3 dust=vec3(.034,.016,.040)+mix(vec3(.85,.20,.16),vec3(1.,.74,.42),clamp(li*.55,0.,1.))*pow(li,1.35)*.62;
+      float a=1.-exp(-(d.x*1.5+d.y*9.)*.045*4.);vec3 em=(gas*d.x*1.5*2.6+dust*d.y*9.)/(d.x*1.5+d.y*9.+1e-4);c+=T*a*em;T*=1.-a;if(T<.02)break;}z+=.030;}
+    vec2 sp=S.xy/S.z*1.7,e=s-sp;float D=length(e),hz=fb(vec3(s*2.2,3.)+v3(vec3(s*2.,1.),5)*1.6,8);vec3 bg=vec3(.10,.32,.66)*exp(-D*1.10)*(.30+1.5*hz)+vec3(.72,.16,.48)*exp(-length(s-vec2(.1,-.45))*1.25)*(.10+1.9*hz*hz)+vec3(.9,.95,1.)*exp(-D*5.5)*.5+vec3(.006,.008,.020);
+    c+=T*bg;c=c*1.35;c=c/(1.+max(0.,max(c.r,max(c.g,c.b))-.6)*.7);gl_FragColor=vec4(sqrt(max(c,0.)),1.);}`],
   // the gas giant: every point is followed backwards along the winds, so the bands curl and tear like real ones
   gigante: [3072, 1536, `float psi(vec3 p){return fb(p*vec3(5.,8.,5.),4)*.20+fb(p*17.+4.,4)*.055;}
    void main(){vec2 uv=(gl_FragCoord.xy+uOffs)/uFull;${BALL}vec3 p=P,O=normalize(vec3(sin(2.55)*cos(-.36),sin(-.36),cos(2.55)*cos(-.36)));float e=.004;
@@ -53,7 +64,7 @@ const JOBS = {
 (async () => {
   const [, , out, names] = process.argv, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage();
   for (const n of names.split(',')) {
-    const [w, h, f] = JOBS[n], t0 = Date.now();
+    const k = +(process.env.K || 1), [w, h, f] = JOBS[n].map((x) => (typeof x === 'number' ? Math.round(x * k) : x)), t0 = Date.now();
     const url = await p.evaluate(async ([w, h, f]) => {
       const T = 256, c = document.createElement('canvas'); c.width = c.height = T; const g = c.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false }), big = new ImageData(w, h), px = new Uint8Array(T * T * 4);
       const sh = (t, s) => { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); return x; }, pr = g.createProgram();
