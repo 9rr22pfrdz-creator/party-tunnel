@@ -2,7 +2,7 @@
 
 ## Aspetto nuovo: scelto lo stile «Flash» (28 dicembre 2026)
 
-**Va portato nel gioco** (online, poi app a 120). Temi e coreografie: `docs/TEMI.md`, in attesa del suo via. Il taglio si allargava troppo: ristretto.
+**Va portato nel gioco** (online, poi app a 120). Temi e coreografie: `docs/TEMI.md` (prima la geometria, nessuna figura grande disegnata), in attesa del suo via. Il taglio si allargava troppo: ristretto.
 
 Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vedersi, al gioco per visore che lo ha ispirato. **Il gioco non si tocca** finché non sceglie. Il 28 dicembre ha visto i mondi illustrati: troppo pastello e semplici, troppe cose che distraggono. La sua idea è lo **spazio**: sempre scuro dietro, una navicella che passa accanto a pianeti, anelli, galassie, un buco nero, asteroidi; corsie stilizzate che riprendono la luce di ciò che c'è attorno; contrasto pieno sulle note.
 
