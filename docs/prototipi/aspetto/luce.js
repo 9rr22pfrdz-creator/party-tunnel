@@ -10,10 +10,10 @@ export function createLight(gl) {
   const last = mat(/* glsl */`uniform sampler2D b;uniform vec2 uRes,uHor,uHit;uniform vec3 uA,uB,uHandL,uHandR;uniform float uTime,uBeat,uKick,uFlash,uThump,uWarp,uMode,uPop,uBrake,uBoost; uniform vec4 uCutL,uCutR; uniform vec2 uWv[4]; uniform vec4 uWall; uniform vec2 uShk; uniform float uRing;
     float wv(float fr,vec2 W){ float a=W.x,k=W.y; if(k<.01||a>1.5) return 0.; float x=(fr-.05-2.1*(1.-exp(-2.2*a)))/(.030+.10*a); return k*exp(-1.7*a)*smoothstep(0.,.05,a)*(exp(-x*x)-.45*exp(-(x+1.9)*(x+1.9))+.26*exp(-(x+3.8)*(x+3.8))); }
     float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-    // a cut lights the sky behind it: a blade of light along the cut, a ring that runs away. C: where, which way, how long ago
+    // a cut lights the sky behind it: a glow, a ring that runs away (no line: the only line is the cut of the thumb). C: where, which way, how long ago
     vec4 blow(vec4 C,vec3 k,float mn){ float a=C.w; if(a>.7) return vec4(0.); vec2 q=(v-C.xy)*uRes/mn,d=vec2(cos(C.z),sin(C.z)); float al=dot(q,d),pe=dot(q,vec2(-d.y,d.x)),l=length(q);
-      vec2 aq=abs(vec2(al,pe)); float sqr=pow(pow(aq.x,9.)+pow(aq.y,9.),1./9.),R=.04+a*(.8+1.1*uBoost),ring=exp(-pow((sqr-R)/(.007+.045*a),2.))*exp(-a*6.5); float st=exp(-abs(pe)*(150.-70.*uBoost))*exp(-abs(al)*(7.-4.6*uBoost))*exp(-a*8.); float g=exp(-l*l/(.012+.09*a+.02*uBoost))*exp(-a*8.5);
-      ring*=uRing; return vec4(mix(k,vec3(1.),.45)*st*1.5+k*(ring*.55+g*.85),ring); }
+      vec2 aq=abs(vec2(al,pe)); float sqr=pow(pow(aq.x,9.)+pow(aq.y,9.),1./9.),R=.04+a*(.8+1.1*uBoost),ring=exp(-pow((sqr-R)/(.007+.045*a),2.))*exp(-a*6.5); float g=exp(-l*l/(.012+.09*a+.02*uBoost))*exp(-a*8.5);
+      ring*=uRing; return vec4(k*(ring*.55+g*.85),ring); }
     void main(){ float mn=min(uRes.x,uRes.y); vec2 d=(v-uHor)*uRes/mn; float r=length(d); vec2 n=d/max(r,1e-4)*mn/uRes;
       // the bass: a push that starts far away and runs outwards as a rectangle, with its echo behind. It shakes the sky only: the lane keeps still
       float dn=max(0.,-d.y),sk=(1.-exp(-pow(d.x/(.13+.60*dn),4.))*smoothstep(.07,-.05,d.y))*mix(1.,.30,smoothstep(.05,.8,dn)); vec2 bx=vec2(.5*uRes.x/mn,.62),aq=abs(d)/bx; float fr=pow(pow(aq.x,10.)+pow(aq.y,10.),.1),w=0.; for(int i=0;i<4;i++) w+=wv(fr,uWv[i]); w*=sk; float wp=max(w,0.);

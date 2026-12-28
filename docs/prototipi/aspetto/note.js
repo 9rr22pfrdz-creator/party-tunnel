@@ -50,8 +50,8 @@ export const STYLES = {
     return arrow(s, 0.52, 0.92).geo();
   }, hull: () => new Solid().add(soft(0.54, 0.235, 0.05, 0.52)).geo() },
   materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.2, 0.075), { tint: 1 }), 0.515, 0.96).geo(), hull: () => new Solid().add(soft(0.536, 0.235, 0.09, 0.515)).geo() },
-  piatto: { name: 'Piatto', space: 2, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.94).geo(), hull: () => new Solid().add(soft(0.575, 0.2, 0.02, 0.51)).geo() },
   contorno: { name: 'Contorno', space: 2, halo: 1, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.9).geo(), hull: () => new Solid().add(soft(0.54, 0.185, 0.02, 0.51)).geo() },
+  piatto: { name: 'Piatto', space: 2, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.94).geo(), hull: () => new Solid().add(soft(0.575, 0.2, 0.02, 0.51)).geo() },
   cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
   cubo: { name: 'Cubo', space: 1, any: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.09), { tint: 1 }), 0.505, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.12)).geo() },
   satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
@@ -246,9 +246,9 @@ export function createNotes(scene) {
         const n = vis[k], left = n.t - fs.songTime; if (n.state === 'cut') continue;
         const z = noteZ(left, fs.leadTime); if (z < -WORLD.SPAWN_DIST) continue;
         const lost = n.state !== 'incoming', born = Math.min(1, (WORLD.SPAWN_DIST + z) / 6), gone = lost ? Math.max(0, 1 + (left + 0.2) * 3.2) : 1; if (gone <= 0) continue;
-        const pop = born < 1 ? 1 - Math.pow(1 - born, 3) : 1, beat = 1 + 0.045 * U.uBeat.value;
+        const pop = born < 1 ? 1 - Math.pow(1 - born, 3) : 1;                  // the size does not beat with the music: a block that swells and shrinks seems to come forward in jerks
         let c = mixC(n.hand, colorShiftMix(left, fs.colorShift)); if (lost) c = STYLES[style].space ? [c[0] * 0.25 + 0.12, c[1] * 0.25 + 0.12, c[2] * 0.25 + 0.14] : [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
-        put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone * beat, c, null, n.id * 0.37 % 1, n.hand);
+        put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone, c, null, n.id * 0.37 % 1, n.hand);
       }
       for (const h of halves) {
         h.age += dt; const t = h.age, u = t / 0.42; if (u >= 1) continue;

@@ -3,6 +3,8 @@ import { THREE, U, col } from './kit.js';
 import { createNotes, STYLES, HANDS, COLOURS, START } from './note.js';
 import { Session } from '../../../js/game/session.js';
 import { createAutoplay } from '../../../js/game/autoplay.js';
+import { createClock } from './orologio.js';
+import { createCuts } from './taglio.js';
 import { BladeTracker } from '../../../js/game/blades.js';
 import { cover } from '../../../js/ui/covers.js';
 import { computeLayout, makeProjector, applyCamera, CAM_DIST } from '../../../js/render/layout.js';
@@ -57,7 +59,7 @@ const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
 const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'ritmo'))), rh = createRhythm();
 let picked = false, group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
 let slips = [], session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
-const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
+const tracker = new BladeTracker(), pops = [], cuts = createCuts(), hit = { L: 0, R: 0 };
 
 // ---- sound: one piece of each song, round and round
 let ac = null, an = null, gain = null, fb = null; const lv = { kick: 0, mid: 0, high: 0 };
@@ -71,16 +73,19 @@ async function song(id) {
   if (!buf[id]) { const r = await fetch(`./brani/${id}.mp3`); if (!r.ok) throw new Error(r.status); buf[id] = await ac.decodeAudioData(await r.arrayBuffer()); }
   return buf[id];
 }
-const time = () => (node ? ac.currentTime - startAt : clock);
+const tick = createClock(); let floor = -9;
+function time(at) { if (!node) return clock; const p = performance.now() / 1000, t = tick.now(ac.currentTime, p, at) - tick.latency(ac) - startAt; return at ? floor = Math.max(floor, t) : t; }      // at: the instant of this picture; pictures never go backwards
+/** When a touch happened, not when we got to know of it. */
+const when = (e) => { const late = performance.now() - e.timeStamp; return time() - (late > 0 && late < 100 ? late / 1000 : 0); };
 function stopSound() { if (node) { try { node.stop(); } catch (e) { /* already over */ } node = null; } }
 async function begin(lead = 0.05) {
   const my = ++loading; stopSound(); newRound();
-  clock = -lead; notes.clear(); tracker.clear(); pops.length = 0;
+  clock = -lead; notes.clear(); tracker.clear(); cuts.clear(); pops.length = 0;
   if (!ac) return;
   body.classList.add('wait');
   try {
     const b = await song(world.brano || world.id); if (my !== loading) return;
-    node = ac.createBufferSource(); node.buffer = b; node.connect(gain); startAt = ac.currentTime + lead; node.start(startAt);
+    node = ac.createBufferSource(); node.buffer = b; node.connect(gain); startAt = ac.currentTime + lead; floor = -9; node.start(startAt);
   } catch (e) { $('#msg').textContent = 'La musica non si è caricata: ricarica la pagina.'; }
   body.classList.remove('wait');
 }
@@ -200,20 +205,21 @@ function layout() {
 // ---- frame
 const hex = (h, a) => h + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
 let sharp = 1, slow = 0, since = 0; // if the pictures come late, the sky gets a little softer; the blocks never do
+let inked = true;                   // is there anything on the upper sheet to wipe away?
 let lastT = 0, lastBeat = -1, sway = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (!session || !L) return;
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; if (!node) clock += dt;
   if (look.hdr) { slow += ((dt > 0.0215 ? 1 : 0) - slow) * 0.02; since += dt; if (since > 4 && slow > 0.35 && sharp > 0.5) { sharp -= 0.2; since = slow = 0; layout(); } }
-  step(dt, time());
+  step(dt, time(now / 1000));
 }
 function step(dt, t) {
   if (t > map.duration) { if (playing) { finish(); } else begin(); return; }
   if (bot) bot.update(t);
   const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
   for (const e of ev) {
-    if (e.type === 'cut') { if (row()) good(e); notes.cut(e.note, e.info, row() ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'cut') { if (row()) good(e); notes.cut(e.note, e.info, row() ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); cuts.hit(tracker.list().find((q) => q.id === e.info.bladeId), e.info, row() ? K.lv : 0.15, t); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
     if (e.type === 'miss') notes.miss(e.note);
     if (row() && (e.type === 'miss' || e.type === 'bad')) wrong(t);
   }
@@ -228,30 +234,23 @@ function step(dt, t) {
   if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh }); } gl.render(scene, camera); }
   over(dt, t);
 }
+const NUM = new Intl.NumberFormat('it-IT'), shown = { score: -1, said: null, big: null };
 function over(dt, t) {
-  c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
-  for (const b of tracker.list()) {                                 // the thumb leaves a ribbon, no light sword
-    const p = b.points.filter((q) => q.t > t - 0.15); if (p.length < 2) continue; const h = HANDS[b.side];
-    for (const [w, color, al] of look.dark ? [[26, h.hot, 0.16], [15, h.hot, 0.55], [5, '#ffffff', 1]] : [[20, look.ui, 1], [14, h.hot, 1], [5, '#ffffff', 1]]) {
-      c2.globalAlpha = al;
-      const A = [], B = []; for (let i = 0; i < p.length; i++) { const q = p[Math.max(0, i - 1)], r = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(r.x - q.x, r.y - q.y) || 1, k = Math.max(0, 1 - (t - p[i].t) / 0.15) * w / 2, nx = -(r.y - q.y) / l * k, ny = (r.x - q.x) / l * k; A.push([p[i].x + nx, p[i].y + ny]); B.unshift([p[i].x - nx, p[i].y - ny]); }
-      c2.fillStyle = color; c2.beginPath(); [...A, ...B].forEach((q, i) => (i ? c2.lineTo(...q) : c2.moveTo(...q))); c2.closePath(); c2.fill();
-    }
-    c2.globalAlpha = 1;
-  }
-  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = row() ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
-  while (slashes.length && slashes[0].t > 0.16) slashes.shift();
+  if (inked) c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
+  const drawn = cuts.draw(c2, tracker.list(), t, L.boxPx, HANDS, !!look.hdr); inked = drawn || pops.length > 0;
   c2.textAlign = 'center'; c2.textBaseline = 'middle';
   for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
   c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
-  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = row(); q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
+  const h = session.hud(t); const z = row(), q = $('#combo'), said = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : '', big = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(2)})` : '';
+  // the page is touched only when something changes: writing the same words sixty times a second makes the phone lay them out again
+  if (h.score !== shown.score) $('#score').textContent = NUM.format(shown.score = h.score); if (said !== shown.said) { q.textContent = shown.said = said; q.classList.toggle('lost', !!(z && K.lost)); } if (big !== shown.big) q.style.transform = shown.big = big;
 }
 
 // ---- touch and buttons
 const xy = (e) => [e.clientX, e.clientY];
-$('#fx').addEventListener('pointerdown', (e) => { if (!playing) { sound(); if (!node) begin(); else { body.classList.toggle('clean'); layout(); } return; } e.preventDefault(); try { fx.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } tracker.start(e.pointerId, e.clientX < W / 2 ? 'L' : 'R', ...xy(e), time()); });
-$('#fx').addEventListener('pointermove', (e) => { if (!playing) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) tracker.move(e.pointerId, ...xy(q), time()); if (!e.getCoalescedEvents || !e.getCoalescedEvents().length) tracker.move(e.pointerId, ...xy(e), time()); });
-for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e) => { if (playing) tracker.end(e.pointerId, time()); });
+$('#fx').addEventListener('pointerdown', (e) => { if (!playing) { sound(); if (!node) begin(); else { body.classList.toggle('clean'); layout(); } return; } e.preventDefault(); try { fx.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } tracker.start(e.pointerId, e.clientX < W / 2 ? 'L' : 'R', ...xy(e), when(e)); });
+$('#fx').addEventListener('pointermove', (e) => { if (!playing) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) tracker.move(e.pointerId, ...xy(q), when(q)); if (!e.getCoalescedEvents || !e.getCoalescedEvents().length) tracker.move(e.pointerId, ...xy(e), when(e)); });
+for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e) => { if (playing) tracker.end(e.pointerId, when(e)); });
 for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) => { if (playing && e.target === fx) e.preventDefault(); }, { passive: false });
 function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
 function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
