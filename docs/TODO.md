@@ -2,11 +2,14 @@
 
 ## Aspetto nuovo (prototipo, in attesa del parere del cliente)
 
-Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vedersi, al gioco per visore che lo ha ispirato. Vuole mondi ispirati agli album, «ma devono essere fighi»; i blocchi che si dividono in due gli piacciono, cerchi, esagoni e semicerchi no. **Il gioco non si tocca** finché non sceglie.
+Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vedersi, al gioco per visore che lo ha ispirato. **Il gioco non si tocca** finché non sceglie. Il 28 dicembre ha visto i mondi illustrati: troppo pastello e semplici, troppe cose che distraggono. La sua idea è lo **spazio**: sempre scuro dietro, una navicella che passa accanto a pianeti, anelli, galassie, un buco nero, asteroidi; corsie stilizzate che riprendono la luce di ciò che c'è attorno; contrasto pieno sulle note.
 
-- Prototipo in `docs/prototipi/aspetto/`: `kit.js` (disegno piatto, strada che curva), `note.js` (cinque note: pacco regalo, pixel, lanterna, caramella, gelatina), `mondi/` (uno per album), `prova.js` (pagina: suona da sola o si prova con i pollici, con le regole vere).
+- Prototipo in `docs/prototipi/aspetto/`: `kit.js` (disegno, strada che curva), `note.js` (blocchi e loro colori), `mondi/spazio.js` (quattro viaggi: Terra, anelli, buco nero, galassia), gli altri `mondi/` (illustrati, uno per album, con le corsie smorzate), `prova.js` (la pagina: suona da sola o si prova con i pollici, con le regole vere).
+- Blocchi per lo spazio: cristallo, cubo (bianco con freccia nera, chiesto dal cliente), satellite, capsula, meteora. I colori di sinistra, destra e freccia si scelgono nella pagina.
+- `terra.png`: coste e luci delle città da Natural Earth (dominio pubblico).
+- Il velo scuro al centro (`hush`) sta **dietro** alle note: i materiali dello sfondo non devono essere `transparent`, o Three.js li disegna dopo le note e le spegne.
 - `python3 docs/prototipi/aspetto/prepara.py` taglia i pezzi di canzone; `sh docs/prototipi/aspetto/pagina.sh CARTELLA` fa la cartella da aprire ovunque.
-- Colori delle mani: arancio → giallo a sinistra, petrolio → menta a destra (non più rosso e blu). Restano la freccia bianca bassa e larga dal lato dove parte il taglio e una striscia lungo il taglio.
+- Colori di partenza: arancio → giallo a sinistra, petrolio → menta a destra (non più rosso e blu). Resta la freccia bassa e larga dal lato dove parte il taglio.
 - Se piace, da portare nel gioco: `environment.js`, `notes.js`, `fx2d.js`, cubo dei menu, colori nei testi della pratica («solo rossi / solo blu»), icona, nomi di Esperto ed Esperto+, prova con occhi daltonici, prove di velocità sul telefono.
 
 ## Versione 1.7.0: i menu nuovi, gli album, la pratica, le lingue (26 dicembre 2026)

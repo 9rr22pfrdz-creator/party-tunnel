@@ -21,8 +21,8 @@ function paint(gl, w, h, frag, { ball = false, float = false, uni = {}, near = f
 const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (a) => new THREE.Vector3(...a);
 /** A square on the sky, uSize wide each way from uPos (in widths of the short side, from the point the notes come from). */
 function plate(frag, uni, order, head = '') {
-  const m = new THREE.Mesh(quad, new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...U, ...uni },
-    vertexShader: 'uniform vec2 uRes,uHor,uPos;uniform float uSize;varying vec2 vQ;varying vec2 vP;void main(){vQ=position.xy*uSize;float s=min(uRes.x,uRes.y),w=max(1.,uRes.x/s*.9);vP=uPos*vec2(w,1.)+vQ;gl_Position=vec4((vP*s/uRes+uHor)*2.-1.,1.,1.);}',
+  const m = new THREE.Mesh(quad, new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...U, uOff: { value: V2(0, 0) }, ...uni },
+    vertexShader: 'uniform vec2 uRes,uHor,uPos,uOff;uniform float uSize;varying vec2 vQ;varying vec2 vP;void main(){vQ=position.xy*uSize;float s=min(uRes.x,uRes.y),w=max(1.,uRes.x/s*.9);float k=clamp((1.-uHor.y)*uRes.y/s/.78,.5,1.);vP=uPos*vec2(w,k)+(uOff+vQ)*k;gl_Position=vec4((vP*s/uRes+uHor)*2.-1.,1.,1.);}',
     fragmentShader: `precision highp float;uniform float uTime,uBeat,uKick,uMid,uProg;varying vec2 vQ,vP;mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}${head}void main(){vec3 c=vec3(0.);float a=0.;${frag} gl_FragColor=vec4(c,a);}` }));
   m.frustumCulled = false; m.renderOrder = order; return m;
 }
@@ -52,7 +52,7 @@ const deep = (tex, { neb = 1, drift = 0.05, tint = '#dfe8ff' } = {}) => {
   m.material.uniforms.tN = { value: tex }; return m;
 };
 /** The dark in the middle: nothing bright behind the notes. */
-const hush = (k = 0.6) => plate(`float d=exp(-pow(vP.x/(.2-.22*min(0.,vP.y)),2.)*1.1)*smoothstep(.13,-.03,vP.y); a=d*${k.toFixed(2)};`, { uPos: { value: V2(0, 0) }, uSize: { value: 3 } }, -40);
+const hush = (k = 0.6) => plate(`float d=exp(-pow(vP.x/(.2-.22*min(0.,vP.y)),2.)*1.1)*smoothstep(.13,-.03,vP.y); a=d*${k.toFixed(2)};`, { uPos: { value: V2(0, 0) }, uSize: { value: 5 } }, -40);
 /** The way: dark glass with thin lines. It takes the colour of what is around, softly, from the side where that is. */
 function way(scene, { a, b, side = 0 }) {
   const g = new THREE.Group(); g.name = 'path'; scene.add(g);
@@ -60,7 +60,7 @@ function way(scene, { a, b, side = 0 }) {
     c=vec3(.010,.014,.030); a=.74; float w=n2(vec2(x*2.2,q.y*.16))*.6+n2(vec2(x*7.,q.y*.5))*.4; float m=exp(-pow((x-(${(side * 0.95).toFixed(2)}))/.75,2.))*smoothstep(1.,26.,d); c+=A*m*(.10+.34*w*w); c+=B*exp(-pow((x+${(side * 0.8).toFixed(2)})/.9,2.))*.05*w;
     vec2 lw=vec2(fwidth(x),fwidth(q.y)); float ed=1.-smoothstep(.010,.010+lw.x*1.4,abs(e-1.24)); float mid=1.-smoothstep(.005,.005+lw.x*1.3,e); float ln=1.-smoothstep(.003,.003+lw.x*1.2,abs(e-.625)); vec3 T=mix(B,A,smoothstep(-1.2,1.2,x*${side < 0 ? '-1.' : '1.'}));
     float tk=abs(fract(q.y/6.+.5)-.5)*6.; tk=(1.-smoothstep(.02,.02+lw.y*1.3,tk))*step(e,1.24); c+=T*(ed*(.75+.35*uBeat)+mid*.34+ln*.13+tk*(.16+.2*uBeat)*smoothstep(50.,10.,d)); a=max(a,ed*.95);
-    float hL=uHit.x*step(x,0.)+uHit.y*step(0.,x); c+=mix(vec3(1.,.62,.12),vec3(.1,.85,.8),step(0.,x))*hL*.16*(1.-smoothstep(0.,20.,d)); a*=step(e,1.255)*fz;` }));
+    float hL=uHit.x*step(x,0.)+uHit.y*step(0.,x); c+=mix(uHandL,uHandR,step(0.,x))*hL*.16*(1.-smoothstep(0.,20.,d)); a*=step(e,1.255)*fz;` }));
 }
 const dust = (tint, n = 90) => { const R = rng(5), I = []; for (let i = 0; i < n; i++) { const s = R() < 0.5 ? -1 : 1; I.push({ x: s * (2.2 + R() * 9), y: -3 + R() * 11, z: R() * 100, s: 0.5 + R() }); } return stream(new Solid().box(0.018, 0.018, 0.55, { c: tint, glow: 1 }).geo(), I, 100, { transparent: true, frag: 'a=.5*smoothstep(95.,50.,vD);' }); };
 function rock(seed) {
@@ -82,14 +82,14 @@ export const terra = { look: { ...base, notes: 'cristallo', sun: [0.7, 0.3, -0.2
   scene.add(deep(neb));
   // the ship goes by: the Earth comes down from the top left, the sun climbs over its edge
   const L = [0.72, 0.52, -0.42];
-  scene.add(planet({ skin, more, pos: [-0.62, 0.74], move: [-0.46, 0.60], r: 0.74, L, air: [0.28, 0.56, 1.15], airK: 17, spin: 0.0011, start: 0.0, tilt: -0.36, lat: 0.42, bump: 0.012,
+  scene.add(planet({ skin, more, pos: [-0.62, 0.74], move: [-0.46, 0.60], r: 0.74, L, air: [0.28, 0.56, 1.15], airK: 17, spin: 0.0009, start: 0.4080, tilt: -0.36, lat: 1.14,
     extra: `vec4 x=texture2D(tX,vec2(u+uTime*.0004,v)); float water=1.-smoothstep(.02,.2,t.a); vec3 H=normalize(L+vec3(0.,0.,1.)); c+=vec3(1.,.78,.5)*pow(max(0.,dot(normalize(vec3(q,sqrt(max(0.,1.-r*r)))),H)),60.)*water*.8*day;
       float cd=smoothstep(-.1,.4,d); vec3 cc=mix(vec3(1.,.55,.30),vec3(1.),smoothstep(-.02,.35,d)); c=mix(c,cc*cd*1.05,x.r*.92); c+=vec3(.012,.022,.05)*(1.-day)*(.6+.9*x.r);
-      float ng=1.-smoothstep(-.22,.06,d); float li=texture2D(tX,vec2(u,v)).g; c+=(vec3(1.,.66,.30)*li*1.25+vec3(1.,.9,.7)*pow(li,3.)*.9)*ng*(1.-x.r*.75);
+      float ng=1.-smoothstep(-.22,.06,d); float li=texture2D(tX,vec2(u,v)).g; c+=(vec3(1.,.62,.26)*pow(li,1.25)*1.25+vec3(1.,.9,.7)*pow(li,3.)*1.1)*ng*(1.-x.r*.6); c+=vec3(.020,.030,.055)*smoothstep(.2,.7,t.a)*ng;
       c+=vec3(1.,.42,.14)*smoothstep(-.2,.02,d)*smoothstep(.24,.02,d)*.16; aD+=vec3(.10,.22,.5)*.35;` }));
   // the sun behind the edge
-  const uP = { value: V2(0.05, 1.0) }, sun = plate(`float r=length(vQ); vec2 q=vQ; float an=atan(q.y,q.x); float k=smoothstep(.0,.5,uProg+.25); vec3 w=vec3(1.,.90,.74),o=vec3(1.,.52,.2); c=w*exp(-r*r*2600.)*2.+w*.020/(r+.012)*smoothstep(.6,.0,r)+o*exp(-r*9.)*.34; c+=w*exp(-abs(q.y)*160.)*exp(-abs(q.x)*7.)*.45; float ry=pow(abs(sin(an*3.+.4)),60.)*.5+pow(abs(sin(an*5.+1.7)),90.)*.3; c+=o*ry*exp(-r*10.)*.7; c*=k*(.92+.08*uBeat); a=0.;`, { uPos: uP, uSize: { value: 0.7 } }, -78);
-  sun.onBeforeRender = () => { const k = U.uProg.value, e = k * k * (3 - 2 * k), X = -0.62 + 0.16 * e, Y = 0.74 - 0.14 * e, a = 0.05 - 0.10 * e, R = 0.74 * (1.0 + 0.035 * Math.min(1, e * 2.2)); uP.value.set(X + R * Math.cos(a), Y + R * Math.sin(a)); };
+  const uP = { value: V2(0, 0) }, uO = { value: V2(0, 0) }, sun = plate(`float r=length(vQ); vec2 q=vQ; float an=atan(q.y,q.x); float k=smoothstep(.0,.5,uProg+.25); vec3 w=vec3(1.,.90,.74),o=vec3(1.,.52,.2); c=w*exp(-r*r*2600.)*2.+w*.020/(r+.012)*smoothstep(.6,.0,r)+o*exp(-r*9.)*.34; c+=w*exp(-abs(q.y)*160.)*exp(-abs(q.x)*7.)*.45; float ry=pow(abs(sin(an*3.+.4)),60.)*.5+pow(abs(sin(an*5.+1.7)),90.)*.3; c+=o*ry*exp(-r*10.)*.7; c*=k*(.92+.08*uBeat); a=0.;`, { uPos: uP, uOff: uO, uSize: { value: 0.7 } }, -78);
+  sun.onBeforeRender = () => { const k = U.uProg.value, e = k * k * (3 - 2 * k), X = -0.62 + 0.16 * e, Y = 0.74 - 0.14 * e, a = 0.05 - 0.10 * e, R = 0.74 * (1.0 + 0.035 * Math.min(1, e * 2.2)); uP.value.set(X, Y); uO.value.set(R * Math.cos(a), R * Math.sin(a)); };
   scene.add(sun, hush(0.62)); way(scene, { a: '#ffb27a', b: '#5b93ff', side: -1 }); scene.add(dust('#9fb8ff', 70));
 } };
 

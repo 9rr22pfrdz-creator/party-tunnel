@@ -1,6 +1,6 @@
 // Prototype — the page: real charts, real rules, real touch; only the pictures are new. Nothing here is used by the game.
 import { THREE, U, col } from './kit.js';
-import { createNotes, STYLES, HANDS } from './note.js';
+import { createNotes, STYLES, HANDS, COLOURS, START } from './note.js';
 import { Session } from '../../../js/game/session.js';
 import { createAutoplay } from '../../../js/game/autoplay.js';
 import { BladeTracker } from '../../../js/game/blades.js';
@@ -30,7 +30,7 @@ const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPre
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
 const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
-let group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
+let picked = false, group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
 let session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
 const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
 
@@ -76,12 +76,13 @@ async function show(id, noteStyle) {
   scene = scenes[world.id]; look = world.mod.look; for (const s of Object.values(scenes)) if (s !== scene) s.remove(noteScene); scene.add(noteScene);
   U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize(); U.uBend.value.y = look.bend ?? 0.0005;
   document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
-  const st = noteStyle || (STYLES[notes.style].space && w.space ? notes.style : look.notes); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
+  const st = noteStyle || (STYLES[notes.style].any || (picked && !!STYLES[notes.style].space === !!w.space) ? notes.style : look.notes); notes.setSpace(w.space); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
 }
 function marks() {
   body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
+  for (const i of document.querySelectorAll('#colors input')) { i.value = COLOURS[notes.style][i.dataset.c]; i.parentNode.style.setProperty('--c', i.value); }
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
 }
 function layout() {
@@ -150,9 +151,15 @@ for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) =>
 function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
 function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
 $('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}" class="${w.space ? 'sp' : 'al'}">${w.svg || cover(...w.art)}<span>${w.name}</span></button>`).join('');
-$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.space ? 'sp' : 'al'}">${s.name}</button>`).join('');
+$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.any ? '' : s.space ? 'sp' : 'al'}">${s.name}</button>`).join('');
 $('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sound(); body.classList.remove('end'); show(b.dataset.w); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
-$('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
+$('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { picked = true; notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
+// colours: any you like, for the block you are looking at; kept on this phone
+const keep = () => { try { localStorage.setItem('pt.colori', JSON.stringify(COLOURS)); } catch (e) { /* private window */ } };
+try { const c = JSON.parse(localStorage.getItem('pt.colori') || '{}'); for (const k in c) if (STYLES[k] && ['L', 'R', 'A'].every((q) => /^#[0-9a-f]{6}$/i.test(c[k][q]))) COLOURS[k] = { L: c[k].L, R: c[k].R, A: c[k].A }; } catch (e) { /* start colours */ }
+$('#colors').oninput = (e) => { const k = e.target.dataset.c; if (!k) return; COLOURS[notes.style][k] = e.target.value.toLowerCase(); notes.paint(); marks(); keep(); };
+$('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.paint(); marks(); keep(); };
+$('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAttribute('aria-pressed', body.classList.contains('colors')); layout(); };
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
@@ -160,4 +167,5 @@ $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
 window.__p = { step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
+notes.paint();
 (async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

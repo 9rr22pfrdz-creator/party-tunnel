@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Party Tunnel, aspetto nuovo</title>
-<meta name="claude:search" content="Prova animata di un aspetto nuovo per il gioco musicale Party Tunnel. Si scelgono quattro viaggi nello spazio o quattro mondi illustrati, e nove tipi di note da tagliare; si guarda il gioco che suona da solo o si prova con i pollici.">
+<meta name="claude:search" content="Prova animata di un aspetto nuovo per il gioco musicale Party Tunnel. Si scelgono quattro viaggi nello spazio o quattro mondi illustrati, e dieci tipi di blocchi da tagliare, dei quali si cambiano i colori; si guarda il gioco che suona da solo o si prova con i pollici.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0e1c">
 <style>
 @font-face{font-family:Unbounded;src:url(../../../assets/fonts/unbounded-var-latin.woff2);font-weight:200 900}@font-face{font-family:Outfit;src:url(../../../assets/fonts/outfit-var-latin.woff2);font-weight:100 900}
@@ -17,7 +17,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 [aria-pressed=true]{background:var(--cream)!important;color:var(--ink)}
 #tabs{display:flex;gap:4px;margin:0 14px 10px;padding:3px;border-radius:14px;background:#ffffff14}#tabs button{flex:1;height:38px;border-radius:11px;font-weight:600}body.space .al,body:not(.space) .sp{display:none!important}
 #styles{margin:10px 0}#styles button{flex:none;height:44px;padding:0 15px;border-radius:22px;background:#ffffff1f;font-weight:600}
-#play{display:flex;gap:8px;padding:0 14px}#play button{height:50px;border-radius:16px;font-weight:700;font-size:16px}#go{flex:1;background:#ffc23f;color:#2b0f3a}#level{width:104px;background:#ffffff1f}
+#play{display:flex;gap:8px;padding:0 14px}#play button{height:50px;border-radius:16px;font-weight:700;font-size:16px}#go{flex:1;background:#ffc23f;color:#2b0f3a}#level,#paint{width:88px;background:#ffffff1f}#play button{font-size:15px}
+#colors{display:none;gap:8px;margin:0 14px 10px}.colors #colors{display:flex}.colors #worlds,.colors #tabs{display:none}#colors>*{flex:1;height:62px;border-radius:14px;background:#ffffff1f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;position:relative}#colors i{width:30px;height:26px;border-radius:9px;background:var(--c);border:2px solid #fff}#colors input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#colors label:focus-within{outline:3px solid #fff}
 #hear{position:fixed;left:50%;top:27%;transform:translate(-50%,-50%);background:var(--cream);color:var(--ink);font:800 15px Unbounded;padding:15px 22px;border-radius:18px;white-space:nowrap;box-shadow:0 5px 0 #0003}.heard #hear,.play #hear,.clean #hear{display:none}
 #res{display:none;padding:0 14px 10px;text-align:center}#res b{font:800 20px Unbounded}.end #res{display:block}#msg:empty{display:none}#msg{padding:0 14px 8px}
 @media(orientation:landscape) and (max-height:560px){#panel{left:auto;width:290px;top:0;border-radius:22px 0 0 22px;display:flex;flex-direction:column;justify-content:center}.play #panel,.clean #panel{transform:translateX(110%)}#worlds{flex-wrap:wrap}#worlds button{flex:1 0 45%}#worlds svg{height:30px}}
@@ -26,5 +27,5 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <body><canvas id="gl"></canvas><canvas id="fx"></canvas>
 <div id="top"><div id="score">0</div><div id="combo"></div></div><button id="stop" aria-label="Smetti di giocare">✕</button>
 <button id="hear">Tocca per la musica</button>
-<div id="panel"><div id="res"></div><div id="msg"></div><div id="tabs"><button data-g="1">Nello spazio</button><button data-g="0">Mondi illustrati</button></div><div class="row" id="worlds"></div><div class="row" id="styles"></div><div id="play"><button id="go">Provalo tu</button><button id="level">Difficile</button></div><span id="song" hidden></span></div>
+<div id="panel"><div id="res"></div><div id="msg"></div><div id="tabs"><button data-g="1">Nello spazio</button><button data-g="0">Mondi illustrati</button></div><div class="row" id="worlds"></div><div class="row" id="styles"></div><div id="colors"><label><input type="color" data-c="L" aria-label="Colore di sinistra"><i></i>Sinistra</label><label><input type="color" data-c="R" aria-label="Colore di destra"><i></i>Destra</label><label><input type="color" data-c="A" aria-label="Colore della freccia"><i></i>Freccia</label><button id="reset">Azzera</button></div><div id="play"><button id="go">Provalo tu</button><button id="paint" aria-pressed="false">Colori</button><button id="level">Difficile</button></div><span id="song" hidden></span></div>
 <script type="module" src="./prova.js"></script></body></html>

@@ -13,12 +13,12 @@ const v = (value) => ({ value });
 /** Shared by every material. uBeat: 1 on the beat and falling; uBar the same for the bar; uKick: how loud the low end is now. */
 export const U = {
   uTime: v(0), uTravel: v(0), uBend: v(new THREE.Vector2(0, 0.0005)), uBeat: v(0), uBar: v(0), uCount: v(0),
-  uKick: v(0), uMid: v(0), uHigh: v(0), uHit: v(new THREE.Vector2()), uEnergy: v(0),
+  uKick: v(0), uMid: v(0), uHigh: v(0), uHit: v(new THREE.Vector2()), uHandL: v(col('#ffe42e')), uHandR: v(col('#3dffcf')), uEnergy: v(0),
   uProg: v(0), uFog: v(col('#ffffff')), uFogR: v(new THREE.Vector2(30, 105)), uSun: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()),
   uShade: v(col('#888888')), uLane: v(1), uRes: v(new THREE.Vector2(1, 1)), uHor: v(new THREE.Vector2(0.5, 0.5)),
 };
 const UNI = /* glsl */`
-uniform float uProg,uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec3 uFog,uSun,uShade;
+uniform float uProg,uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec3 uFog,uSun,uShade,uHandL,uHandR;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
