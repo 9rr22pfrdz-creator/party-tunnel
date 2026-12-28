@@ -27,7 +27,7 @@ vec3 comet(vec2 p,float per,float sd,float wd){ float b=BT/per,id=floor(b)+sd,f=
 /** The whole sky. p: place from where the blocks come from, in widths of the short side; r: the ray; wd: how wide the screen is. */
 function dome(uni, head, frag, near = null) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...uni }, vertexShader: 'varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,1.,1.);}',
-    fragmentShader: `${HEAD}${head}void main(){ BT=uTravel/6.; float mn=min(uRes.x,uRes.y),kk=clamp((1.-uHor.y)*uRes.y/mn/.78,.5,1.); vec2 p0=(vU-uHor)*uRes/mn/kk,p=rot(uCam.y)*p0/uCam.x; float wd=max(1.,uRes.x/mn*.9)/kk; vec3 r=normalize(vec3(p,-1.3)),c=vec3(0.); ${frag} if(uWarp>.01) c=c*(1.-.35*uWarp)+rush(p0)*uWarp*2.2; gl_FragColor=vec4(max(c,0.),1.); }` }));
+    fragmentShader: `${HEAD}${head}void main(){ BT=uTravel/6.; float mn=min(uRes.x,uRes.y),kk=clamp((1.-uHor.y)*uRes.y/mn/.78,.5,1.); vec2 p0=(vU-uHor)*uRes/mn/kk,p=rot(uCam.y)*p0/uCam.x; float wd=max(1.,uRes.x/mn*.9)/kk; vec3 r=normalize(vec3(p,-1.3)),c=vec3(0.); ${frag} if(uWarp>.01) c=c*(1.-.35*uWarp)+rush(p0)*uWarp*2.2*(1.-.85*exp(-sq(p0.x/(.20+.46*max(0.,-p0.y))))*smoothstep(.22,-.05,p0.y)); gl_FragColor=vec4(max(c,0.),1.); }` }));
   m.frustumCulled = false; m.renderOrder = -100; if (near) m.onBeforeRender = () => near(m.material.uniforms); return m;
 }
 /** Dark glass with thin lines; light runs along the edges towards us, in time. */
@@ -53,7 +53,7 @@ function traffic(scene, { a, b, stone = '#6d6a72', rocks = 1 }) {
 }
 const finish = async (scene, gl, o) => { way(scene, o); traffic(scene, o); };
 const start = async (scene, gl, neb) => { scene.userData.tZ = { value: grain(gl) }; return { tZ: scene.userData.tZ, tN: { value: await load(gl, neb, { u: 'Mirror' }) } }; };
-const G = { ...base, hdr: true, bend: 0.00028 };
+const G = { ...base, notes: 'cristallo', hdr: true, bend: 0.00028 };
 
 // ---- 1. low over the sleeping Earth, towards the dawn
 export const terra = { look: { ...G, sun: [0.55, 0.25, -0.5], a: '#ff9d5c', b: '#4fa0ff' }, async build(scene, gl) {

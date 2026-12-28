@@ -24,8 +24,8 @@ export function createLight(gl) {
   const pass = (m, src, to) => { q.material = m; m.uniforms.t.value = src; gl.setRenderTarget(to); gl.render(sc, cam); };
   return {
     amp: last.uniforms.uAmp,
-    size(w, h, msaa = 4) {
-      w = Math.round(w); h = Math.round(h); if (w === W && h === H) return; W = w; H = h; main?.dispose(); mips.forEach((m) => m.dispose()); mips = [];
+    size(w, h, msaa = 4, k = 1) {
+      w = Math.round(w * k); h = Math.round(h * k); if (w === W && h === H) return; W = w; H = h; main?.dispose(); mips.forEach((m) => m.dispose()); mips = [];
       const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }; main = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: msaa });
       for (let i = 0; i < 6; i++) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); mips.push(new THREE.WebGLRenderTarget(w, h, o)); }
     },

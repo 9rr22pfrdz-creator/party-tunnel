@@ -1,7 +1,8 @@
+# python3 mappa.py cielo/mappa.webp FOLDER  (FOLDER: ne_10m_land, _lakes, _urban_areas, _roads .json from github.com/nvkelso/natural-earth-vector, and the towns as city.json)
 # finer map of the strip flown over: 136 x 68 degrees, 4096 x 2048. Natural Earth, public domain.
 import json,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
-D='/tmp/claude-0/s/680184979152/scratchpad/terra/'; W,H=4096,2048; X0,Y1,K=-30.,72.,4096/136.
+D=sys.argv[2]+'/'; W,H=4096,2048; X0,Y1,K=-30.,72.,4096/136.
 P=lambda r:[((x-X0)*K,(Y1-y)*K) for x,y,*_ in r]
 def near(r): xs=[q[0] for q in r]; ys=[q[1] for q in r]; return max(xs)>X0-1 and min(xs)<X0+137 and max(ys)>3 and min(ys)<73
 def geo(f,kind):

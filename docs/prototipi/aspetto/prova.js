@@ -116,7 +116,7 @@ function marks() {
 }
 function layout() {
   W = innerWidth; H = innerHeight; const dpr = Math.min(devicePixelRatio || 1, 2);
-  gl.setPixelRatio(dpr); gl.setSize(W, H); if (look.hdr) light.size(W * Math.max(1, dpr * 0.75), H * Math.max(1, dpr * 0.75), Q.has('fermo') ? 0 : 4); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  gl.setPixelRatio(dpr); gl.setSize(W, H); if (look.hdr) light.size(W * Math.max(1, dpr * 0.75), H * Math.max(1, dpr * 0.75), Q.has('fermo') ? 0 : 4, sharp); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
   const panel = playing || body.classList.contains('clean') ? 0 : $('#panel').offsetHeight;
   L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L);
   U.uLane.value = L.laneSpacing / 0.625; U.uRes.value.set(W, H);
@@ -127,11 +127,13 @@ function layout() {
 
 // ---- frame
 const hex = (h, a) => h + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
+let sharp = 1, slow = 0, since = 0; // if the pictures come late, the sky gets a little softer; the blocks never do
 let lastT = 0, lastBeat = -1, sway = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (!session || !L) return;
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; if (!node) clock += dt;
+  if (look.hdr) { slow += ((dt > 0.0215 ? 1 : 0) - slow) * 0.02; since += dt; if (since > 4 && slow > 0.35 && sharp > 0.5) { sharp -= 0.2; since = slow = 0; layout(); } }
   step(dt, time());
 }
 function step(dt, t) {
