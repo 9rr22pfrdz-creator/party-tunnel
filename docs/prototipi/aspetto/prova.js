@@ -16,7 +16,7 @@ import { createLight } from './luce.js';
 
 const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
 const WORLDS = [
-  { id: 'terra', space: 1, brano: 'tramonto', name: 'Alba sulla Terra', svg: ico('<circle cx="22" cy="58" r="42" fill="#0b2a5c"/><circle cx="22" cy="58" r="42" fill="none" stroke="#7db4ff" stroke-width="2"/><circle cx="52" cy="28" r="5" fill="#ffe2b0"/><circle cx="52" cy="28" r="10" fill="#ff9d4a" opacity=".35"/>'), song: 'Tropic Voltage', mod: terra },
+  { id: 'terra', space: 1, brano: 'tramonto', name: 'La Terra', svg: ico('<circle cx="22" cy="58" r="42" fill="#0b2a5c"/><circle cx="22" cy="58" r="42" fill="none" stroke="#7db4ff" stroke-width="2"/><circle cx="52" cy="28" r="5" fill="#ffe2b0"/><circle cx="52" cy="28" r="10" fill="#ff9d4a" opacity=".35"/>'), song: 'Tropic Voltage', mod: terra },
   { id: 'anelli', space: 1, brano: 'arcade', name: 'Gli anelli', svg: ico('<circle cx="42" cy="22" r="11" fill="#d98b6a"/><path d="M32 18h20M31 24h22" stroke="#f3d3b0" stroke-width="2.5"/><ellipse cx="42" cy="22" rx="25" ry="6" fill="none" stroke="#f1e2cd" stroke-width="2.4" transform="rotate(-16 42 22)" stroke-dasharray="72 26" stroke-dashoffset="-1"/>'), song: 'Pixel Rush', mod: anelli },
   { id: 'buco', space: 1, brano: 'notte', name: 'Il buco nero', svg: ico('<circle cx="40" cy="22" r="13" fill="none" stroke="#ff9a3d" stroke-width="4"/><circle cx="40" cy="22" r="10.5" fill="#000"/><ellipse cx="40" cy="24" rx="30" ry="2.6" fill="#ffd9a0"/>'), song: 'Midnight Cowbell', mod: buco },
   { id: 'galassia', space: 1, brano: 'palco', name: 'La galassia', svg: ico('<g transform="rotate(-24 36 22)"><ellipse cx="36" cy="22" rx="28" ry="9" fill="#5a4bd0" opacity=".55"/><ellipse cx="36" cy="22" rx="17" ry="5.5" fill="#a58bff" opacity=".7"/><ellipse cx="36" cy="22" rx="7" ry="3.6" fill="#ffe6bd"/></g><circle cx="69" cy="35" r="7" fill="#4fb3c4"/>'), song: 'Stampede', mod: galassia },
@@ -26,7 +26,7 @@ const WORLDS = [
   { id: 'palco', name: 'Palco principale', art: ['stage', 340, 45], song: 'Stampede', mod: palco },
 ].filter((w) => w.mod.build);
 for (const w of WORLDS) if (w.space) w.grand = grandi[w.id];
-const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio']];
+const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo']];
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
 const Q = new URLSearchParams(location.search);
@@ -34,9 +34,9 @@ const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPre
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
 const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
-const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'viaggio')));
+const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'combo')));
 let picked = false, group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
-let session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
+let slips = [], session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
 const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
 
 // ---- sound: one piece of each song, round and round
@@ -66,15 +66,16 @@ async function begin(lead = 0.05) {
 }
 function newRound() {
   map = data[world.id][playing ? level : 'hard'];
+  thrust(); slips = take === 3 && !playing ? [[0.46, 0.30], [0.80, 1.5]].map(([p, l]) => { const n = map.notes.find((q) => q.t > map.duration * p); return [n.t - 0.2, n.t - 0.2 + l]; }) : [];   // here it slips on purpose, to show what happens
   session = new Session({ ...map, notes: map.notes.map((n) => ({ ...n })) }, { difficulty: map.difficulty, noFail: true });
-  bot = playing ? null : createAutoplay({ session, getProjector: () => proj, inject: { start: (i, s, x, y, t) => tracker.start(i, s, x, y, t), move: (i, x, y, t) => tracker.move(i, x, y, t), end: (i, t) => tracker.end(i, t) } });
+  bot = playing ? null : createAutoplay({ session, getProjector: () => proj, inject: { start: (i, s, x, y, t) => { if (!slips.some(([p, q]) => t > p && t < q)) tracker.start(i, s, x, y, t); }, move: (i, x, y, t) => tracker.move(i, x, y, t), end: (i, t) => tracker.end(i, t) } });
 }
 
 // ---- worlds
 const scenes = {};
 async function show(id, noteStyle) {
   world = WORLDS.find((w) => w.id === id) || WORLDS[0];
-  const my = ++turn, w = world, src = w.brano || w.id; stopSound(); session = null; body.classList.add('wait');
+  const my = ++turn, w = world, src = w.brano || w.id; stopSound(); session = null; thrust(); body.classList.add('wait');
   if (!data[w.id]) data[w.id] = await (await fetch(`./brani/${src}.json`)).json();
   const mod = take && w.grand ? w.grand : w.mod, key = w.id + (mod === w.mod ? '' : '+');
   if (!scenes[key]) { const s = new THREE.Scene(); try { await mod.build(s, gl); } catch (e) { console.error(e); $('#msg').textContent = 'Uno sfondo non si è caricato: ricarica la pagina.'; } scenes[key] = s; }
@@ -94,6 +95,7 @@ function tidy(key) {
 /** The ship: how fast we go, when the light bursts. Quiet between, stronger as the song climbs, everything at the drop. */
 const J = { go: 0.6, warp: 0, flash: 0, shock: 9, amp: 0, last: 0 };
 function drive(dt, t, b) {
+  if (take === 3) { ride(dt, t, b); return; }
   const hard = U.uMode.value, E = map.events || []; if (t < J.last) J.last = t - 1e-3;
   for (const e of E) if (e.t > J.last && e.t <= t) {
     if (e.type === 'drop') { J.flash = hard ? 1 : 0.6; J.shock = 0; J.amp = hard ? 1 : 0.55; J.go = hard ? 5 : 3; J.warp = hard ? 1 : 0.35; }
@@ -103,10 +105,36 @@ function drive(dt, t, b) {
   const nx = E.find((e) => e.t > t && e.type === 'drop'), up = E.filter((e) => e.t <= t && e.type === 'build').pop(), k = nx && up && t < nx.t ? (t - up.t) / (nx.t - up.t) : 0;
   if (hard && !k && Math.floor(b / 8) !== Math.floor((b - dt * map.bpm / 60) / 8) && J.shock > 1.5) { J.shock = 0; J.amp = 0.4; J.flash = Math.max(J.flash, 0.3); J.warp = Math.max(J.warp, 0.3); J.go = Math.max(J.go, 2); }
   const want = 0.45 + 0.55 * lv.kick + (hard ? 0.4 : 0) + k * k * (hard ? 2.6 : 1.3); J.go += (want - J.go) * (1 - Math.exp(-1.2 * dt)); J.warp += (k * k * (hard ? 0.6 : 0.15) - J.warp) * (1 - Math.exp(-(hard ? 0.75 : 1.3) * dt)); J.flash *= Math.exp(-2.8 * dt); J.shock += dt;
-  U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uWarp.value = J.warp; U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp;
+  U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uRock.value += dt * J.go * 26; U.uWarp.value = J.warp; U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp;
   U.uCam.value.set(1 + 0.010 * U.uBeat.value * (1 + hard) + 0.28 * J.warp * J.warp, 0.035 * Math.sin(U.uTime.value * 0.17) + hard * 0.03 * Math.sin(b * Math.PI / 16));
 }
+/** Combo: the notes in a row are the engine. n: thrust, one more for each note; lv: how much of it we feel, 0..1; brake: the jolt of a mistake.
+ *  The blocks always come at the same speed: only what is around them runs. */
+const K = { n: 0, lv: 0, brake: 0, gear: 0, last: -9, lost: 0 }; let gentle = true;
+function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.shock = 9; }
+const full = () => map.notes.length / map.duration * 15;                      // fifteen seconds without mistakes, whatever the level
+function good(e) {
+  K.n = Math.min(full() * 1.15, K.n + 1); light.pop.value = 0.30 + 0.85 * K.lv;
+  (e.note.hand === 'L' ? light.cutL : light.cutR).set((e.info.x ?? e.info.cx) / W, 1 - (e.info.y ?? e.info.cy) / H, Math.atan2(-e.info.dirY, e.info.dirX), 0);
+}
+function wrong(t) {
+  if (t - K.last < 0.35) return; const again = t - K.last < 6; K.last = t;    // two notes lost together are one mistake
+  K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
+}
+function ride(dt, t, b) {
+  const E = map.events || [], to = Math.min(1, K.n / full()); if (t < J.last) J.last = t - 1e-3;
+  K.lv += (to - K.lv) * (1 - Math.exp(-(to > K.lv ? 2.4 : 5.5) * dt)); K.brake *= Math.exp(-1.7 * dt); K.lost = Math.max(0, K.lost - dt); const x = K.lv, beat = U.uBeat.value;
+  const g = Math.min(4, Math.floor(K.n / full() * 4)); if (g > K.gear) { K.gear = g; J.shock = 0; J.amp = 0.25 + 0.19 * g; J.flash = Math.max(J.flash, 0.12 + 0.14 * g); J.warp = Math.min(1, J.warp + 0.10 + 0.06 * g); J.go += 0.4 * g; }   // a gear up
+  for (const e of E) if (e.t > J.last && e.t <= t && e.type !== 'build') { const d = e.type === 'drop' ? 1 : 0.55; J.flash = Math.max(J.flash, d * (0.2 + 0.7 * x)); J.shock = 0; J.amp = d * (0.3 + 0.7 * x); J.go += d * 3 * x; J.warp = Math.max(J.warp, d * x); }
+  J.last = t;
+  const want = (0.30 + 0.25 * lv.kick * (1 + 2 * x) + 4.2 * Math.pow(x, 1.5)) * (1 - 0.85 * K.brake), w = Math.max(0, Math.min(1, (x - 0.22) / 0.78)), warp = w * (0.60 + 0.28 * w) * (1 - K.brake);
+  J.go += (want - J.go) * (1 - Math.exp(-(want > J.go ? 1.8 : 4.5) * dt)); J.warp += (warp - J.warp) * (1 - Math.exp(-(warp > J.warp ? 1.6 : 1.1 + 5 * K.brake) * dt)); J.flash *= Math.exp(-(2.8 + 4 * K.brake) * dt); J.shock += dt;
+  U.uMode.value = U.uBoost.value = x; U.uGo.value = J.go; U.uFly.value += dt * J.go * 26; U.uRock.value += dt * 26 * (0.42 + 1.75 * Math.pow(x, 1.3)) * (1 - 0.7 * K.brake);   // the stones run too, less than the stars
+  U.uWarp.value = J.warp * (1 + 0.10 * beat); U.uFlash.value = J.flash; U.uShock.value = J.shock; light.amp.value = J.amp; light.brake.value = K.brake; light.cutL.w += dt; light.cutR.w += dt;
+  U.uCam.value.set(1 + 0.012 * beat * (1 + 1.5 * x) + 0.24 * J.warp * J.warp - 0.05 * K.brake, 0.035 * Math.sin(U.uTime.value * 0.17) + 0.04 * x * Math.sin(b * Math.PI / 16) + 0.018 * K.brake * Math.sin(U.uTime.value * 41));
+}
 function marks() {
+  body.classList.toggle('combo', take === 3); $('#slip').innerHTML = `Se sbagli: <b>${gentle ? 'rallenti' : 'ti fermi'}</b>`;
   for (const x of document.querySelectorAll('[data-v]')) x.setAttribute('aria-pressed', +x.dataset.v === take);
   body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
@@ -141,8 +169,9 @@ function step(dt, t) {
   if (bot) bot.update(t);
   const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
   for (const e of ev) {
-    if (e.type === 'cut') { notes.cut(e.note, e.info); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'cut') { if (take === 3) good(e); notes.cut(e.note, e.info, take === 3 ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
     if (e.type === 'miss') notes.miss(e.note);
+    if (take === 3 && (e.type === 'miss' || e.type === 'bad')) wrong(t);
   }
   // music → pictures
   const bpm = map.bpm, b = (t - map.first) * bpm / 60, f = ((b % 1) + 1) % 1, bar = (((b % 4) + 4) % 4) / 4;
@@ -166,12 +195,12 @@ function over(dt, t) {
     }
     c2.globalAlpha = 1;
   }
-  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const l = L.boxPx * (0.7 + 0.9 * u), w = 9 * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
+  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = take === 3 && look.hdr ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
   while (slashes.length && slashes[0].t > 0.16) slashes.shift();
   c2.textAlign = 'center'; c2.textBaseline = 'middle';
   for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
   c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
-  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); $('#combo').textContent = h.combo > 1 ? `${h.combo} di fila` : '';
+  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = take === 3 && look.hdr; q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
 }
 
 // ---- touch and buttons
@@ -194,12 +223,13 @@ $('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.p
 $('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAttribute('aria-pressed', body.classList.contains('colors')); layout(); };
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#takes').innerHTML = TAKES.map((q, i) => `<button data-v="${i}">${q[1]}</button>`).join('');
-$('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; show(world.id, notes.style); } };
+$('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
+$('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { K, J, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 notes.paint();
 (async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

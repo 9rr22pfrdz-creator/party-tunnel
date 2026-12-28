@@ -183,11 +183,11 @@ export function createNotes(scene) {
   return {
     setStyle(s) { if (s !== style) make(s); }, paint, setSpace(v) { floats = !!v; }, get style() { return style; },
     setLayout(l) { L = l; }, clear() { halves = []; for (const b of bits) b.on = false; },
-    cut(n, info) {
+    cut(n, info, power = 0) {
       const x = L.laneX[n.lane], y = L.rowY[n.row], z = Math.min(0.4, drawZ(noteZ(-(info.dt || 0), 1.5)));
       const dx = info.dirX, dy = -info.dirY;
       for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, 1).slice(), r: 2.4 + Math.random() * 2 });
-      burst(x, y, dx, dy, n.hand, 22);
+      burst(x, y, dx, dy, n.hand, 22 + Math.round(power * 26));
     },
     miss(n) { n._lost = true; },
     update(fs, dt) {
