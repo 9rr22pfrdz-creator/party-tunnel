@@ -72,7 +72,7 @@ export function rock(seed) {
   for (let i = 0; i < P.count; i++) { let [x, y, z] = [P.getX(i), P.getY(i), P.getZ(i)], k = 1; for (const [a, b, c, f, m] of K) k += m * Math.sin(a * x * 1.4 + b * y * 1.4 + c * z * 1.4 + f); k = 0.75 + (k - 0.75) * 0.9; P.setXYZ(i, x * k * 1.25, y * k * 0.85, z * k); }
   g.computeVertexNormals(); return g;
 }
-export const base = { fog: '#04050b', fogR: [55, 100], shade: '#0b0f1c', ui: '#0a0e1c', step: 6, flat: true, bend: 0.00028, dark: true };
+export const base = { fog: '#04050b', fogR: [55, 100], shade: '#0b0f1c', ui: '#0a0e1c', step: 6, flat: true, bend: 0.00011, dark: true };
 
 // ---- 1. dawn over the Earth
 export const terra = { look: { ...base, notes: 'cristallo', sun: [0.7, 0.3, -0.2] }, async build(scene, gl) {

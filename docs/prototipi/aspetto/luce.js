@@ -11,15 +11,16 @@ export function createLight(gl) {
     float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     // a cut lights the sky behind it: a blade of light along the cut, a ring that runs away. C: where, which way, how long ago
     vec4 blow(vec4 C,vec3 k,float mn){ float a=C.w; if(a>.7) return vec4(0.); vec2 q=(v-C.xy)*uRes/mn,d=vec2(cos(C.z),sin(C.z)); float al=dot(q,d),pe=dot(q,vec2(-d.y,d.x)),l=length(q);
-      float R=.04+a*(.9+1.3*uBoost),ring=exp(-pow((l-R)/(.008+.05*a),2.))*exp(-a*6.5); float st=exp(-abs(pe)*(150.-70.*uBoost))*exp(-abs(al)*(7.-4.6*uBoost))*exp(-a*8.); float g=exp(-l*l/(.012+.09*a+.02*uBoost))*exp(-a*8.5);
+      vec2 aq=abs(vec2(al,pe)); float sqr=pow(pow(aq.x,9.)+pow(aq.y,9.),1./9.),R=.04+a*(.8+1.1*uBoost),ring=exp(-pow((sqr-R)/(.007+.045*a),2.))*exp(-a*6.5); float st=exp(-abs(pe)*(150.-70.*uBoost))*exp(-abs(al)*(7.-4.6*uBoost))*exp(-a*8.); float g=exp(-l*l/(.012+.09*a+.02*uBoost))*exp(-a*8.5);
       return vec4(mix(k,vec3(1.),.45)*st*1.5+k*(ring*.55+g*.85),ring); }
     void main(){ float mn=min(uRes.x,uRes.y); vec2 d=(v-uHor)*uRes/mn; float r=length(d); vec2 n=d/max(r,1e-4)*mn/uRes;
-      float R=uShock*1.5,w=exp(-pow((r-R)/(.05+.10*uShock),2.))*uAmp*exp(-uShock*1.6); vec4 bL=uPop>.01?blow(uCutL,uHandL,mn):vec4(0.),bR=uPop>.01?blow(uCutR,uHandR,mn):vec4(0.); vec2 o=-n*w*.055-normalize(v-uCutL.xy+1e-5)*bL.a*uPop*.010-normalize(v-uCutR.xy+1e-5)*bR.a*uPop*.010;                                    // the wave bends what is behind it
-      vec2 ca=n*(r*r*.0022+w*.012+uWarp*.010*r); vec3 c=vec3(texture2D(t,v+o+ca).r,texture2D(t,v+o).g,texture2D(t,v+o-ca).b);
+      vec2 bx=vec2(.5*uRes.x,max(uHor.y,1.-uHor.y)*uRes.y)/mn; bx.y=bx.x*pow(bx.y/bx.x,.85); vec2 aq=abs(d)/bx; float fr=pow(pow(aq.x,12.)+pow(aq.y,12.),1./12.),T=min(uShock/.80,1.05);   // a frame as tall as the screen, born at the far end, that comes at us faster and faster
+      float R=.055/max(.002,1.045-T),R2=.055/(1.045-T+.10),R3=.055/(1.045-T+.24),in_=smoothstep(0.,.10,uShock)*step(T,1.04); float pl=in_*(1.-.60*smoothstep(.0,-.10,d.y)*smoothstep(.36,.16,abs(d.x))),w=exp(-pow((fr-R)/(.012+.070*R),2.))*uAmp*pl,edge=(exp(-pow((fr-R)/(.0035+.012*R),2.))+.55*exp(-pow((fr-R2)/(.003+.011*R2),2.))+.32*exp(-pow((fr-R3)/(.003+.010*R3),2.)))*uAmp*pl; vec4 bL=uPop>.01?blow(uCutL,uHandL,mn):vec4(0.),bR=uPop>.01?blow(uCutR,uHandR,mn):vec4(0.); vec2 o=-n*w*.055-normalize(v-uCutL.xy+1e-5)*bL.a*uPop*.010-normalize(v-uCutR.xy+1e-5)*bR.a*uPop*.010;                                    // the wave bends what is behind it
+      vec2 ca=n*(r*r*.0022+w*.010+uWarp*.010*r); vec3 c=vec3(texture2D(t,v+o+ca).r,texture2D(t,v+o).g,texture2D(t,v+o-ca).b);
       vec3 bl=texture2D(b,v+o).rgb; if(uWarp>.02){ vec3 z=vec3(0.); for(int i=1;i<7;i++) z+=texture2D(b,uHor+(v-uHor)*(1.-float(i)*.055*uWarp)).rgb; bl=mix(bl,z/6.,.7*uWarp); }
       float m=exp(-pow(d.x/(.17+.28*max(0.,-d.y)),2.)*1.1)*smoothstep(.17,-.02,d.y);                                                          // where the blocks come from: no light may enter
       float bt=uBeat*mix(.16,.34,uMode); c*=1.+(bt+uFlash*.8)*(1.-m); c+=bl*(.40+bt*1.2+uFlash*1.2)*(1.-.78*m);
-      c+=mix(uA,vec3(1.),.35)*w*.55*(1.-m); c+=mix(uB,uA,smoothstep(-.4,.9,d.y))*uFlash*uFlash*.42*smoothstep(.05,1.1,r)*(1.-m);
+      c+=(uA*w*.42+mix(uA,vec3(1.),.55)*edge*1.15)*(1.-.8*m); c+=mix(uB,uA,smoothstep(-.4,.9,d.y))*uFlash*uFlash*.42*smoothstep(.05,1.1,r)*(1.-m);
       float el=exp(-v.x*mn/uRes.y*9.*uRes.x/mn),er=exp(-(1.-v.x)*mn/uRes.y*9.*uRes.x/mn),low=smoothstep(.75,.1,v.y); c+=(uHandL*uHit.x*el+uHandR*uHit.y*er)*low*mix(.16,.34,uMode);
       c+=(bL.rgb+bR.rgb)*uPop*(1.-.7*m);
       float l=dot(c,vec3(.3,.55,.15)); c=mix(mix(vec3(l),c,1.10),vec3(.72,.84,1.)*l*.62,uBrake*.72); c=max(c,0.); vec3 k=max(c-.58,0.); c=min(c,.58)+.42*(1.-exp(-k/.42)); c=mix(c,vec3(1.),smoothstep(1.4,5.,l)*.6);

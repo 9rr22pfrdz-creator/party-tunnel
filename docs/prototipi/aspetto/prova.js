@@ -179,7 +179,7 @@ function step(dt, t) {
   else { lv.kick = Math.exp(-3.5 * f) * 0.8; lv.mid = 0.45 + 0.2 * Math.sin(b * 1.7); lv.high = 0.3 + 0.2 * Math.exp(-6 * ((b * 2 % 1 + 1) % 1)); }
   U.uProg.value = Math.max(0, Math.min(1, t / map.duration)); U.uTime.value += dt; U.uTravel.value = b * look.step; U.uBeat.value = Math.exp(-4.2 * f); U.uBar.value = Math.exp(-5 * bar); U.uCount.value = Math.floor(b); U.uKick.value = lv.kick; U.uMid.value = lv.mid; U.uHigh.value = lv.high;
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
-  sway += dt; U.uBend.value.x = (look.flat ? 0.5 : 1) * 0.00075 * Math.sin(sway * 0.23) + 0.0003 * Math.sin(sway * 0.61);
+  sway += dt; U.uBend.value.x = (look.flat ? 0.16 : 0.5) * (0.00065 * Math.sin(sway * 0.23) + 0.00015 * Math.sin(sway * 0.61));   // almost straight: he does not like it to bend
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
   if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else gl.render(scene, camera);
   over(dt, t);
