@@ -32,7 +32,7 @@ export function createLight(gl) {
     draw(scene, camera, over) {
       const ac = gl.autoClear; gl.autoClear = true; gl.setRenderTarget(main); gl.render(scene, camera); gl.autoClear = false;
       let s = main; mips.forEach((m, i) => { down.uniforms.k.value = i ? 0 : 1; down.uniforms.px.value.set(1 / s.width, 1 / s.height); pass(down, s.texture, m); s = m; });
-      for (let i = mips.length - 1; i > 0; i--) { up.uniforms.w.value = 0.86; up.uniforms.px.value.set(1 / mips[i].width, 1 / mips[i].height); pass(up, mips[i].texture, mips[i - 1]); }
+      for (let i = mips.length - 1; i > 0; i--) { up.uniforms.w.value = 0.74; up.uniforms.px.value.set(1 / mips[i].width, 1 / mips[i].height); pass(up, mips[i].texture, mips[i - 1]); }
       last.uniforms.b.value = mips[0].texture; pass(last, main.texture, null); gl.clearDepth(); gl.render(over, camera); gl.autoClear = ac;
     },
   };
