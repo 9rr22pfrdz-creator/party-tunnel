@@ -13,11 +13,13 @@ import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
 import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
+import { scatole, vortice, torri, frecce } from './mondi/flash.js';
 import { createLight } from './luce.js';
 import { createRhythm } from './ritmo.js';
 import { WORLD } from '../../../js/config.js';
 
 const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
+const tile = (c, x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="${c}"/>${x}</svg>`;
 const WORLDS = [
   { id: 'terra', space: 1, brano: 'tramonto', name: 'La Terra', svg: ico('<circle cx="22" cy="58" r="42" fill="#0b2a5c"/><circle cx="22" cy="58" r="42" fill="none" stroke="#7db4ff" stroke-width="2"/><circle cx="52" cy="28" r="5" fill="#ffe2b0"/><circle cx="52" cy="28" r="10" fill="#ff9d4a" opacity=".35"/>'), song: 'Tropic Voltage', mod: terra },
   { id: 'anelli', space: 1, brano: 'arcade', name: 'Gli anelli', svg: ico('<circle cx="42" cy="22" r="11" fill="#d98b6a"/><path d="M32 18h20M31 24h22" stroke="#f3d3b0" stroke-width="2.5"/><ellipse cx="42" cy="22" rx="25" ry="6" fill="none" stroke="#f1e2cd" stroke-width="2.4" transform="rotate(-16 42 22)" stroke-dasharray="72 26" stroke-dashoffset="-1"/>'), song: 'Pixel Rush', mod: anelli },
@@ -28,12 +30,17 @@ const WORLDS = [
   { id: 'gemelli', space: 1, name: 'Anelli alieni', svg: ico('<circle cx="34" cy="21" r="12" fill="#3fc9a4"/><path d="M24 16h20M23 23h22" stroke="#b9ffe2" stroke-width="2.5"/><ellipse cx="34" cy="21" rx="28" ry="7" fill="none" stroke="#e58be0" stroke-width="2.6" transform="rotate(28 34 21)" stroke-dasharray="80 30" stroke-dashoffset="-2"/><circle cx="68" cy="14" r="3" fill="#b9a3ff"/>'), song: 'Neon Horizon', mod: grandi.gemelli },
   { id: 'stella', space: 1, name: 'La stella', svg: ico('<circle cx="24" cy="4" r="26" fill="#2f8bff"/><circle cx="24" cy="4" r="22" fill="#a8ddff"/><path d="M44 21q12 0 8-13" fill="none" stroke="#ff5f97" stroke-width="2.5"/><circle cx="58" cy="32" r="5" fill="#0b1226" stroke="#a8ddff"/>'), song: 'Iron Sunrise', mod: stella },
   { id: 'nebulosa', space: 1, name: 'La nebulosa', svg: ico('<rect width="80" height="46" fill="#123a66"/><path d="M20 46V20q4-14 11-4l4 12 3 18zM42 46V28q5-9 10 0v18z" fill="#4a2230"/><path d="M31 16l4 12 3 18M52 28v18" fill="none" stroke="#ffb36b" stroke-width="2"/><circle cx="54" cy="9" r="2.4" fill="#fff"/><circle cx="64" cy="15" r="1.5" fill="#fff"/>'), song: 'Gravity Bloom', mod: nebulosa },
+  { id: 'scatole', space: 2, brano: 'palco', name: 'Scatole', svg: tile('#3a0d8c', '<path d="M0 0h80v46H0z" fill="#15013a"/><rect x="17" y="1" width="46" height="46" rx="8" transform="rotate(12 40 23)" fill="#3a0d8c"/><rect x="26" y="9" width="28" height="28" rx="6" transform="rotate(20 40 23)" fill="#15013a"/><rect x="4" y="25" width="15" height="15" rx="2" transform="rotate(-14 11 32)" fill="#000" stroke="#fff" stroke-width="2"/><rect x="62" y="6" width="13" height="13" rx="2" transform="rotate(18 68 12)" fill="#ff3fc8" stroke="#fff" stroke-width="2"/>'), song: 'Stampede', mod: scatole },
+  { id: 'vortice', space: 2, brano: 'alieno', name: 'Vortice', svg: tile('#01231a', '<g fill="#056b48">' + [0, 60, 120, 180, 240, 300].map((a) => `<path d="M40 23q26 4 34 40h-22q2-24-12-40z" transform="rotate(${a} 40 23)"/>`).join('') + '</g><rect x="34" y="17" width="12" height="12" rx="3" fill="#000" stroke="#c8ffe2" stroke-width="2"/>'), song: 'Acid Euphoria', mod: vortice },
+  { id: 'torri', space: 2, brano: 'notte', name: 'Torri', svg: tile('#2d0208', '<path d="M0 0h80v46H0z" fill="#8f0b1e"/><path d="M27 0h26v46H27z" fill="#2d0208"/><g fill="#000" stroke="#fff" stroke-width="2"><path d="M-3 20h14v30H-3zM11 28h12v22H11zM57 24h12v26H57zM69 15h14v35H69zM8-4h13v14H8zM61-4h13v10H61z"/></g>'), song: 'Midnight Cowbell', mod: torri },
+  { id: 'frecce', space: 2, brano: 'arcade', name: 'Frecce', svg: tile('#020f45', '<g fill="none" stroke="#0b32b4" stroke-width="8"><path d="M-4 38 40-2l44 40M-4 60 40 20l44 40M-4 16 40-24l44 40"/></g><rect x="7" y="27" width="13" height="13" rx="2" fill="#000" stroke="#fff" stroke-width="2"/><rect x="60" y="5" width="13" height="13" rx="2" fill="#ff4f9a" stroke="#fff" stroke-width="2"/>'), song: 'Pixel Rush', mod: frecce },
   { id: 'tramonto', name: 'Festa al tramonto', art: ['sunset', 28, 325], song: 'Tropic Voltage', mod: tramonto },
   { id: 'arcade', name: 'Sala giochi', art: ['arcade', 150, 300], song: 'Pixel Rush', mod: arcade },
   { id: 'notte', name: 'Città di notte', art: ['night', 255, 190], song: 'Midnight Cowbell', mod: notte },
   { id: 'palco', name: 'Palco principale', art: ['stage', 340, 45], song: 'Stampede', mod: palco },
 ].filter((w) => w.mod.build);
-for (const w of WORLDS) if (w.space) w.grand = grandi[w.id];
+for (const w of WORLDS) if (w.space === 1) w.grand = grandi[w.id];
+const row = () => !!look && (!!look.flash || (take >= 3 && !!look.hdr));      // here the notes in a row count
 const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo'], ['ritmo', 'Ritmo']], ROW = [4, 3, 2, 1, 0];      // ROW: how they stand in the panel, the newest first
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
@@ -74,7 +81,7 @@ async function begin(lead = 0.05) {
 }
 function newRound() {
   map = data[world.id][playing ? level : 'hard'];
-  thrust(); slips = take >= 3 && !playing ? [[0.46, 0.30], [0.80, 1.5]].map(([p, l]) => { const n = map.notes.find((q) => q.t > map.duration * p); return [n.t - 0.2, n.t - 0.2 + l]; }) : [];   // here it slips on purpose, to show what happens
+  thrust(); slips = row() && !playing ? [[0.46, 0.30], [0.80, 1.5]].map(([p, l]) => { const n = map.notes.find((q) => q.t > map.duration * p); return [n.t - 0.2, n.t - 0.2 + l]; }) : [];   // here it slips on purpose, to show what happens
   session = new Session({ ...map, notes: map.notes.map((n) => ({ ...n })) }, { difficulty: map.difficulty, noFail: true });
   bot = playing ? null : createAutoplay({ session, getProjector: () => proj, inject: { start: (i, s, x, y, t) => { if (!slips.some(([p, q]) => t > p && t < q)) tracker.start(i, s, x, y, t); }, move: (i, x, y, t) => tracker.move(i, x, y, t), end: (i, t) => tracker.end(i, t) } });
 }
@@ -89,11 +96,11 @@ async function show(id, noteStyle) {
   if (!scenes[key]) { const s = new THREE.Scene(); try { await mod.build(s, gl); } catch (e) { console.error(e); $('#msg').textContent = 'Uno sfondo non si è caricato: ricarica la pagina.'; } scenes[key] = s; }
   if (my !== turn) return; group = w.space || 0;
   tidy(key); scene = scenes[key]; look = mod.look; for (const s of Object.values(scenes)) s.remove(noteScene); if (!look.hdr) scene.add(noteScene);
-  const beats = take === 4 && !!look.hdr; for (const s of Object.values(scenes)) s.remove(rh.group); if (beats) scene.add(rh.group); if (look.hdr) scene.traverse((o) => { if (o.name === 'old') o.visible = !beats; });      // gates and slivers in place of dust and lamps
+  const beats = !!look.flash || (take === 4 && !!look.hdr); rh.u.uFlat.value = look.flash ? 1 : 0; rh.gates(!look.flash); for (const s of Object.values(scenes)) s.remove(rh.group); if (beats) scene.add(rh.group); if (look.hdr) scene.traverse((o) => { if (o.name === 'old') o.visible = !beats; });      // gates and slivers in place of dust and lamps
   U.uMode.value = take === 2 ? 1 : 0; if (look.a) { U.uA.value.copy(col(look.a)); U.uB.value.copy(col(look.b)); }
   U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize(); U.uBend.value.y = look.bend ?? 0.0005;
   document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
-  const st = noteStyle || (STYLES[notes.style].any || (picked && !!STYLES[notes.style].space === !!w.space) ? notes.style : look.notes); notes.setSpace(w.space); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
+  const st = noteStyle || (STYLES[notes.style].any || (picked && (STYLES[notes.style].space || 0) === (w.space || 0)) ? notes.style : look.notes); notes.setSpace(w.space); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
 }
 /** Phones have little room for pictures: only the last two skies stay. */
 const seen = [];
@@ -124,7 +131,7 @@ function drive(dt, t, b) {
  *  The blocks always come at the same speed: only what is around them runs. */
 const K = { n: 0, lv: 0, brake: 0, gear: 0, last: -9, lost: 0 }; let gentle = true;
 function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.last = 0; for (const l of light.waves) l.set(9, 0);
-  S.age = 9; S.k = S.pull = S.step = S.hot = 0; S.on = 0.6; light.wall.set(1, 0, 0, 0); light.shk.set(0, 0); light.thump.value = 0; light.ring.value = take === 4 ? 0 : 1; U.uPace.value = 1; rh.u.uWhite.value = rh.u.uStep.value = 0; }
+  S.age = 9; S.k = S.pull = S.step = S.hot = 0; S.on = 0.6; light.wall.set(1, 0, 0, 0); light.shk.set(0, 0); light.thump.value = 0; light.ring.value = take === 4 || look?.flash ? 0 : 1; U.uPace.value = 1; rh.u.uWhite.value = rh.u.uStep.value = 0; }
 const full = () => map.notes.length / map.duration * 15;                      // fifteen seconds without mistakes, whatever the level
 function good(e) {
   K.n = Math.min(full() * 1.15, K.n + 1); light.pop.value = 0.30 + 0.85 * K.lv;
@@ -132,7 +139,7 @@ function good(e) {
 }
 function wrong(t) {
   if (t - K.last < 0.35) return; const again = t - K.last < 6; K.last = t;    // two notes lost together are one mistake
-  K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = take === 4 ? (gentle ? Math.max(0, K.gear - 1) / 4 * full() : 0) : gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
+  K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = take === 4 || look.flash ? (gentle ? Math.max(0, K.gear - 1) / 4 * full() : 0) : gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
 }
 function ride(dt, t, b) {
   const E = map.events || [], to = Math.min(1, K.n / full()); if (t < J.last) J.last = t - 1e-3; shake(dt, t, (0.42 + 0.68 * K.lv) * (1 - 0.8 * K.brake));
@@ -165,9 +172,9 @@ function rhythm(dt, t, b) {
   const q = rh.u; q.uGlow.value = (0.60 + 0.26 * S.on + 0.20 * K.lv + 0.45 * S.hot + 0.2 * rise) * (1 - 0.88 * S.pull) * (1 - 0.5 * K.brake); q.uHalf.value = 0.26 + 0.16 * S.on + 0.30 * rise; q.uDense.value = Math.min(1, 0.36 + 0.50 * K.lv + 0.30 * S.hot); q.uWhite.value = k * Math.exp(-2.4 * a); q.uStep.value = S.step;
 }
 function marks() {
-  body.classList.toggle('combo', take >= 3); $('#slip').innerHTML = `Se sbagli: <b>${take === 4 ? (gentle ? 'scendi di un gradino' : 'riparti da zero') : gentle ? 'rallenti' : 'ti fermi'}</b>`;
+  body.classList.toggle('combo', row()); $('#slip').innerHTML = `Se sbagli: <b>${take === 4 || look.flash ? (gentle ? 'scendi di un gradino' : 'riparti da zero') : gentle ? 'rallenti' : 'ti fermi'}</b>`;
   for (const x of document.querySelectorAll('[data-v]')) x.setAttribute('aria-pressed', +x.dataset.v === take);
-  body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
+  for (const g of [0, 1, 2]) body.classList.toggle('G' + g, g === group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
   for (const i of document.querySelectorAll('#colors input')) { i.value = COLOURS[notes.style][i.dataset.c]; i.parentNode.style.setProperty('--c', i.value); }
@@ -200,9 +207,9 @@ function step(dt, t) {
   if (bot) bot.update(t);
   const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
   for (const e of ev) {
-    if (e.type === 'cut') { if (take >= 3) good(e); notes.cut(e.note, e.info, take >= 3 ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'cut') { if (row()) good(e); notes.cut(e.note, e.info, row() ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
     if (e.type === 'miss') notes.miss(e.note);
-    if (take >= 3 && (e.type === 'miss' || e.type === 'bad')) wrong(t);
+    if (row() && (e.type === 'miss' || e.type === 'bad')) wrong(t);
   }
   // music → pictures
   const bpm = map.bpm, b = (t - map.first) * bpm / 60, f = ((b % 1) + 1) % 1, bar = (((b % 4) + 4) % 4) / 4;
@@ -212,7 +219,7 @@ function step(dt, t) {
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
   sway += dt; U.uBend.value.x = (look.flat ? 0.16 : 0.5) * (0.00065 * Math.sin(sway * 0.23) + 0.00015 * Math.sin(sway * 0.61));   // almost straight: he does not like it to bend
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
-  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else gl.render(scene, camera);
+  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh }); } gl.render(scene, camera); }
   over(dt, t);
 }
 function over(dt, t) {
@@ -226,12 +233,12 @@ function over(dt, t) {
     }
     c2.globalAlpha = 1;
   }
-  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = take >= 3 && look.hdr ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
+  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = row() ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
   while (slashes.length && slashes[0].t > 0.16) slashes.shift();
   c2.textAlign = 'center'; c2.textBaseline = 'middle';
   for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
   c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
-  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = take >= 3 && look.hdr; q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
+  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = row(); q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
 }
 
 // ---- touch and buttons
@@ -242,8 +249,8 @@ for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e)
 for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) => { if (playing && e.target === fx) e.preventDefault(); }, { passive: false });
 function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
 function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
-$('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}" class="${w.space ? 'sp' : 'al'}">${w.svg || cover(...w.art)}<span>${w.name}</span></button>`).join('');
-$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.any ? '' : s.space ? 'sp' : 'al'}">${s.name}</button>`).join('');
+$('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}" class="g g${w.space || 0}">${w.svg || cover(...w.art)}<span>${w.name}</span></button>`).join('');
+$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.any ? '' : `g g${s.space || 0}`}">${s.name}</button>`).join('');
 $('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sound(); body.classList.remove('end'); show(b.dataset.w); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
 $('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { picked = true; notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
 // colours: any you like, for the block you are looking at; kept on this phone

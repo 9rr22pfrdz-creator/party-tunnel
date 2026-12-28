@@ -50,6 +50,8 @@ export const STYLES = {
     return arrow(s, 0.52, 0.92).geo();
   }, hull: () => new Solid().add(soft(0.54, 0.235, 0.05, 0.52)).geo() },
   materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.2, 0.075), { tint: 1 }), 0.515, 0.96).geo(), hull: () => new Solid().add(soft(0.536, 0.235, 0.09, 0.515)).geo() },
+  piatto: { name: 'Piatto', space: 2, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.94).geo(), hull: () => new Solid().add(soft(0.575, 0.2, 0.02, 0.51)).geo() },
+  contorno: { name: 'Contorno', space: 2, halo: 1, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.9).geo(), hull: () => new Solid().add(soft(0.54, 0.185, 0.02, 0.51)).geo() },
   cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
   cubo: { name: 'Cubo', space: 1, any: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.09), { tint: 1 }), 0.505, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.12)).geo() },
   satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
@@ -106,7 +108,7 @@ export const STYLES = {
     return arrow(s, 0.52).geo();
   }, hull: () => new Solid().add(rb(1.11, 1.11, 1.06, 0.28)).geo() },
 };
-const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8, cubo: 9, energia: 10, nucleo: 11, materia: 12 };
+const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8, cubo: 9, energia: 10, nucleo: 11, materia: 12, piatto: 13, contorno: 14 };
 
 const VERT = /* glsl */`
 attribute vec3 color; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx;
@@ -129,6 +131,11 @@ float rd(vec2 p,float h,float r){ vec2 q=abs(p)-(h-r); return length(max(q,0.))+
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
   if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
+  if(uPat>12.5&&vI.y<1.5){ vec3 hd=vCol; float m=rd(vP.xy,.5,.15),w=fwidth(m)*.8; if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(hd,vec3(1.),.72):hd*.4,1.); return; }
+    if(abs(vN.z)<.5||vP.z<0.){ gl_FragColor=vec4(hd*(uPat>13.5?.30:.46),1.); return; }                                                            // flat colours, no light and no shade
+    vec3 c; if(uPat>13.5){ c=mix(vec3(.03,.02,.05),hd*.30,smoothstep(.30-w,.30+w,rd(vP.xy,.5,.15))*0.+.12+.25*uBeat*.5); c=mix(c,hd,smoothstep(.385-w,.385+w,m)); c=mix(c,mix(hd,vec3(1.),.75),smoothstep(.455-w,.455+w,m)); }
+    else { float dg=vP.x+vP.y,dw=fwidth(dg)*.8; c=mix(hd*.80,hd,smoothstep(.0-dw,.0+dw,dg)); c=mix(c,mix(hd,vec3(1.),.60),smoothstep(.425-w,.425+w,m)); }
+    gl_FragColor=vec4(c,1.); return; }
   if(!gl_FrontFacing&&uPat>9.5&&vCut.w>.5){ vec3 D=normalize(vP-vE); float dn=dot(D.xy,vCut.xy),t=(vCut.z-dot(vE.xy,vCut.xy))/(abs(dn)<1e-4?1e-4:dn); gl_FragColor=vec4(section(vE+D*t,vCol,uPat>10.5&&uPat<11.5?.44:.5),1.); return; }
   if(!gl_FrontFacing&&uPat>4.5&&vCut.w>.5){ float m=max(abs(vP.y),abs(vP.z)); gl_FragColor=vec4(mix(mix(vCol,vec3(1.),.88),vCol*.82,smoothstep(.02,.44,m)),1.); return; }
   if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(uFill,vCol,.18+.22*step(.5,fract((vP.y+vP.z)*3.))):vCol*.5,1.); return; }
@@ -208,8 +215,8 @@ export function createNotes(scene) {
       const p = bits[cur]; cur = (cur + 1) % BITS; const s = Math.random() < 0.5 ? -1 : 1, f = Math.random();
       const v = 1.2 + 3.6 * f, w = (Math.random() - 0.5) * 2.4;
       Object.assign(p, { on: true, x: x + (Math.random() - 0.5) * 0.35, y: y + (Math.random() - 0.5) * 0.35, z: 0.1 + Math.random() * 0.3, vx: dx * v * 0.8 - dy * s * v * 0.75 + w, vy: dy * v * 0.8 + dx * s * v * 0.75 + (kind === 'shard' ? 0 : 1.6) + w * 0.4, vz: Math.random() * 2.4,
-        rx: Math.random() * 6, ry: Math.random() * 6, wx: (Math.random() - 0.5) * 18, wy: (Math.random() - 0.5) * 18, age: 0, life: 0.55 + Math.random() * 0.5,
-        s: kind === 'shard' ? [0.012 + f * 0.014, 0.035 + f * 0.06, 0.01] : kind === 'paper' ? [0.09, 0.055, 0.006] : kind === 'cube' ? [0.1, 0.1, 0.1] : kind === 'drop' ? [0.075, 0.075, 0.075] : [0.045, 0.045, 0.045],
+        rx: kind === 'quad' ? 0 : Math.random() * 6, ry: kind === 'quad' ? 0 : Math.random() * 6, wx: kind === 'quad' ? 0 : (Math.random() - 0.5) * 18, wy: kind === 'quad' ? 0 : (Math.random() - 0.5) * 18, age: 0, life: 0.55 + Math.random() * 0.5,
+        s: kind === 'shard' ? [0.012 + f * 0.014, 0.035 + f * 0.06, 0.01] : kind === 'paper' ? [0.09, 0.055, 0.006] : kind === 'cube' ? [0.1, 0.1, 0.1] : kind === 'quad' ? [0.03 + f * 0.035, 0.03 + f * 0.035, 0.004] : kind === 'drop' ? [0.075, 0.075, 0.075] : [0.045, 0.045, 0.045],
         g: kind === 'shard' ? 0 : kind === 'ember' ? -1.5 : kind === 'paper' ? 5 : 9, drag: kind === 'paper' ? 2.6 : 1, c: kind === 'paper' && f < 0.75 ? PARTY[(Math.random() * 6) | 0] : f < 0.5 ? a : f < 0.85 ? b : [1, 1, 1] });
     }
   }
