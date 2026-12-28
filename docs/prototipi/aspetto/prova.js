@@ -15,7 +15,7 @@ import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
 import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
-import { scatole, vortice, torri, scie, incrocio, circuito, frecce, labirinto, onde } from './mondi/flash.js';
+import { scatole, vortice, torri, scie, incrocio, circuito, frecce, labirinto, onde, TUNNELS } from './mondi/flash.js';
 import { createLight } from './luce.js';
 import { createRhythm } from './ritmo.js';
 import { WORLD } from '../../../js/config.js';
@@ -51,7 +51,8 @@ const row = () => !!look && (!!look.flash || (take >= 3 && !!look.hdr));      //
 const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo'], ['ritmo', 'Ritmo']], ROW = [4, 3, 2, 1, 0];      // ROW: how they stand in the panel, the newest first
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
-const Q = new URLSearchParams(location.search);
+let tunnel = 'pieno'; try { const k = localStorage.getItem('pt.tunnel'); if (TUNNELS[k]) tunnel = k; } catch (e) { /* private window */ }      // how things come towards the player, in the Flash family
+const Q = new URLSearchParams(location.search); if (TUNNELS[Q.get('u')]) tunnel = Q.get('u');
 const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
@@ -189,6 +190,7 @@ function marks() {
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
   for (const i of document.querySelectorAll('#colors input')) { i.value = COLOURS[notes.style][i.dataset.c]; i.parentNode.style.setProperty('--c', i.value); }
+  for (const b of document.querySelectorAll('[data-u]')) b.setAttribute('aria-pressed', b.dataset.u === tunnel);
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
 }
 function layout() {
@@ -234,7 +236,7 @@ function step(dt, t) {
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
   sway += dt; U.uBend.value.x = (look.flat ? 0.16 : 0.5) * (0.00065 * Math.sin(sway * 0.23) + 0.00015 * Math.sin(sway * 0.61));   // almost straight: he does not like it to bend
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
-  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh }); } gl.render(scene, camera); }
+  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh, tunnel }); } gl.render(scene, camera); }
   over(dt, t);
 }
 const NUM = new Intl.NumberFormat('it-IT'), shown = { score: -1, said: null, big: null };
@@ -274,6 +276,8 @@ $('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAt
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#takes').innerHTML = ROW.map((i) => `<button data-v="${i}">${TAKES[i][1]}</button>`).join('');
 $('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
+$('#tunnel').innerHTML = '<span>Tunnel</span>' + Object.entries(TUNNELS).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
+$('#tunnel').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); tunnel = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.tunnel', tunnel); } catch (err) { /* private window */ } };
 $('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };

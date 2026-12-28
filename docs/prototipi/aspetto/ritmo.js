@@ -4,8 +4,8 @@
 import { THREE, U, rng } from './kit.js';
 
 const GATES = 22, BACK = 3, SLIVERS = 260, DEEP = 84, SEG = 9, v = (value) => ({ value });
-const R = { uT: v(0), uTi: v(0), uPer: v(6), uRun: v(0), uDense: v(0.4), uGlow: v(1), uWhite: v(0), uStep: v(0), uHalf: v(0.4), uMid2: v(new THREE.Vector2(0, 2)), uFlat: v(0) };
-const HEAD = /* glsl */`uniform float uT,uTi,uPer,uRun,uDense,uGlow,uWhite,uStep,uHalf,uFlat,uTime,uBeat,uKick,uHigh; uniform vec2 uBend,uMid2; uniform vec3 uA,uB;
+const R = { uT: v(0), uTi: v(0), uPer: v(6), uRun: v(0), uDense: v(0.4), uGlow: v(1), uWhite: v(0), uStep: v(0), uHalf: v(0.4), uMid2: v(new THREE.Vector2(0, 2)), uFlat: v(0), uBig: v(1) };
+const HEAD = /* glsl */`uniform float uT,uTi,uPer,uRun,uDense,uGlow,uWhite,uStep,uHalf,uFlat,uBig,uTime,uBeat,uKick,uHigh; uniform vec2 uBend,uMid2; uniform vec3 uA,uB;
 vec3 bend(vec3 w){ float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; return w; }
 mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }`;
 const make = (geo, vertexShader, fragmentShader, order) => { const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: { ...U, ...R }, vertexShader: HEAD + vertexShader, fragmentShader: HEAD + fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.frustumCulled = false; m.renderOrder = order; return m; };
@@ -40,7 +40,7 @@ export function createRhythm() {
   while (A.length < SLIVERS * 4) { const a = q() * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); if (Math.abs(c) < 0.42) continue; const m = Math.pow(Math.pow(Math.abs(c), 6) + Math.pow(Math.abs(s), 6), -1 / 6), r = m * (1.03 + Math.pow(q(), 1.5) * 1.5); A.push(c * r * 2.75, s * r * 3.6, q() * DEEP, A.length / 4 / SLIVERS); C.push(q(), 0.7 + q() * 1.9, 0.012 + Math.pow(q(), 3) * 0.030); }
   sg.setAttribute('aP', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); sg.setAttribute('aC', new THREE.InstancedBufferAttribute(new Float32Array(C), 3)); sg.instanceCount = SLIVERS;
   group.add(make(sg, /* glsl */`attribute vec4 aP; attribute vec3 aC; varying vec3 vC; varying float vK,vZ;
-    void main(){ float z=9.-mod(aP.z-uRun,${DEEP}.),on=smoothstep(aP.w,aP.w+.05,uDense*1.05); vec3 p=position*(uFlat>.5?vec3(vec2(.05+aC.z*4.2),.02):vec3(aC.z*2.,aC.z*2.,aC.y)); vZ=position.z+.5; vec4 w=vec4(bend(p+vec3(aP.xy+uMid2,z)),1.);
+    void main(){ float z=9.-mod(aP.z-uRun,${DEEP}.),on=smoothstep(aP.w,aP.w+.05,uDense*1.05); vec3 p=position*(uFlat>.5?vec3(vec2(.05+aC.z*4.2)*uBig,.02):vec3(aC.z*2.,aC.z*2.,aC.y)); vZ=position.z+.5; vec4 w=vec4(bend(p+vec3(aP.xy+uMid2,z)),1.);
       vK=on*smoothstep(-76.,-38.,z)*smoothstep(9.,4.,z)*(.55+.9*aC.x*aC.x)*(1.+.5*uBeat+.6*uHigh+1.6*uWhite+.8*uStep); vC=mix(mix(uA,uB,step(.5,fract(aC.x*7.))),vec3(1.),.30+.7*uWhite); gl_Position=projectionMatrix*viewMatrix*w; }`,
     'varying vec3 vC; varying float vK,vZ; void main(){ gl_FragColor=vec4(vC*vK*(uFlat>.5?1.:mix(.10,1.5,vZ*vZ)),1.); }', 4));
 

@@ -15,9 +15,9 @@ const PAL = {      // dark, tone, lit border, accent (never yellow nor sea green
 };
 const F = {
   uP0: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uP1: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uPt: v(new THREE.Vector2()), uFront: v(999), uWallR: v(0), uWallC: v(0), uStepB: v(0), uAmp: v(0.6), uLv: v(0), uHold: v(0), uInv: v(0),
-  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3), uTw: v(new THREE.Vector2(0.62, 0)), uGate: v(0), uGo: v(0), uLit: v(0.5), uEvery: v(2),
+  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3), uTw: v(new THREE.Vector2(0.62, 0)), uGate: v(0), uGo: v(0), uLit: v(0.5), uEvery: v(2), uEat: v(new THREE.Vector2(900, 901)), uWin: v(new THREE.Vector4(-1e4, 1e4, 0, 0)), uWing: v(0),
 };
-const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uRes,uHor,uCam,uBend,uTw; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uGate,uGo,uLit,uEvery,uBeat,uKick,uMid,uHigh,uTime;
+const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uRes,uHor,uCam,uBend,uTw; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR,uWin; uniform vec2 uEat; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uGate,uGo,uLit,uEvery,uWing,uBeat,uKick,uMid,uHigh,uTime;
 mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); } float h1(float n){ return fract(sin(n*127.1)*43758.5453); } float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }`;
 const SKY = /* glsl */`varying vec2 vU;
 float S(float e,float x){ float w=fwidth(x)*.75+1e-5; return smoothstep(e-w,e+w,x); }
@@ -114,10 +114,11 @@ function decor() {
 function gates() {
   const g = new THREE.InstancedBufferGeometry(), [P, S, I] = ribbon(2.7, 2.9, 0.75, 0.24); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aS', new THREE.BufferAttribute(S, 2)); g.setIndex(I);
   g.setAttribute('aI', new THREE.InstancedBufferAttribute(Float32Array.from({ length: SLOTS }, (_, i) => i - BACK), 1)); g.instanceCount = SLOTS;
-  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vU,vK,vA,vB,vF,vD;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...U, ...F, uMid2: GATE }, vertexShader: HEAD + /* glsl */`attribute vec2 aS; attribute float aI; uniform vec2 uMid2; varying float vX,vU,vK,vA,vB,vF,vD,vE;
     void main(){ float id=mod(uTi+aI+512.,512.),z=(uT-aI)*uPer; vX=aS.x; vU=aS.y; vK=step(uFront,-z); vB=1.-min(1.,mod(id,8.)); vec2 p=rot(uTw.x*sin(id*.0981748)+uTw.y*id*.0981748)*position.xy; p*=1.+.035*vB*uBeat; vec3 w=vec3(p+uMid2,z); w.y-=uEye; w.xy=rot(-uCam.y)*w.xy; w.y+=uEye; float d=max(0.,-z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d;
-      vF=smoothstep(24.,70.,-z); vD=smoothstep(5.,24.,-z); vA=smoothstep(-72.,-50.,z)*smoothstep(8.,4.,z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); if(mod(id,uEvery)>.5) gl_Position=vec4(2.,2.,2.,1.); }`,
-    fragmentShader: HEAD + /* glsl */`varying float vX,vU,vK,vA,vB,vF,vD; void main(){ vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.70-w,.70+w,x));                      // white borders only far away: near and wide they would flicker
+      vF=smoothstep(24.,70.,-z); vD=smoothstep(5.,24.,-z); vA=smoothstep(-72.,-50.,z)*smoothstep(8.,4.,z); vE=smoothstep(uEat.x,uEat.y,z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); if(mod(id,uEvery)>.5||vE>.995||!((aI>=uWin.x&&aI<uWin.y)||(aI>=uWin.z&&aI<uWin.w))) gl_Position=vec4(2.,2.,2.,1.); }`,
+    fragmentShader: HEAD + /* glsl */`varying float vX,vU,vK,vA,vB,vF,vD,vE; void main(){ if(vE>.001){ float g=abs(fract(vU*40.)-.5)*2.; if(max(g,abs(vX))>1.02-vE) discard; }      // coming near, the frame breaks into squares that shrink to nothing
+      vec3 D=vK>.5?uP1[0]:uP0[0],T=vK>.5?uP1[1]:uP0[1],Lg=vK>.5?uP1[2]:uP0[2],A=vK>.5?uP1[3]:uP0[3]; float x=abs(vX),w=fwidth(vX); vec3 c=mix(vec3(.012,.008,.022),mix(A,vec3(1.),.35*uBeat),vB*(.80+.2*uBeat)); c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.70-w,.70+w,x));                      // white borders only far away: near and wide they would flicker
       if(uGate>.5){ float t=abs(fract(vU*4.-.12+.5)-.5),tw=fwidth(vU)*4.; if(uGate<1.5){ if(t>.23) discard; c=mix(c,mix(mix(T,Lg,.5),mix(Lg,vec3(1.),.5),vD),smoothstep(.205-tw,.205+tw,t)); } else if(uGate<2.5){ if(fract(vU*28.)>.62) discard; } else if(x<.45) discard; }      // corners only, dashes, two thin lines
       c=mix(c,vec3(0.),uInv*.9*step(x,.7)); c=mix(c,D*(1.-.9*uHold),vF); gl_FragColor=vec4(c,vA*(1.-smoothstep(1.-w*1.5,1.,x))); }` })); m.frustumCulled = false; m.renderOrder = 0.4; m.name = 'gates'; return m;
 }
@@ -140,6 +141,19 @@ const lane = /* glsl */`float x=q.x/uLane,e=abs(x),qy=(q.y-uTravel)*uPace+uTrave
     float run=fract(qy/24.); c=mix(c,mix(Lg,vec3(1.),.5),smoothstep(1.185-lw.x,1.185+lw.x,e)*max(far,.35)); c+=A*exp(-abs(e-1.18)*14.)*.45*step(e,1.19)*far*(.6+.4*uBeat);
     float hL=uHit.x*step(x,0.)+uHit.y*step(0.,x); c=mix(c,mix(uHandL,uHandR,step(0.,x)),hL*.26*(1.-smoothstep(0.,24.,d))*step(e,1.18)); a*=step(e,1.255)*(1.-smoothstep(60.,90.,d));`;
 
+/** "Passerella": the dark ground on both sides of the lane, and bars of light that run out of the lane, one every half beat, as long as the sound is loud. */
+const wings = /* glsl */`float x=q.x/uLane,e=abs(x)-1.25,qy=(q.y-uTravel)*uPace+uTravel; vec3 Lg=uP0[2],A=uP0[3],T=uP0[1]; if(uFront<900.&&d>uFront){ Lg=uP1[2]; A=uP1[3]; T=uP1[1]; }
+    float s=step(0.,x),u=qy/3.+.5,id=floor(u),f=abs(fract(u)-.5),h=fract(sin((id+s*31.)*127.1)*43758.5453),on=1.-min(1.,mod(id,2.)),bar=1.-min(1.,mod(id,8.)),wy=fwidth(u),wx=fwidth(x);
+    float len=(.35+(on>.5?2.6:1.5)*h+.9*bar)*(.55+.55*uKick+.35*uBeat*on)*(1.-.92*uHold)*smoothstep(80.,46.,d),far=smoothstep(86.,40.,d);
+    float in_=(1.-smoothstep(len-wx,len+wx,e))*(1.-smoothstep(.27-wy,.27+wy,f)),tip=in_*smoothstep(len-.16-wx,len-.16+wx,e); vec3 k=mix(T*(.75+.35*uBeat),A,bar); k=mix(k,mix(Lg,vec3(1.),.5),tip);
+    c=mix(vec3(.010,.007,.018)+T*.05,k,in_*mix(.35,1.,far)*smoothstep(5.,15.,d));                                     // gone before they reach the player
+    a=step(0.,e)*(1.-smoothstep(5.,8.5,e))*far*uWing;`;
+/** The ways to give the feeling of moving, chosen in the page. eat: from where to where the frames break up (metres before the line); every: how many half beats between two frames. */
+export const TUNNELS = {
+  pieno: { name: 'Com’è ora' }, sfuma: { name: 'Sfuma', eat: [-52, -21] }, drop: { name: 'Solo al drop', eat: [-34, -10], every: 4, only: 32 },
+  passerella: { name: 'Passerella', none: true, wings: true }, misto: { name: 'Passerella + drop', wings: true, eat: [-34, -10], every: 4, only: 32 }, pixel: { name: 'Pixel', none: true, dense: 0.75, big: 1.7 }, senza: { name: 'Senza', none: true },
+};
+
 const quick = (f) => 1 - Math.pow(1 - f, 4), tint = new THREE.Color();
 /** mix: steps beside the lane, towers farther out, squares; a number below zero keeps only what rises from the ground, so the sky stays open. */
 export function flash(o) {
@@ -159,9 +173,9 @@ export function flash(o) {
     look: { fog: '#05030c', fogR: [90, 120], shade: '#ffffff', sun: [0.3, 0.8, 0.5], a: '#ffffff', b: '#ff3fc8', notes: 'contorno', ui: '#0b0616', step: 6, flat: true, bend: 0.00011, dark: true, flash: true },
     build(scene) {
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...F }, vertexShader: 'varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: HEAD + SKY })); sky.frustumCulled = false; sky.renderOrder = -100;
-      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.gates = gates(); shape = 0; scene.add(sky, decor(), this.gates, g); if (o.discs) scene.add(discs());
+      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); const s = ground({ width: 24, y: -0.13, order: 0.9, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront,uWing,uHold;', frag: wings }); Object.assign(s.material.uniforms, F); this.wings = s; g.add(m); scene.add(s); this.gates = gates(); shape = 0; scene.add(sky, decor(), this.gates, g); if (o.discs) scene.add(discs());
     },
-    tick({ map, t, b, S, K, L, light, rh }) {
+    tick({ map, t, b, S, K, L, light, rh, tunnel = 'pieno' }) {
       if (of !== map) { of = map; plan = make(map); } let i = 0; while (i + 1 < plan.length && plan[i + 1].t <= t + 0.004) i++; const now = plan[i], next = plan.slice(i + 1).find((q) => q.drop), w = next ? 1 - (next.t - t) / WALL : -1, beat = 60 / map.bpm;
       const size = L.gridW * 7 + L.portrait; if (shape !== size) { shape = size; const rx = Math.max(L.gridW / 2 + 1.5, 2.8), [p] = ribbon(rx, Math.max(rx * (L.portrait ? 1.08 : 0.86), 2.7), 0.75, 0.24); this.gates.geometry.attributes.position.array.set(p); this.gates.geometry.attributes.position.needsUpdate = true; } GATE.value.copy(rh.u.uMid2.value);
       const held = (t - now.from) / Math.max(1, now.end - now.from); shades(F.uP0, now.pal, held); F.uPt.value.x = now.pat; F.uCutL.value = light.cutL; F.uCutR.value = light.cutR;
@@ -175,7 +189,9 @@ export function flash(o) {
       F.uHold.value = Math.max(F.uHold.value, 0.8 * K.brake);                 // a mistake: the light goes down for a moment
       let hit = now.pop * Math.exp(-(now.t === now.from ? 3 : 4.5) * age); for (const [q, k] of map.bass || []) if (q <= t && t - q < 0.9 && !plan.some((p) => p.pop && Math.abs(p.t - q) < 0.6)) hit = Math.max(hit, k * (0.25 + 0.20 * K.lv) * Math.exp(-5 * (t - q))); const heat = Math.max(0, (S.on - 0.8) * 5), one = Math.floor(b) % 4 === 0, calm = map.bpm > 160 ? b - Math.floor(b / 2) * 2 : f;      // very fast songs light up on every other beat: three times a second is the most
       hit = Math.max(hit, (heat * (one ? 0.55 : 0.36) + 0.10) * (0.65 + 0.35 * K.lv) * Math.exp(-5.5 * calm * beat)); F.uPop.value = hit;      // after a drop the whole colour beats with the music
-      let inv = now.drop ? (age < 0.10 ? 1 : Math.exp(-(age - 0.10) * 8)) : 0; for (const e of map.events || []) if (e.type === 'impact' && e.t <= t && t - e.t < 0.6) inv = Math.max(inv, 0.75 * Math.exp(-9 * (t - e.t))); F.uInv.value = inv; F.uTw.value.set(...(o.tw || [0.62, 0])); F.uGate.value = o.gate || 0; F.uEvery.value = map.bpm > 160 ? 4 : 2; F.uEye.value = L.eyeY; F.uMix.value.set(...o.mix); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
+      let inv = now.drop ? (age < 0.10 ? 1 : Math.exp(-(age - 0.10) * 8)) : 0; for (const e of map.events || []) if (e.type === 'impact' && e.t <= t && t - e.t < 0.6) inv = Math.max(inv, 0.75 * Math.exp(-9 * (t - e.t))); F.uInv.value = inv; F.uTw.value.set(...(o.tw || [0.62, 0])); F.uGate.value = o.gate || 0; const T = TUNNELS[tunnel] || TUNNELS.pieno; F.uEvery.value = Math.max(T.every || 2, map.bpm > 160 ? 4 : 2); this.gates.visible = !T.none; this.wings.visible = !!T.wings; F.uWing.value = T.wings ? 1 : 0; F.uEat.value.set(...(T.eat || [900, 901]));
+      if (T.dense) rh.u.uDense.value = T.dense; rh.u.uBig.value = T.big || 1;
+      if (T.only) { const h = Math.floor(b * 2), D = (map.events || []).filter((e) => e.type === 'drop').map((e) => Math.round((e.t - map.first) * map.bpm / 60) * 2 - h).filter((x) => x + T.only > -6), W = (x) => (x === undefined ? [0, 0] : [x, x + T.only]); F.uWin.value.set(...W(D[0]), ...W(D[1])); } else F.uWin.value.set(-1e4, 1e4, 0, 0); F.uEye.value = L.eyeY; F.uMix.value.set(...o.mix); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
       const near = w > 0.72 ? next.pal : now.pal; U.uA.value.set(...rgb(near[2])); U.uB.value.set(...rgb(near[3])); light.brake.value = 0;
     },
   };
