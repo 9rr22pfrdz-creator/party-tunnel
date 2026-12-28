@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Party Tunnel, aspetto nuovo</title>
+<meta name="claude:search" content="Prova animata di un aspetto nuovo per il gioco musicale Party Tunnel. Si scelgono quattro mondi illustrati, uno per album, e cinque tipi di note da tagliare; si guarda il gioco che suona da solo o si prova con i pollici.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4b1c60">
+<style>
+@font-face{font-family:Unbounded;src:url(../../../assets/fonts/unbounded-var-latin.woff2);font-weight:200 900}@font-face{font-family:Outfit;src:url(../../../assets/fonts/outfit-var-latin.woff2);font-weight:100 900}
+:root{--ink:#4b1c60;--cream:#fff6e0}*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--cream);font:500 15px/1.25 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#top{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;pointer-events:none;font-family:Unbounded}
+#score{font-weight:800;font-size:22px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;color:#fff}#combo{font-size:12px;font-weight:700;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;min-height:16px}
+#stop{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 8px);width:44px;height:44px;border-radius:14px;background:var(--ink);font-size:20px;display:none}.play #stop{display:block}
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:12px 0 calc(env(safe-area-inset-bottom) + 12px);border-radius:22px 22px 0 0;transition:transform .25s}.play #panel,.clean #panel{transform:translateY(110%)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain}.row::-webkit-scrollbar{display:none}
+#worlds button{flex:1 0 82px;border-radius:14px;overflow:hidden;background:#ffffff1f;text-align:center;font-size:12.5px;font-weight:600}#worlds svg{display:block;width:100%;height:46px}#worlds span{display:block;padding:5px 3px 6px}
+[aria-pressed=true]{background:var(--cream)!important;color:var(--ink)}
+#styles{margin:10px 0}#styles button{flex:none;height:44px;padding:0 15px;border-radius:22px;background:#ffffff1f;font-weight:600}
+#play{display:flex;gap:8px;padding:0 14px}#play button{height:50px;border-radius:16px;font-weight:700;font-size:16px}#go{flex:1;background:#ffc23f;color:#2b0f3a}#level{width:104px;background:#ffffff1f}
+#hear{position:fixed;left:50%;top:27%;transform:translate(-50%,-50%);background:var(--cream);color:var(--ink);font:800 15px Unbounded;padding:15px 22px;border-radius:18px;white-space:nowrap;box-shadow:0 5px 0 #0003}.heard #hear,.play #hear,.clean #hear{display:none}
+#res{display:none;padding:0 14px 10px;text-align:center}#res b{font:800 20px Unbounded}.end #res{display:block}#msg:empty{display:none}#msg{padding:0 14px 8px}
+@media(orientation:landscape) and (max-height:560px){#panel{left:auto;width:290px;top:0;border-radius:22px 0 0 22px;display:flex;flex-direction:column;justify-content:center}.play #panel,.clean #panel{transform:translateX(110%)}#worlds{flex-wrap:wrap}#worlds button{flex:1 0 45%}#worlds svg{height:30px}}
+</style>
+<script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js","three/addons/":"../../../vendor/three/addons/"}}</script></head>
+<body><canvas id="gl"></canvas><canvas id="fx"></canvas>
+<div id="top"><div id="score">0</div><div id="combo"></div></div><button id="stop" aria-label="Smetti di giocare">✕</button>
+<button id="hear">Tocca per la musica</button>
+<div id="panel"><div id="res"></div><div id="msg"></div><div class="row" id="worlds"></div><div class="row" id="styles"></div><div id="play"><button id="go">Provalo tu</button><button id="level">Difficile</button></div><span id="song" hidden></span></div>
+<script type="module" src="./prova.js"></script></body></html>

@@ -1,0 +1,171 @@
+// Prototype — the notes: still a block that splits in two, but with a character of its own. Local space: the cut goes from +y to -y.
+// A strip runs along the cut, the white arrow sits where the cut starts, warm = left, cool = right.
+import { THREE, U, Solid, rgb } from './kit.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { DIRS, WORLD, noteZ, colorShiftMix } from '../../../js/config.js';
+import { NOTE_SIZE, drawZ, sizeBoost } from '../../../js/render/layout.js';
+
+export const HANDS = { L: { far: '#ff9a00', hot: '#ffe42e' }, R: { far: '#00a9c9', hot: '#3dffcf' } };
+const INK = '#2b0f3a', CREAM = '#fff6e0', MAX = 90, BITS = 420;
+const rb = (w, h, d, r = 0.12) => new RoundedBoxGeometry(w, h, d, 3, r);
+const V = (y0, w, t, drop) => [[-w, y0], [-w, y0 - t], [0, y0 - t - drop], [w, y0 - t], [w, y0], [0, y0 - drop]];   // low, wide arrow
+const arrow = (s, z, big = 1) => s.cut(V(0.375, 0.375 * big, 0.17, 0.15).map(([x, y]) => [x * 1.13, y + (y > 0.2 ? 0.045 : -0.055)]), 0.05, { c: INK, glow: 0.8, at: [0, 0, z] })
+  .cut(V(0.36, 0.345 * big, 0.145, 0.15), 0.07, { c: '#ffffff', glow: 1, at: [0, 0, z + 0.012] });
+
+// aInfo.y (tint): 0 its own colour, 1 the colour of the hand, 0.5 a darker shade of it
+export const STYLES = {
+  pacco: { name: 'Pacco regalo', bits: 'paper', fill: CREAM, build() {
+    const s = new Solid().add(rb(1, 1, 1), { tint: 1 });
+    s.add(rb(0.3, 1.05, 1.05, 0.05), { c: INK });
+    for (const k of [-1, 1]) s.tube([[0, 0.5, 0.1], [k * 0.2, 0.74, 0.1], [k * 0.4, 0.68, 0.1], [k * 0.3, 0.52, 0.1], [0, 0.5, 0.1]], 0.055, { c: INK }, 18, 5);
+    s.ball(0.1, { c: INK, at: [0, 0.54, 0.1] }, 8);
+    return arrow(s, 0.535).geo();
+  }, hull: () => new Solid().add(rb(1.13, 1.13, 1.1, 0.16)).geo() },
+  pixel: { name: 'Pixel', bits: 'cube', fill: '#ffffff', build() {
+    const s = new Solid(), u = 1 / 8;
+    s.box(1, 0.76, 1, { tint: 1 }).box(0.76, 1, 1, { tint: 1 }).box(0.88, 0.88, 1.001, { tint: 1 });
+    for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) {
+      const X = Math.abs(x - 3.5), edge = x === 0 || y === 0 || x === 7 || y === 7, corner = X > 3 && Math.abs(y - 3.5) > 3;
+      if (corner) continue;
+      if (edge) s.box(u, u, 0.1, { tint: (x === 0 || y === 7) ? 1 : 0.5, c: (x === 0 || y === 7) ? '#ffffff' : '#ffffff', at: [(x - 3.5) * u, (y - 3.5) * u, 0.5] });
+      const row = 6 - Math.floor(3.4 - X), on = (y === row - 0 || y === row - 1) && X < 3;
+      if (on) { s.box(u, u, 0.12, { c: '#ffffff', glow: 1, at: [(x - 3.5) * u, (y - 3.5) * u, 0.53] }); s.box(u * 1.5, u * 1.5, 0.05, { c: INK, glow: 0.8, at: [(x - 3.5) * u, (y - 3.5) * u, 0.53] }); }
+    }
+    return s.geo();
+  }, hull: () => new Solid().box(1.12, 0.88, 1.06).box(0.88, 1.12, 1.06).box(1, 1, 1.06).geo() },
+  lanterna: { name: 'Lanterna', bits: 'ember', fill: '#fff3b8', build() {
+    const s = new Solid().add(rb(0.94, 0.94, 0.94, 0.2), { tint: 1, glow: 0.75 });
+    for (const y of [-0.2, 0.02]) s.box(0.97, 0.022, 0.97, { tint: 0.5, at: [0, y - 0.05, 0] });
+    s.add(rb(0.84, 0.12, 0.84, 0.05), { c: INK, at: [0, 0.5, 0] }).add(rb(0.84, 0.12, 0.84, 0.05), { c: INK, at: [0, -0.5, 0] });
+    s.box(0.07, 0.2, 0.07, { c: '#e8453c', at: [0, -0.62, 0.2] });
+    for (const x of [-0.45, 0.45]) s.box(0.05, 0.96, 0.05, { c: INK, at: [x, 0, 0.45] });
+    return arrow(s, 0.5, 0.95).geo();
+  }, hull: () => new Solid().add(rb(1.07, 1.12, 1.0, 0.16)).geo() },
+  caramella: { name: 'Caramella', bits: 'paper', fill: '#ff5c8a', build() {
+    const s = new Solid().add(rb(0.84, 0.94, 0.84, 0.26), { tint: 1 });
+    for (const k of [-1, 1]) {                                    // the twisted paper: it says which way the cut does NOT go
+      s.cut([[0, 0.07], [0.12, 0.12], [0.24, 0.36], [0.27, 0.22], [0.31, 0.12], [0.29, 0], [0.31, -0.12], [0.27, -0.22], [0.24, -0.36], [0.12, -0.12], [0, -0.07]].map(([x, y]) => [k * (x + 0.38), y]), 0.12, { tint: 0.5 });
+      s.box(0.05, 0.2, 0.2, { c: CREAM, at: [k * 0.45, 0, 0] });
+    }
+    return arrow(s, 0.44, 0.9).geo();
+  }, hull: () => { const s = new Solid().add(rb(0.97, 1.07, 0.9, 0.28)); for (const k of [-1, 1]) s.cut([[0, 0.16], [0.1, 0.2], [0.25, 0.46], [0.38, 0.2], [0.37, 0], [0.38, -0.2], [0.25, -0.46], [0.1, -0.2], [0, -0.16]].map(([x, y]) => [k * (x + 0.36), y]), 0.2); return s.geo(); } },
+  gelatina: { name: 'Gelatina', bits: 'drop', fill: '#ffffff', build() {
+    const s = new Solid().add(rb(1, 1, 1, 0.24), { tint: 1 });
+    s.add(rb(0.62, 0.07, 0.04, 0.03), { c: '#ffffff', glow: 1, at: [-0.03, -0.36, 0.5] });
+    for (const [x, y, r] of [[0.3, -0.18, 0.055], [-0.28, -0.12, 0.04], [0.08, -0.2, 0.03]]) s.ball(r, { c: '#ffffff', glow: 1, at: [x, y, 0.49] }, 8);
+    return arrow(s, 0.52).geo();
+  }, hull: () => new Solid().add(rb(1.11, 1.11, 1.06, 0.28)).geo() },
+};
+const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4 };
+
+const VERT = /* glsl */`
+attribute vec3 color; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx;
+uniform vec2 uBend; uniform float uTime,uWob; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
+void main(){ vec3 p=position; vP=p; vN=normalize(mat3(instanceMatrix)*normal); vC=color; vI=aInfo; vCol=aCol.rgb; vCut=aCut; vF=aFx;
+  if(uWob>0.){ float k=sin(uTime*11.+aFx.x*40.+p.y*3.)*.045; p.x*=1.+k; p.y*=1.-k; }
+  vec4 w=instanceMatrix*vec4(p,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const FRAG = /* glsl */`
+uniform float uPat; uniform vec3 uFill,uInk; uniform float uHull; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
+float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x);}
+void main(){
+  if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
+  if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
+  if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?uFill:vCol*.5,1.); return; }
+  bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
+  vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
+  if(vI.y>.9){ c=hand;
+    if(uPat<1.5&&uPat>.5){ float k; if(left) k=S(.5,abs(fract((q.x+q.y)*2.6)*2.-1.)); else { vec2 g=q*4.6; g.x+=mod(floor(g.y),2.)*.5; k=1.-S(.3,length(fract(g)-.5)); } c=mix(hand,lite,k*.85); }
+    if(uPat>1.5&&uPat<2.5) c=mix(hand,lite,smoothstep(.75,.0,length(vP.xy-vec2(0.,-.12))));
+    if(uPat>2.5&&uPat<3.5){ float k=left?S(.5,abs(fract(q.y*2.3+.25)*2.-1.)):S(.5,abs(fract((q.x-q.y)*2.)*2.-1.)); c=mix(hand,vec3(1.,.97,.9),k*.9); }
+    if(uPat>3.5) c=mix(mix(hand,lite,.55),hand*.86,smoothstep(.12,.5,max(abs(vP.x),abs(vP.y))));
+    if(uPat<.5) c=mix(hand,lite,step(.499,vP.y)+step(vP.x,-.499)*.6*step(.0,.1));
+  } else if(vI.y>.4) c=dark;
+  float l=smoothstep(-.35,.55,dot(vN,vec3(.25,.75,.6)));
+  c*=mix(mix(vec3(.55,.42,.62),vec3(1.),l),vec3(1.),vI.x);
+  gl_FragColor=vec4(c,1.);
+}`;
+
+export function createNotes(scene) {
+  const root = new THREE.Group(); scene.add(root);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), Sc = new THREE.Vector3(), E = new THREE.Euler(), C = [0, 0, 0];
+  const ramp = Object.fromEntries(Object.entries(HANDS).map(([k, h]) => [k, [rgb(h.far), rgb(h.hot)]]));
+  let L = null, set = null, style = 'pacco', halves = [], bits = [], cur = 0;
+  function pool(geo, hull, st) {
+    const m = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: hull ? THREE.BackSide : THREE.DoubleSide,
+      uniforms: { uBend: U.uBend, uTime: U.uTime, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 } } }), MAX);
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.renderOrder = 10;
+    return m;
+  }
+  function make(st) {
+    if (set) for (const m of [set.body, set.hull]) { root.remove(m); m.geometry.dispose(); m.material.dispose(); }
+    style = st; const g = STYLES[st].build(), h = STYLES[st].hull();
+    const at = { aCol: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aCut: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aFx: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2) };
+    for (const k in at) { at[k].setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, at[k]); h.setAttribute(k, at[k]); }
+    set = { body: pool(g, false, st), hull: pool(h, true, st), at }; set.hull.instanceMatrix = set.body.instanceMatrix; root.add(set.hull, set.body); halves = [];
+  }
+  // ---- what flies out of a cut
+  const bg = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+    vertexShader: 'attribute vec3 aC;varying vec3 vC;varying vec3 vN;void main(){vC=aC;vN=mat3(instanceMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec3 vC;varying vec3 vN;void main(){gl_FragColor=vec4(vC*(.78+.22*smoothstep(-.4,.6,normalize(vN).y)),1.);}' }), BITS);
+  const bc = new THREE.InstancedBufferAttribute(new Float32Array(BITS * 3), 3); bg.geometry.setAttribute('aC', bc); bg.frustumCulled = false; bg.renderOrder = 11; bg.count = 0; root.add(bg);
+  for (let i = 0; i < BITS; i++) bits.push({ on: false });
+  const PARTY = ['#ff4f79', '#ffd23f', '#3ddad7', '#ffffff', '#ff8a3d', '#b26bff'].map(rgb);
+  function burst(x, y, dx, dy, hand, n) {
+    const kind = STYLES[style].bits, [a, b] = ramp[hand];
+    for (let i = 0; i < n; i++) {
+      const p = bits[cur]; cur = (cur + 1) % BITS; const s = Math.random() < 0.5 ? -1 : 1, f = Math.random();
+      const v = 1.2 + 3.6 * f, w = (Math.random() - 0.5) * 2.4;
+      Object.assign(p, { on: true, x: x + (Math.random() - 0.5) * 0.35, y: y + (Math.random() - 0.5) * 0.35, z: 0.1 + Math.random() * 0.3, vx: dx * v * 0.8 - dy * s * v * 0.75 + w, vy: dy * v * 0.8 + dx * s * v * 0.75 + 1.6 + w * 0.4, vz: Math.random() * 2.4,
+        rx: Math.random() * 6, ry: Math.random() * 6, wx: (Math.random() - 0.5) * 18, wy: (Math.random() - 0.5) * 18, age: 0, life: 0.55 + Math.random() * 0.5,
+        s: kind === 'paper' ? [0.09, 0.055, 0.006] : kind === 'cube' ? [0.1, 0.1, 0.1] : kind === 'drop' ? [0.075, 0.075, 0.075] : [0.045, 0.045, 0.045],
+        g: kind === 'ember' ? -1.5 : kind === 'paper' ? 5 : 9, drag: kind === 'paper' ? 2.6 : 1, c: kind === 'paper' && f < 0.75 ? PARTY[(Math.random() * 6) | 0] : f < 0.5 ? a : f < 0.85 ? b : [1, 1, 1] });
+    }
+  }
+  let i = 0;
+  function put(x, y, z, rz, s, c, cut, seed, hand, rx = 0, ry = 0) {
+    if (i >= MAX) return; const k = NOTE_SIZE * s;
+    E.set(rx, ry, rz, 'ZXY'); M.compose(P.set(x, y, z), Q.setFromEuler(E), Sc.set(k, k, k)); set.body.setMatrixAt(i, M);
+    set.at.aCol.setXYZW(i, c[0], c[1], c[2], 1); set.at.aCut.setXYZW(i, cut ? cut[0] : 0, cut ? cut[1] : 0, 0, cut ? 1 : 0); set.at.aFx.setXY(i, seed, hand === 'L' ? 0 : 1); i++;
+  }
+  const mixC = (hand, k) => { const [a, b] = ramp[hand]; for (let j = 0; j < 3; j++) C[j] = a[j] + (b[j] - a[j]) * k; return C; };
+  const angle = (n) => { const d = DIRS[n.dir]; return d ? Math.atan2(d.x, d.y) : 0; };
+  make(style);
+  return {
+    setStyle(s) { if (s !== style) make(s); }, get style() { return style; },
+    setLayout(l) { L = l; }, clear() { halves = []; for (const b of bits) b.on = false; },
+    cut(n, info) {
+      const x = L.laneX[n.lane], y = L.rowY[n.row], z = Math.min(0.4, drawZ(noteZ(-(info.dt || 0), 1.5)));
+      const dx = info.dirX, dy = -info.dirY;
+      for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, 1).slice(), r: 2.4 + Math.random() * 2 });
+      burst(x, y, dx, dy, n.hand, 22);
+    },
+    miss(n) { n._lost = true; },
+    update(fs, dt) {
+      if (!L) return; i = 0;
+      const vis = fs.notes;
+      for (let k = vis.length - 1; k >= 0; k--) {
+        const n = vis[k], left = n.t - fs.songTime; if (n.state === 'cut') continue;
+        const z = noteZ(left, fs.leadTime); if (z < -WORLD.SPAWN_DIST) continue;
+        const lost = n.state !== 'incoming', born = Math.min(1, (WORLD.SPAWN_DIST + z) / 6), gone = lost ? Math.max(0, 1 + (left + 0.2) * 3.2) : 1; if (gone <= 0) continue;
+        const pop = born < 1 ? 1 - Math.pow(1 - born, 3) : 1, beat = 1 + 0.045 * U.uBeat.value;
+        let c = mixC(n.hand, colorShiftMix(left, fs.colorShift)); if (lost) c = [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
+        put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone * beat, c, null, n.id * 0.37 % 1, n.hand);
+      }
+      for (const h of halves) {
+        h.age += dt; const t = h.age, u = t / 0.42; if (u >= 1) continue;
+        const px = -h.dy * h.s, py = h.dx * h.s, e = 1.9 * (1 - Math.exp(-t * 5));         // away from each other, then down
+        const ca = Math.cos(-h.a), sa = Math.sin(-h.a);
+        put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - 4.5 * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2);
+      }
+      halves = halves.filter((h) => h.age < 0.42);
+      set.body.count = set.hull.count = i; set.body.instanceMatrix.needsUpdate = true; for (const k in set.at) set.at[k].needsUpdate = true;
+      let j = 0;
+      for (const p of bits) {
+        if (!p.on) continue; p.age += dt; if (p.age >= p.life) { p.on = false; continue; }
+        const dr = Math.exp(-p.drag * dt); p.vx *= dr; p.vz *= dr; p.vy = p.vy * dr - p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rx += p.wx * dt; p.ry += p.wy * dt;
+        const k = 1 - Math.pow(p.age / p.life, 4); E.set(p.rx, p.ry, 0, 'XYZ'); M.compose(P.set(p.x, p.y, p.z), Q.setFromEuler(E), Sc.set(p.s[0] * k, p.s[1] * k, p.s[2] * k)); bg.setMatrixAt(j, M); bc.setXYZ(j, p.c[0], p.c[1], p.c[2]); j++;
+      }
+      bg.count = j; bg.instanceMatrix.needsUpdate = true; bc.needsUpdate = true;
+    },
+  };
+}

@@ -1,0 +1,151 @@
+// Prototype — the page: real charts, real rules, real touch; only the pictures are new. Nothing here is used by the game.
+import { THREE, U, col } from './kit.js';
+import { createNotes, STYLES, HANDS } from './note.js';
+import { Session } from '../../../js/game/session.js';
+import { createAutoplay } from '../../../js/game/autoplay.js';
+import { BladeTracker } from '../../../js/game/blades.js';
+import { cover } from '../../../js/ui/covers.js';
+import { computeLayout, makeProjector, applyCamera, CAM_DIST } from '../../../js/render/layout.js';
+import * as tramonto from './mondi/tramonto.js';
+import * as arcade from './mondi/arcade.js';
+import * as notte from './mondi/notte.js';
+import * as palco from './mondi/palco.js';
+
+const WORLDS = [
+  { id: 'tramonto', name: 'Festa al tramonto', art: ['sunset', 28, 325], song: 'Tropic Voltage', mod: tramonto },
+  { id: 'arcade', name: 'Sala giochi', art: ['arcade', 150, 300], song: 'Pixel Rush', mod: arcade },
+  { id: 'notte', name: 'Città di notte', art: ['night', 255, 190], song: 'Midnight Cowbell', mod: notte },
+  { id: 'palco', name: 'Palco principale', art: ['stage', 340, 45], song: 'Stampede', mod: palco },
+].filter((w) => w.mod.build);
+const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
+const $ = (s) => document.querySelector(s), body = document.body;
+const Q = new URLSearchParams(location.search);
+const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
+gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
+const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
+let world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
+let session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
+const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
+
+// ---- sound: one piece of each song, round and round
+let ac = null, an = null, gain = null, fb = null; const lv = { kick: 0, mid: 0, high: 0 };
+function sound() {
+  if (ac) { if (ac.state !== 'running') ac.resume(); return; }
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older phones */ }
+  ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.55; fb = new Uint8Array(an.frequencyBinCount);
+  gain.connect(an); an.connect(ac.destination); ac.resume();
+}
+async function song(id) {
+  if (!buf[id]) { const r = await fetch(`./brani/${id}.mp3`); if (!r.ok) throw new Error(r.status); buf[id] = await ac.decodeAudioData(await r.arrayBuffer()); }
+  return buf[id];
+}
+const time = () => (node ? ac.currentTime - startAt : clock);
+function stopSound() { if (node) { try { node.stop(); } catch (e) { /* already over */ } node = null; } }
+async function begin(lead = 0.05) {
+  const my = ++loading; stopSound(); newRound();
+  clock = -lead; notes.clear(); tracker.clear(); pops.length = 0;
+  if (!ac) return;
+  body.classList.add('wait');
+  try {
+    const b = await song(world.id); if (my !== loading) return;
+    node = ac.createBufferSource(); node.buffer = b; node.connect(gain); startAt = ac.currentTime + lead; node.start(startAt);
+  } catch (e) { $('#msg').textContent = 'La musica non si è caricata: ricarica la pagina.'; }
+  body.classList.remove('wait');
+}
+function newRound() {
+  map = data[world.id][playing ? level : 'hard'];
+  session = new Session({ ...map, notes: map.notes.map((n) => ({ ...n })) }, { difficulty: map.difficulty, noFail: true });
+  bot = playing ? null : createAutoplay({ session, getProjector: () => proj, inject: { start: (i, s, x, y, t) => tracker.start(i, s, x, y, t), move: (i, x, y, t) => tracker.move(i, x, y, t), end: (i, t) => tracker.end(i, t) } });
+}
+
+// ---- worlds
+const scenes = {};
+async function show(id, noteStyle) {
+  world = WORLDS.find((w) => w.id === id) || WORLDS[0];
+  if (!data[world.id]) data[world.id] = await (await fetch(`./brani/${world.id}.json`)).json();
+  if (!scenes[world.id]) { const s = new THREE.Scene(); world.mod.build(s); scenes[world.id] = s; }
+  scene = scenes[world.id]; look = world.mod.look; for (const s of Object.values(scenes)) if (s !== scene) s.remove(noteScene); scene.add(noteScene);
+  U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize();
+  document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
+  notes.setStyle(noteStyle || look.notes); layout(); marks(); $('#song').textContent = world.song; begin();
+}
+function marks() {
+  for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
+  for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
+  $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
+}
+function layout() {
+  W = innerWidth; H = innerHeight; const dpr = Math.min(devicePixelRatio || 1, 2);
+  gl.setPixelRatio(dpr); gl.setSize(W, H); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const panel = playing || body.classList.contains('clean') ? 0 : $('#panel').offsetHeight;
+  L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L);
+  U.uLane.value = L.laneSpacing / 0.625; U.uRes.value.set(W, H);
+  let best = 1e9; for (let d = 4; d < 110; d += 1) best = Math.min(best, (L.eyeY + 0.5 + U.uBend.value.y * d * d) / (d + CAM_DIST));   // where the ground ends on the screen
+  U.uHor.value.set(L.cx / W, 1 - (L.cy + L.f * best) / H);
+  for (const s of Object.values(scenes)) s.traverse((o) => { if (o.name === 'path') o.scale.x = U.uLane.value; });
+}
+
+// ---- frame
+const hex = (h, a) => h + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
+let lastT = 0, lastBeat = -1, sway = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!session || !L) return;
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; if (!node) clock += dt;
+  step(dt, time());
+}
+function step(dt, t) {
+  if (t > map.duration) { if (playing) { finish(); } else begin(); return; }
+  if (bot) bot.update(t);
+  const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
+  for (const e of ev) {
+    if (e.type === 'cut') { notes.cut(e.note, e.info); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'miss') notes.miss(e.note);
+  }
+  // music → pictures
+  const bpm = map.bpm, b = (t - map.first) * bpm / 60, f = ((b % 1) + 1) % 1, bar = (((b % 4) + 4) % 4) / 4;
+  if (an && node) { an.getByteFrequencyData(fb); const av = (p, q) => { let s = 0; for (let i = p; i < q; i++) s += fb[i]; return s / (q - p) / 255; }; lv.kick += (Math.max(0, av(1, 4) - 0.45) * 1.8 - lv.kick) * 0.5; lv.mid += (av(6, 40) - lv.mid) * 0.35; lv.high += (av(60, 160) - lv.high) * 0.35; }
+  else { lv.kick = Math.exp(-3.5 * f) * 0.8; lv.mid = 0.45 + 0.2 * Math.sin(b * 1.7); lv.high = 0.3 + 0.2 * Math.exp(-6 * ((b * 2 % 1 + 1) % 1)); }
+  U.uTime.value += dt; U.uTravel.value = b * look.step; U.uBeat.value = Math.exp(-4.2 * f); U.uBar.value = Math.exp(-5 * bar); U.uCount.value = Math.floor(b); U.uKick.value = lv.kick; U.uMid.value = lv.mid; U.uHigh.value = lv.high;
+  hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
+  sway += dt; U.uBend.value.x = 0.00075 * Math.sin(sway * 0.23) + 0.0003 * Math.sin(sway * 0.61);
+  notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
+  gl.render(scene, camera); over(dt, t);
+}
+function over(dt, t) {
+  c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
+  for (const b of tracker.list()) {                                 // the thumb leaves a ribbon, no light sword
+    const p = b.points.filter((q) => q.t > t - 0.15); if (p.length < 2) continue; const h = HANDS[b.side];
+    for (const [w, color] of [[20, look.ui], [14, h.hot], [5, '#ffffff']]) {
+      const A = [], B = []; for (let i = 0; i < p.length; i++) { const q = p[Math.max(0, i - 1)], r = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(r.x - q.x, r.y - q.y) || 1, k = Math.max(0, 1 - (t - p[i].t) / 0.15) * w / 2, nx = -(r.y - q.y) / l * k, ny = (r.x - q.x) / l * k; A.push([p[i].x + nx, p[i].y + ny]); B.unshift([p[i].x - nx, p[i].y - ny]); }
+      c2.fillStyle = color; c2.beginPath(); [...A, ...B].forEach((q, i) => (i ? c2.lineTo(...q) : c2.moveTo(...q))); c2.closePath(); c2.fill();
+    }
+  }
+  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const l = L.boxPx * (0.7 + 0.9 * u), w = 9 * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
+  while (slashes.length && slashes[0].t > 0.16) slashes.shift();
+  c2.textAlign = 'center'; c2.textBaseline = 'middle';
+  for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
+  c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
+  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); $('#combo').textContent = h.combo > 1 ? `${h.combo} di fila` : '';
+}
+
+// ---- touch and buttons
+const xy = (e) => [e.clientX, e.clientY];
+$('#fx').addEventListener('pointerdown', (e) => { if (!playing) { sound(); if (!node) begin(); else { body.classList.toggle('clean'); layout(); } return; } e.preventDefault(); try { fx.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } tracker.start(e.pointerId, e.clientX < W / 2 ? 'L' : 'R', ...xy(e), time()); });
+$('#fx').addEventListener('pointermove', (e) => { if (!playing) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) tracker.move(e.pointerId, ...xy(q), time()); if (!e.getCoalescedEvents || !e.getCoalescedEvents().length) tracker.move(e.pointerId, ...xy(e), time()); });
+for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e) => { if (playing) tracker.end(e.pointerId, time()); });
+for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) => { if (playing && e.target === fx) e.preventDefault(); }, { passive: false });
+function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
+function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
+$('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}">${cover(...w.art)}<span>${w.name}</span></button>`).join('');
+$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}">${s.name}</button>`).join('');
+$('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sound(); body.classList.remove('end'); show(b.dataset.w); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
+$('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
+$('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
+$('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
+$('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
+addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (session) begin(); });
+window.__p = { step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
+(async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();
