@@ -41,16 +41,17 @@ function way(scene, { a, b, side = 0 }) {
   g.add(ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, frag: `float x=q.x/uLane,e=abs(x),fz=1.-smoothstep(18.,85.,d); vec3 A=${glsl(a)},B=${glsl(b)}; c=vec3(.006,.009,.020); a=.80;
     float w=n2(vec2(x*2.2,q.y*.16))*.6+n2(vec2(x*7.,q.y*.5))*.4,m=exp(-pow((x-(${(side * 0.95).toFixed(2)}))/.75,2.))*smoothstep(1.,26.,d); c+=A*m*(.08+.30*w*w)+B*exp(-pow((x+${(side * 0.8).toFixed(2)})/.9,2.))*.05*w;
     vec2 lw=vec2(fwidth(x),fwidth(q.y)); vec3 T=mix(B,A,smoothstep(-1.2,1.2,x*${side < 0 ? '-1.' : '1.'})); float ed=1.-smoothstep(.012,.012+lw.x*1.4,abs(e-1.24)),gl=exp(-abs(e-1.24)*15.),mid=1.-smoothstep(.005,.005+lw.x*1.3,e),ln=1.-smoothstep(.003,.003+lw.x*1.2,abs(e-.625));
-    float tk=abs(fract(q.y/6.+.5)-.5)*6.; tk=(1.-smoothstep(.02,.02+lw.y*1.3,tk))*step(e,1.24); float run=pow(fract(q.y/24.),7.)*step(.02,1.-fract(q.y/24.)); vec3 H=mix(T,vec3(1.),.35);
+    float qy=(q.y-uTravel)*uPace+uTravel,tk=abs(fract(qy/6.+.5)-.5)*6./uPace; tk=(1.-smoothstep(.02,.02+lw.y*1.3,tk))*step(e,1.24); float run=pow(fract(qy/24.),7.)*step(.02,1.-fract(qy/24.)); vec3 H=mix(T,vec3(1.),.35);
     c+=T*(ed*(.85+.5*uBeat)+mid*.30+ln*.12+tk*(.15+.22*uBeat)*smoothstep(50.,10.,d)); c+=H*run*(ed*2.6+gl*.20)*(.6+.4*uMode); a=max(a,ed*.96);
     float hL=uHit.x*step(x,0.)+uHit.y*step(0.,x); c+=mix(uHandL,uHandR,step(0.,x))*hL*(.13+.30*gl)*(1.-smoothstep(0.,22.,d)); a*=step(e,1.255)*fz;` }));
 }
 /** What goes by: lines of dust, stones lit from one side, small lamps that pass on the beat. */
 function traffic(scene, { a, b, stone = '#6d6a72', rocks = 1 }) {
   const R = rng(7), I = []; for (let i = 0; i < 120; i++) { const s = R() < 0.5 ? -1 : 1; I.push({ x: s * (2.7 + Math.pow(R(), 1.6) * 9), y: -5 + R() * 17, z: R() * 130, s: 0.5 + R(), tint: R() < 0.5 ? a : b }); }
-  scene.add(stream(new Solid().box(0.022, 0.022, 1, { tint: 1, glow: 1 }).geo(), I, 130, { fly: true, add: true, order: 4, deform: 'scl=vec3(scl.x,scl.x,scl.z*(.25+uGo*1.5+uWarp*5.)); vec2 sl=vec2(off.x<0.?-.115:.115,(off.y-2.)*.022); p.xy-=sl*p.z*scl.z/scl.x; off.xy-=sl*off.z;', frag: 'c=mix(c,vec3(1.),.3)*1.5; a=smoothstep(110.,40.,vD)*smoothstep(-6.,6.,vD)*(.35+.4*min(uGo,2.));' }));
+  const old = (m) => { m.name = 'old'; scene.add(m); };
+  old(stream(new Solid().box(0.022, 0.022, 1, { tint: 1, glow: 1 }).geo(), I, 130, { fly: true, add: true, order: 4, deform: 'scl=vec3(scl.x,scl.x,scl.z*(.25+uGo*1.5+uWarp*5.)); vec2 sl=vec2(off.x<0.?-.115:.115,(off.y-2.)*.022); p.xy-=sl*p.z*scl.z/scl.x; off.xy-=sl*off.z;', frag: 'c=mix(c,vec3(1.),.3)*1.5; a=smoothstep(110.,40.,vD)*smoothstep(-6.,6.,vD)*(.35+.4*min(uGo,2.));' }));
   const L = []; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) L.push({ x: s * 1.72, y: -0.1, z: i * 12 + 4, tint: s < 0 ? a : b });
-  scene.add(stream(new Solid().box(0.05, 0.05, 0.8, { tint: 1, glow: 1 }).geo(), L, 108, { add: true, order: 5, near: 8, deform: 'off.x*=uLane;', frag: 'c=mix(c,vec3(1.),.45)*(2.2+2.*uBeat); a=smoothstep(95.,50.,vD);' }));
+  old(stream(new Solid().box(0.05, 0.05, 0.8, { tint: 1, glow: 1 }).geo(), L, 108, { add: true, order: 5, near: 8, deform: 'off.x*=uLane;', frag: 'c=mix(c,vec3(1.),.45)*(2.2+2.*uBeat); a=smoothstep(95.,50.,vD);' }));
   if (!rocks) return;
   [11, 23, 37].forEach((s, j) => { const Q = rng(s), K = [], n = j === 2 ? 4 : 13; for (let i = 0; i < n * rocks; i++) { const k = Q() < 0.5 ? -1 : 1, big = j === 2; K.push({ x: k * (big ? 9 + Q() * 8 : 2.9 + Math.pow(Q(), 1.3) * 7), y: big ? -7 + Q() * 16 : -4.5 + Q() * 11, z: (i + Q()) * 170 / (n * rocks), s: big ? 2.6 + Q() * 2.4 : 0.16 + Math.pow(Q(), 3) * 1.25, seed: Q() }); }
     scene.add(stream(new Solid().add(rock(s), { c: stone }).geo(), K, 170, { fly: 'rock', speed: 0.8 + j * 0.12, uniforms: { tZ: scene.userData.tZ }, fhead: 'uniform sampler2D tZ;', deform: 'float fz=-off.z; off.x+=(off.x<0.?-1.:1.)*fz*.085; off.y+=(fract(seed*7.3)-.40)*fz*.40; scl*=smoothstep(168.,120.,fz); float ta=uTime*(.22+seed*.5)*(scl.x>2.?.25:1.)+seed*40.; p.xy=rot(ta)*p.xy; n.xy=rot(ta)*n.xy; p.yz=rot(ta*.7)*p.yz; n.yz=rot(ta*.7)*n.yz;',

@@ -25,6 +25,17 @@ function gem(rings, k = 1) {
   if (out < 0) { const a = P.array; for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } g.computeVertexNormals(); }
   return g;
 }
+/** A block with soft corners: seen from the front a square with round corners (r), its rims rounded too (e). h: half the side, d: half the depth. */
+function soft(h, r, e, d = h) {
+  const N = 9, M = 5, ring = (k, z, a) => { const o = []; for (let q = 0; q < 4; q++) for (let i = 0; i <= N; i++) { const t = (q + i / N) * Math.PI / 2, x = Math.cos(t), y = Math.sin(t), sx = q === 0 || q === 3 ? 1 : -1, sy = q < 2 ? 1 : -1, R = Math.max(0.004, r - k); o.push([sx * (h - r) + x * R, sy * (h - r) + y * R, z, x * Math.cos(a), y * Math.cos(a), Math.sin(a)]); } return o; };
+  const L = []; for (let i = 0; i <= M; i++) { const a = Math.PI / 2 * (1 - i / M); L.push(ring(e * (1 - Math.cos(a)), d - e + e * Math.sin(a), a)); } for (let i = 0; i <= M; i++) { const a = -Math.PI / 2 * i / M; L.push(ring(e * (1 - Math.cos(a)), -d + e + e * Math.sin(a), a)); }
+  const p = [], n = [], T = (...q) => q.forEach((v) => { p.push(v[0], v[1], v[2]); n.push(v[3], v[4], v[5]); }), c = L[0].length;
+  for (let j = 0; j < L.length - 1; j++) for (let i = 0; i < c; i++) { const k = (i + 1) % c, A = L[j], B = L[j + 1]; T(A[i], B[i], B[k]); T(A[i], B[k], A[k]); }
+  const F = L[0], K = L[L.length - 1]; for (let i = 0; i < c; i++) { const k = (i + 1) % c; T([0, 0, d, 0, 0, 1], F[i], F[k]); T([0, 0, -d, 0, 0, -1], K[k], K[i]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n), 3)); return g;
+}
+/** One corner of the cage: it follows the round corner of the block. */
+const claw = (x, y, h, r, w, l) => { const o = [], N = 7; for (let i = 0; i <= N; i++) { const t = i / N * Math.PI / 2; o.push([h - r + Math.cos(t) * r, h - r + Math.sin(t) * r]); } o.unshift([h, l]); o.push([l, h], [l, h - w]); const R = Math.max(0.02, r - w); for (let i = N; i >= 0; i--) { const t = i / N * Math.PI / 2; o.push([h - w - R + Math.cos(t) * R, h - w - R + Math.sin(t) * R]); } o.push([h - w, l]); const q = o.map(([a, b]) => [a * x, b * y]); return x * y < 0 ? q.reverse() : q; };
 const STONE = [[0.35, 0.09, 0.5], [0.45, 0.13, 0.36], [0.5, 0.17, 0.14], [0.5, 0.17, 0.02], [0.34, 0.12, -0.3], [0.12, 0.04, -0.52]];
 function boulder(k = 1) {
   const g = new THREE.SphereGeometry(1, 30, 20), P = g.attributes.position;
@@ -32,13 +43,13 @@ function boulder(k = 1) {
   g.computeVertexNormals(); return g;
 }
 export const STYLES = {
-  energia: { name: 'Energia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.075), { tint: 1 }), 0.515, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.1)).geo() },
+  energia: { name: 'Energia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.2, 0.085), { tint: 1 }), 0.515, 0.96).geo(), hull: () => new Solid().add(soft(0.536, 0.235, 0.1, 0.515)).geo() },
   nucleo: { name: 'Nucleo', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build() {
-    const s = new Solid().add(rb(0.86, 0.86, 0.86, 0.05), { tint: 1 });
-    for (const x of [-1, 1]) for (const y of [-1, 1]) { s.add(rb(0.36, 0.13, 1, 0.03), { c: '#2a3148', c2: '#59658a', at: [x * 0.33, y * 0.445, 0] }).add(rb(0.13, 0.36, 1, 0.03), { c: '#2a3148', c2: '#59658a', at: [x * 0.445, y * 0.33, 0] }).box(0.05, 0.05, 0.03, { c: '#ffffff', glow: 1, at: [x * 0.43, y * 0.43, 0.505] }); }
+    const s = new Solid().add(soft(0.43, 0.14, 0.055), { tint: 1 });
+    for (const x of [-1, 1]) for (const y of [-1, 1]) s.cut(claw(x, y, 0.5, 0.2, 0.125, 0.13), 1, { c: '#2a3148', c2: '#59658a' }).add(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 10), { c: '#ffffff', glow: 1, at: [x * 0.375, y * 0.375, 0.505], rot: [Math.PI / 2, 0, 0] });
     return arrow(s, 0.52, 0.92).geo();
-  }, hull: () => new Solid().add(rb(1.09, 1.09, 1.04, 0.08)).geo() },
-  materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.045), { tint: 1 }), 0.515, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.07)).geo() },
+  }, hull: () => new Solid().add(soft(0.54, 0.235, 0.05, 0.52)).geo() },
+  materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.2, 0.075), { tint: 1 }), 0.515, 0.96).geo(), hull: () => new Solid().add(soft(0.536, 0.235, 0.09, 0.515)).geo() },
   cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
   cubo: { name: 'Cubo', space: 1, any: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.09), { tint: 1 }), 0.505, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.12)).geo() },
   satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
@@ -113,6 +124,8 @@ vec3 inside(vec3 P,vec3 D,vec3 hand,float in_){ vec3 s=vec3(0.),deep=hand*hand*v
 /** The face left by the cut: it burns in the middle, and cools at the rim. */
 vec3 section(vec3 P,vec3 hand,float in_){ vec2 f=flow(P*1.2); float m=max(max(abs(P.x),abs(P.y)),abs(P.z))/in_; vec3 c=mix(vec3(1.),mix(hand,vec3(1.),.35),smoothstep(.15,.75,m)); c=mix(c,hand*(.55+.6*f.y),smoothstep(.55,.95,m)); c+=vec3(1.)*f.x*.35*(1.-m*.7); return mix(c,vec3(1.),.75*smoothstep(.90,.95,m)*smoothstep(1.02,.99,m)); }
 float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x);}
+/** How far out we are in a square with round corners: h at its border. */
+float rd(vec2 p,float h,float r){ vec2 q=abs(p)-(h-r); return length(max(q,0.))+min(max(q.x,q.y),0.)+h-r; }
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
   if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
@@ -122,11 +135,11 @@ void main(){
   bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
   vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
   if(vI.y>1.5){ gl_FragColor=vec4(vI.y>2.5?uArr2:uArr,1.); return; }
-  if(uPat>9.5&&vI.y>.4){ vec3 N=normalize(vN),D=normalize(vP-vE),lr=mix(uB,uA,smoothstep(-.6,.6,N.x+N.y*.5)); float m=max(abs(vP.x),abs(vP.y)),fw=fwidth(m),up=dot(N,normalize(vec3(-.35,.8,.3)));
+  if(uPat>9.5&&vI.y>.4){ vec3 N=normalize(vN),D=normalize(vP-vE),lr=mix(uB,uA,smoothstep(-.6,.6,N.x+N.y*.5)); float m=uPat>10.5&&uPat<11.5?rd(vP.xy,.43,.14):rd(vP.xy,.5,.2),fw=fwidth(m),up=dot(N,normalize(vec3(-.35,.8,.3)));
     if(uPat>11.5){ vec3 g=vP*vec3(2.7,2.7,2.7)+vF.x*9.; g+=.18*sin(g.yzx*2.3); vec3 i0=floor(g),id=i0,o0=vec3(0.); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 n=i0+vec3(x,y,z),o=fract(sin(vec3(dot(n,vec3(127.1,311.7,74.7)),dot(n,vec3(269.5,183.3,246.1)),dot(n,vec3(113.5,271.9,124.6))))*43758.5),d=abs(g-n-o*.9); float e=max(max(d.x,d.y),d.z)*.6+length(d)*.5; if(e<a){ b=a; a=e; id=n; o0=o; } else if(e<b) b=e; }
       float cr=1.-smoothstep(.02,.085+fw*2.,b-a),gl=exp(-(b-a)*7.); vec3 M=normalize(N+(o0-.5)*1.15); float li=smoothstep(-.35,.95,dot(M,normalize(vec3(-.4,.75,.55)))),sp=pow(max(0.,dot(reflect(D,M),normalize(vec3(-.3,.8,.5)))),14.);      // splinters pressed together, each with its own face; what is inside shines through the cracks
-      vec3 k=mix(hand*hand*vec3(.34,.26,.42),hand*1.02,li*(.55+.45*o0.x)); k+=mix(hand,vec3(1.),.7)*sp*.55+lr*.08*(1.-abs(N.z)); k+=hand*gl*(.35+.30*uBeat); k=mix(k,mix(hand,vec3(1.),.72+.2*uBeat),cr*.92); float ed=1.-smoothstep(.008,.008+fw*1.3,abs(m-.462)); gl_FragColor=vec4(mix(k,mix(hand,vec3(1.),.5),ed*.55*step(.93,N.z)),1.); return; }
-    float in_=uPat>10.5?.43:.5; c=inside(vP,D,hand,in_); float e1=in_-.075,ed=1.-smoothstep(.010,.010+fw*1.3,abs(m-e1)),fr=step(.93,N.z);
+      vec3 k=mix(hand*hand*vec3(.34,.26,.42),hand*1.02,li*(.55+.45*o0.x)); k+=mix(hand,vec3(1.),.7)*sp*.55+lr*.08*(1.-abs(N.z)); k+=hand*gl*(.35+.30*uBeat); k=mix(k,mix(hand,vec3(1.),.72+.2*uBeat),cr*.92); float ed=1.-smoothstep(.008,.008+fw*1.3,abs(m-.412)); gl_FragColor=vec4(mix(k,mix(hand,vec3(1.),.5),ed*.55*step(.93,N.z)),1.); return; }
+    float in_=uPat>10.5?.43:.5; c=inside(vP,D,hand,in_); float e1=in_-(uPat>10.5?.062:.095),ed=1.-smoothstep(.010,.010+fw*1.3,abs(m-e1)),fr=step(.93,N.z);
     c=mix(c,mix(hand,vec3(1.),.62),ed*fr*.85); c+=hand*exp(-abs(m-e1)*16.)*.30*fr;                                                       // the edge that holds it
     if(fr<.5){ c=mix(hand*hand*.55,mix(hand,vec3(1.),.45),smoothstep(-.5,.9,up)); c+=lr*.22*smoothstep(.2,1.,abs(N.x)+abs(N.y)); }          // the bevel takes a little of the light of the place
     gl_FragColor=vec4(c,1.); return; }

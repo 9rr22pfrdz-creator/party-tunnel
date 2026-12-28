@@ -14,6 +14,8 @@ import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
 import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
 import { createLight } from './luce.js';
+import { createRhythm } from './ritmo.js';
+import { WORLD } from '../../../js/config.js';
 
 const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
 const WORLDS = [
@@ -32,7 +34,7 @@ const WORLDS = [
   { id: 'palco', name: 'Palco principale', art: ['stage', 340, 45], song: 'Stampede', mod: palco },
 ].filter((w) => w.mod.build);
 for (const w of WORLDS) if (w.space) w.grand = grandi[w.id];
-const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo']];
+const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo'], ['ritmo', 'Ritmo']], ROW = [4, 3, 2, 1, 0];      // ROW: how they stand in the panel, the newest first
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
 const Q = new URLSearchParams(location.search);
@@ -40,7 +42,7 @@ const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPre
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
 const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
-const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'combo')));
+const light = createLight(gl); let take = Math.max(0, TAKES.findIndex((q) => q[0] === (Q.get('v') || 'ritmo'))), rh = createRhythm();
 let picked = false, group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
 let slips = [], session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
 const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
@@ -72,7 +74,7 @@ async function begin(lead = 0.05) {
 }
 function newRound() {
   map = data[world.id][playing ? level : 'hard'];
-  thrust(); slips = take === 3 && !playing ? [[0.46, 0.30], [0.80, 1.5]].map(([p, l]) => { const n = map.notes.find((q) => q.t > map.duration * p); return [n.t - 0.2, n.t - 0.2 + l]; }) : [];   // here it slips on purpose, to show what happens
+  thrust(); slips = take >= 3 && !playing ? [[0.46, 0.30], [0.80, 1.5]].map(([p, l]) => { const n = map.notes.find((q) => q.t > map.duration * p); return [n.t - 0.2, n.t - 0.2 + l]; }) : [];   // here it slips on purpose, to show what happens
   session = new Session({ ...map, notes: map.notes.map((n) => ({ ...n })) }, { difficulty: map.difficulty, noFail: true });
   bot = playing ? null : createAutoplay({ session, getProjector: () => proj, inject: { start: (i, s, x, y, t) => { if (!slips.some(([p, q]) => t > p && t < q)) tracker.start(i, s, x, y, t); }, move: (i, x, y, t) => tracker.move(i, x, y, t), end: (i, t) => tracker.end(i, t) } });
 }
@@ -87,6 +89,7 @@ async function show(id, noteStyle) {
   if (!scenes[key]) { const s = new THREE.Scene(); try { await mod.build(s, gl); } catch (e) { console.error(e); $('#msg').textContent = 'Uno sfondo non si è caricato: ricarica la pagina.'; } scenes[key] = s; }
   if (my !== turn) return; group = w.space || 0;
   tidy(key); scene = scenes[key]; look = mod.look; for (const s of Object.values(scenes)) s.remove(noteScene); if (!look.hdr) scene.add(noteScene);
+  const beats = take === 4 && !!look.hdr; for (const s of Object.values(scenes)) s.remove(rh.group); if (beats) scene.add(rh.group); if (look.hdr) scene.traverse((o) => { if (o.name === 'old') o.visible = !beats; });      // gates and slivers in place of dust and lamps
   U.uMode.value = take === 2 ? 1 : 0; if (look.a) { U.uA.value.copy(col(look.a)); U.uB.value.copy(col(look.b)); }
   U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize(); U.uBend.value.y = look.bend ?? 0.0005;
   document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
@@ -104,7 +107,7 @@ const J = { go: 0.6, warp: 0, flash: 0, quiet: 9, last: 0, w: 0 };
 function boom(k) { const l = light.waves[J.w]; J.quiet = 0; if (l.x < 0.14) { l.y = Math.max(l.y, k); return; } J.w = (J.w + 1) % 4; light.waves[J.w].set(0, Math.min(1.5, k)); }
 function shake(dt, t, gain) { for (const [q, k] of map.bass || []) if (q > J.last && q <= t) boom(k * gain); let s = 0; for (const l of light.waves) { l.x += dt; s += l.y * Math.exp(-9 * l.x) * Math.min(1, l.x * 40); } light.thump.value = s; J.quiet += dt; }
 function drive(dt, t, b) {
-  if (take === 3) { ride(dt, t, b); return; }
+  if (take === 4) { rhythm(dt, t, b); return; } if (take === 3) { ride(dt, t, b); return; }
   const hard = U.uMode.value, E = map.events || []; if (t < J.last) J.last = t - 1e-3; shake(dt, t, take === 0 ? 0.4 : hard ? 0.95 : 0.65);
   for (const e of E) if (e.t > J.last && e.t <= t) {
     if (e.type === 'drop') { J.flash = hard ? 1 : 0.6; boom(hard ? 1.4 : 1); J.go = hard ? 5 : 3; J.warp = hard ? 1 : 0.35; }
@@ -120,7 +123,8 @@ function drive(dt, t, b) {
 /** Combo: the notes in a row are the engine. n: thrust, one more for each note; lv: how much of it we feel, 0..1; brake: the jolt of a mistake.
  *  The blocks always come at the same speed: only what is around them runs. */
 const K = { n: 0, lv: 0, brake: 0, gear: 0, last: -9, lost: 0 }; let gentle = true;
-function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.last = 0; for (const l of light.waves) l.set(9, 0); }
+function thrust() { K.n = K.lv = K.brake = K.gear = K.lost = 0; K.last = -9; light.pop.value = light.brake.value = 0; light.cutL.w = light.cutR.w = 9; U.uBoost.value = 0; J.go = 0.4; J.warp = J.flash = 0; J.last = 0; for (const l of light.waves) l.set(9, 0);
+  S.age = 9; S.k = S.pull = S.step = S.hot = 0; S.on = 0.6; light.wall.set(1, 0, 0, 0); light.shk.set(0, 0); light.thump.value = 0; light.ring.value = take === 4 ? 0 : 1; U.uPace.value = 1; rh.u.uWhite.value = rh.u.uStep.value = 0; }
 const full = () => map.notes.length / map.duration * 15;                      // fifteen seconds without mistakes, whatever the level
 function good(e) {
   K.n = Math.min(full() * 1.15, K.n + 1); light.pop.value = 0.30 + 0.85 * K.lv;
@@ -128,7 +132,7 @@ function good(e) {
 }
 function wrong(t) {
   if (t - K.last < 0.35) return; const again = t - K.last < 6; K.last = t;    // two notes lost together are one mistake
-  K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
+  K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.lost = K.n > 5 ? 1 : 0; K.n = take === 4 ? (gentle ? Math.max(0, K.gear - 1) / 4 * full() : 0) : gentle && !again ? K.n * 0.35 : 0; K.gear = Math.floor(K.n / full() * 4);
 }
 function ride(dt, t, b) {
   const E = map.events || [], to = Math.min(1, K.n / full()); if (t < J.last) J.last = t - 1e-3; shake(dt, t, (0.42 + 0.68 * K.lv) * (1 - 0.8 * K.brake));
@@ -142,8 +146,26 @@ function ride(dt, t, b) {
   U.uWarp.value = J.warp * (1 + 0.10 * beat); U.uFlash.value = J.flash; light.brake.value = K.brake; light.cutL.w += dt; light.cutR.w += dt;
   U.uCam.value.set(1 + 0.012 * beat * (1 + 1.5 * x) + 0.24 * J.warp * J.warp - 0.05 * K.brake, 0.035 * Math.sin(U.uTime.value * 0.17) + 0.04 * x * Math.sin(b * Math.PI / 16) + 0.018 * K.brake * Math.sin(U.uTime.value * 41));
 }
+/** Ritmo: everything around the lane comes at the speed of the blocks, and stays at that speed. Notes in a row only add light, one step at a time.
+ *  The sky is left in peace until the drop: it holds its breath for a beat, a white wall arrives with the drop, and the whole picture takes the blow. */
+const S = { age: 9, k: 0, pull: 0, step: 0, hot: 0, on: 0.6 };
+function slam(k) { S.age = 0; S.k = k; S.pull = 0; J.flash = Math.max(J.flash, 0.2 + 0.75 * k); S.hot = Math.max(S.hot, k); }
+function rhythm(dt, t, b) {
+  const E = map.events || [], beat = 60 / map.bpm, speed = WORLD.SPAWN_DIST / session.leadTime, pulse = U.uBeat.value; if (t < J.last) J.last = t - 1e-3;
+  const g = Math.min(4, Math.floor(K.n / full() * 4 + 1e-6)); if (g > K.gear) { S.step = 1; J.flash = Math.max(J.flash, 0.10 + 0.04 * g); } K.gear = g; K.lv += (g / 4 - K.lv) * (1 - Math.exp(-4 * dt)); K.brake *= Math.exp(-2.2 * dt); K.lost = Math.max(0, K.lost - dt);
+  let on = 0.6; for (const e of E) { if (e.t <= t) on = { drop: 1, build: 0.75, break: 0.45, fill: 0.7 }[e.type] ?? on; if (e.t > J.last && e.t <= t) { if (e.type === 'drop') slam(1); else if (e.type === 'impact') slam(0.42); } } J.last = t;
+  const nx = E.find((e) => e.t > t && e.type === 'drop'), left = nx ? nx.t - t : 99, up = E.filter((e) => e.t <= t && e.type === 'build').pop(), rise = nx && up ? Math.max(0, (t - up.t) / (nx.t - up.t)) : 0, hold = Math.min(beat, 0.62);
+  S.age += dt; const a = S.age, k = S.k; S.on += (on - S.on) * (1 - Math.exp(-2 * dt)); S.step *= Math.exp(-3 * dt); S.hot *= Math.exp(-0.5 * dt); if (left < hold) { const x = 1 - left / hold; S.pull = x * x * (3 - 2 * x); } else S.pull *= Math.exp(-25 * dt);
+  const T = 0.55, w = left < T ? 1 - left / T : a < 0.05 && k > 0.9 ? 1 + a / T : -1; light.wall.set(w < 0 ? 1 : 0.055 / Math.max(0.012, 1 - 0.945 * w), w < 0 ? 0 : Math.min(1, 0.25 + 0.9 * w), k * Math.exp(-5 * a), S.pull);
+  light.shk.set(Math.sin(a * 67), Math.cos(a * 53)).multiplyScalar(k * 0.026 * Math.exp(-5.5 * a)); J.flash *= Math.exp(-(2.9 + 3 * K.brake) * dt);
+  const punch = k * 0.34 * Math.exp(-4 * a) * Math.cos(a * 10) * Math.min(1, a * 22), roll = k * 0.10 * Math.exp(-3.6 * a) * Math.sin(a * 11);
+  U.uCam.value.set(1 + punch - 0.10 * S.pull + 0.014 * pulse, 0.035 * Math.sin(U.uTime.value * 0.17) + roll);
+  U.uMode.value = Math.min(1, 0.32 + 0.30 * K.lv + 0.5 * S.hot); U.uBoost.value = K.lv; U.uWarp.value = 0; U.uGo.value = 0.8; U.uFlash.value = J.flash; light.brake.value = K.brake * 0.55; light.cutL.w += dt; light.cutR.w += dt;
+  U.uFly.value += dt * 26 * (1.1 + 3.5 * k * Math.exp(-2.2 * a)); U.uRock.value += dt * speed; U.uPace.value = 6 / (speed * beat); rh.run(b, speed, map.bpm, dt);
+  const q = rh.u; q.uGlow.value = (0.60 + 0.26 * S.on + 0.20 * K.lv + 0.45 * S.hot + 0.2 * rise) * (1 - 0.88 * S.pull) * (1 - 0.5 * K.brake); q.uHalf.value = 0.26 + 0.16 * S.on + 0.30 * rise; q.uDense.value = Math.min(1, 0.36 + 0.50 * K.lv + 0.30 * S.hot); q.uWhite.value = k * Math.exp(-2.4 * a); q.uStep.value = S.step;
+}
 function marks() {
-  body.classList.toggle('combo', take === 3); $('#slip').innerHTML = `Se sbagli: <b>${gentle ? 'rallenti' : 'ti fermi'}</b>`;
+  body.classList.toggle('combo', take >= 3); $('#slip').innerHTML = `Se sbagli: <b>${take === 4 ? (gentle ? 'scendi di un gradino' : 'riparti da zero') : gentle ? 'rallenti' : 'ti fermi'}</b>`;
   for (const x of document.querySelectorAll('[data-v]')) x.setAttribute('aria-pressed', +x.dataset.v === take);
   body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
@@ -155,7 +177,7 @@ function layout() {
   W = innerWidth; H = innerHeight; const dpr = Math.min(devicePixelRatio || 1, 2);
   gl.setPixelRatio(dpr); gl.setSize(W, H); if (look.hdr) light.size(W * Math.max(1, dpr * 0.75), H * Math.max(1, dpr * 0.75), Q.has('fermo') ? 0 : 4, sharp); fx.width = W * dpr; fx.height = H * dpr; c2.setTransform(dpr, 0, 0, dpr, 0, 0);
   const panel = playing || body.classList.contains('clean') ? 0 : $('#panel').offsetHeight;
-  L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L);
+  L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L); rh.layout(L);
   U.uLane.value = L.laneSpacing / 0.625; U.uRes.value.set(W, H);
   let best = 1e9; for (let d = 4; d < 110; d += 1) best = Math.min(best, (L.eyeY + 0.5 + U.uBend.value.y * d * d) / (d + CAM_DIST));   // where the ground ends on the screen
   U.uHor.value.set(L.cx / W, 1 - (L.cy + (look.flat ? 0 : L.f * best)) / H);
@@ -178,9 +200,9 @@ function step(dt, t) {
   if (bot) bot.update(t);
   const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
   for (const e of ev) {
-    if (e.type === 'cut') { if (take === 3) good(e); notes.cut(e.note, e.info, take === 3 ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'cut') { if (take >= 3) good(e); notes.cut(e.note, e.info, take >= 3 ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); slashes.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, dx: e.info.dirX, dy: e.info.dirY, t: 0 }); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
     if (e.type === 'miss') notes.miss(e.note);
-    if (take === 3 && (e.type === 'miss' || e.type === 'bad')) wrong(t);
+    if (take >= 3 && (e.type === 'miss' || e.type === 'bad')) wrong(t);
   }
   // music → pictures
   const bpm = map.bpm, b = (t - map.first) * bpm / 60, f = ((b % 1) + 1) % 1, bar = (((b % 4) + 4) % 4) / 4;
@@ -204,12 +226,12 @@ function over(dt, t) {
     }
     c2.globalAlpha = 1;
   }
-  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = take === 3 && look.hdr ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
+  for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const z = take >= 3 && look.hdr ? K.lv : 0, l = L.boxPx * (0.7 + 0.9 * u) * (1 + 0.9 * z), w = (9 + 6 * z) * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
   while (slashes.length && slashes[0].t > 0.16) slashes.shift();
   c2.textAlign = 'center'; c2.textBaseline = 'middle';
   for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
   c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
-  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = take === 3 && look.hdr; q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
+  const h = session.hud(t); $('#score').textContent = h.score.toLocaleString('it-IT'); const q = $('#combo'), z = take >= 3 && look.hdr; q.textContent = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : ''; q.classList.toggle('lost', !!(z && K.lost)); q.style.transform = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(3)})` : '';
 }
 
 // ---- touch and buttons
@@ -231,14 +253,14 @@ $('#colors').oninput = (e) => { const k = e.target.dataset.c; if (!k) return; CO
 $('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.paint(); marks(); keep(); };
 $('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAttribute('aria-pressed', body.classList.contains('colors')); layout(); };
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
-$('#takes').innerHTML = TAKES.map((q, i) => `<button data-v="${i}">${q[1]}</button>`).join('');
+$('#takes').innerHTML = ROW.map((i) => `<button data-v="${i}">${TAKES[i][1]}</button>`).join('');
 $('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
 $('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { K, J, light, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 notes.paint();
 (async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

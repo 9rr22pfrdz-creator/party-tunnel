@@ -14,11 +14,11 @@ const v = (value) => ({ value });
 export const U = {
   uTime: v(0), uTravel: v(0), uBend: v(new THREE.Vector2(0, 0.0005)), uBeat: v(0), uBar: v(0), uCount: v(0),
   uKick: v(0), uMid: v(0), uHigh: v(0), uHit: v(new THREE.Vector2()), uHandL: v(col('#ffe42e')), uHandR: v(col('#3dffcf')), uEnergy: v(0),
-  uProg: v(0), uFly: v(0), uGo: v(0), uWarp: v(0), uFlash: v(0), uShock: v(9), uMode: v(0), uRock: v(0), uBoost: v(0), uCam: v(new THREE.Vector2(1, 0)), uA: v(col('#ffffff')), uB: v(col('#ffffff')), uFog: v(col('#ffffff')), uFogR: v(new THREE.Vector2(30, 105)), uSun: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()),
+  uProg: v(0), uFly: v(0), uGo: v(0), uWarp: v(0), uFlash: v(0), uShock: v(9), uMode: v(0), uRock: v(0), uBoost: v(0), uPace: v(1), uCam: v(new THREE.Vector2(1, 0)), uA: v(col('#ffffff')), uB: v(col('#ffffff')), uFog: v(col('#ffffff')), uFogR: v(new THREE.Vector2(30, 105)), uSun: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()),
   uShade: v(col('#888888')), uLane: v(1), uRes: v(new THREE.Vector2(1, 1)), uHor: v(new THREE.Vector2(0.5, 0.5)),
 };
 const UNI = /* glsl */`
-uniform float uRock,uBoost,uProg,uFly,uGo,uWarp,uFlash,uShock,uMode,uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec2 uCam; uniform vec3 uA,uB,uFog,uSun,uShade,uHandL,uHandR;
+uniform float uPace,uRock,uBoost,uProg,uFly,uGo,uWarp,uFlash,uShock,uMode,uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec2 uCam; uniform vec3 uA,uB,uFog,uSun,uShade,uHandL,uHandR;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
