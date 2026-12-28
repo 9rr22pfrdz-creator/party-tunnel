@@ -23,7 +23,7 @@ float puff(vec2 p,float y,float sp,float sd){float x=p.x*1.6+uTime*sp+sd;float h
   const path = new THREE.Group(); scene.add(path);
   for (const k of [-1, 1]) {
     const c1 = k < 0 ? '#ffb14a' : '#35b9c4', c2 = k < 0 ? '#e8743f' : '#2487a8';
-    const m = ground({ width: 1.12, x: k * 0.625, y: -0.12, order: 1, transparent: true, frag: `float b=q.y/1.5,f=fract(b),id=h1(floor(b)); vec3 A=${glsl(c1)},B=${glsl(c2)}; c=mix(A,B,.25+.55*id); c=mix(c,A*1.12,step(.93,h1(floor(b)+5.))*.6);
+    const m = ground({ dim: 0.5, width: 1.12, x: k * 0.625, y: -0.12, order: 1, transparent: true, frag: `float b=q.y/1.5,f=fract(b),id=h1(floor(b)); vec3 A=${glsl(c1)},B=${glsl(c2)}; c=mix(A,B,.25+.55*id); c=mix(c,A*1.12,step(.93,h1(floor(b)+5.))*.6);
       float e=abs(q.x-(${(k * 0.625).toFixed(3)})*uLane); c=mix(c,vec3(1.,.95,.82),band(.44*uLane,.50*uLane,e)*.9); c=mix(c,vec3(1.,.95,.82),uHit.${k < 0 ? 'x' : 'y'}*.55*(1.-smoothstep(0.,14.,d))); c*=1.-.28*S(.93,f); a=1.-S(.965,f)*smoothstep(60.,10.,d); c=mix(c,${glsl('#ff9e63')},smoothstep(30.,100.,d)*.85);` });
     path.add(m);
   }

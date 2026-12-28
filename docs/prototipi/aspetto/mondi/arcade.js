@@ -20,7 +20,7 @@ export function build(scene) {
   const path = new THREE.Group(); path.name = 'path'; scene.add(path);
   for (const k of [-1, 1]) {
     const A = k < 0 ? '#ff9f45' : '#22b8d6', B = k < 0 ? '#ffb765' : '#4ccfe6';
-    path.add(ground({ width: 1.14, x: k * 0.625, y: -0.1, order: 1, frag: `vec2 l=vec2((q.x/uLane-(${(k * 0.625).toFixed(3)}))/.57,q.y/.57); vec2 t=floor(vec2(l.x*2.+2.,l.y*2.)); float m=mod(t.x+t.y,2.); float soft=smoothstep(50.,14.,d); c=mix(${glsl(A)},${glsl(B)},mix(.5,m,soft)); vec2 f=fract(vec2(l.x*2.,l.y*2.)); c=mix(c,vec3(1.),step(.86,f.y)*.28*soft); float e=abs(l.x); c=mix(c,${glsl('#fff6ff')},step(.9,e)); float run=step(fract(q.y/12.-uTime*.0),.5); c=mix(c,vec3(1.),uHit.${k < 0 ? 'x' : 'y'}*.6*(1.-smoothstep(0.,14.,d))); c=mix(c,${glsl('#ffc9e0')},smoothstep(28.,95.,d)*.9);` }));
+    path.add(ground({ dim: 0.5, width: 1.14, x: k * 0.625, y: -0.1, order: 1, frag: `vec2 l=vec2((q.x/uLane-(${(k * 0.625).toFixed(3)}))/.57,q.y/.57); vec2 t=floor(vec2(l.x*2.+2.,l.y*2.)); float m=mod(t.x+t.y,2.); float soft=smoothstep(50.,14.,d); c=mix(${glsl(A)},${glsl(B)},mix(.5,m,soft)); vec2 f=fract(vec2(l.x*2.,l.y*2.)); c=mix(c,vec3(1.),step(.86,f.y)*.28*soft); float e=abs(l.x); c=mix(c,${glsl('#fff6ff')},step(.9,e)); float run=step(fract(q.y/12.-uTime*.0),.5); c=mix(c,vec3(1.),uHit.${k < 0 ? 'x' : 'y'}*.6*(1.-smoothstep(0.,14.,d))); c=mix(c,${glsl('#ffc9e0')},smoothstep(28.,95.,d)*.9);` }));
     const side = new Solid().box(0.02, 0.4, 0.6, { tint: 1 }).geo(); void side;
   }
   // the hills: columns that follow the music

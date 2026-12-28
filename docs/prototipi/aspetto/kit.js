@@ -14,11 +14,11 @@ const v = (value) => ({ value });
 export const U = {
   uTime: v(0), uTravel: v(0), uBend: v(new THREE.Vector2(0, 0.0005)), uBeat: v(0), uBar: v(0), uCount: v(0),
   uKick: v(0), uMid: v(0), uHigh: v(0), uHit: v(new THREE.Vector2()), uEnergy: v(0),
-  uFog: v(col('#ffffff')), uFogR: v(new THREE.Vector2(30, 105)), uSun: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()),
+  uProg: v(0), uFog: v(col('#ffffff')), uFogR: v(new THREE.Vector2(30, 105)), uSun: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()),
   uShade: v(col('#888888')), uLane: v(1), uRes: v(new THREE.Vector2(1, 1)), uHor: v(new THREE.Vector2(0.5, 0.5)),
 };
 const UNI = /* glsl */`
-uniform float uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec3 uFog,uSun,uShade;
+uniform float uProg,uTime,uTravel,uBeat,uBar,uCount,uKick,uMid,uHigh,uEnergy,uLane; uniform vec2 uBend,uHit,uFogR,uRes,uHor; uniform vec3 uFog,uSun,uShade;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
@@ -118,10 +118,10 @@ export function stream(geo, items, period, o = {}) {
   m.frustumCulled = false; if (o.order) m.renderOrder = o.order; return m;
 }
 /** The ground: a long strip; frag gets q = (x, z that runs with the road), d = distance, and writes c. */
-export function ground({ width = 160, y = 0, far = 120, frag, head = '', order = 0, transparent, x = 0 }) {
+export function ground({ width = 160, y = 0, far = 120, dim = 1, frag, head = '', order = 0, transparent, x = 0 }) {
   const g = new THREE.PlaneGeometry(width, far + 12, 1, 90); g.rotateX(-Math.PI / 2); g.translate(x, y, 12 - (far + 12) / 2);
   const m = new THREE.Mesh(g, material(/* glsl */`varying vec2 vQ; varying float vD; ${UNI} void main(){vec4 w=modelMatrix*vec4(position,1.);vQ=vec2(w.x,-w.z+uTravel);vD=max(0.,-w.z);gl_Position=projectionMatrix*viewMatrix*vec4(bend(w.xyz),1.);}`,
-    /* glsl */`varying vec2 vQ; varying float vD; ${UNI}${FRAG}${head} void main(){vec2 q=vQ;float d=vD,a=1.;vec3 c=vec3(0.);${frag} gl_FragColor=vec4(c,a);}`, { transparent }));
+    /* glsl */`varying vec2 vQ; varying float vD; ${UNI}${FRAG}${head} void main(){vec2 q=vQ;float d=vD,a=1.;vec3 c=vec3(0.);${frag} ${dim < 1 ? `c=mix(vec3(dot(c,vec3(.33))),c,.7)*mix(${dim.toFixed(2)},1.,smoothstep(25.,90.,d));` : ''} gl_FragColor=vec4(c,a);}`, { transparent }));
   m.frustumCulled = false; m.renderOrder = order; return m;
 }
 /** The sky: the whole screen, behind everything. p = place from the horizon in widths of the short side (y up), uv 0..1. */

@@ -10,8 +10,14 @@ import * as tramonto from './mondi/tramonto.js';
 import * as arcade from './mondi/arcade.js';
 import * as notte from './mondi/notte.js';
 import * as palco from './mondi/palco.js';
+import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 
+const ico = (x) => `<svg viewBox="0 0 80 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="80" height="46" fill="#05070f"/>${[[9, 8], [22, 30], [36, 6], [51, 38], [66, 10], [73, 27], [44, 19]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${0.5 + (i % 3) * 0.25}" fill="#fff"/>`).join('')}${x}</svg>`;
 const WORLDS = [
+  { id: 'terra', space: 1, brano: 'tramonto', name: 'Alba sulla Terra', svg: ico('<circle cx="22" cy="58" r="42" fill="#0b2a5c"/><circle cx="22" cy="58" r="42" fill="none" stroke="#7db4ff" stroke-width="2"/><circle cx="52" cy="28" r="5" fill="#ffe2b0"/><circle cx="52" cy="28" r="10" fill="#ff9d4a" opacity=".35"/>'), song: 'Tropic Voltage', mod: terra },
+  { id: 'anelli', space: 1, brano: 'arcade', name: 'Gli anelli', svg: ico('<circle cx="42" cy="22" r="11" fill="#d98b6a"/><path d="M32 18h20M31 24h22" stroke="#f3d3b0" stroke-width="2.5"/><ellipse cx="42" cy="22" rx="25" ry="6" fill="none" stroke="#f1e2cd" stroke-width="2.4" transform="rotate(-16 42 22)" stroke-dasharray="72 26" stroke-dashoffset="-1"/>'), song: 'Pixel Rush', mod: anelli },
+  { id: 'buco', space: 1, brano: 'notte', name: 'Il buco nero', svg: ico('<circle cx="40" cy="22" r="13" fill="none" stroke="#ff9a3d" stroke-width="4"/><circle cx="40" cy="22" r="10.5" fill="#000"/><ellipse cx="40" cy="24" rx="30" ry="2.6" fill="#ffd9a0"/>'), song: 'Midnight Cowbell', mod: buco },
+  { id: 'galassia', space: 1, brano: 'palco', name: 'La galassia', svg: ico('<g transform="rotate(-24 36 22)"><ellipse cx="36" cy="22" rx="28" ry="9" fill="#5a4bd0" opacity=".55"/><ellipse cx="36" cy="22" rx="17" ry="5.5" fill="#a58bff" opacity=".7"/><ellipse cx="36" cy="22" rx="7" ry="3.6" fill="#ffe6bd"/></g><circle cx="69" cy="35" r="7" fill="#4fb3c4"/>'), song: 'Stampede', mod: galassia },
   { id: 'tramonto', name: 'Festa al tramonto', art: ['sunset', 28, 325], song: 'Tropic Voltage', mod: tramonto },
   { id: 'arcade', name: 'Sala giochi', art: ['arcade', 150, 300], song: 'Pixel Rush', mod: arcade },
   { id: 'notte', name: 'Città di notte', art: ['night', 255, 190], song: 'Midnight Cowbell', mod: notte },
@@ -24,7 +30,7 @@ const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPre
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
 const noteScene = new THREE.Scene(), notes = createNotes(noteScene);
-let world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
+let group = 1, turn = 0, world = null, scene = null, look = null, L = null, proj = null, W = 1, H = 1;
 let session = null, bot = null, playing = false, level = 'hard', data = {}, map = null, offset = 0, startAt = 0, node = null, buf = {}, clock = 0, loading = 0;
 const tracker = new BladeTracker(), pops = [], slashes = [], hit = { L: 0, R: 0 };
 
@@ -48,7 +54,7 @@ async function begin(lead = 0.05) {
   if (!ac) return;
   body.classList.add('wait');
   try {
-    const b = await song(world.id); if (my !== loading) return;
+    const b = await song(world.brano || world.id); if (my !== loading) return;
     node = ac.createBufferSource(); node.buffer = b; node.connect(gain); startAt = ac.currentTime + lead; node.start(startAt);
   } catch (e) { $('#msg').textContent = 'La musica non si è caricata: ricarica la pagina.'; }
   body.classList.remove('wait');
@@ -63,14 +69,17 @@ function newRound() {
 const scenes = {};
 async function show(id, noteStyle) {
   world = WORLDS.find((w) => w.id === id) || WORLDS[0];
-  if (!data[world.id]) data[world.id] = await (await fetch(`./brani/${world.id}.json`)).json();
-  if (!scenes[world.id]) { const s = new THREE.Scene(); world.mod.build(s); scenes[world.id] = s; }
+  const my = ++turn, w = world, src = w.brano || w.id; stopSound(); session = null; body.classList.add('wait');
+  if (!data[w.id]) data[w.id] = await (await fetch(`./brani/${src}.json`)).json();
+  if (!scenes[world.id]) { const s = new THREE.Scene(); await w.mod.build(s, gl); scenes[w.id] = s; }
+  if (my !== turn) return; group = w.space || 0;
   scene = scenes[world.id]; look = world.mod.look; for (const s of Object.values(scenes)) if (s !== scene) s.remove(noteScene); scene.add(noteScene);
-  U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize();
+  U.uFog.value.copy(col(look.fog)); U.uFogR.value.set(...look.fogR); U.uShade.value.copy(col(look.shade)); U.uSun.value.set(...look.sun).normalize(); U.uBend.value.y = look.bend ?? 0.0005;
   document.documentElement.style.setProperty('--ink', look.ui); document.querySelector('meta[name=theme-color]').content = look.ui;
-  notes.setStyle(noteStyle || look.notes); layout(); marks(); $('#song').textContent = world.song; begin();
+  const st = noteStyle || (STYLES[notes.style].space && w.space ? notes.style : look.notes); notes.setStyle(st); layout(); marks(); $('#song').textContent = world.song; begin();
 }
 function marks() {
+  body.classList.toggle('space', !!group); for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-pressed', +b.dataset.g === group);
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
@@ -82,7 +91,7 @@ function layout() {
   L = computeLayout(W, H, { top: 54, bottom: Math.min(panel, H * 0.4) }); proj = makeProjector(L); applyCamera(camera, L); notes.setLayout(L);
   U.uLane.value = L.laneSpacing / 0.625; U.uRes.value.set(W, H);
   let best = 1e9; for (let d = 4; d < 110; d += 1) best = Math.min(best, (L.eyeY + 0.5 + U.uBend.value.y * d * d) / (d + CAM_DIST));   // where the ground ends on the screen
-  U.uHor.value.set(L.cx / W, 1 - (L.cy + L.f * best) / H);
+  U.uHor.value.set(L.cx / W, 1 - (L.cy + (look.flat ? 0 : L.f * best)) / H);
   for (const s of Object.values(scenes)) s.traverse((o) => { if (o.name === 'path') o.scale.x = U.uLane.value; });
 }
 
@@ -107,9 +116,9 @@ function step(dt, t) {
   const bpm = map.bpm, b = (t - map.first) * bpm / 60, f = ((b % 1) + 1) % 1, bar = (((b % 4) + 4) % 4) / 4;
   if (an && node) { an.getByteFrequencyData(fb); const av = (p, q) => { let s = 0; for (let i = p; i < q; i++) s += fb[i]; return s / (q - p) / 255; }; lv.kick += (Math.max(0, av(1, 4) - 0.45) * 1.8 - lv.kick) * 0.5; lv.mid += (av(6, 40) - lv.mid) * 0.35; lv.high += (av(60, 160) - lv.high) * 0.35; }
   else { lv.kick = Math.exp(-3.5 * f) * 0.8; lv.mid = 0.45 + 0.2 * Math.sin(b * 1.7); lv.high = 0.3 + 0.2 * Math.exp(-6 * ((b * 2 % 1 + 1) % 1)); }
-  U.uTime.value += dt; U.uTravel.value = b * look.step; U.uBeat.value = Math.exp(-4.2 * f); U.uBar.value = Math.exp(-5 * bar); U.uCount.value = Math.floor(b); U.uKick.value = lv.kick; U.uMid.value = lv.mid; U.uHigh.value = lv.high;
+  U.uProg.value = Math.max(0, Math.min(1, t / map.duration)); U.uTime.value += dt; U.uTravel.value = b * look.step; U.uBeat.value = Math.exp(-4.2 * f); U.uBar.value = Math.exp(-5 * bar); U.uCount.value = Math.floor(b); U.uKick.value = lv.kick; U.uMid.value = lv.mid; U.uHigh.value = lv.high;
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
-  sway += dt; U.uBend.value.x = 0.00075 * Math.sin(sway * 0.23) + 0.0003 * Math.sin(sway * 0.61);
+  sway += dt; U.uBend.value.x = (look.flat ? 0.5 : 1) * 0.00075 * Math.sin(sway * 0.23) + 0.0003 * Math.sin(sway * 0.61);
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
   gl.render(scene, camera); over(dt, t);
 }
@@ -117,10 +126,12 @@ function over(dt, t) {
   c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
   for (const b of tracker.list()) {                                 // the thumb leaves a ribbon, no light sword
     const p = b.points.filter((q) => q.t > t - 0.15); if (p.length < 2) continue; const h = HANDS[b.side];
-    for (const [w, color] of [[20, look.ui], [14, h.hot], [5, '#ffffff']]) {
+    for (const [w, color, al] of look.dark ? [[26, h.hot, 0.16], [15, h.hot, 0.55], [5, '#ffffff', 1]] : [[20, look.ui, 1], [14, h.hot, 1], [5, '#ffffff', 1]]) {
+      c2.globalAlpha = al;
       const A = [], B = []; for (let i = 0; i < p.length; i++) { const q = p[Math.max(0, i - 1)], r = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(r.x - q.x, r.y - q.y) || 1, k = Math.max(0, 1 - (t - p[i].t) / 0.15) * w / 2, nx = -(r.y - q.y) / l * k, ny = (r.x - q.x) / l * k; A.push([p[i].x + nx, p[i].y + ny]); B.unshift([p[i].x - nx, p[i].y - ny]); }
       c2.fillStyle = color; c2.beginPath(); [...A, ...B].forEach((q, i) => (i ? c2.lineTo(...q) : c2.moveTo(...q))); c2.closePath(); c2.fill();
     }
+    c2.globalAlpha = 1;
   }
   for (const s of slashes) { s.t += dt; const u = s.t / 0.16; if (u >= 1) continue; const l = L.boxPx * (0.7 + 0.9 * u), w = 9 * (1 - u); c2.fillStyle = '#fff'; c2.beginPath(); c2.moveTo(s.x - s.dx * l, s.y - s.dy * l); c2.lineTo(s.x - s.dy * w, s.y + s.dx * w); c2.lineTo(s.x + s.dx * l, s.y + s.dy * l); c2.lineTo(s.x + s.dy * w, s.y - s.dx * w); c2.fill(); }
   while (slashes.length && slashes[0].t > 0.16) slashes.shift();
@@ -138,14 +149,15 @@ for (const k of ['pointerup', 'pointercancel']) $('#fx').addEventListener(k, (e)
 for (const k of ['touchstart', 'touchmove']) document.addEventListener(k, (e) => { if (playing && e.target === fx) e.preventDefault(); }, { passive: false });
 function play(on) { sound(); playing = on; body.classList.toggle('play', on); body.classList.remove('clean', 'end'); layout(); marks(); begin(on ? 1.8 : 0.05); }
 function finish() { const r = session.results(); $('#res').innerHTML = ''; const b = document.createElement('b'); b.textContent = `${Math.round(r.accuracy)}%`; $('#res').append(b, ` ${r.hits} note su ${r.total}`); stopSound(); playing = false; body.classList.remove('play'); body.classList.add('end'); layout(); begin(); }
-$('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}">${cover(...w.art)}<span>${w.name}</span></button>`).join('');
-$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}">${s.name}</button>`).join('');
+$('#worlds').innerHTML = WORLDS.map((w) => `<button data-w="${w.id}" class="${w.space ? 'sp' : 'al'}">${w.svg || cover(...w.art)}<span>${w.name}</span></button>`).join('');
+$('#styles').innerHTML = Object.entries(STYLES).map(([k, s]) => `<button data-n="${k}" class="${s.space ? 'sp' : 'al'}">${s.name}</button>`).join('');
 $('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) { sound(); body.classList.remove('end'); show(b.dataset.w); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
 $('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
+$('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
-addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (session) begin(); });
+addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
 window.__p = { step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 (async () => { await show(Q.get('m') || WORLDS[0].id, Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

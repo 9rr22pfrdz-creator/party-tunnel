@@ -13,7 +13,36 @@ const arrow = (s, z, big = 1) => s.cut(V(0.375, 0.375 * big, 0.17, 0.15).map(([x
   .cut(V(0.36, 0.345 * big, 0.145, 0.15), 0.07, { c: '#ffffff', glow: 1, at: [0, 0, z + 0.012] });
 
 // aInfo.y (tint): 0 its own colour, 1 the colour of the hand, 0.5 a darker shade of it
+/** Rings of eight corners, one behind the other: a cut stone. [half, corner, z] */
+function gem(rings, k = 1) {
+  const R = rings.map(([h, c, z]) => [[h - c, h], [h, h - c], [h, c - h], [h - c, -h], [c - h, -h], [-h, c - h], [-h, h - c], [c - h, h]].map(([x, y]) => [x * k, y * k, z * k])), p = [], T = (...q) => q.forEach((a) => p.push(...a));
+  for (let i = 0; i + 1 < R.length; i++) for (let j = 0; j < 8; j++) { const a = R[i][j], b = R[i][(j + 1) % 8], c = R[i + 1][j], d = R[i + 1][(j + 1) % 8]; T(a, b, c); T(b, d, c); }
+  for (let j = 1; j < 7; j++) { T(R[0][0], R[0][j + 1], R[0][j]); const e = R[R.length - 1]; T(e[0], e[j], e[j + 1]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.computeVertexNormals();
+  const N = g.attributes.normal, P = g.attributes.position; let out = 0; for (let i = 0; i < P.count; i++) out += N.getX(i) * P.getX(i) + N.getY(i) * P.getY(i) + N.getZ(i) * P.getZ(i);
+  if (out < 0) { const a = P.array; for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } g.computeVertexNormals(); }
+  return g;
+}
+const STONE = [[0.35, 0.09, 0.5], [0.45, 0.13, 0.36], [0.5, 0.17, 0.14], [0.5, 0.17, 0.02], [0.34, 0.12, -0.3], [0.12, 0.04, -0.52]];
+function boulder(k = 1) {
+  const g = new THREE.SphereGeometry(1, 30, 20), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), m = Math.pow(x ** 4 + y ** 4 + z ** 4, 0.25), w = 1 + 0.045 * Math.sin(x * 5 + 1) + 0.05 * Math.sin(y * 6 + z * 3) + 0.035 * Math.sin(x * 11 - y * 7); P.setXYZ(i, x / m * 0.49 * w * k, y / m * 0.49 * w * k, z / m * 0.47 * k); }
+  g.computeVertexNormals(); return g;
+}
 export const STYLES = {
+  cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
+  satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
+    const s = new Solid().add(rb(0.62, 0.9, 0.6, 0.07), { tint: 1 });
+    for (const y of [-0.41, 0.41]) s.add(rb(0.66, 0.1, 0.64, 0.03), { c: '#dfe5ee', at: [0, y, 0] });
+    for (const k of [-1, 1]) { s.box(0.1, 0.07, 0.07, { c: '#dfe5ee', at: [k * 0.34, 0, 0] }).box(0.25, 0.78, 0.05, { tint: 0.5, at: [k * 0.5, 0, 0] }); for (let i = 0; i < 4; i++) s.box(0.2, 0.155, 0.06, { c: '#24407e', c2: '#3a63b4', at: [k * 0.5, -0.283 + i * 0.189, 0.004] }); }
+    return arrow(s, 0.34, 0.86).geo();
+  }, hull: () => new Solid().add(rb(0.74, 1.02, 0.66, 0.08)).box(1.33, 0.86, 0.09).geo() },
+  capsula: { name: 'Capsula', space: 1, bits: 'shard', fill: '#ffffff', build() {
+    const s = new Solid().add(gem([[0.46, 0.13, 0.46], [0.5, 0.15, 0.4], [0.5, 0.15, -0.44], [0.44, 0.12, -0.5]]), { c: '#8f9bb0', c2: '#e6ebf3' });
+    s.add(gem([[0.37, 0.1, 0.51], [0.39, 0.11, 0.46], [0.39, 0.11, 0.3]]), { tint: 1 }); s.box(0.05, 1.012, 0.93, { c: '#2b3247' }); for (const x of [-0.3, 0.3]) s.box(0.1, 0.05, 0.03, { tint: 1, at: [x, -0.44, 0.47] });
+    return arrow(s, 0.545, 0.92).geo();
+  }, hull: () => new Solid().add(gem([[0.52, 0.15, 0.47], [0.55, 0.16, 0.4], [0.55, 0.16, -0.46]])).geo() },
+  meteora: { name: 'Meteora', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(boulder(), { tint: 1 }), 0.54, 0.92).geo(), hull: () => new Solid().add(boulder(1.085)).geo() },
   pacco: { name: 'Pacco regalo', bits: 'paper', fill: CREAM, build() {
     const s = new Solid().add(rb(1, 1, 1), { tint: 1 });
     s.add(rb(0.3, 1.05, 1.05, 0.05), { c: INK });
@@ -56,7 +85,7 @@ export const STYLES = {
     return arrow(s, 0.52).geo();
   }, hull: () => new Solid().add(rb(1.11, 1.11, 1.06, 0.28)).geo() },
 };
-const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4 };
+const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8 };
 
 const VERT = /* glsl */`
 attribute vec3 color; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx;
@@ -79,6 +108,12 @@ void main(){
     if(uPat>2.5&&uPat<3.5){ float k=left?S(.5,abs(fract(q.y*2.3+.25)*2.-1.)):S(.5,abs(fract((q.x-q.y)*2.)*2.-1.)); c=mix(hand,vec3(1.,.97,.9),k*.9); }
     if(uPat>3.5) c=mix(mix(hand,lite,.55),hand*.86,smoothstep(.12,.5,max(abs(vP.x),abs(vP.y))));
     if(uPat<.5) c=mix(hand,lite,step(.499,vP.y)+step(vP.x,-.499)*.6*step(.0,.1));
+    if(uPat>4.5&&uPat<5.5){ vec3 N=normalize(vN); vec2 g=(vP.xy-N.xy*.55)*1.55+vF.x; float k=abs(fract(g.x+g.y)-.5)+abs(fract(g.x-g.y)-.5); float f=.5+.5*sin(k*9.+N.x*4.+N.y*3.); vec3 dp=hand*hand*vec3(.55,.5,.6); c=mix(dp,hand,.35+.65*f); c=mix(c,lite,smoothstep(.55,.95,f)*.6);
+      float s1=pow(max(0.,dot(N,normalize(vec3(-.45,.72,.55)))),7.),s2=pow(max(0.,dot(N,normalize(vec3(.6,-.55,.6)))),9.); c+=vec3(1.)*s1*.55+hand*s2*.6; c=mix(c,hand*1.08,smoothstep(.36,.30,max(abs(vP.x),abs(vP.y)))*step(.45,vP.z)*.5); gl_FragColor=vec4(c,1.); return; }
+    if(uPat>5.5&&uPat<6.5){ vec2 g=q*7.; vec2 i=floor(g); float h=fract(sin(dot(i,vec2(12.9,78.2)))*43758.5),d=fract(g.x)+fract(g.y)>1.?1.:0.; c=mix(hand*.78,lite,.25+.55*fract(h+d*.37)); }
+    if(uPat>6.5&&uPat<7.5){ float m=max(abs(vP.x),abs(vP.y)); c=mix(lite,hand,smoothstep(.0,.36,m)); c*=1.-.25*S(.93,fract(vP.y*8.)); gl_FragColor=vec4(c,1.); return; }
+    if(uPat>7.5){ vec3 g=vP*4.2+vF.x*9.; vec3 i=floor(g); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 n=i+vec3(x,y,z); vec3 o=fract(sin(vec3(dot(n,vec3(127.1,311.7,74.7)),dot(n,vec3(269.5,183.3,246.1)),dot(n,vec3(113.5,271.9,124.6))))*43758.5); float e=length(g-n-o*.85); if(e<a){b=a;a=e;}else if(e<b)b=e; }
+      float ck=1.-smoothstep(.05,.26,b-a); float l0=smoothstep(-.3,.7,dot(vN,vec3(-.35,.7,.55))); vec3 rk=vec3(.40,.37,.40)*(.35+.9*l0)*(.75+.5*fract(a*3.)); c=mix(rk,mix(hand,vec3(1.,.97,.85),smoothstep(.6,1.,ck)*.45),ck); gl_FragColor=vec4(c,1.); return; }
   } else if(vI.y>.4) c=dark;
   float l=smoothstep(-.35,.55,dot(vN,vec3(.25,.75,.6)));
   c*=mix(mix(vec3(.55,.42,.62),vec3(1.),l),vec3(1.),vI.x);
@@ -115,10 +150,10 @@ export function createNotes(scene) {
     for (let i = 0; i < n; i++) {
       const p = bits[cur]; cur = (cur + 1) % BITS; const s = Math.random() < 0.5 ? -1 : 1, f = Math.random();
       const v = 1.2 + 3.6 * f, w = (Math.random() - 0.5) * 2.4;
-      Object.assign(p, { on: true, x: x + (Math.random() - 0.5) * 0.35, y: y + (Math.random() - 0.5) * 0.35, z: 0.1 + Math.random() * 0.3, vx: dx * v * 0.8 - dy * s * v * 0.75 + w, vy: dy * v * 0.8 + dx * s * v * 0.75 + 1.6 + w * 0.4, vz: Math.random() * 2.4,
+      Object.assign(p, { on: true, x: x + (Math.random() - 0.5) * 0.35, y: y + (Math.random() - 0.5) * 0.35, z: 0.1 + Math.random() * 0.3, vx: dx * v * 0.8 - dy * s * v * 0.75 + w, vy: dy * v * 0.8 + dx * s * v * 0.75 + (kind === 'shard' ? 0 : 1.6) + w * 0.4, vz: Math.random() * 2.4,
         rx: Math.random() * 6, ry: Math.random() * 6, wx: (Math.random() - 0.5) * 18, wy: (Math.random() - 0.5) * 18, age: 0, life: 0.55 + Math.random() * 0.5,
-        s: kind === 'paper' ? [0.09, 0.055, 0.006] : kind === 'cube' ? [0.1, 0.1, 0.1] : kind === 'drop' ? [0.075, 0.075, 0.075] : [0.045, 0.045, 0.045],
-        g: kind === 'ember' ? -1.5 : kind === 'paper' ? 5 : 9, drag: kind === 'paper' ? 2.6 : 1, c: kind === 'paper' && f < 0.75 ? PARTY[(Math.random() * 6) | 0] : f < 0.5 ? a : f < 0.85 ? b : [1, 1, 1] });
+        s: kind === 'shard' ? [0.035 + f * 0.05, 0.10 + f * 0.09, 0.03] : kind === 'paper' ? [0.09, 0.055, 0.006] : kind === 'cube' ? [0.1, 0.1, 0.1] : kind === 'drop' ? [0.075, 0.075, 0.075] : [0.045, 0.045, 0.045],
+        g: kind === 'shard' ? 0 : kind === 'ember' ? -1.5 : kind === 'paper' ? 5 : 9, drag: kind === 'paper' ? 2.6 : 1, c: kind === 'paper' && f < 0.75 ? PARTY[(Math.random() * 6) | 0] : f < 0.5 ? a : f < 0.85 ? b : [1, 1, 1] });
     }
   }
   let i = 0;
@@ -155,7 +190,7 @@ export function createNotes(scene) {
         h.age += dt; const t = h.age, u = t / 0.42; if (u >= 1) continue;
         const px = -h.dy * h.s, py = h.dx * h.s, e = 1.9 * (1 - Math.exp(-t * 5));         // away from each other, then down
         const ca = Math.cos(-h.a), sa = Math.sin(-h.a);
-        put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - 4.5 * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2);
+        put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - (STYLES[style].space ? 0 : 4.5) * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2);
       }
       halves = halves.filter((h) => h.age < 0.42);
       set.body.count = set.hull.count = i; set.body.instanceMatrix.needsUpdate = true; for (const k in set.at) set.at[k].needsUpdate = true;
