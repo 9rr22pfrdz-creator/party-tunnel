@@ -54,7 +54,7 @@ const $ = (s) => document.querySelector(s), body = document.body;
 let drop = 'auto', back = 'regia'; try { const k = localStorage.getItem('pt.drop2'); if (DROPS[k]) drop = k; const q = localStorage.getItem('pt.back2'); if (BACKS[q]) back = q; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
 const Q = new URLSearchParams(location.search); if (DROPS[Q.get('u')]) drop = Q.get('u'); if (BACKS[Q.get('z')]) back = Q.get('z');
 // the blocks that fill up when it is time to cut; the two aids to see it: the place where a cut counts, drawn over the lane, and everything five times slower
-let fill = 'bordi', rule = 'mentre', zone = Q.has('zona'), snail = Q.has('lento'); try { const k = localStorage.getItem('pt.fill'); if (FILLS[k]) fill = k; if (localStorage.getItem('pt.rule') === 'pieno') rule = 'pieno'; } catch (e) { /* private window */ }
+let fill = 'tutto', rule = 'pieno', zone = Q.has('zona'), snail = Q.has('lento'); try { const k = localStorage.getItem('pt.fill2'); if (FILLS[k]) fill = k; if (localStorage.getItem('pt.rule2') === 'mentre') rule = 'mentre'; } catch (e) { /* private window */ }
 if (FILLS[Q.get('f')]) fill = Q.get('f'); if (Q.get('r')) rule = Q.get('r') === 'pieno' ? 'pieno' : 'mentre';
 const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
@@ -197,7 +197,7 @@ function marks() {
   for (const b of document.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', b.dataset.z === back);
   for (const b of document.querySelectorAll('[data-u]')) b.setAttribute('aria-pressed', b.dataset.u === drop);
   for (const b of document.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', b.dataset.f === fill);
-  $('#slow').setAttribute('aria-pressed', snail); $('#zone').setAttribute('aria-pressed', zone); $('#rule').innerHTML = `Puoi tagliare: <b>${rule === 'pieno' ? 'quando è pieno' : 'mentre si riempie'}</b>`; $('#paint').textContent = body.classList.contains('colors') ? 'Mappe' : 'Cubi';
+  $('#slow').setAttribute('aria-pressed', snail); $('#zone').setAttribute('aria-pressed', zone); $('#rule').innerHTML = `Puoi tagliare: <b>${rule === 'pieno' ? 'quando è acceso' : 'mentre si accende'}</b>`; $('#paint').textContent = body.classList.contains('colors') ? 'Mappe' : 'Cubi';
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
 }
 function layout() {
@@ -287,7 +287,7 @@ $('#worlds').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) {
 $('#styles').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) { picked = true; notes.setStyle(b.dataset.n); marks(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
 // colours: any you like, for the block you are looking at; kept on this phone
 const keep = () => { try { localStorage.setItem('pt.colori', JSON.stringify(COLOURS)); } catch (e) { /* private window */ } };
-try { const c = JSON.parse(localStorage.getItem('pt.colori') || '{}'); for (const k in c) if (STYLES[k] && ['L', 'R', 'A'].every((q) => /^#[0-9a-f]{6}$/i.test(c[k][q]))) COLOURS[k] = { L: c[k].L, R: c[k].R, A: c[k].A }; } catch (e) { /* start colours */ }
+try { const c = JSON.parse(localStorage.getItem('pt.colori') || '{}'); for (const k in c) if (STYLES[k] && ['L', 'R', 'A'].every((q) => /^#[0-9a-f]{6}$/i.test(c[k][q]))) { const old = { L: '#ffe42e', R: '#3dffcf', A: '#ffffff' }, S = START(k); COLOURS[k] = {}; for (const q of ['L', 'R', 'A']) COLOURS[k][q] = c[k][q] === old[q] ? S[q] : c[k][q]; } } catch (e) { /* start colours */ }
 $('#colors').oninput = (e) => { const k = e.target.dataset.c; if (!k) return; COLOURS[notes.style][k] = e.target.value.toLowerCase(); notes.paint(); marks(); keep(); };
 $('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.paint(); marks(); keep(); };
 $('#paint').onclick = () => { body.classList.toggle('colors'); marks(); layout(); };
@@ -298,9 +298,9 @@ $('#back').innerHTML = '<span>Sfondo</span>' + Object.entries(BACKS).map(([k, x]
 $('#back').onclick = (e) => { const x = e.target.closest('[data-z]'); if (!x) return; sound(); back = x.dataset.z; marks(); try { localStorage.setItem('pt.back2', back); } catch (err) { /* private window */ } };
 $('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
 $('#drop').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); drop = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.drop2', drop); } catch (err) { /* private window */ } begin(); };      // from the top: in every piece the drop comes after a few seconds
-$('#fill').innerHTML = '<span>Si riempie</span>' + Object.entries(FILLS).map(([k, x]) => `<button data-f="${k}">${x}</button>`).join('');
+$('#fill').innerHTML = '<span>Si accende</span>' + Object.entries(FILLS).map(([k, x]) => `<button data-f="${k}">${x}</button>`).join('');
 $('#fill').onclick = (e) => { const x = e.target.closest('[data-f]'); if (!x) return; fill = x.dataset.f; if (STYLES[notes.style].space !== 2) notes.setStyle('contorno'); filled(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
-function filled() { notes.setFill(fill, rule); marks(); try { localStorage.setItem('pt.fill', fill); localStorage.setItem('pt.rule', rule); } catch (err) { /* private window */ } }
+function filled() { notes.setFill(fill, rule); marks(); try { localStorage.setItem('pt.fill2', fill); localStorage.setItem('pt.rule2', rule); } catch (err) { /* private window */ } }
 $('#rule').onclick = () => { rule = rule === 'pieno' ? 'mentre' : 'pieno'; filled(); };
 $('#zone').onclick = () => { zone = !zone; inked = true; marks(); };
 $('#slow').onclick = () => { snail = !snail; sound(); marks(); begin(); };

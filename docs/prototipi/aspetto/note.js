@@ -7,9 +7,12 @@ import { NOTE_SIZE, drawZ, sizeBoost } from '../../../js/render/layout.js';
 
 export const HANDS = { L: { far: '#ff9a00', hot: '#ffe42e' }, R: { far: '#00a9c9', hot: '#3dffcf' } };
 /** The colours of each block: left, right, arrow. The player of this page can change them. */
-export const COLOURS = {}, START = (st) => (st === 'cubo' ? { L: '#ffffff', R: '#ffffff', A: '#0b0b10' } : { L: '#ffe42e', R: '#3dffcf', A: '#ffffff' });
-/** How a flat block says that it is time to cut: it fills up. The arrow turns over with it, dark on the colour. */
-export const FILLS = { ora: 'Com’è ora', bordi: 'Dai bordi', centro: 'Dal centro', taglio: 'Nel verso del taglio', meta: 'Due metà', quadri: 'A quadratini', tutto: 'In dissolvenza', colpo: 'Di colpo' };
+export const COLOURS = {}, START = (st) => (st === 'cubo' ? { L: '#ffffff', R: '#ffffff', A: '#0b0b10' } : isFlat(st) ? { L: '#ff8a00', R: '#00b0dc', A: '#ffffff' } : { L: '#ffe42e', R: '#3dffcf', A: '#ffffff' });
+/** A flat block has a full colour, deep enough for a white arrow to be read on it, and a light for its rim: the light one of the same hand. */
+export const isFlat = (st) => st === 'contorno' || st === 'piatto';
+const LIGHT = { L: '#ffe42e', R: '#3dffcf' };
+/** How a flat block says that it is time to cut: it lights up with its own colour, never with white, and the arrow stays as it is. */
+export const FILLS = { tutto: 'Tutto insieme', scatto: 'Con lo scatto finale', centro: 'Dal centro', bordi: 'Dai bordi', taglio: 'Nel verso del taglio', grana: 'A granelli', strisce: 'A strisce', gradini: 'A gradini' };
 /** Full marks for the time: this many seconds before or after the right moment (the same as SCORING.TIMING_FULL_WITHIN). */
 export const RIGHT = SCORING.TIMING_FULL_WITHIN;
 const INK = '#2b0f3a', CREAM = '#fff6e0', MAX = 90, BITS = 420;
@@ -55,7 +58,7 @@ export const STYLES = {
   }, hull: () => new Solid().add(soft(0.54, 0.235, 0.05, 0.52)).geo() },
   materia: { name: 'Materia', space: 1, halo: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.2, 0.075), { tint: 1 }), 0.515, 0.96).geo(), hull: () => new Solid().add(soft(0.536, 0.235, 0.09, 0.515)).geo() },
   contorno: { name: 'Contorno', space: 2, halo: 1, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.9).geo(), hull: () => new Solid().add(soft(0.54, 0.185, 0.02, 0.51)).geo() },
-  piatto: { name: 'Piatto', space: 2, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.94).geo(), hull: () => new Solid().add(soft(0.575, 0.2, 0.02, 0.51)).geo() },
+  piatto: { name: 'Piatto', space: 2, halo: 1, bits: 'quad', fill: '#ffffff', build: () => arrow(new Solid().add(soft(0.5, 0.15, 0.02), { tint: 1 }), 0.515, 0.94).geo(), hull: () => new Solid().add(soft(0.575, 0.2, 0.02, 0.51)).geo() },
   cristallo: { name: 'Cristallo', space: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(gem(STONE), { tint: 1 }), 0.53, 0.92).geo(), hull: () => new Solid().add(gem(STONE, 1.075)).geo() },
   cubo: { name: 'Cubo', space: 1, any: 1, bits: 'shard', fill: '#ffffff', build: () => arrow(new Solid().add(rb(1, 1, 1, 0.09), { tint: 1 }), 0.505, 1).geo(), hull: () => new Solid().add(rb(1.07, 1.07, 1.03, 0.12)).geo() },
   satellite: { name: 'Satellite', space: 1, bits: 'shard', fill: '#ffffff', build() {
@@ -132,24 +135,27 @@ vec3 section(vec3 P,vec3 hand,float in_){ vec2 f=flow(P*1.2); float m=max(max(ab
 float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x);}
 /** How far out we are in a square with round corners: h at its border. */
 float rd(vec2 p,float h,float r){ vec2 q=abs(p)-(h-r); return length(max(q,0.))+min(max(q.x,q.y),0.)+h-r; }
-/** Is this point of the face full by now? x: 0 empty, 1 full; y: the bright line where the filling has got to. vGo.x: how full, 0..1. */
-vec2 full(vec2 p){ float m=rd(p,.5,.15)*2.,k=vGo.x,s=0.; if(uHow<.5||k<=0.) return vec2(0.); if(uHow>5.5&&uHow<6.5) return vec2(k,0.); if(uHow>6.5||k>=1.) return vec2(1.,0.);
-  if(uHow<1.5) s=1.-m; else if(uHow<2.5) s=m; else if(uHow<3.5) s=.5-p.y; else if(uHow<4.5) s=1.-abs(p.x)*2.; else { vec2 g=floor((p+.5)*5.); s=fract(sin(dot(g+floor(vF.x*50.),vec2(12.9898,78.233)))*43758.5453)*.92; return vec2(step(s,k),.6*exp(-max(0.,k-s)*9.)*step(s,k)); }
-  float a=clamp(s,0.,1.); return vec2(1.-smoothstep(k-.015,k+.015,a),exp(-abs(k-a)*26.)); }
+uniform vec3 uAccL,uAccR;
+/** How much of its colour this point of the face has by now, 0..1. s: when its turn comes, W: how soft the passage is. */
+float full(vec2 p){ float k=vGo.x,s,W=.7; if(k<=0.) return 0.; if(k>.995) return 1.; if(uHow<.5) return k; if(uHow<1.5) return .34*k*k;
+  if(uHow<2.5) s=rd(p,.5,.15)*2.; else if(uHow<3.5) s=1.-rd(p,.5,.15)*2.; else if(uHow<4.5) s=.5-p.y; else if(uHow<5.5){ vec2 g=floor((p+.5)*11.); s=fract(sin(dot(g+floor(vF.x*50.),vec2(12.9898,78.233)))*43758.5453); W=.22; }
+  else if(uHow<6.5){ s=abs(fract((p.x+p.y)*2.)*2.-1.); W=.30; } else return floor(k*4.+.01)/4.;
+  return clamp((k*(1.+W)-clamp(s,0.,1.))/W,0.,1.); }
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
-  if(uHull>.5){ gl_FragColor=vec4(uPat>12.5?mix(uInk,vec3(1.),vGo.z):uInk,1.); return; }
-  if(uPat>12.5&&vI.y<1.5){ vec3 hd=vCol; float m=rd(vP.xy,.5,.15),w=fwidth(m)*.8; if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(hd,vec3(1.),.72):hd*.4,1.); return; }
+  if(uHull>.5){ gl_FragColor=vec4(uPat>12.5?mix(uInk,vF.y<.5?uAccL:uAccR,vGo.z):uInk,1.); return; }
+  if(uPat>12.5&&vI.y<1.5){ vec3 hd=vCol; float m=rd(vP.xy,.5,.15),w=fwidth(m)*.8; if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(vF.y<.5?uAccL:uAccR,vec3(1.),.25):hd*.4,1.); return; }
     if(abs(vN.z)<.5||vP.z<0.){ gl_FragColor=vec4(hd*(uPat>13.5?.30:.46),1.); return; }                                                            // flat colours, no light and no shade
-    vec3 c; if(uPat>13.5){ c=mix(vec3(.03,.02,.05),hd*.30,smoothstep(.30-w,.30+w,rd(vP.xy,.5,.15))*0.+.12+.25*uBeat*.5); c=mix(c,hd,smoothstep(.385-w,.385+w,m)); if(uHow>.5){ vec2 f=full(vP.xy); c=mix(c,hd,f.x); c=mix(c,vec3(1.),f.y*.85); c=mix(c,mix(hd,vec3(1.),.48),vGo.y); } c=mix(c,mix(hd,vec3(1.),.75),smoothstep(.455-w,.455+w,m)); }
-    else { float dg=vP.x+vP.y,dw=fwidth(dg)*.8; c=mix(hd*.80,hd,smoothstep(.0-dw,.0+dw,dg)); if(uHow>.5){ vec2 f=full(vP.xy); c=mix(c*.42,hd,f.x); c=mix(c,vec3(1.),f.y*.85); c=mix(c,mix(hd,vec3(1.),.48),vGo.y); } c=mix(c,mix(hd,vec3(1.),.60),smoothstep(.425-w,.425+w,m)); }
+    vec3 c,acc=vF.y<.5?uAccL:uAccR,lit=mix(hd,acc,.16*vGo.y); float f=full(vP.xy),dg=vP.x+vP.y,dw=fwidth(dg)*.8,tw=smoothstep(-dw,dw,dg);                          // dark and soft while it waits, its own full colour when a cut counts; the rim takes the light one
+    if(uPat>13.5){ c=mix(vec3(.03,.02,.05),hd*.30,.12+.12*uBeat); c=mix(c,lit*mix(.90,1.,tw),f); c=mix(c,mix(hd,acc,vGo.x*.6),smoothstep(.385-w,.385+w,m)); c=mix(c,mix(mix(hd,vec3(1.),.5),acc,vGo.x),smoothstep(.455-w,.455+w,m)); }
+    else { c=mix(hd*mix(.80,1.,tw)*.42,lit*mix(.90,1.,tw),f); c=mix(c,mix(mix(hd,vec3(1.),.35)*.8,acc,vGo.x),smoothstep(.425-w,.425+w,m)); }
     gl_FragColor=vec4(c,1.); return; }
   if(!gl_FrontFacing&&uPat>9.5&&vCut.w>.5){ vec3 D=normalize(vP-vE); float dn=dot(D.xy,vCut.xy),t=(vCut.z-dot(vE.xy,vCut.xy))/(abs(dn)<1e-4?1e-4:dn); gl_FragColor=vec4(section(vE+D*t,vCol,uPat>10.5&&uPat<11.5?.44:.5),1.); return; }
   if(!gl_FrontFacing&&uPat>4.5&&vCut.w>.5){ float m=max(abs(vP.y),abs(vP.z)); gl_FragColor=vec4(mix(mix(vCol,vec3(1.),.88),vCol*.82,smoothstep(.02,.44,m)),1.); return; }
   if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(uFill,vCol,.18+.22*step(.5,fract((vP.y+vP.z)*3.))):vCol*.5,1.); return; }
   bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
   vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
-  if(vI.y>1.5){ float f=uPat>12.5?full(vP.xy).x:0.; gl_FragColor=vec4(vI.y>2.5?mix(uArr2,mix(vCol,vec3(1.),.48*vGo.y),f):mix(uArr,uArr2,f),1.); return; }
+  if(vI.y>1.5){ gl_FragColor=vec4(vI.y>2.5?uArr2:uArr,1.); return; }
   if(uPat>9.5&&vI.y>.4){ vec3 N=normalize(vN),D=normalize(vP-vE),lr=mix(uB,uA,smoothstep(-.6,.6,N.x+N.y*.5)); float m=uPat>10.5&&uPat<11.5?rd(vP.xy,.43,.14):rd(vP.xy,.5,.2),fw=fwidth(m),up=dot(N,normalize(vec3(-.35,.8,.3)));
     if(uPat>11.5){ vec3 g=vP*vec3(2.7,2.7,2.7)+vF.x*9.; g+=.18*sin(g.yzx*2.3); vec3 i0=floor(g),id=i0,o0=vec3(0.); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 n=i0+vec3(x,y,z),o=fract(sin(vec3(dot(n,vec3(127.1,311.7,74.7)),dot(n,vec3(269.5,183.3,246.1)),dot(n,vec3(113.5,271.9,124.6))))*43758.5),d=abs(g-n-o*.9); float e=max(max(d.x,d.y),d.z)*.6+length(d)*.5; if(e<a){ b=a; a=e; id=n; o0=o; } else if(e<b) b=e; }
       float cr=1.-smoothstep(.02,.085+fw*2.,b-a),gl=exp(-(b-a)*7.); vec3 M=normalize(N+(o0-.5)*1.15); float li=smoothstep(-.35,.95,dot(M,normalize(vec3(-.4,.75,.55)))),sp=pow(max(0.,dot(reflect(D,M),normalize(vec3(-.3,.8,.5)))),14.);      // splinters pressed together, each with its own face; what is inside shines through the cracks
@@ -187,13 +193,15 @@ export function createNotes(scene) {
   /** The colour chosen is the one at the moment of the cut; far away it is a little deeper. */
   function paint() {
     const c = COLOURS[style] || (COLOURS[style] = START(style)), was = START(style);
-    for (const k of ['L', 'R']) { const h = rgb(c[k]); ramp[k][1] = h; ramp[k][0] = c[k] === was[k] && style !== 'cubo' ? rgb({ L: '#ff9a00', R: '#00a9c9' }[k]) : h.map((x) => x * 0.86); HANDS[k].hot = c[k]; U[k === 'L' ? 'uHandL' : 'uHandR'].value.setRGB(...h); }
+    for (const k of ['L', 'R']) { const own = c[k] === was[k], flat = isFlat(style), light = flat ? (own ? rgb(LIGHT[k]) : rgb(c[k]).map((x) => x * 0.55 + 0.45)) : rgb(c[k]), h = rgb(c[k]);
+      ramp[k][1] = light; ramp[k][0] = flat ? h : own && style !== 'cubo' ? rgb({ L: '#ff9a00', R: '#00a9c9' }[k]) : h.map((x) => x * 0.86);
+      HANDS[k].hot = flat ? '#' + light.map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('') : c[k]; U[k === 'L' ? 'uHandL' : 'uHandR'].value.setRGB(...light); }
     const a = rgb(c.A); uArr.value.setRGB(...a); if (a[0] * 0.3 + a[1] * 0.59 + a[2] * 0.11 > 0.45) uArr2.value.setRGB(...rgb(INK)); else uArr2.value.setRGB(1, 1, 1);
   }
-  let how = 'ora', rule = 'mentre'; const uHow = { value: 0 }; let L = null, set = null, style = 'pacco', floats = true, halves = [], bits = [], cur = 0;
+  let how = 'tutto', rule = 'pieno'; const uHow = { value: 0 }; let L = null, set = null, style = 'pacco', floats = true, halves = [], bits = [], cur = 0;
   function pool(geo, hull, st) {
     const m = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: hull ? THREE.BackSide : THREE.DoubleSide,
-      uniforms: { uBend: U.uBend, uTime: U.uTime, uBeat: U.uBeat, uA: U.uA, uB: U.uB, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2, uHow } }), MAX);
+      uniforms: { uBend: U.uBend, uTime: U.uTime, uBeat: U.uBeat, uA: U.uA, uB: U.uB, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2, uHow, uAccL: U.uHandL, uAccR: U.uHandR } }), MAX);
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.renderOrder = 10;
     return m;
   }
@@ -205,7 +213,7 @@ export function createNotes(scene) {
     set = { body: pool(g, false, st), hull: pool(h, true, st), at }; set.hull.instanceMatrix = set.body.instanceMatrix; root.add(set.hull, set.body);
     if (STYLES[st].halo) {
       const q = new THREE.PlaneGeometry(2.5, 2.5); for (const k in at) q.setAttribute(k, at[k]);
-      set.halo = new THREE.InstancedMesh(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uBend: U.uBend, uBeat: U.uBeat }, vertexShader: 'attribute vec4 aCol,aCut; uniform vec2 uBend; varying vec3 vC; varying vec2 vQ; varying float vK; void main(){ vQ=position.xy; vC=aCol.rgb; vK=1.-.75*aCut.w; vec4 w=instanceMatrix*vec4(position.xy,-.56,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }',
+      set.halo = new THREE.InstancedMesh(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uBend: U.uBend, uBeat: U.uBeat, uFlat: { value: isFlat(st) ? 1 : 0 } }, vertexShader: 'attribute vec4 aCol,aCut; attribute vec3 aGo; uniform vec2 uBend; uniform float uFlat; varying vec3 vC; varying vec2 vQ; varying float vK; void main(){ vQ=position.xy; vC=aCol.rgb; vK=(1.-.75*aCut.w)*mix(1.,.30+.55*aGo.x+.75*aGo.z+.7*aGo.y,uFlat); vec4 w=instanceMatrix*vec4(position.xy,-.56,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }',
         fragmentShader: 'uniform float uBeat; varying vec3 vC; varying vec2 vQ; varying float vK; void main(){ float m=max(0.,length(max(abs(vQ)-.42,0.))); gl_FragColor=vec4(vC*vC*(exp(-m*5.5)-.012)*(.42+.20*uBeat)*vK,1.); }' }), MAX);
       set.halo.instanceMatrix = set.body.instanceMatrix; set.halo.frustumCulled = false; set.halo.renderOrder = 9; root.add(set.halo);
     } halves = []; paint();
@@ -232,10 +240,9 @@ export function createNotes(scene) {
    *  «pieno»: it starts earlier, and it is full when a cut starts to count. */
   const NONE = [0, 0, 0], G = [0, 0, 0]; let when_ = { early: 0.2, shift: 0.65 };
   function go(left) {
-    if (how === 'ora' || !flat()) return NONE; const e = when_.early, open = left <= e ? 1 : 0, k = rule === 'pieno' ? (when_.shift - left) / (when_.shift - e) : 1 - left / e;
-    G[0] = how === 'colpo' ? open : Math.max(0, Math.min(1, k)); G[1] = Math.max(0, Math.min(1, 1 - (Math.abs(left) - RIGHT) / 0.02)); G[2] = open; return G;
+    if (!isFlat(style)) return NONE; const e = when_.early, open = left <= e ? 1 : 0, k = rule === 'pieno' ? (when_.shift - left) / (when_.shift - e) : 1 - left / e;
+    G[0] = Math.max(0, Math.min(1, k)); G[1] = Math.max(0, Math.min(1, 1 - (Math.abs(left) - RIGHT) / 0.02)); G[2] = open; return G;
   }
-  const flat = () => style === 'contorno' || style === 'piatto';
   let i = 0;
   function put(x, y, z, rz, s, c, cut, seed, hand, rx = 0, ry = 0, go = NONE) {
     if (i >= MAX) return; const k = NOTE_SIZE * s;
@@ -251,7 +258,7 @@ export function createNotes(scene) {
     cut(n, info, power = 0) {
       const x = L.laneX[n.lane], y = L.rowY[n.row], z = Math.min(0.4, drawZ(noteZ(-(info.dt || 0), 1.5)));
       const dx = info.dirX, dy = -info.dirY;
-      for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, 1).slice(), go: go(-(info.dt || 0)).slice(), r: 2.4 + Math.random() * 2 });
+      for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, isFlat(style) ? 0 : 1).slice(), go: go(-(info.dt || 0)).slice(), r: 2.4 + Math.random() * 2 });
       burst(x, y, dx, dy, n.hand, 22 + Math.round(power * 26));
     },
     miss(n) { n._lost = true; },
@@ -263,7 +270,7 @@ export function createNotes(scene) {
         const z = noteZ(left, fs.leadTime); if (z < -WORLD.SPAWN_DIST) continue;
         const lost = n.state !== 'incoming', born = Math.min(1, (WORLD.SPAWN_DIST + z) / 6), gone = lost ? Math.max(0, 1 + (left + 0.2) * 3.2) : 1; if (gone <= 0) continue;
         const pop = born < 1 ? 1 - Math.pow(1 - born, 3) : 1;                  // the size does not beat with the music: a block that swells and shrinks seems to come forward in jerks
-        const g = lost ? NONE : go(left); let c = mixC(n.hand, g === NONE ? colorShiftMix(left, fs.colorShift) : g[0]); if (lost) c = STYLES[style].space ? [c[0] * 0.25 + 0.12, c[1] * 0.25 + 0.12, c[2] * 0.25 + 0.14] : [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
+        const g = lost ? NONE : go(left); let c = mixC(n.hand, isFlat(style) ? 0 : colorShiftMix(left, fs.colorShift)); if (lost) c = STYLES[style].space ? [c[0] * 0.25 + 0.12, c[1] * 0.25 + 0.12, c[2] * 0.25 + 0.14] : [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
         put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone, c, null, n.id * 0.37 % 1, n.hand, 0, 0, g);
       }
       for (const h of halves) {

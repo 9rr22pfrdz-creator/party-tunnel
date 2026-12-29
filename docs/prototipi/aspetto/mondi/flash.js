@@ -164,7 +164,7 @@ export function flash(o) {
   };
   const shades = (u, p, age) => { for (let k = 0; k < 4; k++) { tint.set(...rgb(p[k])); if (k < 2) tint.offsetHSL(p[4] / 360 * age, 0, k ? 0.05 * age : 0.015 * age); u.value[k].set(tint.r, tint.g, tint.b); } };
   return {
-    look: { fog: '#05030c', fogR: [90, 120], shade: '#ffffff', sun: [0.3, 0.8, 0.5], a: '#ffffff', b: '#ff3fc8', notes: 'contorno', ui: '#0b0616', step: 6, flat: true, bend: 0.00011, dark: true, flash: true },
+    look: { fog: '#05030c', fogR: [90, 120], shade: '#ffffff', sun: [0.3, 0.8, 0.5], a: '#ffffff', b: '#ff3fc8', notes: 'piatto', ui: '#0b0616', step: 6, flat: true, bend: 0.00011, dark: true, flash: true },
     build(scene) {
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...F }, vertexShader: 'varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: HEAD + SKY })); sky.frustumCulled = false; sky.renderOrder = -100;
       const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.blow = createBlow(F, HEAD); this.blow.mesh.material.uniforms.uMid2 = { value: new THREE.Vector2() }; scene.add(this.blow.mesh); scene.add(sky, decor(), g); if (o.discs) scene.add(discs());
