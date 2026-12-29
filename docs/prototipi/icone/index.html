@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Icone di Party Tunnel</title>
+<meta name="claude:search" content="Dieci proposte di icona per il gioco Party Tunnel, con i cubi arancioni e azzurri del gioco, la freccia bianca, il taglio e il corridoio. Si tocca un'icona per vederla in piccolo in una schermata del telefono, su sfondo scuro o chiaro, accanto a quella di adesso.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:Unbounded;src:url(unbounded.woff2);font-weight:200 900}@font-face{font-family:Outfit;src:url(outfit.woff2);font-weight:100 900}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1a0a2e;color:#fff;font:17px/1.45 Outfit,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 56px;display:grid;gap:28px}
+h1{font:800 clamp(28px,7vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 8px}p{margin:0;max-width:60ch}
+#home{border-radius:28px;padding:26px 18px 18px;background:#33106b;max-width:430px;width:100%}#home.chiaro{background:#cfe6f5;color:#1b0b26}
+#apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;text-align:center;font-size:13px;line-height:1.2}
+#apps i,#apps img{display:block;width:62px;height:62px;border-radius:14px;margin:0 auto 6px}
+#apps i{display:grid;place-items:center}#apps svg{width:34px;height:34px}
+.riga{display:flex;gap:10px;margin-top:20px}
+button{font:600 16px Outfit,sans-serif;min-height:44px;border:0;border-radius:14px;color:inherit;background:#ffffff24;padding:0 14px;flex:1;cursor:pointer}.chiaro button{background:#1b0b261c}
+button:focus-visible{outline:3px solid #ffe42e;outline-offset:3px}
+#dieci{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
+#dieci button{background:none;padding:0;text-align:left;border-radius:22px;font-size:17px;line-height:1.25;color:#fff}
+#dieci img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22.4%;margin-bottom:10px}
+#dieci [aria-pressed=true] img{box-shadow:0 0 0 4px #1a0a2e,0 0 0 9px #ffe42e}#dieci b{font:800 20px Unbounded,sans-serif;margin-right:6px}
+@media(min-width:760px){#dieci{grid-template-columns:repeat(5,1fr)}#su{display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:center}}
+@media(max-width:759px){#home{margin-top:20px}}
+</style></head><body><main>
+<div id="su"><div><h1>Quale icona?</h1><p>Toccane una per vederla in piccolo, com'è sul telefono in mezzo alle altre app. Poi dimmi il numero in chat.</p></div>
+<section id="home" aria-label="Prova sul telefono"><div id="apps"></div><div class="riga"><button id="sfondo">Sfondo chiaro</button><button id="adesso">Quella di adesso</button></div></section></div>
+<section id="dieci" aria-label="Le dieci icone"></section>
+</main><script>{
+const N=['Il taglio','Due cubi','Corridoio','Metà e metà','Il cubo','Cubo tagliato','Tunnel','Bianco e nero','La P','Raffica'],$=(i)=>document.getElementById(i),two=(k)=>String(k).padStart(2,'0');
+const A=[['Meteo','#3d9be9','<path d="M8 22a7 7 0 1 1 3-13 8 8 0 0 1 15 4 5 5 0 0 1 0 9z" fill="#fff"/>'],['Foto','#fff','<path d="M4 26 13 12l6 9 4-5 7 10z" fill="#3aa76d"/><circle cx="24" cy="9" r="3.5" fill="#f2a900"/>'],['Musica','#e8455b','<path d="M12 6l14-3v17a4 4 0 1 1-3-4V9l-8 2v13a4 4 0 1 1-3-4z" fill="#fff"/>'],['Note','#ffd454','<path d="M7 9h20M7 16h20M7 23h12" stroke="#5b4300" stroke-width="3"/>'],['Mappe','#5cc36f','<path d="M17 3a9 9 0 0 0-9 9c0 7 9 18 9 18s9-11 9-18a9 9 0 0 0-9-9z" fill="#fff"/><circle cx="17" cy="12" r="3.5" fill="#e8455b"/>'],0,['Orologio','#111','<circle cx="17" cy="17" r="13" fill="#fff"/><path d="M17 9v8l6 4" stroke="#111" stroke-width="2.6" fill="none"/>'],['Posta','#2f7bf0','<path d="M4 8h26v18H4z" fill="#fff"/><path d="M4 8l13 10L30 8" fill="none" stroke="#2f7bf0" stroke-width="2.6"/>']];
+let sel=6;try{sel=+localStorage.getItem('pt.icona')||6}catch{}
+const src=(k)=>k?`icone/${two(k)}.png`:'icone/adesso.png';
+$('apps').innerHTML=A.map((a)=>a?`<div><i style="background:${a[1]}"><svg viewBox="0 0 34 34" aria-hidden="true">${a[2]}</svg></i>${a[0]}</div>`:'<div><img id="mia" alt="">Party Tunnel</div>').join('');
+$('dieci').innerHTML=N.map((n,i)=>`<button data-k="${i+1}"><img src="${src(i+1)}" alt="" width="512" height="512"><b>${i+1}</b>${n}</button>`).join('');
+const show=(k)=>{$('mia').src=src(k);$('mia').alt=k?'Icona '+k:'Icona di adesso';for(const b of document.querySelectorAll('#dieci button'))b.setAttribute('aria-pressed',+b.dataset.k===k)};
+const pick=(k)=>{sel=k;try{localStorage.setItem('pt.icona',k)}catch{}show(k)};
+$('dieci').onclick=(e)=>{const b=e.target.closest('button');if(b){pick(+b.dataset.k);if($("home").getBoundingClientRect().top<0)$("home").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
+$('sfondo').onclick=()=>{$('sfondo').textContent=$('home').classList.toggle('chiaro')?'Sfondo scuro':'Sfondo chiaro'};
+$('adesso').onclick=()=>show(0);
+show(sel);
+}</script></body></html>

@@ -14,7 +14,7 @@
 sfondo che **cambia da solo**, al drop **uno per mappa**; taglio di **una misura sola, per sempre** (quella appena sopra la minima, `POWER` in `js/render/cuts.js`): al massimo della combo era troppo largo. Contorno è nelle impostazioni («Cubi»).
 Avviso sui lampi al primo avvio e una riga fissa nella prima schermata, in 14 lingue. Pratica: «solo arancioni / solo azzurre».
 
-Resta: il suo parere giocando; **app a 120** sull'iPhone (fluidità, calore e microscatto mai visti su un telefono vero con questo aspetto); **il tempo del taglio, da scegliere (prove sopra)**; «flash ridotti»; icona nuova.
+Resta: il suo parere giocando; **app a 120** sull'iPhone (fluidità, calore e microscatto mai visti su un telefono vero con questo aspetto); i tempi nuovi del taglio (1.9.0), mai provati in mano; **l'icona, da scegliere** fra le dieci di `docs/prototipi/icone/` (`python3 icone.py CARTELLA`; pagina «Icone di Party Tunnel»): quella di adesso per il cliente non riflette lo stile del gioco. Scelta quella, va in `assets/icons` e in `app/ios/PartyTunnel/Assets.xcassets`; «flash ridotti»; icona nuova.
 Lampi contati sul gioco vero: quasi tutte le canzoni entro 3 al secondo, 4 a tratti in Heavy Traffic, Chrome Riot, Night Circuit, Stampede, Mirrorball Fever, Paper Comet, Ghost Drift, Acid Euphoria e Iron Sunrise (rossi). Prima degli store serve uno strumento vero.
 
 Quello che segue è la storia di come ci si è arrivati (prototipo).
