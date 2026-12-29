@@ -12,9 +12,9 @@ const $ = (s) => document.querySelector(s), body = document.body;
 const SONGS = [['papercomet', 'Paper Comet'], ['phonk1', 'Midnight Cowbell'], ['electrohouse', 'Stampede'], ['moombahton', 'Tropic Voltage']];
 const LEVELS = [['easy', 'Facile'], ['normal', 'Normale'], ['hard', 'Difficile'], ['expert', 'Esperto'], ['expertplus', 'Esperto+']];
 const POINTS = {
-  ora: { name: 'Com’è ora', say: 'Il punteggio pieno cade quando il cubo è arrivato da te.' },
-  avanti: { name: 'Più avanti', say: 'Il punteggio pieno cade un attimo prima: è dove tagli tu nel video.' },
-  molto: { name: 'Ancora di più', say: 'Il punteggio pieno cade ancora prima, più dentro il corridoio.' },
+  ora: { name: 'Com’è ora', say: 'La battuta cade quando il cubo è arrivato da te, come nel gioco.' },
+  avanti: { name: 'Più avanti', say: 'La battuta cade quando il cubo è un po’ più in fondo.' },
+  molto: { name: 'Ancora di più', say: 'La battuta cade quando il cubo è ancora più in fondo.' },
 };
 const STARTS = {
   ora: { name: 'Com’è ora', say: 'Il cubo si accende e si può tagliare quando fa nel gioco.' },
@@ -49,16 +49,17 @@ async function begin() {
 /** What the automatic player sees: it cuts at the perfect point, and now and then too soon or too late, so that the words can be seen. */
 function teacher(s) {
   let k = 0; const free = (n, i) => s.notes.slice(Math.max(0, i - 8), i + 9).every((o) => o === n || o.hand !== n.hand || Math.abs(o.t - n.t) > 0.34);
-  const notes = s.notes.map((n, i) => { let by = 0.03 - n.perfect; if (!n.chain && i % 6 === 5 && free(n, i)) by = k++ % 2 ? s.windowLate * 0.88 : -n.early * 0.86; return Object.create(n, { t: { value: n.t + by }, state: { get: () => n.state } }); });
+  const notes = s.notes.map((n, i) => { let by = 0.03 - s.perfect; if (!n.chain && i % 6 === 5 && free(n, i)) by = k++ % 2 ? s.windowLate * 0.88 : -n.early * 0.86; return Object.create(n, { t: { value: n.t + by }, state: { get: () => n.state } }); });
   return Object.create(s, { notes: { value: notes.sort((a, b) => a.t - b.t) } });
 }
 const say = (t) => { $('#msg').textContent = t; size(); };
 
-// ---- the times of a cut, drawn on the floor: the light band is where a cut counts, the bright one where the points are full
-const D = R._debug, bands = [0.09, 0.24].map((opacity) => { const g = new D.THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m = new D.THREE.Mesh(g, new D.THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity, depthWrite: false })); m.renderOrder = 0.6; m.frustumCulled = false; m.visible = false; D.scene.add(m); return m; });
+// ---- the times of a cut, drawn on the floor: the light band is where a cut counts, the bright one where the points are full, the line the perfect point:
+// every block passes over it on its beat, and the bright band beats with the music, to see that they go together
+const D = R._debug, bands = [0.09, 0.16, 0.8].map((opacity) => { const g = new D.THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m = new D.THREE.Mesh(g, new D.THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity, depthWrite: false })); m.renderOrder = 0.6; m.frustumCulled = false; m.visible = false; D.scene.add(m); return m; });
 function floor() {
   const s = run && run.session, L = R._debug.layout; if (!s || !L) return; const at = (left) => drawZ(noteZ(left, s.leadTime)), w = SCORING.TIMING_FULL_WITHIN;
-  [[s.windowEarly, -s.windowLate], [Math.min(s.windowEarly, s.perfect + w), s.perfect - w]].forEach(([a, b], i) => { const m = bands[i], z0 = at(a), z1 = at(b); m.visible = zone; m.scale.set(L.laneSpacing * 4, 1, z1 - z0); m.position.set(0, 0.02 + i * 0.005, (z0 + z1) / 2); });
+  [[s.windowEarly, -s.windowLate], [Math.min(s.windowEarly, s.perfect + w), s.perfect - w], [s.perfect + 0.002, s.perfect - 0.002]].forEach(([a, b], i) => { const m = bands[i], z0 = at(a), z1 = at(b); m.visible = zone; m.scale.set(L.laneSpacing * 4, 1, z1 - z0); m.position.set(0, -0.12 + i * 0.001, (z0 + z1) / 2); });
 }
 
 // ---- one picture
@@ -77,15 +78,15 @@ function step(dt, now) {
     if (e.type === 'cut') { R.noteCut(e.note, e.info); if (!(e.note.chain && e.note.chain.index > 0)) cuts.push(e.info); }
     else if (e.type === 'bad') R.noteBadCut(e.note, e.info); else if (e.type === 'miss') R.noteMissed(e.note); else if (e.type === 'finish') end = true;
   }
-  const notes = s.visibleNotes(t);
+  const notes = s.visibleNotes(t), beat = at(run.map.beats, t); bands[1].material.opacity = 0.16 + (beat < 0 ? 0 : 0.42 * Math.exp(-9 * (t - run.map.beats[beat])));
   let levels; if (sounding) levels = A.levels(); else { const i = at(run.map.beats, t), q = run.map.sections.find((x) => t >= x.t0 && t < x.t1) || { energy: 0.4 }, h = i < 0 ? 0 : Math.exp(-7 * (t - run.map.beats[i])) * q.energy; levels = { bass: 0.25 + 0.7 * h, mid: 0.4 + 0.3 * h, high: 0.3, rms: 0.4 }; }
-  R.frame({ now, dt, songTime: t, leadTime: s.leadTime, colorShift: s.colorShift, early: s.windowEarly, notes, blades, levels, combo: s.combo, multiplier: s.multiplier, energy: s.energy, rate: 1, paused: false });
+  R.frame({ now, dt, songTime: t, leadTime: s.leadTime, colorShift: s.colorShift, early: s.windowEarly, notes, blades, levels, shift: s.perfect, combo: s.combo, multiplier: s.multiplier, energy: s.energy, rate: 1, paused: false });
   if (playing) hud(); if (end) finish();
 }
 function finish() {
   if (!playing || demo) { begin(); return; }
   const r = run.session.results(), n = cuts.length, a = n ? cuts.reduce((x, c) => x + c.real, 0) / n : 0, cent = Math.round(Math.abs(a) * 100), early = cuts.filter((c) => c.label === 'EARLY').length, late = cuts.filter((c) => c.label === 'LATE').length;
-  const own = n < 15 ? '' : ` In media tagli ${cent ? `${cent} centesim${cent === 1 ? 'o' : 'i'} di secondo ${a < 0 ? 'prima' : 'dopo'}` : 'esattamente a tempo'}.`;
+  const own = n < 15 ? '' : ` In media tagli ${cent ? `${cent} centesim${cent === 1 ? 'o' : 'i'} di secondo ${a < 0 ? 'prima' : 'dopo'} della battuta` : 'esattamente sulla battuta'}.`;
   leave(); say(`${r.hits} cubi su ${r.total}, precisione ${Math.round(r.accuracy)}%. EARLY ${early}, LATE ${late}.${own}`);
 }
 function hud() { const s = run.session, a = String(s.score), b = s.combo > 1 ? `${s.combo} di fila` : ''; if ($('#score').textContent !== a) $('#score').textContent = a; if ($('#combo').textContent !== b) $('#combo').textContent = b; }
