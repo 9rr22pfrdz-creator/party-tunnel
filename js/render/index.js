@@ -196,6 +196,12 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
     },
     /** Practice: the same chart from an earlier point; the sparks of the last cuts stay in the air. */
     rewind(map) { env.loadMap(map || null); notes.clear(); if (fx) fx.clearCuts(); },
+    /** Marathon: the song after this one, prepared in time (its id), and then in its place (its chart). */
+    prepare(id) { env.prepare(id); },
+    goOn(map) {
+      env.loadMap(map, true); notes.clear(); if (fx) fx.clearCuts();
+      if (gl && !lost) try { gl.compile(scene, camera); } catch (e) { console.warn('[render] compile', e); }
+    },
     getProjector() { ensureSized(); return projector; },
     frame,
     /** The cube to cut in the menus (menucube.js): px on the player's screen. */

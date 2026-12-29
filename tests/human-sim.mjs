@@ -348,7 +348,7 @@ function reasonFor(s, note, windowLate) {
 }
 
 function playOnce(map, diffId, proj, sk, seed, opts) {
-  const session = new Session(map, { difficulty: diffId, noFail: true });
+  const session = new Session(map, { difficulty: diffId, noFail: true, ...opts.session });
   const swings = buildSwings(session.notes);
   const swingOf = new Map();
   for (const s of swings) for (const n of s.notes) swingOf.set(n, s);
@@ -440,6 +440,11 @@ export function simulateHuman(map, diffId = map?.difficulty, opts = {}) {
     accuracy: total ? acc / runs : 100, failed: fails * 2 >= runs && fails > 0, failRate: fails / runs, failTime,
     reasons, worstSpots,
   };
+}
+
+/** One play, and its session as it ended. session: options for the Session (the marathon goes on from the song before). */
+export function playChart(map, diffId, { projector = screenProjector(390, 844), skill = 'average', seed = 1, sampleHz = 60, session } = {}) {
+  return playOnce(map, diffId, projector, typeof skill === 'object' ? { ...SKILLS.average, ...skill } : SKILLS[skill], seed, { sampleHz, session }).session;
 }
 
 /**

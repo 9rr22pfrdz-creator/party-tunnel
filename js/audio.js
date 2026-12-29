@@ -476,6 +476,7 @@ export class AudioEngine {
     }
     if (this._pv) { clearTimeout(this._pv.timer); this._pv.cycles = []; }
     this._src = this._gain = this._failSrc = null;
+    if (this._tail) { clearTimeout(this._tail.timer); this._tail = null; }
     this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = null;
     this.ctx = null;
     ctx.onstatechange = null;                        // our own doing: not an interruption
@@ -756,6 +757,7 @@ export class AudioEngine {
     this.stopPreview(0.2);
     const ctx = this.ensureContext();
     this._killFailing();
+    this._killTail();
     this._resumeToken++;
     this._buffer = buffer;
     this._rate = rate > 0 ? rate : 1;
@@ -774,6 +776,62 @@ export class AudioEngine {
     this._expect();
   }
 
+  /**
+   * Marathon: the next song takes over on the beat, while this one plays. `out`, in the time of this song, and `into`, in the time
+   * of the next one (< 0: before its music begins), are the same instant: from now on songTime() counts in the next song, and so
+   * is below `into` until then. Two different speeds are never heard together: the old song is cut dry on the beat and only
+   * its last beat goes on as an echo, thinner and thinner, over a rush of air and a blow. Call it about a second ahead.
+   * @returns {boolean} false: nothing is playing
+   */
+  mix(buffer, { out, into, bpm = 120 }) {
+    if (this.state !== 'playing' || !this.ctx) return false;
+    const ctx = this.ctx, now = ctx.currentTime, at = this._T0 + out / this._rate, src = this._src, g = this._gain;
+    const shift = into - out, floor = this._floor;
+    this._killTail();
+    this._src = this._gain = null;
+    this._buffer = buffer;
+    this._startSource(buffer, into, at);
+    this._floor = floor + shift;
+    try { this._tail = this._echoOut(src, g, now, at, 60 / bpm); } catch (e) { console.warn('[audio] mix', e); if (src) try { src.stop(at); } catch (e2) { /* ignore */ } }
+    return true;
+  }
+
+  /** The end of a song in a mix: see mix(). */
+  _echoOut(src, g, now, at, beat) {
+    const ctx = this.ctx, bus = this._musicBus, t0 = Math.max(now, at), all = [];
+    const keep = (n) => { all.push(n); return n; };
+    if (src) {
+      const send = keep(ctx.createGain()), delay = keep(ctx.createDelay(2)), back = keep(ctx.createGain()), thin = keep(ctx.createBiquadFilter()), wet = keep(ctx.createGain());
+      g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(1, now);
+      g.gain.setValueAtTime(1, Math.max(now, t0 - 0.004)); g.gain.linearRampToValueAtTime(0, t0 + 0.012);
+      send.gain.setValueAtTime(0, now); send.gain.setValueAtTime(0, Math.max(now, t0 - beat)); send.gain.linearRampToValueAtTime(1, Math.max(now, t0 - beat) + 0.01);
+      send.gain.setValueAtTime(1, t0); send.gain.linearRampToValueAtTime(0, t0 + 0.012);
+      delay.delayTime.value = beat; back.gain.value = 0.5; thin.type = 'highpass'; thin.frequency.setValueAtTime(260, t0); thin.frequency.exponentialRampToValueAtTime(3200, t0 + 5 * beat);
+      wet.gain.setValueAtTime(0, now); wet.gain.setValueAtTime(0.55, t0); wet.gain.linearRampToValueAtTime(0, t0 + 6 * beat);
+      src.connect(send); send.connect(delay); delay.connect(back); back.connect(delay); delay.connect(thin); thin.connect(wet); wet.connect(bus);
+      src.stop(t0 + 0.05); all.push(src, g);
+    }
+    // the rush that carries over, and the blow on the first beat
+    const rise = Math.max(0.05, Math.min(4 * beat, at - now)), noise = keep(ctx.createBufferSource()), band = keep(ctx.createBiquadFilter()), air = keep(ctx.createGain());
+    noise.buffer = this._hiss(); noise.loop = true; band.type = 'bandpass'; band.Q.value = 0.9;
+    band.frequency.setValueAtTime(500, t0 - rise); band.frequency.exponentialRampToValueAtTime(7500, t0); band.frequency.exponentialRampToValueAtTime(900, t0 + 1.1);
+    air.gain.setValueAtTime(0.0001, t0 - rise); air.gain.exponentialRampToValueAtTime(0.16, t0); air.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+    noise.connect(band); band.connect(air); air.connect(bus); noise.start(t0 - rise); noise.stop(t0 + 1.2);
+    const low = keep(ctx.createOscillator()), blow = keep(ctx.createGain());
+    low.frequency.setValueAtTime(130, t0); low.frequency.exponentialRampToValueAtTime(36, t0 + 0.35);
+    blow.gain.setValueAtTime(0, now); blow.gain.setValueAtTime(0, t0); blow.gain.linearRampToValueAtTime(0.5, t0 + 0.006); blow.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+    low.connect(blow); blow.connect(bus); low.start(t0); low.stop(t0 + 0.75);
+    return { at: t0, src, all, timer: setTimeout(() => this._killTail(), (t0 - now + 6 * beat + 0.6) * 1000) };
+  }
+  /** What is left of the song before. */
+  _killTail() {
+    const x = this._tail;
+    this._tail = null;
+    if (!x) return;
+    clearTimeout(x.timer);
+    for (const n of x.all) { try { n.disconnect(); } catch (e) { /* ignore */ } try { if (n.stop) n.stop(); } catch (e) { /* ignore */ } }
+  }
+
   /** Pause: freezes songTime and stops the music. @returns {number} the frozen song time */
   pause() {
     this._resumeToken++;                // cancels a resume() still waiting for the context
@@ -781,6 +839,7 @@ export class AudioEngine {
     this._frozen = this.songTime();
     this.state = 'paused';
     this._killSource();
+    this._killTail();
     return this._frozen;
   }
 
@@ -818,6 +877,7 @@ export class AudioEngine {
     if (this.state === 'playing') this._frozen = this.songTime();
     this._resumeToken++;
     this._killSource();
+    this._killTail();
     this._killFailing();
     this._buffer = null;
     if (this.state !== 'idle') this.state = 'stopped';
@@ -831,6 +891,13 @@ export class AudioEngine {
     this._resumeToken++;
     const ctx = this.ctx;
     const now = ctx.currentTime;
+    const tail = this._tail;
+    if (tail && tail.src && tail.at > now) {         // the next song of a marathon has not come in yet: it must not, and this one bends
+      this._killSource();
+      this._src = tail.src;
+      clearTimeout(tail.timer);
+      this._tail = null;
+    }
     const s = this._src;
     try {
       if (s) {
@@ -1006,21 +1073,27 @@ export class AudioEngine {
 
   get previewing() { return !!this._pv; }
 
+  /** One second of white noise, made once. */
+  _hiss() {
+    if (!this._noise) {
+      const ctx = this.ctx;
+      this._noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = this._noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return this._noise;
+  }
+
   // ---- menu sounds ----------------------------------------------------------------
   /** 'cut': the swipe on the menu cube. 'tick': a small choice. Straight to the volume: the picture does not dance to them. */
   sfx(kind) {
     const ctx = this.ctx, list = SFX[kind];
     if (!list || !ctx || ctx.state !== 'running') return;
     try {
-      if (!this._noise) {
-        this._noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-        const d = this._noise.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      }
       const t = ctx.currentTime;
       for (const [f0, f1, len, vol] of list) {
         const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-        s.buffer = this._noise;
+        s.buffer = this._hiss();
         f.type = 'bandpass';
         f.Q.value = 1.4;
         f.frequency.setValueAtTime(f0, t);

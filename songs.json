@@ -61,6 +61,30 @@
       ]
     }
   ],
+  "marathon": {
+    "edition": 1,
+    "songs": [
+      "moombahton",
+      "electrohouse",
+      "nudisco",
+      "lostcartridge",
+      "afrohouse",
+      "papercomet",
+      "ambercoast",
+      "phonk1",
+      "synthwave",
+      "dubstep",
+      "happyhardcore",
+      "bigbeat",
+      "chiptune",
+      "phonk2",
+      "psytrance",
+      "drumandbass",
+      "jerseyclub",
+      "hardstyle",
+      "cybermetal"
+    ]
+  },
   "songs": [
     {
       "id": "moombahton",

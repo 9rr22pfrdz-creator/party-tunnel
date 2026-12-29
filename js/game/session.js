@@ -8,6 +8,7 @@
 //   events: [{ type: 'cut'|'bad', note, info }, { type: 'miss', note, info: null },
 //            { type: 'fail' }, { type: 'finish' }]
 //   practice: new Session(map, { difficulty, noFail: true, rate: 0.7, from: 12.5, to: 27.5, hand: 'L' })
+//   marathon: new Session(map, { difficulty, rules: MARATHON.RULES, after: the session of the song before })   (js/game/marathon.js)
 //   info: { dirX, dirY, x, y, score, quality, cx, cy, dt, angleErr, bladeId, side, points }
 //
 // Rules: see SPEC.md "Gameplay rules" — all numbers come from js/config.js.
@@ -137,11 +138,16 @@ function assignSwings(notes) {
   }
 }
 
+/** What a mistake costs and what a streak is worth, in a normal song. broken: levels of the multiplier lost with a mistake. */
+const RULES = { energy: ENERGY, levels: SCORING.MULT_LEVELS, steps: SCORING.MULT_STEP, broken: 1 };
+const TALLY = ['score', 'combo', 'maxCombo', 'multLevel', 'multProgressRaw', 'energy', 'hits', 'misses', 'badCuts', 'judged', 'sumCutScores', 'perfects'];
+
 export class Session {
   /**
    * @param {object} map  map JSON (SPEC format)
-   * @param {{ difficulty?: string|object, noFail?: boolean, rate?: number, from?: number|null, to?: number|null, hand?: 'L'|'R'|null }} [opts]
+   * @param {{ difficulty?: string|object, noFail?: boolean, rate?: number, from?: number|null, to?: number|null, hand?: 'L'|'R'|null, rules?: object, after?: Session }} [opts]
    *   rate: song seconds per real second. from / to (song seconds) and hand: only those notes are played, and the end is `to`.
+   *   rules: other costs and other multipliers (see RULES). after: points, streak and energy go on from there.
    */
   constructor(map, opts = {}) {
     const diff = resolveDifficulty(opts.difficulty ?? map?.difficulty);
@@ -153,6 +159,7 @@ export class Session {
     /** Seconds before the hit at which notes start changing color (FrameState.colorShift). */
     this.colorShift = diff.colorShift > 0 ? diff.colorShift : COLOR_SHIFT;
     this.noFail = !!opts.noFail;
+    this.rules = { ...RULES, scale: diff.energyPenaltyScale, ...opts.rules };
     // Song time runs `rate` times real time. The windows stay in song time (slower = easier, on purpose); what is about
     // thumbs and glass (speed of a swipe, delay of a touch, follow-through) is real and is converted.
     this.rate = opts.rate > 0 ? +opts.rate : 1;
@@ -181,7 +188,7 @@ export class Session {
     this.maxCombo = 0;
     this.multLevel = 0;
     this.multProgressRaw = 0;
-    this.energy = ENERGY.START;
+    this.energy = this.rules.energy.START;
     this.hits = 0;
     this.misses = 0;
     this.badCuts = 0;
@@ -191,6 +198,7 @@ export class Session {
     this.failed = false;
     this.failTime = null;
     this.finished = false;
+    if (opts.after) for (const k of TALLY) this[k] = opts.after[k];
 
     this._spawnIdx = 0;
     this._active = [];            // spawned notes (incoming + recently judged), time-ordered
@@ -204,12 +212,12 @@ export class Session {
   }
 
   // ---- derived values ------------------------------------------------------
-  get multiplier() { return SCORING.MULT_LEVELS[this.multLevel]; }
+  get multiplier() { return this.rules.levels[this.multLevel]; }
   /** 0..1 progress toward the next multiplier level (1 at max level). */
   get multProgress() {
     const L = this.multLevel;
-    if (L >= SCORING.MULT_STEP.length) return 1;
-    return clamp(this.multProgressRaw / SCORING.MULT_STEP[L], 0, 1);
+    if (L >= this.rules.steps.length) return 1;
+    return clamp(this.multProgressRaw / this.rules.steps[L], 0, 1);
   }
   /** Running accuracy in percent (100 before the first judged note). */
   get accuracy() { return this.judged ? (this.sumCutScores / (SCORING.MAX_CUT * this.judged)) * 100 : 100; }
@@ -497,11 +505,12 @@ export class Session {
 
     // multiplier: accuracy-weighted streak progress
     this.multProgressRaw += cs.score >= SCORING.GOOD_CUT_SCORE ? SCORING.PROGRESS_GOOD_CUT : SCORING.PROGRESS_WEAK_CUT;
-    if (this.multLevel < SCORING.MULT_STEP.length && this.multProgressRaw >= SCORING.MULT_STEP[this.multLevel]) {
+    if (this.multLevel < this.rules.steps.length && this.multProgressRaw >= this.rules.steps[this.multLevel]) {
       this.multLevel++;
       this.multProgressRaw = 0;
     }
-    this.energy = Math.min(ENERGY.MAX, this.energy + (quality === 'perfect' ? ENERGY.HIT_PERFECT : ENERGY.HIT));
+    const E = this.rules.energy;
+    this.energy = Math.min(E.MAX, this.energy + (quality === 'perfect' ? E.HIT_PERFECT : E.HIT));
 
     push({
       type: 'cut', note: n,
@@ -519,12 +528,12 @@ export class Session {
     this._lostSwings.add(n.swing);
     this.combo = 0;
     this.multProgressRaw = 0;
-    if (first && this.multLevel > 0) this.multLevel--;
+    if (first) this.multLevel = Math.max(0, this.multLevel - this.rules.broken);
     this._drain(first ? amount : amount * REPEAT_ERROR_COST, atTime);
   }
 
   _drain(amount, atTime) {
-    this.energy = this.energy - amount * this.diff.energyPenaltyScale;
+    this.energy = this.energy - amount * this.rules.scale;
     if (this.energy < 1e-9) this.energy = 0;        // 0.5 - 5 × 0.1 must be exactly empty
     if (this.energy <= 0 && !this.noFail && !this.failed) {
       this.failed = true;
@@ -539,7 +548,7 @@ export class Session {
     n.quality = 'miss';
     this.misses++;
     this.judged++;
-    this._penalize(n, ENERGY.MISS, atTime);
+    this._penalize(n, this.rules.energy.MISS, atTime);
   }
 
   _judgeBad(n, seg, h, angleErr, dirX, dirY, push) {
@@ -549,7 +558,7 @@ export class Session {
     n.quality = 'bad';
     this.badCuts++;
     this.judged++;
-    this._penalize(n, ENERGY.BAD_CUT, n.judgedAt);
+    this._penalize(n, this.rules.energy.BAD_CUT, n.judgedAt);
     push({
       type: 'bad', note: n,
       info: { dirX, dirY, x: h.fx, y: h.fy, score: 0, quality: 'bad', cx: h.cx, cy: h.cy,

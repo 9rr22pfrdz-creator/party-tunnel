@@ -4,6 +4,7 @@
 //   const assets = createAssets({ fetchBytes, decode, fetchMap, canWarm });
 //   assets.setCatalog(songs);
 //   assets.focus(songId, diffId)      // the player is looking at this song: load it first, then neighbours
+//   assets.focus(songId, diffId, true)   // in a marathon: this song alone, whoever plays it says which one comes next
 //   assets.loadMap(songId, diffId)    // Promise<map>          (cached; a failure can be retried)
 //   assets.getBuffer(songId)          // Promise<AudioBuffer>  (cached; downloads if needed)
 //
@@ -193,7 +194,7 @@ export function createAssets({
   }
 
   /** Load this song first, then (in the background) the others around it. */
-  function focus(id, diffId) {
+  function focus(id, diffId, alone = false) {
     const s = song(id);
     if (!s) return;
     const same = id === focusId;
@@ -202,6 +203,7 @@ export function createAssets({
     if (!same) for (const other of audio.keys()) if (other !== id) cancelDownload(other);
     if (diffId) loadMap(id, diffId).catch(noop);
     download(s).catch(noop);
+    if (alone) { generation++; running = false; return; }
     if (same && running) return;               // its background run is still at work
     const gen = ++generation;
     running = true;

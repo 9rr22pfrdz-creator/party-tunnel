@@ -291,14 +291,19 @@ export function createScenery(scene) {
       want = { world: w, sky: s };
       if (!s.ready) { const done = () => { s.ready = true; }; if (compile) compile(s.mat).then(done, done); else done(); }
     },
+    /** The setting of a song that comes soon: its shader is made while another one plays. */
+    prepare(id) { const s = skyFor(worldOf(id)); if (!s.ready && compile) compile(s.mat).then(() => { s.ready = true; }, () => {}); },
     setScene(s) { kind = s === 'game' ? 'game' : 'menu'; reset(); deco.visible = lane.visible = kind === 'game'; if (kind === 'menu') U.uAmp.value = 0; },
-    loadMap(m) {
+    /** goesOn (marathon): the streak of the song before is still alive. */
+    loadMap(m, goesOn = false) {
+      const share = K.n / streakFull, { lv: high, gear } = K;
       reset(); map = m; if (!m) return;
       const w = worldOf(m.song); use(w); figs.ready = true; want = null;
       bpm = m.bpm > 0 ? m.bpm : 120; beats = Array.isArray(m.beats) && m.beats.length > 1 ? m.beats : null; first = 0;
       const d = m.downbeats && m.downbeats[0]; if (beats && Number.isFinite(d)) { let best = 1; beats.forEach((x, n) => { if (Math.abs(x - d) < best) { best = Math.abs(x - d); first = n % 4; } }); }
       plan = makePlan(w, m); drops = plan.filter((q) => q.drop).map((q) => q.t);
       streakFull = Math.max(8, (m.notes || []).length / Math.max(20, m.duration || 120) * STREAK_S);
+      if (goesOn) Object.assign(K, { n: share * streakFull, lv: high, gear });
     },
     /** The sky of this song, to be prepared before it starts. */
     get material() { return sky.material; },
@@ -309,7 +314,7 @@ export function createScenery(scene) {
     },
     /** Two notes lost together are one mistake. The light goes down for a moment and the streak falls one step. */
     slip(t) { if (Math.abs(t - K.last) < 0.35) return; K.last = t; K.brake = Math.min(1, 0.25 + K.lv * 1.1); K.n = Math.max(0, K.gear - 1) / 4 * streakFull; },
-    flash(what) { if (what === 'fail') failing = true; else extra = what === 'finish' ? 1 : 0.6; },
+    flash(what) { if (what === 'fail') failing = true; else extra = what === 'finish' || what === 'next' ? 1 : 0.6; },
     update(fs, dt) { if (!L) return; if (kind === 'game' && map && plan.length) gameFrame(fs, dt); else menuFrame(fs.levels, dt); },
     /** 1 on the beat, falling. */
     get beat() { return U.uBeat.value; },

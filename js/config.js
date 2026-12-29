@@ -148,6 +148,22 @@ export const ENERGY = {
   BAD_CUT: 0.12,
 };
 
+// ---- Marathon: all the songs in a row (js/game/marathon.js) ----------------------
+// Asked by the client on 29 December 2026: harder to survive than a song, a mistake allowed now and then, and every one
+// takes the multiplier back to x1. The bar has four notches: a mistake empties one, about seventy cuts fill it again.
+export const MARATHON = {
+  RULES: {
+    energy: { START: 1, MAX: 1, HIT: 0.003, HIT_PERFECT: 0.004, MISS: 0.25, BAD_CUT: 0.25 },
+    scale: 1,                   // the same on every difficulty
+    levels: [1, 2, 4, 8, 12, 16],
+    steps: [2, 4, 8, 50, 100],  // x16 after 164 cuts in a row: here long streaks make the difference
+    broken: 9,                  // all of them
+  },
+  REST_S: 2,                    // at least this long from the moment a song comes in to its first note
+  OUT_S: 0.35,                  // and from the last note to the moment it leaves
+  AHEAD_S: 1,                   // the change is prepared this much ahead
+};
+
 // ---- Timing of a play-through ---------------------------------------------
 export const PLAY = {
   LEAD_IN: 2.2,                 // seconds of silence before the music starts (notes already flying)

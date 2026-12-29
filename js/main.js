@@ -9,10 +9,11 @@
 //   ?map=dev/test-map.json   use this chart for whatever song is started
 //   ?nopreview=1             no music in the menus
 //   ?lang=ja                 this language, without remembering it
-//   ?open=practice           start on this page: albums | grid | campaign | settings | langs | practice
-// window.__pt = { state(), screen, startSong(songId, diffId), session, renderer, audio, ... }
+//   ?open=practice           start on this page: albums | grid | campaign | marathon | settings | langs | practice
+//   ?from=5&short=12         marathon: from the fifth song on, only the last 12 seconds of notes of each one (not saved)
+// window.__pt = { state(), screen, startSong(songId, diffId), marathon(diffId), session, renderer, audio, ... }
 
-import { PLAY, COLOR_SHIFT, DIFFICULTY, DIFFICULTY_ORDER, VERSION } from './config.js';
+import { PLAY, COLOR_SHIFT, MARATHON, DIFFICULTY, DIFFICULTY_ORDER, VERSION } from './config.js';
 import { AudioEngine } from './audio.js';
 import { createInput } from './input.js';
 import { createView } from './view.js';
@@ -24,6 +25,7 @@ import { Session } from './game/session.js';
 import { createAutoplay } from './game/autoplay.js';
 import { createAssets } from './game/assets.js';
 import { cleanAlbums, cleanCatalog, checkMap, pickDifficulty, pickSong } from './game/catalog.js';
+import { createRun, marathonSongs, mixPoints, nextBar, shorten } from './game/marathon.js';
 import { barsOf, createDrill, quickParts, waveOf, weakPart } from './game/practice.js';
 
 const Q = new URLSearchParams(location.search);
@@ -37,6 +39,8 @@ const FLAGS = {
   noPreview: Q.get('nopreview') === '1',
   lang: matchLang(Q.get('lang')),
   open: Q.get('open'),
+  from: Math.max(1, Number(Q.get('from')) || 1),
+  short: Number(Q.get('short')) || 0,
 };
 
 const RESUME_COUNTDOWN_S = 1.5;      // 3-2-1 after "Riprendi"
@@ -46,6 +50,8 @@ const TUTORIAL_MAX_MS = 6500;        // the tutorial never holds the song longer
 const BOOT_MAPS_MAX_MS = 5000;       // the title never waits longer than this for the first charts
 const FLY_MS = 260;                  // the page of the menus flies past before the song appears
 const DRILL_END_MS = 700;            // practice without repeating: from the last bar back to the page
+const NEXT_AFTER_MS = 5000;          // marathon: into a song, the next one starts to load
+const NEXT_RETRY_MS = 2500;          // ... and again after this, when the connection fails
 const PREVIEW_CALM_MS = 260;         // practice: the music follows the stretch once the finger rests
 const PREVIEW_MAX_S = 30;            // of a long stretch only the beginning is heard, over and over
 const EMPTY = Object.freeze([]);
@@ -63,11 +69,13 @@ let input = null;
 let stage = null;
 let catalog = [];                    // the songs, album after album
 let albums = [];
+let plan = null;                      // of the marathon: { marathon: { edition, songs } } as songs.json says
 let selSong = null;
 let selDiff = DIFFICULTY_ORDER[0];
 let phase = 'boot';                  // boot | title | menu (every other page) | starting | tutorial | playing | paused |
                                      // countdown | failing | finishing | results | fail | error
 let game = null;                     // { song, diffId, map, buffer, session, drill (practice) | null, autoplay, songTime, started }
+                                     // marathon: also run, points (where this song comes in and leaves), nextId, next, mix
 let startToken = 0;
 let previewToken = 0;
 let autostartPending = FLAGS.autostart && !!FLAGS.song;
@@ -83,6 +91,7 @@ let errorLogStamp = 0;
 let countdownEnd = 0;
 let tutorialTimer = 0;
 let screenTimer = 0;
+let nextTimer = 0;
 
 // ---- small helpers -----------------------------------------------------------------
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -109,6 +118,8 @@ async function fetchJSON(url, timeoutMs = 12000) {
 }
 
 function songById(id) { return catalog.find((s) => s.id === id) || null; }
+
+const playable = (id) => (DIFFICULTY[id] ? id : DIFFICULTY_ORDER[0]);
 
 /** A difficulty that can really be played on this song (?map= replaces the chart of any). */
 function playableDiff(song, wanted) {
@@ -246,7 +257,7 @@ const assets = createAssets({
     return fetchJSON(url).then((m) => checkMap(m, diffId));
   },
   canWarm: () => phase === 'menu',         // never decode the neighbours while a song is played
-  isPinned: (id) => !!game && game.song.id === id,
+  isPinned: (id) => !!game && (game.song.id === id || game.nextId === id),
   onBackgroundError: (id, what, e) => console.warn('[preload]', id, what, String((e && e.message) || e)),
   preload: saveData || FLAGS.map ? { allUpTo: 0, radius: 0 } : {},
 });
@@ -417,7 +428,7 @@ function enterMenu(name) {
 /** Another page is in front (the menus find their way by themselves): the game leaves, the music follows. */
 function onScreen(name, before) {
   if ((name === 'results' || name === 'fail') && before === 'practice') { clearTimeout(previewTimer); previewToken++; stopMusic(0.4); }
-  if (name === 'game' || name === 'loading' || name === 'results' || name === 'fail') return;
+  if (name === 'game' || name === 'loading' || name === 'results' || name === 'fail' || name === 'runend') return;
   if (name === 'title') { phase = 'title'; return; }
   if (name === 'langs') return;                            // over the first screen or over the settings: nothing changes
   if (phase !== 'menu') {
@@ -541,6 +552,7 @@ function leaveDrill() {
 function clearTimers() {
   clearTimeout(tutorialTimer); tutorialTimer = 0;
   clearTimeout(screenTimer); screenTimer = 0;
+  clearTimeout(nextTimer); nextTimer = 0;
 }
 
 function safe(fn) { try { return fn(); } catch (e) { console.error(e); return undefined; } }
@@ -591,13 +603,20 @@ async function startSong(songId, diffId, stretch = null) {
     game.makeBot = (s) => createAutoplay({ session: s, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
     game.autoplay = game.makeBot(session);
   }
+  openGame({ drill: drill && drillLine(game) });
+  return true;
+}
+
+/** The page of the game comes up, on the song of `game`. */
+function openGame(more) {
+  const { song, diffId, map } = game;
   safe(() => renderer.setSong(song.id));
   safe(() => renderer.loadMap(map));
   safe(() => renderer.setScene('game'));
   input.clear();
   input.setEnabled(false);
   const showTutorial = !storage.isTutorialSeen() && !FLAGS.autoplay && !FLAGS.autostart;
-  ui.showGame({ song, diffId, showTutorial, drill: drill && drillLine(game) });
+  ui.showGame({ song, diffId, showTutorial, ...more });
   pushInsets();
   acquireWakeLock();
   if (showTutorial) {
@@ -606,7 +625,120 @@ async function startSong(songId, diffId, stretch = null) {
   } else {
     beginPlay();
   }
+}
+
+// ---- the marathon -----------------------------------------------------------------------
+/** What the page of the marathon shows: its songs on every difficulty, and the player's best runs. */
+const marathonData = () => ({ marathon: { songs: Object.fromEntries(DIFFICULTY_ORDER.map((d) => [d, marathonSongs(plan, catalog, d)])), runs: storage.getRuns(edition()) } });
+const edition = () => (plan && plan.marathon && plan.marathon.edition) || 1;
+
+async function startMarathon(diffId, { from = FLAGS.from, short = FLAGS.short } = {}) {
+  const songs = marathonSongs(plan, catalog, diffId);
+  if (!songs.length) { showToast(t('err.song')); return false; }
+  const token = ++startToken;
+  clearTimers();
+  hideCountdown();
+  previewToken++;
+  stopGame();
+  selDiff = diffId;
+  storage.setLast(selSong, selDiff);
+  const run = createRun({ songs, diffId, from: Math.min(songs.length, from) - 1 }), song = run.song, fromMenu = ui.screen !== 'game';
+  phase = 'starting';
+  if (fromMenu) ui.setWaiting(true);
+  let map, buffer;
+  assets.focus(song.id, diffId, true);
+  try {
+    [map, buffer] = await withTimeout(Promise.all([assets.loadMap(song.id, diffId), assets.getBuffer(song.id), fromMenu && sleep(FLY_MS)]), 45000, 'song');
+  } catch (e) {
+    if (token !== startToken) return false;
+    console.error(e);
+    showToast(t('err.load'));
+    enterMenu('marathon');
+    return false;
+  }
+  if (token !== startToken) return false;
+  stopMusic(0.25);
+  map = shorten(map, short);
+  game = { song, diffId, map, buffer, session: run.begin(map), drill: null, run, short, points: mixPoints(map, diffId), nextId: null, next: null, mix: null, autoplay: null, songTime: -PLAY.LEAD_IN, started: false };
+  if (short) game.songTime = game.points.into - 1;
+  input.setRate(1);
+  haptics.begin(game.session.notes);
+  if (FLAGS.autoplay) {
+    game.makeBot = (s) => createAutoplay({ session: s, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
+    game.autoplay = game.makeBot(game.session);
+  }
+  openGame({ run: { index: run.index, of: run.n } });
+  loadNext();
   return true;
+}
+
+/** The song after this one: downloaded and decoded while this one plays. */
+function loadNext(tries = 0) {
+  const g = game, song = g && g.run && g.run.ahead();
+  if (!song) return;
+  g.nextId = song.id;                          // from here on nobody throws it away
+  Promise.all([assets.loadMap(song.id, g.diffId), assets.getBuffer(song.id)]).then(([map, buffer]) => {
+    if (game !== g || g.nextId !== song.id) return;
+    map = shorten(map, g.short);
+    g.next = { song, map, buffer, points: mixPoints(map, g.diffId) };
+    safe(() => renderer.prepare(song.id));
+  }, (e) => {
+    if (game !== g || g.nextId !== song.id) return;
+    console.warn('[marathon]', song.id, e);
+    if (tries === 3) showToast(t('err.connection'));
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(() => loadNext(tries + 1), NEXT_RETRY_MS);
+  });
+}
+
+/** From the clock of the music to the time of the song that is played: a moment before the change they are already two (audio.mix). */
+const songNow = (g, t) => (g && g.mix ? t - g.mix.into + g.mix.out : t);
+
+/** The change of song: got ready about a second ahead; if the next song was not there in time, on the first bar once it is. */
+function mixAhead(g) {
+  if (g.mix || !g.next || g.songTime < g.points.out - MARATHON.AHEAD_S) return;
+  const out = g.songTime < g.points.out - 0.3 ? g.points.out : nextBar(g.map, g.songTime + 0.6), into = g.next.points.into;
+  if (audio.mix(g.next.buffer, { out, into, bpm: g.map.bpm })) g.mix = { out, into };
+}
+
+/** The beat of the change: from here on it is the next song. */
+function goOn() {
+  const g = game, n = g.next;
+  g.run.step();
+  Object.assign(g, { song: n.song, map: n.map, buffer: n.buffer, points: n.points, session: g.run.begin(n.map), nextId: null, next: null, mix: null });
+  g.songTime = audio.songTime();
+  if (g.makeBot) g.autoplay = g.makeBot(g.session);
+  haptics.begin(g.session.notes);
+  haptics.sample();
+  safe(() => renderer.goOn(g.map));
+  safe(() => renderer.flash('next'));
+  input.drain();
+  input.tracker.restamp(g.songTime);
+  assets.focus(g.song.id, g.diffId, true);
+  ui.nextSong({ song: g.song, index: g.run.index, of: g.run.n });
+  clearTimeout(nextTimer);
+  nextTimer = setTimeout(loadNext, NEXT_AFTER_MS);
+}
+
+/** It is over: out of energy, after the last song, or because the player stopped here. */
+function closeRun() {
+  const g = game, r = g.run.results(g.songTime);
+  r.newRecord = false;
+  if (r.score > 0 && !FLAGS.autoplay && !g.short && FLAGS.from === 1) {
+    try { r.newRecord = storage.addRun(edition(), g.diffId, r).newRecord; } catch (e) { console.error(e); }
+  }
+  g.results = r;
+  ui.setData(marathonData());
+  if (r.newRecord) haptics.party();
+  return r;
+}
+function showRunEnd() {
+  const g = game;
+  phase = 'results';
+  audio.stop();
+  releaseWakeLock();
+  ui.showRunEnd({ ...g.results, song: g.song, index: g.run.index, diffId: g.diffId });
+  safe(() => renderer.setScene('menu'));
 }
 
 function beginPlay() {
@@ -618,6 +750,7 @@ function beginPlay() {
   armBackTrap();
   frameTimes.length = 0; slowSince = 0;
   if (game.drill) beginRound(false);
+  else if (game.short) audio.play(game.buffer, { offset: game.points.into, leadIn: 1 });
   else audio.play(game.buffer, { leadIn: PLAY.LEAD_IN });
   phase = 'playing';
   input.setEnabled(true);
@@ -644,7 +777,7 @@ function pauseGame(reason) {
     return true;
   }
   if (phase === 'playing' || phase === 'countdown') {
-    const t = audio.pause();                // also cancels a pending resume
+    const t = songNow(game, audio.pause()); // also cancels a pending resume
     if (game.started && phase === 'playing') game.songTime = t;
   } else if (phase !== 'tutorial') {
     return false;
@@ -698,14 +831,16 @@ function finishCountdown() {
 function onFail() {
   const g = game;
   phase = 'failing';
-  g.songTime = audio.state === 'playing' ? audio.songTime() : g.songTime;
+  g.songTime = audio.state === 'playing' ? songNow(g, audio.songTime()) : g.songTime;
   audio.failEffect(1.6);
   haptics.fail();
   input.setEnabled(false);
   safe(() => renderer.flash('fail'));
+  if (g.run) closeRun();
   clearTimeout(screenTimer);
   screenTimer = setTimeout(() => {
     if (game !== g || phase !== 'failing') return;
+    if (g.run) { showRunEnd(); return; }
     phase = 'fail';
     audio.stop();
     releaseWakeLock();
@@ -735,9 +870,16 @@ function onRound() {
 function onFinish() {
   const g = game;
   if (g.drill) { onRound(); return; }
+  if (g.run && !g.run.last) return;                        // the next song is late: the marathon goes on when it comes
   phase = 'finishing';
   input.setEnabled(false);
   safe(() => renderer.flash('finish'));
+  if (g.run) {
+    closeRun();
+    clearTimeout(screenTimer);
+    screenTimer = setTimeout(() => { if (game === g && phase === 'finishing') showRunEnd(); }, RESULTS_DELAY_MS);
+    return;
+  }
   const r = g.session.results();
   let newRecord = false;
   if (!FLAGS.autoplay) {
@@ -797,9 +939,13 @@ function gameFrame(now, dt) {
   const g = game;
   if (phase === 'countdown' && now >= countdownEnd) finishCountdown();
   let songTime;
-  if (phase === 'playing') songTime = audio.songTime();
+  if (phase === 'playing') songTime = songNow(g, audio.songTime());
   else songTime = g.songTime;
   g.songTime = songTime;
+  if (g.run && phase === 'playing') {
+    mixAhead(g);
+    if (g.mix && songTime >= g.mix.out) { goOn(); songTime = g.songTime; }
+  }
   const s = g.session;
   const projector = renderer ? renderer.getProjector() : null;
   if (phase === 'playing') {
@@ -829,7 +975,9 @@ function gameFrame(now, dt) {
   fs.energy = s.energy;
   fs.paused = phase === 'paused' || phase === 'countdown';
   if (renderer) renderer.frame(fs);
-  ui.updateHUD(s.hud(g.songTime));
+  const hud = s.hud(g.songTime);
+  if (g.run) hud.progress = (g.run.index + hud.progress) / g.run.n;
+  ui.updateHUD(hud);
   updateDebug(now, g.songTime);
 }
 
@@ -916,6 +1064,12 @@ const handlers = {
     if (phase === 'starting' || game && GAME_PHASES.has(phase)) return;
     startSong(songId || selSong, diffId || selDiff);
   },
+  onMarathon(diffId) {
+    audio.unlock();
+    acquireWakeLock();
+    if (phase === 'starting' || game && GAME_PHASES.has(phase)) return;
+    startMarathon(playable(diffId));
+  },
   onOpenPractice(songId, diffId, weak) { if (!weak) missed = null; openPractice(songId, diffId, weak); },
   onPracticeChange,
   onDrill(s) {
@@ -955,10 +1109,15 @@ const handlers = {
     acquireWakeLock();
     armBackTrap();
     if (!game) { enterMenu('albums'); return; }
+    if (game.run) { closeRun(); startMarathon(game.diffId); return; }
     startSong(game.song.id, game.diffId);
   },
   onMenu() {
     audio.unlock();
+    if (game && game.run) {                  // a marathon ends where the player stops: the points count
+      if (closeRun().score > 0) showRunEnd(); else enterMenu('marathon');
+      return;
+    }
     enterMenu('albums');
   },
   onSettings(patch) {
@@ -968,7 +1127,7 @@ const handlers = {
     if ('audioOffsetMs' in patch) audio.setOffsetMs(settings.audioOffsetMs);
     if ('quality' in patch) applyQuality();
     if ('block' in patch) safe(() => renderer.setBlock(settings.block));
-    if ('noFail' in patch && game) game.session.setNoFail(settings.noFail);
+    if ('noFail' in patch && game && !game.run) game.session.setNoFail(settings.noFail);
     if ('haptics' in patch) { haptics.setLevel(settings.haptics); haptics.sample(); }
   },
   onWarned() { storage.setWarned(); },
@@ -1000,7 +1159,7 @@ async function boot() {
   resize();
   ui.showLoading(0.05);
 
-  input = createInput(stage, { toSongTime: (perfMs) => audio.perfToSongTime(perfMs), view });
+  input = createInput(stage, { toSongTime: (perfMs) => songNow(game, audio.perfToSongTime(perfMs)), view });
 
   try {
     const mod = await withTimeout(import('./render/index.js'), 20000, 'render');
@@ -1022,6 +1181,7 @@ async function boot() {
     catalog = cleanCatalog(cat, { keepUnplayable: !!FLAGS.map });
     if (!catalog.length) throw new Error('empty catalog');
     albums = cleanAlbums(cat, catalog);
+    plan = cat;
     catalog = albums.flatMap((a) => a.songs).map(songById);
   } catch (e) {
     console.error('[catalog]', e);
@@ -1037,7 +1197,7 @@ async function boot() {
   selSong = pickSong(catalog, FLAGS.song, last && last.songId);
   selDiff = playableDiff(songById(selSong), DIFFICULTY[FLAGS.diff] ? FLAGS.diff : last && last.diffId);
   ui.setCatalog({ songs: catalog, albums });
-  ui.setData({ songId: selSong, diffId: selDiff, best: storage.getBest() });
+  ui.setData({ songId: selSong, diffId: selDiff, best: storage.getBest(), ...marathonData() });
   if (FLAGS.song && selSong !== FLAGS.song) { console.warn('[flags] unknown song', FLAGS.song); autostartPending = false; }
 
   // Only the selected song is needed to start: its charts are awaited here (its audio downloads
@@ -1067,7 +1227,7 @@ async function boot() {
   }
   goTitle();
   if (FLAGS.open === 'practice') { enterMenu('albums'); openPractice(selSong, selDiff); }
-  else if (['albums', 'grid', 'campaign', 'settings', 'langs'].includes(FLAGS.open)) enterMenu(FLAGS.open);
+  else if (['albums', 'grid', 'campaign', 'marathon', 'settings', 'langs'].includes(FLAGS.open)) enterMenu(FLAGS.open);
 }
 
 // ---- test / debug handle ---------------------------------------------------------------
@@ -1083,6 +1243,7 @@ window.__pt = {
       songId: g ? g.song.id : selSong,
       diffId: g ? g.diffId : selDiff,
       drill: g && g.drill ? { round: g.drill.round, speed: g.drill.speed, from: g.drill.from, to: g.drill.to, hand: g.drill.hand } : null,
+      run: g && g.run ? { index: g.run.index, of: g.run.n, perfect: g.run.perfect, points: g.points, next: g.next && g.next.song.id, mix: g.mix } : null,
       songTime: g ? g.songTime : null,
       audio: audio.state,
       context: audio.contextState,
@@ -1099,6 +1260,7 @@ window.__pt = {
   },
   get screen() { return ui ? ui.screen : phase; },
   startSong(songId, diffId) { audio.unlock(); return startSong(songId || selSong, diffId || selDiff); },
+  marathon(diffId, o) { audio.unlock(); return startMarathon(playable(diffId || selDiff), o); },
   get session() { return game ? game.session : null; },
   get renderer() { return renderer; },
   get audio() { return audio; },
