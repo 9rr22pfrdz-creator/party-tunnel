@@ -12,7 +12,7 @@
 
 import * as THREE from 'three';
 import { WORLD } from '../config.js';
-import { GLSL, HANDS, uni, rgb, hsl, vec3, quick, clamp01 } from './flat.js';
+import { GLSL, HANDS, uni, rgb, vec3, quick, clamp01 } from './flat.js';
 import { TOOLS, family, figureCode } from './figures.js';
 import { WORLDS, HOME, PALETTES, FAST, worldOf, makePlan } from './worlds.js';
 import { BLOWS, createBlow } from './blow.js';
@@ -120,7 +120,7 @@ export function createScenery(scene) {
   // ---- state ------------------------------------------------------------------
   let L = null, kind = 'menu', world = HOME, figs = null, compile = null;
   let map = null, plan = [], drops = [], bpm = 120, beats = null, first = 0, kCache = 0, streakFull = 60;
-  let clock = 0, was = 0, lastT = 0, seen = 0, hue = null;
+  let clock = 0, was = 0, lastT = 0, seen = 0;
   const S = {};                                    // the song: on (how lively), pull (the breath before a drop), age and k (the blow), hot
   const K = {};                                    // the streak: n notes in a row, lv 0..1, brake (a mistake)
   const lv = { kick: 0, mid: 0, slow: 0, last: -9, hit: 0 };
@@ -204,9 +204,9 @@ export function createScenery(scene) {
     clock += dt; listen(levels, clock, dt);
     const b = clock * MENU_BPM / 60, f = beat(b);
     U.uVeil.value = 0; U.uCam.value.set(1 + 0.02 * lv.kick, 0.05 * Math.sin(clock * 0.13)); U.uGo.value += dt * 0.35; U.uLit.value = 0.40; U.uSeed.value = 11; U.uLv.value = 0.2;
-    shades(U.uP0, hue || shadesOf(HOME.pal[0]), 0.5 + 0.5 * Math.sin(clock * 0.1)); U.uAmp.value += ((want ? 0 : 0.50) - U.uAmp.value) * Math.min(1, dt * 7); U.uPop.value = 0.10 * lv.kick * Math.exp(-3 * f);
+    shades(U.uP0, shadesOf(world.pal[0]), 0.5 + 0.5 * Math.sin(clock * 0.1)); U.uAmp.value += ((want ? 0 : world === HOME ? 0.36 : 0.50) - U.uAmp.value) * Math.min(1, dt * 7); U.uPop.value = 0.10 * lv.kick * Math.exp(-3 * f);
     const p = { where: 'far', k: 9 }; stand('x', p, world.fig[0], 0, b); U.uMix.value.set(0, 0, 0);
-    if (want && U.uAmp.value < 0.03 && want.sky.ready) { use(want.world); hue = want.hue; want = null; }
+    if (want && U.uAmp.value < 0.03 && want.sky.ready) { use(want.world); want = null; }
   }
 
   // ---- a frame of the game ---------------------------------------------------------------------------------------------------
@@ -283,12 +283,12 @@ export function createScenery(scene) {
     setScreen(screen) { U.uGlass.value.set(screen.sw, screen.sh); U.uTurn.value.set(screen.cos, screen.sin); },
     /** How a shader is prepared without stopping the menus: (mesh) => Promise. */
     setCompiler(f) { compile = f; },
-    /** Menus: the song in front (null: the first screen). theme: { hueA, hueB }. */
-    show(id, theme) {
-      const w = id ? worldOf(id) : HOME, s = skyFor(w), a = theme && theme.hueA, c = theme && theme.hueB;
-      const pal = theme ? [hsl(a, 0.85, 0.10), hsl(a, 0.80, 0.44), hsl(a, 1, 0.90), hsl(c, 0.90, 0.60), 24] : null;
-      if (kind === 'game') { use(w); hue = pal; return; }
-      want = { world: w, sky: s, hue: pal };
+    /** Menus: the song in front (null: the first screen). */
+    show(id) {
+      const w = id ? worldOf(id) : HOME, s = skyFor(w);
+      if (kind === 'game') { use(w); return; }
+      if (w === world) { want = null; return; }
+      want = { world: w, sky: s };
       if (!s.ready) { const done = () => { s.ready = true; }; if (compile) compile(s.mat).then(done, done); else done(); }
     },
     setScene(s) { kind = s === 'game' ? 'game' : 'menu'; reset(); deco.visible = lane.visible = kind === 'game'; if (kind === 'menu') U.uAmp.value = 0; },

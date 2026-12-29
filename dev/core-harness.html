@@ -13,7 +13,7 @@
   <script>
     (function () {
       var q = new URLSearchParams(location.search);
-      var imports = { three: './vendor/three/three.module.min.js', 'three/addons/': './vendor/three/addons/' };
+      var imports = { three: './vendor/three/three.module.min.js' };
       if (q.get('realrender') !== '1') imports['./js/render/index.js'] = './dev/core-harness/fake-render.js';
       var s = document.createElement('script');
       s.type = 'importmap';

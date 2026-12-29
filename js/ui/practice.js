@@ -6,13 +6,14 @@ import { h, svg, onTap, clamp, alongWidth, lie, fmtTime } from './dom.js';
 import { createSlider, createSegmented, createSwitch, iconButton } from './controls.js';
 import { createSlot } from './cut.js';
 import { diffLabel } from './diff.js';
+import { COLORS } from '../config.js';
 import { PRACTICE, speedOf } from '../game/practice.js';
 import { say, t, fmtPer } from '../i18n.js';
 
 const WAVES = 72;
-const RED = '#ff2d6b', BLUE = '#2f8dff';
+const ORANGE = COLORS.NOTE_L_BASE, BLUE = COLORS.NOTE_R_BASE;
 export const partName = (p) => t(`part.${p.kind}`) + (p.n ? ` ${p.n}` : '');
-export const onlyName = (only) => (only === 'L' ? t('notesRed') : only === 'R' ? t('notesBlue') : '');
+export const onlyName = (only) => (only === 'L' ? t('notesOrange') : only === 'R' ? t('notesBlue') : '');
 
 /** on: { back(), change(state, what), tick() } */
 export function createPractice(m, on) {
@@ -31,7 +32,7 @@ export function createPractice(m, on) {
   onTap(faster, () => put({ speed: speedOf(S.speed + PRACTICE.STEP) }, 'speed'), { guardMs: 60 });
 
   const only = createSegmented({
-    options: [{ id: 'A', label: 'notesAll', dots: [RED, BLUE] }, { id: 'L', label: 'notesRed', dots: [RED] }, { id: 'R', label: 'notesBlue', dots: [BLUE] }],
+    options: [{ id: 'A', label: 'notesAll', dots: [ORANGE, BLUE] }, { id: 'L', label: 'notesOrange', dots: [ORANGE] }, { id: 'R', label: 'notesBlue', dots: [BLUE] }],
     value: 'A', label: 'notes', cls: 'seg--notes', onChange: (id) => { put({ only: id }, 'only'); on.tick(); },
   });
 

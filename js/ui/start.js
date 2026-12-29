@@ -1,7 +1,7 @@
-// Party Tunnel UI — loading, the first screen (cut the cube to play) and the list of the languages.
+// Party Tunnel UI — loading, the first screen (cut the cube to play), the warning about the flashes and the list of the languages.
 import { h, svg, onTap, clamp01 } from './dom.js';
 import { ICONS } from './icons.js';
-import { iconButton } from './controls.js';
+import { iconButton, textButton } from './controls.js';
 import { createSlot } from './cut.js';
 import { LANGS, lang, say, sayAria } from '../i18n.js';
 
@@ -44,10 +44,22 @@ export function createStart({ onLanguages }) {
     pill,
     createLogo('xl', { tag: 'h1' }),
     h('div', { class: 'start-go' }, [createSlot('D'), say(h('p', { class: 'play-word' }), 'play')]),
+    say(h('p', { class: 'flash-line' }), 'flash.line'),
   ]);
   const paint = () => { name.textContent = LANGS.find((l) => l.code === lang()).name; };
   paint();
   return { el, paint };
+}
+
+/** The flashes, said in full the first time: nothing starts before the player has read it. */
+export function createWarning({ onOk }) {
+  const ok = textButton('flash.ok', { kind: 'primary' });
+  const el = h('section', { class: 'overlay scr-warn', role: 'alertdialog' }, [
+    h('div', { class: 'overlay-backdrop overlay-backdrop--dark' }),
+    h('div', { class: 'warn-box', 'data-glide': 'one' }, [say(h('h2'), 'flash.title'), say(h('p'), 'flash.text'), ok]),
+  ]);
+  onTap(ok, () => onOk(), { guardMs: 400 });
+  return { el, ok };
 }
 
 export function createLanguages({ onPick, onBack }) {

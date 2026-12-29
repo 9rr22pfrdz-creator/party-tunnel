@@ -392,8 +392,8 @@ const GAME_PHASES = new Set(['tutorial', 'playing', 'paused', 'countdown', 'fail
 function goTitle() {
   phase = 'title';
   safe(() => renderer.setScene('menu'));
-  safe(() => renderer.setTheme(null));
-  ui.showTitle();
+  safe(() => renderer.setSong(null));
+  ui.showTitle(!storage.isWarned() && !FLAGS.autostart);
 }
 
 /** Give up a song that is still loading: it must not start by itself later. */
@@ -426,9 +426,8 @@ function onScreen(name, before) {
     if (game) stopGame();
     releaseWakeLock();
     phase = 'menu';
-    const song = songById(selSong);
     safe(() => renderer.setScene('menu'));
-    safe(() => renderer.setTheme(song ? song.theme || null : null, song && song.id));
+    safe(() => renderer.setSong(selSong));
   }
   if (name === 'practice') previewStretch(0);
   else if (name !== 'settings' || before !== 'langs') startPreview(selSong);
@@ -592,7 +591,7 @@ async function startSong(songId, diffId, stretch = null) {
     game.makeBot = (s) => createAutoplay({ session: s, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
     game.autoplay = game.makeBot(session);
   }
-  safe(() => renderer.setTheme(song.theme || null, song.id));
+  safe(() => renderer.setSong(song.id));
   safe(() => renderer.loadMap(map));
   safe(() => renderer.setScene('game'));
   input.clear();
@@ -902,7 +901,7 @@ const handlers = {
     selSong = id;
     storage.setLast(selSong, selDiff);
     if (phase !== 'menu') return;                    // "next song" at the end: the page comes in a moment
-    safe(() => renderer.setTheme(song.theme || null, song.id));
+    safe(() => renderer.setSong(song.id));
     startPreview(id);
   },
   onSelectDifficulty(id) {
@@ -972,6 +971,7 @@ const handlers = {
     if ('noFail' in patch && game) game.session.setNoFail(settings.noFail);
     if ('haptics' in patch) { haptics.setLevel(settings.haptics); haptics.sample(); }
   },
+  onWarned() { storage.setWarned(); },
   onTutorialDone() { onTutorialDone(); },
 };
 
@@ -1013,7 +1013,7 @@ async function boot() {
   applyQuality();
   scheduleResize();
   safe(() => renderer.setScene('menu'));
-  safe(() => renderer.setTheme(null));
+  safe(() => renderer.setSong(null));
   requestAnimationFrame(frame);
   ui.showLoading(0.35);
 

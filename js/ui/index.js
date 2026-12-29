@@ -11,7 +11,7 @@
 // During gameplay only the pause (or exit) button is hit-testable, so swipes reach #stage.
 import { DEFAULT_SETTINGS } from '../config.js';
 import { h, lie, setLie, onTap } from './dom.js';
-import { createLoading, createStart, createLanguages } from './start.js';
+import { createLoading, createStart, createWarning, createLanguages } from './start.js';
 import { createAlbums, createGrid, createCampaign, fitTabs } from './albums.js';
 import { createPractice, onlyName } from './practice.js';
 import { createSettings } from './settings.js';
@@ -67,6 +67,7 @@ function installGuards() {
  *   onPracticeChange(state, what) · onDrill(state) · onExit()     practice: something changed · cut · the way out while playing
  *   onCancelWait()                    the song took too long, the player went back
  *   onNext()                          "next song" at the end
+ *   onWarned()                        the warning about the flashes was read
  *   onPause · onResume · onRestart · onMenu · onSettings(patch) · onLanguage(code) · onTutorialDone
  *   onCut(x, y, dx, dy, color) · onTick()        for the look and the sound
  * @param {{ haptics?: boolean, edgeBack?: boolean }} [features]  haptics: the phone app can vibrate → a setting for it;
@@ -85,7 +86,7 @@ export function createUI(root, handlers = {}, features = {}) {
   let settings = { ...DEFAULT_SETTINGS };
   let screen = null;            // current screen
   let gameCtx = { song: null, diffId: null };
-  let pauseOpen = false;
+  let pauseOpen = false, warned = true;
   let waiting = 0;
   let view = { w: 1, h: 1, toBox: (x, y) => ({ x, y }) };
   const from = {};              // deep page → where "back" goes
@@ -151,11 +152,12 @@ export function createUI(root, handlers = {}, features = {}) {
   root.textContent = '';
   root.classList.add('ui-root');
   for (const k in screens) root.appendChild(screens[k]);
-  root.append(wait, pause.el);
+  const warning = createWarning({ onOk() { warned = true; warning.el.classList.remove('is-on'); call('onWarned'); } });
+  root.append(wait, pause.el, warning.el);
   sayAll(root);
 
   // ---- the cube to cut -----------------------------------------------------------
-  const cubeNow = () => (waiting || root.classList.contains('is-flying') || !cubes[screen] || screens[screen].dataset.armed === '0' ? null : cubes[screen]);
+  const cubeNow = () => (waiting || !warned || root.classList.contains('is-flying') || !cubes[screen] || screens[screen].dataset.armed === '0' ? null : cubes[screen]);
   const cutter = createCutter(root, {
     view: () => view,
     slot: cubeNow,
@@ -277,7 +279,8 @@ export function createUI(root, handlers = {}, features = {}) {
       loading.set(progress);
     },
 
-    showTitle() { go('title'); },
+    /** warn: the player has not read yet that the game flashes. */
+    showTitle(warn = false) { go('title'); if (warn) { warned = false; warning.el.classList.add('is-on'); } },
 
     /** What there is to play: songs and albums ({ id, art, theme, songs: [ids] }) of the catalog. */
     setCatalog({ songs, albums: list }) { model.songs = songs; model.albums = list; },

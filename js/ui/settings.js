@@ -20,6 +20,10 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
     options: [{ id: 'auto', label: 'auto.q' }, { id: 'high', label: 'high' }, { id: 'low', label: 'low' }],
     value: 'auto', label: 'graphics', cls: 'seg--sm', onChange: (id) => emit({ quality: id }),
   });
+  const block = createSegmented({
+    options: [{ id: 'full', label: 'blocks.full' }, { id: 'outline', label: 'blocks.outline' }],
+    value: 'full', label: 'blocks', cls: 'seg--sm', onChange: (id) => emit({ block: id }),
+  });
   const vib = hasHaptics && createSegmented({
     options: [{ id: 'off', label: 'off' }, { id: 'light', label: 'light' }, { id: 'strong', label: 'strong' }],
     value: 'strong', label: 'vibration', cls: 'seg--sm', onChange: (id) => emit({ haptics: id }),
@@ -41,6 +45,7 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
       row('language', [langBtn]),
       row('volume', [volume.el, volOut], 'set-row--slider'),
       row('audioDelay', [minus, offset.el, plus, offsetOut], 'set-row--slider'),
+      row('blocks', [block.el]),
       row('graphics', [quality.el]),
       vib && row('vibration', [vib.el]),
       row('noFail', [noFail.el], 'set-row--switch'),
@@ -52,6 +57,7 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
     volume.set(vol); volOut.textContent = fmtPer(vol);
     offset.set(Number(s.audioOffsetMs) || 0); offsetOut.textContent = fmtMs(offset.get());
     quality.set(['auto', 'high', 'low'].includes(s.quality) ? s.quality : 'auto');
+    block.set(s.block === 'outline' ? 'outline' : 'full');
     noFail.set(!!s.noFail);
     if (vib) vib.set(s.haptics || 'strong');
   }

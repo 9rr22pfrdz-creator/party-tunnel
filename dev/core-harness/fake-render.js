@@ -1,7 +1,7 @@
 // Throwaway stand-in for js/render/index.js used ONLY by dev/core-harness.html to test the core
 // engine before / independently of the WebGL renderer. Implements the SPEC renderer API with a
 // 2D canvas: perspective projector, notes with arrows and color shift, cut/miss/bad markers, trails.
-import { LANES, ROWS, HIT, DIRS, COLORS, noteZ, colorShiftMix } from '../../js/config.js';
+import { LANES, ROWS, HIT, DIRS, COLORS, noteZ, cutCue } from '../../js/config.js';
 
 const CAM = 5;              // camera distance from the hit plane (world m)
 
@@ -66,7 +66,8 @@ export function createRenderer({ glCanvas, fxCanvas }) {
       layout();
     },
     setQuality(q) { quality = q; },
-    setTheme() {},
+    setSong() {},
+    setBlock() {},
     setScene(s) { scene = s; },
     setInsets(i) { insets = { top: i.top || 0, bottom: i.bottom || 0 }; layout(); },
     loadMap() { fx.length = 0; },
@@ -87,7 +88,7 @@ export function createRenderer({ glCanvas, fxCanvas }) {
       for (let i = 0; i < 10; i++) {
         const z = -((i * 5 + (fs.songTime * 12) % 5));
         const s = CAM / (CAM - z);
-        g.strokeStyle = COLORS.ACCENTS[i % COLORS.ACCENTS.length];
+        g.strokeStyle = ['#7b2cff', '#e61fff', '#a81fff'][i % 3];
         g.globalAlpha = 0.18 + 0.4 * lv.bass * s;
         g.lineWidth = 2;
         const w = W * 1.1 * s, h = H * 1.1 * s;
@@ -112,7 +113,7 @@ export function createRenderer({ glCanvas, fxCanvas }) {
         const size = Math.min(P.laneSpacingPx, P.rowSpacingPx) * 0.8 * p.scale * boost * (nt.chain && nt.chain.index > 0 ? 0.7 : 1);
         const base = nt.hand === 'L' ? COLORS.NOTE_L_BASE : COLORS.NOTE_R_BASE;
         const hot = nt.hand === 'L' ? COLORS.NOTE_L_HOT : COLORS.NOTE_R_HOT;
-        let col = mix(base, hot, colorShiftMix(tu, fs.colorShift));
+        let col = mix(base, hot, cutCue(tu, fs.colorShift, fs.early));
         g.globalAlpha = Math.min(1, 0.25 + p.scale);
         if (nt.state === 'missed') { col = COLORS.MISS; g.globalAlpha = 0.35; }
         if (nt.state === 'bad') { col = '#888'; g.globalAlpha = 0.5; }

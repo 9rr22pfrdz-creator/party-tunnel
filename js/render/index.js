@@ -179,8 +179,8 @@ export function createRenderer({ glCanvas, fxCanvas, settings } = {}) {
     },
     /** 'full' | 'outline': how the blocks are drawn. */
     setBlock(style) { notes.setStyle(style); },
-    /** Menus: the setting of this song, in its two colours. */
-    setTheme(theme, songId) { env.show(songId || null, theme || null); },
+    /** Menus: the setting of this song; null: the first screen. */
+    setSong(id) { env.show(id || null); },
     setScene(s) {
       sceneKind = s === 'game' ? 'game' : 'menu';
       env.setScene(sceneKind);

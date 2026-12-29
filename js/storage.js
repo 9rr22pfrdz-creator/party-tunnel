@@ -10,7 +10,7 @@
 //   store.recordResult(songId, diffId, results) -> { newRecord, best }
 //   store.addErrors(songId, diffId, errorsPerBar) / store.getErrors(songId, diffId) -> [per bar] | null     // weak spots
 //   store.getPractice() -> { speed, only: 'A'|'L'|'R', loop, auto } ; store.setPractice(patch)
-//   store.isTutorialSeen() / store.setTutorialSeen()
+//   store.isTutorialSeen() / store.setTutorialSeen() · store.isWarned() / store.setWarned()   the warning about the flashes was read
 //   store.getLast() -> { songId, diffId } | null ; store.setLast(songId, diffId)
 
 import { STORAGE_KEY, DEFAULT_SETTINGS } from './config.js';
@@ -23,7 +23,7 @@ const LANG = /^[a-z]{2}(-[A-Za-z]{2,4})?$/;
 const MAX_BARS = 1000;
 
 function emptyData() {
-  return { schema: SCHEMA, settings: { ...DEFAULT_SETTINGS }, best: {}, errors: {}, practice: sanitizePractice(null), tutorialSeen: false, last: null };
+  return { schema: SCHEMA, settings: { ...DEFAULT_SETTINGS }, best: {}, errors: {}, practice: sanitizePractice(null), tutorialSeen: false, warned: false, last: null };
 }
 
 const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
@@ -116,6 +116,7 @@ export function createStorage(key = STORAGE_KEY, backup = null) {
     data.errors = sanitizeErrors(parsed.errors);
     data.practice = sanitizePractice(parsed.practice);
     data.tutorialSeen = !!parsed.tutorialSeen;
+    data.warned = !!parsed.warned;
     if (parsed.last && typeof parsed.last === 'object' && typeof parsed.last.songId === 'string') {
       data.last = { songId: parsed.last.songId, diffId: typeof parsed.last.diffId === 'string' ? parsed.last.diffId : 'easy' };
     }
@@ -220,6 +221,9 @@ export function createStorage(key = STORAGE_KEY, backup = null) {
 
     isTutorialSeen() { return !!data.tutorialSeen; },
     setTutorialSeen(v = true) { data.tutorialSeen = !!v; persist(); },
+
+    isWarned() { return !!data.warned; },
+    setWarned() { data.warned = true; persist(); },
 
     getLast() { return data.last ? { ...data.last } : null; },
     setLast(songId, diffId) {

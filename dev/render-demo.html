@@ -11,7 +11,7 @@
   #fx { pointer-events: none; }
 </style>
 <script type="importmap">
-{ "imports": { "three": "../vendor/three/three.module.min.js", "three/addons/": "../vendor/three/addons/" } }
+{ "imports": { "three": "../vendor/three/three.module.min.js" } }
 </script>
 </head>
 <body>
@@ -37,7 +37,7 @@ await document.fonts.load('700 15px Unbounded').catch(() => {});
 const from = +get('t', 0), session = new Session({ ...map, notes: map.notes.filter((n) => n.t > from - 0.5) }, { difficulty: diff, noFail: true }), blades = new BladeTracker({ keepSeconds: 0.25 });
 const inject = { start: (id, side, x, y, t) => blades.start(id, side, x, y, t), move: (id, x, y, t) => blades.move(id, x, y, t), end: (id, t) => blades.end(id, t) };
 const bot = Q.has('lose') ? null : createAutoplay({ session, inject, getProjector: () => R.getProjector() });
-R.setTheme(song.theme, song.id); if (!menu) R.loadMap(map); R.setScene(menu ? 'menu' : 'game');
+R.setSong(song.id); if (!menu) R.loadMap(map); R.setScene(menu ? 'menu' : 'game');
 
 const at = (list, x) => { let a = 0, b = list.length; while (a < b) { const m = (a + b) >> 1; if (list[m] <= x) a = m + 1; else b = m; } return a - 1; };
 let t = from - (still ? 0 : 2.2), clock = 0;

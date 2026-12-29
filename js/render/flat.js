@@ -8,12 +8,6 @@ import { COLORS } from '../config.js';
 
 export const uni = (value) => ({ value });
 export const rgb = (hex) => { const v = parseInt(hex.slice(1), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; };
-/** h in degrees, s and l 0..1. */
-export function hsl(h, s, l) {
-  const f = (n) => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
-  h = ((h % 360) + 360) % 360;
-  return [f(0), f(8), f(4)];
-}
 /** The two hands: the full colour of a block and the light one of its rim. */
 export const HANDS = {
   L: { full: rgb(COLORS.NOTE_L_BASE), light: rgb(COLORS.NOTE_L_HOT) },

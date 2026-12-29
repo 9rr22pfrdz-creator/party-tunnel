@@ -1,5 +1,5 @@
 // Party Tunnel — core tests (no dependencies).   node tests/run.mjs [filter]
-import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, colorShiftMix } from '../js/config.js';
+import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, cutCue } from '../js/config.js';
 import { Session, REPEAT_ERROR_COST, cutScore, rankFor, qualityFor } from '../js/game/session.js';
 import { BladeTracker } from '../js/game/blades.js';
 import { rig, through, simulateBot, loadJSON, listCharts, chartDifficulty, oneNote, makeProjector } from './helpers.mjs';
@@ -115,10 +115,10 @@ test('color shift: starts after the note is visible and before it can be cut, ne
     ok(d.colorShift <= prev, `${id}: not longer than the easier level`);
     prev = d.colorShift;
     eq(new Session(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }), { difficulty: id }).colorShift, d.colorShift, 'session.colorShift');
-    eq(colorShiftMix(d.colorShift, d.colorShift), 0, 'no color before the start'); eq(colorShiftMix(0, d.colorShift), 1, 'hot at the hit');
+    const cue = (tu) => cutCue(tu, d.colorShift, d.windowEarly);
+    eq(cue(d.colorShift), 0, 'dark before the start'); eq(cue(d.windowEarly), 1, 'full exactly when a cut starts to count'); ok(cue(d.windowEarly + 0.01) < 1, 'never full before'); eq(cue(-0.1), 1, 'full to the end');
     let m = -1;
-    for (let tu = d.colorShift; tu >= 0; tu -= 0.01) { const v = colorShiftMix(tu, d.colorShift); ok(v >= m && v >= 0 && v <= 1, 'monotonic'); m = v; }
-    ok(colorShiftMix(d.colorShift / 2, d.colorShift) < 0.25, 'slow first, fast at the end');
+    for (let tu = d.colorShift + 0.1; tu >= -0.1; tu -= 0.01) { const v = cue(tu); ok(v >= m && v >= 0 && v <= 1, 'monotonic'); m = v; }
   }
   ok(DIFFICULTY.expert.colorShift < DIFFICULTY.hard.colorShift, 'shorter cue on Esperto');
 });
