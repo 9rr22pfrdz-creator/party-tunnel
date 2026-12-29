@@ -15,7 +15,7 @@ import * as palco from './mondi/palco.js';
 import { terra, anelli, buco, galassia } from './mondi/spazio.js';
 import * as grandi from './mondi/viaggio.js';
 import { luna, alieno, stella, nebulosa } from './mondi/altri.js';
-import { scatole, vortice, torri, scie, incrocio, circuito, frecce, labirinto, onde, DROPS } from './mondi/flash.js';
+import { scatole, vortice, torri, scie, incrocio, circuito, frecce, labirinto, onde, DROPS, BACKS } from './mondi/flash.js';
 import { createLight } from './luce.js';
 import { createRhythm } from './ritmo.js';
 import { WORLD } from '../../../js/config.js';
@@ -51,8 +51,8 @@ const row = () => !!look && (!!look.flash || (take >= 3 && !!look.hdr));      //
 const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo'], ['ritmo', 'Ritmo']], ROW = [4, 3, 2, 1, 0];      // ROW: how they stand in the panel, the newest first
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
-let drop = 'frenata'; try { const k = localStorage.getItem('pt.drop'); if (DROPS[k]) drop = k; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
-const Q = new URLSearchParams(location.search); if (DROPS[Q.get('u')]) drop = Q.get('u');
+let drop = 'auto', back = 'fondo'; try { const k = localStorage.getItem('pt.drop'); if (DROPS[k]) drop = k; const q = localStorage.getItem('pt.back'); if (BACKS[q]) back = q; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
+const Q = new URLSearchParams(location.search); if (DROPS[Q.get('u')]) drop = Q.get('u'); if (BACKS[Q.get('z')]) back = Q.get('z');
 const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
@@ -190,6 +190,7 @@ function marks() {
   for (const b of document.querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === world.id);
   for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === notes.style);
   for (const i of document.querySelectorAll('#colors input')) { i.value = COLOURS[notes.style][i.dataset.c]; i.parentNode.style.setProperty('--c', i.value); }
+  for (const b of document.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', b.dataset.z === back);
   for (const b of document.querySelectorAll('[data-u]')) b.setAttribute('aria-pressed', b.dataset.u === drop);
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
 }
@@ -236,7 +237,7 @@ function step(dt, t) {
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
   sway += dt; U.uBend.value.x = (look.flat ? 0.16 : 0.5) * (0.00065 * Math.sin(sway * 0.23) + 0.00015 * Math.sin(sway * 0.61));   // almost straight: he does not like it to bend
   notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
-  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh, drop }); } gl.render(scene, camera); }
+  if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh, drop, back }); } gl.render(scene, camera); }
   over(dt, t);
 }
 const NUM = new Intl.NumberFormat('it-IT'), shown = { score: -1, said: null, big: null };
@@ -276,14 +277,16 @@ $('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAt
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#takes').innerHTML = ROW.map((i) => `<button data-v="${i}">${TAKES[i][1]}</button>`).join('');
 $('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
-$('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
+$('#back').innerHTML = '<span>Sfondo</span>' + Object.entries(BACKS).map(([k, x]) => `<button data-z="${k}">${x.name}</button>`).join('');
+$('#back').onclick = (e) => { const x = e.target.closest('[data-z]'); if (!x) return; sound(); back = x.dataset.z; marks(); try { localStorage.setItem('pt.back', back); } catch (err) { /* private window */ } };
+$('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).filter(([, x]) => !x.hidden).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
 $('#drop').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); drop = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.drop', drop); } catch (err) { /* private window */ } begin(); };      // from the top: in every piece the drop comes after a few seconds
 $('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { lates, frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { get map() { return map; }, lates, frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
 notes.paint();
 (async () => { await show(Q.get('m') || 'torri', Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();
