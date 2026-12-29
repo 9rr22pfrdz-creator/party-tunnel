@@ -23,8 +23,8 @@ OUT = 'docs/prototipi/aspetto/brani'; os.makedirs(OUT, exist_ok=True)
 PIECES = [('tramonto', 'moombahton', 32.4791, 16), ('arcade', 'chiptune', 77.9, 28), ('notte', 'phonk1', 22.1, 20), ('palco', 'electrohouse', 45.7, 20)]
 for w, q in (('luna', 'afrohouse'), ('alieno', 'psytrance'), ('gemelli', 'synthwave'), ('stella', 'hardstyle'), ('nebulosa', 'dubstep')):      # from two bars before the first drop, about 37 seconds
     m = json.load(open(f'maps/{q}.hard.json')); PIECES.append((w, q, next(e['t'] for e in m['events'] if e['type'] == 'drop'), round(37 / (240 / m['bpm']))))
-# the other songs of the night album: a piece with a rise and at least two drops. The last number: how many bars before the first drop it starts
-PIECES += [('scie', 'phonk2', 15, 22, 2), ('incrocio', 'bigbeat', 29, 20, 2), ('circuito', 'drumandbass', 22, 28, 4)]
+# the other songs of the night album: a quiet part, a rise, a drop, what follows and another drop. The last number: how many bars before the first drop it starts
+PIECES = [q for q in PIECES if q[0] != 'notte'] + [('notte', 'phonk1', 22.1, 26, 8), ('scie', 'phonk2', 14.7, 29, 6), ('incrocio', 'bigbeat', 71.9, 24, 2), ('circuito', 'drumandbass', 21.9, 32, 10)]
 only = sys.argv[1:]                                                            # python3 prepara.py scie circuito: only those
 for w, s, drop, bars, *early in PIECES:
     if only and w not in only: continue

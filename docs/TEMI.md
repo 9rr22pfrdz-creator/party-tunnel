@@ -12,6 +12,7 @@ svarioni che non c'entrano». «L'importante è che ci siano sempre svarioni geo
 - **L'album dà** i colori, la famiglia di forme e il modo di muoversi. Il tema si intuisce, non si illustra: la città è una griglia di rettangoli accesi, non un palazzo disegnato.
 - **Il brano dà** la sua figura geometrica e la coreografia sui momenti veri (`events` della mappa): inizio calmo, salita, buio prima del drop, lampo e cambio sul drop, respiro nella pausa, finale più pieno.
 - **Tutte le scene di un brano nascono dalla stessa figura** (si ingrandisce, si moltiplica, si spezza, gira): niente che compare e poi sparisce senza legame col resto.
+- **Lo sfondo cambia posto con la canzone** (29 dicembre): basso e scuro nelle parti calme, pareti che si alzano e si chiudono nella salita, spalancato al drop, poi un altro modo ancora. È lui a raccontare il drop; niente arriva addosso a chi gioca.
 - Due brani dello stesso album non usano mai la stessa figura.
 - Corsie nere e libere, contrasto pieno sulle note, colori delle mani fissi. Niente di riconoscibile di altri giochi.
 

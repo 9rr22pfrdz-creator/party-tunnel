@@ -15,9 +15,9 @@ const PAL = {      // dark, tone, lit border, accent (never yellow nor sea green
 };
 const F = {
   uP0: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uP1: v([0, 1, 2, 3].map(() => new THREE.Vector3())), uPt: v(new THREE.Vector2()), uFront: v(999), uWallR: v(0), uWallC: v(0), uStepB: v(0), uAmp: v(0.6), uLv: v(0), uHold: v(0), uInv: v(0),
-  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3), uTw: v(new THREE.Vector2(0.62, 0)), uGo: v(0), uLit: v(0.5), uArena: v(0), uFoc: v(1), uSlope: v(1.1),
+  uSeed: v(0), uPop: v(0), uCutL: v(new THREE.Vector4(0, 0, 0, 9)), uCutR: v(new THREE.Vector4(0, 0, 0, 9)), uT: v(0), uTi: v(0), uPer: v(6), uMix: v(new THREE.Vector3(1, 1, 1)), uEye: v(3), uTw: v(new THREE.Vector2(0.62, 0)), uGo: v(0), uLit: v(0.5), uAr: v(new THREE.Vector2()), uSl: v(new THREE.Vector2(1, 1)), uRise: v(-1), uDiag: v(0.9), uFoc: v(1),
 };
-const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uRes,uHor,uCam,uBend,uTw; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uGo,uLit,uArena,uFoc,uSlope,uLane,uBeat,uKick,uMid,uHigh,uTime;
+const HEAD = /* glsl */`uniform vec3 uP0[4],uP1[4]; uniform vec2 uPt,uAr,uSl,uRes,uHor,uCam,uBend,uTw; uniform vec3 uMix,uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform float uFront,uWallR,uWallC,uStepB,uAmp,uLv,uHold,uInv,uPop,uSeed,uT,uTi,uPer,uEye,uGo,uLit,uRise,uDiag,uFoc,uLane,uBeat,uKick,uMid,uHigh,uTime;
 mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); } float h1(float n){ return fract(sin(n*127.1)*43758.5453); } float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }`;
 const SKY = /* glsl */`varying vec2 vU;
 float S(float e,float x){ float w=fwidth(x)*.75+1e-5; return smoothstep(e-w,e+w,x); }
@@ -79,19 +79,22 @@ vec2 pattern(float id,vec2 p){ float B=uStepB,r=length(p)+1e-4,tw=.35+.75*uLv,to
   if(id<3.5){ float y=abs(p.x)*1.15-p.y*sign(p.y+.0001)*.0-abs(p.y); return two((abs(p.x)*.9+abs(p.y))*mix(3.2,4.2,uLv)-B*.5); }                    // big arrows that open outwards
   if(id<4.5){ vec2 q=rot(.7854+.10*sin(B*.7854))*p; vec2 g=q*3.4+vec2(0.,-B*.25); vec2 a=two(g.x),b=two(g.y); return vec2(abs(a.x-b.x),max(a.y,b.y)*.7); }                            // a chessboard on its corner
   vec2 q=rot(.62)*p; vec2 a=two(q.x*3.+B*.25); float R=.26+.05*uBeat; vec2 c=vec2(0.,.33); float d=sqr(rot(.25*sin(B*.3927))*(p-c)); float k=S(R,d); vec2 b=two(d*7.-B*.5); return mix(b,a*vec2(.7,1.),k); }                       // stripes, and a target made of squares
-/** The picture is not hung at the far end, it is born from the two edges of the lane. 1: painted on two walls that lean outwards; 2: straight slanting lines that leave the edges and close in a V above, so that the whole screen is full. Gives back where
- *  on the picture we are (x: along the lane, y: away from its edge, 0 at the edge) and how much of it is seen. */
-vec3 arena(vec2 p){ vec2 e=vec2(1.27*uLane,-.12-uEye),q=vec2(abs(p.x),p.y);
-  if(uArena<1.5){ float s=sin(uSlope),c=cos(uSlope),d=q.x*s-q.y*c; if(d<.002) return vec3(9.,9.,0.); float l=(e.x*s-e.y*c)/d,z=l*uFoc; return vec3(.95*log(z/15.),((l*q.x-e.x)*c+(l*q.y-e.y)*s)/8.5,smoothstep(75.,20.,z)); }
-float s=sin(uSlope*.76),c=cos(uSlope*.76),k=q.y*c-q.x*s,d=q.x*c+q.y*s,C0=e.y*c-e.x*s,D0=e.x*c+e.y*s; return vec3(-(k+.30),d-(k<0.?k/C0*D0:k/c*s),k<0.?1.:.999); }
+/** Where the picture stands (mode). 0: hung at the far end. 1: on two sides that start from the edges of the lane; th says how they lean: flat like a plain, open like an arena, or closed over our heads.
+ *  2: slanting lines that leave the edges and close in a V above. 3: like 1, with the far picture seen between the two sides. Gives back where on the picture we are (x: along the lane, y: away from its edge)
+ *  and how much of it is seen; below zero: the open sky between the sides, and y is how far above them. */
+vec3 arena(vec2 p,float mode,float th){ vec2 e=vec2(1.27*uLane,-.12-uEye),q=vec2(abs(p.x),p.y); float s=sin(th),c=cos(th);
+  if(mode>1.5&&mode<2.5){ float k=q.y*c-q.x*s,d=q.x*c+q.y*s,C0=e.y*c-e.x*s,D0=e.x*c+e.y*s; return vec3(-(k+.30),d-(k<0.?k/C0*D0:k/c*s),k<0.?1.:.999); }
+  float d=q.x*s-q.y*c; if(d<.002) return vec3(0.,.002-d,-1.); float l=(e.x*s-e.y*c)/d,z=l*uFoc; return vec3(.95*log(z/15.),((l*q.x-e.x)*c+(l*q.y-e.y)*s)/8.5,smoothstep(75.,20.,z)); }
 /** One colour for everything. P: its four shades. */
 vec3 paintIt(vec3 P[4],float id,vec2 p,float m){ vec2 k=pattern(id,p); vec3 c=mix(P[0],P[1],clamp(k.x*uAmp+uBeat*.05*uLv,0.,1.2)); c+=(P[1]*.75+P[2]*.16)*uPop;                       // uPop: a blow lights the whole colour, then it dies c+=(P[2]*.10+P[1]*.55)*k.y*(.35+.65*uLv); c+=P[1]*.35*smoothstep(.35,1.1,length(p));
   c=mix(c,P[3]*(.85+.3*uBeat),AC); c=mix(c,mix(P[2],vec3(1.),.25),LT); c*=1.-BK*.94; vec3 lt=mix(mix(P[2],vec3(1.),.45),P[3],k.x*.55); c*=1.-.90*m; c=mix(c,lt,uInv*(1.-.92*m)); return c; }
 void main(){ float mn=min(uRes.x,uRes.y); vec2 p0=(vU-uHor)*uRes/mn,p=rot(uCam.y)*p0/uCam.x; float dn=max(0.,-p0.y),m=exp(-pow(abs(p0.x)/(.19+.40*dn),3.))*smoothstep(.20,-.03,p0.y);      // around the lane it is always dark
-  vec3 P[4]; float id=uPt.x,ed=0.; if(uWallR>0.){ float x=sqr(p0-vec2(0.,uWallC))/uWallR,w=fwidth(x); if(x<1.){ P=uP1; id=uPt.y; } else P=uP0; ed=(1.-smoothstep(.030+w,.034+w*2.5,abs(x-1.)))+.35*exp(-abs(x-1.)*9.); } else P=uP0;
-  float fog=1.,up=0.; if(uArena>.5){ vec3 a=arena(p); up=a.y; fog=a.z; p=vec2(a.x,a.y-.02); if(uArena<1.5) m*=.35; }
-  vec3 c=paintIt(P,id,p,m); if(uArena>.5){ c=mix(P[0]*.6,c,fog); float f=fract(uStepB*.5),y=f*1.7,w=fwidth(up); c=mix(c,mix(P[2],vec3(1.),.4),fog*(1.-m)*(1.-f)*(1.-smoothstep(.010,.010+w*1.5,abs(up-y)))*step(.02,f)); c+=(P[1]*.55+P[3]*.15)*fog*step(uArena*.5,fog+.0005+step(uArena,1.5))*(1.-m)*exp(-max(0.,up)*5.)*(.55+.45*uBeat); }      // what is painted on the walls rises from the two edges of the lane, and a line of light climbs with it
-  c*=1.-.94*uHold*(uWallR>0.?step(1.,sqr(p0-vec2(0.,uWallC))/uWallR):1.); c+=vec3(1.)*ed*(1.-.6*m);
+  float ed=0.; bool st=false; if(uWallR>0.){ float x=sqr(p0-vec2(0.,uWallC))/uWallR,w=fwidth(x); st=x<1.; ed=(1.-smoothstep(.030+w,.034+w*2.5,abs(x-1.)))+.35*exp(-abs(x-1.)*9.); }                      // before a drop: a square that opens from the far end, with the next setting inside
+  else if(uRise>=0.){ float r=arena(p,2.,uDiag).y,w=fwidth(r),R=uRise*1.8; st=r>R; ed=.75*(1.-smoothstep(.010,.010+w*1.5,abs(r-R)))*(1.-uRise); }                      // everywhere else: the new setting grows out of the edges of the lane and pushes the old one away
+  vec3 P[4]; float id,mode,th; if(st){ P=uP1; id=uPt.y; mode=uAr.y; th=uSl.y; } else { P=uP0; id=uPt.x; mode=uAr.x; th=uSl.x; }
+  float fog=1.,up=9.,sky=0.; vec2 pp=p; if(mode>.5){ vec3 a=arena(p,mode,th); if(a.z<0.){ sky=1.; fog=mode>2.5?.88*smoothstep(.0,.13,a.y):0.; up=a.y; } else { up=a.y; fog=a.z; pp=vec2(a.x,a.y-.02); if(mode<1.5||mode>2.5) m*=.35; } }
+  float wu=fwidth(up); vec3 c=paintIt(P,id,pp,m); if(mode>.5){ c=mix(P[0]*.6,c,fog); if(sky>.5) c+=P[1]*.30*exp(-up*7.)*(1.-m); else { float f=fract(uStepB*.5),y=f*1.7; c=mix(c,mix(P[2],vec3(1.),.4),fog*(1.-m)*(1.-f)*(1.-smoothstep(.010,.010+wu*1.5,abs(up-y)))*step(.02,f)); if(mode<1.5||mode>2.5||fog>.9995) c+=(P[1]*.55+P[3]*.15)*fog*(1.-m)*exp(-max(0.,up)*5.)*(.55+.45*uBeat); } }      // the sides are lit from the edges they are born from, and a line of light climbs them
+  c*=1.-.94*uHold*(uWallR>0.?(st?0.:1.):1.); c+=vec3(1.)*ed*(1.-.6*m);
   for(int i=0;i<2;i++){ vec4 C=i==0?uCutL:uCutR; if(C.w<.22){ vec2 q=rot(-C.z)*((vU-C.xy)*uRes/mn); float a=C.w/.22,R=.12+.16*a,s=max(abs(q.x),abs(q.y)); c=mix(c,i==0?uHandL:uHandR,(1.-smoothstep(R-.004,R+.004,s))*(1.-a)*.50); } }                                      // a cut throws a flat square of light
   gl_FragColor=vec4(c,1.); }`;
 
@@ -138,17 +141,25 @@ const lane = /* glsl */`float x=q.x/uLane,e=abs(x),qy=(q.y-uTravel)*uPace+uTrave
 
 const quick = (f) => 1 - Math.pow(1 - f, 4), tint = new THREE.Color();
 /** mix: steps beside the lane, towers farther out, squares; a number below zero keeps only what rises from the ground, so the sky stays open. */
+/** How the sides lean at a given moment. In a rise they climb one step on every beat, until they close over our heads; at a drop they are flung wide open and settle. */
+function lean(where, p, t, b, map, L, pulse) {
+  const open = L.portrait ? 1.16 : 0.80; if (where === 'piana') return 0.17; if (where === 'diagonali') return open * 0.76;
+  if (where === 'sale') { const beats = (p.z - p.a) * map.bpm / 60, n = Math.max(0, (t - p.a) * map.bpm / 60), k = Math.min(1, (Math.floor(n) + quick(n - Math.floor(n))) / Math.max(1, beats - 1)), shut = Math.PI - Math.atan2(2.6 + L.eyeY + 0.12, 1.27 * U.uLane.value); const low = p.was === 'pareti' || p.was === 'dietro' ? open : p.was === 'piana' ? 0.17 : 0.08; return low + (shut - low) * k; }
+  return open - (p.type === 'drop' && p.k < 4 && t >= p.a ? 0.42 * Math.exp(-3.2 * (t - p.a)) + 0.05 * pulse : 0);
+}
+const REGIA = { calmo: ['fondo', 'pareti'], drop: ['pareti', 'diagonali'], dopo: ['dietro', 'fondo'] }, MODE = { fondo: 0, pareti: 1, piana: 1, diagonali: 2, dietro: 3, sale: 3 };
 const FLAT = { 1: 3, 2: 4, 17: 16, 25: 26 };      // corridors and rays seen from their centre bend out of shape on the slanting background: there another figure of the same song or family takes their place
 export function flash(o) {
-  let plan = null, of = null, was = 0;
+  let plan = null, of = null, was = 0, old = 0; const mixes = [0, 0, 0];
   /** Where the picture changes: at every event of the song, and every four bars in between. Around each change some quick colours, one on each beat. */
   const make = (map) => {
     const E = map.events || [], beat = 60 / map.bpm, fast = map.bpm > 160 ? 2 : 1, four = beat * 16, marks = [{ t: 0 }, ...E.filter((e) => e.t > 1 && e.type !== 'fill' && e.type !== 'impact')], P = []; let shape_ = -1;
-    marks.forEach((m, i) => { const end = marks[i + 1]?.t ?? map.duration; const hot = m.type === 'drop', each = hot && fast === 1 ? four / 2 : four; for (let t = m.t, k = 0; t < end - each * 0.45 || !k; t += each, k++) { if (!hot || k % 2 === 0) shape_++; P.push({ t, drop: !k && hot, pat: o.pat[shape_ % o.pat.length] }); } });      // after a drop the colour changes twice as often
+    marks.forEach((m, i) => { const end = marks[i + 1]?.t ?? map.duration; const hot = m.type === 'drop', each = hot && fast === 1 ? four / 2 : four; for (let t = m.t, k = 0; t < end - each * 0.45 || !k; t += each, k++) { if (!hot || k % 2 === 0) shape_++; P.push({ t, drop: !k && hot, pat: o.pat[shape_ % o.pat.length], type: m.type, k, a: m.t, z: end }); } });
+    let calm = 0, hots = 0; P.forEach((p) => { const R = o.regia || REGIA, one_ = (l, n) => l[n % l.length]; if (p.drop) hots++; p.where = p.type === 'drop' ? (p.k < 4 ? one_(R.drop, hots - 1 + (p.k >> 1)) : one_(R.dopo, (p.k >> 1) - 2)) : p.type === 'build' ? 'sale' : one_(R.calmo, calm++); }); P.forEach((p, i) => { p.was = P[i - 1]?.where; });      // quiet parts, rises, drops, what comes after a drop: each has its own setting      // after a drop the colour changes twice as often
     const at = (i) => PAL[o.pal[((i % o.pal.length) + o.pal.length) % o.pal.length]], shots = [];
-    P.forEach((p, i) => { const pat = p.pat, end = P[i + 1]?.t ?? map.duration, put = (t, pal, pop, q = {}) => shots.push({ t, pal, pat, pop, from: p.t, end, ...q });
+    P.forEach((p, i) => { const pat = p.pat, end = P[i + 1]?.t ?? map.duration, put = (t, pal, pop, q = {}) => shots.push({ t, pal, pat, pop, from: p.t, end, p, ...q });
       if (p.drop) { put(p.t, at(i + 1), 1, { drop: true }); put(p.t + beat * fast, at(i + 3), 0.8); put(p.t + beat * 2 * fast, at(i + 1), 0.8); put(p.t + beat * 3 * fast, at(i), 1); }
-      else { if (i && fast === 1 && p.t - P[i - 1].t > beat * 7) { const was = P[i - 1].pat, f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.45, from: f, end: p.t }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.45, from: f, end: p.t }); } put(p.t, at(i), i ? 1 : 0); } });
+      else { if (i && fast === 1 && p.t - P[i - 1].t > beat * 7) { const was = P[i - 1].pat, f = P[i - 1].t; shots.push({ t: p.t - beat * 2, pal: at(i + 2), pat: was, pop: 0.45, from: f, end: p.t, p: P[i - 1] }, { t: p.t - beat, pal: at(i - 1), pat: was, pop: 0.45, from: f, end: p.t, p: P[i - 1] }); } put(p.t, at(i), i ? 1 : 0); } });
     return shots.sort((a, b) => a.t - b.t);
   };
   const shades = (u, p, age) => { for (let k = 0; k < 4; k++) { tint.set(...rgb(p[k])); if (k < 2) tint.offsetHSL(p[4] / 360 * age, 0, k ? 0.05 * age : 0.015 * age); u.value[k].set(tint.r, tint.g, tint.b); } };
@@ -156,9 +167,9 @@ export function flash(o) {
     look: { fog: '#05030c', fogR: [90, 120], shade: '#ffffff', sun: [0.3, 0.8, 0.5], a: '#ffffff', b: '#ff3fc8', notes: 'contorno', ui: '#0b0616', step: 6, flat: true, bend: 0.00011, dark: true, flash: true },
     build(scene) {
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...F }, vertexShader: 'varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: HEAD + SKY })); sky.frustumCulled = false; sky.renderOrder = -100;
-      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.blow = createBlow(F, HEAD); this.blow.mesh.material.uniforms.uMid2 = { value: new THREE.Vector2() }; scene.add(this.blow.mesh, this.blow.ribs); scene.add(sky, decor(), g); if (o.discs) scene.add(discs());
+      const g = new THREE.Group(); g.name = 'path'; const m = ground({ width: 2.62, y: -0.12, order: 1, transparent: true, far: 105, head: 'uniform vec3 uP0[4],uP1[4]; uniform float uFront;', frag: lane }); Object.assign(m.material.uniforms, F); g.add(m); this.blow = createBlow(F, HEAD); this.blow.mesh.material.uniforms.uMid2 = { value: new THREE.Vector2() }; scene.add(this.blow.mesh); scene.add(sky, decor(), g); if (o.discs) scene.add(discs());
     },
-    tick({ map, t, b, S, K, L, light, rh, drop = 'auto', back = 'fondo' }) {
+    tick({ map, t, b, S, K, L, light, rh, drop = 'auto', back = 'regia' }) {
       if (of !== map) { of = map; plan = make(map); } let i = 0; while (i + 1 < plan.length && plan[i + 1].t <= t + 0.004) i++; const now = plan[i], next = plan.slice(i + 1).find((q) => q.drop), w = next ? 1 - (next.t - t) / WALL : -1, beat = 60 / map.bpm;
       GATE.value.copy(rh.u.uMid2.value);
       const held = (t - now.from) / Math.max(1, now.end - now.from); shades(F.uP0, now.pal, held); F.uPt.value.x = now.pat; F.uCutL.value = light.cutL; F.uCutR.value = light.cutR;
@@ -174,23 +185,26 @@ export function flash(o) {
       hit = Math.max(hit, (heat * (one ? 0.55 : 0.36) + 0.10) * (0.65 + 0.35 * K.lv) * Math.exp(-5.5 * calm * beat)); F.uPop.value = hit;      // after a drop the whole colour beats with the music
       let inv = now.drop ? (age < 0.10 ? 1 : Math.exp(-(age - 0.10) * 8)) : 0; for (const e of map.events || []) if (e.type === 'impact' && e.t <= t && t - e.t < 0.6) inv = Math.max(inv, 0.75 * Math.exp(-9 * (t - e.t))); const what = drop === 'auto' ? o.drop || 'negativo' : drop, T = DROPS[what] || DROPS.unico; F.uInv.value = inv; F.uTw.value.set(...(o.tw || [0.62, 0]));
       if (T.mono) { const last = plan.filter((q) => q.drop && q.t <= t).pop(); if (last && t - last.t < T.mono * beat * (map.bpm > 160 ? 2 : 1)) [0.02, 0.22, 0.95, 1].forEach((x, k) => F.uP0.value[k].setScalar(x)); }      // the colour goes, only the notes keep theirs
-      const rx = Math.max(L.gridW / 2 + 1.35, 2.65), blow = this.blow.run({ kind: what, t, map, lean: L.portrait ? 1.16 : 0.80, half: [rx, Math.max(rx * (L.portrait ? 1.1 : 0.9), 2.65)], mid: GATE.value }); U.uCam.value.x += 0.045 * blow.hit; F.uPop.value = Math.max(F.uPop.value, 0.45 * blow.pop);
-      const A = BACKS[back] || BACKS.fondo; F.uArena.value = A.arena; if (A.arena === 2) for (const k of ['x', 'y']) F.uPt.value[k] = FLAT[F.uPt.value[k]] ?? F.uPt.value[k]; F.uFoc.value = L.f / Math.min(L.w, L.h); F.uSlope.value = L.portrait ? 1.16 : 0.80; F.uEye.value = L.eyeY; F.uMix.value.set(...(A.arena ? [0, 0, o.mix[2] * 0.6] : o.mix)); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
+      const rx = Math.max(L.gridW / 2 + 1.35, 2.65), blow = this.blow.run({ kind: what, t, map, half: [rx, Math.max(rx * (L.portrait ? 1.1 : 0.9), 2.65)], mid: GATE.value }); U.uCam.value.x += 0.045 * blow.hit; F.uPop.value = Math.max(F.uPop.value, 0.45 * blow.pop);
+      const spot = (x, p, time) => { const where = back === 'regia' ? p.where : back; F.uAr.value[x] = where === 'sale' && (p.was === 'pareti' || p.was === 'piana') ? 1 : MODE[where] ?? 0; F.uSl.value[x] = lean(where, p, time, b, map, L, Math.exp(-4 * f)); if (MODE[where] === 2) F.uPt.value[x] = FLAT[F.uPt.value[x]] ?? F.uPt.value[x]; return where; };
+      F.uFoc.value = L.f / Math.min(L.w, L.h); F.uDiag.value = (L.portrait ? 1.16 : 0.80) * 0.76; F.uRise.value = -1; const here = spot('x', now.p, t), grow = beat * (map.bpm > 160 ? 3 : 1.5);
+      if (w > 0) spot('y', next.p, next.t); else if (t - now.from < grow && !now.p.drop) { const before = plan.slice(0, i).filter((q) => q.from < now.from).pop(); if (before && back === 'regia' && before.p.where !== here && now.p.where !== 'sale') { shades(F.uP1, before.pal, 1); F.uPt.value.y = before.pat; spot('y', before.p, t); F.uRise.value = 1 - Math.pow(1 - (t - now.from) / grow, 2); } }
+      F.uEye.value = L.eyeY; const far = MODE[here] === 0, jump = Math.abs(t - old) > 0.5; old = t; o.mix.forEach((x, k) => { const to = far ? x : k < 2 ? 0 : x * 0.6; mixes[k] += (to - mixes[k]) * (jump ? 1 : 0.14); if (Math.abs(mixes[k]) < 0.01) mixes[k] = 0; }); F.uMix.value.set(...mixes); for (const k of ['uT', 'uTi', 'uPer']) F[k].value = rh.u[k].value;
       const near = w > 0.72 ? next.pal : now.pal; U.uA.value.set(...rgb(near[2])); U.uB.value.set(...rgb(near[3])); light.brake.value = 0;
     },
   };
 }
 export { DROPS };
-/** Where the picture stands: at the far end, or on the two sides, born from the edges of the lane. */
-export const BACKS = { fondo: { name: 'Com’è ora', arena: 0 }, pareti: { name: 'Pareti', arena: 1 }, diagonali: { name: 'Diagonali', arena: 2 } };
-export const scatole = flash({ drop: 'onda', pal: ['viola', 'fucsia', 'blu', 'rosso', 'viola', 'verde'], pat: [2, 0, 4, 2, 0, 5], mix: [0, 0, 1] });
-export const vortice = flash({ drop: 'unico', pal: ['verde', 'viola', 'arancio', 'blu', 'fucsia'], pat: [0, 1, 0, 1, 5], mix: [0, 0, 0.8] });
+/** Where the picture stands: it changes with the song, or it stays in one place to have a look at it. */
+export const BACKS = { regia: { name: 'Cambia da solo' }, fondo: { name: 'Com’è ora' }, pareti: { name: 'Pareti' }, dietro: { name: 'Pareti e sfondo' }, piana: { name: 'Piana' }, diagonali: { name: 'Diagonali' } };
+export const scatole = flash({ drop: 'pila', regia: { calmo: ['pareti', 'fondo'], drop: ['fondo', 'pareti'], dopo: ['dietro', 'fondo'] }, pal: ['viola', 'fucsia', 'blu', 'rosso', 'viola', 'verde'], pat: [2, 0, 4, 2, 0, 5], mix: [0, 0, 1] });
+export const vortice = flash({ drop: 'unico', regia: { calmo: ['piana', 'fondo'], drop: ['pareti', 'fondo'], dopo: ['diagonali', 'pareti'] }, pal: ['verde', 'viola', 'arancio', 'blu', 'fucsia'], pat: [0, 1, 0, 1, 5], mix: [0, 0, 0.8] });
 // the night album: one figure for each song
-export const torri = flash({ drop: 'negativo', pal: ['insegna', 'metro', 'freno', 'asfalto', 'rosa'], pat: [16, 17, 18], mix: [-1, 0, 0], tw: [0.30, 0], go: 0.5 });
-export const scie = flash({ drop: 'lame', pal: ['freno', 'insegna', 'gelo', 'rosa', 'metro'], pat: [19, 20, 21, 20], mix: [0, 0, 0.45], tw: [1.0, 0], go: 0.7 });
-export const incrocio = flash({ drop: 'incastro', pal: ['freno', 'asfalto', 'via', 'lampione', 'asfalto'], pat: [22, 23, 24], mix: [0, 0, 0.35], tw: [0, 2], go: 0.5 });
-export const circuito = flash({ drop: 'nastri', pal: ['metro', 'rosa', 'asfalto', 'insegna', 'gelo'], pat: [25, 26, 27, 25], mix: [0, 0, 0.3], tw: [0, 0], go: 0.42 });
-export const frecce = flash({ drop: 'getti', pal: ['blu', 'fucsia', 'viola', 'arancio', 'blu', 'rosso'], pat: [3, 4, 3, 2, 3, 1], mix: [1, 0, 0.9] });
+export const torri = flash({ drop: 'negativo', regia: { calmo: ['fondo', 'piana'], drop: ['pareti', 'dietro'], dopo: ['fondo', 'diagonali'] }, pal: ['insegna', 'metro', 'freno', 'asfalto', 'rosa'], pat: [16, 17, 18], mix: [-1, 0, 0], tw: [0.30, 0], go: 0.5 });
+export const scie = flash({ drop: 'niente', regia: { calmo: ['piana', 'fondo'], drop: ['diagonali', 'pareti'], dopo: ['fondo', 'dietro'] }, pal: ['freno', 'insegna', 'gelo', 'rosa', 'metro'], pat: [19, 20, 21, 20], mix: [0, 0, 0.45], tw: [1.0, 0], go: 0.7 });
+export const incrocio = flash({ drop: 'incastro', regia: { calmo: ['pareti', 'piana'], drop: ['fondo', 'diagonali'], dopo: ['pareti', 'fondo'] }, pal: ['freno', 'asfalto', 'via', 'lampione', 'asfalto'], pat: [22, 23, 24], mix: [0, 0, 0.35], tw: [0, 2], go: 0.5 });
+export const circuito = flash({ drop: 'unico', regia: { calmo: ['piana', 'pareti'], drop: ['dietro', 'diagonali'], dopo: ['pareti', 'fondo'] }, pal: ['metro', 'rosa', 'asfalto', 'insegna', 'gelo'], pat: [25, 26, 27, 25], mix: [0, 0, 0.3], tw: [0, 0], go: 0.42 });
+export const frecce = flash({ drop: 'niente', regia: { calmo: ['pareti', 'piana'], drop: ['diagonali', 'fondo'], dopo: ['pareti', 'dietro'] }, pal: ['blu', 'fucsia', 'viola', 'arancio', 'blu', 'rosso'], pat: [3, 4, 3, 2, 3, 1], mix: [1, 0, 0.9] });
 // one map for each song: the same rules, other shapes, colours and frames
-export const labirinto = flash({ drop: 'pila', pal: ['cremisi', 'viola', 'verde', 'arancio', 'indaco'], pat: [12, 13, 14, 12, 15], mix: [0, 0, 1], tw: [0.62, 0] });
-export const onde = flash({ drop: 'ali', pal: ['fucsia', 'ottanio', 'arancio', 'indaco', 'rosso'], pat: [11, 10, 11, 14], mix: [0, 0, 0.7], tw: [0.25, 0] });
+export const labirinto = flash({ drop: 'niente', regia: { calmo: ['fondo', 'piana'], drop: ['pareti', 'fondo'], dopo: ['diagonali', 'dietro'] }, pal: ['cremisi', 'viola', 'verde', 'arancio', 'indaco'], pat: [12, 13, 14, 12, 15], mix: [0, 0, 1], tw: [0.62, 0] });
+export const onde = flash({ drop: 'negativo', regia: { calmo: ['piana', 'pareti'], drop: ['fondo', 'dietro'], dopo: ['pareti', 'fondo'] }, pal: ['fucsia', 'ottanio', 'arancio', 'indaco', 'rosso'], pat: [11, 10, 11, 14], mix: [0, 0, 0.7], tw: [0.25, 0] });

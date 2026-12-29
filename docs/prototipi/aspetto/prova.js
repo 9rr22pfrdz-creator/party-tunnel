@@ -51,7 +51,7 @@ const row = () => !!look && (!!look.flash || (take >= 3 && !!look.hdr));      //
 const TAKES = [['calmo', 'Calmo'], ['viaggio', 'Viaggio'], ['iperspazio', 'Iperspazio'], ['combo', 'Combo'], ['ritmo', 'Ritmo']], ROW = [4, 3, 2, 1, 0];      // ROW: how they stand in the panel, the newest first
 const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto']];
 const $ = (s) => document.querySelector(s), body = document.body;
-let drop = 'auto', back = 'fondo'; try { const k = localStorage.getItem('pt.drop'); if (DROPS[k]) drop = k; const q = localStorage.getItem('pt.back'); if (BACKS[q]) back = q; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
+let drop = 'auto', back = 'regia'; try { const k = localStorage.getItem('pt.drop2'); if (DROPS[k]) drop = k; const q = localStorage.getItem('pt.back2'); if (BACKS[q]) back = q; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
 const Q = new URLSearchParams(location.search); if (DROPS[Q.get('u')]) drop = Q.get('u'); if (BACKS[Q.get('z')]) back = Q.get('z');
 const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
@@ -278,9 +278,9 @@ $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { s
 $('#takes').innerHTML = ROW.map((i) => `<button data-v="${i}">${TAKES[i][1]}</button>`).join('');
 $('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
 $('#back').innerHTML = '<span>Sfondo</span>' + Object.entries(BACKS).map(([k, x]) => `<button data-z="${k}">${x.name}</button>`).join('');
-$('#back').onclick = (e) => { const x = e.target.closest('[data-z]'); if (!x) return; sound(); back = x.dataset.z; marks(); try { localStorage.setItem('pt.back', back); } catch (err) { /* private window */ } };
-$('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).filter(([, x]) => !x.hidden).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
-$('#drop').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); drop = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.drop', drop); } catch (err) { /* private window */ } begin(); };      // from the top: in every piece the drop comes after a few seconds
+$('#back').onclick = (e) => { const x = e.target.closest('[data-z]'); if (!x) return; sound(); back = x.dataset.z; marks(); try { localStorage.setItem('pt.back2', back); } catch (err) { /* private window */ } };
+$('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
+$('#drop').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); drop = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.drop2', drop); } catch (err) { /* private window */ } begin(); };      // from the top: in every piece the drop comes after a few seconds
 $('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
