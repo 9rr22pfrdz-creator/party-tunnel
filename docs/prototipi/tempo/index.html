@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Party Tunnel, prove di tempismo</title>
-<meta name="claude:search" content="Prove di tempismo per Party Tunnel, un gioco musicale per due pollici: dove cade il punto perfetto per tagliare un cubo, da quando si può tagliare, e le scritte EARLY e LATE. Si guarda il gioco che va da solo oppure si prova a giocare un pezzo di quattro canzoni.">
+<meta name="claude:search" content="Prove di tempismo per Party Tunnel, un gioco musicale per due pollici: i tempi nuovi per tagliare i cubi, con la battuta un po’ più in fondo al corridoio e le scritte EARLY e LATE, a confronto con quelli di prima. Si guarda il gioco che va da solo oppure si prova a giocare un pezzo di quattro canzoni.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 @font-face{font-family:Unbounded;src:url(../../../assets/fonts/unbounded-var-latin.woff2);font-weight:200 900}
@@ -21,7 +21,7 @@ h2{margin:0 16px 6px;font:600 13px/1.2 Outfit;opacity:.7}
 .row button{flex:none;height:44px;padding:0 15px;border-radius:14px;background:var(--soft);white-space:nowrap}
 [aria-pressed=true]{background:#fff!important;color:var(--ink)}
 .say{margin:6px 16px 9px;font-size:14px;line-height:1.25;min-height:35px;opacity:.9}
-#far button,#look button{flex:1 1 auto;padding:0 6px}
+#look button{flex:1 1 auto;padding:0 6px}
 #more{display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;overflow:visible}#more button{height:40px;font-size:14px;padding:0 8px}
 #start{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#start button{height:52px;border-radius:16px;padding:0 6px;font-size:15px}#start #go{background:var(--L);color:var(--ink);font:800 15px Unbounded}
 #hear{position:fixed;transform:translate(-50%,-50%);width:min(300px,78%);padding:15px 18px;border-radius:18px;background:#fff;color:var(--ink);font:800 15px/1.25 Unbounded;text-align:center}#hear small{display:block;margin-top:8px;font:600 13px/1.35 Outfit}.heard #hear{display:none}
@@ -31,11 +31,10 @@ h2{margin:0 16px 6px;font:600 13px/1.2 Outfit;opacity:.7}
 </style>
 <script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js"}}</script></head>
 <body><canvas id="gl"></canvas><canvas id="fx"></canvas><div id="glass"></div>
-<div id="top"><button id="stop">Esci</button><div id="num"><div id="score" class="out">0</div><div id="combo" class="out"></div></div><div id="quick"><button id="nextlook"></button><button id="nextfar"></button></div></div>
+<div id="top"><button id="stop">Esci</button><div id="num"><div id="score" class="out">0</div><div id="combo" class="out"></div></div><div id="quick"><button id="nextlook"></button></div></div>
 <button id="hear">Tocca per la musica<small>Attenzione: ci sono lampi e colori che cambiano in fretta. Chi soffre di epilessia fotosensibile non deve giocare.</small></button>
 <div id="panel"><div id="msg" role="status"></div>
-<h2>Il punto perfetto</h2><div class="row" id="look"></div><p class="say" id="looksay"></p>
-<h2>Da quando puoi tagliare</h2><div class="row" id="far"></div><p class="say" id="farsay"></p>
+<h2>I tempi del taglio</h2><div class="row" id="look"></div><p class="say" id="looksay"></p>
 <div class="row" id="more"><button id="slow">Rallentatore</button><button id="zone">Mostra le zone</button><button id="song"></button><button id="level"></button></div>
 <div class="row" id="start"><button id="watch">Guarda in grande</button><button id="go">Prova tu</button></div></div>
 <script type="module" src="./prova.js"></script></body></html>

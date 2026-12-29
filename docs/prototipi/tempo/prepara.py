@@ -1,7 +1,7 @@
 """Cuts a piece of four songs, one for each album, for the trial of the timing (brani/ is not kept in the project). Run from the root of the project."""
 import json, os, subprocess
 OUT = 'docs/prototipi/tempo/brani'; os.makedirs(OUT, exist_ok=True)
-for song, seconds in (('papercomet', 58), ('phonk1', 58), ('electrohouse', 58), ('moombahton', 58)):
+for song, seconds in (('papercomet', 58), ('phonk1', 58), ('electrohouse', 58), ('cybermetal', 58)):
     m = json.load(open(f'maps/{song}.hard.json')); beat = 60 / m['bpm']; drop = next(e['t'] for e in m['events'] if e['type'] == 'drop')
     a = max(0, min(m['downbeats'], key=lambda t: abs(t - (drop - 16 * beat)))); b = min(m['duration'], min(m['downbeats'], key=lambda t: abs(t - (a + seconds))))
     for d in ('easy', 'normal', 'hard', 'expert', 'expertplus'):
