@@ -8,7 +8,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 ## Come si gioca
 
 - Striscia il pollice **attraverso la nota, nel verso della freccia** (le note con il pallino accettano qualsiasi verso). Pollice sinistro per le note magenta, destro per quelle azzurre.
-- Taglia quando la nota **cambia colore**: è il momento giusto.
+- Il cubo aspetta scuro: taglia quando **si accende**.
 
 Diciannove brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Quattro album; in **Pratica** si rallenta, si sceglie un tratto e lo si ripete, anche con le note di un colore solo. Il gioco parla quattordici lingue.

@@ -134,7 +134,7 @@ p { margin: 0; }
 .scr-warn { display: grid; place-items: center; z-index: 40; padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l); }
 .warn-box { position: relative; width: min(460px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 26px 22px 22px; text-align: center; background: #0b0616; border: 3px solid #fff; border-radius: 22px; }
 .warn-box h2 { font-size: 23px; line-height: 1.2; }
-.warn-box p { font-size: 17px; line-height: 1.45; }
+.warn-box p { font-size: 17px; line-height: 1.45; text-wrap: balance; }
 
 /* ---- shared by the pages ---------------------------------------------------------------------- */
 .head { flex: none; display: flex; align-items: center; gap: 12px; padding: var(--pad-t) var(--pad-r) 10px var(--pad-l); }
@@ -314,6 +314,10 @@ p { margin: 0; }
 @container ui (min-width: 700px) and (min-height: 700px) {
   .start-go .slot { width: 230px; height: 230px; }
   .play-word { font-size: 60px; }
+  .flash-line { font-size: 18px; }
+  .warn-box { width: min(620px, 100%); gap: 22px; padding: 36px 34px 32px; }
+  .warn-box h2 { font-size: 32px; }
+  .warn-box p { font-size: 23px; }
   .lang-pill { min-height: 56px; border-radius: 28px; font-size: 20px; padding: 0 22px 0 18px; }
   .tabs { --on: 40px; --off: 24px; }
   .tabs button { line-height: 56px; }

@@ -15,8 +15,7 @@ plane the player swipes a thumb **through it in the direction of the arrow**. Le
 (magenta) are meant for the left thumb, right-side notes (cyan) for the right thumb (not enforced —
 any thumb may cut any note, generosity first). Dot notes (no arrow) accept any direction. The engine also knows
 **chains** and stacks, but since 1.2.0 no chart uses them (client: one swipe = one cube): 2–4 notes very close together (in time and space) laid out along the arrow
-direction, cut with ONE swipe. Notes change color late in their approach — slowly at first, then
-fast — so the color change itself tells the player "cut now". Combo, multiplier (×1/×2/×4/×8),
+direction, cut with ONE swipe. Notes wait dark and light up when a cut starts to count: lit = "cut now". Combo, multiplier (×1/×2/×4/×8),
 accuracy %, energy bar, final rank. Six songs (more will follow, up to ~25) × four difficulties
 (Facile, Medio, Difficile, Esperto; ids `easy`, `normal`, `hard`, `expert`). Since 1.5.0 a fifth one, Esperto+ (`expertplus`,
 docs/MAPPING.md §3.11), which every song has; a song without it simply does not list it.
@@ -25,8 +24,8 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 - Song ids: `synthwave moombahton nudisco phonk1 phonk2 dubstep` (the only songs of `songs.json`).
 - The four test songs of the beginning (`legacy/`) are kept in the repo but the game does not use them.
 - `js/config.js`: `DIFFICULTY` has four entries, each with `colorShift`; `DIFFICULTY_ORDER` gives their order;
-  `colorShiftMix(timeUntilHit, start)` takes the start from the difficulty. FrameState gains
-  `colorShift` (s) next to `leadTime`; the renderer passes it to `colorShiftMix`.
+  `cutCue(timeUntilHit, start, early)` (since 1.8.0) goes from 0 at `start` to 1 exactly at `early`, when a cut starts to count.
+  FrameState has `colorShift` and `early` (s) next to `leadTime`; the renderer passes them to `cutCue`.
 - `songs.json`: songs gain `genre` (string); each difficulty gains `level` (integer 1–10, how hard the
   chart really is, comparable between songs). Difficulties are listed in `DIFFICULTY_ORDER`.
 - Swings, not notes, measure density: a chain or a stack is ONE swing. Average swings/s targets
@@ -44,9 +43,10 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 - Perspective similar to Beat Saber: camera at "head height" looking down a corridor; notes visible
   from far away, arriving at the right speed (approach time 2.0 s Facile, 1.55 s Difficile).
 - Notes are cubes with arrows in the cut direction. Very colorful. Arena (tunnel) dark.
-- Psychedelic style; strong saturated palette (see `js/config.js` COLORS).
+- Flat, flashing, geometric style (since 1.8.0, docs/TEMI.md); two fixed hand colours, orange left and azure right (`js/config.js` COLORS).
 - Cutting is generous: wide blade, wide timing window, wide angle tolerance — but not a free-for-all.
-- Color change of notes: late, gradual then fast, completes exactly at the perfect time (`colorShiftMix`).
+- A waiting note is dark and soft; it takes its colour gradually and snaps to full, with a bright rim, at the instant a cut starts to count (`cutCue`).
+  Client's rule: **you can cut when it is lit**. The arrow is always white; the note never goes towards white.
 - Combo + multiplier that depends on streak **and** cut accuracy. Accuracy shown.
 - Interface NOT verbose. Menus with minimal text. Every word in fourteen languages (`js/i18n.js`, `js/lang/`); texts never say which hand to use.
 - Screens: loading, start (one cube, cut downwards), albums (songs, difficulties, record), all albums, campaign ("coming soon"),
@@ -55,10 +55,8 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
 
 ## Tech
 - Vanilla ES modules, no bundler, no framework. Three.js r187 vendored:
-  `vendor/three/three.module.min.js` (single bundled file) and addons in `vendor/three/addons/`
-  (`postprocessing/`, `shaders/`, `geometries/`, `lines/`, `utils/BufferGeometryUtils.js`).
-  `index.html` declares an import map: `"three": "./vendor/three/three.module.min.js"`,
-  `"three/addons/": "./vendor/three/addons/"`. Always `import * as THREE from 'three'`.
+  `vendor/three/three.module.min.js` (single bundled file). The game uses no addon; `addons/geometries/` is only for `docs/prototipi/`.
+  `index.html` declares an import map: `"three": "./vendor/three/three.module.min.js"`. Always `import * as THREE from 'three'`.
 - Web Audio API for playback and the master clock (`AudioContext.currentTime`).
 - All paths relative (site will live at `https://<user>.github.io/party-tunnel/`).
 - Shared constants: **`js/config.js`** (already written — read it; do not change existing names or
@@ -148,7 +146,8 @@ export function createRenderer({ glCanvas, fxCanvas, settings }) // returns rend
 renderer.resize(cssW, cssH, dpr, box?)   // the glass; box { w, h } = the player's screen on it when it lies turned (js/view.js)
 renderer.beginTurn(); renderer.turn(k, rollDeg)   // portrait ↔ landscape as a movement, see "Turning the phone"
 renderer.setQuality('high' | 'low')
-renderer.setTheme(theme | null)          // song theme {hueA,hueB}; null = menu theme
+renderer.setSong(id | null)              // menus: the setting of this song (js/render/worlds.js); null = the first screen
+renderer.setBlock('full' | 'outline')    // settings: filled blocks (default) or hollow ones that fill when a cut counts
 renderer.setScene('menu' | 'game')       // menu = attract-mode tunnel behind the UI
 renderer.loadMap(map)                    // beats/downbeats/sections/events for env sync; clears notes/fx
 renderer.rewind(map)                     // practice: the same chart from an earlier point
@@ -245,13 +244,11 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
 - Lead-in: notes are already flying for `PLAY.LEAD_IN` s before audio starts (songTime negative).
 
 ## Visual direction
-- Dark arena (background average luminance low) so notes POP. Psychedelic: hue-cycling neon tunnel
-  rings/frames that rush toward the player in sync with the beat, kaleidoscopic/vortex portal at the
-  far end (dim), lasers and color bursts on drops, levels-driven pulses. Bloom on bright things only.
-- Notes: cubes with slightly rounded edges, dark glossy body with saturated glowing edges/faces in
-  the hand color; white arrow on the face toward the camera (a low, wide chevron along the side where the cut starts, never a full triangle: too close to Beat Saber); dot notes show a white circle.
-  Color shift base → hot with `colorShiftMix(timeUntilHit)`, glow intensity ramps with it. At the
-  perfect moment a quick bright rim flash. Notes must be readable (arrow direction recognizable)
+- Since 1.8.0 (docs/TEMI.md): flat geometric figures in one colour at a time behind black lanes. The setting changes place with the song (`where` in
+  `worlds.js`: far, walls, slant, behind, plain, rise) and tells the drop; nothing comes at the player except one light touch at the drop (`blow.js`). No bloom.
+  Files: `worlds.js` (colours, figures and direction of each song), `figures.js` (the figures), `scenery.js` (draws them), `blow.js`, `block.js`/`notes.js`, `cuts.js`, `flat.js`.
+- Notes: cubes with rounded corners, flat; white arrow on the face toward the camera (a low, wide chevron along the side where the cut starts, never a full triangle: too close to Beat Saber); dot notes show a white circle.
+  Colour with `cutCue`: dark → full, and the rim turns yellow (left) or mint (right) when a cut counts. Notes must be readable (arrow direction recognizable)
   ≥ 0.8 s before the hit on Facile and ≥ 0.6 s on Difficile on an 844×390 screen — a non-physical
   size boost for far notes is allowed.
 - Chains: head has the big arrow, links are smaller with small chevrons, connected by a glowing
@@ -259,7 +256,7 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
 - Cut: note splits into two halves along the swipe line, halves fly apart and spin, sparks in the hot
   color, small floating cut score (number only) colored by quality. Miss: note dims to gray-red and
   passes. Bad cut: shatter + small ✕.
-- Trails: glowing additive ribbons on the fx canvas, pink (left) / cyan (right), ~140 ms long.
+- Cut: one ribbon on the fx canvas along the player's own swipe, made a little longer and wider, the same size for ever (`POWER` in `cuts.js`).
 - Screen layout of the hit grid (outer edges of the note boxes at the hit plane):
   landscape — ≈ 50–60 % of viewport width, ≈ 58–64 % of height, centered horizontally, vertically
   centered a little below the middle, clear of the HUD insets; portrait — ≈ 90 % of width, lower
@@ -267,11 +264,11 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
   A very subtle frame/brackets marks the hit plane region.
 - Vanishing point ABOVE the grid in both orientations (landscape since 1.2.4: 10 % of the grid height above its top edge, always
   below the HUD): the note that comes later stands higher on the screen. Portrait is approved as it is: do not touch it.
-- 60 fps on iPhone: pooled objects, few draw calls, DPR ≤ 2 (high) / 1.25 (low), bloom at reduced
-  resolution, `auto` quality downgrades if frames are slow.
+- 60 fps on iPhone: pooled objects, few draw calls, DPR ≤ 2 (high) / 1.25 (low), `auto` quality downgrades if frames are slow.
 
 ## UI text
 `js/lang/en.js` is the reference: every other language has the same keys and `{holes}` (`tests/i18n.mjs`). Add a word there first, then in all the languages; short, no jargon.
+The first start shows the warning about the flashes once (`flash.*`, `storage.isWarned()`); one line of it stays on the first screen.
 After changing a `boot.*` text run `node tools/boot_text.mjs`. First-play hint (once): animated thumb + "slice in the direction of the arrow". No "rotate your phone" hint.
 
 ## Testing conventions

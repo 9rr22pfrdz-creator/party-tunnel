@@ -25,9 +25,8 @@ Oggi (1.5.1): 8.100 righe di JS, 1.900 di CSS, guscio Swift di 400. Swift + Meta
 |---|---|
 | Regole (`js/game/session.js`, `blades.js`), lettura mappe, punti, energia | traduzione riga per riga |
 | Disposizione e proiezione (`js/render/layout.js`) | uguale: i px CSS sono i punti di iOS (zona di taglio: `HIT` in `js/config.js`) |
-| Tunnel, cubi, raggi (9 `ShaderMaterial` nostri) | shader da GLSL a Metal; oggi il disegno è al massimo a 2x, in nativo può essere 3x |
-| Bagliori (`UnrealBloomPass` di three.js, parametri in `js/render/index.js`) | da riscrivere con la stessa ricetta |
-| Effetti 2D (`js/render/fx2d.js`), scritte in gioco | da ridisegnare |
+| Sfondi, cubi, tocco al drop (`js/render/figures.js`, `scenery.js`, `block.js`, `blow.js`) | shader da GLSL a Metal; oggi il disegno è al massimo a 2x, in nativo può essere 3x |
+| Effetti 2D (`js/render/fx2d.js`, taglio in `cuts.js`), scritte in gioco | da ridisegnare |
 | Audio (`js/audio.js`) | AVAudioEngine; orologio della musica dal tempo del suono, ritardo d'uscita letto da iOS |
 | Vibrazione, rotazione, bordi dello schermo | già in Swift (`app/ios/PartyTunnel`) |
 | Menu, impostazioni, fine canzone (HTML/CSS) | da ricostruire copiando; per ultimi |

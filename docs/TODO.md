@@ -1,8 +1,15 @@
 # Da fare / da ricordare
 
-## Aspetto nuovo: scelto lo stile «Flash» (28 dicembre 2026)
+## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
-**Va portato nel gioco** (online, poi app a 120). Temi e coreografie: `docs/TEMI.md` (prima la geometria, nessuna figura grande disegnata), in attesa del suo via. Il taglio si allargava troppo: ristretto.
+**Fatto, per tutte le 19 canzoni.** Temi, figure e come si aggiunge una canzone: `docs/TEMI.md`. Scelte sue del 29 dicembre: cubo **Piatto** che si accende **con lo scatto finale**, «puoi tagliare quando è acceso», freccia sempre bianca;
+sfondo che **cambia da solo**, al drop **uno per mappa**; taglio di **una misura sola, per sempre** (quella appena sopra la minima, `POWER` in `js/render/cuts.js`): al massimo della combo era troppo largo. Contorno è nelle impostazioni («Cubi»).
+Avviso sui lampi al primo avvio e una riga fissa nella prima schermata, in 14 lingue. Pratica: «solo arancioni / solo azzurre».
+
+Resta: il suo parere giocando; **app a 120** sull'iPhone (fluidità, calore e microscatto mai visti su un telefono vero con questo aspetto); **il taglio, da decidere insieme**; «flash ridotti»; icona nuova.
+Lampi contati sul gioco vero: quasi tutte le canzoni entro 3 al secondo, 4 a tratti in Heavy Traffic, Chrome Riot, Night Circuit, Stampede, Mirrorball Fever, Paper Comet, Ghost Drift, Acid Euphoria e Iron Sunrise (rossi). Prima degli store serve uno strumento vero.
+
+Quello che segue è la storia di come ci si è arrivati (prototipo).
 
 Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vedersi, al gioco per visore che lo ha ispirato. **Il gioco non si tocca** finché non sceglie. Il 28 dicembre ha visto i mondi illustrati: troppo pastello e semplici, troppe cose che distraggono. La sua idea è lo **spazio**: sempre scuro dietro, una navicella che passa accanto a pianeti, anelli, galassie, un buco nero, asteroidi; corsie stilizzate che riprendono la luce di ciò che c'è attorno; contrasto pieno sulle note.
 

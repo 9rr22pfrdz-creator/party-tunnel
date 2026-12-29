@@ -1,7 +1,7 @@
 # Temi: prima la geometria, il tema è solo un sapore
 
-Scelta del cliente (28 dicembre 2026): lo stile piatto a lampi («Flash», `docs/prototipi/aspetto/`) «mi piace tantissimo», va nel gioco: prima quello online, poi l'app di prova a 120
-sul suo iPhone. **«Non partire ancora»: si aspetta il suo via.**
+Scelta del cliente (28 dicembre 2026): lo stile piatto a lampi («Flash», `docs/prototipi/aspetto/`) «mi piace tantissimo». Via dato il 29 dicembre: **fatto nel gioco online, versione 1.8.0, per tutte e 19
+le canzoni** (`js/render/worlds.js`). Poi l'app di prova a 120 sul suo iPhone. Parole sue: «sii creativo e non fare troppo casino, deve essere leggibile, il giocatore deve poter giocare».
 
 Corretto lo stesso giorno: la prima versione di questo piano era troppo illustrata (palme, fiori, mani della folla). Parole sue: gli piacciono molto «anche le mappe astratte: labirinto, onde,
 scatole, vortice, torri, frecce»; il pianeta e soprattutto il buco nero con gli anelli arancioni e bianchi no: «un elemento così disegnato, grosso, che poi scompare, e arrivano tutti gli
@@ -16,37 +16,35 @@ svarioni che non c'entrano». «L'importante è che ci siano sempre svarioni geo
 - Due brani dello stesso album non usano mai la stessa figura.
 - Corsie nere e libere, contrasto pieno sulle note, colori delle mani fissi. Niente di riconoscibile di altri giochi.
 
-## I 19 brani
-Sei mappe già provate e piaciute restano, come base da arricchire. Pianeti, Voragine e Spirale escono.
+## I 19 brani, come sono nel gioco
+Tre figure a brano, tutte della stessa famiglia. Una riga di `WORLDS` (`js/render/worlds.js`) = colori, figure, dove sta lo sfondo nelle parti calme, al drop e dopo, tocco al drop. I nomi inglesi sono quelli di `js/render/figures.js`.
 
-| Album | Brano | Figura geometrica |
-|---|---|---|
-| **Festa al tramonto**: colori caldi, fasce e curve | Tropic Voltage | **Onde** (resta) |
-| | Neon Horizon | Fasce orizzontali che corrono verso l'orizzonte e si assottigliano; al drop dal caldo al neon |
-| | Mirrorball Fever | Pavimento di piastrelle che si accendono e riflessi quadrati che girano |
-| | Marimba Moon | Barre di lunghezze diverse che scendono con la melodia, onde quadrate |
-| | Amber Coast | Nastri larghi che si arrotolano fino a diventare un tunnel |
-| **Sala giochi**: colori acidi, pixel, scatti | Pixel Rush | **Frecce** (resta) |
-| | Lost Cartridge | Strisce che slittano e pezzi fuori posto, poi si ricompongono a tempo |
-| | Rubber City | Rettangoli che si allungano e si schiacciano a ogni colpo |
-| | Paper Comet | Strati piatti a spigoli che scorrono uno sull'altro e si tagliano |
-| | Sugar Rocket | Righe diagonali velocissime e una pioggia di quadratini |
-| **Città di notte**: nero e pochi neon, griglie e linee dritte | Midnight Cowbell | **Torri** (resta), con le griglie di rettangoli che si accendono |
-| | Ghost Drift | Scie lunghe che si piegano e scivolano di lato |
-| | Heavy Traffic | Bande che si incrociano; tutto lo schermo prende un colore alla volta |
-| | Night Circuit | Tunnel di rettangoli a tutta velocità, linee che svoltano ad angolo |
-| **Palco principale**: contrasto massimo, fasci, forme enormi | Stampede | **Scatole** (resta) |
-| | Acid Euphoria | **Vortice** (resta) |
-| | Iron Sunrise | **Labirinto** (resta) |
-| | Gravity Bloom | Caleidoscopio che si apre dal centro, uno spicchio a battito |
-| | Chrome Riot | Schegge che si spaccano e si riaprono |
+| Album | Brano | Figure | Tocco al drop |
+|---|---|---|---|
+| **Festa al tramonto**: colori caldi, fasce e curve | Tropic Voltage | barre del suono, onde, archi (`bars` `sway` `arches`) | bianco e nero |
+| | Neon Horizon | orizzonte, fasce, colline (`horizon` `slats` `ridges`) | bianco e nero |
+| | Mirrorball Fever | pista a piastrelle, specchi che girano, scacchi che oscillano (`dance` `mirror` `swing`) | colpo unico |
+| | Marimba Moon | barre della marimba, greca, tasti (`marimba` `meander` `keys`) | incastro |
+| | Amber Coast | rulli, tunnel d'onda, nastri intrecciati (`rollers` `barrel` `ribbons`) | solo lo sfondo |
+| **Sala giochi**: colori acidi, pixel, scatti | Pixel Rush | frecce, pixel, scacchi (`chevrons` `pixels` `chess`) | solo lo sfondo |
+| | Lost Cartridge | strisce che slittano, mosaico, codice a barre (`glitch` `mosaic` `barcode`) | bianco e nero |
+| | Rubber City | gomma, elastici, fisarmonica (`rubber` `elastic` `accordion`) | colpo unico |
+| | Paper Comet | strati di carta, pieghe, tagli (`paper` `folds` `cuts`) | incastro |
+| | Sugar Rocket | pioggia di quadratini, scie, raggi (`rain` `dash` `jump`) | solo lo sfondo |
+| **Città di notte**: nero e pochi neon, griglie e linee dritte | Midnight Cowbell | finestre, corridoio, saracinesche (`windows` `hallway` `shutters`) | bianco e nero |
+| | Ghost Drift | derapata, curva, sbandata (`drift` `turn` `skid`) | solo lo sfondo |
+| | Heavy Traffic | strade, traliccio, incroci (`streets` `lattice` `crosses`) | incastro |
+| | Night Circuit | tunnel, piste, angoli (`tunnel` `tracks` `corner`) | colpo unico |
+| **Palco principale**: contrasto massimo, fasci, forme enormi | Gravity Bloom | fiore, pozzo, caleidoscopio (`bloom` `well` `kaleido`) | bianco e nero |
+| | Stampede | corridoio, scatole, bersaglio quadrato (`corridor` `boxes` `target`) | pila |
+| | Acid Euphoria | vortice, raggi, acido (`whirl` `rays` `acid`) | colpo unico |
+| | Iron Sunrise | labirinto, lastre, gemelli (`maze` `slabs` `twins`) | solo lo sfondo |
+| | Chrome Riot | schegge, sega, diaframma (`shards` `saw` `iris`) | incastro |
+
+**Canzone nuova**: una riga in `WORLDS` con figure non usate da un altro brano dell'album (se no `tests/worlds.mjs` fallisce); se serve, figure nuove in `figures.js`. I colori stanno lontani da arancio e azzurro delle mani.
+Sopra i 160 battiti al minuto (`FAST`) i colori cambiano un battito sì e uno no. Si guarda in `dev/render-demo.html?song=…&diff=…&t=…`.
 
 Album futuri: stesse regole, figure da decidere quando arrivano le canzoni.
 
-**Città di notte è pronta nella pagina di prova** (28 dicembre 2026): si aspetta il suo parere.
-
-## Ordine dei lavori proposto
-1. Lo stile nel gioco online (sfondo, cubi vuoti, taglio, avviso sui lampi, menu con i colori nuovi) con **Città di notte** completa.
-2. Il cliente la prova; poi l'app a 120 sull'iPhone, per vedere fluidità e calore prima di fare il resto.
-3. Gli altri tre album, uno alla volta.
-4. Opzioni: cubi pieni, lampi ridotti. Da rivedere: testi della pratica («solo rossi / solo blu»: i colori cambiano), icona, nomi di Esperto ed Esperto+.
+## Ancora da fare
+App di prova a 120 sull'iPhone (fluidità e calore mai provati su un telefono vero); «flash ridotti» nelle impostazioni; il taglio, da rivedere insieme al cliente; icona; nomi di Esperto ed Esperto+.
