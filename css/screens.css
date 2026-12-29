@@ -147,11 +147,14 @@ p { margin: 0; }
 .dock .slot { margin-right: 10px; }
 
 /* ---- albums --------------------------------------------------------------------------------------- */
-.scr-albums, .scr-campaign { display: flex; flex-direction: column; padding-top: var(--pad-t); }
+.scr-albums, .scr-campaign, .scr-marathon { display: flex; flex-direction: column; padding-top: var(--pad-t); }
 .pickers { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 .top { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 var(--pad-r) 2px var(--pad-l); }
 .tabs { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: calc(14px * var(--fit, 1)); white-space: nowrap; --on: 26px; --off: 16px; }
-.tabs button { font: 800 calc(var(--off) * var(--fit, 1))/44px var(--f-display); opacity: 0.58; transition: opacity 0.15s; }
+.tabs.goes-on { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 34px), #0000 calc(100% - 3px)); mask: linear-gradient(90deg, #000 calc(100% - 34px), #0000 calc(100% - 3px)); }
+.tabs.goes-back { -webkit-mask: linear-gradient(90deg, #0000 3px, #000 34px); mask: linear-gradient(90deg, #0000 3px, #000 34px); }
+.tabs.goes-on.goes-back { -webkit-mask: linear-gradient(90deg, #0000 3px, #000 34px calc(100% - 34px), #0000 calc(100% - 3px)); mask: linear-gradient(90deg, #0000 3px, #000 34px calc(100% - 34px), #0000 calc(100% - 3px)); }
+.tabs button { flex: none; font: 800 calc(var(--off) * var(--fit, 1))/44px var(--f-display); opacity: 0.58; transition: opacity 0.15s; }
 .tabs .is-on { font-size: calc(var(--on) * var(--fit, 1)); opacity: 1; }
 .albs { flex: none; display: flex; gap: 12px; padding: 9px var(--pad-r) 11px var(--pad-l); }
 .alb { flex: none; width: clamp(100px, 19cqh, 172px); opacity: 0.55; transition: opacity 0.2s; border-radius: 14px; }
@@ -203,6 +206,25 @@ p { margin: 0; }
 
 /* the campaign: only its place, for now */
 .soon { flex: 1; display: grid; place-items: center; padding: 0 var(--pad-r) 12cqh var(--pad-l); text-align: center; font: 800 34px/1.15 var(--f-display); }
+
+/* ---- the marathon ---------------------------------------------------------------------------------------- */
+.run-how { flex: none; padding: 6px var(--pad-r) 0 var(--pad-l); font-size: 16px; line-height: 1.35; text-wrap: pretty; }
+.run-row { flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 7px; margin: 0; padding: 14px var(--pad-r) 6px var(--pad-l); list-style: none; }
+.run-stop { text-align: center; }
+.run-stop .cover { width: 100%; border-radius: 9px; filter: brightness(0.5) saturate(0.8); }
+.run-stop b { display: block; padding-top: 3px; font: 800 12px/1.2 var(--f-display); color: #a99bd0; }
+.run-stop.is-past .cover, .run-stop.is-far .cover { filter: none; }
+.run-stop.is-past b, .run-stop.is-far b { color: #fff; }
+.run-stop.is-far .cover { outline: 3px solid #fff; outline-offset: 2px; }
+.run-list { flex: 1; min-height: 60px; padding: 10px var(--pad-r) 8px var(--pad-l); }
+.run-list h3 { font-size: 17px; padding-bottom: 5px; }
+.runs { margin: 0; padding: 0; list-style: none; counter-reset: run; }
+.runs li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid #ffffff1a; counter-increment: run; font-size: 14px; white-space: nowrap; }
+.runs li:first-child { border: 0; }
+.runs li::before { content: counter(run); flex: none; width: 18px; font: 800 15px/1 var(--f-display); color: #cfc4ee; }
+.runs b { flex: 1; font: 800 18px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.run-none { font-size: 16px; }
+.scr-marathon .lvl i { opacity: 0.8; }
 
 /* ---- languages, settings ---------------------------------------------------------------------------- */
 .langs { flex: 1; padding: 0 var(--pad-r) calc(var(--pad-b) + 10px) var(--pad-l); display: grid; grid-template-columns: minmax(0, 560px); align-content: start; }
@@ -273,12 +295,17 @@ p { margin: 0; }
 /* ---- lying down: choose on the left, play on the right ------------------------------------------------------ */
 @container ui (orientation: landscape) {
   .scr-title { flex-direction: row; padding-top: var(--pad-t); }
-  .scr-albums { flex-direction: row; gap: 10px; }
-  .scr-albums .pickers, .scr-albums .dock { flex: 1 1 0; }
-  .scr-albums .dock { min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 var(--pad-r) var(--pad-b) 6px; }
+  .scr-albums, .scr-marathon { flex-direction: row; gap: 10px; }
+  .scr-albums .pickers, .scr-albums .dock, .scr-marathon .pickers, .scr-marathon .dock { flex: 1 1 0; }
+  .scr-albums .dock, .scr-marathon .dock { min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 var(--pad-r) var(--pad-b) 6px; }
   .now-on { position: static; opacity: 1; }
   .now-on h2 { font-size: 25px; }
-  .scr-albums .top, .scr-albums .alb-head { padding-right: 6px; }
+  .scr-albums .top, .scr-albums .alb-head, .scr-marathon .top, .run-how, .run-list { padding-right: 6px; }
+  .run-how { font-size: 14px; padding-top: 0; }
+  .run-row { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px 5px; padding-top: 8px; padding-bottom: 0; padding-right: 6px; }
+  .run-stop b { font-size: 10px; }
+  .run-list { padding-top: 4px; }
+  .runs li { padding: 3px 0; }
   .tabs { --on: 21px; --off: 15px; }
   .alb { width: 74px; }
   .albs { padding-top: 6px; padding-bottom: 9px; }
@@ -296,6 +323,8 @@ p { margin: 0; }
   .scr-practice .dock .slot { width: 84px; height: 84px; }
 }
 
+/* a short phone upright: the songs of the marathon in smaller squares */
+@container ui (orientation: portrait) and (max-height: 700px) { .run-row { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; padding-top: 9px; } .run-how { font-size: 14px; } .run-stop b { font-size: 10px; } }
 /* a small phone lying down */
 @container ui (orientation: landscape) and (max-width: 740px) {
   .rec b { font-size: 18px; }
@@ -345,6 +374,14 @@ p { margin: 0; }
   .grid-alb b { font-size: 24px; }
   .grid-alb span.dim { font-size: 18px; }
   .soon { font-size: 56px; }
+  .run-how { font-size: 23px; padding-top: 14px; }
+  .run-row { gap: 12px 14px; padding-top: 24px; padding-bottom: 14px; }
+  .run-stop b { font-size: 18px; }
+  .run-list h3 { font-size: 25px; padding-bottom: 10px; }
+  .runs li, .run-none { font-size: 20px; }
+  .runs li { padding: 11px 0; }
+  .runs li::before { font-size: 21px; width: 28px; }
+  .runs b { font-size: 28px; }
   .head h2 { font-size: 30px; }
   .head p { font-size: 19px; }
   .lang-row { min-height: 72px; font-size: 24px; }

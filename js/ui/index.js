@@ -3,7 +3,8 @@
 //   import { createUI } from './ui/index.js';
 //   const ui = createUI(document.getElementById('ui'), { onStart, onPlay, ... });
 //
-// Screens, one at a time: loading · title (cut to play) · albums · campaign · grid · practice · settings · langs · game (HUD) · results · fail
+// Screens, one at a time: loading · title (cut to play) · albums · campaign · marathon · grid · practice · settings · langs · game (HUD) ·
+//   results · fail · runend (of a marathon)
 // Overlays: pause (over game) · tutorial (over game, non-blocking) · wait (the song is still loading)
 // The menus find their own way (tabs, back); js/main.js is told with onScreen(name, before).
 //
@@ -14,10 +15,11 @@ import { h, lie, setLie, onTap } from './dom.js';
 import { createLoading, createStart, createWarning, createLanguages } from './start.js';
 import { createAlbums, createGrid, createCampaign, fitTabs } from './albums.js';
 import { createPractice, onlyName } from './practice.js';
+import { createMarathon } from './marathon.js';
 import { createSettings } from './settings.js';
 import { createHUD } from './hud.js';
 import { createTutorial } from './tutorial.js';
-import { createPause, createResults, createFail } from './endscreens.js';
+import { createPause, createResults, createFail, createRunEnd } from './endscreens.js';
 import { createCutter } from './cut.js';
 import { DIFF_COLOR } from './diff.js';
 import { createGlide } from './glide.js';
@@ -26,9 +28,9 @@ import { textButton } from './controls.js';
 import { say, sayAll, fmtPer } from '../i18n.js';
 
 const START_COLOR = '#ff2ec4';
-const DEPTH = { loading: 0, title: 0, albums: 1, campaign: 1, grid: 2, practice: 2, settings: 2, results: 2, fail: 2, langs: 3 };
-const SHADE = { loading: 0, title: 0.12, albums: 0.5, campaign: 0.5, results: 0.55, fail: 0.7 };      // how much the tunnel is darkened (never by a page: the cube would go dark too)
-const HINT_AFTER_S = { title: 1.3, results: 6, fail: 6 };
+const DEPTH = { loading: 0, title: 0, albums: 1, campaign: 1, marathon: 1, grid: 2, practice: 2, settings: 2, results: 2, fail: 2, runend: 2, langs: 3 };
+const SHADE = { loading: 0, title: 0.12, albums: 0.5, campaign: 0.5, marathon: 0.62, results: 0.55, fail: 0.7, runend: 0.7 };      // how much the tunnel is darkened (never by a page: the cube would go dark too)
+const HINT_AFTER_S = { title: 1.3, results: 6, fail: 6, runend: 6 };
 const EDGE_PX = 26, EDGE_PULL_PX = 64;
 
 let guardsInstalled = false;
@@ -63,6 +65,7 @@ function installGuards() {
  *   onScreen(name, before)            another screen is in front
  *   onSelectSong(id) · onSelectDifficulty(id)
  *   onPlay(songId, diffId)            the cube of a song was cut (also "again" at the end)
+ *   onMarathon(diffId)                the cube of the marathon was cut
  *   onOpenPractice(songId, diffId, weak)   → showPractice(…); weak: straight to where the player misses most
  *   onPracticeChange(state, what) · onDrill(state) · onExit()     practice: something changed · cut · the way out while playing
  *   onCancelWait()                    the song took too long, the player went back
@@ -91,7 +94,7 @@ export function createUI(root, handlers = {}, features = {}) {
   let view = { w: 1, h: 1, toBox: (x, y) => ({ x, y }) };
   const from = {};              // deep page → where "back" goes
   let tab = 'albums';
-  const model = { songs: [], albums: [], songId: null, diffId: null, best: {} };
+  const model = { songs: [], albums: [], songId: null, diffId: null, best: {}, marathon: { songs: {}, runs: {} } };
 
   // ---- build ----------------------------------------------------------------
   const deeper = (name) => { from[name] = screen; go(name); };
@@ -111,6 +114,7 @@ export function createUI(root, handlers = {}, features = {}) {
     albums: () => { from.grid = 'albums'; go('grid'); },
     next: () => call('onNext'),
     weak: () => openPractice(true),
+    marathon: () => go('marathon'),
   };
   const loading = createLoading();
   const start = createStart({ onLanguages: () => deeper('langs') });
@@ -118,6 +122,7 @@ export function createUI(root, handlers = {}, features = {}) {
   const albums = createAlbums(model, menuOn);
   const grid = createGrid(model, menuOn);
   const campaign = createCampaign(menuOn);
+  const marathon = createMarathon(model, menuOn);
   const practice = createPractice(model, { back: () => ui.back(), change: (s, what) => call('onPracticeChange', s, what), tick });
   const settingsView = createSettings({
     hasHaptics: !!features.haptics,
@@ -140,14 +145,15 @@ export function createUI(root, handlers = {}, features = {}) {
   });
   const results = createResults(endOn);
   const fail = createFail(endOn);
+  const runend = createRunEnd(endOn);
   const cancel = textButton('back', { icon: 'back' });
   onTap(cancel, () => call('onCancelWait'));
   const wait = h('div', { class: 'wait', role: 'status' }, [h('span', { class: 'spinner', 'data-glide': 'one' }), say(h('p'), 'loading'), cancel]);
 
-  const parts = { loading, title: start, albums, campaign, grid, practice, settings: settingsView, langs, results, fail };
+  const parts = { loading, title: start, albums, campaign, marathon, grid, practice, settings: settingsView, langs, results, fail, runend };
   const screens = { game: gameScreen };
   for (const k in parts) screens[k] = parts[k].el;
-  const cubes = { title: start.el.querySelector('.slot'), albums: albums.slot, practice: practice.slot, results: results.slot, fail: fail.slot };
+  const cubes = { title: start.el.querySelector('.slot'), albums: albums.slot, practice: practice.slot, results: results.slot, fail: fail.slot, marathon: marathon.slot, runend: runend.slot };
 
   root.textContent = '';
   root.classList.add('ui-root');
@@ -166,6 +172,7 @@ export function createUI(root, handlers = {}, features = {}) {
       call('onCut', x, y, dx, dy, colorOf(el));
       if (now === 'title') call('onStart');
       else if (now === 'practice') call('onDrill', practice.state);
+      else if (now === 'marathon' || now === 'runend') call('onMarathon', now === 'runend' ? gameCtx.diffId : model.diffId);
       else if (now === 'albums') call('onPlay', model.songId, model.diffId);
       else call('onPlay', gameCtx.song ? gameCtx.song.id : model.songId, gameCtx.diffId || model.diffId);
     },
@@ -185,7 +192,7 @@ export function createUI(root, handlers = {}, features = {}) {
       if (prev === 'game') tutorial.dismiss(false);
     }
     screen = name;
-    if (name === 'albums' || name === 'campaign') tab = name;
+    if (name === 'albums' || name === 'campaign' || name === 'marathon') tab = name;
     root.dataset.screen = name;
     root.classList.remove('is-flying');
     cutter.hintOff();
@@ -196,6 +203,7 @@ export function createUI(root, handlers = {}, features = {}) {
     if (parts[name] && parts[name].paint) parts[name].paint(name === 'albums' ? false : null);
     screens[name].classList.add('is-on');
     if (parts[name] && parts[name].onShow) parts[name].onShow();
+    if (DEPTH[name] === 1) fitTabs(screens[name]);
     if (name !== 'game' && pauseOpen) ui.hidePause();
     join();
     call('onScreen', name, prev);
@@ -286,12 +294,13 @@ export function createUI(root, handlers = {}, features = {}) {
     setCatalog({ songs, albums: list }) { model.songs = songs; model.albums = list; },
 
     /** The choice, the results and the settings of now. Repeat calls update in place. */
-    setData({ songId, diffId, best, settings: s }) {
+    setData({ songId, diffId, best, settings: s, marathon: run }) {
       if (songId) model.songId = songId;
       if (diffId) model.diffId = diffId;
       if (best) model.best = best;
+      if (run) model.marathon = run;
       if (s) { settings = { ...settings, ...s }; settingsView.set(settings); hud.setNoFail(settings.noFail); }
-      albums.paint();
+      albums.paint(); marathon.paint();
     },
 
     /** The menus, on the tab used last (or on this screen). */
@@ -302,6 +311,7 @@ export function createUI(root, handlers = {}, features = {}) {
       const song = songId !== model.songId, diff = diffId !== model.diffId;
       model.songId = songId; model.diffId = diffId;
       albums.paint(byHand && song ? true : null);
+      if (diff) marathon.paint();
       if (song) call('onSelectSong', songId);
       if (diff) call('onSelectDifficulty', diffId);
     },
@@ -309,6 +319,7 @@ export function createUI(root, handlers = {}, features = {}) {
     /** One step out; false when there is nowhere to go. */
     back() {
       if (waiting) { call('onCancelWait'); return true; }
+      if (screen === 'runend') { go('marathon'); return true; }
       if (screen === 'results' || screen === 'fail') { go('albums'); albums.place(false); return true; }
       if (DEPTH[screen] > 1) {
         const to = from[screen] && from[screen] !== screen && from[screen] !== 'game' ? from[screen] : 'albums';
@@ -336,20 +347,30 @@ export function createUI(root, handlers = {}, features = {}) {
       if (on) waiting = setTimeout(() => { wait.classList.add('is-on'); }, 350);
     },
 
-    /** { song, diffId, showTutorial, drill: see updateDrill } */
-    showGame({ song = null, diffId = null, showTutorial = false, drill = null } = {}) {
+    /** { song, diffId, showTutorial, drill: see updateDrill, run (marathon): { index, of } } */
+    showGame({ song = null, diffId = null, showTutorial = false, drill = null, run = null } = {}) {
       ui.setWaiting(false);
-      gameCtx = { song, diffId };
-      if (song) { model.songId = song.id; model.diffId = diffId; }      // whoever started it: the menus open on this song
+      gameCtx = { song, diffId, run };
+      if (song && !run) { model.songId = song.id; model.diffId = diffId; }      // whoever started it: the menus open on this song
       if (pauseOpen) ui.hidePause();
+      hud.setRun(run, song);
       hud.reset();
       ui.updateDrill(drill);
-      hud.setNoFail(settings.noFail);
+      hud.setNoFail(settings.noFail && !run);
       gameScreen.dataset.diff = diffId || '';
       if (screen === 'game') tutorial.dismiss(false);
       go('game');
       hud.invalidate();
       if (showTutorial) tutorial.show();
+    },
+    /** Marathon: another song, without a stop. */
+    nextSong({ song, index, of }) { gameCtx.song = song; hud.setRun({ index, of }, song); hud.invalidate(); },
+    /** See createRunEnd().show. */
+    showRunEnd(r) {
+      gameCtx = { song: r.song, diffId: r.diffId };
+      if (pauseOpen) ui.hidePause();
+      runend.show(r);
+      go('runend');
     },
     /** The practice bar: { speed, only, a, b, lap, clean } or null. */
     updateDrill(d) { hud.setDrill(d && { ...d, main: [fmtPer(d.speed), onlyName(d.only)].filter(Boolean).join(', ') }); },
@@ -411,7 +432,7 @@ export function createUI(root, handlers = {}, features = {}) {
       } else cube.a = 0;
       const goal = root.classList.contains('is-flying') ? 0.2 : SHADE[screen] ?? 0.85;
       menuNow.shade += (goal - menuNow.shade) * Math.min(1, dt * 7);
-      cutter.frame(dt, { wait: HINT_AFTER_S[screen] ?? 9, label: screen !== 'title' && screen !== 'results' && screen !== 'fail' });
+      cutter.frame(dt, { wait: HINT_AFTER_S[screen] ?? 9, label: !['title', 'results', 'fail', 'runend'].includes(screen) });
       menuNow.blades = cutter.blades(clock);
       return menuNow;
     },

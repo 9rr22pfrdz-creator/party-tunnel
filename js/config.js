@@ -159,7 +159,7 @@ export const MARATHON = {
     steps: [2, 4, 8, 50, 100],  // x16 after 164 cuts in a row: here long streaks make the difference
     broken: 9,                  // all of them
   },
-  REST_S: 2,                    // at least this long from the moment a song comes in to its first note
+  REST_S: 1.75,                    // at least this long from the moment a song comes in to its first note
   OUT_S: 0.35,                  // and from the last note to the moment it leaves
   AHEAD_S: 1,                   // the change is prepared this much ahead
 };

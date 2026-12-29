@@ -31,14 +31,17 @@ function bars(map) {
 }
 /**
  * Where a song comes in and where it leaves, both on the first beat of a bar: the last one that leaves time to breathe before the
- * first note (it may be before the music begins: < 0), and the first one after the last note. In song seconds.
+ * first note (it may be before the music begins: < 0), and the first one after the last note. Where the music has already ended by then,
+ * half a bar or a beat after the last note will do: no silence in between. In song seconds.
  */
 export function mixPoints(map, diffId) {
   const at = bars(map), first = map.notes[0].t, last = map.notes[map.notes.length - 1].t, D = DIFFICULTY[diffId];
   const rest = Math.max(MARATHON.REST_S, D.leadTime + 0.1), clear = Math.max(MARATHON.OUT_S, D.windowLate + HIT.TOUCH_DELAY_S + 0.02);
   let i = 0; while (at(i + 1) <= first - rest) i++; while (at(i) > first - rest) i--;
-  let o = Math.max(0, i); while (at(o) < last + clear) o++;
-  return { into: at(i), out: at(o) };
+  let o = Math.max(0, i); while (at(o + 1) < last + clear) o++;
+  const beat = (n) => at(o) + (at(o + 1) - at(o)) * n / 4, from = Math.ceil((last + clear - at(o)) / (at(o + 1) - at(o)) * 4 - 1e-6);
+  const end = Number.isFinite(map.musicEnd) ? map.musicEnd : map.duration, on = [4, 2, 1].map((step) => beat(Math.ceil(from / step) * step));
+  return { into: at(i), out: on.find((t) => t <= end + 0.1) ?? on[2] };
 }
 /** The first downbeat from t on: when the next song was not ready in time. */
 export function nextBar(map, t) { const at = bars(map); let i = 0; while (at(i) < t) i++; return at(i); }

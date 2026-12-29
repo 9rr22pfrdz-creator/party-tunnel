@@ -31,6 +31,7 @@ export function createHUD({ onPause, onExit }) {
   const scoreEl = h('div', { class: 'hud-score' });
   const scoreDigits = createDigits(scoreEl);
   const accEl = h('div', { class: 'hud-acc' }, '—');
+  const runEl = h('div', { class: 'hud-run' });       // marathon: which song of how many
 
   const energyFill = h('i');
   const energy = h('div', { class: 'hud-energy e-hi', 'aria-hidden': 'true' }, [
@@ -40,7 +41,7 @@ export function createHUD({ onPause, onExit }) {
 
   const band = h('div', { class: 'hud-band' }, [
     h('div', { class: 'hud-left' }, [pauseBtn, mult, combo]),
-    h('div', { class: 'hud-center' }, [scoreEl, accEl]),
+    h('div', { class: 'hud-center' }, [scoreEl, h('div', { class: 'hud-under' }, [accEl, runEl])]),
     h('div', { class: 'hud-right' }, [energy]),
   ]);
 
@@ -51,7 +52,11 @@ export function createHUD({ onPause, onExit }) {
   const drill = h('div', { class: 'drill' }, [h('p', null, [drillMain, drillInfo]), drillClean, exit]);
   let drilling = false;
 
-  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true', 'data-glide': 'fade' }), prog, band, drill]);
+  // marathon: the song that comes in says its name, while there is nothing to cut yet
+  const nowN = h('span'), nowT = h('b'), now = h('div', { class: 'run-now', 'aria-live': 'polite' }, [nowN, nowT]);
+  let run = false, nowAnim = null;
+
+  const el = h('div', { class: 'hud' }, [h('div', { class: 'hud-scrim', 'aria-hidden': 'true', 'data-glide': 'fade' }), prog, band, drill, now]);
 
   // ---- per-frame cache ------------------------------------------------------
   const last = {};
@@ -62,7 +67,7 @@ export function createHUD({ onPause, onExit }) {
   function reset() {
     for (const k of Object.keys(last)) delete last[k];
     combo.classList.remove('is-broken');
-    update({ score: 0, combo: 0, multiplier: 1, multProgress: 0, accuracy: null, energy: 0.5, progress: 0 }, true);
+    update({ score: 0, combo: 0, multiplier: 1, multProgress: 0, accuracy: null, energy: run ? 1 : 0.5, progress: 0 }, true);
   }
 
   function update(d, silent = false) {
@@ -89,7 +94,7 @@ export function createHUD({ onPause, onExit }) {
     }
 
     // Multiplier level + ring
-    const m = d.multiplier === 8 || d.multiplier === 4 || d.multiplier === 2 ? d.multiplier : 1;
+    const m = d.multiplier > 1 ? d.multiplier | 0 : 1;
     if (m !== last.mult) {
       const prev = last.mult;
       last.mult = m;
@@ -97,7 +102,7 @@ export function createHUD({ onPause, onExit }) {
       mult.className = 'hud-mult m' + m;
       if (!silent && prev !== undefined) pulseMult(m > prev);
     }
-    const mp = m === 8 ? 1 : Math.round(clamp01(d.multProgress) * 120) / 120;
+    const mp = Math.round(clamp01(d.multProgress) * 120) / 120;
     if (mp !== last.mp) {
       last.mp = mp;
       ringFg.setAttribute('stroke-dashoffset', (RING_C * (1 - mp)).toFixed(2));
@@ -108,7 +113,7 @@ export function createHUD({ onPause, onExit }) {
     if (e !== last.energy) {
       last.energy = e;
       energyFill.style.transform = `scaleX(${e})`;
-      const state = e >= 0.5 ? 'e-hi' : e >= 0.25 ? 'e-mid' : 'e-low';
+      const state = (run ? e > 0.5 : e >= 0.5) ? 'e-hi' : (run ? e > 0.25 : e >= 0.25) ? 'e-mid' : 'e-low';      // marathon: red = one more mistake and it is over
       if (state !== last.eState) {
         energy.classList.remove('e-hi', 'e-mid', 'e-low');   // all: reset() forgets which one was on
         energy.classList.add(state);
@@ -164,6 +169,17 @@ export function createHUD({ onPause, onExit }) {
     return insetsCache;
   }
 
+  /** Marathon: { index, of } or null. */
+  function setRun(r, song) {
+    if (run !== !!r) { run = !!r; el.classList.toggle('is-run', run); insetsCache = null; delete last.eState; delete last.energy; }
+    if (nowAnim) { nowAnim.cancel(); nowAnim = null; }
+    if (!r) return;
+    runEl.textContent = nowN.textContent = `${r.index + 1}/${r.of}`;
+    nowT.textContent = song ? song.title : '';
+    nowAnim = animate(now, reducedMotion() ? [{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }]
+      : [{ opacity: 0, transform: 'scale(1.5)' }, { opacity: 1, transform: 'scale(1)', offset: 0.09 }, { opacity: 1, transform: 'scale(1)', offset: 0.8 }, { opacity: 0, transform: 'scale(.94)' }], { duration: 2100, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+
   function setNoFail(on) { energy.classList.toggle('is-nofail', !!on); }
 
   /** Practice: null = off; { main: '85%, …', a, b, lap, clean: the round just done had no mistakes } */
@@ -175,7 +191,7 @@ export function createHUD({ onPause, onExit }) {
     if (d.clean) animate(drillClean, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)', offset: 0.12 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: 1500, easing: 'ease-out' });
   }
 
-  return { el, update, reset, setDrill, exitBtn: exit, insets, invalidate() { insetsCache = null; }, setNoFail, pauseBtn };
+  return { el, update, reset, setDrill, setRun, exitBtn: exit, insets, invalidate() { insetsCache = null; }, setNoFail, pauseBtn };
 }
 
 function svgEl(tag, attrs, children) {

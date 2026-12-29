@@ -807,7 +807,7 @@ export class AudioEngine {
       send.gain.setValueAtTime(0, now); send.gain.setValueAtTime(0, Math.max(now, t0 - beat)); send.gain.linearRampToValueAtTime(1, Math.max(now, t0 - beat) + 0.01);
       send.gain.setValueAtTime(1, t0); send.gain.linearRampToValueAtTime(0, t0 + 0.012);
       delay.delayTime.value = beat; back.gain.value = 0.5; thin.type = 'highpass'; thin.frequency.setValueAtTime(260, t0); thin.frequency.exponentialRampToValueAtTime(3200, t0 + 5 * beat);
-      wet.gain.setValueAtTime(0, now); wet.gain.setValueAtTime(0.55, t0); wet.gain.linearRampToValueAtTime(0, t0 + 6 * beat);
+      wet.gain.setValueAtTime(0, now); wet.gain.setValueAtTime(0.5, t0); wet.gain.linearRampToValueAtTime(0, t0 + 6 * beat);
       src.connect(send); send.connect(delay); delay.connect(back); back.connect(delay); delay.connect(thin); thin.connect(wet); wet.connect(bus);
       src.stop(t0 + 0.05); all.push(src, g);
     }
@@ -815,11 +815,11 @@ export class AudioEngine {
     const rise = Math.max(0.05, Math.min(4 * beat, at - now)), noise = keep(ctx.createBufferSource()), band = keep(ctx.createBiquadFilter()), air = keep(ctx.createGain());
     noise.buffer = this._hiss(); noise.loop = true; band.type = 'bandpass'; band.Q.value = 0.9;
     band.frequency.setValueAtTime(500, t0 - rise); band.frequency.exponentialRampToValueAtTime(7500, t0); band.frequency.exponentialRampToValueAtTime(900, t0 + 1.1);
-    air.gain.setValueAtTime(0.0001, t0 - rise); air.gain.exponentialRampToValueAtTime(0.16, t0); air.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+    air.gain.setValueAtTime(0.0001, t0 - rise); air.gain.exponentialRampToValueAtTime(0.14, t0); air.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
     noise.connect(band); band.connect(air); air.connect(bus); noise.start(t0 - rise); noise.stop(t0 + 1.2);
     const low = keep(ctx.createOscillator()), blow = keep(ctx.createGain());
     low.frequency.setValueAtTime(130, t0); low.frequency.exponentialRampToValueAtTime(36, t0 + 0.35);
-    blow.gain.setValueAtTime(0, now); blow.gain.setValueAtTime(0, t0); blow.gain.linearRampToValueAtTime(0.5, t0 + 0.006); blow.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+    blow.gain.setValueAtTime(0, now); blow.gain.setValueAtTime(0, t0); blow.gain.linearRampToValueAtTime(0.3, t0 + 0.006); blow.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
     low.connect(blow); blow.connect(bus); low.start(t0); low.stop(t0 + 0.75);
     return { at: t0, src, all, timer: setTimeout(() => this._killTail(), (t0 - now + 6 * beat + 0.6) * 1000) };
   }

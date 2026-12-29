@@ -1,5 +1,5 @@
 // Party Tunnel UI — choosing what to play: the albums in a row, the songs of the chosen one, the five difficulties, the record and the cube;
-// all the albums together; the campaign, for now only its place.
+// all the albums together; the campaign, for now only its place. The tabs on top of the menus are here too.
 import { h, svg, onTap, fmtTime } from './dom.js';
 import { iconButton, textButton } from './controls.js';
 import { createSlot } from './cut.js';
@@ -13,21 +13,41 @@ const hue = (o) => `hsl(${o.theme?.hueA ?? 300} 90% 50%)`;
 export const albumName = (a) => t(`album.${a.id}`);
 export const songFacts = (s) => [s.genre, t('bpm', { n: Math.round(s.bpm) }), fmtTime(s.duration)].filter(Boolean).join(', ');
 
-/** The two tabs on top: the one we are in is big. */
-function createTabs(on, onTab) {
-  const el = h('nav', { class: 'tabs' }, ['albums', 'campaign'].map((k) => {
+/**
+ * The tabs on top: the one we are in is big. The row scrolls: on a phone the last word starts inside the screen and fades out at its
+ * border after a couple of letters, so that nobody misses that there is something more.
+ */
+export function createTabs(on, onTab) {
+  const el = h('nav', { class: 'tabs', 'data-scroll': 'x' }, ['albums', 'campaign', 'marathon'].map((k) => {
     const b = say(h('button', { type: 'button', class: k === on ? 'is-on' : '', 'data-tab': k, 'aria-current': k === on ? 'page' : null }), k);
     onTap(b, () => { if (k !== on) onTab(k); });
     return b;
   }));
+  el.addEventListener('scroll', () => fadeTabs(el), { passive: true });
   return el;
 }
 
-/** Long words of some languages on a narrow phone: the two tabs get smaller together. */
+const FADE_PX = 20, FIT_MIN = 0.7;
+/** The words fade where the row goes on. */
+function fadeTabs(el) {
+  const more = el.scrollWidth - el.clientWidth;
+  el.classList.toggle('goes-on', el.scrollLeft < more - 3);
+  el.classList.toggle('goes-back', el.scrollLeft > 3);
+}
+/** Where the second letter of a word ends, more or less: px from the start of the row. */
+const twoLetters = (b) => b.offsetLeft + Math.min(1, 2.3 / Math.max(1, b.textContent.length)) * b.offsetWidth;
+/** Long words of some languages on a narrow phone: the tabs get smaller together, until two letters of the last one are seen. */
 export function fitTabs(root) {
   for (const el of root.querySelectorAll('.tabs')) {
     el.style.removeProperty('--fit');
-    if (el.scrollWidth > el.clientWidth && el.clientWidth) el.style.setProperty('--fit', ((el.clientWidth - 2) / el.scrollWidth).toFixed(3));
+    const w = el.clientWidth, last = el.lastElementChild, on = el.querySelector('.is-on');
+    if (!w) continue;
+    if (el.scrollWidth > w + 1 && on !== last) {
+      const need = twoLetters(last);
+      if (need > w - FADE_PX) el.style.setProperty('--fit', Math.max(FIT_MIN, (w - FADE_PX) / need).toFixed(3));
+    }
+    el.scrollLeft = on === last ? el.scrollWidth : on === el.firstElementChild ? 0 : Math.max(0, on.offsetLeft + on.offsetWidth - w + FADE_PX);
+    fadeTabs(el);
   }
 }
 

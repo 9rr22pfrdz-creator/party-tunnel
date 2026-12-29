@@ -1,4 +1,4 @@
-// Party Tunnel UI — pause, end of the song, failed.
+// Party Tunnel UI — pause, end of the song, failed, end of a marathon.
 import { h, onTap, toPercent, clamp01, reducedMotion, createDigits } from './dom.js';
 import { textButton } from './controls.js';
 import { createSlot } from './cut.js';
@@ -45,20 +45,22 @@ export function createPause({ onResume, onRestart, onMenu }) {
   return {
     el,
     resumeBtn: resume,
-    show({ song, diffId } = {}) {
+    /** run: a marathon ends where the player stops. */
+    show({ song, diffId, run } = {}) {
       lineHost.replaceChildren(...(song ? [songLine(song, diffId)] : []));
+      say(menu.querySelector('.btn-label'), run ? 'run.stop' : 'menu');
       arm(el, 220);
     },
   };
 }
 
 /** What both ends have: the cube (cut = again), the weak spot, where to go. on: { songs(), albums(), next(), weak() } */
-function createWays(cutWord, on, withNext) {
+function createWays(cutWord, on, withNext, nextWord = 'next') {
   const slot = createSlot('D');
   const weakAt = h('span', { class: 'dim' });
   const weak = h('button', { type: 'button', class: 'btn btn-weak' }, [say(h('span'), 'trainWeak'), weakAt]);
   onTap(weak, () => on.weak(), { guardMs: 600 });
-  const songs = textButton('songs'), albums = textButton('albums'), next = withNext && textButton('next', { kind: 'hot' });
+  const songs = textButton('songs'), albums = textButton('albums'), next = withNext && textButton(nextWord, { kind: 'hot' });
   onTap(songs, () => on.songs(), { guardMs: 600 });
   onTap(albums, () => on.albums(), { guardMs: 600 });
   if (next) onTap(next, () => on.next(), { guardMs: 600 });
@@ -127,6 +129,40 @@ export function createResults(on) {
       arm(el, ARM_MS + 250);
     },
     hide() { cancelAnimationFrame(raf); },
+  };
+}
+
+/** on: { marathon(), songs(), albums() } */
+export function createRunEnd(on) {
+  const title = h('h2', { class: 'fail-title run-title' });
+  const lineHost = h('div', { class: 'res-head' }), scoreEl = h('div', { class: 'res-score' }), digits = createDigits(scoreEl);
+  const badge = say(h('span', { class: 'badge badge--record' }), 'newRecord'), badges = h('div', { class: 'res-badges' }, [badge]);
+  const fill = h('i'), share = h('p', { class: 'dim run-share' });
+  const stat = (label) => { const b = h('b'); return { el: h('div', { class: 'stat' }, [b, say(h('small'), label)]), b }; };
+  const sSong = stat('run.reached'), sAcc = stat('accuracy'), sCombo = stat('maxCombo');
+  const ways = createWays('retry', { ...on, next: on.marathon }, true, 'marathon');
+  const el = h('section', { class: 'screen scr-end scr-runend go' }, [
+    h('div', { class: 'end-top' }, [title, lineHost, scoreEl, badges, h('div', { class: 'run-bar' }, [fill]), share, h('div', { class: 'res-stats' }, [sSong.el, sAcc.el, sCombo.el])]),
+    ...ways.parts,
+  ]);
+  return {
+    el, slot: ways.slot,
+    /** What createRun().results() says, and { song, index, diffId, newRecord }. */
+    show(r = {}) {
+      title.textContent = title.dataset.t = t(r.done ? 'run.done' : 'run.over');
+      title.classList.toggle('is-done', !!r.done);
+      lineHost.replaceChildren(...(r.song ? [songLine(r.song, r.diffId)] : []));
+      digits.set(fmtInt(r.score));
+      badges.hidden = !r.newRecord;
+      fill.style.width = `${(clamp01(r.share) * 100).toFixed(2)}%`;
+      share.textContent = t('run.share', { p: fmtPct(r.share * 100) });
+      sSong.b.textContent = `${r.index + 1}/${r.of}`;
+      sAcc.b.textContent = fmtPct(r.accuracy);
+      sCombo.b.textContent = fmtInt(r.maxCombo);
+      ways.set({ diffId: r.diffId });
+      playIn(el);
+      arm(el, ARM_MS + 300);
+    },
   };
 }
 
