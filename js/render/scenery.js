@@ -213,7 +213,7 @@ export function createScenery(scene) {
   function gameFrame(fs, dt) {
     const t = fs.songTime, lead = fs.leadTime > 0 ? fs.leadTime : 2, speed = WORLD.SPAWN_DIST / lead, one = 60 / bpm, fast = bpm > FAST, b = beatAt(t), f = b - Math.floor(b);
     if (t < seen) seen = t - 1e-3;
-    listen(fs.levels, t, dt); beat(b);
+    listen(fs.levels, t, dt); beat(world.half ? b / 2 : b);
 
     // the streak and the parts of the song
     const g = Math.min(4, Math.floor(K.n / streakFull * 4 + 1e-6)); K.gear = g; K.lv += (g / 4 - K.lv) * (1 - Math.exp(-4 * dt)); K.brake *= Math.exp(-2.2 * dt);

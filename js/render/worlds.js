@@ -10,21 +10,21 @@
 //          slant  lines that leave the edges and close in a V above
 //   blow   the light touch at the drop (blow.js), calibrated on the map: the busier the picture, the lighter the touch
 //   deco   what stands beside the lane when the picture is far: [steps, towers, small squares], 0..1; below zero only from the ground up
-//   go     how fast what runs runs
+//   go     how fast what runs runs;  half: the figures move at every other beat (fast songs with busy figures)
 
 /** dark, tone, light border, accent, how far the colour slides inside a shot (degrees). The accent is never yellow nor sea green: those are the hands. */
 export const PALETTES = {
   viola: ['#1d0254', '#5a18cc', '#d9c6ff', '#ff3fc8', 26], fucsia: ['#410237', '#b50c90', '#ffc4f0', '#7a5bff', 24], blu: ['#03146a', '#1746e6', '#c2d6ff', '#ff4f9a', 28],
-  indaco: ['#0a0638', '#3a2bd6', '#cfd2ff', '#ff6a3d', 24], magenta: ['#3a0125', '#d3127a', '#ffd0ea', '#4f7bff', -30], ottanio: ['#02283a', '#0a7fb0', '#c6f0ff', '#ff4fa3', 22],
+  indaco: ['#0a0638', '#3a2bd6', '#cfd2ff', '#ff6a3d', 24], magenta: ['#3a0125', '#d3127a', '#ffd0ea', '#4f7bff', -30], ottanio: ['#021f3c', '#0a5fb4', '#c6e4ff', '#ff4fa3', 20],
   prugna: ['#24013f', '#8a1fd0', '#f0d0ff', '#ff7a3d', -26], cremisi: ['#38000f', '#e0123a', '#ffd6d6', '#7a4bff', 14], rosso: ['#46040f', '#c8142f', '#ffd0c4', '#ff7a4a', -24],
-  verde: ['#023a28', '#0a9660', '#c8ffe2', '#ff5078', -22], arancio: ['#471500', '#d94f0a', '#ffe0bd', '#ff3d5e', -16],
+  verde: ['#02361a', '#0a9636', '#d2ffd6', '#ff5078', -14], arancio: ['#471000', '#dc3f0a', '#ffd9c4', '#ff3d7e', -14],
   // sunset: warm, from coral to the first dark of the evening
-  corallo: ['#3c0710', '#f0483c', '#ffe2d6', '#8a4bff', -14], brace: ['#2e0a02', '#c93a06', '#ffdcc0', '#ff3f8f', 12], rosa_antico: ['#33061f', '#e2427c', '#ffdbe6', '#5f6bff', 20], crepuscolo: ['#160531', '#7b2bc4', '#ffd3ea', '#ff6a4a', -28],
+  corallo: ['#3c0710', '#f0483c', '#ffe2d6', '#8a4bff', -14], brace: ['#2e0a02', '#cc3806', '#ffdac6', '#ff3f8f', -12], rosa_antico: ['#33061f', '#e2427c', '#ffdbe6', '#5f6bff', 20], crepuscolo: ['#160531', '#7b2bc4', '#ffd3ea', '#ff6a4a', -28],
   // arcade: acid, but never the green and the yellow of the hands
-  acido: ['#062b0a', '#2fae1c', '#e2ffd2', '#ff3fa0', 16], elettrico: ['#02103f', '#1163ff', '#d2e6ff', '#ff4f6d', -20], gomma: ['#3d0230', '#ff2fa8', '#ffe0f2', '#5a6bff', -22], uva: ['#1a0547', '#7a35ff', '#e6dbff', '#ff5a4a', 22], ciliegia: ['#3a0212', '#f01846', '#ffdade', '#5f7bff', -12],
+  acido: ['#062b0a', '#2fae1c', '#e2ffd2', '#ff3fa0', 16], elettrico: ['#020e3f', '#1150ff', '#d2e0ff', '#ff4f6d', 14], gomma: ['#3d0230', '#ff2fa8', '#ffe0f2', '#5a6bff', -22], uva: ['#1a0547', '#7a35ff', '#e6dbff', '#ff5a4a', 22], ciliegia: ['#3a0212', '#f01846', '#ffdade', '#5f7bff', -12],
   // night: almost black, one neon at a time
-  insegna: ['#09030f', '#c21fe0', '#f6d6ff', '#ff3a5e', 26], freno: ['#100306', '#ff1f3a', '#ffdcd6', '#6a5bff', 10], metro: ['#020617', '#1f5cff', '#d3e2ff', '#ff3a7a', 24], asfalto: ['#07080d', '#4d567a', '#ffffff', '#ff3048', 14],
-  lampione: ['#0c0502', '#f0560e', '#ffe4d2', '#8a5bff', -10], via: ['#01100a', '#0fae58', '#d4ffe6', '#ff4d6d', -14], rosa: ['#10020b', '#ff2a8c', '#ffdcee', '#4f7bff', -20], gelo: ['#04080f', '#6f93e8', '#ffffff', '#ff3a7a', 12],
+  insegna: ['#09030f', '#c21fe0', '#f6d6ff', '#ff3a5e', 26], freno: ['#100306', '#ff1f3a', '#ffdcd6', '#6a5bff', 10], metro: ['#020617', '#1f55ff', '#d3e2ff', '#ff3a7a', 24], asfalto: ['#07080d', '#4d567a', '#ffffff', '#ff3048', 14],
+  lampione: ['#0c0402', '#ee450e', '#ffe0d2', '#8a5bff', -10], via: ['#011006', '#0fae40', '#d8ffde', '#ff4d6d', -12], rosa: ['#10020b', '#ff2a8c', '#ffdcee', '#4f7bff', -20], gelo: ['#04080f', '#6f8cea', '#ffffff', '#ff3a7a', 12],
   // main stage: black and one hard colour, steel
   acciaio: ['#06090f', '#5b7390', '#f4faff', '#ff2f4e', 10], lama: ['#0d0208', '#e01050', '#ffd8e2', '#6f8bff', 12], cobalto: ['#020a24', '#0f4be0', '#d6e6ff', '#ff5a3a', 18], ruggine: ['#140503', '#c23a12', '#ffe0cc', '#7a8bff', -10], orchidea: ['#17021f', '#c030e8', '#f8dcff', '#ff5a5a', -24],
 };
@@ -40,7 +40,7 @@ export const WORLDS = {
   chiptune: { pal: ['elettrico', 'gomma', 'uva', 'acido', 'ciliegia'], fig: ['chevrons', 'pixels', 'chess'], calm: ['walls', 'plain'], drop: ['slant', 'far'], after: ['walls', 'behind'], blow: 'none', deco: [1, 0, 0.9] },
   lostcartridge: { pal: ['uva', 'acido', 'elettrico'], hot: ['gomma', 'elettrico', 'acido', 'uva', 'ciliegia'], fig: ['glitch', 'mosaic', 'barcode'], calm: ['far', 'walls'], drop: ['walls', 'behind'], after: ['far', 'slant'], blow: 'mono', deco: [0, 0, 0.8], go: 0.55 },
   jerseyclub: { pal: ['gomma', 'elettrico', 'uva'], hot: ['ciliegia', 'uva', 'acido', 'gomma', 'elettrico'], fig: ['rubber', 'elastic', 'accordion'], calm: ['plain', 'far'], drop: ['far', 'walls'], after: ['behind', 'slant'], blow: 'one', deco: [0, 0, 0.5] },
-  papercomet: { pal: ['elettrico', 'prugna', 'acido'], hot: ['uva', 'gomma', 'elettrico', 'ciliegia', 'acido'], fig: ['paper', 'folds', 'cuts'], calm: ['far', 'plain'], drop: ['slant', 'far'], after: ['walls', 'far'], blow: 'halves', deco: [0, 0, 0.35] },
+  papercomet: { pal: ['elettrico', 'prugna', 'acido'], hot: ['uva', 'gomma', 'elettrico', 'ciliegia', 'acido'], fig: ['paper', 'folds', 'cuts'], calm: ['far', 'plain'], drop: ['slant', 'far'], after: ['walls', 'far'], blow: 'halves', deco: [0, 0, 0.35], half: true },
   happyhardcore: { pal: ['gomma', 'uva', 'elettrico'], hot: ['ciliegia', 'elettrico', 'gomma', 'acido', 'uva'], fig: ['rain', 'dash', 'jump'], calm: ['walls', 'far'], drop: ['far', 'slant'], after: ['far', 'behind'], blow: 'none', deco: [0, 0, 0], go: 0.55 },
   // ---- città di notte
   phonk1: { pal: ['insegna', 'metro', 'freno', 'asfalto', 'rosa'], fig: ['windows', 'hallway', 'shutters'], calm: ['far', 'plain'], drop: ['walls', 'behind'], after: ['far', 'slant'], blow: 'mono', deco: [-1, 0, 0], go: 0.5 },
@@ -52,7 +52,7 @@ export const WORLDS = {
   psytrance: { pal: ['verde', 'viola', 'arancio', 'blu', 'fucsia'], fig: ['whirl', 'rays', 'acid'], calm: ['plain', 'far'], drop: ['walls', 'far'], after: ['slant', 'walls'], blow: 'one', deco: [0, 0, 0.8] },
   hardstyle: { pal: ['ruggine', 'lama', 'acciaio'], hot: ['cremisi', 'viola', 'verde', 'arancio', 'indaco'], fig: ['maze', 'slabs', 'twins'], calm: ['far', 'plain'], drop: ['walls', 'far'], after: ['slant', 'behind'], blow: 'none', deco: [0, 0, 1] },
   dubstep: { pal: ['cobalto', 'orchidea', 'indaco'], hot: ['orchidea', 'cobalto', 'cremisi', 'fucsia', 'blu'], fig: ['bloom', 'well', 'kaleido'], calm: ['far', 'walls'], drop: ['far', 'behind'], after: ['slant', 'far'], blow: 'mono', deco: [0, 0, 0.5] },
-  cybermetal: { pal: ['acciaio', 'lama', 'ruggine'], hot: ['lama', 'acciaio', 'cobalto', 'ruggine', 'orchidea'], fig: ['shards', 'saw', 'iris'], calm: ['walls', 'far'], drop: ['far', 'slant'], after: ['far', 'walls'], blow: 'halves', deco: [0, 0, 0.6] },
+  cybermetal: { pal: ['acciaio', 'lama', 'ruggine'], hot: ['lama', 'acciaio', 'cobalto', 'ruggine', 'orchidea'], fig: ['shards', 'saw', 'iris'], calm: ['walls', 'far'], drop: ['far', 'slant'], after: ['far', 'walls'], blow: 'halves', deco: [0, 0, 0.6], half: true },
 };
 /** The first screen, and a song that has no setting of its own yet. */
 export const HOME = { pal: ['viola', 'indaco', 'fucsia', 'blu', 'magenta'], fig: ['boxes', 'chess', 'twins'], calm: ['far', 'walls'], drop: ['walls', 'far'], after: ['behind', 'far'], blow: 'one', deco: [0, 0, 0.5] };
