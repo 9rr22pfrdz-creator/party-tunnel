@@ -49,8 +49,12 @@ def lane(vx, vy, half, bottom=1024, c='#0b0714', edge='#fff', w=20, inner='#5b2b
     return o
 BG = lambda c: f'<rect width="1024" height="1024" fill="{c}"/>'
 
-def il_taglio():
-    return rays(512, 512, 14, '#6a1fd0', '#8a35f2', 6) + at(520, 528, 12, split(500, L, -.12, -.15, 0, 70, 9)) + at(512, 512, 12, blade(1030, 64)) + bits([(110, 130, 54, '#ffe42e', 20), (900, 860, 62, '#ff8a00', 32), (884, 150, 40, '#fff', 12), (128, 880, 42, '#fff', 40), (300, 938, 28, '#ffe42e', 10), (744, 82, 30, '#ffe42e', 25)])
+def il_taglio(c=L, a='#6a1fd0', b='#8a35f2', glow='#12c4ea', p=('#ffe42e', '#ff8a00')):
+    return rays(512, 512, 14, a, b, 6) + at(520, 528, 12, split(500, c, -.12, -.15, 0, 70, 9)) + at(512, 512, 12, blade(1030, 64, glow)) + bits([(212, 66, 46, p[0], 20), (900, 860, 62, p[1], 32), (884, 150, 40, '#fff', 12), (128, 880, 42, '#fff', 40), (300, 938, 28, p[0], 10), (744, 82, 30, p[0], 25)])
+AZ = ('#3dffcf', '#12c4ea')
+def taglio_azzurro(): return il_taglio(R, glow='#ff8a00', p=AZ)
+def taglio_azzurro_rosa(): return il_taglio(R, '#ff2f8e', '#ff57a6', '#ffe42e', ('#3dffcf', '#ffe42e'))
+def taglio_azzurro_arancio(): return il_taglio(R, '#ff8a00', '#ffa31f', '#ff2f8e', ('#3dffcf', '#ff2f8e'))
 def due_cubi():
     return stripes('#ff2f8e', '#ff57a6', 92, -28) + at(664, 366, 10, body(392, R, .13, -.13)) + at(384, 640, -10, body(474, L, -.12, -.12))
 def corridoio():
@@ -82,7 +86,7 @@ def raffica():
     for x, y, s, c, r, k in ((842, 150, 92, L, 0, .55), (770, 232, 134, R, 0, .42), (678, 352, 204, L, 0, .22), (574, 500, 320, R, 180, 0), (356, 694, 520, L, 0, 0)): o += at(x, y, 0, f'<g transform="rotate({r})">{body(s, dark(c, k) if k else c, .13*(-1 if r else 1), -.14*(-1 if r else 1))}</g>')
     return o
 def mix(a, b, k): A, B = ([int(x[i:i+2], 16) for i in (1, 3, 5)] for x in (a, b)); return '#%02x%02x%02x' % tuple(round(p+(q-p)*k) for p, q in zip(A, B))
-ALL = [('il-taglio', il_taglio), ('due-cubi', due_cubi), ('corridoio', corridoio), ('meta-e-meta', meta), ('il-cubo', il_cubo), ('cubo-tagliato', cubo_tagliato), ('tunnel', tunnel), ('bianco-e-nero', bianco_nero), ('la-p', lettera), ('raffica', raffica)]
+ALL = [('il-taglio', il_taglio), ('due-cubi', due_cubi), ('corridoio', corridoio), ('meta-e-meta', meta), ('il-cubo', il_cubo), ('cubo-tagliato', cubo_tagliato), ('tunnel', tunnel), ('bianco-e-nero', bianco_nero), ('la-p', lettera), ('raffica', raffica), ('taglio-azzurro', taglio_azzurro), ('taglio-azzurro-rosa', taglio_azzurro_rosa), ('taglio-azzurro-arancio', taglio_azzurro_arancio)]
 if __name__ == '__main__':
     os.makedirs(sys.argv[1], exist_ok=True)
     for k, (name, f) in enumerate(ALL): open(f'{sys.argv[1]}/{k+1:02d}-{name}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">{f()}</svg>')
