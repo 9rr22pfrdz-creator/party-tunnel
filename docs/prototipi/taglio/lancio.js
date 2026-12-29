@@ -30,7 +30,7 @@ void main(){ float k=vQ.x,u=vQ.y,s=vQ.z,a=vQ.w; vec3 c; float al;
   if(k<.5){ float m=abs(u),w=fwidth(m)*.9; c=mix(vec3(1.),vL,smoothstep(.42-w,.42+w,m)); c=mix(c,vec3(.02,.01,.05),smoothstep(.80-w,.80+w,m)); al=1.-smoothstep(1.-w*2.,1.,m); }
   else if(k<1.5){ float n=s*6.,i=floor(n),x=fract(n),g=fwidth(n)*.8,w=fwidth(u),len=.58+.42*h1(i*3.7+floor(vS+.5)),bar=(1.-smoothstep(len-w,len+w,u))*smoothstep(.06,.06+g,x)*(1.-smoothstep(.94-g,.94,x)),q=1.-u;      // a pane of light made of straight bars: they all point at the end of the corridor
     c=mix(vF*.8,mix(vF,vL,1.-smoothstep(.45-w,.45+w,u/len)),bar); c=mix(c,vec3(1.),bar*(1.-smoothstep(.10-w,.10+w,u/len))); al=mix(.12+.38*q,.55+.45*q,bar)*smoothstep(0.,.10,q); }
-  else { float x=1.-abs(s),z=1.-u; c=vL; al=smoothstep(0.,.6,x)*z*z*.55; }
+  else { float x=1.-abs(s),z=1.-u; c=vL; al=smoothstep(0.,.6,x)*z*z*.36; }
   gl_FragColor=vec4(c,clamp(al*a,0.,1.)); }`;
 
 export function createThrow(THREE, scene) {
