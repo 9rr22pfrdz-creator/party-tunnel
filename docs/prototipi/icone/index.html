@@ -1,42 +1,57 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Icone di Party Tunnel</title>
-<meta name="claude:search" content="Tredici proposte di icona per il gioco Party Tunnel, con i cubi arancioni e azzurri del gioco, la freccia bianca, il taglio e il corridoio. Si tocca un'icona per vederla in piccolo in una schermata del telefono, su sfondo scuro o chiaro, accanto a quella di adesso.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+<meta name="claude:search" content="Scelta dell'icona del gioco Party Tunnel: il cubo azzurro tagliato in due su diciotto sfondi presi dai disegni del gioco (fiore, tunnel, vortice, esplosione, corridoio, girandola e altri), ognuno in nove colori. Si tocca un'icona per vederla in piccolo in una schermata del telefono, scura o chiara, accanto a quella di adesso.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 @font-face{font-family:Unbounded;src:url(unbounded.woff2);font-weight:200 900}@font-face{font-family:Outfit;src:url(outfit.woff2);font-weight:100 900}
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#1a0a2e;color:#fff;font:17px/1.45 Outfit,system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:24px 16px 56px;display:grid;gap:28px}
-h1{font:800 clamp(28px,7vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 8px}h2{font:800 20px/1.2 Unbounded,sans-serif;margin:0 0 16px}p{margin:0;max-width:60ch}
-#home{border-radius:28px;padding:26px 18px 18px;background:#33106b;max-width:430px;width:100%}#home.chiaro{background:#cfe6f5;color:#1b0b26}
+body{margin:0;background:#0c0a14;color:#fff;font:17px/1.45 Outfit,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 210px;display:grid;gap:32px}
+h1{font:800 clamp(28px,7vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 8px}p{margin:0;max-width:56ch}
+button{font:600 16px Outfit,sans-serif;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ic{position:relative;display:block;aspect-ratio:1;border-radius:22.4%;overflow:hidden;background:#07080d}
+.ic img,.ic u{position:absolute;inset:0;width:100%;height:100%;display:block}.ic u{inset:-.4%;width:auto;height:auto;background-size:600% 300%}
+#sfondi{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px}
+#sfondi button{background:none;padding:0;text-align:left;font-size:17px;border-radius:20px}
+#sfondi .ic{margin-bottom:8px}#sfondi b,#nome b{font:800 19px Unbounded,sans-serif;margin-right:6px}
+#sfondi [aria-pressed=true] .ic{box-shadow:0 0 0 4px #0c0a14,0 0 0 8px #fff}
+#prova{border-radius:28px;padding:26px 18px 18px;background:#1d2a4d;width:100%;max-width:430px}#prova.chiaro{background:#dbe6ee;color:#14101c}
 #apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;text-align:center;font-size:13px;line-height:1.2}
-#apps i,#apps img{display:block;width:62px;height:62px;border-radius:14px;margin:0 auto 6px}
-#apps i{display:grid;place-items:center}#apps svg{width:34px;height:34px}
-.riga{display:flex;gap:10px;margin-top:20px}
-button{font:600 16px Outfit,sans-serif;min-height:44px;border:0;border-radius:14px;color:inherit;background:#ffffff24;padding:0 14px;flex:1;cursor:pointer}.chiaro button{background:#1b0b261c}
-button:focus-visible{outline:3px solid #ffe42e;outline-offset:3px}
-.griglia{display:grid;align-items:start;grid-template-columns:repeat(2,1fr);gap:22px 16px}
-.griglia button{background:none;padding:0;text-align:left;border-radius:22px;font-size:17px;line-height:1.25;color:#fff}
-.griglia img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22.4%;margin-bottom:10px}
-.griglia [aria-pressed=true] img{box-shadow:0 0 0 4px #1a0a2e,0 0 0 9px #ffe42e}.griglia b{font:800 20px Unbounded,sans-serif;margin-right:6px}
-@media(min-width:760px){#nuove{grid-template-columns:repeat(4,1fr)}#dieci{grid-template-columns:repeat(5,1fr)}#su{display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:center}}
-@media(max-width:759px){#home{margin-top:20px}}
+#apps i,#apps .ic{width:62px;height:62px;border-radius:14px;margin:0 auto 6px}#apps i{display:grid;place-items:center}#apps svg{width:34px;height:34px}
+.riga{display:flex;gap:10px;margin-top:20px}.riga button{min-height:44px;flex:1;border-radius:14px;background:#ffffff24;padding:0 14px}.chiaro button{background:#14101c1c}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#1b1826;padding:8px 16px calc(12px + env(safe-area-inset-bottom));z-index:2}
+#barra>div{max-width:640px;margin:auto}
+#colori{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+#colori button{height:48px;padding:0;background:none;display:grid;place-items:center;border-radius:12px}
+#colori span{display:block;width:min(30px,100%);aspect-ratio:1;border-radius:8px}#colori [aria-pressed=true] span{box-shadow:0 0 0 3px #1b1826,0 0 0 6px #fff}
+#scelta{display:flex;align-items:center;gap:14px;margin-top:6px!important}#scelta .ic{width:60px;flex:none;border-radius:13.5px}#nome{flex:1;line-height:1.25}
+#vedi{min-height:48px;padding:0 16px;border-radius:14px;background:#fff;color:#14101c}
+@media(min-width:760px){#sfondi{grid-template-columns:repeat(4,1fr)}#su{display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:center}}
+@media(min-width:1000px){#sfondi{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:759px){#prova{margin-top:20px}}
 </style></head><body><main>
-<div id="su"><div><h1>Quale icona?</h1><p>Toccane una per vederla in piccolo, com'è sul telefono in mezzo alle altre app. Poi dimmi il numero in chat.</p></div>
-<section id="home" aria-label="Prova sul telefono"><div id="apps"></div><div class="riga"><button id="sfondo">Sfondo chiaro</button><button id="adesso">Quella di adesso</button></div></section></div>
-<section><h2>La 1 col cubo azzurro</h2><div id="nuove" class="griglia"></div></section>
-<section><h2>Le altre</h2><div id="dieci" class="griglia"></div></section>
-</main><script>{
-const N=['Il taglio','Due cubi','Corridoio','Metà e metà','Il cubo','Cubo tagliato','Tunnel','Bianco e nero','La P','Raffica','Taglio azzurro','Azzurro su rosa','Azzurro su arancio'],NEW=[11,12,13],$=(i)=>document.getElementById(i),two=(k)=>String(k).padStart(2,'0');
+<div id="su"><div><h1>Quale sfondo?</h1><p>Diciotto disegni presi dal gioco. In basso cambi il colore a tutti insieme. Poi dimmi in chat numero e colore.</p></div>
+<section id="prova" aria-label="Prova sul telefono"><div id="apps"></div><div class="riga"><button id="chiaro">Sfondo chiaro</button><button id="adesso">Quella di adesso</button></div></section></div>
+<div id="sfondi"></div>
+</main>
+<div id="barra"><div id="colori" role="group" aria-label="Colore dello sfondo"></div><div id="scelta"><span class="ic" id="mini"></span><div id="nome" aria-live="polite"></div><button id="vedi">Sul telefono</button></div></div>
+<script>{
+const N=[["Fiore","blu"],["Tunnel","rosso"],["Vortice","bianco"],["Esplosione","arancio"],["Corridoio","giallo"],["Girandola","rosso"],["Acido","rosa"],["Cornici","bianco"],["Rombi","arancio"],["Pozzo","viola"],["Croci","rosso"],["Griglia","verde"],["Caleidoscopio","bianco"],["Mosaico","giallo"],["Nastri","viola"],["Onde","blu"],["Curva","arancio"],["Quadratini","acciaio"]],C={"misti":["Colori misti",""],"rosso":["rosso","#ff2a2a"],"arancio":["arancio","#ff6a00"],"bianco":["bianco e nero","#f6f4fb"],"giallo":["giallo","#ffc800"],"rosa":["rosa","#ff1f7d"],"viola":["viola","#7a2bff"],"blu":["blu","#2146f0"],"verde":["verde","#5fd60a"],"acciaio":["grigio","#434d6b"]},$=(i)=>document.getElementById(i),K=Object.keys(C);
 const A=[['Meteo','#3d9be9','<path d="M8 22a7 7 0 1 1 3-13 8 8 0 0 1 15 4 5 5 0 0 1 0 9z" fill="#fff"/>'],['Foto','#fff','<path d="M4 26 13 12l6 9 4-5 7 10z" fill="#3aa76d"/><circle cx="24" cy="9" r="3.5" fill="#f2a900"/>'],['Musica','#e8455b','<path d="M12 6l14-3v17a4 4 0 1 1-3-4V9l-8 2v13a4 4 0 1 1-3-4z" fill="#fff"/>'],['Note','#ffd454','<path d="M7 9h20M7 16h20M7 23h12" stroke="#5b4300" stroke-width="3"/>'],['Mappe','#5cc36f','<path d="M17 3a9 9 0 0 0-9 9c0 7 9 18 9 18s9-11 9-18a9 9 0 0 0-9-9z" fill="#fff"/><circle cx="17" cy="12" r="3.5" fill="#e8455b"/>'],0,['Orologio','#111','<circle cx="17" cy="17" r="13" fill="#fff"/><path d="M17 9v8l6 4" stroke="#111" stroke-width="2.6" fill="none"/>'],['Posta','#2f7bf0','<path d="M4 8h26v18H4z" fill="#fff"/><path d="M4 8l13 10L30 8" fill="none" stroke="#2f7bf0" stroke-width="2.6"/>']];
-let sel=11;try{sel=+localStorage.getItem('pt.icona2')||11}catch{}
-const src=(k)=>k?`icone/${two(k)}.png`:'icone/adesso.png';
-$('apps').innerHTML=A.map((a)=>a?`<div><i style="background:${a[1]}"><svg viewBox="0 0 34 34" aria-hidden="true">${a[2]}</svg></i>${a[0]}</div>`:'<div><img id="mia" alt="">Party Tunnel</div>').join('');
-const card=(k)=>`<button data-k="${k}"><img src="${src(k)}" alt="" width="512" height="512"><b>${k}</b>${N[k-1]}</button>`;
-$('nuove').innerHTML=[1,...NEW].map(card).join('');$('dieci').innerHTML=N.map((n,i)=>i+1).filter((k)=>k>1&&!NEW.includes(k)).map(card).join('');
-const show=(k)=>{$('mia').src=src(k);$('mia').alt=k?'Icona '+k:'Icona di adesso';for(const b of document.querySelectorAll('.griglia button'))b.setAttribute('aria-pressed',+b.dataset.k===k)};
-const pick=(k)=>{sel=k;try{localStorage.setItem('pt.icona2',k)}catch{}show(k)};
-for(const g of document.querySelectorAll('.griglia'))g.onclick=(e)=>{const b=e.target.closest('button');if(b){pick(+b.dataset.k);if($("home").getBoundingClientRect().top<0)$("home").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}};
-$('sfondo').onclick=()=>{$('sfondo').textContent=$('home').classList.toggle('chiaro')?'Sfondo scuro':'Sfondo chiaro'};
-$('adesso').onclick=()=>show(0);
-show(sel);
+let sel=1,col='misti';try{sel=+localStorage.getItem('pt.sfondo')||1;col=localStorage.getItem('pt.colore')||'misti'}catch{}
+if(!N[sel-1])sel=1;if(!C[col])col='misti';
+const di=(k)=>col==='misti'?N[k-1][1]:col,bg=(k)=>`background-image:url(sfondi/${col}.webp);background-position:${(k-1)%6*20}% ${Math.floor((k-1)/6)*50}%`,pic=(k)=>`<u style="${bg(k)}"></u><img src="sfondi/cubo.webp" alt="">`;
+$('apps').innerHTML=A.map((a)=>a?`<div><i style="background:${a[1]}"><svg viewBox="0 0 34 34" aria-hidden="true">${a[2]}</svg></i>${a[0]}</div>`:'<div><span class="ic" id="mia"></span>Party Tunnel</div>').join('');
+$('sfondi').innerHTML=N.map((n,i)=>`<button data-k="${i+1}"><span class="ic">${pic(i+1)}</span><b>${i+1}</b>${n[0]}</button>`).join('');
+const misti='conic-gradient(#ff2a2a 0 25%,#ffc800 0 50%,#2146f0 0 75%,#7a2bff 0)';
+$('colori').innerHTML=K.map((c)=>`<button data-c="${c}" aria-label="${C[c][0]}"><span style="background:${c==='misti'?misti:c==='bianco'?'linear-gradient(135deg,#fff 50%,#000 0)':C[c][1]}"></span></button>`).join('');
+const paint=(all)=>{if(all)for(const b of $('sfondi').children)b.querySelector('u').style.cssText=bg(+b.dataset.k);
+ for(const b of $('sfondi').children)b.setAttribute('aria-pressed',+b.dataset.k===sel);for(const b of $('colori').children)b.setAttribute('aria-pressed',b.dataset.c===col);
+ $('mini').innerHTML=$('mia').innerHTML=pic(sel);$('nome').innerHTML=`<b>${sel}</b>${N[sel-1][0]}<br>${C[di(sel)][0]}`;try{localStorage.setItem('pt.sfondo',sel);localStorage.setItem('pt.colore',col)}catch{}};
+$('sfondi').onclick=(e)=>{const b=e.target.closest('button');if(b){sel=+b.dataset.k;paint()}};
+$('colori').onclick=(e)=>{const b=e.target.closest('button');if(b){col=b.dataset.c;paint(true)}};
+$('chiaro').onclick=()=>{$('chiaro').textContent=$('prova').classList.toggle('chiaro')?'Sfondo scuro':'Sfondo chiaro'};
+$('adesso').onclick=()=>{$('mia').innerHTML='<img src="icone/adesso.png" alt="">'};
+$('vedi').onclick=()=>{paint();$('prova').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+paint();
 }</script></body></html>
