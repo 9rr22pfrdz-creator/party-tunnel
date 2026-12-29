@@ -7,11 +7,12 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
 
 - In alto Album, Campagna, Maratona: la fila scorre e sul telefono la terza parola si vede a metà e sfuma (richiesta sua, perché nessuno se la perda).
 - **Quando si aggiunge una canzone**: metterla nell'ordine di `songs.json` → `marathon` e **alzare `edition`** (un controllo lo ricorda).
-- **Classifiche online, una per difficoltà: volute dal cliente, da fare.** Serve un servizio esterno e un suo account: chiesto il 29 dicembre, si aspetta la risposta. Solo un soprannome, niente dati personali;
+- **Tutto ciò che è online si fa per ultimo** (deciso dal cliente il 29 dicembre 2026): classifiche della maratona, una per difficoltà, multiplayer online e magari multiplayer locale, «se si potrà fare»,
+  quando il gioco è finito e sta per uscire. Fino ad allora non proporre servizi né account. Appunti per quel momento: serve un servizio esterno (idea: Cloudflare Workers + D1) e un account del cliente; solo un soprannome, niente dati personali;
   il punteggio va controllato dal servizio (mai fidarsi del telefono): massimo possibile per brano raggiunto, durata vera della corsa. Prima di aprirle: soprannomi offensivi, informativa sulla privacy, età.
 - Mai provata in mano: quanto è dura (tacche, quanti tagli per riaverne una) e come suonano i passaggi. I giocatori finti non sbagliano a grappoli come le persone: i numeri vengono da un conto a parte
   (chi sbaglia 1 nota su 100 arriva di solito alla 3ª–5ª canzone, 1 su 250 alla 10ª, finirla è raro).
-- Dopo la maratona: **la campagna** (il cliente ha detto che si può cominciare a lavorarci).
+- Dopo la maratona: **la campagna**. Prima il cliente prova la maratona, poi ne parla lui con calma: non cominciare senza averne parlato.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
