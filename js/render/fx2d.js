@@ -1,18 +1,16 @@
-// Party Tunnel — 2D overlay (fx canvas): thumb trails as glowing additive
-// ribbons, floating cut scores, ✕ marks for bad cuts, sparks (menus) and full-screen pulses.
-// All drawing is in CSS px; nothing is allocated per frame.
+// Party Tunnel — 2D overlay (fx canvas): the cut of the thumbs (cuts.js), floating scores,
+// ✕ marks for bad cuts, sparks (menus) and full-screen pulses. All drawing is in CSS px.
 
 import { COLORS } from '../config.js';
+import { createCuts } from './cuts.js';
 
-const TRAIL_S = 0.14;            // trail length in seconds
-const MAXP = 96;                 // max resampled points per trail
+const HAND = { L: COLORS.TRAIL_L, R: COLORS.TRAIL_R };
 const POPUPS = 28;
 const CROSSES = 10;
 const POPUP_LIFE = 0.5, CROSS_LIFE = 0.55;
 const POPUP_SIDE = 50;           // px: a score starts beside its note, on the outer side ...
 const POPUP_DRIFT = 28;          // ... and slides further out, away from where the next arrows are read,
 const POPUP_LIFT = 26, POPUP_RISE = 34;   // ... and up. Inner lanes: down, or it would cover the next arrow of the outer lane
-const WHITE = [255, 255, 255];
 
 function hexRgb(hex) {
   const v = parseInt(hex.slice(1), 16);
@@ -25,7 +23,7 @@ export function createFx2D(canvas) {
   let w = 1, h = 1, cos = 1, sin = 0;             // the player's box on it (js/view.js): everything is drawn in its px
   let scaleUI = 1, popupFont = '';
   let dirty = true;
-  const trailL = hexRgb(COLORS.TRAIL_L), trailR = hexRgb(COLORS.TRAIL_R);
+  const cuts = createCuts(), hits = [];           // hits: the blocks cut since the last frame
   const styleCache = new Map();
   function rgba(rgb, a) {
     // quantized alpha keeps the cache tiny and avoids building strings every frame
@@ -35,10 +33,6 @@ export function createFx2D(canvas) {
     if (!s) { s = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${q / 20})`; styleCache.set(key, s); }
     return s;
   }
-
-  // scratch buffers for trail geometry
-  const px = new Float32Array(MAXP), py = new Float32Array(MAXP), pa = new Float32Array(MAXP);
-  const lx = new Float32Array(MAXP), ly = new Float32Array(MAXP), rx = new Float32Array(MAXP), ry = new Float32Array(MAXP);
 
   const popups = [];
   for (let i = 0; i < POPUPS; i++) popups.push({ alive: false, x: 0, y: 0, drift: 0, vy: -1, age: 0, life: 1, text: '', rgb: [255, 255, 255] });
@@ -65,6 +59,7 @@ export function createFx2D(canvas) {
     if (dx || dy) {               // what is on the screen keeps its place from the middle
       for (const p of popups) { p.x += dx; p.y += dy; }
       for (const c of crosses) { c.x += dx; c.y += dy; }
+      cuts.shift(dx, dy);
     }
     w = boxW; h = boxH; cos = Math.cos(r); sin = Math.sin(r);
     scaleUI = Math.max(0.75, Math.min(1.6, Math.min(w, h) / 390));
@@ -97,90 +92,22 @@ export function createFx2D(canvas) {
       sparkles.push({ x, y, vx: (dx * c - dy * s) * v, vy: (dx * s + dy * c) * v, age: 0, life: 0.25 + Math.random() * 0.35, color: Math.random() < 0.4 ? '#fff' : color });
     }
   }
+  /** A block was cut by this blade: its path swells. dirX, dirY: which way (y down). */
+  function cut(bladeId, dirX, dirY) { if (hits.length < 16) hits.push({ id: bladeId, dirX, dirY }); }
   function flash(kind) { flashKind = kind; flashAge = 0; }
   function clear() {
     for (const p of popups) p.alive = false;
     for (const c of crosses) c.alive = false;
-    flashKind = null; sparkles.length = 0;
+    flashKind = null; sparkles.length = hits.length = 0; cuts.clear();
     dirty = true;
   }
 
-  // ---- trails ---------------------------------------------------------------
-  let trail = TRAIL_S;                   // in song time: practice can be slower or faster
-  function drawTrail(blade, now) {
-    const pts = blade.points;
-    if (!pts || pts.length < 2) return false;
-    const tMin = now - trail;
-    // first point inside the window (keep one older point to anchor the tail)
-    let s = pts.length - 1;
-    while (s > 0 && pts[s - 1].t >= tMin) s--;
-    if (s > 0) s--;
-    const last = pts[pts.length - 1];
-    if (last.t < tMin - 0.02) return false;
-    // resample with Catmull-Rom (3 sub-steps per segment)
-    let n = 0;
-    for (let i = s; i < pts.length - 1 && n < MAXP - 4; i++) {
-      const p0 = pts[Math.max(s, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      const sub = 3;
-      for (let k = 0; k < sub && n < MAXP - 1; k++) {
-        const u = k / sub, u2 = u * u, u3 = u2 * u;
-        const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * u + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * u2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * u3);
-        const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * u + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * u2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * u3);
-        const t = p1.t + (p2.t - p1.t) * u;
-        px[n] = x; py[n] = y; pa[n] = 1 - (now - t) / trail; n++;
-      }
-    }
-    px[n] = last.x; py[n] = last.y; pa[n] = 1 - (now - last.t) / trail; n++;
-    if (n < 2) return false;
-    // ribbon edges
-    const base = 9 * scaleUI;
-    for (let i = 0; i < n; i++) {
-      const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
-      let dx = px[i1] - px[i0], dy = py[i1] - py[i0];
-      const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-      let a = Math.max(0, Math.min(1, pa[i]));
-      a = a * a * (3 - 2 * a);
-      const hw = base * a;
-      lx[i] = px[i] - dy * hw; ly[i] = py[i] + dx * hw;
-      rx[i] = px[i] + dy * hw; ry[i] = py[i] - dx * hw;
-    }
-    const rgb = blade.side === 'R' ? trailR : trailL;
-    const headA = Math.max(0, Math.min(1, pa[n - 1]));
-    // three passes: wide soft glow, colored body, white-hot core
-    fillRibbon(n, 2.6, rgba(rgb, 0.16 * (0.4 + 0.6 * headA)));
-    fillRibbon(n, 1.25, rgba(rgb, 0.5 * (0.4 + 0.6 * headA)));
-    fillRibbon(n, 0.38, rgba(WHITE, 0.85 * (0.3 + 0.7 * headA)));
-    if (blade.active && headA > 0.6) {
-      ctx.fillStyle = rgba(rgb, 0.35);
-      ctx.beginPath(); ctx.arc(last.x, last.y, base * 1.6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = rgba(WHITE, 0.75);
-      ctx.beginPath(); ctx.arc(last.x, last.y, base * 0.55, 0, Math.PI * 2); ctx.fill();
-    }
-    return true;
-  }
-  function fillRibbon(n, k, style) {
-    ctx.fillStyle = style;
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const x = px[i] + (lx[i] - px[i]) * k, y = py[i] + (ly[i] - py[i]) * k;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    // round-ish head cap
-    const hx = px[n - 1], hy = py[n - 1];
-    const r = Math.hypot(lx[n - 1] - hx, ly[n - 1] - hy) * k;
-    if (r > 0.5) {
-      const a0 = Math.atan2(ly[n - 1] - hy, lx[n - 1] - hx);
-      ctx.arc(hx, hy, r, a0, a0 - Math.PI, true);
-    }
-    for (let i = n - 1; i >= 0; i--) ctx.lineTo(px[i] + (rx[i] - px[i]) * k, py[i] + (ry[i] - py[i]) * k);
-    ctx.closePath();
-    ctx.fill();
-  }
-
   // ---- frame ------------------------------------------------------------------
-  function draw(fs, dt, paused) {
-    const blades = fs.blades;
-    const anyTrail = blades && blades.length > 0;
+  /** box: the side of a block, px. */
+  function draw(fs, dt, paused, box = 60) {
+    const blades = fs.blades || [], anyTrail = blades.length > 0;
+    for (const q of hits) cuts.hit(blades.find((b) => b.id === q.id), q.dirX, q.dirY, fs.songTime, fs.rate || 1);
+    hits.length = 0;
     let anyPop = sparkles.length > 0;
     for (let i = 0; i < POPUPS && !anyPop; i++) if (popups[i].alive) anyPop = true;
     for (let i = 0; i < CROSSES && !anyPop; i++) if (crosses[i].alive) anyPop = true;
@@ -226,14 +153,7 @@ export function createFx2D(canvas) {
       }
     }
 
-    // trails (additive)
-    if (anyTrail) {
-      ctx.globalCompositeOperation = 'lighter';
-      const now = fs.songTime;
-      trail = TRAIL_S * (fs.rate || 1);
-      for (let i = 0; i < blades.length; i++) if (drawTrail(blades[i], now)) dirty = true;
-      ctx.globalCompositeOperation = 'source-over';
-    }
+    if (cuts.draw(ctx, blades, fs.songTime, box, HAND, fs.rate || 1)) dirty = true;
 
     // sparks
     for (let i = sparkles.length - 1; i >= 0; i--) {
@@ -295,5 +215,5 @@ export function createFx2D(canvas) {
     }
   }
 
-  return { resize, setBox, setQuality, popup, cross, sparks, flash, clear, draw };
+  return { resize, setBox, setQuality, popup, cross, cut, sparks, flash, clear, clearCuts() { hits.length = 0; cuts.clear(); }, draw };
 }

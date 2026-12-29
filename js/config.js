@@ -43,7 +43,7 @@ export function noteZ(timeUntilHit, leadTime) {
 // windowEarly / windowLate: how long before / after the perfect time a cut counts.
 // windowEarly must stay below the shortest gap between two cuts of the same thumb, so a
 // swipe can never reach the next note before the current one is due.
-// colorShift: seconds before the hit at which the note starts changing color (see colorShiftMix).
+// colorShift: seconds before the hit at which the note starts to light up; it is fully lit at windowEarly (see cutCue).
 export const DIFFICULTY = {
   easy: {
     id: 'easy', label: 'Facile',
@@ -147,38 +147,29 @@ export const PLAY = {
   END_PAD: 1.6,                 // after the last note is judged / music ends, before results
 };
 
-// ---- Colors (psychedelic, on a very dark arena) ---------------------------
+// ---- Colors ----------------------------------------------------------------
 export const COLORS = {
   BG: '#05010d',
-  // Notes: saturated base color far away → "hot" color at the cut moment.
-  // Left stays warm, right stays cool, all the way: ΔE2000 between the hands is ≥ 25 at every step
-  // of the change, also for red-green colour-blind eyes. A lighter or more violet left base would
-  // turn blue for them; a greener right hot color would turn gold.
-  NOTE_L_BASE: '#e8007e',       // hot magenta  (left thumb)
-  NOTE_L_HOT:  '#ffbe1f',       // molten gold
-  NOTE_R_BASE: '#1488ff',       // electric blue (right thumb)
-  NOTE_R_HOT:  '#66ffe8',       // aqua mint
+  // Notes: BASE is the full colour of a block, HOT its rim from the moment a cut counts (js/render/notes.js).
+  // Left is warm, right is cool, all the way, also for red-green colour-blind eyes. No background uses the
+  // yellow and the sea green of the rims (js/render/worlds.js), and the white arrow is read on both colours.
+  NOTE_L_BASE: '#ff8a00',       // orange (left thumb)
+  NOTE_L_HOT:  '#ffe42e',
+  NOTE_R_BASE: '#00b0dc',       // azure (right thumb)
+  NOTE_R_HOT:  '#3dffcf',
   ARROW: '#ffffff',
-  TRAIL_L: '#ff4fa8',
-  TRAIL_R: '#3d9dff',
+  TRAIL_L: '#ff8a00',
+  TRAIL_R: '#00b0dc',
   MISS: '#ff3355',
-  // Environment accents, cycled by the tunnel: violet, fuchsia, green, lime, purple, orange. The notes
-  // own pink → gold and blue → aqua, so no cyan, yellow or pink here (orange: one touch of warmth).
-  ACCENTS: ['#7b2cff', '#e61fff', '#1fff8a', '#b6ff00', '#a81fff', '#ff6a00'],
   QUALITY: { perfect: '#ffffff', great: '#ffe14d', good: '#7dffb0', ok: '#9aa3ff' },
 };
 
-// The color change is a timing cue: it starts LATE and accelerates.
-// mix = 0 until `start` seconds before the hit (DIFFICULTY[..].colorShift, default START), then
-// mix = ((start - timeUntilHit) / start) ^ EXPONENT, reaching 1 at the hit time.
-export const COLOR_SHIFT = {
-  START: 0.65,
-  EXPONENT: 2.6,
-};
-export function colorShiftMix(timeUntilHit, start = COLOR_SHIFT.START) {
-  if (timeUntilHit >= start) return 0;
-  if (timeUntilHit <= 0) return 1;
-  return Math.pow((start - timeUntilHit) / start, COLOR_SHIFT.EXPONENT);
+// The light of a block is a timing cue, and it tells the truth: it is full exactly when a cut starts to count.
+export const COLOR_SHIFT = 0.65;    // s before the hit, where a difficulty does not say it
+/** How much a block is lit: 0 until `start` seconds before the hit, 1 from `early` (windowEarly) on. The renderer shapes what is in between. */
+export function cutCue(timeUntilHit, start = COLOR_SHIFT, early = 0.2) {
+  const k = (start - timeUntilHit) / Math.max(1e-3, start - early);
+  return k < 0 ? 0 : k > 1 ? 1 : k;
 }
 
 // ---- Misc -------------------------------------------------------------------
@@ -187,6 +178,7 @@ export const DEFAULT_SETTINGS = {
   audioOffsetMs: 0,             // + = notes later (use with Bluetooth headphones)
   quality: 'auto',              // 'auto' | 'high' | 'low'
   noFail: false,
+  block: 'full',                // 'full' | 'outline': how the blocks are drawn
   volume: 1,
   haptics: 'strong',            // 'off' | 'light' | 'strong': only in the phone app (js/native.js)
   lang: null,                   // 'it', 'pt-BR'…; null = the language of the phone

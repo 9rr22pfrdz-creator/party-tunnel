@@ -146,7 +146,7 @@ export class Session {
     this.windowEarly = diff.windowEarly;
     this.windowLate = diff.windowLate;
     /** Seconds before the hit at which notes start changing color (FrameState.colorShift). */
-    this.colorShift = diff.colorShift > 0 ? diff.colorShift : COLOR_SHIFT.START;
+    this.colorShift = diff.colorShift > 0 ? diff.colorShift : COLOR_SHIFT;
     this.noFail = !!opts.noFail;
     // Song time runs `rate` times real time. The windows stay in song time (slower = easier, on purpose); what is about
     // thumbs and glass (speed of a swipe, delay of a touch, follow-through) is real and is converted.

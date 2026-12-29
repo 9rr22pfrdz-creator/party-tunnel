@@ -428,7 +428,7 @@ function onScreen(name, before) {
     phase = 'menu';
     const song = songById(selSong);
     safe(() => renderer.setScene('menu'));
-    safe(() => renderer.setTheme(song ? song.theme || null : null));
+    safe(() => renderer.setTheme(song ? song.theme || null : null, song && song.id));
   }
   if (name === 'practice') previewStretch(0);
   else if (name !== 'settings' || before !== 'langs') startPreview(selSong);
@@ -592,7 +592,7 @@ async function startSong(songId, diffId, stretch = null) {
     game.makeBot = (s) => createAutoplay({ session: s, inject: input.inject, getProjector: () => (renderer ? renderer.getProjector() : null) });
     game.autoplay = game.makeBot(session);
   }
-  safe(() => renderer.setTheme(song.theme || null));
+  safe(() => renderer.setTheme(song.theme || null, song.id));
   safe(() => renderer.loadMap(map));
   safe(() => renderer.setScene('game'));
   input.clear();
@@ -773,8 +773,8 @@ function handleEvent(ev) {
 }
 
 // ---- main loop ------------------------------------------------------------------------
-const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
-const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT.START, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
+const fsGame = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT, early: 0.2, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
+const fsMenu = { now: 0, dt: 0, songTime: 0, leadTime: 2, colorShift: COLOR_SHIFT, early: 0.2, notes: EMPTY, blades: EMPTY, levels: null, combo: 0, multiplier: 1, energy: 0.5, rate: 1, paused: false };
 
 let running = false;                         // before the first frame (loading, error) nothing can move
 function frame() {
@@ -820,6 +820,7 @@ function gameFrame(now, dt) {
   fs.songTime = g.songTime;
   fs.leadTime = s.leadTime;
   fs.colorShift = s.colorShift;
+  fs.early = s.windowEarly;
   fs.notes = s.visibleNotes(g.songTime);
   fs.blades = input.blades(g.songTime);
   fs.rate = g.drill ? g.drill.rate : 1;
@@ -901,7 +902,7 @@ const handlers = {
     selSong = id;
     storage.setLast(selSong, selDiff);
     if (phase !== 'menu') return;                    // "next song" at the end: the page comes in a moment
-    safe(() => renderer.setTheme(song.theme || null));
+    safe(() => renderer.setTheme(song.theme || null, song.id));
     startPreview(id);
   },
   onSelectDifficulty(id) {
@@ -967,6 +968,7 @@ const handlers = {
     if ('volume' in patch) audio.setVolume(settings.volume);
     if ('audioOffsetMs' in patch) audio.setOffsetMs(settings.audioOffsetMs);
     if ('quality' in patch) applyQuality();
+    if ('block' in patch) safe(() => renderer.setBlock(settings.block));
     if ('noFail' in patch && game) game.session.setNoFail(settings.noFail);
     if ('haptics' in patch) { haptics.setLevel(settings.haptics); haptics.sample(); }
   },
