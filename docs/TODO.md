@@ -10,7 +10,9 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
 - **Tutto ciò che è online si fa per ultimo** (deciso dal cliente il 29 dicembre 2026): classifiche della maratona, una per difficoltà, multiplayer online e magari multiplayer locale, «se si potrà fare»,
   quando il gioco è finito e sta per uscire. Fino ad allora non proporre servizi né account. Appunti per quel momento: serve un servizio esterno (idea: Cloudflare Workers + D1) e un account del cliente; solo un soprannome, niente dati personali;
   il punteggio va controllato dal servizio (mai fidarsi del telefono): massimo possibile per brano raggiunto, durata vera della corsa. Prima di aprirle: soprannomi offensivi, informativa sulla privacy, età.
-- Mai provata in mano: quanto è dura (tacche, quanti tagli per riaverne una) e come suonano i passaggi. I giocatori finti non sbagliano a grappoli come le persone: i numeri vengono da un conto a parte
+- Prima prova del cliente (29 dicembre 2026): Esperto, arrivato alla seconda canzone, 4 errori e corsa finita: «mi sembra che funzioni, per ora ci può stare».
+- Dalla 1.10.1 nei menu lo sfondo cambia nell'istante in cui si tocca una canzone (chiesto da lui): un solo shader con la prima figura di ogni canzone (`front` in `js/render/scenery.js`), senza dissolvenza.
+- Ancora da capire giocando: quanto è dura (tacche, quanti tagli per riaverne una) e come suonano i passaggi. I giocatori finti non sbagliano a grappoli come le persone: i numeri vengono da un conto a parte
   (chi sbaglia 1 nota su 100 arriva di solito alla 3ª–5ª canzone, 1 su 250 alla 10ª, finirla è raro).
 - Dopo la maratona: **la campagna**. Prima il cliente prova la maratona, poi ne parla lui con calma: non cominciare senza averne parlato.
 

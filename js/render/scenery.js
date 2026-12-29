@@ -23,6 +23,7 @@ const STEP = 6;                            // m of lane between two lines, stret
 const STREAK_S = 15;                       // s without mistakes to bring the setting to its best, in four steps
 const MODE = { far: 0, walls: 1, plain: 1, rise: 1, slant: 2, behind: 3 };
 const MENU_BPM = 84;
+const CALM_S = 0.4;                        // s on the same song in the menus before the shader of its game is made: never while its picture is coming in
 
 const UNIFORMS = /* glsl */`
 uniform vec3 uP0[4],uP1[4],uHandL,uHandR; uniform vec4 uCutL,uCutR; uniform vec2 uFig,uMode,uLean,uRes,uHor,uCam,uHit;
@@ -94,11 +95,15 @@ export function createScenery(scene) {
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); sky.frustumCulled = false; sky.renderOrder = -100; scene.add(sky);
   /** One shader for each set of figures; the last few are kept, so that a song seen in the menus starts at once. */
   const skies = new Map();
+  const skyMaterial = (names) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: SKY_VERT, fragmentShader: UNIFORMS + 'varying vec2 vU;\n' + TOOLS + figureCode(names) + SKY_MAIN });
+  /** Menus: a single shader with the first figure of every song, made once while the game loads. Another song is then only another number and four colours, there in the next picture. */
+  const front = { names: [...new Set([HOME, ...Object.values(WORLDS)].map((w) => w.fig[0]))], ready: false, asked: false };
+  front.mat = skyMaterial(front.names);
   function skyFor(world) {
     const names = family(world.fig), key = names.join();
     let s = skies.get(key);
     if (s) skies.delete(key);
-    else s = { names, ready: false, mat: new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: SKY_VERT, fragmentShader: UNIFORMS + 'varying vec2 vU;\n' + TOOLS + figureCode(names) + SKY_MAIN }) };
+    else s = { names, ready: false, mat: skyMaterial(names) };
     skies.set(key, s);
     for (const [k, old] of skies) if (skies.size > 5 && old !== s && old.mat !== sky.material) { old.mat.dispose(); skies.delete(k); }
     return s;
@@ -136,8 +141,8 @@ export function createScenery(scene) {
   }
   reset();
 
-  function use(w) { world = w; figs = skyFor(w); sky.material = figs.mat; }
-  use(HOME);
+  function use(w, f = skyFor(w)) { world = w; figs = f; sky.material = f.mat; }
+  use(HOME, front);
 
   // ---- the clock of the song: beats, with the first of every bar on a multiple of four ----------------------------------
   function beatAt(t) {
@@ -204,9 +209,9 @@ export function createScenery(scene) {
     clock += dt; listen(levels, clock, dt);
     const b = clock * MENU_BPM / 60, f = beat(b);
     U.uVeil.value = 0; U.uCam.value.set(1 + 0.02 * lv.kick, 0.05 * Math.sin(clock * 0.13)); U.uGo.value += dt * 0.35; U.uLit.value = 0.40; U.uSeed.value = 11; U.uLv.value = 0.2;
-    shades(U.uP0, shadesOf(world.pal[0]), 0.5 + 0.5 * Math.sin(clock * 0.1)); U.uAmp.value += ((want ? 0 : world === HOME ? 0.36 : 0.50) - U.uAmp.value) * Math.min(1, dt * 7); U.uPop.value = 0.10 * lv.kick * Math.exp(-3 * f);
+    shades(U.uP0, shadesOf(world.pal[0]), 0.5 + 0.5 * Math.sin(clock * 0.1)); sky.visible = figs !== front || front.ready; U.uAmp.value += ((sky.visible ? world === HOME ? 0.36 : 0.50 : 0) - U.uAmp.value) * Math.min(1, dt * 7); U.uPop.value = 0.10 * lv.kick * Math.exp(-3 * f);
     const p = { where: 'far', k: 9 }; stand('x', p, world.fig[0], 0, b); U.uMix.value.set(0, 0, 0);
-    if (want && U.uAmp.value < 0.03 && want.sky.ready) { use(want.world); want = null; }
+    if (soon && (calm += dt) > CALM_S) { api.prepare(soon); soon = null; }
   }
 
   // ---- a frame of the game ---------------------------------------------------------------------------------------------------
@@ -271,8 +276,8 @@ export function createScenery(scene) {
     U.uHit.value.multiplyScalar(Math.exp(-7 * dt)); U.uCutL.value.w += dt; U.uCutR.value.w += dt;
   }
 
-  let want = null;                                // the setting the menus are about to show
-  return {
+  let soon = null, calm = 0;                      // the song in front: when the player stays on it, its own shader is made ready for the game
+  const api = {
     setLayout(l) {
       L = l; const lw = l.laneSpacing / 0.625; U.uLane.value = lw; lane.scale.x = lw; U.uEye.value = l.eyeY;
       const rx = Math.max(l.gridW / 2 + 1.35, 2.65), ry = Math.max(rx * (l.portrait ? 1.1 : 0.9), 2.65), gate = Math.max(l.gridW / 2 + 1.4, 2.7);
@@ -283,13 +288,14 @@ export function createScenery(scene) {
     setScreen(screen) { U.uGlass.value.set(screen.sw, screen.sh); U.uTurn.value.set(screen.cos, screen.sin); },
     /** How a shader is prepared without stopping the menus: (mesh) => Promise. */
     setCompiler(f) { compile = f; },
-    /** Menus: the song in front (null: the first screen). */
+    /** Menus: the song in front (null: the first screen). It is there at once: no fade, nothing to wait for. */
     show(id) {
-      const w = id ? worldOf(id) : HOME, s = skyFor(w);
+      const w = id ? worldOf(id) : HOME;
       if (kind === 'game') { use(w); return; }
-      if (w === world) { want = null; return; }
-      want = { world: w, sky: s };
-      if (!s.ready) { const done = () => { s.ready = true; }; if (compile) compile(s.mat).then(done, done); else done(); }
+      use(w, front); soon = id; calm = 0;
+      if (front.asked) return;
+      front.asked = true; const done = () => { front.ready = true; };
+      if (compile) compile(front.mat).then(done, done); else done();
     },
     /** The setting of a song that comes soon: its shader is made while another one plays. */
     prepare(id) { const s = skyFor(worldOf(id)); if (!s.ready && compile) compile(s.mat).then(() => { s.ready = true; }, () => {}); },
@@ -298,7 +304,7 @@ export function createScenery(scene) {
     loadMap(m, goesOn = false) {
       const share = K.n / streakFull, { lv: high, gear } = K;
       reset(); map = m; if (!m) return;
-      const w = worldOf(m.song); use(w); figs.ready = true; want = null;
+      const w = worldOf(m.song); use(w); figs.ready = sky.visible = true; soon = null;
       bpm = m.bpm > 0 ? m.bpm : 120; beats = Array.isArray(m.beats) && m.beats.length > 1 ? m.beats : null; first = 0;
       const d = m.downbeats && m.downbeats[0]; if (beats && Number.isFinite(d)) { let best = 1; beats.forEach((x, n) => { if (Math.abs(x - d) < best) { best = Math.abs(x - d); first = n % 4; } }); }
       plan = makePlan(w, m); drops = plan.filter((q) => q.drop).map((q) => q.t);
@@ -318,8 +324,9 @@ export function createScenery(scene) {
     update(fs, dt) { if (!L) return; if (kind === 'game' && map && plan.length) gameFrame(fs, dt); else menuFrame(fs.levels, dt); },
     /** 1 on the beat, falling. */
     get beat() { return U.uBeat.value; },
-    get debug() { return { U, world, plan, S, K }; },
+    get debug() { return { U, world, plan, S, K, figs, visible: sky.visible }; },
   };
+  return api;
 }
 const FLAT = new Map();
 for (const w of [HOME, ...Object.values(WORLDS)]) for (const n of w.fig) { const f = family([n]); if (f.length > 1) FLAT.set(n, f[1]); }
