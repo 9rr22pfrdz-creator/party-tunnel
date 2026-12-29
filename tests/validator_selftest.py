@@ -558,8 +558,8 @@ def test_warnings():
     check('warning end-early: strong sounds after the last hit', warns(pack('hard', hard), 'end-early') and not warns(pack('hard', hard), 'end-early', quiet))
     check('warning beat-owner: one thumb has every beat on expert, not on hard', warns(pack('expert', BASE['expert']), 'beat-owner') and not warns(pack('hard', hard), 'beat-owner'))
     check('warning loop: two bars that never change', warns(pack('hard', hard), 'loop') and not warns(pack('easy', BASE['easy']), 'loop'))
-    expect_warning('warning eaten-early: a swipe up and in, the other thumb one row up', scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'U')), 'eaten-early')
-    check('warning eaten-early: not when the arrows disagree', not warns(scene('hard', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'D')), 'eaten-early'))
+    expect_warning('warning eaten-early: a swipe up and in, the other thumb one row up', scene('normal', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'U')), 'eaten-early')
+    check('warning eaten-early: not when the arrows disagree', not warns(scene('normal', (0, 'L', 1, 1, 'UR'), (2, 'R', 2, 1, 'D')), 'eaten-early'))
     check('warning view-small: visible on 844 x 390, late on 667 x 375', warns(scene('hard', (0, 'L', 1, 2, 'D'), (5, 'L', 1, 1, 'U')), 'view-small')
           and not warns(scene('hard', (0, 'L', 1, 2, 'D'), (6, 'L', 1, 1, 'U')), 'view-small'))
     up = [dict(n, dir='U', row=1) if abs(n['t'] - 48.0) < 0.01 else n for n in hard]

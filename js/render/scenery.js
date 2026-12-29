@@ -266,7 +266,7 @@ export function createScenery(scene) {
     world.deco.forEach((x, n) => { const to = far ? x : n < 2 ? 0 : x * 0.6; mixes[n] += (to - mixes[n]) * (jump ? 1 : Math.min(1, dt * 9)); if (Math.abs(mixes[n]) < 0.01) mixes[n] = 0; }); U.uMix.value.set(...mixes);
 
     // the lane and what stands beside it run at the speed of the notes
-    const h = b * 2; U.uTi.value = ((Math.floor(h) % 512) + 512) % 512; U.uT.value = h - Math.floor(h); U.uPer.value = speed * one / 2; U.uTravel.value = b * STEP; U.uPace.value = STEP / (speed * one);
+    const h = b * 2; U.uTi.value = ((Math.floor(h) % 512) + 512) % 512; U.uT.value = h - Math.floor(h); U.uPer.value = speed * one / 2; U.uPace.value = STEP / (speed * one); U.uTravel.value = b * STEP + WORLD.HIT_Z * U.uPace.value;
     const hit = blow.run(world.blow, t, bpm, drops, frame.half, frame.mid); U.uCam.value.x += 0.045 * hit.hit; U.uPop.value = Math.max(U.uPop.value, 0.45 * hit.pop);
     U.uHit.value.multiplyScalar(Math.exp(-7 * dt)); U.uCutL.value.w += dt; U.uCutR.value.w += dt;
   }

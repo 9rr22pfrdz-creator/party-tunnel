@@ -89,6 +89,11 @@ export function cutScore(dt, angleErr, isAny, centerFrac, diff) {
   return { score, timing, angle, center };
 }
 
+/** 'EARLY' / 'LATE' for a cut close to the edge of the window, else null. */
+export function wordFor(dt, diff) {
+  return dt < -diff.windowEarly * SCORING.WORD_FROM ? 'EARLY' : dt > diff.windowLate * SCORING.WORD_FROM ? 'LATE' : null;
+}
+
 /** Build runtime notes from map notes (validated, sorted by time). */
 export function buildNotes(mapNotes) {
   const src = Array.isArray(mapNotes) ? mapNotes : [];
@@ -394,24 +399,33 @@ export class Session {
     return { tWin, tScore, dist, perp, fx, fy };
   }
 
+  /**
+   * A cut counts on the circle of the note's place on the glass, or on the one around the note as it is drawn now: on its
+   * beat the note is still a little farther than the glass (WORLD.HIT_Z). The points take the kinder of the two centers,
+   * so that aiming at the block one sees is never worth less.
+   */
   _hitTest(note, seg, projector, r) {
     const s = this._slot(projector, note.lane, note.row);
     const lo = note.t - this.windowEarly, hi = note.t + this.windowLate;
-    let h = this._segCircle(seg, s.x, s.y, r);
-    if (h && h.tWin >= lo && h.tWin <= hi) { h.cx = s.x; h.cy = s.y; return h; }
-    // Alternative: circle around the note's current projected center.
+    let p = null;
     if (typeof projector.project === 'function') {
-      const tm = (seg.t0 + seg.t1) * 0.5;
-      const z = noteZ(note.t - tm, this.leadTime);
-      let p = null;
-      try { p = projector.project(note.lane, note.row, z); } catch (e) { p = null; }
-      if (p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.scale > 0 && p.scale <= MAX_PROJ_SCALE &&
-          (Math.abs(p.x - s.x) > 0.5 || Math.abs(p.y - s.y) > 0.5)) {
-        const h2 = this._segCircle(seg, p.x, p.y, r);
-        if (h2 && h2.tWin >= lo && h2.tWin <= hi) { h2.cx = p.x; h2.cy = p.y; return h2; }
-      }
+      try { p = projector.project(note.lane, note.row, noteZ(note.t - (seg.t0 + seg.t1) * 0.5, this.leadTime)); } catch (e) { p = null; }
+      if (!(p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.scale > 0 && p.scale <= MAX_PROJ_SCALE &&
+          (Math.abs(p.x - s.x) > 0.5 || Math.abs(p.y - s.y) > 0.5))) p = null;
     }
-    return null;
+    let c = s, other = p, h = this._segCircle(seg, s.x, s.y, r);
+    if (!(h && h.tWin >= lo && h.tWin <= hi)) {
+      if (!p) return null;
+      c = p; other = s; h = this._segCircle(seg, p.x, p.y, r);
+      if (!(h && h.tWin >= lo && h.tWin <= hi)) return null;
+    }
+    h.cx = c.x; h.cy = c.y;
+    const o = other ? this._segCircle(seg, other.x, other.y, 2 * r) : null;
+    if (o) {
+      h.perp = Math.min(h.perp, o.perp);
+      if (Math.abs(o.tScore - note.t) < Math.abs(h.tScore - note.t)) h.tScore = o.tScore;
+    }
+    return h;
   }
 
   _applySegment(seg, projector, push) {
@@ -440,7 +454,7 @@ export class Session {
       const angleErr = v ? Math.acos(clamp(dirX * v.x + dirY * v.y, -1, 1)) * RAD2DEG : 0;
       if (fast && angleErr <= HIT.DIR_TOLERANCE_DEG) {
         (cuts || (cuts = [])).push([n, h, angleErr]);
-      } else if (fast && v && angleErr >= HIT.BAD_CUT_MIN_DEG && h.dist <= HIT.BAD_CUT_CORE * r) {
+      } else if (fast && v && angleErr >= HIT.BAD_CUT_MIN_DEG && h.dist <= HIT.BAD_CUT_CORE * r && h.tWin >= n.t - this.windowEarly * HIT.BAD_CUT_EARLY) {
         (bads || (bads = [])).push([n, h, angleErr]);
       }
       // otherwise: ignored (too slow, or angle in the neutral zone)
@@ -494,7 +508,7 @@ export class Session {
       info: {
         dirX, dirY, x: h.fx, y: h.fy, score: cs.score, quality,
         cx: h.cx, cy: h.cy, dt, angleErr, bladeId: seg.bladeId, side: seg.side,
-        points, multiplier: mult, timing: cs.timing, angle: cs.angle, center: cs.center,
+        points, multiplier: mult, word: wordFor(dt, this), timing: cs.timing, angle: cs.angle, center: cs.center,
       },
     });
   }

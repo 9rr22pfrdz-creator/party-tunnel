@@ -238,6 +238,7 @@ def camera_constants():
         c = {k: _num(lay, k, 'layout.js') for k in
              ('CAM_DIST', 'NOTE_SIZE', 'GRID_FLOOR_GAP', 'PAST_COMPRESS', 'BOOST', 'BOOST_U0', 'BOOST_U1')}
         c['SPAWN_DIST'] = _num(cfg, 'SPAWN_DIST', 'config.js')
+        c['HIT_Z'] = _num(cfg, 'HIT_Z', 'config.js')
         try:
             c['LINK_SCALE'] = _num(_js('render', 'notes.js'), 'LINK_SCALE', 'notes.js')
         except (OSError, SystemExit):
@@ -292,12 +293,11 @@ def screen_layout(w=844, h=390, top=58, bottom=0):
     return out
 
 
-def project_notes(lay, lane, row, tu, lead):
-    """Screen x, y and scale (1 at the hit plane) of notes `tu` seconds before their hit.
-    numpy arrays that broadcast against each other."""
+def project_notes(lay, lane, row, tu, lead, hit=None):
+    """Screen x, y and scale (1 on the glass) of notes `tu` seconds before their hit (None: on the glass, where their circles are).
+    numpy arrays that broadcast against each other. `hit`: where they are on their beat (default: HIT_Z of js/config.js)."""
     import numpy as np
-    tu = np.asarray(tu, float)
-    z = -tu * lay['SPAWN_DIST'] / lead
+    z = np.asarray(0.0) if tu is None else (lay['HIT_Z'] if hit is None else hit) - np.asarray(tu, float) * lay['SPAWN_DIST'] / lead
     zd = np.where(z <= 0, z, lay['PAST_COMPRESS'] * (1 - np.exp(-np.maximum(z, 0) / lay['PAST_COMPRESS'])))
     d = lay['CAM_DIST'] - zd
     u = np.clip((-z / lay['SPAWN_DIST'] - lay['BOOST_U0']) / (lay['BOOST_U1'] - lay['BOOST_U0']), 0, 1)
@@ -348,7 +348,7 @@ def cut_too_early(swings, diff, lead):
             for size in VIEWS.values():
                 lay = screen_layout(*size)
                 r = max(c['MIN_RADIUS_PX'], c['RADIUS_FACTOR'] * min(lay['laneStep'], lay['rowStep']))
-                (sx, nx), (sy, ny), _ = project_notes(lay, np.array([tail_slot(s)[0], n['lane']]), np.array([tail_slot(s)[1], n['row']]), 0.0, lead)
+                (sx, nx), (sy, ny), _ = project_notes(lay, np.array([tail_slot(s)[0], n['lane']]), np.array([tail_slot(s)[1], n['row']]), None, lead)
                 left = gap - d / STROKE[2]                      # seconds the note still has, along the swipe
                 x, y = sx + d * ux / k, sy + d * uy / k
                 px, py, _ = project_notes(lay, n['lane'], n['row'], left, lead)
@@ -362,6 +362,7 @@ def cut_too_early(swings, diff, lead):
 def clear_views(notes, lead, view='landscape', only=None):
     """§4.1: for every note that starts or is a swing (not chain links) the seconds during which
     >= 65 % of its arrow is uncovered by earlier cubes, from spawn to 0.2 s before the hit.
+    The limits of 4.1 were set when the beat fell on the glass: they are still counted up to there (HIT_Z = 0).
     Returns {index: seconds}. `only`: iterable of indexes to compute."""
     import numpy as np
     lay = screen_layout(*VIEWS[view])
@@ -382,9 +383,9 @@ def clear_views(notes, lead, view='landscape', only=None):
     if J <= 0:
         return {int(i): steps * VIEW_DT for i in want}
     o = np.minimum(lo[:, None] + np.arange(J), n - 1)                              # (W, J) the earlier notes
-    x, y, s = project_notes(lay, lane[want][:, None], row[want][:, None], tu[None, :], lead)   # (W, T)
+    x, y, s = project_notes(lay, lane[want][:, None], row[want][:, None], tu[None, :], lead, 0.0)   # (W, T)
     otu = t[o][:, None, :] - t[want][:, None, None] + tu[None, :, None]            # (W, T, J) time to THEIR hit
-    ox, oy, os_ = project_notes(lay, lane[o][:, None, :], row[o][:, None, :], otu, lead)
+    ox, oy, os_ = project_notes(lay, lane[o][:, None, :], row[o][:, None, :], otu, lead, 0.0)
     size = half * os_ * np.where(link[o], lay['LINK_SCALE'], 1.0)[:, None, :]
     there = (otu > -0.02 + 1e-9) & (otu <= lead) & (np.arange(J) < (hi - lo)[:, None])[:, None, :]
     dx, dy, r = x[:, :, None] - ox, y[:, :, None] - oy, (0.62 * half / 4.0 * s)[:, :, None]

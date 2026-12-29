@@ -25,10 +25,12 @@ export const DIRS = {
 export const DIR_KEYS = ['U', 'D', 'L', 'R', 'UL', 'UR', 'DL', 'DR', 'ANY'];
 
 // ---- World / motion -------------------------------------------------------
-// Notes travel along -Z toward the camera at constant speed and reach the
-// hit plane (z = HIT_Z) exactly at their map time.
+// Notes travel along -Z toward the camera at constant speed and are at z = HIT_Z exactly at their map time:
+// that is where a cut is perfect, and the beat falls there. The glass (the hit circles, the camera) is at z = 0:
+// a note reaches it a little later. HIT_Z was 0 until 1.8.0: too close to the player. Measured on a recording of
+// the client and chosen by them on 29 December 2026; the same place on the screen on every level.
 export const WORLD = {
-  HIT_Z: 0,
+  HIT_Z: -1.54,
   SPAWN_DIST: 48,               // notes appear this far behind the hit plane (fog hides the pop-in)
   DESPAWN_Z: 3.2,               // removed once past the camera side of the plane
 };
@@ -43,47 +45,50 @@ export function noteZ(timeUntilHit, leadTime) {
 // windowEarly / windowLate: how long before / after the perfect time a cut counts.
 // windowEarly must stay below the shortest gap between two cuts of the same thumb, so a
 // swipe can never reach the next note before the current one is due.
+// On the screen a cut counts from about 7 m to the glass on every level. For a harder level (none yet): windowEarly
+// below the shortest gap and well above SCORING.TIMING_FULL_WITHIN (0.10 is the least that still feels fair),
+// windowLate about 0.03 more; tests/run.mjs plays an invented one to see that everything still holds.
 // colorShift: seconds before the hit at which the note starts to light up; it is fully lit at windowEarly (see cutCue).
 export const DIFFICULTY = {
   easy: {
     id: 'easy', label: 'Facile',
     leadTime: 2.0,
-    windowEarly: 0.24,
-    windowLate: 0.20,
+    windowEarly: 0.205,
+    windowLate: 0.265,
     energyPenaltyScale: 0.6,
-    colorShift: 0.65,
+    colorShift: 0.62,
   },
   normal: {
     id: 'normal', label: 'Medio',
     leadTime: 1.75,
-    windowEarly: 0.22,
-    windowLate: 0.185,
+    windowEarly: 0.195,
+    windowLate: 0.24,
     energyPenaltyScale: 0.75,
-    colorShift: 0.65,
+    colorShift: 0.62,
   },
   hard: {
     id: 'hard', label: 'Difficile',
     leadTime: 1.55,
-    windowEarly: 0.20,
-    windowLate: 0.17,
+    windowEarly: 0.175,
+    windowLate: 0.22,
     energyPenaltyScale: 1.0,
-    colorShift: 0.65,
+    colorShift: 0.62,
   },
   expert: {
     id: 'expert', label: 'Esperto',
     leadTime: 1.25,
-    windowEarly: 0.165,
-    windowLate: 0.145,
+    windowEarly: 0.148,
+    windowLate: 0.185,
     energyPenaltyScale: 1.0,    // not harsher than hard: errors already come faster here
-    colorShift: 0.45,           // shorter cue, or too many notes would be changing color at once
+    colorShift: 0.43,           // shorter cue, or too many notes would be changing color at once
   },
   expertplus: {                 // asked by the client on 25 December 2026: "for the super pros"
     id: 'expertplus', label: 'Esperto+',
     leadTime: 1.0,              // faster approach also keeps the screen readable: about as many notes in flight as on expert
-    windowEarly: 0.135,
-    windowLate: 0.12,
+    windowEarly: 0.12,
+    windowLate: 0.152,
     energyPenaltyScale: 1.0,
-    colorShift: 0.36,
+    colorShift: 0.345,
   },
 };
 export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert', 'expertplus'];
@@ -96,6 +101,7 @@ export const HIT = {
   MIN_RADIUS_PX: 53,
   DIR_TOLERANCE_DEG: 67.5,      // angle error accepted as a correct cut
   BAD_CUT_MIN_DEG: 112.5,       // clearly wrong direction → bad cut (only through the core)
+  BAD_CUT_EARLY: 0.85,          // of windowEarly: before that a wrong swipe does nothing (it is the tail of the cut before), only a right one counts
   BAD_CUT_CORE: 0.52,           // fraction of radius considered the note's core (same px as before the +15 %)
   MIN_SWIPE_SPEED: 220,         // px/s — a still or crawling thumb never cuts
   DIR_SMOOTH_MS: 45,            // swipe direction = displacement over the last N ms
@@ -106,6 +112,7 @@ export const HIT = {
 export const SCORING = {
   MAX_CUT: 100,
   TIMING_MAX: 60, TIMING_FULL_WITHIN: 0.06, TIMING_MIN: 24,   // linear from full → min at window edge
+  WORD_FROM: 0.75,              // of the way to the edge of the window: from there the cut says EARLY or LATE instead of its points (which count all the same)
   ANGLE_MAX: 25,  ANGLE_FULL_WITHIN_DEG: 25, ANGLE_MIN: 8,    // linear to DIR_TOLERANCE_DEG; ANY notes always max
   CENTER_MAX: 15, CENTER_FULL_WITHIN: 0.35, CENTER_MIN: 4,    // distance of the swipe line from center / radius
   QUALITY: [ // first match wins
@@ -162,6 +169,7 @@ export const COLORS = {
   TRAIL_R: '#00b0dc',
   MISS: '#ff3355',
   QUALITY: { perfect: '#ffffff', great: '#ffe14d', good: '#7dffb0', ok: '#9aa3ff' },
+  WORD: { EARLY: '#c7b0ff', LATE: '#ff7d92' },    // in place of the points, at the edges of the window (SCORING.WORD_FROM)
 };
 
 // The light of a block is a timing cue, and it tells the truth: it is full exactly when a cut starts to count.

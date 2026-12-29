@@ -32,6 +32,7 @@ import { computeLayout, makeProjector as layoutProjector } from '../js/render/la
 
 /** Player presets. Units: px, s, degrees. */
 export const SKILLS = {
+  // hasty (none here): seconds by which the player always cuts before the beat. The client does it by about 0.04.
   novice: {
     vmax: 1900, amax: 20000,          // top speed / acceleration of a thumb
     timing: 0.045, bias: 0.015,       // sigma of the cut time; sigma of the player's constant offset
@@ -351,7 +352,7 @@ function playOnce(map, diffId, proj, sk, seed, opts) {
   const swings = buildSwings(session.notes);
   const swingOf = new Map();
   for (const s of swings) for (const n of s.notes) swingOf.set(n, s);
-  const offset = stream(seed, 0, 9).g() * sk.bias;
+  const offset = stream(seed, 0, 9).g() * sk.bias - (sk.hasty || 0);
   readChart(swings, sk, session.leadTime, seed);
   const moves = {
     L: planHand('L', swings, proj, sk, proj.radius, seed, offset, session.windowLate),

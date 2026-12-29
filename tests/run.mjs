@@ -1,5 +1,5 @@
 // Party Tunnel — core tests (no dependencies).   node tests/run.mjs [filter]
-import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, cutCue } from '../js/config.js';
+import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, WORLD, COLORS, cutCue, noteZ } from '../js/config.js';
 import { Session, REPEAT_ERROR_COST, cutScore, rankFor, qualityFor } from '../js/game/session.js';
 import { BladeTracker } from '../js/game/blades.js';
 import { rig, through, simulateBot, loadJSON, listCharts, chartDifficulty, oneNote, makeProjector } from './helpers.mjs';
@@ -254,6 +254,53 @@ for (const diffId of DIFFICULTY_ORDER) {
     eq(r.session.notes[0].state, 'missed'); eq(r.count('miss'), 1);
   });
 }
+test('the beat falls on the perfect point: same place on the screen on every level, a little farther than the glass', () => {
+  ok(WORLD.HIT_Z < 0, 'farther than the glass');
+  for (const id of DIFFICULTY_ORDER) {
+    const d = DIFFICULTY[id], from = noteZ(d.windowEarly, d.leadTime), to = noteZ(-d.windowLate, d.leadTime);
+    eq(noteZ(0, d.leadTime), WORLD.HIT_Z, id);
+    ok(from > -7.8 && from < -6 && to > 4 && to < 6, `${id}: a cut counts from ${from.toFixed(2)} to ${to.toFixed(2)} m`);
+    ok(d.windowEarly * SCORING.WORD_FROM > SCORING.TIMING_FULL_WITHIN && d.windowLate * SCORING.WORD_FROM > SCORING.TIMING_FULL_WITHIN, `${id}: never a word on full points`);
+  }
+});
+test('EARLY and LATE only close to the edges of the window, and the cut keeps its points', () => {
+  for (const id of DIFFICULTY_ORDER) {
+    const D = DIFFICULTY[id], info = (dt) => timingCase(id, dt).events.find((e) => e.type === 'cut').info;
+    eq(info(0).word, null, id); eq(info(-SCORING.TIMING_FULL_WITHIN).word, null, id); eq(info(SCORING.TIMING_FULL_WITHIN).word, null, id);
+    for (const [dt, word] of [[-D.windowEarly + 0.008, 'EARLY'], [D.windowLate - 0.008, 'LATE']]) { const i = info(dt); eq(i.word, word, id); ok(i.score > 0 && i.points > 0, 'points'); ok(COLORS.WORD[word], 'colour'); }
+  }
+});
+test('a wrong swipe as soon as the block lights up does nothing (the tail of the cut before); later it breaks it', () => {
+  for (const id of DIFFICULTY_ORDER) {
+    const E = DIFFICULTY[id].windowEarly;
+    for (const [dt, state] of [[-E * (1 + HIT.BAD_CUT_EARLY) / 2, 'missed'], [-E * HIT.BAD_CUT_EARLY + 0.012, 'bad']]) {
+      const r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' }, { difficulty: id }), { difficulty: id }), s = through(slot(1, 1), U('U'), 40, 9000), tc = 3 + dt;
+      r.step(tc - 0.3); r.swipe('a', 'L', s.a, s.b, tc - s.dur / 2, tc + s.dur / 2, 8); r.step(3.6);
+      eq(r.session.notes[0].state, state, `${id}, ${dt.toFixed(3)} s`);
+    }
+  }
+});
+test('on its beat a block gives full points where it is drawn and where its circle is', () => {
+  for (const id of DIFFICULTY_ORDER) for (const [lane, row] of [[0, 0], [3, 2], [1, 1]]) for (const dir of ['U', 'D', 'L', 'R']) {
+    for (const c of [slot(lane, row), P.project(lane, row, WORLD.HIT_Z)]) {
+      const r = rig(oneNote({ t: 3, lane, row, dir }, { difficulty: id }), { difficulty: id }), s = through(c, U(dir), 70, 2500);
+      r.step(2.7); r.swipe('a', lane < 2 ? 'L' : 'R', s.a, s.b, 3 - s.dur / 2, 3 + s.dur / 2, 8); r.step(3.6);
+      eq(r.session.notes[0].score, 100, `${id} ${lane}/${row} ${dir}`);
+    }
+  }
+});
+test('a level harder than all (none yet): faster blocks, closer cuts, shorter times: everything still holds', () => {
+  // the hardest charts there are, a quarter faster
+  const D = { ...DIFFICULTY.expertplus, id: 'extreme', leadTime: 0.8, windowEarly: 0.10, windowLate: 0.126, colorShift: 0.29 }, q = 1.25;
+  for (const song of ['cybermetal', 'electrohouse', 'papercomet']) {
+    const m = loadJSON(`maps/${song}.expertplus.json`), notes = m.notes.map((n) => ({ ...n, t: n.t / q })), map = { ...m, leadTime: D.leadTime, duration: m.duration / q, musicEnd: (m.musicEnd || m.duration) / q, notes };
+    ok(D.windowEarly < minThumbGap(notes).gap, `${song}: windowEarly ${D.windowEarly} vs gap ${minThumbGap(notes).gap}`);
+    for (const pr of [makeProjector(844, 390), makeProjector(390, 844)]) {
+      const { counts, results, session } = simulateBot(map, D, { projector: pr });
+      eq(counts.miss + counts.bad, 0, `${song}: errors`); eq(results.hits, session.total); ok(results.accuracy >= 95, `${song}: accuracy ${results.accuracy}`);
+    }
+  }
+});
 test('miss is judged after t + windowLate, once no touch can still be on its way', () => {
   const r = rig(oneNote({ t: 3, lane: 1, row: 1, dir: 'D' })), end = 3 + DIFFICULTY.easy.windowLate;
   r.step(end + HIT.TOUCH_DELAY_S - 0.001);

@@ -68,10 +68,10 @@ export function createFx2D(canvas) {
   }
   function setQuality(q) { quality = q; }
 
-  /** Floating score. pace (0..1] shortens its life on fast charts; down: it falls instead of rising. */
+  /** Floating score, or a word in its place. pace (0..1] shortens its life on fast charts; down: it falls instead of rising. */
   function popup(x, y, score, color, pace = 1, down = false) {
     const p = popups[popCursor]; popCursor = (popCursor + 1) % POPUPS;
-    const margin = 26 * scaleUI;               // the number stays on screen (portrait outer lanes)
+    const margin = (typeof score === 'string' ? 34 : 26) * scaleUI;               // the number stays on screen (portrait outer lanes)
     const out = (x < w / 2 ? -1 : 1) * scaleUI, keep = (v) => Math.max(margin, Math.min(w - margin, v));
     p.alive = true; p.x = keep(x + POPUP_SIDE * out); p.y = y; p.age = 0; p.life = POPUP_LIFE * pace;
     p.drift = keep(p.x + POPUP_DRIFT * out) - p.x; p.vy = down ? 1 : -1;

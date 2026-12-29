@@ -249,7 +249,7 @@ Where the numbers come from: the note files of 18 maps of BeatSaver (the site wh
 ### 3.11 Esperto+ (`expertplus`), since 1.5.0
 The client on 25 December 2026, after playing the Esperto charts: he finishes them without failing, while on Beat Saber he plays the last level but one and still has room to grow. «Ci vuole anche una difficoltà per i super pro che sia veramente da fuori di testa.» So this level is **not** meant to be finished by a good player at the first try. It must still be fair: every cut on a real sound, every arrow visible, nothing a thumb cannot do. It is Esperto with everything the song still has to give, never another song.
 
-What changes in the game: the cubes come faster (1.0 s instead of 1.25), the timing window is tighter (0.135 before, 0.12 after). Client rules stay whole: a thumb never cuts the same way twice, never both thumbs to one side, one swipe = one cube, only the arrow on the cube.
+What changes in the game: the cubes come faster (1.0 s instead of 1.25), the timing window is tighter (see `DIFFICULTY` in `js/config.js`). Client rules stay whole: a thumb never cuts the same way twice, never both thumbs to one side, one swipe = one cube, only the arrow on the cube.
 
 | | expertplus | expert, to compare |
 |---|---|---|
@@ -346,6 +346,7 @@ Check singles, stacks and chain heads, not links. In the old hard charts 32 of 1
 - Left/right at a glance: when two notes of different thumbs are < 0.25 s apart, at least one sits on an outer lane (≥ 90 % of cases, W).
 
 ### 4.3 One swipe must not eat the next note
+The gaps below were set with the times of version 1.8.0 (windowEarly 0.24 / 0.22 / 0.20 / 0.165 s). Since 29 December 2026 the beat falls 1.54 m before the glass (`WORLD.HIT_Z`) and a cut can come 0.205 / 0.195 / 0.175 / 0.148 / 0.12 s before it: a little less, so the old gaps are still safe. In the first 15 % of that time a wrong swipe does nothing.
 The hit code accepts any arrow within 67.5° as soon as its window opens. If B sits in A's slot, or one step along A's arrow, and B is a dot or points within 67.5° of A, then A's follow-through cuts B early and B loses 15–30 points. So: gap ≥ **0.37 / 0.35 / 0.33 / 0.30 s** (easy … expert), or make it a chain. Applies across thumbs too. The exact reverse is safe at any legal gap [M].
 A real swipe is longer than the arrow. An inward stroke that ends on an inner lane also reaches the other thumb's inner lane, one row up or down included, while that note's window is already open. So the search never puts there a note whose arrow (± 45°) agrees with the stroke before `windowEarly` + 0.10 s (**0.34 / 0.32 / 0.30 / 0.265 s**), and avoids the same with one lane more in between. The validator swipes from 75 px before to 95 px after the slot at 1300 px/s, against both hit circles of the game (slot and flying note), on 844 × 390, 390 × 844 and 667 × 375: a note cut > 0.10 s early that way is a W. [M: 78 → 13 notes in the 24 charts that longer and faster strokes could steal]
 

@@ -122,7 +122,7 @@ export function createNotes(scene) {
         chip(x + (Math.random() - 0.5) * 0.35, y + (Math.random() - 0.5) * 0.35, 0.1 + Math.random() * 0.3, dx * v * 0.8 - dy * s * v * 0.75 + w, dy * v * 0.8 + dx * s * v * 0.75 + w * 0.4, Math.random() * 2.4, 0.03 + f * 0.035, (0.45 + Math.random() * 0.5) * pace, f < 0.5 ? full : f < 0.85 ? light : WHITE);
       }
       // one number for each swipe: the links of a chain would pile them up on the same place
-      if (fx && !link && Number.isFinite(info.score)) fx.popup(px, py, Math.round(info.score), COLORS.QUALITY[info.quality] || '#ffffff', pace, note.lane === 1 || note.lane === 2);
+      if (fx && !link && Number.isFinite(info.score)) fx.popup(px, py, info.word || Math.round(info.score), info.word ? COLORS.WORD[info.word] : COLORS.QUALITY[info.quality] || '#ffffff', pace, note.lane === 1 || note.lane === 2);
     } else {                                      // the wrong way: it breaks into pieces
       for (let i = 0; i < 26 * few; i++) { const t = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3.5, f = Math.random(); chip(x, y, z + 0.1, Math.cos(t) * v, Math.sin(t) * v, Math.random() * 1.5, 0.03 + f * 0.05, 0.3 + Math.random() * 0.3, f < 0.45 ? MISS : f < 0.8 ? full.map((q) => q * 0.4) : light); }
       if (fx) fx.cross(px, py);
