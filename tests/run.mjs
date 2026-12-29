@@ -1,4 +1,4 @@
-// Party Tunnel — core tests (no dependencies).   node tests/run.mjs [filter]
+// Party Tunnel — core tests (no dependencies).   node tests/run.mjs [filter]   or, to run four parts at the same time, [1/4] … [4/4]
 import { DIRS, DIFFICULTY, DIFFICULTY_ORDER, HIT, SCORING, ENERGY, PLAY, WORLD, COLORS, cutCue, noteZ } from '../js/config.js';
 import { Session, REPEAT_ERROR_COST, cutScore, rankFor, qualityFor } from '../js/game/session.js';
 import { BladeTracker } from '../js/game/blades.js';
@@ -13,6 +13,7 @@ import { nativeTests } from './native.mjs';
 import { viewTests } from './view.mjs';
 import { i18nTests } from './i18n.mjs';
 import { worldTests } from './worlds.mjs';
+import { marathonTests } from './marathon.mjs';
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -650,9 +651,11 @@ for (const [name, fn] of nativeTests(assert)) test(name, fn);
 for (const [name, fn] of viewTests(assert)) test(name, fn);
 for (const [name, fn] of await i18nTests(assert)) test(name, fn);
 for (const [name, fn] of worldTests(assert)) test(name, fn);
+for (const [name, fn] of marathonTests(assert)) test(name, fn);
 
 // ---------------------------------------------------------------------------
-const filter = process.argv[2];
+const part = /^(\d+)\/(\d+)$/.exec(process.argv[2] || ''), filter = part ? null : process.argv[2];
+if (part) tests.splice(0, tests.length, ...tests.filter((_, i) => i % part[2] === part[1] - 1));
 let pass = 0, fail = 0;
 const t0 = Date.now();
 for (const { name, fn } of tests) {

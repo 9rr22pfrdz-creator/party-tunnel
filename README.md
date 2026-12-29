@@ -11,7 +11,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 - Il cubo aspetta scuro: taglia quando **si accende**.
 
 Diciannove brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
-Quattro album; in **Pratica** si rallenta, si sceglie un tratto e lo si ripete, anche con le note di un colore solo. Il gioco parla quattordici lingue.
+Quattro album; in **Pratica** si rallenta, si sceglie un tratto e lo si ripete, anche con le note di un colore solo. Nella **Maratona** le canzoni vanno tutte di fila, una mixata nell'altra: ogni errore svuota una tacca e azzera il moltiplicatore. Il gioco parla quattordici lingue.
 Nelle impostazioni: lingua, ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 
 Consiglio: in verticale le note si leggono meglio. Su iPhone, se vuoi, usa "Condividi → Aggiungi alla schermata Home" per giocare a schermo intero.

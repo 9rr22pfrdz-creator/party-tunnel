@@ -587,6 +587,8 @@
 .run-share { margin: 0; font-size: 15px; text-align: center; }
 .scr-runend.play-in .run-title { animation: failIn 0.55s var(--ease-out) both; }
 
+@container ui (orientation: landscape) { .fail-title.run-title { font-size: clamp(22px, 7.4cqh, 60px); } .run-bar { width: 230px; } }
+
 /* ---- fail ------------------------------------------------------------------------------------- */
 .fail-title {
   position: relative;

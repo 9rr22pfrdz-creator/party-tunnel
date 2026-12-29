@@ -49,7 +49,7 @@ docs/MAPPING.md §3.11), which every song has; a song without it simply does not
   Client's rule: **you can cut when it is lit**. The arrow is always white; the note never goes towards white.
 - Combo + multiplier that depends on streak **and** cut accuracy. Accuracy shown.
 - Interface NOT verbose. Menus with minimal text. Every word in fourteen languages (`js/i18n.js`, `js/lang/`); texts never say which hand to use.
-- Screens: loading, start (one cube, cut downwards), albums (songs, difficulties, record), all albums, campaign ("coming soon"),
+- Screens: loading, start (one cube, cut downwards), albums (songs, difficulties, record), all albums, campaign ("coming soon"), marathon,
   practice, settings, languages, HUD, pause, results, fail. Only starting and playing are cuts; everything else is a tap.
 - A cube of the menus: in the middle of the screen it is cut down, near the bottom right corner to the right (Reachability). Never from the left edge.
 
@@ -169,11 +169,23 @@ In `menu` scene `notes` is empty and `songTime` is a free-running clock.
 `createUI(root, handlers, features)`; handlers and methods are described at the top of each in the file itself. How it fits together:
 - The menus find their own way (tabs, back, all albums, settings); `js/main.js` hears `onScreen(name, before)` and moves game and music accordingly.
   `ui.setCatalog({ songs, albums })` once, then `ui.setData({ songId, diffId, best, settings })` whenever something changes.
-- Pages: `start.js` (loading, start, languages), `albums.js` (albums, all albums, campaign), `practice.js`, `settings.js`, `endscreens.js` (pause, results, fail).
+- Pages: `start.js` (loading, start, languages), `albums.js` (albums, all albums, campaign, the tabs on top: a row that scrolls, the last word half hidden on a phone), `marathon.js`, `practice.js`, `settings.js`, `endscreens.js` (pause, results, fail).
 - `cut.js`: a page puts `<div class="slot" data-dir="R|D">` inside a `.go` area; the finger may start anywhere in that area. The renderer draws the cube there:
   every frame `ui.menuFrame(dt, clock)` gives `{ cube, shade, blades }`. The tunnel is darkened with `shade`, never with a page background (the cube is in the canvas).
 - Lists scroll with `data-scroll="y"` or `"x"` (`scroll.js`): without it nothing scrolls. Words: `say(el, key)` / `t(key)`, never a literal.
 - During practice (`ui.showGame({ …, drill })`) the HUD is one line and "Exit"; `ui.updateDrill()` at every round.
+
+### Marathon — `js/game/marathon.js`
+All the songs in a row, one difficulty, without a stop. Rules in `MARATHON` (`js/config.js`), given to `Session` as `rules`; each song has its own session, which takes up points,
+streak, multiplier and energy from the one before (`after`).
+- Order and `edition`: `songs.json` → `marathon`. **A new song, or another order: raise `edition`** (the points are no longer comparable; saves and rankings go by edition).
+- Energy: four notches, full at the start; a mistake empties one, about seventy cuts fill it. Multiplier x1 x2 x4 x8 x12 x16 (after 164 cuts); a mistake takes it back to x1. "No fail" does not count here.
+- `perfectScore(notes)`: every note cut with 100 points and never a mistake.
+- Change of song (`mixPoints`, `AudioEngine.mix`): the old song leaves on the first beat of a bar after its last note (or on a nearer beat, if its music ends before), the next one comes in on
+  the first beat of a bar at least 1.75 s before its first note. The mix is made 1 s ahead; from then on the clock of the audio counts in the next song, and `songNow` in `js/main.js` turns it back until the change.
+- The next song is downloaded and decoded 5 s into the one before; if it is late, the player waits (no notes) and it comes in on the first bar once it is ready.
+- Stopping from the pause ends the run and keeps its points. The ten best runs of each difficulty are saved (`storage.addRun`).
+- To try it: `?autoplay=1&from=5&short=12` (from the fifth song on, only the last 12 s of notes of each) and `__pt.marathon('hard')`; such runs are not saved.
 
 ### Practice — `js/game/practice.js`
 Pure logic: bars, quick parts, weak spot, rounds (`createDrill`). A round is a new `Session` with `{ noFail, rate, from, to, hand }` over `audio.play(buffer, { offset, leadIn, rate })`.

@@ -75,8 +75,7 @@ export function through(c, u, half = 70, speed = 1400) {
 }
 
 /** Play a whole map with the autoplay bot at a given frame rate. */
-export function simulateBot(map, difficulty, { fps = 60, projector = makeProjector(), jitter = 0, layoutChanges = [], skip = null } = {}) {
-  const session = new Session(map, { difficulty });
+export function simulateBot(map, difficulty, { fps = 60, projector = makeProjector(), jitter = 0, layoutChanges = [], skip = null, session = new Session(map, { difficulty }) } = {}) {
   const tracker = new BladeTracker();
   const inject = {
     start: (id, side, x, y, t) => tracker.start(id, side, x, y, t),

@@ -62,6 +62,8 @@ class FakeAC {
       getByteFrequencyData(a) { a.fill(200); }, getByteTimeDomainData(a) { a.fill(160); } });
     return n;
   }
+  createDelay() { const n = new Node(); n.delayTime = new Param(0); return n; }
+  createOscillator() { const n = new Source(this); n.frequency = new Param(440); return n; }
   createBiquadFilter() { const n = new Node(); n.frequency = new Param(1); n.Q = new Param(1); return n; }
   createBuffer(ch, len) { return { duration: 0, getChannelData: () => new Float32Array(len) }; }
   createBufferSource() { return new Source(this); }
@@ -322,6 +324,25 @@ export function audioClockTests({ ok, eq, near }) {
       a.stopPreview(0.3); eq(v.log.length, 4, 'start, two bends, end'); near(v.log[3][0], ctx.currentTime + 0.31, 1e-9); ok(c.s.stopAt > v.log[3][0]);
       a.playPreview(buffer, 10, 12);                     // stopped before it began
       const w = a._pv.cycles[0].g.gain; a.stopPreview(); ok(w.log.every((e) => e[1] === 0), 'nothing to hear');
+    }],
+    ['audio: marathon: the next song takes over on the beat; the clock is already its own and never goes back', async () => {
+      const AudioEngine = await loadEngine(), a = new AudioEngine(); await a.unlock();
+      const A = { duration: 100 }, B = { duration: 90 };
+      a.play(A, { offset: 95, leadIn: 0.1 }); await run(a, 0.3);
+      const song = (b) => current.sources.filter((s) => s.buffer === b).pop(), before = a.songTime();
+      eq(a.mix(B, { out: 95.9, into: 4, bpm: 120 }), true);
+      ok(Math.abs(a.songTime() - (before - 91.9)) < 0.03, 'the same instant, said in the time of the next song'); eq(a.songDuration ?? 90, 90);
+      const b = song(B).startArgs, end = song(A).stopAt;
+      ok(Math.abs(b.when - (a._T0 + 4)) < 1e-6 && Math.abs(b.offset - 4) < 1e-6, 'the next one sounds from its bar, on the beat of the change'); ok(Math.abs(end - b.when - 0.05) < 1e-6, 'and there the old one is cut');
+      let last = -1e9; await run(a, 0.9, { frame: () => { const t = a.songTime(); ok(t >= last - 1e-9, 'never back'); last = t; } });
+      ok(last > 4, 'over the change'); ok(a._tail, 'the echo is still in the air');
+      a.pause(); eq(a._tail, null, 'a pause takes the echo too'); const at = a.songTime(); await a.resume({ delay: 0 }); await run(a, 0.2);
+      ok(a.songTime() >= at && a.songTime() < at + 0.4); ok(song(B).startArgs.offset > 4, 'and goes on in the next song'); a.stop();
+      // before its music begins; a fail before the change: the song of now bends, the next one never comes
+      a.play(A, { offset: 95, leadIn: 0.1 }); await run(a, 0.2); a.mix(B, { out: 95.8, into: -0.5, bpm: 120 });
+      const c = song(B).startArgs; ok(c.offset === 0 && Math.abs(c.when - a._T0) < 1e-6, 'its first sample half a second after the change');
+      const old = song(A), nextOne = song(B); a.failEffect(0.2); ok(nextOne.stopped); eq(a._failSrc, old); ok((old.playbackRate.log || []).length > 1, 'bends'); a.stop();
+      eq(a.mix(B, { out: 1, into: 0 }), false, 'nothing is playing');
     }],
     ['audio: the speed of a preview changes while it sounds, and the loop stays in order', async () => {
       const AudioEngine = await loadEngine();

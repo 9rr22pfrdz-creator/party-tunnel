@@ -1,5 +1,18 @@
 # Da fare / da ricordare
 
+## Maratona, online dalla 1.10.0 (29 dicembre 2026)
+
+Chiesta dal cliente: le canzoni tutte di fila, «magari con dei mix tra una e l'altra», l'ambientazione che cambia, punteggio più alto possibile. Non infinita: ha una fine e un punteggio perfetto «a cui aspirare».
+Si perde più facilmente che in una canzone normale ma non al primo errore; ogni errore azzera il moltiplicatore. Regole e funzionamento: `SPEC.md`, «Marathon»; numeri in `MARATHON` (`js/config.js`).
+
+- In alto Album, Campagna, Maratona: la fila scorre e sul telefono la terza parola si vede a metà e sfuma (richiesta sua, perché nessuno se la perda).
+- **Quando si aggiunge una canzone**: metterla nell'ordine di `songs.json` → `marathon` e **alzare `edition`** (un controllo lo ricorda).
+- **Classifiche online, una per difficoltà: volute dal cliente, da fare.** Serve un servizio esterno e un suo account: chiesto il 29 dicembre, si aspetta la risposta. Solo un soprannome, niente dati personali;
+  il punteggio va controllato dal servizio (mai fidarsi del telefono): massimo possibile per brano raggiunto, durata vera della corsa. Prima di aprirle: soprannomi offensivi, informativa sulla privacy, età.
+- Mai provata in mano: quanto è dura (tacche, quanti tagli per riaverne una) e come suonano i passaggi. I giocatori finti non sbagliano a grappoli come le persone: i numeri vengono da un conto a parte
+  (chi sbaglia 1 nota su 100 arriva di solito alla 3ª–5ª canzone, 1 su 250 alla 10ª, finirla è raro).
+- Dopo la maratona: **la campagna** (il cliente ha detto che si può cominciare a lavorarci).
+
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
 - **Il tempo del taglio, scelto dal cliente il 29 dicembre 2026. Online dalla 1.9.0** (prova: `docs/prototipi/tempo/`, tempi nuovi e quelli della 1.8.0 a confronto, con il codice vero del gioco).
@@ -82,7 +95,7 @@ Il cliente (27 dicembre 2026) trova il gioco bello ma troppo somigliante, a vede
 - Inizio: un cubo solo, «Gioca», da tagliare **in giù**: «visto che è in centro allo schermo non ha problemi con gesture di sistema di iOS». In alto a destra la lingua.
   Regola per ogni cubo dei menu: **al centro in giù, in basso a destra verso destra**. In giù vicino al bordo scatta «Accesso facilitato». Anche a fine brano il cubo sta al
   centro: in giù (deciso da noi con la stessa regola). Nessun taglio parte dal bordo sinistro: lì c'è «indietro», nell'app anche come gesto.
-- In alto due linguette, Album e Campagna. La campagna per ora dice solo «In arrivo».
+- In alto le linguette Album, Campagna e (dalla 1.10.0) Maratona. La campagna per ora dice solo «In arrivo».
 - Album misti: i brani si scaricano da Suno al massimo venti al mese, quindi un album per genere non si riempie. Il genere è scritto accanto a ogni brano. Quattro album:
   Festa al tramonto, Sala giochi, Città di notte, Palco principale (nomi provvisori, `songs.json` → `albums`, nomi nelle lingue in `js/lang`).
 - Pratica: velocità 50–150 % (il tono cambia con la velocità), tutte le note o di un colore solo (**mai nominare la mano nei testi**), tratto agganciato alle battute, scelte rapide
