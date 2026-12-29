@@ -1,13 +1,13 @@
 // Prototype — the page: real charts, real rules, real touch; only the pictures are new. Nothing here is used by the game.
 import { THREE, U, col } from './kit.js';
-import { createNotes, STYLES, HANDS, COLOURS, START } from './note.js';
+import { createNotes, STYLES, HANDS, COLOURS, START, FILLS, RIGHT } from './note.js';
 import { Session } from '../../../js/game/session.js';
 import { createAutoplay } from '../../../js/game/autoplay.js';
 import { createClock } from './orologio.js';
 import { createCuts } from './taglio.js';
 import { BladeTracker } from '../../../js/game/blades.js';
 import { cover } from '../../../js/ui/covers.js';
-import { computeLayout, makeProjector, applyCamera, CAM_DIST } from '../../../js/render/layout.js';
+import { computeLayout, makeProjector, applyCamera, drawZ, CAM_DIST } from '../../../js/render/layout.js';
 import * as tramonto from './mondi/tramonto.js';
 import * as arcade from './mondi/arcade.js';
 import * as notte from './mondi/notte.js';
@@ -53,6 +53,9 @@ const LEVELS = [['normal', 'Medio'], ['hard', 'Difficile'], ['expert', 'Esperto'
 const $ = (s) => document.querySelector(s), body = document.body;
 let drop = 'auto', back = 'regia'; try { const k = localStorage.getItem('pt.drop2'); if (DROPS[k]) drop = k; const q = localStorage.getItem('pt.back2'); if (BACKS[q]) back = q; } catch (e) { /* private window */ }      // what happens at the drop, in the Flash family
 const Q = new URLSearchParams(location.search); if (DROPS[Q.get('u')]) drop = Q.get('u'); if (BACKS[Q.get('z')]) back = Q.get('z');
+// the blocks that fill up when it is time to cut; the two aids to see it: the place where a cut counts, drawn over the lane, and everything five times slower
+let fill = 'bordi', rule = 'mentre', zone = Q.has('zona'), snail = Q.has('lento'); try { const k = localStorage.getItem('pt.fill'); if (FILLS[k]) fill = k; if (localStorage.getItem('pt.rule') === 'pieno') rule = 'pieno'; } catch (e) { /* private window */ }
+if (FILLS[Q.get('f')]) fill = Q.get('f'); if (Q.get('r')) rule = Q.get('r') === 'pieno' ? 'pieno' : 'mentre';
 const gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
 gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.toneMapping = THREE.NoToneMapping;
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), fx = $('#fx'), c2 = fx.getContext('2d');
@@ -82,6 +85,7 @@ function stopSound() { if (node) { try { node.stop(); } catch (e) { /* already o
 async function begin(lead = 0.05) {
   const my = ++loading; stopSound(); newRound();
   clock = -lead; notes.clear(); tracker.clear(); cuts.clear(); pops.length = 0;
+  if (snail && !playing) { clock = map.notes[0].t - 1.1; return; }
   if (!ac) return;
   body.classList.add('wait');
   try {
@@ -192,6 +196,8 @@ function marks() {
   for (const i of document.querySelectorAll('#colors input')) { i.value = COLOURS[notes.style][i.dataset.c]; i.parentNode.style.setProperty('--c', i.value); }
   for (const b of document.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', b.dataset.z === back);
   for (const b of document.querySelectorAll('[data-u]')) b.setAttribute('aria-pressed', b.dataset.u === drop);
+  for (const b of document.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', b.dataset.f === fill);
+  $('#slow').setAttribute('aria-pressed', snail); $('#zone').setAttribute('aria-pressed', zone); $('#rule').innerHTML = `Puoi tagliare: <b>${rule === 'pieno' ? 'quando è pieno' : 'mentre si riempie'}</b>`; $('#paint').textContent = body.classList.contains('colors') ? 'Mappe' : 'Cubi';
   $('#level').textContent = LEVELS.find((l) => l[0] === level)[1];
 }
 function layout() {
@@ -216,16 +222,16 @@ function measure(now, work) { const d = now - lates.was; lates.was = now; if (!p
 function frame(now) {
   requestAnimationFrame(frame);
   if (!session || !L) return;
-  const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; if (!node) clock += dt;
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now; const slowly = snail && !playing ? 0.2 : 1; if (!node) clock += dt * slowly;
   if (look.hdr) { slow += ((dt > 0.0215 ? 1 : 0) - slow) * 0.02; since += dt; if (since > 4 && slow > 0.35 && sharp > 0.5) { sharp -= 0.2; since = slow = 0; layout(); } }
-  const a = performance.now(); step(dt, time(now / 1000)); measure(now, performance.now() - a);
+  const a = performance.now(); step(dt * slowly, time(now / 1000)); measure(now, performance.now() - a);
 }
 function step(dt, t) {
   if (t > map.duration) { if (playing) { finish(); } else begin(); return; }
   if (bot) bot.update(t);
   const ev = session.update(t, tracker.drain(), proj); tracker.prune(t);
   for (const e of ev) {
-    if (e.type === 'cut') { if (row()) good(e); notes.cut(e.note, e.info, row() ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand }); cuts.hit(tracker.list().find((q) => q.id === e.info.bladeId), e.info, row() ? K.lv : 0.15, t); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
+    if (e.type === 'cut') { if (row()) good(e); notes.cut(e.note, e.info, row() ? K.lv : 0); hit[e.note.hand] = 1; pops.push({ x: e.info.x ?? e.info.cx, y: e.info.y ?? e.info.cy, s: Math.round(e.info.score), t: 0, h: e.note.hand, w: zone ? (Math.abs(e.info.dt) <= RIGHT ? 'perfetto' : e.info.dt < 0 ? 'presto' : 'tardi') : '' }); cuts.hit(tracker.list().find((q) => q.id === e.info.bladeId), e.info, row() ? K.lv : 0.15, t); try { if (playing && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* no motor */ } }
     if (e.type === 'miss') notes.miss(e.note);
     if (row() && (e.type === 'miss' || e.type === 'bad')) wrong(t);
   }
@@ -236,7 +242,7 @@ function step(dt, t) {
   U.uProg.value = Math.max(0, Math.min(1, t / map.duration)); U.uTime.value += dt; U.uTravel.value = b * look.step; U.uBeat.value = Math.exp(-4.2 * f); U.uBar.value = Math.exp(-5 * bar); U.uCount.value = Math.floor(b); U.uKick.value = lv.kick; U.uMid.value = lv.mid; U.uHigh.value = lv.high;
   hit.L *= Math.exp(-7 * dt); hit.R *= Math.exp(-7 * dt); U.uHit.value.set(hit.L, hit.R);
   sway += dt; U.uBend.value.x = (look.flat ? 0.16 : 0.5) * (0.00065 * Math.sin(sway * 0.23) + 0.00015 * Math.sin(sway * 0.61));   // almost straight: he does not like it to bend
-  notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift }, dt);
+  notes.update({ notes: session.visibleNotes(t), songTime: t, leadTime: session.leadTime, colorShift: session.colorShift, early: session.windowEarly }, dt);
   if (look.hdr) { drive(dt, t, b); light.draw(scene, camera, noteScene); } else { if (look.flash) { rhythm(dt, t, b); world.mod.tick({ map, t, b, S, K, L, light, rh, drop, back }); } gl.render(scene, camera); }
   over(dt, t);
 }
@@ -245,11 +251,22 @@ function over(dt, t) {
   if (inked) c2.clearRect(0, 0, W, H); c2.lineJoin = c2.lineCap = 'round';
   const drawn = cuts.draw(c2, tracker.list(), t, L.boxPx, HANDS, !!look.hdr); inked = drawn || pops.length > 0;
   c2.textAlign = 'center'; c2.textBaseline = 'middle';
-  for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, x = Math.max(24, Math.min(W - 24, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); }
+  for (const p of pops) { p.t += dt; const u = p.t / 0.55; if (u >= 1) continue; const o = p.x < W / 2 ? -1 : 1, edge = p.w ? 36 : 24, x = Math.max(edge, Math.min(W - edge, p.x + o * (44 + 26 * u))), y = p.y - 30 - 34 * u; c2.globalAlpha = 1 - u * u * u; c2.font = `800 ${Math.round(17 - 2 * u)}px Unbounded, sans-serif`; c2.lineWidth = 5; c2.strokeStyle = look.ui; c2.strokeText(p.s, x, y); c2.fillStyle = p.s >= 90 ? '#fff' : HANDS[p.h].hot; c2.fillText(p.s, x, y); if (p.w) { c2.font = '600 13px Outfit, sans-serif'; c2.strokeText(p.w, x, y + 17); c2.fillText(p.w, x, y + 17); } }
   c2.globalAlpha = 1; while (pops.length && pops[0].t > 0.55) pops.shift();
+  if (zone) { gates(); inked = true; }
   const h = session.hud(t); const z = row(), q = $('#combo'), said = z && K.lost ? 'Serie persa' : h.combo > 1 ? `${h.combo} di fila` : '', big = z ? `scale(${(1 + 0.75 * K.lv + 0.06 * K.lv * U.uBeat.value).toFixed(2)})` : '';
   // the page is touched only when something changes: writing the same words sixty times a second makes the phone lay them out again
   if (h.score !== shown.score) $('#score').textContent = NUM.format(shown.score = h.score); if (said !== shown.said) { q.textContent = shown.said = said; q.classList.toggle('lost', !!(z && K.lost)); } if (big !== shown.big) q.style.transform = shown.big = big;
+}
+
+/** Where a cut counts: three frames standing on the lane. The first: from here it counts. The second: the right moment. The last bit, past it, is drawn almost on the spot, as the blocks are. */
+function gates() {
+  const v = WORLD.SPAWN_DIST / session.leadTime, x = L.gridW / 2 + 0.12, y1 = L.rowY[L.rowY.length - 1] + 0.42, at = (X, Y, z) => { const d = CAM_DIST - drawZ(z); return [L.cx + L.f * X / d, L.cy - L.f * (Y - L.eyeY) / d]; };
+  const ring = (z) => [at(-x, 0, z), at(-x, y1, z), at(x, y1, z), at(x, 0, z)], A = ring(-session.windowEarly * v), B = ring(0), path = (q) => { c2.beginPath(); q.forEach((p, i) => c2[i ? 'lineTo' : 'moveTo'](...p)); c2.closePath(); };
+  c2.save(); c2.lineJoin = 'round'; path([A[0], B[0], B[3], A[3]]); c2.fillStyle = 'rgba(255,255,255,.13)'; c2.fill();
+  for (const [q, w, c] of [[A, 2.5, '#ffffff'], [B, 4, '#7dff5a']]) { path(q); c2.lineWidth = w + 3; c2.strokeStyle = 'rgba(0,0,0,.55)'; c2.stroke(); c2.lineWidth = w; c2.strokeStyle = c; c2.stroke(); }
+  c2.font = '700 14px Outfit, sans-serif'; c2.textAlign = 'center'; c2.lineWidth = 5; c2.strokeStyle = look.ui; const say = (s, y, c) => { c2.strokeText(s, L.cx, y); c2.fillStyle = c; c2.fillText(s, L.cx, y); };
+  say('da qui puoi tagliare', A[1][1] < 90 ? A[0][1] - 13 : A[1][1] - 13, '#fff'); say('momento perfetto', Math.min(B[0][1] + 15, H - 14), '#7dff5a'); c2.restore();
 }
 
 // ---- touch and buttons
@@ -273,7 +290,7 @@ const keep = () => { try { localStorage.setItem('pt.colori', JSON.stringify(COLO
 try { const c = JSON.parse(localStorage.getItem('pt.colori') || '{}'); for (const k in c) if (STYLES[k] && ['L', 'R', 'A'].every((q) => /^#[0-9a-f]{6}$/i.test(c[k][q]))) COLOURS[k] = { L: c[k].L, R: c[k].R, A: c[k].A }; } catch (e) { /* start colours */ }
 $('#colors').oninput = (e) => { const k = e.target.dataset.c; if (!k) return; COLOURS[notes.style][k] = e.target.value.toLowerCase(); notes.paint(); marks(); keep(); };
 $('#reset').onclick = () => { COLOURS[notes.style] = START(notes.style); notes.paint(); marks(); keep(); };
-$('#paint').onclick = () => { body.classList.toggle('colors'); $('#paint').setAttribute('aria-pressed', body.classList.contains('colors')); layout(); };
+$('#paint').onclick = () => { body.classList.toggle('colors'); marks(); layout(); };
 $('#tabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { sound(); show(WORLDS.find((w) => (w.space || 0) === +b.dataset.g).id); } };
 $('#takes').innerHTML = ROW.map((i) => `<button data-v="${i}">${TAKES[i][1]}</button>`).join('');
 $('#takes').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) { sound(); take = +x.dataset.v; thrust(); show(world.id, notes.style); } };
@@ -281,12 +298,18 @@ $('#back').innerHTML = '<span>Sfondo</span>' + Object.entries(BACKS).map(([k, x]
 $('#back').onclick = (e) => { const x = e.target.closest('[data-z]'); if (!x) return; sound(); back = x.dataset.z; marks(); try { localStorage.setItem('pt.back2', back); } catch (err) { /* private window */ } };
 $('#drop').innerHTML = '<span>Al drop</span>' + Object.entries(DROPS).map(([k, x]) => `<button data-u="${k}">${x.name}</button>`).join('');
 $('#drop').onclick = (e) => { const x = e.target.closest('[data-u]'); if (!x) return; sound(); drop = x.dataset.u; marks(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); try { localStorage.setItem('pt.drop2', drop); } catch (err) { /* private window */ } begin(); };      // from the top: in every piece the drop comes after a few seconds
+$('#fill').innerHTML = '<span>Si riempie</span>' + Object.entries(FILLS).map(([k, x]) => `<button data-f="${k}">${x}</button>`).join('');
+$('#fill').onclick = (e) => { const x = e.target.closest('[data-f]'); if (!x) return; fill = x.dataset.f; if (STYLES[notes.style].space !== 2) notes.setStyle('contorno'); filled(); x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
+function filled() { notes.setFill(fill, rule); marks(); try { localStorage.setItem('pt.fill', fill); localStorage.setItem('pt.rule', rule); } catch (err) { /* private window */ } }
+$('#rule').onclick = () => { rule = rule === 'pieno' ? 'mentre' : 'pieno'; filled(); };
+$('#zone').onclick = () => { zone = !zone; inked = true; marks(); };
+$('#slow').onclick = () => { snail = !snail; sound(); marks(); begin(); };
 $('#slip').onclick = () => { gentle = !gentle; marks(); };
 $('#go').onclick = () => play(true); $('#stop').onclick = () => play(false);
 $('#level').onclick = () => { level = LEVELS[(LEVELS.findIndex((l) => l[0] === level) + 1) % 3][0]; marks(); };
 $('#hear').onclick = () => { sound(); begin(); body.classList.add('heard'); };
 addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); stopSound(); clock = 0; } else if (world) begin(); });
-window.__p = { get map() { return map; }, lates, frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
+window.__p = { get map() { return map; }, get now() { return time(); }, lates, frame: (dt, t) => step(dt, t), K, J, S, light, rh, boom, get score() { return session.hud(0).combo; },  step: (a, b) => { for (let t = a; t < b; t += 1 / 60) step(1 / 60, t); }, show, U, notes, get L() { return L; }, freeze() { session0(); } };
 function session0() { stopSound(); clock = 0; newRound(); tracker.clear(); }
-notes.paint();
+notes.paint(); notes.setFill(fill, rule); if (!Q.has('m')) body.classList.add('colors');
 (async () => { await show(Q.get('m') || 'torri', Q.get('n')); if (!Q.has('fermo')) requestAnimationFrame(frame); body.classList.add('ready'); })();

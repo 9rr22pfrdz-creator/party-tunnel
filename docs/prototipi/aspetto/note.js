@@ -2,12 +2,16 @@
 // A strip runs along the cut, the white arrow sits where the cut starts, warm = left, cool = right.
 import { THREE, U, Solid, rgb } from './kit.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { DIRS, WORLD, noteZ, colorShiftMix } from '../../../js/config.js';
+import { DIRS, WORLD, SCORING, noteZ, colorShiftMix } from '../../../js/config.js';
 import { NOTE_SIZE, drawZ, sizeBoost } from '../../../js/render/layout.js';
 
 export const HANDS = { L: { far: '#ff9a00', hot: '#ffe42e' }, R: { far: '#00a9c9', hot: '#3dffcf' } };
 /** The colours of each block: left, right, arrow. The player of this page can change them. */
 export const COLOURS = {}, START = (st) => (st === 'cubo' ? { L: '#ffffff', R: '#ffffff', A: '#0b0b10' } : { L: '#ffe42e', R: '#3dffcf', A: '#ffffff' });
+/** How a flat block says that it is time to cut: it fills up. The arrow turns over with it, dark on the colour. */
+export const FILLS = { ora: 'Com’è ora', bordi: 'Dai bordi', centro: 'Dal centro', taglio: 'Nel verso del taglio', meta: 'Due metà', quadri: 'A quadratini', tutto: 'In dissolvenza', colpo: 'Di colpo' };
+/** Full marks for the time: this many seconds before or after the right moment (the same as SCORING.TIMING_FULL_WITHIN). */
+export const RIGHT = SCORING.TIMING_FULL_WITHIN;
 const INK = '#2b0f3a', CREAM = '#fff6e0', MAX = 90, BITS = 420;
 const rb = (w, h, d, r = 0.12) => new RoundedBoxGeometry(w, h, d, 3, r);
 const V = (y0, w, t, drop) => [[-w, y0], [-w, y0 - t], [0, y0 - t - drop], [w, y0 - t], [w, y0], [0, y0 - drop]];   // low, wide arrow
@@ -111,13 +115,13 @@ export const STYLES = {
 const PATTERN = { pacco: 1, pixel: 0, lanterna: 2, caramella: 3, gelatina: 4, cristallo: 5, satellite: 6, capsula: 7, meteora: 8, cubo: 9, energia: 10, nucleo: 11, materia: 12, piatto: 13, contorno: 14 };
 
 const VERT = /* glsl */`
-attribute vec3 color; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx;
+attribute vec3 color,aGo; attribute vec2 aInfo; attribute vec4 aCol,aCut; attribute vec2 aFx; varying vec3 vGo;
 uniform vec2 uBend; uniform float uTime,uWob; varying vec3 vC,vP,vN,vCol; varying vec2 vI; varying vec4 vCut; varying vec2 vF; varying vec3 vE;
-void main(){ vec3 p=position; vP=p; vE=(inverse(instanceMatrix)*vec4(cameraPosition,1.)).xyz; vN=normalize(mat3(instanceMatrix)*normal); vC=color; vI=aInfo; vCol=aCol.rgb; vCut=aCut; vF=aFx;
+void main(){ vec3 p=position; vP=p; vE=(inverse(instanceMatrix)*vec4(cameraPosition,1.)).xyz; vN=normalize(mat3(instanceMatrix)*normal); vC=color; vI=aInfo; vCol=aCol.rgb; vCut=aCut; vF=aFx; vGo=aGo;
   if(uWob>0.){ float k=sin(uTime*11.+aFx.x*40.+p.y*3.)*.045; p.x*=1.+k; p.y*=1.-k; }
   vec4 w=instanceMatrix*vec4(p,1.); float d=max(0.,-w.z); w.y-=uBend.y*d*d; w.x+=uBend.x*d*d; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const FRAG = /* glsl */`
-uniform float uPat; uniform vec3 uFill,uInk,uArr,uArr2; uniform float uHull,uTime,uBeat; uniform vec3 uA,uB; varying vec3 vC,vP,vN,vCol,vE; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
+uniform float uPat,uHow; varying vec3 vGo; uniform vec3 uFill,uInk,uArr,uArr2; uniform float uHull,uTime,uBeat; uniform vec3 uA,uB; varying vec3 vC,vP,vN,vCol,vE; varying vec2 vI; varying vec4 vCut; varying vec2 vF;
 /** Something that flows and never repeats: x threads of light, y how dense. */
 vec2 flow(vec3 p){ float t=uTime*1.7+vF.x*30.; p=p*3.1+vF.x*vec3(17.,31.,11.); p+=.62*sin(p.yzx*1.7+vec3(0.,t,-t*.7)); p+=.34*sin(p.zxy*3.1+vec3(t*1.3,0.,t)); float a=dot(cos(p*1.13),sin(p.zxy*1.61+1.3)); return vec2(.055/(.055+abs(a-.15)),.5+.33*a); }
 /** Looking into the cube: light gathered along the ray. in_: half the size of what glows. */
@@ -128,20 +132,24 @@ vec3 section(vec3 P,vec3 hand,float in_){ vec2 f=flow(P*1.2); float m=max(max(ab
 float S(float e,float x){float w=fwidth(x)*.75+1e-5;return smoothstep(e-w,e+w,x);}
 /** How far out we are in a square with round corners: h at its border. */
 float rd(vec2 p,float h,float r){ vec2 q=abs(p)-(h-r); return length(max(q,0.))+min(max(q.x,q.y),0.)+h-r; }
+/** Is this point of the face full by now? x: 0 empty, 1 full; y: the bright line where the filling has got to. vGo.x: how full, 0..1. */
+vec2 full(vec2 p){ float m=rd(p,.5,.15)*2.,k=vGo.x,s=0.; if(uHow<.5||k<=0.) return vec2(0.); if(uHow>5.5&&uHow<6.5) return vec2(k,0.); if(uHow>6.5||k>=1.) return vec2(1.,0.);
+  if(uHow<1.5) s=1.-m; else if(uHow<2.5) s=m; else if(uHow<3.5) s=.5-p.y; else if(uHow<4.5) s=1.-abs(p.x)*2.; else { vec2 g=floor((p+.5)*5.); s=fract(sin(dot(g+floor(vF.x*50.),vec2(12.9898,78.233)))*43758.5453)*.92; return vec2(step(s,k),.6*exp(-max(0.,k-s)*9.)*step(s,k)); }
+  float a=clamp(s,0.,1.); return vec2(1.-smoothstep(k-.015,k+.015,a),exp(-abs(k-a)*26.)); }
 void main(){
   if(vCut.w>.5 && dot(vP.xy,vCut.xy)<vCut.z) discard;
-  if(uHull>.5){ gl_FragColor=vec4(uInk,1.); return; }
+  if(uHull>.5){ gl_FragColor=vec4(uPat>12.5?mix(uInk,vec3(1.),vGo.z):uInk,1.); return; }
   if(uPat>12.5&&vI.y<1.5){ vec3 hd=vCol; float m=rd(vP.xy,.5,.15),w=fwidth(m)*.8; if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(hd,vec3(1.),.72):hd*.4,1.); return; }
     if(abs(vN.z)<.5||vP.z<0.){ gl_FragColor=vec4(hd*(uPat>13.5?.30:.46),1.); return; }                                                            // flat colours, no light and no shade
-    vec3 c; if(uPat>13.5){ c=mix(vec3(.03,.02,.05),hd*.30,smoothstep(.30-w,.30+w,rd(vP.xy,.5,.15))*0.+.12+.25*uBeat*.5); c=mix(c,hd,smoothstep(.385-w,.385+w,m)); c=mix(c,mix(hd,vec3(1.),.75),smoothstep(.455-w,.455+w,m)); }
-    else { float dg=vP.x+vP.y,dw=fwidth(dg)*.8; c=mix(hd*.80,hd,smoothstep(.0-dw,.0+dw,dg)); c=mix(c,mix(hd,vec3(1.),.60),smoothstep(.425-w,.425+w,m)); }
+    vec3 c; if(uPat>13.5){ c=mix(vec3(.03,.02,.05),hd*.30,smoothstep(.30-w,.30+w,rd(vP.xy,.5,.15))*0.+.12+.25*uBeat*.5); c=mix(c,hd,smoothstep(.385-w,.385+w,m)); if(uHow>.5){ vec2 f=full(vP.xy); c=mix(c,hd,f.x); c=mix(c,vec3(1.),f.y*.85); c=mix(c,mix(hd,vec3(1.),.48),vGo.y); } c=mix(c,mix(hd,vec3(1.),.75),smoothstep(.455-w,.455+w,m)); }
+    else { float dg=vP.x+vP.y,dw=fwidth(dg)*.8; c=mix(hd*.80,hd,smoothstep(.0-dw,.0+dw,dg)); if(uHow>.5){ vec2 f=full(vP.xy); c=mix(c*.42,hd,f.x); c=mix(c,vec3(1.),f.y*.85); c=mix(c,mix(hd,vec3(1.),.48),vGo.y); } c=mix(c,mix(hd,vec3(1.),.60),smoothstep(.425-w,.425+w,m)); }
     gl_FragColor=vec4(c,1.); return; }
   if(!gl_FrontFacing&&uPat>9.5&&vCut.w>.5){ vec3 D=normalize(vP-vE); float dn=dot(D.xy,vCut.xy),t=(vCut.z-dot(vE.xy,vCut.xy))/(abs(dn)<1e-4?1e-4:dn); gl_FragColor=vec4(section(vE+D*t,vCol,uPat>10.5&&uPat<11.5?.44:.5),1.); return; }
   if(!gl_FrontFacing&&uPat>4.5&&vCut.w>.5){ float m=max(abs(vP.y),abs(vP.z)); gl_FragColor=vec4(mix(mix(vCol,vec3(1.),.88),vCol*.82,smoothstep(.02,.44,m)),1.); return; }
   if(!gl_FrontFacing){ gl_FragColor=vec4(vCut.w>.5?mix(uFill,vCol,.18+.22*step(.5,fract((vP.y+vP.z)*3.))):vCol*.5,1.); return; }
   bool left=vF.y<.5; vec3 hand=vCol, dark=hand*vec3(.62,.5,.62), lite=mix(hand,vec3(1.),.42), c=vC;
   vec2 q=vP.xy; if(abs(vN.z)<.5) q=abs(vP.x)>abs(vP.y)?vP.zy:vP.xz;
-  if(vI.y>1.5){ gl_FragColor=vec4(vI.y>2.5?uArr2:uArr,1.); return; }
+  if(vI.y>1.5){ float f=uPat>12.5?full(vP.xy).x:0.; gl_FragColor=vec4(vI.y>2.5?mix(uArr2,mix(vCol,vec3(1.),.48*vGo.y),f):mix(uArr,uArr2,f),1.); return; }
   if(uPat>9.5&&vI.y>.4){ vec3 N=normalize(vN),D=normalize(vP-vE),lr=mix(uB,uA,smoothstep(-.6,.6,N.x+N.y*.5)); float m=uPat>10.5&&uPat<11.5?rd(vP.xy,.43,.14):rd(vP.xy,.5,.2),fw=fwidth(m),up=dot(N,normalize(vec3(-.35,.8,.3)));
     if(uPat>11.5){ vec3 g=vP*vec3(2.7,2.7,2.7)+vF.x*9.; g+=.18*sin(g.yzx*2.3); vec3 i0=floor(g),id=i0,o0=vec3(0.); float a=9.,b=9.; for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){ vec3 n=i0+vec3(x,y,z),o=fract(sin(vec3(dot(n,vec3(127.1,311.7,74.7)),dot(n,vec3(269.5,183.3,246.1)),dot(n,vec3(113.5,271.9,124.6))))*43758.5),d=abs(g-n-o*.9); float e=max(max(d.x,d.y),d.z)*.6+length(d)*.5; if(e<a){ b=a; a=e; id=n; o0=o; } else if(e<b) b=e; }
       float cr=1.-smoothstep(.02,.085+fw*2.,b-a),gl=exp(-(b-a)*7.); vec3 M=normalize(N+(o0-.5)*1.15); float li=smoothstep(-.35,.95,dot(M,normalize(vec3(-.4,.75,.55)))),sp=pow(max(0.,dot(reflect(D,M),normalize(vec3(-.3,.8,.5)))),14.);      // splinters pressed together, each with its own face; what is inside shines through the cracks
@@ -182,17 +190,17 @@ export function createNotes(scene) {
     for (const k of ['L', 'R']) { const h = rgb(c[k]); ramp[k][1] = h; ramp[k][0] = c[k] === was[k] && style !== 'cubo' ? rgb({ L: '#ff9a00', R: '#00a9c9' }[k]) : h.map((x) => x * 0.86); HANDS[k].hot = c[k]; U[k === 'L' ? 'uHandL' : 'uHandR'].value.setRGB(...h); }
     const a = rgb(c.A); uArr.value.setRGB(...a); if (a[0] * 0.3 + a[1] * 0.59 + a[2] * 0.11 > 0.45) uArr2.value.setRGB(...rgb(INK)); else uArr2.value.setRGB(1, 1, 1);
   }
-  let L = null, set = null, style = 'pacco', floats = true, halves = [], bits = [], cur = 0;
+  let how = 'ora', rule = 'mentre'; const uHow = { value: 0 }; let L = null, set = null, style = 'pacco', floats = true, halves = [], bits = [], cur = 0;
   function pool(geo, hull, st) {
     const m = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: hull ? THREE.BackSide : THREE.DoubleSide,
-      uniforms: { uBend: U.uBend, uTime: U.uTime, uBeat: U.uBeat, uA: U.uA, uB: U.uB, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2 } }), MAX);
+      uniforms: { uBend: U.uBend, uTime: U.uTime, uBeat: U.uBeat, uA: U.uA, uB: U.uB, uWob: { value: st === 'gelatina' ? 1 : 0 }, uPat: { value: PATTERN[st] }, uFill: { value: new THREE.Color(...rgb(STYLES[st].fill)) }, uInk: { value: new THREE.Color(...rgb(INK)) }, uHull: { value: hull ? 1 : 0 }, uArr, uArr2, uHow } }), MAX);
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.renderOrder = 10;
     return m;
   }
   function make(st) {
     if (set) for (const m of [set.body, set.hull, set.halo].filter(Boolean)) { root.remove(m); m.geometry.dispose(); m.material.dispose(); }
     style = st; const g = STYLES[st].build(), h = STYLES[st].hull();
-    const at = { aCol: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aCut: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aFx: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2) };
+    const at = { aCol: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aCut: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4), aFx: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2), aGo: new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3) };
     for (const k in at) { at[k].setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, at[k]); h.setAttribute(k, at[k]); }
     set = { body: pool(g, false, st), hull: pool(h, true, st), at }; set.hull.instanceMatrix = set.body.instanceMatrix; root.add(set.hull, set.body);
     if (STYLES[st].halo) {
@@ -220,41 +228,49 @@ export function createNotes(scene) {
         g: kind === 'shard' ? 0 : kind === 'ember' ? -1.5 : kind === 'paper' ? 5 : 9, drag: kind === 'paper' ? 2.6 : 1, c: kind === 'paper' && f < 0.75 ? PARTY[(Math.random() * 6) | 0] : f < 0.5 ? a : f < 0.85 ? b : [1, 1, 1] });
     }
   }
+  /** How full, how near the right moment, whether a cut counts by now. left: seconds to the right moment. «mentre»: it starts to fill when a cut starts to count and is full at the right moment.
+   *  «pieno»: it starts earlier, and it is full when a cut starts to count. */
+  const NONE = [0, 0, 0], G = [0, 0, 0]; let when_ = { early: 0.2, shift: 0.65 };
+  function go(left) {
+    if (how === 'ora' || !flat()) return NONE; const e = when_.early, open = left <= e ? 1 : 0, k = rule === 'pieno' ? (when_.shift - left) / (when_.shift - e) : 1 - left / e;
+    G[0] = how === 'colpo' ? open : Math.max(0, Math.min(1, k)); G[1] = Math.max(0, Math.min(1, 1 - (Math.abs(left) - RIGHT) / 0.02)); G[2] = open; return G;
+  }
+  const flat = () => style === 'contorno' || style === 'piatto';
   let i = 0;
-  function put(x, y, z, rz, s, c, cut, seed, hand, rx = 0, ry = 0) {
+  function put(x, y, z, rz, s, c, cut, seed, hand, rx = 0, ry = 0, go = NONE) {
     if (i >= MAX) return; const k = NOTE_SIZE * s;
     E.set(rx, ry, rz, 'ZXY'); M.compose(P.set(x, y, z), Q.setFromEuler(E), Sc.set(k, k, k)); set.body.setMatrixAt(i, M);
-    set.at.aCol.setXYZW(i, c[0], c[1], c[2], 1); set.at.aCut.setXYZW(i, cut ? cut[0] : 0, cut ? cut[1] : 0, 0, cut ? 1 : 0); set.at.aFx.setXY(i, seed, hand === 'L' ? 0 : 1); i++;
+    set.at.aCol.setXYZW(i, c[0], c[1], c[2], 1); set.at.aCut.setXYZW(i, cut ? cut[0] : 0, cut ? cut[1] : 0, 0, cut ? 1 : 0); set.at.aFx.setXY(i, seed, hand === 'L' ? 0 : 1); set.at.aGo.setXYZ(i, go[0], go[1], go[2]); i++;
   }
   const mixC = (hand, k) => { const [a, b] = ramp[hand]; for (let j = 0; j < 3; j++) C[j] = a[j] + (b[j] - a[j]) * k; return C; };
   const angle = (n) => { const d = DIRS[n.dir]; return d ? Math.atan2(d.x, d.y) : 0; };
   make(style);
   return {
-    setStyle(s) { if (s !== style) make(s); }, paint, setSpace(v) { floats = !!v; }, get style() { return style; },
+    setStyle(s) { if (s !== style) make(s); }, setFill(h, r) { how = h; rule = r; uHow.value = Object.keys(FILLS).indexOf(h); }, paint, setSpace(v) { floats = !!v; }, get style() { return style; },
     setLayout(l) { L = l; }, clear() { halves = []; for (const b of bits) b.on = false; },
     cut(n, info, power = 0) {
       const x = L.laneX[n.lane], y = L.rowY[n.row], z = Math.min(0.4, drawZ(noteZ(-(info.dt || 0), 1.5)));
       const dx = info.dirX, dy = -info.dirY;
-      for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, 1).slice(), r: 2.4 + Math.random() * 2 });
+      for (const s of [-1, 1]) halves.push({ x, y, z, a: angle(n), s, dx, dy, age: 0, hand: n.hand, c: mixC(n.hand, 1).slice(), go: go(-(info.dt || 0)).slice(), r: 2.4 + Math.random() * 2 });
       burst(x, y, dx, dy, n.hand, 22 + Math.round(power * 26));
     },
     miss(n) { n._lost = true; },
     update(fs, dt) {
-      if (!L) return; i = 0;
+      if (!L) return; i = 0; when_.early = fs.early ?? 0.2; when_.shift = fs.colorShift;
       const vis = fs.notes;
       for (let k = vis.length - 1; k >= 0; k--) {
         const n = vis[k], left = n.t - fs.songTime; if (n.state === 'cut') continue;
         const z = noteZ(left, fs.leadTime); if (z < -WORLD.SPAWN_DIST) continue;
         const lost = n.state !== 'incoming', born = Math.min(1, (WORLD.SPAWN_DIST + z) / 6), gone = lost ? Math.max(0, 1 + (left + 0.2) * 3.2) : 1; if (gone <= 0) continue;
         const pop = born < 1 ? 1 - Math.pow(1 - born, 3) : 1;                  // the size does not beat with the music: a block that swells and shrinks seems to come forward in jerks
-        let c = mixC(n.hand, colorShiftMix(left, fs.colorShift)); if (lost) c = STYLES[style].space ? [c[0] * 0.25 + 0.12, c[1] * 0.25 + 0.12, c[2] * 0.25 + 0.14] : [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
-        put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone, c, null, n.id * 0.37 % 1, n.hand);
+        const g = lost ? NONE : go(left); let c = mixC(n.hand, g === NONE ? colorShiftMix(left, fs.colorShift) : g[0]); if (lost) c = STYLES[style].space ? [c[0] * 0.25 + 0.12, c[1] * 0.25 + 0.12, c[2] * 0.25 + 0.14] : [c[0] * 0.5 + 0.2, c[1] * 0.5 + 0.2, c[2] * 0.5 + 0.2];
+        put(L.laneX[n.lane], L.rowY[n.row] - (lost ? (1 - gone) * 0.4 : 0), drawZ(z), angle(n), sizeBoost(z) * pop * gone, c, null, n.id * 0.37 % 1, n.hand, 0, 0, g);
       }
       for (const h of halves) {
         h.age += dt; const t = h.age, u = t / 0.42; if (u >= 1) continue;
         const px = -h.dy * h.s, py = h.dx * h.s, e = 1.9 * (1 - Math.exp(-t * 5));         // away from each other, then down
         const ca = Math.cos(-h.a), sa = Math.sin(-h.a);
-        put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - (floats ? 0 : 4.5) * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2);
+        put(h.x + px * e * 0.42 + h.dx * e * 0.35, h.y + py * e * 0.42 + h.dy * e * 0.35 - (floats ? 0 : 4.5) * t * t, h.z + t * 1.2, h.a - h.s * t * h.r, 1 - u * u * u, h.c, [px * ca - py * sa, px * sa + py * ca], 0, h.hand, 0, h.s * t * 3.2, h.go);
       }
       halves = halves.filter((h) => h.age < 0.42);
       set.body.count = set.hull.count = i; if (set.halo) set.halo.count = i; set.body.instanceMatrix.needsUpdate = true; for (const k in set.at) set.at[k].needsUpdate = true;
