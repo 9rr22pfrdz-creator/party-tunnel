@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.8.0';
+export const VERSION = '1.9.0';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -27,7 +27,7 @@ export const DIR_KEYS = ['U', 'D', 'L', 'R', 'UL', 'UR', 'DL', 'DR', 'ANY'];
 // ---- World / motion -------------------------------------------------------
 // Notes travel along -Z toward the camera at constant speed and are at z = HIT_Z exactly at their map time:
 // that is where a cut is perfect, and the beat falls there. The glass (the hit circles, the camera) is at z = 0:
-// a note reaches it a little later. HIT_Z was 0 until 1.8.0: too close to the player. Measured on a recording of
+// a note reaches it a little later. HIT_Z was 0 until 1.8.0, too close to the player. Measured on a recording of
 // the client and chosen by them on 29 December 2026; the same place on the screen on every level.
 export const WORLD = {
   HIT_Z: -1.54,

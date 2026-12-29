@@ -220,7 +220,8 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
   `{ state(), screen, startSong(songId, diffId), session, renderer, audio }`.
 
 ## Gameplay rules (numbers live in `js/config.js`)
-- Note z: `noteZ(t - songTime, leadTime)` (constant speed; z = 0 on the hit plane at its time).
+- Note z: `noteZ(t - songTime, leadTime)` (constant speed; since 1.9.0 z = `WORLD.HIT_Z` = -1.54 at its time, on the beat: a little farther than the glass, z = 0, where the hit circles are).
+- Near the edges of the window a cut says EARLY or LATE (`info.word`) in place of its points (`SCORING.WORD_FROM`); a wrong swipe in the first 15 % of windowEarly does nothing (`HIT.BAD_CUT_EARLY`).
 - Judging window: `[t - windowEarly, t + windowLate]`. A note still `incoming` after `t + windowLate`
   is a **miss**.
 - A segment cuts a note when (all true):

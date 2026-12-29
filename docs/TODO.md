@@ -2,7 +2,7 @@
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
-- **Il tempo del taglio, scelto dal cliente il 29 dicembre 2026. Nel codice di main, NON online** (gh-pages è ancora 1.8.0): si aspetta il suo sì dopo l'ultima prova (`docs/prototipi/tempo/`: tempi nuovi e quelli online a confronto, con il codice vero del gioco). Per pubblicarlo: `VERSION`, i soliti controlli, push su gh-pages.
+- **Il tempo del taglio, scelto dal cliente il 29 dicembre 2026. Online dalla 1.9.0** (prova: `docs/prototipi/tempo/`, tempi nuovi e quelli della 1.8.0 a confronto, con il codice vero del gioco).
   - Perché: su una sua registrazione (Paper Comet, Esperto, 118 tagli, nessun errore) tagliava in media 0,04 s prima della battuta, un metro e mezzo più dentro.
   - La battuta cade 1,54 m prima del vetro (`WORLD.HIT_Z`), nello stesso punto dello schermo in tutti i livelli: cubi e righe del pavimento insieme. I cerchi del tocco e la fine del taglio restano dov'erano.
   - Il taglio comincia a metà fra il vecchio inizio e quello «un po' prima» della prova (`DIFFICULTY`, tempi contati dalla battuta); il cubo si accende di conseguenza. Nel primo 15 % di quel tempo un taglio dal lato sbagliato non conta (`HIT.BAD_CUT_EARLY`): era la coda del taglio prima.
