@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Party Tunnel, prove di taglio</title>
+<meta name="claude:search" content="Prove del taglio per Party Tunnel, un gioco musicale per due pollici: lama d'aria, lama che si allunga nel corridoio, tagli in fila e squarcio, con tre distanze a cui il colpo arriva. Si guarda il gioco che va da solo oppure si prova a giocare un pezzo di quattro canzoni.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Unbounded;src:url(../../../assets/fonts/unbounded-var-latin.woff2);font-weight:200 900}
+@font-face{font-family:Outfit;src:url(../../../assets/fonts/outfit-var-latin.woff2);font-weight:100 900}
+:root{--ink:#0b0716;--soft:#ffffff1c;--L:#ff8a00;--R:#00b0dc;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:#fff;font:500 15px/1.3 Outfit,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;left:0;top:0;pointer-events:none}#glass{position:fixed;inset:0;touch-action:none}body:not(.play) #glass{pointer-events:none}
+button{font:inherit;font-weight:600;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.out{-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) 0 calc(env(safe-area-inset-left) + 12px);display:none;grid-template-columns:1fr auto 1fr;align-items:start;pointer-events:none}.play #top{display:grid}
+#stop{justify-self:start;height:44px;padding:0 16px;border-radius:14px;background:var(--ink);pointer-events:auto}
+#num{text-align:center;font-family:Unbounded}#score{font-weight:800;font-size:21px}#combo{font-size:12px;font-weight:700;min-height:16px}
+#quick{justify-self:end;display:grid;gap:4px;pointer-events:auto}#quick button{height:36px;padding:0 12px;border-radius:12px;background:var(--ink);font-size:13px;text-align:right;white-space:nowrap}
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:12px 0 calc(env(safe-area-inset-bottom) + 12px)}.play #panel,.play #hear{display:none}
+h2{margin:0 16px 6px;font:600 13px/1.2 Outfit;opacity:.7}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}.row::-webkit-scrollbar{display:none}
+.row button{flex:none;height:44px;padding:0 15px;border-radius:14px;background:var(--soft);white-space:nowrap}
+[aria-pressed=true]{background:#fff!important;color:var(--ink)}
+.say{margin:6px 16px 9px;font-size:14px;line-height:1.25;min-height:35px;opacity:.9}
+#far button{flex:1 1 auto;padding:0 6px}
+#more{display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;overflow:visible}#more button{height:40px;font-size:14px;padding:0 8px}
+#go{display:block;width:calc(100% - 32px);margin:0 16px;height:52px;border-radius:16px;background:var(--L);color:var(--ink);font:800 16px Unbounded}
+#hear{position:fixed;transform:translate(-50%,-50%);width:min(300px,78%);padding:15px 18px;border-radius:18px;background:#fff;color:var(--ink);font:800 15px/1.25 Unbounded;text-align:center}#hear small{display:block;margin-top:8px;font:600 13px/1.35 Outfit}.heard #hear{display:none}
+#msg{margin:0 16px 10px;text-align:center;font-weight:700}#msg:empty{display:none}
+@media(orientation:landscape) and (max-height:600px){#panel{left:auto;top:0;width:330px;padding:8px env(safe-area-inset-right) 8px 0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center}.row{flex:none}h2{margin-bottom:4px}.row button{height:38px;font-size:14px;padding:0 12px}.say{margin:5px 16px 8px;font-size:13px}#more{margin-bottom:8px}#more button{height:34px;font-size:13px}#go{flex:none;height:44px;width:calc(100% - 32px)}}
+@media(min-width:700px) and (min-height:601px){#panel{left:50%;right:auto;width:620px;transform:translateX(-50%)}#look{flex-wrap:wrap}}
+</style>
+<script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js"}}</script></head>
+<body><canvas id="gl"></canvas><canvas id="cut"></canvas><canvas id="fx"></canvas><div id="glass"></div>
+<div id="top"><button id="stop">Esci</button><div id="num"><div id="score" class="out">0</div><div id="combo" class="out"></div></div><div id="quick"><button id="nextlook"></button><button id="nextfar"></button></div></div>
+<button id="hear">Tocca per la musica<small>Attenzione: ci sono lampi e colori che cambiano in fretta. Chi soffre di epilessia fotosensibile non deve giocare.</small></button>
+<div id="panel"><div id="msg" role="status"></div>
+<h2>Il taglio</h2><div class="row" id="look"></div><p class="say" id="looksay"></p>
+<h2>Fin dove arriva il colpo</h2><div class="row" id="far"></div><p class="say" id="farsay"></p>
+<div class="row" id="more"><button id="slow">Rallentatore</button><button id="zone">Mostra dove colpisci</button><button id="song"></button><button id="level"></button></div>
+<button id="go">Prova tu</button></div>
+<script type="module" src="./prova.js"></script></body></html>
