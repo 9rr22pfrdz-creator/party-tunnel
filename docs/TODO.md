@@ -25,7 +25,7 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
   Niente con le cuffie senza fili, dove arriverebbe tardi. Impostazioni: spento, leggero (di partenza), forte. Mai sentito da chi l'ha scritto: timbro e livello li decide lui con le orecchie.
 - **Le mappe rifatte con regole nuove** (chiesto il 1 gennaio 2027: «va a tempo o tagli note a caso?», «la melodia viene completamente ignorata», «c'è ancora un colpo che il giocatore non taglia»). Guida passo per passo: **`docs/CHARTING.md`**, da leggere prima di toccare una mappa.
   - Fatto: l'ultimo colpo si taglia in tutte le 19 canzoni (note nuove in Neon Horizon, Mirrorball Fever, Rubber City, Gravity Bloom, Night Circuit, Pixel Rush; code dell'audio accorciate in Acid Euphoria, Amber Coast, Heavy Traffic). Strumenti: `tools/tune.py` (trascrive la melodia), `tools/ear.py` (dice se una mappa suona come la canzone).
-  - Prova: Iron Sunrise e Mirrorball Fever rifatte su tutti i livelli (dalla 1.12.0). **Aspetta il suo sì per le altre 17**, nell'ordine della pagella in fondo a `CHARTING.md`.
+  - Prova: Iron Sunrise e Mirrorball Fever rifatte su tutti i livelli, online dalla 1.12.0; nessuno le ha ancora ascoltate giocando. **Aspetta il suo sì per le altre 17**, nell'ordine della pagella in fondo a `CHARTING.md`.
   - Non letti: i video-guida (i sottotitoli sono sul suo Mac in `/tmp/pt-sub/txt`, serve il suo permesso), Reddit.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)

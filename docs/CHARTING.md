@@ -64,7 +64,7 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
 - **When you thin a phrase out**, keep: its first note, the note on the strongest beat, the highest or longest note, the accent that makes the hook. Take out first: passing notes between two beats, repeats of the same pitch, fills. Simplify reach and arrows before breaking the rhythm. [S, H]
 - **Many notes close together are welcome** (the client enjoys a row of blocks seen from afar and cut one after the other): prefer a steady run of 6-12 cuts to three pairs with holes. Steady runs are also easier than they look.
-- **Easy: 2 or 3 cuts in sight, never more than 4.** People who have never played drown in more [V3: «players get overwhelmed when there's more than two notes on screen at a time»]; at 2.2 s in sight that is 1.1-1.4 cuts a second. Single cuts far apart are no easier, they have no flow [V4]: in most phrases put one short run on consecutive beats (3-5 cuts), then a rest. The long rows are for Hard and above.
+- **Easy: 2 or 3 cuts in sight, never more than 4.** People who have never played drown in more [V3: «players get overwhelmed when there's more than two notes on screen at a time»]; at 2.2 s in sight that is 1.1-1.4 cuts a second. Single cuts far apart are no easier, they have no flow [V4]: in most phrases put one short run on consecutive beats (3-5 cuts), then a rest. In a fast song a hook of five beats, and the cut that leads into it, show up to six blocks: allowed for the hook only, with a rest after it. The long rows are for Hard and above.
 - **Announce a change of wait**: on the cut where the pace changes, change lane or figure too; the player goes on with the old pace until something tells otherwise. After an off-beat figure, up to Hard, one plain bar. [V2, V3]
 - Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest, least of all in the first half of the song. [K, P, V2]
 
@@ -135,3 +135,39 @@ The author knows what is coming and cannot judge («mapper blindness» [V2]); fr
 Videos, read as subtitles with the client's permission (23; these gave something): [V1] pishifat, [rhythm](https://www.youtube.com/watch?v=3BC_I2ufqC8) and [hitsounds and rhythm](https://www.youtube.com/watch?v=-DoZnsMzaMw), and [mapping advice](https://www.youtube.com/watch?v=B1BuW7Y5x2A) · [V2] [how ranked mappers choose rhythm](https://www.youtube.com/watch?v=5K2s_ZmBnaQ), Fruhead on [patterns](https://www.youtube.com/watch?v=HqP0bGWrkKc) and [testing](https://www.youtube.com/watch?v=qMsTXVv4nrY), Skyler Wallace, [critique](https://www.youtube.com/watch?v=2vOPCI99YmY) · [V3] MECH, [how I design maps](https://www.youtube.com/watch?v=0yb2KTXR7Vk) · [V4] [the secret to good rhythm games](https://www.youtube.com/watch?v=LTaGouotcF4) · [V5] Skyler Wallace, [second critique](https://www.youtube.com/watch?v=LzTN_ZrL_E4).
 Not read, because unreachable from here: Reddit, `officialmech.github.io`, the papers on automatic charting, the store reviews of Beatstar and Magic Tiles.
 [M] = measured here: note files of 50 maps of BeatSaver counted, nothing copied; the same tools on our 95 charts.
+
+## 5. What the first two songs taught
+Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an author per song, then a reader who had not written it, then repairs.
+- **One job per bar on Easy and Medium.** When the hook does not fall on the beat, do not mix the two in the same bar: one bar plays the beat, the next plays the riff whole, always in the same place (Mirrorball Fever: question = beat, answer = riff). Choosing again in every bar made the limp that newcomers heard as «a caso».
+- **The hook comes back each time the song plays it**, with the same gesture, also in the second half of a tune: seven bars of plain pulse while the tune goes on is the old fault again.
+- **Blows that stand alone in silence are all cut** (the bar before a drop). One left out is the one that the player hears.
+- **The best chord of the song is cut on every level**, Easy too.
+- **The densest bars belong to the last drop**, not to the verse. Count them.
+- **Check the song sheet against the finished mix** before you build on it: in both songs the reader found a step of the sheet that was wrong, and with it the same bar on three levels.
+- **The `tune` row of `ear.py` can be wrong.** In Iron Sunrise the synth swells back after each kick and the swells are read as strokes; in Mirrorball Fever soft pick-ups count more than clear chords. Then the sheet on top of the Hard score is the one to count against, and the `# ear:` line says so with the figures.
+- `tests/bot-check.mjs` wants paths relative to the repository.
+
+## 6. Ranking of the songs
+Made with `ear.py` on 1 January 2027, the farthest from the aims first: the order in which to remake them. Figures are Easy · Medium · Hard · Expert · Expert+. *Pace*: cuts that wait as long as the one before; *on the tune*: cuts on a strong note of the tune where there is one. The two remade songs are at the bottom; their tune figures are low for the reason given in section 5.
+
+| | song | aims met, Easy · Medium · Hard · Expert · Expert+ | pace | on the tune | strongest notes of the tune cut |
+|---|---|---|---|---|---|
+| 1 | Heavy Traffic (`bigbeat`) | 64 · 60 · 66 · 67 · 84 | 29 · 26 · 26 · 26 · 45 | 19 · 27 · 29 · 30 · 33 | 7 · 19 · 33 · 45 · 59 |
+| 2 | Night Circuit (`drumandbass`) | 63 · 67 · 78 · 82 · 82 | 29 · 36 · 46 · 57 · 54 | 31 · 30 · 33 · 38 · 40 | 15 · 22 · 31 · 40 · 51 |
+| 3 | Chrome Riot (`cybermetal`) | 66 · 70 · 84 · 90 · 97 | 21 · 21 · 34 · 50 · 72 | 51 · 52 · 53 · 51 · 50 | 23 · 33 · 43 · 55 · 67 |
+| 4 | Lost Cartridge (`lostcartridge`) | 66 · 78 · 81 · 84 · 99 | 27 · 43 · 39 · 40 · 61 | 36 · 40 · 45 · 46 · 53 | 17 · 31 · 39 · 42 · 70 |
+| 5 | Gravity Bloom (`dubstep`) | 77 · 75 · 85 · 88 · 95 | 46 · 49 · 53 · 63 · 68 | 46 · 48 · 58 · 62 · 65 | 19 · 25 · 42 · 55 · 78 |
+| 6 | Tropic Voltage (`moombahton`) | 78 · 76 · 81 · 90 · 96 | 21 · 33 · 33 · 41 · 53 | 43 · 47 · 46 · 45 · 45 | 24 · 44 · 57 · 63 · 68 |
+| 7 | Neon Horizon (`synthwave`) | 75 · 77 · 86 · 89 · 97 | 30 · 35 · 35 · 54 · 68 | 51 · 60 · 57 · 58 · 62 | 17 · 30 · 40 · 50 · 65 |
+| 8 | Stampede (`electrohouse`) | 74 · 80 · 83 · 89 · 96 | 26 · 38 · 33 · 33 · 36 | 44 · 45 · 45 · 49 · 53 | 26 · 34 · 48 · 63 · 74 |
+| 9 | Rubber City (`jerseyclub`) | 83 · 75 · 79 · 92 · 97 | 35 · 29 · 31 · 41 · 51 | 38 · 33 · 38 · 43 · 44 | 20 · 29 · 43 · 60 · 73 |
+| 10 | Acid Euphoria (`psytrance`) | 78 · 87 · 84 · 87 · 96 | 45 · 47 · 33 · 35 · 55 | 44 · 49 · 48 · 51 · 51 | 20 · 33 · 43 · 54 · 63 |
+| 11 | Marimba Moon (`afrohouse`) | 79 · 80 · 91 · 99 · 100 | 9 · 16 · 31 · 43 · 65 | 60 · 75 · 74 · 74 · 73 | 25 · 43 · 61 · 71 · 85 |
+| 12 | Midnight Cowbell (`phonk1`) | 80 · 86 · 96 · 100 · 100 | 30 · 31 · 42 · 60 · 66 | 55 · 62 · 62 · 52 · 50 | 34 · 53 · 76 · 85 · 88 |
+| 13 | Amber Coast (`ambercoast`) | 84 · 85 · 95 · 95 · 100 | 21 · 18 · 34 · 35 · 53 | 63 · 68 · 65 · 64 · 66 | 22 · 42 · 57 · 68 · 75 |
+| 14 | Ghost Drift (`phonk2`) | 84 · 88 · 97 · 100 · 100 | 24 · 27 · 39 · 51 · 59 | 54 · 59 · 61 · 61 · 64 | 32 · 51 · 63 · 79 · 89 |
+| 15 | Pixel Rush (`chiptune`) | 91 · 89 · 97 · 99 · 100 | 30 · 26 · 40 · 51 · 59 | 81 · 81 · 79 · 74 · 72 | 24 · 38 · 53 · 63 · 76 |
+| 16 | Sugar Rocket (`happyhardcore`) | 93 · 89 · 95 · 100 · 100 | 37 · 27 · 36 · 53 · 60 | 70 · 73 · 73 · 74 · 68 | 22 · 36 · 52 · 67 · 78 |
+| 17 | Paper Comet (`papercomet`) | 91 · 88 · 100 · 100 · 100 | 27 · 26 · 46 · 66 · 73 | 74 · 73 · 76 · 75 · 73 | 25 · 35 · 58 · 71 · 83 |
+| done | Iron Sunrise (`hardstyle`) | 79 · 82 · 88 · 91 · 91 | 65 · 57 · 52 · 55 · 58 | 35 · 40 · 48 · 53 · 53 | 10 · 18 · 29 · 37 · 42 |
+| done | Mirrorball Fever (`nudisco`) | 81 · 87 · 92 · 91 · 90 | 54 · 46 · 39 · 35 · 59 | 18 · 34 · 43 · 40 · 36 | 19 · 40 · 65 · 77 · 84 |

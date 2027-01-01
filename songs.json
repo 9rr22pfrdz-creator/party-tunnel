@@ -221,28 +221,28 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/nudisco.easy.json",
-          "noteCount": 135,
-          "level": 2
+          "noteCount": 138,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/nudisco.normal.json",
-          "noteCount": 193,
-          "level": 5
+          "noteCount": 195,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/nudisco.hard.json",
-          "noteCount": 269,
+          "noteCount": 277,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/nudisco.expert.json",
-          "noteCount": 354,
+          "noteCount": 356,
           "level": 8
         },
         {
@@ -1061,8 +1061,8 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/hardstyle.easy.json",
-          "noteCount": 209,
-          "level": 2
+          "noteCount": 204,
+          "level": 1
         },
         {
           "id": "normal",
@@ -1075,7 +1075,7 @@
           "id": "hard",
           "label": "Difficile",
           "map": "maps/hardstyle.hard.json",
-          "noteCount": 441,
+          "noteCount": 445,
           "level": 7
         },
         {
@@ -1089,7 +1089,7 @@
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/hardstyle.expertplus.json",
-          "noteCount": 774,
+          "noteCount": 775,
           "level": 12
         }
       ]

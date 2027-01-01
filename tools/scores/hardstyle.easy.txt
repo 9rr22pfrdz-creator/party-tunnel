@@ -1,122 +1,130 @@
-# Iron Sunrise (euphoric hardstyle, 152 BPM), Facile: the Medio with things taken away, every hit exists there. The song is described at the top of
-# the hard score. At this speed an 8th is too fast: at least a beat between two hits, six 16ths for one thumb.
-# THE RULE: one thumb has the "one", the other answers on the 6, the note of the tune that leans over the kick: "DUM . . TA". The kick thumb cuts
-# down in one bar and up in the next.
-#   1-10   intro   one cut a bar, then two; 7 = one up one down, held; 8-10 the build, down, out, up
-#   11-12  kick    both down on the drop, then 8 12, 0 and the 10 of the call; the same in 69-70, and the 10 also in 36
-#   13-28  tune 1  the rule: 0 6 | 0 6 | 0 6 12 | 0 6. The third bar of the line says one word more, the low F. 20 ends on the big snare, 12
-#                  27 = the kick stops, both up on the 8; 28 = 0 8, kick thumb alone
-#   29-36          29 stop. 30-32 pendulum, F and F: both thumbs out, both in, both out, one after the other. 33-34 two kicks a bar, 35 all four
-#   37-52  drop 1  0 6 | 0 6 | 0 6 12 | 0 4 8: new, the fourth bar on the beat, thumb, other thumb, thumb. The second bar holds its note:
-#                  both cuts sideways, outwards. Thumbs change on 45
-#   53-60  break   the tune from thumb to thumb with the bars of tune 1; 56 = 0 12
-#   61-64  brass   hit; three blows, left right left; hit, one up one down; three blows again
-#   65-68          0 8 | 0 8 | 0 4 8 | 0 4 8
-#   71-86  drop 2  0 6 | 0 4 8 | 0 6 12 | 0 4 8: now every second bar is on the beat, to the end of 84
+# charting: 2
+# Iron Sunrise (euphoric hardstyle, 152 BPM), Facile: the notes of the tune that fall on the beat. The song is described at the top of the hard score.
+# One line, hand after hand, one cut at a time. Every hit exists in the Medio.
+#
+# Every cut is on the beat. Two waits only, and rests: two beats, the pulse of the whole chart, and one beat, for the hook and the three blows.
+# THE HOOK: five beats in a row, "F F F F | D", then the C, which rings. The player has the first line of the tune under the thumbs. Every line of
+# four bars begins with it, in tune 1 and in both drops, always with the same four strokes: down down, up up. Then the tune goes on two beats apart.
+# The last bar of a line leads back into the hook: in tune 1 it is G A (0 8), and at the end of eight bars G and the big snare (0 12). In the drops every
+# line ends on 0 12: three beats of air, then the D of the climb or the snare on 12 throws the thumbs into the hook, one row of six on the beat.
+#   1-10   intro   two beats apart; 7 = the long G, both thumbs up; 9 the claps, sideways
+#   11-12  kick    the kicks, a rest, then the D of the call on 12, which leads into the first hook
+#   13-28  tune 1  the hook in 13 17 21 25; from 21 on the other thumb begins
+#   29-32  arp     a hit, two bars of pendulum, sideways, out and in, a hit
+#   33-36  build   two beats apart, then three beats and a pause, twice, 35 36: the three bare blows of 36 are all cut
+#   37-52  drop 1  the hook in 37 41 45 49
+#   53-60  break   the tune alone, two beats apart, no hook: it is missed, so that it comes back new; 60 ends on the big snare
+#   61-65  brass   a hit and silence, then three blows on the beat, twice; 65 the last hit
+#   66-70          long notes two beats apart; 68 three beats; 69-70 the kick is back, 70 two beats apart straight into the drop
+#   71-86  drop 2  the hook in 71 75 79 83; new, where the kick is gone and claps strike with the tune: a second row of four in 85, A A C F
 #   87             both down
-# Hits per bar: intro 1.6, tune 1 2.2, drop 1 2.4, last drop 2.7, breaks 2.1.
-# Up and down; sideways only on held notes, on the pendulum, and where a thumb must turn with more than a bar of time (9, 66, 76, 80). No diagonals.
-# No thumb cuts the same way twice in a row. Doubles, 13, where a part starts or stops: down on 11 29 37 51 61 65 69 71 87, up on 27 53, one up
-# one down on 7 63.
-# Longest wait one bar (1.6 s), only in the intro and after the hits of 7 29 53 61 63.
-# Warnings kept, both 19-20: the end of the first eight bars, 0 6 12 twice in a row, comes after two bars with a rest; five hits on the screen for a
-# moment.
+# After a double the second note of the hook is left out (37 71): the thumbs need the room.
+# F is high, D and C in the middle, A and G low; sideways on held notes and on the pendulum.
+# Doubles, 8, all where a part starts: 7 63 up, 11 37 69 71 87 down, 65 one up and one down. 61 is a single: the snare of 60:12 is too near.
+# Rest: three beats or more in 7 12 20 28 29 32, at the end of every line of the drops, and in 53 56 60 61 63 65.
+# Not played on purpose: the call off the beat (A on 10, E on 14, in 12 36 70), alone after a silence it sounds out of time; the lone C on 53:14, the same.
+# Hits per bar: intro 1.8, tune 1 2.5, arp 1.5, build 2.5, drop 1 2.4, break 1.9, last drop 2.6.
+# Warnings kept. Queue 12:12: the D or the snare and the five beats of the hook, one row of blocks on the beat. Density jump 82:12: the last rest, then
+# the hook. Start density: four cuts, two beats apart. Accents: the doubles mark where a part starts, and a soft part has a soft start.
+# ear: tune - all the cuts of the tune bars stand on a stroke of the sheet in the hard score or on the big snare; the table of the tools is full of swells
+# ear: hook - 41 % of the strokes of that sheet are cut, half of them are off the beat; the table takes swells for strong notes
 
 # intro
- 1 | 8 D01                 | -
- 2 | -                     | 0 D01
- 3 | 0 U01                 | -
- 4 | 8 D02                 | 0 U02
- 5 | 0 U02                 | 8 D01
- 6 | 0 D01                 | 8 U01
- 7 | 0 U02                 | 0 D02
- 8 | 8 D01                 | 0 U01
- 9 | 8 O01                 | 0 O01
-10 | 8 U01                 | 0 U01
-# kick alone
-11 | 0 D02, 12 U01         | 0 D02, 8 U01
-12 | -                     | 0 D00, 10 U02
-# first statement: right = kick, left = tune
-13 | 6 D02                 | 0 D10
-14 | 6 O01                 | 0 U01
-15 | 6 U02, 12 D11         | 0 D10
-16 | 6 U01                 | 0 U01
-17 | 6 D02                 | 0 D10
-18 | 6 I01                 | 0 U01
-19 | 6 U02, 12 D11         | 0 D10
-20 | 6 U01                 | 0 U01, 12 D02
-# thumbs swapped
-21 | 0 D00                 | 6 U02
-22 | 0 U01                 | 6 O01
-23 | 0 D10                 | 6 U02, 12 D11
-24 | 0 U01                 | 6 U01
-25 | 0 D10                 | 6 D02
-26 | 0 U01                 | 6 I01
-27 | 0 D00, 8 U02          | 8 U02
-28 | -                     | 0 D00, 8 U01
-# pendulum, build
-29 | 0 D02                 | 0 D02
-30 | 0 O01                 | 8 O01
-31 | 0 I01                 | 8 I01
-32 | 0 O01                 | 8 O01
-33 | 0 D00                 | 8 D00
-34 | 0 U01                 | 8 U01
-35 | 0 D00, 8 U02          | 4 D00, 12 U02
-36 | 0 D01, 10 U02         | -
-# drop 1: right = kick
-37 | 0 D02, 6 U02          | 0 D02
-38 | 6 O01                 | 0 O01
-39 | 6 U02, 12 D11         | 0 U01
-40 | 4 U11                 | 0 D00, 8 U01
-41 | 6 D02                 | 0 D10
-42 | 6 O01                 | 0 O01
-43 | 6 U02, 12 D11         | 0 U01
-44 | 6 U01                 | 0 D00, 12 U02
-# thumbs swapped
-45 | 0 D10                 | 6 D02
-46 | 0 O01                 | 6 O01
-47 | 0 U01                 | 6 U02, 12 D11
-48 | 0 D00, 8 U01          | 4 U11
-49 | 0 D10                 | 6 D02
-50 | 0 O01                 | 6 O01
-51 | 0 U01, 8 D02          | 8 D02
-52 | -                     | 0 U01, 8 D00
-# breakdown
-53 | 0 U02                 | 0 U02
-54 | 0 D01                 | 6 D01
-55 | 0 U01, 12 D01         | 6 U02
-56 | 12 U01                | 0 D01
-57 | 6 D02                 | 0 U02
-58 | 6 O01                 | 0 O01
-59 | 6 D02                 | 0 U01, 12 D01
-60 | 0 U01                 | 6 U02
+ 1 | 8 D01                | -
+ 2 | 8 U01                | 0 D01
+ 3 | 8 D00                | 0 U01
+ 4 | 8 U01                | 0 D02
+ 5 | 8 O01                | 0 U02
+ 6 | 8 D01                | 0 D01
+ 7 | 0 U02                | 0 U02
+ 8 | 8 D00                | 0 D00
+ 9 | 8 O01                | 0 O01
+10 | 8 U01                | 0 U01
+# kick alone, the call
+11 | 0 D02, 12 U01        | 0 D02, 8 U01
+12 | -                    | 0 D00, 12 U01
+# tune 1
+13 | 0 D02, 8 U02         | 4 D02, 12 U02
+14 | 0 D01                | 8 D01
+15 | 0 U10                | 8 O01
+16 | 0 O10                | 8 U01
+17 | 0 D02, 8 U02         | 4 D02, 12 U02
+18 | 0 D01                | 8 D01
+19 | 0 U10                | 8 O01
+20 | 0 D10, 12 U01        | -
+# an octave higher, the other thumb first
+21 | 4 D02, 12 U02        | 0 D02, 8 U02
+22 | 8 D01                | 0 D01
+23 | 8 O02                | 0 U11
+24 | 8 U02                | 0 O11
+25 | 4 D02, 12 U02        | 0 D02, 8 U02
+26 | 8 D01                | 0 D01
+27 | 8 O01                | 0 U10
+28 | -                    | 0 D10, 12 U01
+# pendulum
+29 | 0 D02                | -
+30 | 8 O01                | 0 O01
+31 | 8 I01                | 0 I01
+32 | -                    | 0 O01
+# build, the call
+33 | 8 D00                | 0 D00
+34 | 8 U01                | 0 U01
+35 | 4 D01                | 0 D01, 8 U01
+36 | 4 U01                | 0 D01, 8 U02
+# drop 1
+37 | 0 D02, 12 U02        | 0 D02, 8 U02
+38 | 8 D01                | 0 D01
+39 | 8 O01                | 0 U10
+40 | 12 U01               | 0 O11
+41 | 4 D02, 12 U02        | 0 D02, 8 U02
+42 | 8 D01                | 0 D01
+43 | 8 O01                | 0 U10
+44 | -                    | 0 D10, 12 U01
+45 | 0 D02, 8 U02         | 4 D02, 12 U02
+46 | 0 D01                | 8 D01
+47 | 0 U11                | 8 O02
+48 | 0 O11                | 12 U01
+49 | 0 D02, 8 U02         | 4 D02, 12 U02
+50 | 0 D01                | 8 D01
+51 | 0 U10                | 8 O01
+52 | 0 D10, 12 U01        | -
+# the tune alone
+53 | -                    | 0 D02
+54 | 0 D01                | 8 O01
+55 | 0 U10                | 8 I01
+56 | 0 D10                | 12 U01
+57 | 0 U02                | 8 D02
+58 | 0 D01                | 8 O01
+59 | 0 O01                | 8 I01
+60 | 0 U10                | 12 U01
 # brass
-61 | 0 D02                 | 0 D02
-62 | 0 U01, 8 D02          | 4 U01
-63 | 0 U02                 | 0 D02
-64 | 0 D01, 8 U01          | 4 U01
-65 | 0 D02                 | 0 D02, 8 U01
-66 | 0 O01                 | 8 D00
-67 | 0 U01, 8 D00          | 4 U01
-68 | 4 U11                 | 0 D00, 8 U01
-# the kick comes back; last drop: left = kick
-69 | 0 D02, 12 U01         | 0 D02, 8 U01
-70 | -                     | 0 D00, 10 U02
-71 | 0 D02                 | 0 D02, 6 U02
-72 | 0 U01, 8 D00          | 4 D01
-73 | 0 U01                 | 6 U02, 12 D11
-74 | 0 D00, 8 U01          | 4 U11
-75 | 0 D10                 | 6 D02
-76 | 0 U01, 8 D00          | 4 O01
-77 | 0 U01                 | 6 U02, 12 D01
-78 | 0 D00, 12 U01         | 6 U02
-# thumbs swapped
-79 | 6 D02                 | 0 D00
-80 | 4 O01                 | 0 U01, 8 D00
-81 | 6 U02, 12 D11         | 0 U01
-82 | 4 U11                 | 0 D00, 8 U01
-83 | 6 D02                 | 0 D10
-84 | 4 U01                 | 0 U01, 8 D00
-85 | 0 D01, 12 U01         | 6 U02
-86 | -                     | 0 D00, 8 U01
-87 | 0 D00                 | 0 D00
+61 | 0 D02                | -
+62 | 0 U01, 8 D01         | 4 D01
+63 | 0 U02                | 0 U02
+64 | 0 D01, 8 U01         | 4 D01
+# long notes
+65 | 0 D02                | 0 U02
+66 | 0 O01                | 8 O01
+67 | 0 U00                | 8 D00
+68 | 0 D00, 8 U01         | 4 U01
+# the kick comes back, the call
+69 | 0 D02, 12 U01        | 0 D02, 8 U01
+70 | -                    | 0 D00, 8 U01
+# last drop
+71 | 0 D02, 12 U02        | 0 D02, 8 U02
+72 | 8 D01                | 0 D01
+73 | 8 O01                | 0 U10
+74 | -                    | 0 D10, 12 U01
+75 | 0 D02, 8 U02         | 4 D02, 12 U02
+76 | 0 D01                | 8 D01
+77 | 0 U10                | 8 O01
+78 | 0 D10, 12 U01        | -
+79 | 4 D02, 12 U02        | 0 D02, 8 U02
+80 | 8 D01                | 0 D01
+81 | 8 O02                | 0 U11
+82 | 12 U01               | 0 O11
+83 | 4 D02, 12 U02        | 0 D02, 8 U02
+84 | -                    | 0 D01, 8 U01
+85 | 4 D00, 12 U01        | 0 D00, 8 U01
+86 | -                    | 0 D00, 8 U01
+87 | 0 D00                | 0 D00

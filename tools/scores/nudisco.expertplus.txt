@@ -1,4 +1,5 @@
-# Mirrorball Fever, Esperto+. The Esperto chart (its header and that of nudisco.hard.txt are the reading of the song), same
+# charting: 2
+# Mirrorball Fever (nudisco), Esperto+. The Esperto chart (its header and that of nudisco.hard.txt are the reading of the song), same
 # thumbs, same swaps, with every sound the bars still had. One thumb is the disco floor: from drop 2 on it plays every 8th,
 # kick and clap down, hat up. The other plays what strikes between: stabs (3 7 10 | 3 6 13), slaps of the bass (5 9 13 15),
 # and in the last drop the guitar on 9 and 11. The two together make real runs of 16ths; step 1 is always empty.
@@ -20,9 +21,11 @@
 # The end is that of Esperto.
 # Left out on purpose: step 1 (swell after the kick, nobody plays it); guitar on 9 and 11 in the questions of drops 1-3, where
 # the wide chord on 10 is a double and wants room; the slap on 5 in the answers, for the double on 6; the beat before every drop.
-# The chord on 10 in 38 and 40, which Esperto has: there the mix has the slap on 9 and the guitar on 11 in front, 10 is only
-# the start of a soft chord, and the comma lets the point go on in bursts of 8. In 36 it is played.
-# Warnings kept: accents (every 8th is a kick or a hat, the doubles sit on chords, claps and section starts) · new-figure (7,
+# The chord on 10 in 38 and 40, as in Esperto: there the mix has the slap on 9 and the guitar on 11 in front, 10 is only
+# the start of a soft chord, and the comma lets the point go on in bursts of 8. In 36 it is one step of the long run.
+# ear: tune - one thumb is the floor and has every 8th from drop 2 on, half of the cuts; the other has the chords nearly whole
+# ear: lost - the hats on 2 6 14, the slaps of the bass on 5 9 13 15 and the guitar on 9 11 are heard, but the tool does not count them
+# Warnings kept: accents (every 8th is a kick or a hat, the doubles sit on chords, claps and section starts) · new-figure (6,
 # three cuts of one thumb in 8ths while the filter closes: in place, slow music).
 
 # intro
@@ -32,7 +35,7 @@
  4 | 0 U01, 4 D00, 8 U01, 12 D01   | 0 DI01, 3 UO02, 6 DI11, 10 UO02, 14 DI01
  5 | 0 U01, 4 D01, 6 U01, 8 D01, 12 U11, 14 D01 | 3 UO01, 5 DI01, 7 UO02, 10 DI01, 13 UO01, 15 DI01
 # the filter closes
- 6 | 0 U01, 4 D02, 10 U00, 12 D02 | 2 U01, 4 D02, 6 U00, 12 D02, 14 U01
+ 6 | 0 U01, 8 D02, 10 U00, 12 D02 | 2 U01, 4 D02, 6 U00, 12 D02, 14 U01
  7 | 2 U00, 4 DI01, 10 UO01, 12 I01 | 4 DI01, 6 UO02, 8 DI01, 10 UO01, 12 I01
 # drop 1: left = floor, right = chords
  8 | 0 DO01, 2 U01, 4 D01, 6 U01, 8 D00, 12 U01 | 0 DO01, 3 U01, 5 D01, 7 U02, 10 D11, 13 U01

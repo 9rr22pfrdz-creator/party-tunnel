@@ -1,3 +1,4 @@
+# charting: 2
 # Iron Sunrise (euphoric hardstyle, 152 BPM), Esperto+. The Esperto chart + everything the song still has. The header of Difficile reads the song bar
 # by bar, the one of Esperto the tune. Every hit of Esperto is here but one (84:15, see below).
 #
@@ -11,7 +12,8 @@
 #   1-10    intro   the fast notes and the fills, 6 7 8 and 12 13 14 15 (4), 10 11 12 14 (3); the roll in 8ths (8), every 16th from 9:08 to 10:06
 #   29-32   arp     the pendulum in pairs: the F or E and the A after it are one swing out and in, F A right, E A left. No kick: it breathes
 #                   28 52 the big snare on 12 throws both thumbs up into the boom
-#   33-36   build   the arpeggio doubles its notes: bursts of five 16ths, zigzag, on 33:00 34:08; 35 the roll of kicks 2-12, then air
+#   33-36   build   the arpeggio doubles its notes: bursts of five 16ths, zigzag, on 33:00 34:08; 35 the roll of kicks 2-12, then air;
+#                   36 every bare blow and the call, 0 4 8 10 12 14
 #   53-60   break   the tune whole, from thumb to thumb; doubles where a note is held or a line closes
 #   61-64   brass   every blow and the D E after it with both fists
 #   65-68           bass and E; 67 the whole gallop, x.xx; 68 the roll of kicks 0-11, both thumbs climbing from the floor to the ceiling. A beat of nothing
@@ -22,14 +24,16 @@
 #           floor to noon (down-out, out, up-out, up) and the cubes climb with them, both thumbs alike. Hands up, silence. 85: the sun rises
 #           on the left thumb and sets on the right one, the same notes, one from the floor and one from the ceiling; 86 both back up to noon; 87 the hammer.
 #           Rays that turn are used nowhere else.
-# Swings a bar: intro 7, tune 1 8.7, arp 7.8, build 9.5, drop 1 10.4, break 6.8, brass 6, 65-68 10, drop 2 11.5, crossing 11.8, sunrise 11.2 (Esperto
-# 4.6 6.6 5.2 6.5 7.6 5.6 5.0 5.2 7.9). In the drops there are no 16ths but 14 15 0: what looks like them in the tables is the tail of the kick.
+# Swings a bar: intro 7, tune 1 8.7, arp 7.8, build 9.8, drop 1 10.4, break 6.8, brass 6, 65-68 10, drop 2 11.5, crossing 11.8, sunrise 11.2 (Esperto
+# 4.6 6.6 6.2 6.5 7.6 5.2 5.0 5.3 7.9). In the drops there are no 16ths but 14 15 0: what looks like them in the tables is the tail of the kick.
 # On the top row a second cube in 8ths hides behind the first on a small screen: the tune touches the ceiling once and comes back by the inner lane.
 # Not played on purpose: 84:15 (15 to 0 is too fast for one thumb, and there both sing together); the big snare 86:12, 31:10-14, 35:13-15 and
 # 68:12-15 (the air before a hit is worth more); the 32nds; the soft hats on 2 (but in 80 82) and on 15 where no note is.
 # Warnings kept. Corner: the kick is low. New figure 8:04: the roll starts there, one thumb alone. Off sound 29:10 65:12: the A of the arpeggio and a
-# bass blow, soft, both measured on their tracks. Drop 37 71: the call A D E runs into the drop, as in Esperto (the empty beats are in 36). Density jump 64: stop, blows.
+# bass blow, soft, both measured on their tracks. Drop 37 71: the call A D E runs into the drop, as in Esperto
+# (the air is before the blows, 35:12 to 36:00). Density jump 64: stop, blows.
 # --- the kicks: 2 = floor first outside, o = always outside (when the tune cuts inward)
+# ear: hook - every stroke of the tune (sheet in the hard score) is cut; the "strongest" ones of the table are mostly swells after a kick
 # ear: last - the last kick holds its long distorted tail until 87:8, nothing strikes again
 beat  = 0 D10, 4 U01, 8 D00, 12 U01
 beat2 = 0 D00, 4 U01, 8 D10, 12 U01
@@ -77,9 +81,9 @@ resto = 4 U01, 8 D00, 12 U01
 33 | 0 D00, 2 UI00, 4 D10, 8 UO01, 12 DI00 | 1 D00, 3 UI00, 6 D11, 10 UO01, 14 DI01
 34 | 0 UO01, 4 D00, 8 UI00, 10 D10, 12 UO00 | 2 UO02, 6 D01, 9 UI01, 11 D11, 14 UO01
 35 | 0 D00, 2 UI00, 4 D10, 6 UO00, 8 D01, 10 UI01, 12 D11 | 3 D00, 5 U01, 7 D01, 9 U01, 11 D02
-36 | 0 UO01, 10 DI01, 14 U01            | 0 U01, 8 D01, 12 U01
+36 | 0 UO01, 10 DI01, 14 U01            | 0 U01, 4 DI01, 8 O01, 12 UI01
 # drop 1
-37 | 0 DI02, 4 UI01, 6 D11, 8 UO01, 12 DI01, 14 U10 | 0 DI02, 4 U01, 8 D10, 12 U01
+37 | 0 D02, 4 UI01, 6 D11, 8 UO01, 12 DI01, 14 U10  | 0 D02, 4 U01, 8 D10, 12 U01
 38 | 0 D01, 2 U01, 4 D01, 6 UI01, 8 D11, 14 UO00 | pick
 39 | 0 DI01, 4 UO01, 6 DI02, 8 U11, 12 O00, 14 I00 | rest
 40 | 0 DO00, 2 UI01, 4 D11, 6 UO01, 8 DI01, 12 UO01, 14 DI01 | 0 D10, 4 U01, 8 D00, 12 U01, 14 D01
