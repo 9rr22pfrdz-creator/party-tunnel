@@ -844,36 +844,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/drumandbass.easy.json",
-          "noteCount": 146,
-          "level": 2
+          "noteCount": 136,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/drumandbass.normal.json",
-          "noteCount": 223,
+          "noteCount": 224,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/drumandbass.hard.json",
-          "noteCount": 307,
-          "level": 7
+          "noteCount": 360,
+          "level": 8
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/drumandbass.expert.json",
-          "noteCount": 385,
-          "level": 8
+          "noteCount": 478,
+          "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/drumandbass.expertplus.json",
-          "noteCount": 586,
+          "noteCount": 610,
           "level": 13
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/drumandbass.insane.json",
+          "noteCount": 712,
+          "level": 14
         }
       ]
     },

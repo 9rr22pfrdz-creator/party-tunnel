@@ -1,0 +1,70 @@
+# Night Circuit: the line one would sing, written down by eye from the song without its drums (bass track + the other tracks, 500 Hz - 5 kHz level
+# at a quarter of a 16th, constant picture over the 16ths, pitch by harmonic sum), 2 January 2027. tools/tune.py takes this instead of the machine's ear.
+# The machine's row showed the drone of the intro (a flutter, no notes) and nothing in bars 16-59: there the tune is the growl of the bass, which it took for bass.
+# Written here: a growl or a stab that opens out of silence, or changes pitch. NOT written: the held bass that comes back a 16th after every kick and snare.
+# THE HOOK, four times in the drops (18 26 50 58) and once naked (66): G F | . . F F F Eb = 12 14 | 8 10 12 14. The change of pitch on 14 is there every time.
+# bar | step:note-length ...      bar = bar: the same notes.      Octaves raised so that they can be read.
+2 | 0:D#4-8 14:F4-4
+3 | 8:G4-4 14:F4-2
+4 | 12:G4-3 15:G4-3
+5 | 2:G4-3 5:A4-3 8:G4-3 11:A4-3 14:G4-2
+6 | 7:A#4-3 10:A#4-2 12:A#4-3 15:A#4-3
+7 | 2:A#4-3 5:A#4-3 8:C5-3 11:F4-3 14:G4-2
+8 | 0:C3-4
+15 | 0:G4-2 2:G4-2 4:G4-2 6:G4-2 8:G4-2 10:G4-2
+16 | 0:C4-4 10:C4-2 15:C4-1
+17 | 2:C4-2 6:C4-2 8:C4-3 12:C4-3
+18 | 0:D#4-4 4:D#4-6 12:G4-2 14:F4-2
+19 | 0:C4-4 4:C4-4 8:F4-2 10:F4-2 12:F4-2 14:D#4-2
+20 | 0:D4-4
+21 | 12:G4-4
+22 | 0:D4-4
+23 | 8:G4-2 10:G4-2 12:D5-4
+24 = 16
+25 = 17
+26 = 18
+27 = 19
+28 | 0:D4-4 7:A4 8:A#4 9:A4-2 14:A4-2
+29 | 2:A4 3:A4 6:A4-2 8:A#4 9:A4-2 14:A4-2
+30 | 0:G4-2 2:A4-2 4:A#4-2 6:G4-2 8:C5-2 10:A#4-2 12:G4-2 14:D5-2
+31 | 0:D5-2 2:G4-2 4:C5-2 6:A4-2 8:G4-2 10:A4-2 12:A4-2
+32 | 0:C4-4 4:C4-3 10:C4-3 13:C4-3
+33 | 0:C4-3 3:C4-3 6:C4-3 9:C4-3 12:C4-4
+34 | 0:D#4-4 4:D#4-2 10:D#4-2 14:D#4-2
+35 | 0:C4-4 4:F4-2 10:F4-2 14:F4-2
+36 | 0:D4-4 6:G4-4 10:G4-2 12:G4-3
+37 | 0:D4-3 4:D4-3 8:G4-2 12:D4-4
+38 = 36
+39 | 0:D4-3 4:D4-3 8:G4-2 10:G4-2 12:D4-4
+40 = 32
+41 = 33
+42 = 34
+43 = 35
+44 | 0:G4-4 4:G4-4 8:G4-2 10:G4-2 12:G4-4
+45 | 0:G4-2 2:G4-2 4:G4-2 6:G4-2 8:G4-2 10:G4-2 12:G4-2 14:G4-2
+46 = 45
+47 | 0:G4-2 2:G4-2 4:G4-2 6:G4-2 8:G4-2 10:G4-2
+48 | 0:C4-4 4:G3-6 12:G3-4
+49 | 0:G3-4 4:C4-4 8:C4-3 12:D5-4
+50 = 18
+51 = 19
+52 | 0:D#4-4 4:D4-4 10:D4-2 12:D4-2
+53 | 0:D4-2 2:D4-2 6:D4-2 8:D4-2 12:F4-4
+54 = 52
+55 | 0:D4-2 2:D4-2 6:D4-2 8:G4-2 10:G4-2 12:F4-2 14:D4-2
+56 = 48
+57 = 49
+58 = 18
+59 = 19
+60 | 0:G4-2 2:G4-2 4:G4-2 6:G4-2 8:G4-2 10:G4-2 12:G4-2 14:G4-2
+61 = 60
+62 = 60
+63 = 47
+64 | 0:C4-4 14:C4-2
+65 | 0:C4-4 14:C4-2
+66 | 0:D#4-4 12:G4-2 14:F4-2
+67 | 0:C4-4 8:F4-2 10:F4-2 12:F4-2 14:C4-2
+68 | 0:G4-6 6:G4-6 12:G4-6
+69 | 2:G4-6 8:G4-4 12:G4-2 14:G4-2
+70 = 60
+71 | 0:G4-2 2:G4-2 4:G4-2 6:G4-2 8:G4-2 10:G4-2 12:G4-2
