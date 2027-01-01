@@ -17,7 +17,13 @@ Bars count from 0, as in tools/stems.py. A stroke is: 16th of the bar (0-15), ar
 One stroke = one cube: no chains, no stacks (docs/MAPPING.md §3.8).
     arrow  U D, I = inward, O = outward (to the edge of the screen), UI UO DI DO. The same text works for both
            thumbs: for the right one it is mirrored.
+           Or only the line of the cut, and the tool picks the way that continues from the last cut of that thumb:
+           V up or down, W up-out or down-in, M up-in or down-out, H in or out. After H: W and M go back from there.
     lane   0 = outer, 1 = inner        row   0 = low, 1 = middle, 2 = high
+    28 = 24        bar 28 is bar 24 again; 28 = x24 with the thumbs exchanged (mirrored). With V W M H the ways of the cuts
+                   are found anew, so a bar with an odd number of strokes turns over by itself.
+           The row may be left out too: the tool takes the middle one for a cut down or sideways and the high one for a cut
+           up; with b in its place (8 V0b) low and middle. Thus the cube is always where the thumb comes from.
 Two strokes on the same 16th are a double. generate_maps.py leaves the levels that have a score to this tool.
 """
 import argparse
@@ -35,11 +41,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCORES = os.path.join(ROOT, 'tools', 'scores')
 LEFT = dict(U='U', UI='UR', I='R', DI='DR', D='D', DO='DL', O='L', UO='UL')
 ARROW = {'L': LEFT, 'R': {k: V.MIRROR_X[v] for k, v in LEFT.items()}}
-STROKE = re.compile(r'^(\d+)\s+(UI|UO|DI|DO|U|D|I|O)([01])([012])$')
+STROKE = re.compile(r'^(\d+)\s+(UI|UO|DI|DO|U|D|I|O|V|W|M|H)([01])([012b]?)$')
 
 
 def score_path(song, level):
     return os.path.join(SCORES, '%s.%s.txt' % (song, level))
+
+
+def onward(line, last):
+    """The way of a cut on that line (V W M H) after the cut `last` of the same thumb."""
+    up, out = 'U' in last, 'O' in last
+    if line == 'V':
+        return 'D' if up else 'U' if last else 'D'
+    if line == 'H':
+        return 'I' if out else 'O'
+    if last in ('I', 'O'):
+        return {'W': ('UO', 'DI'), 'M': ('DO', 'UI')}[line][last == 'O']
+    return {'W': ('UO', 'DI'), 'M': ('UI', 'DO')}[line][up or not last]
 
 
 def parse(text):
@@ -57,18 +75,30 @@ def parse(text):
             m = STROKE.match(word)
             if not m or int(m[1]) > 15:
                 raise SystemExit('score, line %d: cannot read "%s"' % (where, word))
-            out.append((int(m[1]), m[2], int(m[3]), int(m[4])))
+            out.append((int(m[1]), m[2], int(m[3]), m[4]))
         return sorted(out)
     for i, line in enumerate(text.splitlines(), 1):
         line = line.split('#')[0].strip()
         if not line:
             continue
         if '=' in line:
-            name, txt = line.split('=', 1)
-            figures[name.strip()] = strokes(txt, i)
+            name, txt = (w.strip() for w in line.split('=', 1))
+            if name.isdigit():                                       # a bar again, or with the thumbs exchanged
+                b = bars[int(txt.lstrip('x'))]
+                bars[int(name)] = {'L': b['R'], 'R': b['L']} if txt[0] == 'x' else dict(b)
+                continue
+            figures[name] = strokes(txt, i)
         else:
             b, left, right = line.split('|')
             bars[int(b)] = {'L': strokes(left, i), 'R': strokes(right, i)}
+    for x in 'LR':
+        last = ''
+        for b in sorted(bars):
+            out = []
+            for step, arrow, lane, row in bars[b][x]:
+                last = onward(arrow, last) if arrow in 'VWMH' else arrow
+                out.append((step, last, lane, int(row) if row.isdigit() else ('U' in last) + (row != 'b')))
+            bars[b][x] = out
     return bars
 
 

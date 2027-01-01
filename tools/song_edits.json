@@ -60,6 +60,7 @@
       "file": "chiptune_EDM__8-bit__155_bpm.wav",
       "sha256": "ab56812bc7480bb130edf80247f8e138274861c68906ac04d510cadb2a4b989a",
       "bpm": 155,
+      "pickup": 4,
       "jump": null
     },
     "afrohouse": {

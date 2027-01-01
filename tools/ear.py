@@ -27,7 +27,12 @@ AIMS = {  # word: (aim per level, +1 = at least / -1 = at most, what it is)
     'tune': ((.60, .60, .55, .50, .50), 1, 'cuts on a strong note of the tune, where there is one'),
     'hook': ((.25, .40, .55, .65, .75), 1, 'strongest notes of the tune that are cut'),
     'lost': ((.05, .08, .10, .12, .20), -1, 'cuts on neither the tune nor a clear drum'),
+    # since version 3 of the guide, from 110 well-loved maps against 138 disliked ones: the rhythm of BOTH thumbs together
+    'again': ((.60, .55, .50, .45, .45), 1, 'bars whose rhythm, both thumbs together, is that of the bar 1, 2, 4 or 8 before'),
+    'swell': ((.17, .18, .18, .19, .19), 1, 'swing of the density from calm to full (spread of the cuts per four bars over their mean)'),
+    'runs': ((0, 0, .40, .45, .60), 1, 'runs of 16ths that start on an 8th'),
 }
+SINCE3 = ('again', 'swell', 'runs')      # asked only of a score that says `# charting: 3`
 
 LATE = .4        # a later stroke this sharp against the last cut one is heard as the real end of the song
 
@@ -61,8 +66,22 @@ def read(song, level, file=None):
     lost = ~strong[at] & ~(drum[at] & (at % 2 == 0))
     gap = np.diff(at)
     v = dict(pace=np.mean(gap[1:] == gap[:-1]), beat=np.mean(at % 4 == 0), tune=np.mean(strong[at][sings[at]]) if sings[at].any() else 1.,
-             hook=hit[top & ~first].mean() if (top & ~first).any() else 1., lost=np.mean(lost))
+             hook=hit[top & ~first].mean() if (top & ~first).any() else 1., lost=np.mean(lost), **together(at))
     return dict(v, perS=len(t) / (t[-1] - t[0]), at=at, lost_at=at[lost], R=R, last=t[-1], map=m)
+
+
+def together(at):
+    """The rhythm of the two thumbs as one line, `at` = its 16ths: does it come back, does it swell, do its fast runs start where a hand expects."""
+    lo = at[0] // 16
+    B = [frozenset() for _ in range(at[-1] // 16 - lo + 1)]
+    for x in at:
+        B[x // 16 - lo] |= {x % 16}
+    again = [any(i >= k and B[i - k] == b for k in (1, 2, 4, 8)) for i, b in enumerate(B) if b]
+    four = np.array([sum(map(len, B[i:i + 4])) for i in range(-lo % 4, len(B) - 3, 4)], float)
+    four = four[four > 0]
+    step = np.diff(at) == 1
+    start = at[:-1][step & ~np.r_[False, step[:-1]]]
+    return dict(again=np.mean(again), swell=four.std() / four.mean() if len(four) else 1., runs=np.mean(start % 2 == 0) if len(start) >= 6 else 1.)
 
 
 def after_last(song, last):
@@ -130,11 +149,12 @@ def main():
             r = read(song, level, o.file)
             miss = misses(r, level)
             score = ROOT / 'tools' / 'scores' / ('%s.%s.txt' % (song, level))
-            said = set(re.findall(r'(?m)^# ear: (\w+) - .{15,}', score.read_text())) if score.exists() else set()
-            print('%-26s %5.2f   ' % (song + '.' + level, r['perS']) + '  '.join('%3.0f%s' % (100 * r[k], '*' if any(k == m[0] for m in miss) else ' ') for k in AIMS))
+            text = score.read_text() if score.exists() else ''
+            said = set(re.findall(r'(?m)^# ear: (\w+) - .{15,}', text)) | (set() if re.search(r'(?m)^# charting: [3-9]', text) else set(SINCE3))
+            print('%-26s %5.2f   ' % (song + '.' + level, r['perS']) + '  '.join(('%' + str(max(3, len(k) - 1)) + '.0f%s') % (100 * r[k], '*' if any(k == m[0] for m in miss) else ' ') for k in AIMS))
             if o.names:
                 for k, v, aim, what in miss:
-                    print('      %s: %.0f %% of the %s (aim %.0f)%s' % (k, 100 * v, what, 100 * aim, ', explained' if k in said else ''))
+                    print('      %s: %.0f %% of the %s (aim %.0f)%s' % (k, 100 * v, what, 100 * aim, '' if k not in said else ', explained' if '# ear: %s ' % k in text else ', asked since version 3'))
             bad += sum(k not in said for k, *_ in miss)
             if o.bars:
                 bars(song, level, r)

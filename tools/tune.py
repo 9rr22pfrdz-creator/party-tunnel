@@ -3,6 +3,7 @@
 
     python3 tools/tune.py phonk1 DIR [--model nmp.onnx]     DIR = the separate tracks, as for tools/stems.py (run that one first)
     python3 tools/tune.py phonk1 [--bars 12-15]             prints what is already written
+    python3 tools/tune.py chiptune --sheet                  takes the tune from tools/tunes/chiptune.txt, written by a person, instead of the machine's ear
 
 Adds to analysis/parts/<song>.json the row `tune` (one character per 16th: . = nothing, 1-9 = how much the ear holds on to that note),
 its pitches and its lengths in 16ths. This is the row a chart must let the player hear (docs/MAPPING.md, "the tune").
@@ -11,7 +12,8 @@ How: every track but drums, percussion and bass goes through Basic Pitch (Spotif
 `pip download --no-deps basic-pitch`, the model is basic_pitch/saved_models/icassp_2022/nmp.onnx inside the wheel), then on each 16th the
 highest of the clearly heard notes that START there is kept. A note counts more when it is loud, when it lasts or is followed by a rest,
 when it is higher than its neighbours, when it comes after a silence. An arpeggio on every 16th so keeps its accents only.
-It is a machine's ear: wrong here and there, blind to rhymes and words. Where it disagrees with the recording, trust the recording.
+It is a machine's ear: wrong here and there, blind to rhymes and words. Where it disagrees with the recording, trust the recording:
+write the tune down in tools/tunes/<song>.txt (`bar | step:note-length step:note ...`, `bar = bar` for a repeat) and run it with --sheet.
 """
 import argparse
 import json
@@ -94,7 +96,14 @@ def tune_of(y, P, model):
         if who[i] < np.median(near) - 9:
             w[i] *= .45
     idx = [i for i in idx if w[i] > .12]
-    out = np.zeros(len(P))
+    out = weigh(w, who, idx)
+    print('   starts read %+.0f ms from the 16ths' % (1000 * late))
+    return out, who, [l if out[i] else 0 for i, l in enumerate(long_)]
+
+
+def weigh(w, who, idx):
+    """How much the ear holds on to each note: loud, followed by room, after a silence, above its neighbours. 0-1."""
+    out = np.zeros(len(w))
     for q, i in enumerate(idx):
         prev, nxt = idx[q - 1] if q else -99, idx[q + 1] if q + 1 < len(idx) else 10 ** 6
         alone = min(nxt - i, 8) / 8                                                       # room after it: it rings
@@ -102,8 +111,45 @@ def tune_of(y, P, model):
         top = float(q > 0 and who[i] > who[idx[q - 1]]) * .5 + float(q + 1 < len(idx) and who[i] > who[idx[q + 1]]) * .5
         out[i] = min(1, w[i] / .6) * (.35 + .3 * alone + .15 * new + .2 * top)
     ref = np.percentile(out[out > 0], 92) if (out > 0).any() else 1
-    print('   starts read %+.0f ms from the 16ths' % (1000 * late))
-    return np.clip(out / ref * .9, 0, .99), who, [l if out[i] else 0 for i, l in enumerate(long_)]
+    return np.clip(out / ref * .9, 0, .99)
+
+
+def sheet(song, n):
+    """tools/tunes/<song>.txt on n 16ths: weight, MIDI note, length."""
+    bars = {}
+    for i, line in enumerate((ST.ROOT / 'tools' / 'tunes' / (song + '.txt')).read_text().splitlines(), 1):
+        line = '' if line.lstrip().startswith('#') else line.strip()
+        if not line:
+            continue
+        b, sign, rest = line.partition('|' if '|' in line else '=')
+        if sign == '=':
+            bars[int(b)] = bars[int(rest)]
+            continue
+        bars[int(b)] = []
+        for word in rest.split():
+            m = ST.re.fullmatch(r'(\d+):([A-G]#?)(\d)(?:-(\d+))?', word)
+            if not m or int(m[1]) > 15:
+                raise SystemExit('tunes/%s.txt, line %d: cannot read "%s"' % (song, i, word))
+            bars[int(b)].append((int(m[1]), ST.NAMES.index(m[2]) + 12 * (int(m[3]) + 1), int(m[4] or 1)))
+    w, who, long_ = np.zeros(n), [None] * n, [0] * n
+    for b, notes in bars.items():
+        for s, p, l in notes:
+            if 16 * b + s < n:
+                w[16 * b + s], who[16 * b + s], long_[16 * b + s] = .6, p, l
+    return weigh(w, who, list(np.flatnonzero(w))), who, long_
+
+
+def write(song, w, who, long_):
+    file = ST.OUT / (song + '.json')
+    data = json.loads(file.read_text())
+    nb = len(data['parts']['kick'])
+    cut = lambda v, b: v[16 * b:16 * b + 16]
+    data['parts']['tune'] = [''.join('.' if x < .1 else str(min(9, int(x * 10))) for x in cut(w, b)).ljust(16, '.') for b in range(nb)]
+    for key, v in (('tune', who), ('tune length', long_)):
+        name = (lambda p: ST.NAMES[p % 12] + str(p // 12 - 1)) if key == 'tune' else str
+        data['pitch'][key] = [{str(i): name(p) for i, (p, x) in enumerate(zip(cut(v, b), cut(w, b))) if p and x >= .1} for b in range(nb)]
+    file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
+    return data
 
 
 def read(song, folder, model):
@@ -120,15 +166,7 @@ def read(song, folder, model):
     loud = {k: float(np.sqrt((x ** 2).mean())) for k, x in T.items()}
     mel = sum(x for k, x in T.items() if loud[k] > .03 * max(loud.values()))
     w, who, long_ = tune_of(mel, P, model)
-    file = ST.OUT / (song + '.json')
-    data = json.loads(file.read_text())
-    nb = len(data['parts']['kick'])
-    cut = lambda v, b: v[16 * b:16 * b + 16]
-    data['parts']['tune'] = [''.join('.' if x < .1 else str(min(9, int(x * 10))) for x in cut(w, b)).ljust(16, '.') for b in range(nb)]
-    for key, v in (('tune', who), ('tune length', long_)):
-        name = (lambda p: ST.NAMES[p % 12] + str(p // 12 - 1)) if key == 'tune' else str
-        data['pitch'][key] = [{str(i): name(p) for i, (p, x) in enumerate(zip(cut(v, b), cut(w, b))) if p and x >= .1} for b in range(nb)]
-    file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
+    data = write(song, w, who, long_)
     print('%s: tracks %s, fit %.2f, %d notes in the tune, %d strong' % (song, ' '.join(T), alike, (w >= .1).sum(), (w >= .5).sum()))
     return data
 
@@ -138,8 +176,12 @@ def main():
     ap.add_argument('song')
     ap.add_argument('folder', nargs='?')
     ap.add_argument('--bars', default='0-999')
+    ap.add_argument('--sheet', action='store_true', help='the tune written by hand in tools/tunes/<song>.txt')
     ap.add_argument('--model', default=os.environ.get('BASIC_PITCH', 'nmp.onnx'))
     o = ap.parse_args()
+    if o.sheet:
+        n = 16 * len(json.loads((ST.OUT / (o.song + '.json')).read_text())['parts']['kick'])
+        write(o.song, *sheet(o.song, n))
     data = read(o.song, o.folder, o.model) if o.folder else json.loads((ST.OUT / (o.song + '.json')).read_text())
     if o.folder:
         return
