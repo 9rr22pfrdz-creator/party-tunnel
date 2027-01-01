@@ -141,7 +141,7 @@ def main():
             if o.sound:
                 sound(song, r, o.sound, o.alone, o.half)
         late = after_last(song, r['last']) if not o.file else []
-        if late and 'last' in said:
+        if late and '# ear: last - ' in (ROOT / 'tools' / 'scores' / (song + '.expertplus.txt')).read_text():
             print('      last: explained in the score')
         elif late:
             print('      last: the song strikes again after the last cut: ' + ', '.join('+%.2f s (%.0f %%)' % (t, 100 * v) for t, v in late))
