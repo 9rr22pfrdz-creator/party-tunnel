@@ -78,13 +78,15 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 | plays | the notes of the tune **on the beat**, first of all 1 and 3; the kick or snare there when the tune rests | + the tune's 8ths in the hook | the whole rhythm of the hook; drums in the holes | the tune nearly whole + the strongest drums | tune whole + drums, ghost notes of the riff |
 | off the beat | only the hook's own accent, alone, never two in a row; the place before and after it free | the hook's | free, in figures that return | free | free |
 | cuts per second, aim | 1.1-1.4 | 1.6-2.1 | 2.3-3.0 | 3.2-4.1 | 4.3-5.4 |
-| rest | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough |
+| rest (before a strong stroke, never in its place) | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough |
 
 - **Pace.** In a phrase choose one wait (2 beats, 1 beat, an 8th) and keep it for at least 4 cuts. Change it at the half or end of the phrase, or for the hook. `x...x...x...x...` is never boring on Easy if arrows and lanes follow the tune; `x...x.....x.x...` always sounds random.
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
 - **When you thin a phrase out**, keep: its first note, the note on the strongest beat, the highest or longest note, the accent that makes the hook. Take out first: passing notes between two beats, repeats of the same pitch, fills. Simplify reach and arrows before breaking the rhythm. [S, H]
 - **Many notes close together are welcome** (the client enjoys a row of blocks seen from afar and cut one after the other): prefer a steady run of 6-12 cuts to three pairs with holes. Steady runs are also easier than they look.
-- **Easy: 2 or 3 cuts in sight, never more than 4.** People who have never played drown in more [V3: «players get overwhelmed when there's more than two notes on screen at a time»]; at 2.2 s in sight that is 1.1-1.4 cuts a second. Single cuts far apart are no easier, they have no flow [V4]: in most phrases put one short run on consecutive beats (3-5 cuts), then a rest. In a fast song a hook of five beats, and the cut that leads into it, show up to six blocks: allowed for the hook only, with a rest after it. The long rows are for Hard and above.
+- **Easy: 2 or 3 cuts in sight, never more than 4.** People who have never played drown in more [V3: «players get overwhelmed when there's more than two notes on screen at a time»]; at 2.2 s in sight that is 1.1-1.4 cuts a second. Single cuts far apart are no easier, they have no flow [V4]: in most phrases put one short run on consecutive beats (3-5 cuts), then a rest. In a fast song a hook of five beats, and the cut that leads into it, show up to six blocks: allowed for the hook only, with a rest after it. Above 150 BPM a run of four beats shows five: fine, now and then. The long rows are for Hard and above.
+- **Blows in silence on Easy**: there is no room for all of them. The downbeat comes first, then the last or longest of the group; the validator accepts that an off-beat blow is missing when the beat an 8th away is cut.
+- **Medium above 150 BPM**: two cuts an 8th apart (0.19 s) belong to the riff that makes the song, one bar in two at most. Everywhere else three 16ths between the thumbs. An 8th before every downbeat (`14` then `0`) is how Medium becomes a blur for a newcomer.
 - **Announce a change of wait**: on the cut where the pace changes, change lane or figure too; the player goes on with the old pace until something tells otherwise. After an off-beat figure, up to Hard, one plain bar. [V2, V3]
 - Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest, least of all in the first half of the song. [K, P, V2]
 
@@ -93,16 +95,19 @@ The three upper levels are **one chart with three finishes**, not three charts.
 
 1. **Choose the figure.** For each phrase write one or two bars as a single line of 16ths, both thumbs together (`0 2 4 6 8`, `0 4 8 11 14`). It holds the strokes of the leader; the drums fill only where the line stays simple. If you cannot tap it with one finger after two tries, it is too odd.
 2. **Keep it.** 4 bars at least, 8 where the music stays the same. Inside, change one or two cuts of a bar when the tune changes, never the whole bar. Call and answer is fine: A B A B is two figures, each coming back every second bar.
+   The best shape found so far is **question and answer over two bars**, the answer with its hole in another place than the question: `0 2 4 6 8` | `0 2 4 · 10 12 14` (Pixel Rush, A and the last drop). The level above fills the same holes the same way each time.
 3. **Variety comes from the movement, not from the rhythm**: the thumbs exchange their parts, the lane, the height, the line of the cut change. The same rhythm must feel the same in the hand: same gesture, or its mirror.
 4. **Hard** = the figure in 8ths, plus the accent of the tune that is off the 8ths.
    **Expert** = the same figure **+ 16ths always in the same spot** of it (the end of the bar, the pick-up of the tune), so that the player waits for them.
    **Expert+** = the same figure + the same 16ths + **doubles on its accents**, longer runs in the peaks. Not a third rhythm laid on top.
-5. **Runs of 16ths start on an 8th, end on a beat or an 8th, and alternate the thumbs.** One thumb twice in a row at that speed breaks the run. After a run of five or more, a beat to breathe.
+5. **Runs of 16ths start on an 8th, end on a beat or an 8th, and alternate the thumbs.** One thumb twice in a row at that speed breaks the run. After a run of five or more, a beat to breathe. **Pairs have a rule of their own** (above 150 BPM Expert has room for nothing longer): always in the same spot of the figure, one of the two strokes on an 8th, both on a sound you can name. The gallop that falls on the beat (`3-4 7-8 11-12`) is right.
 6. **One thumb on the drums and one on the tune is welcome when the sum stays one figure.** Two independent figures (three strokes against four) make the waits change at every cut: a special moment of a bar or two that the tune itself asks for, not the way of a whole section. If the tune is in threes (`0 3 6 8 11 14`) let both thumbs play the threes and the drums keep to the strokes that fall on them.
 7. **Not every sound that is there.** The player can cut everything, the ear cannot follow everything: two equal streams of cuts say nothing. «If everything is emphasized, nothing is» [B]; players complain of maps that follow «only the fastest rhythm» and of «hard for the sake of being hard» [P].
-8. **Calm is calm.** Breakdown and intro at 70-75 % of the average cuts per bar or less, the peak at 125 % or more, on every level. The one way to make the last drop feel full is to leave the verse light.
-9. **Strong strokes get room.** An 8th of silence before, a double on it, the big movement on it. Doubles are for the strokes that you would hit with both hands on a table. Decide the peak of the song first, then keep something for it.
-10. **After a hard bar, an easy one.** And a new hard figure is shown once slowly, or with half its notes, before it comes at full length.
+8. **Calm is calm.** Count moments, a double is one. Breakdown and intro at 70-75 % of the average cuts per bar or less, the peak at 125 % or more, on every level. The one way to make the last drop feel full is to leave the verse light.
+9. **Strong strokes get room.** An 8th of silence before, a double on it, the big movement on it. Doubles are for the strokes that you would hit with both hands on a table. Where a double meets a steady row of 8ths and there is no room for both, **the 8th next to it goes** (at 155 BPM a double wants three free 16ths before and after it on Hard and Expert, two on Expert+): the blow of a drop is worth more than one cut. Decide the peak of the song first, then keep something for it.
+10. **When a tune comes back in the last drop** it keeps its steps. What makes the drop fuller is put in its holes: the drum that was not there before, the pair of 16ths, the double on the first stroke. Never move a stroke of the tune for it.
+11. **The hands must not stop where the song hits.** After the figure is written, look at the strongest stroke of each bar: a snare on 12 left out while a low kick on 8 is cut is the commonest fault that two readers found in a chart without errors. A kick that lives only in the low notes is not a «clear drum»: a phone speaker hardly plays it.
+12. **After a hard bar, an easy one.** And a new hard figure is shown once slowly, or with half its notes, before it comes at full length.
 
 ### Step 4. Arrows, lanes, doubles
 **Work in two passes.** First the rhythm and which thumb plays what, as a *plan* in `tools/plans/<song>.<level>.txt`; then the movement:
@@ -114,12 +119,12 @@ It gives the same gesture each time a rhythm comes back, moves up and down with 
 - **Count the strokes.** Each thumb goes down, up, down, up. Two thumbs that must meet in a double the same way need the right number of cuts before it: one cut more or less in the bar before is the whole secret (`?` lets the tool choose).
 - **One thumb cannot cut twice in two 16ths above about 150 BPM** up to Expert (0.19 s at 155): give the second cut to the other thumb, and exchange the thumbs at the bar line (`9 = x8`) when step 14 meets step 0.
 
-`MAPPING.md` §3.6, §3.9 and §3.10 as they are. In short: each thumb alternates; the tune's pitch goes up, the block goes up; the drums stay low and straight; a repeated phrase keeps its rhythm and comes back mirrored or a little richer; doubles only on the strongest strokes, the same stroke always the same way. Every section has one figure of its own: it starts on the leader's first stroke, never one cut before, and two different leaders next to each other do not get the same figure. [V1]
+`MAPPING.md` §3.6, §3.9 and §3.10 as they are. In short: each thumb alternates; the tune's pitch goes up, the block goes up; the drums stay low and straight; a repeated phrase keeps its rhythm and comes back mirrored or a little richer; doubles only on the strongest strokes, the same stroke always the same way. Every section has one figure of its own: it starts on the leader's first stroke, never one cut before (if the hook rests on the first beat, so do the hands; a drop is different: there the beat itself is the first stroke), and two different leaders next to each other do not get the same figure. [V1]
 Where drums fill in under a tune, lanes and heights go on following the tune; low and straight is for drums that lead alone. On Easy and Medium the two blocks of a double stand on the same row, or they do not look like one stroke. On Hard and above a special sound that returns (a boom, a scream) keeps the same thumb for its section. [V2]
 
 ### Step 5. The end
 1. Find the last stroke in the sound (spectrum with the 16ths drawn over it, not the tables). It may be off the 8ths: allowed for that cut on all levels.
-2. Cut **every stroke of the closing figure** at the density of the level, and the last one with a double, both down, a figure not used in the bars just before. Leave the place before it free where you can.
+2. Cut **every stroke of the closing figure** at the density of the level, and the last one with a double, both down, a figure not used in the bars just before. Before it stay free: one beat on Easy and Medium, three 16ths on Hard and Expert, two on Expert+. Loud strokes that fall before that are cut; the ones inside it are left.
 3. `python3 tools/ear.py <song>` prints `last:` if anything still strikes after the last cut. If it is music (a bass that goes on, echoes), take it out of the sound with `tailCuts` in `tools/song_edits.json`; if the last stroke sits in the final fade, shorten it with `fade`. Keep 1-3 s of tail. If it is only the breath of the last chord, write `# ear: last - why` in the expertplus score.
 
 ### Step 6. Speed
@@ -194,7 +199,7 @@ Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an au
 - **The hook comes back each time the song plays it**, with the same gesture, also in the second half of a tune: seven bars of plain pulse while the tune goes on is the old fault again.
 - **Blows that stand alone in silence are all cut** (the bar before a drop). One left out is the one that the player hears.
 - **The best chord of the song is cut on every level**, Easy too.
-- **The densest bars belong to the last drop**, not to the verse. Count them.
+- **The densest bars belong to the last drop**, not to the verse. Count them over eight seconds; one bar of a build may be denser.
 - **Check the song sheet against the finished mix** before you build on it: in both songs the reader found a step of the sheet that was wrong, and with it the same bar on three levels.
 - **The `tune` row of `ear.py` can be wrong.** In Iron Sunrise the synth swells back after each kick and the swells are read as strokes; in Mirrorball Fever soft pick-ups count more than clear chords. Then the sheet on top of the Hard score is the one to count against, and the `# ear:` line says so with the figures.
 - `tests/bot-check.mjs` wants paths relative to the repository.
@@ -203,12 +208,13 @@ Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an au
 - **The bar line was wrong** and nobody had seen it: everything strong fell on step 12. With `pickup` put right, half of the odd rhythms of the old charts turned out to be plain figures written a beat late.
 - **No separate track held the tune**, so every older chart of this song had followed drums and arpeggio. Written by hand from the picture of the mix, it showed that the song is made of five figures: call and answer in 8ths (A), the same over a gallop (B), threes (C, and both drops), a bass riff (D), a hook that starts after the beat (F).
 - **First the sums.** The rhythm of all five levels was decided in one table, bar by bar, before a single arrow: the lower level is a subset of the upper by construction, and the repeats are seen at a glance.
-- **Hands exchange, rhythm stays.** Bars 8-10 and 12-13 have the same rhythm with the thumbs exchanged: it feels new and is understood at once.
-- **16ths in two places only**: the pick-up at the end of the bar and the triplets of the stops. Everywhere else 8ths.
+- **Hands exchange, rhythm stays.** Bars 8-13 are one question and one answer, three times, with the thumbs exchanged every two bars: it feels new and is understood at once. The last drop is the same with its holes filled.
+- **Two readers found what no number had shown**: the hands stopped on the snare of every second bar, the last drop began with a single cut, three loud blows before it had none, a faint stroke was cut next to a loud one in three places, and the closing stabs were thinned in four different ways. All in charts with 0 errors and good figures. Step 9 is not optional.
+- **A number may miss its aim.** `swell` and `again` stayed a little low because the song never rests after bar 3 and has nine bars that come once; the scores say so.
 - **Random polishing of arrows ruins gestures.** A program that changes one arrow at a time until the errors go away leaves a chart without errors and without shape. `thumbs.py` searches whole phrases and holds on to the gesture of the bar that came before with the same rhythm.
 
 ## 6. Ranking of the songs
-Made with `ear.py` on 1 January 2027, the farthest from the aims first: the order in which to remake them. Figures are Easy · Medium · Hard · Expert · Expert+. *Pace*: cuts that wait as long as the one before; *on the tune*: cuts on a strong note of the tune where there is one. The two remade songs are at the bottom; their tune figures are low for the reason given in section 5.
+Made with `ear.py` on 1 January 2027, the farthest from the aims first: the order in which to remake them. Figures are Easy · Medium · Hard · Expert · Expert+. *Pace*: cuts that wait as long as the one before; *on the tune*: cuts on a strong note of the tune where there is one. The remade songs are at the bottom; the tune figures of the first two are low for the reason given in section 5. Iron Sunrise and Mirrorball Fever were made before step 3b: their upper levels are to be looked at again.
 
 | | song | aims met, Easy · Medium · Hard · Expert · Expert+ | pace | on the tune | strongest notes of the tune cut |
 |---|---|---|---|---|---|
@@ -226,8 +232,8 @@ Made with `ear.py` on 1 January 2027, the farthest from the aims first: the orde
 | 12 | Midnight Cowbell (`phonk1`) | 80 · 86 · 96 · 100 · 100 | 30 · 31 · 42 · 60 · 66 | 55 · 62 · 62 · 52 · 50 | 34 · 53 · 76 · 85 · 88 |
 | 13 | Amber Coast (`ambercoast`) | 84 · 85 · 95 · 95 · 100 | 21 · 18 · 34 · 35 · 53 | 63 · 68 · 65 · 64 · 66 | 22 · 42 · 57 · 68 · 75 |
 | 14 | Ghost Drift (`phonk2`) | 84 · 88 · 97 · 100 · 100 | 24 · 27 · 39 · 51 · 59 | 54 · 59 · 61 · 61 · 64 | 32 · 51 · 63 · 79 · 89 |
-| 15 | Pixel Rush (`chiptune`) | 91 · 89 · 97 · 99 · 100 | 30 · 26 · 40 · 51 · 59 | 81 · 81 · 79 · 74 · 72 | 24 · 38 · 53 · 63 · 76 |
-| 16 | Sugar Rocket (`happyhardcore`) | 93 · 89 · 95 · 100 · 100 | 37 · 27 · 36 · 53 · 60 | 70 · 73 · 73 · 74 · 68 | 22 · 36 · 52 · 67 · 78 |
-| 17 | Paper Comet (`papercomet`) | 91 · 88 · 100 · 100 · 100 | 27 · 26 · 46 · 66 · 73 | 74 · 73 · 76 · 75 · 73 | 25 · 35 · 58 · 71 · 83 |
+| 15 | Sugar Rocket (`happyhardcore`) | 93 · 89 · 95 · 100 · 100 | 37 · 27 · 36 · 53 · 60 | 70 · 73 · 73 · 74 · 68 | 22 · 36 · 52 · 67 · 78 |
+| 16 | Paper Comet (`papercomet`) | 91 · 88 · 100 · 100 · 100 | 27 · 26 · 46 · 66 · 73 | 74 · 73 · 76 · 75 · 73 | 25 · 35 · 58 · 71 · 83 |
 | done | Iron Sunrise (`hardstyle`) | 79 · 82 · 88 · 91 · 91 | 65 · 57 · 52 · 55 · 58 | 35 · 40 · 48 · 53 · 53 | 10 · 18 · 29 · 37 · 42 |
 | done | Mirrorball Fever (`nudisco`) | 81 · 87 · 92 · 91 · 90 | 54 · 46 · 39 · 35 · 59 | 18 · 34 · 43 · 40 · 36 | 19 · 40 · 65 · 77 · 84 |
+| done | Pixel Rush (`chiptune`) | counted against the tune written by hand | 47 · 46 · 46 · 43 · 48 | 91 · 86 · 89 · 89 · 86 | 32 · 41 · 65 · 73 · 80 |

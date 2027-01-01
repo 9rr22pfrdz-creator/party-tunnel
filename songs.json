@@ -445,35 +445,35 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/chiptune.easy.json",
-          "noteCount": 162,
+          "noteCount": 166,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/chiptune.normal.json",
-          "noteCount": 244,
+          "noteCount": 232,
           "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/chiptune.hard.json",
-          "noteCount": 368,
-          "level": 6
+          "noteCount": 378,
+          "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/chiptune.expert.json",
-          "noteCount": 453,
+          "noteCount": 450,
           "level": 8
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/chiptune.expertplus.json",
-          "noteCount": 578,
+          "noteCount": 582,
           "level": 11
         }
       ]

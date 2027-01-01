@@ -1744,7 +1744,10 @@ def validate_set(maps, ana=None, results=None):
     # drop downbeats, impacts and the final hit are in all charts
     for e in maps[order[0]]['events']:
         if e['type'] in ('drop', 'impact') and g.off(e['t']) < 0.03 and g.eighth(g.pulse(e['t'])):
-            miss = [d for d in order if not near(hit_ts[d], e['t'], 0.03)]
+            # a blow off the beat that stands an 8th from a cut beat: Easy has no room for both and keeps the beat
+            p = g.pulse(e['t'])
+            beat = e['type'] == 'impact' and p % 4 and any(near(hit_ts.get('easy', []), g.time(q), 0.03) for q in range(p - 2, p + 3) if q % 4 == 0)
+            miss = [d for d in order if not near(hit_ts[d], e['t'], 0.03) and not (d == 'easy' and beat)]
             if miss and hit_ts[order[0]][0] < e['t'] < hit_ts[order[0]][-1]:
                 R_.E('set-accents', 'no hit on the %s in: %s' % (e['type'], ', '.join(miss)), t=e['t'])
     ends = {d: hit_ts[d][-1] for d in order}

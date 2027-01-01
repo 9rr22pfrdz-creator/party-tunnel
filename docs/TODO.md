@@ -25,8 +25,11 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
   Niente con le cuffie senza fili, dove arriverebbe tardi. Impostazioni: spento, leggero (di partenza), forte. Mai sentito da chi l'ha scritto: timbro e livello li decide lui con le orecchie.
 - **Le mappe rifatte con regole nuove** (chiesto il 1 gennaio 2027: «va a tempo o tagli note a caso?», «la melodia viene completamente ignorata», «c'è ancora un colpo che il giocatore non taglia»). Guida passo per passo: **`docs/CHARTING.md`**, da leggere prima di toccare una mappa.
   - Fatto: l'ultimo colpo si taglia in tutte le 19 canzoni (note nuove in Neon Horizon, Mirrorball Fever, Rubber City, Gravity Bloom, Night Circuit, Pixel Rush; code dell'audio accorciate in Acid Euphoria, Amber Coast, Heavy Traffic). Strumenti: `tools/tune.py` (trascrive la melodia), `tools/ear.py` (dice se una mappa suona come la canzone).
-  - Prova: Iron Sunrise e Mirrorball Fever rifatte su tutti i livelli, online dalla 1.12.0; nessuno le ha ancora ascoltate giocando. **Aspetta il suo sì per le altre 17**, nell'ordine della pagella in fondo a `CHARTING.md`.
-  - Non letti: i video-guida (i sottotitoli sono sul suo Mac in `/tmp/pt-sub/txt`, serve il suo permesso), Reddit.
+  - Prova: Iron Sunrise e Mirrorball Fever rifatte su tutti i livelli, online dalla 1.12.0; provate dal cliente: «siamo già a un buon livello». **Aspetta il suo sì per le altre**, nell'ordine della pagella in fondo a `CHARTING.md`.
+  - **Livelli alti** (chiesto il 1 gennaio 2027, dopo aver provato le prime due: «aumentando il numero di note… tante sembrano un pochino messe a caso… applica tutto anche a tutte le altre difficoltà», «siamo già a un ottimo livello, però possiamo arrivare alla perfezione»).
+    Confronto fra 110 mappe amate e 138 bocciate: da noi troppe battute tutte diverse, non troppe note. Regole nuove in `CHARTING.md`, passo 3b; strumenti nuovi `tools/thumbs.py` (dal piano alla partitura) e i fogli della melodia scritti a mano (`tools/tunes/`).
+    Prova: **Pixel Rush** rifatta su tutti e cinque i livelli, online dalla 1.13.0, riletta da due lettori indipendenti. Aspetta il suo parere. Poi le altre 16, e un ripasso dei livelli alti di Iron Sunrise e Mirrorball Fever.
+  - Non letto: Reddit (bloccato da qui). I sottotitoli dei 23 video-guida sono stati letti con il suo permesso.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
@@ -252,7 +255,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | nudisco · Mirrorball Fever | 13 | 503 (350) | 5.9 | 8.0 | 38–41: dal piano al soffitto a ogni ottavo |
 | dubstep · Gravity Bloom | 13 | 549 (338) | 6.1 | 8.8 | 48–51: le fauci, i due pollici si aprono e si chiudono sul basso |
 | phonk2 · Ghost Drift | 13 | 518 (362) | 6.1 | 7.8 | 44–47: la coda che sbanda |
-| chiptune · Pixel Rush | 13 | 742 (492) | 6.3 | 8.8 | 73–74: ruote dentate, un pollice ogni 2 e l’altro ogni 3 |
+| chiptune · Pixel Rush (1.13.0) | 11 | 582 (450) | 5.0 | 7.5 | 67–72: domanda e risposta con una raffica ogni due battute, i pollici si scambiano |
 | afrohouse · Marimba Moon | 13 | 605 (433) | 5.9 | 8.2 | 49–51: l’elica, raffica di 28 |
 | happyhardcore · Sugar Rocket | 13 | 622 (436) | 6.2 | 8.8 | 67–72: scala, ali, muro di 15 tagli in 1,4 s |
 | cybermetal · Chrome Riot | 13 | 801 (509) | 6.5 | 9.0 | 77–80: doppia cassa con un pollice, poi un otto sdraiato, poi insieme |
