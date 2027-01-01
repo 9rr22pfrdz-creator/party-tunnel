@@ -225,7 +225,7 @@ sono online. Ogni mappa è stata scritta, rivista e corretta, ma solo il Diffici
 | nudisco | fatta | fatta | fatta | fatta |
 | dubstep | fatta | fatta | fatta | fatta |
 | phonk2 | fatta | fatta | fatta | fatta |
-| chiptune · Pixel Rush (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
+| chiptune · Pixel Rush (rifatta il 1 gennaio 2027, 1.13.0) | fatta | fatta | fatta | fatta |
 | afrohouse · Marimba Moon (24 dicembre, 1.2.9) | fatta | fatta | fatta | fatta |
 | happyhardcore · Sugar Rocket (25 dicembre, 1.4.0) | fatta | fatta | fatta | fatta |
 | cybermetal · Chrome Riot (25 dicembre, 1.4.0; Facile e Medio ritoccati nella 1.4.1) | fatta | fatta | fatta | fatta |
@@ -295,7 +295,6 @@ Punti da guardare quando il cliente prova (ritocchi già pensati, battute contat
 - phonk2 Esperto, battute 31 e 43: 11 colpi subito dopo la pausa; se è troppo, togliere 3 e 7 (da provare)
 - synthwave Medio, battute 28–31: il rullante non si taglia; se l'ultimo drop parte leggero, aggiungere il 12
 - dubstep Esperto: la doppia sull'inizio della 52 e la cassa subito dopo il rullante in 23 e 35
-- chiptune: negli ultimi drop i due pollici cadono insieme sul colpo; se è troppo, togliere una doppia per battuta
 - afrohouse Difficile (3,25 tagli/s), battute 20–27: quasi otto battute senza un vero respiro; se stanca, in 23 lasciare solo `0 DI01, 5 UO01`
 - afrohouse Esperto: le due rullate lunghe (1:23 e 1:38) e gli ottavi con un pollice solo in 45 e 49
 - telefono in verticale: negli Esperto di phonk2 (18) e dubstep (12) alcune frecce si scoprono tardi

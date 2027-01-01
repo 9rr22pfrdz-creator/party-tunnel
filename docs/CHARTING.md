@@ -1,4 +1,4 @@
-# PARTY TUNNEL: how to chart a song, step by step (version 2, 1 January 2027)
+# PARTY TUNNEL: how to chart a song, step by step (version 3, 1 January 2027)
 
 **Start here.** One person or agent can take one song, follow this page from top to bottom, and hand over five charts that fit with everybody else's. It says *what to play and in which order to work*. The limits of hands, eyes and time (gaps, turns, hidden arrows, doubles) are in `MAPPING.md` §2, §3.9, §3.10, §3.11 and the validator enforces them. Where the two disagree on **which sounds to play, pace, speed or ending, this page wins**.
 
@@ -16,16 +16,36 @@ Why it exists. The client and their friends, on the charts of 2026: «va a tempo
 
 So the timing was right and two things were wrong: **our low levels hopped from sound to sound with uneven waits**, and **they stood on the tune a third of the time instead of half**. The ear found neither a pulse nor a tune in the cuts. Also true, so that nobody overdoes it: maps of electronic songs lean on the drums too (about 60 % of the cuts of Easy fall on a drum, often together with the tune), and nobody plays the whole tune on the low levels: of its strongest notes they cut about 23 · 30 · 39 · 50 · 56 %.
 
+**And the upper levels** (added in version 3). The client again, after playing the first two remade songs: with more notes the charts are more rhythmic, but many cuts feel «messe a caso», irregular, in an odd time. Looked at from another side, 110 well-loved maps against 138 disliked ones and against ours, always with **the rhythm of the two thumbs put together in one line** [M2] (Hard · Expert · Expert+, middle map of each group):
+
+| | loved | disliked | ours before |
+|---|---|---|---|
+| bars with the rhythm of the bar 1, 2, 4 or 8 before | 58 · 50 · 50 % | 52 · 41 · 44 % | 40 · 34 · 34 % (Pixel Rush 23 · 19 · 12) |
+| runs of 16ths that start on an 8th | 63 · 72 · 77 % | 62 · 65 · 88 % | 20 · 40 · 73 % |
+| runs of 16ths that end on a beat | 47 · 50 · 55 % | 31 · 27 · 27 % | 76 · 71 · 62 % |
+| 16ths that alternate the two hands | 100 % | 66 % | 100 % |
+| cuts inside doubles | 15-21 % | 30-33 % | 10-30 % |
+| calmest four bars against the average | 71 · 73 · 72 % | 67 · 66 · 64 % | 79 · 84 · 81 % |
+| fullest four bars against the average | 123 · 127 · 129 % | 132 · 130 · 137 % | 118 · 118 · 116 % |
+| cuts per second | 2.5 · 3.3 · 3.9 | | 3.0 · 3.9 · 4.7 (Pixel Rush 3.1 · 4.0 · 5.4) |
+
+So on the upper levels our charts had **too many different bars, not too many notes**. Each thumb had a sensible part of its own, but the two parts laid over each other made a new rhythm in every bar, and the player feels the sum, not the parts. Our songs were also too even: no real calm, no real peak. Read bar by bar, five loved maps do the same thing: one figure of one or two bars, both hands together, kept for 4 to 12 bars while the hands exchange and the places move; when it changes, the music changed.
+
 ## 1. The idea
 1. **The player plays what you would hum.** Hum the phrase: those strokes get the cuts first. [K, O, U]
 2. **One line at a time.** A phrase has one leader. Change leader only where the music changes, never inside a phrase (only a fill that plainly covers the tune may take the end of it). [B, R, V1]
 3. **A pulse the body can hold.** The waits between cuts are equal until the tune has a reason to break them. The break is the event.
 4. **A lower level is the same line with fewer notes**, never another line and never a random half of it. [S, R]
 5. **The last stroke of the song is cut, by both thumbs, on all levels.** Nothing strikes after it. [client]
-6. **Slow as it can be while it stays clear.** Hard comes from the rhythm, never from blocks that arrive too fast to be read. [B, G]
+6. **The player hears the sum of the two thumbs.** One figure per phrase, and it stays: read the two parts as one line before you read each of them. [M2]
+7. **Slow as it can be while it stays clear.** Hard comes from the rhythm, never from blocks that arrive too fast to be read. [B, G]
 
 ## 2. The steps
 ### Step 1. Song sheet (before any note)
+**First the bar line.** Kick, chord change and the start of the tune must fall on step 0. If everything important sits on 4, 8 or 12 of the tables, the song starts with a pick-up: give its length in beats with `"pickup"` in `tools/song_edits.json` and run the analysis again. A chart built on a wrong bar line has every strong stroke in the middle of a bar, and every table lies. (Pixel Rush was one beat off for months.)
+
+**Then the tune, by hand if need be.** When `tune.py` shows holes, or strokes that you cannot hum, write the tune yourself in `tools/tunes/<song>.txt` (one line per bar, `step:pitch`, `9 = 8` for a repeat) from the sound and from the picture of the full mix minus drums and bass, then `python3 tools/tune.py <song> --sheet`. From then on `ear.py` counts against your sheet. It is an hour that saves five wrong charts.
+
 Write it as comments (`#`) at the top of `tools/scores/<song>.hard.txt`. Look at the song with
 
     python3 tools/tune.py <song> --bars 8-15        the tune and its notes        (after tools/stems.py and tools/tune.py <song> DIR)
@@ -68,7 +88,32 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 - **Announce a change of wait**: on the cut where the pace changes, change lane or figure too; the player goes on with the old pace until something tells otherwise. After an off-beat figure, up to Hard, one plain bar. [V2, V3]
 - Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest, least of all in the first half of the song. [K, P, V2]
 
+### Step 3b. Hard, Expert, Expert+: the figure
+The three upper levels are **one chart with three finishes**, not three charts.
+
+1. **Choose the figure.** For each phrase write one or two bars as a single line of 16ths, both thumbs together (`0 2 4 6 8`, `0 4 8 11 14`). It holds the strokes of the leader; the drums fill only where the line stays simple. If you cannot tap it with one finger after two tries, it is too odd.
+2. **Keep it.** 4 bars at least, 8 where the music stays the same. Inside, change one or two cuts of a bar when the tune changes, never the whole bar. Call and answer is fine: A B A B is two figures, each coming back every second bar.
+3. **Variety comes from the movement, not from the rhythm**: the thumbs exchange their parts, the lane, the height, the line of the cut change. The same rhythm must feel the same in the hand: same gesture, or its mirror.
+4. **Hard** = the figure in 8ths, plus the accent of the tune that is off the 8ths.
+   **Expert** = the same figure **+ 16ths always in the same spot** of it (the end of the bar, the pick-up of the tune), so that the player waits for them.
+   **Expert+** = the same figure + the same 16ths + **doubles on its accents**, longer runs in the peaks. Not a third rhythm laid on top.
+5. **Runs of 16ths start on an 8th, end on a beat or an 8th, and alternate the thumbs.** One thumb twice in a row at that speed breaks the run. After a run of five or more, a beat to breathe.
+6. **One thumb on the drums and one on the tune is welcome when the sum stays one figure.** Two independent figures (three strokes against four) make the waits change at every cut: a special moment of a bar or two that the tune itself asks for, not the way of a whole section. If the tune is in threes (`0 3 6 8 11 14`) let both thumbs play the threes and the drums keep to the strokes that fall on them.
+7. **Not every sound that is there.** The player can cut everything, the ear cannot follow everything: two equal streams of cuts say nothing. «If everything is emphasized, nothing is» [B]; players complain of maps that follow «only the fastest rhythm» and of «hard for the sake of being hard» [P].
+8. **Calm is calm.** Breakdown and intro at 70-75 % of the average cuts per bar or less, the peak at 125 % or more, on every level. The one way to make the last drop feel full is to leave the verse light.
+9. **Strong strokes get room.** An 8th of silence before, a double on it, the big movement on it. Doubles are for the strokes that you would hit with both hands on a table. Decide the peak of the song first, then keep something for it.
+10. **After a hard bar, an easy one.** And a new hard figure is shown once slowly, or with half its notes, before it comes at full length.
+
 ### Step 4. Arrows, lanes, doubles
+**Work in two passes.** First the rhythm and which thumb plays what, as a *plan* in `tools/plans/<song>.<level>.txt`; then the movement:
+
+    python3 tools/thumbs.py <song>.<level>      looks for arrows and places without a jolt and writes tools/scores/<song>.<level>.txt
+
+It gives the same gesture each time a rhythm comes back, moves up and down with the tune, and stays inside the limits of hands and eyes; the plan says what each section looks like (`@ L V 00-01 | R M 11-02` = preferred line of the cut and home of each thumb) and fixes the gestures that matter (`0:D0`). When it stops at a bar, the thumbs arrive there wrong: change the thumb, drop a weak stroke before it, or mark it `?`. **Changing the rhythm of a plan takes a minute; do it until the sums are right, and only then look at arrows.** After the last run, go over the score by hand for the gestures the music asks for; do not run the tool on it again.
+
+- **Count the strokes.** Each thumb goes down, up, down, up. Two thumbs that must meet in a double the same way need the right number of cuts before it: one cut more or less in the bar before is the whole secret (`?` lets the tool choose).
+- **One thumb cannot cut twice in two 16ths above about 150 BPM** up to Expert (0.19 s at 155): give the second cut to the other thumb, and exchange the thumbs at the bar line (`9 = x8`) when step 14 meets step 0.
+
 `MAPPING.md` §3.6, §3.9 and §3.10 as they are. In short: each thumb alternates; the tune's pitch goes up, the block goes up; the drums stay low and straight; a repeated phrase keeps its rhythm and comes back mirrored or a little richer; doubles only on the strongest strokes, the same stroke always the same way. Every section has one figure of its own: it starts on the leader's first stroke, never one cut before, and two different leaders next to each other do not get the same figure. [V1]
 Where drums fill in under a tune, lanes and heights go on following the tune; low and straight is for drums that lead alone. On Easy and Medium the two blocks of a double stand on the same row, or they do not look like one stroke. On Hard and above a special sound that returns (a boom, a scream) keeps the same thumb for its section. [V2]
 
@@ -96,6 +141,10 @@ Numbers do not hear. Somebody listens to the start, the middle and the end, Easy
 | `hook` | strongest notes of the tune that are cut | ≥ 25 · 40 · 55 · 65 · 75 % |
 | `lost` | cuts on neither the tune nor a clear drum | ≤ 5 · 8 · 10 · 12 · 20 % |
 
+| `again` | bars whose rhythm, both thumbs together, is that of the bar 1, 2, 4 or 8 before | ≥ 60 · 55 · 50 · 45 · 45 % |
+| `swell` | swing of the cuts per four bars, from calm to full, over their mean | ≥ 17 · 18 · 18 · 19 · 19 % |
+| `runs` | runs of 16ths that start on an 8th | – · – · ≥ 40 · 45 · 60 % |
+
 They are aims for a whole song, not laws for a bar. A miss with a musical reason is fine: write `# ear: <word> - <reason>` in that score (for example `# ear: tune - the drop belongs to the kick, bars 24-39`). A miss without a reason is a fault. Never move a cut off a sound to please a number.
 
 ### Step 8. The checks
@@ -103,7 +152,7 @@ They are aims for a whole song, not laws for a bar. A miss with a musical reason
     python3 tools/ear.py <song> --check
     node tests/playable.mjs maps/<song>.*.json && node tests/bot-check.mjs maps/<song>.*.json
 
-Put `# charting: 2` in the score once it follows this page.
+Put `# charting: 3` in the plan and the score once they follow this page (`2` = the version before, without the last three words).
 
 ### Step 9. Somebody else reads it
 Whoever did not write the chart answers, with bar numbers, from the score and the tables:
@@ -114,7 +163,10 @@ Whoever did not write the chart answers, with bar numbers, from the score and th
 4. Does the leader change inside a phrase, or one equal phrase get another treatment?
 5. Is there a bar on Easy or Medium where the waits look random?
 6. Does every new section feel new, is the drop heavier than what comes before, is the last stroke of the song cut?
-7. The faults of `MAPPING.md` §3.8.
+7. On Hard, Expert and Expert+, phrase by phrase: what is the figure of the two thumbs together, for how many bars does it stay, and when it changes, what changed in the music?
+8. Are the 16ths of Expert and Expert+ always in the same spot of the figure? Do they belong to a sound that you can name?
+9. Where are the calm bars and where is the peak? Does the peak stand where the song has it?
+10. The faults of `MAPPING.md` §3.8.
 
 Faults go back to the author; the chart is done when a reading finds none that matters.
 
@@ -134,7 +186,7 @@ The author knows what is coming and cannot judge («mapper blindness» [V2]); fr
 [B] [BSMG wiki, intermediate mapping](https://bsmg.wiki/mapping/intermediate-mapping.html) and [lower difficulties](https://bsmg.wiki/mapping/downmapping.html) · [R] [BeatLeader ranking criteria](https://beatleader.wiki/en/ranking/rules/criteria) · [G] GalaxyMaster, [what makes a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [S] [Skyler Wallace, guide to lower levels](https://github.com/SkylerWallace/bs-downmapper/blob/main/docs/mapping-guide.md) · [K] [Kisaragi Yukari, professional charter (CHUNITHM)](https://note.com/kisaragi_ykr/n/ne850ba974614) · [U] [Komugi, game with two lanes per hand](https://note.com/komugilake/n/n8c8d48188107) · [F] [Fushoku, Project Sekai charts](https://note.com/maengzombie/n/ne6e71861789a) · [Y] [Yutaro, charts for beginners](https://note.com/yutaro_sin42/n/n6abde54f5853) · [O] [Riverism on low levels of osu!](https://osu.ppy.sh/community/forums/topics/880746) and [osu! ranking criteria](https://osu.ppy.sh/wiki/en/Ranking_criteria/osu%21) · [H] Rock Band Network reductions, kept by the custom charters · [P] 2,920 reviews of maps read on [BeatSaver](https://beatsaver.com) and reviews of rhythm games on Steam.
 Videos, read as subtitles with the client's permission (23; these gave something): [V1] pishifat, [rhythm](https://www.youtube.com/watch?v=3BC_I2ufqC8) and [hitsounds and rhythm](https://www.youtube.com/watch?v=-DoZnsMzaMw), and [mapping advice](https://www.youtube.com/watch?v=B1BuW7Y5x2A) · [V2] [how ranked mappers choose rhythm](https://www.youtube.com/watch?v=5K2s_ZmBnaQ), Fruhead on [patterns](https://www.youtube.com/watch?v=HqP0bGWrkKc) and [testing](https://www.youtube.com/watch?v=qMsTXVv4nrY), Skyler Wallace, [critique](https://www.youtube.com/watch?v=2vOPCI99YmY) · [V3] MECH, [how I design maps](https://www.youtube.com/watch?v=0yb2KTXR7Vk) · [V4] [the secret to good rhythm games](https://www.youtube.com/watch?v=LTaGouotcF4) · [V5] Skyler Wallace, [second critique](https://www.youtube.com/watch?v=LzTN_ZrL_E4).
 Not read, because unreachable from here: Reddit, `officialmech.github.io`, the papers on automatic charting, the store reviews of Beatstar and Magic Tiles.
-[M] = measured here: note files of 50 maps of BeatSaver counted, nothing copied; the same tools on our 95 charts.
+[M] = measured here: note files of 50 maps of BeatSaver counted, nothing copied; the same tools on our 95 charts. [M2] = the same with 110 maps that players love and 138 that they vote down, and five loved ones read bar by bar.
 
 ## 5. What the first two songs taught
 Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an author per song, then a reader who had not written it, then repairs.
@@ -146,6 +198,14 @@ Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an au
 - **Check the song sheet against the finished mix** before you build on it: in both songs the reader found a step of the sheet that was wrong, and with it the same bar on three levels.
 - **The `tune` row of `ear.py` can be wrong.** In Iron Sunrise the synth swells back after each kick and the swells are read as strokes; in Mirrorball Fever soft pick-ups count more than clear chords. Then the sheet on top of the Hard score is the one to count against, and the `# ear:` line says so with the figures.
 - `tests/bot-check.mjs` wants paths relative to the repository.
+
+**Pixel Rush**, remade on all levels on 1 January 2027, upper levels first:
+- **The bar line was wrong** and nobody had seen it: everything strong fell on step 12. With `pickup` put right, half of the odd rhythms of the old charts turned out to be plain figures written a beat late.
+- **No separate track held the tune**, so every older chart of this song had followed drums and arpeggio. Written by hand from the picture of the mix, it showed that the song is made of five figures: call and answer in 8ths (A), the same over a gallop (B), threes (C, and both drops), a bass riff (D), a hook that starts after the beat (F).
+- **First the sums.** The rhythm of all five levels was decided in one table, bar by bar, before a single arrow: the lower level is a subset of the upper by construction, and the repeats are seen at a glance.
+- **Hands exchange, rhythm stays.** Bars 8-10 and 12-13 have the same rhythm with the thumbs exchanged: it feels new and is understood at once.
+- **16ths in two places only**: the pick-up at the end of the bar and the triplets of the stops. Everywhere else 8ths.
+- **Random polishing of arrows ruins gestures.** A program that changes one arrow at a time until the errors go away leaves a chart without errors and without shape. `thumbs.py` searches whole phrases and holds on to the gesture of the bar that came before with the same rhythm.
 
 ## 6. Ranking of the songs
 Made with `ear.py` on 1 January 2027, the farthest from the aims first: the order in which to remake them. Figures are Easy · Medium · Hard · Expert · Expert+. *Pace*: cuts that wait as long as the one before; *on the tune*: cuts on a strong note of the tune where there is one. The two remade songs are at the bottom; their tune figures are low for the reason given in section 5.

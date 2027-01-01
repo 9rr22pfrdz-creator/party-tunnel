@@ -628,8 +628,31 @@ def test_fuzz():
     check('40 nonsense charts are refused without a crash', not crashed, '; '.join(crashed[:5]))
 
 
+def test_plans():
+    """tools/thumbs.py: what the plan decides is in the score, and the movement it finds is one the validator accepts."""
+    import arrange as A
+    import thumbs as T
+    small = '# charting: 3\n@ L V 01-02 | R M 11-02\n 1 | 0 8 | 4 12\n 2 = x1\n 3 | 0:D0 4? 8 | 0:D0 12:W\n'
+    plan = T.read(small)
+    found, _ = T.solve('chiptune', 'normal', plan)
+    steps = lambda h, b: [k % 16 for k in sorted(found) if k // 16 == b and h in found[k]]
+    check('plan: the steps of each thumb are kept', steps('L', 1) == [0, 8] and steps('R', 1) == [4, 12])
+    check('plan: = x1 exchanges the thumbs', steps('L', 2) == [4, 12] and steps('R', 2) == [0, 8])
+    check('plan: only a stroke with ? may go', set(steps('L', 3)) | {4} == {0, 4, 8} and steps('R', 3) == [0, 12])
+    check('plan: a fixed gesture is obeyed', found[48]['L'][0] == 'D' and found[48]['R'][0] == 'D' and T.LINE[found[60]['R'][0]] == 'W')
+    for h in 'LR':
+        ways = [found[k][h][0][0] for k in sorted(found) if h in found[k]]
+        check('plan: thumb %s goes up and down in turn' % h, all(a != b for a, b in zip(ways, ways[1:])), ' '.join(ways))
+    for f in sorted(os.listdir(T.PLANS)):
+        name = f[:-4]
+        want = {(b[1], h): b[2][h] for b in T.read(open(os.path.join(T.PLANS, f), encoding='utf-8').read()) if b[0] == 'bar' for h in 'LR'}
+        score = A.parse(open(A.score_path(*name.split('.')), encoding='utf-8').read())
+        bad = [b for (b, h), w in want.items() if not {s for s, x in w if not x[3]} <= {n[0] for n in score.get(b, {}).get(h, [])} <= {s for s, _ in w}]
+        check('plan and score of %s have the same rhythm' % name, not bad, 'bars %s' % bad)
+
+
 if __name__ == '__main__':
-    for f in (test_base, test_speed, test_score, test_schema, test_scenes, test_runs, test_streams, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
+    for f in (test_base, test_speed, test_score, test_schema, test_scenes, test_runs, test_streams, test_global, test_view, test_document, test_warnings, test_set, test_fuzz, test_plans):
         try:
             f()
         except Exception as e:                       # noqa: BLE001  a crash is a failure of that block, not of the run
