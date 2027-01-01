@@ -71,6 +71,8 @@ def pack(diff, notes, **over):
          'musicEnd': END, 'beats': ANA['beats'], 'downbeats': ANA['downbeats'], 'sections': ANA['sections'],
          'events': ANA['events'], 'notes': notes}
     m.update(over)
+    if m.get('made') == 'score':
+        m['leadTime'] = V.lead_of(diff, m['bpm'], [n['t'] for n in notes])
     return m
 
 
@@ -149,7 +151,7 @@ def expect_warning(name, m, want, ana=None):
 def test_score():
     """The same scenes, on a chart that says it is a score."""
     pair = lambda a, b, la=0, lb=3: scene('hard', (0, 'L', la, 1, a), (0, 'R', lb, 1, b))
-    both = lambda m: dict(m, made='score')
+    both = lambda m: dict(m, made='score', leadTime=V.lead_of(m['difficulty'], m['bpm'], [n['t'] for n in m['notes']]))
     for name, m, want in (
             ('one up, one down', pair('U', 'D'), False), ('opening', pair('L', 'R', 1, 2), False), ('closing', pair('R', 'L'), False),
             ('closing, diagonal', pair('DR', 'DL'), False), ('both to the left', pair('L', 'L', 1), True), ('both to the right', pair('DR', 'R'), True)):
@@ -419,7 +421,7 @@ def test_global():
     expect('start: opening stroke not vertical', pack('hard', [dict(n, dir='L') if i == 0 else n for i, n in enumerate(sorted(n0, key=lambda n: n['t']))]), 'start', also=('turn', 'reset'))
     expect('end: not a double', pack('hard', [n for n in hard if not (n['hand'] == 'R' and n['t'] > 92.9)]), 'end')
     expect('end: too early', pack('hard', [n for n in hard if n['t'] < 91.0]), 'end', also=())
-    expect('end: in the fade', pack('hard', hard + [raw(48 * 16 - 6, 'L', 0, 1, 'D'), raw(48 * 16 - 6, 'R', 3, 1, 'D')]), 'end')
+    expect('end: no time to see the last cube split', pack('hard', hard + [raw(48 * 16 - 3, 'L', 0, 1, 'D'), raw(48 * 16 - 3, 'R', 3, 1, 'D')]), 'end')
     expect('end: easy wants D+D', pack('easy', [dict(n, dir='U') if n['t'] > 92.9 else n for n in BASE['easy']]), 'end', also=('reset',))
 
     st = scene('hard', *[(0, 'L', 0, 2, 'D'), (0, 'L', 0, 1, 'D')])['notes']
@@ -476,7 +478,7 @@ def with_camera(cam, boost, f, vanish=-0.34):     # -0.34: the lower view of lan
 
 def pair_view(diff, a, b, gap):
     notes = [dict(id=0, t=5.0, lane=a[0], row=a[1], hand='L', dir='D', chain=None), dict(id=1, t=5.0 + gap, lane=b[0], row=b[1], hand='L', dir='D', chain=None)]
-    return V.clear_views(notes, LEAD[diff])[1]
+    return V.clear_views(notes, V.HIDDEN_LEAD[diff])[1]
 
 
 def test_view():

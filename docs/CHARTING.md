@@ -11,8 +11,10 @@ Why it exists. The client and their friends, on the charts of 2026: «va a tempo
 | cuts on the beat | 86 · 78 · 61 · 49 · 46 % | 72 · 63 · 53 · 49 · 45 % |
 | bars with the rhythm of the bar 1, 2 or 4 before | 64 · 55 · 43 · 37 · 36 % | 44 · 38 · 38 · 32 · 33 % |
 | cuts per second | 1.2 · 1.7 · 2.5 · 3.4 · 3.8 | 1.4 · 2.1 · 3.0 · 3.9 · 4.7 |
+| cuts that stand on a stroke of the tune (30 of those maps, tracks separated by a program: rough) | 49 · 45 · 45 · 45 · 45 % | 34 · 36 · 37 · 39 · 41 % |
+| cuts that stand on the drums and on nothing of the tune (same) | 29 · 27 · 25 · 23 · 24 % | 37 · 35 · 35 · 33 · 31 % |
 
-So the first fault was not the timing and not even the melody alone: **our low levels hopped from sound to sound with uneven waits**, and the ear found neither a pulse nor a tune in the cuts. Also true, so that nobody overdoes it: electronic maps of Beat Saber lean on the drums too; they play the tune more as the level rises (strong notes of the tune that are cut: about 20 · 28 · 41 · 58 · 62 %).
+So the timing was right and two things were wrong: **our low levels hopped from sound to sound with uneven waits**, and **they stood on the tune a third of the time instead of half**. The ear found neither a pulse nor a tune in the cuts. Also true, so that nobody overdoes it: maps of electronic songs lean on the drums too (about 60 % of the cuts of Easy fall on a drum, often together with the tune), and nobody plays the whole tune on the low levels: of its strongest notes they cut about 23 · 30 · 39 · 50 · 56 %.
 
 ## 1. The idea
 1. **The player plays what you would hum.** Hum the phrase: those strokes get the cuts first. [K, O, U]

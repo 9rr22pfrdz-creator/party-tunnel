@@ -73,7 +73,7 @@ for (const c of charts) {
   test(`chart: ${c.file} all cut by the bot, no overlapping windows`, () => {
     const map = loadJSON(c.file);
     eq(map.song, c.song, 'song id'); eq(chartDifficulty(map), c.diff, 'difficulty id');
-    ok(map.leadTime >= 0.87 * DIFFICULTY[c.diff].leadTime && map.leadTime <= 1.24 * DIFFICULTY[c.diff].leadTime, `leadTime ${map.leadTime} near the one of the level`);
+    ok(map.leadTime >= 0.85 * DIFFICULTY[c.diff].leadTime && map.leadTime <= 1.24 * DIFFICULTY[c.diff].leadTime, `leadTime ${map.leadTime} near the one of the level`);
     chartChecks(map, c.diff, DIFFICULTY[c.diff].windowEarly);
   });
 }

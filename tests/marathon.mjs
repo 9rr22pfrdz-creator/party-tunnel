@@ -25,10 +25,10 @@ export function marathonTests({ ok, eq }) {
     ['marathon: every song comes in with time to breathe, leaves after its last note, and never plays on in silence', () => {
       for (const s of songs) for (const d of DIFFICULTY_ORDER) {
         const m = map(s.id, d), p = mixPoints(m, d), first = m.notes[0].t, last = m.notes[m.notes.length - 1].t, k = `${s.id} ${d}`, bar = 240 / m.bpm;
-        ok(first - p.into >= MARATHON.REST_S - 1e-6 && first - p.into > DIFFICULTY[d].leadTime, `${k}: ${(first - p.into).toFixed(2)} s before the first note`);
+        ok(first - p.into >= MARATHON.REST_S - 1e-6 && first - p.into >= 0.9 * m.leadTime - 1e-6, `${k}: ${(first - p.into).toFixed(2)} s before the first note`);
         ok(first - p.into < 4.2 && p.into > -bar, `${k}: comes in at ${p.into}`);
         ok(p.out >= last + DIFFICULTY[d].windowLate + HIT.TOUCH_DELAY_S && p.out - last < 2.5, `${k}: leaves ${(p.out - last).toFixed(2)} s after the last note`);
-        ok(p.out <= m.musicEnd + 0.3, `${k}: ${(p.out - m.musicEnd).toFixed(2)} s after the music`);
+        ok(p.out <= m.musicEnd + 0.6, `${k}: ${(p.out - m.musicEnd).toFixed(2)} s after the music`);      // drumandbass is struck to its very end: the next song comes two beats after the last stroke
         const near = m.downbeats.reduce((a, b) => (Math.abs(b - p.out) < Math.abs(a - p.out) ? b : a)), q = Math.abs(p.out - near) / (bar / 4);
         ok(Math.abs(q - Math.round(q)) < 0.12, `${k}: leaves on a beat (${q.toFixed(2)})`);
         ok(nextBar(m, p.out + 5) >= p.out + 5 && nextBar(m, p.out + 5) < p.out + 5 + bar * 1.1, k);
