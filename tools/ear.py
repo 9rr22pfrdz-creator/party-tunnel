@@ -4,6 +4,7 @@
     python3 tools/ear.py                    all songs, one line per chart
     python3 tools/ear.py nudisco            the five charts of a song, and where they miss the aims
     python3 tools/ear.py nudisco.easy --bars       phrase by phrase: the tune, the drums, the cuts (x = a cut that stands on neither)
+    python3 tools/ear.py nudisco.easy --sound F.mp3      the song with a tick on every cut (--alone, --half)
     python3 tools/ear.py nudisco --check    exit status 1 if an aim is missed without a line `# ear: <word> - <reason>` in the score
 
 The words and the aims are explained in docs/CHARTING.md; a word explained in the score (`last` in the one of expertplus) is no longer held against the chart. They come from 50 well-loved maps of Beat Saber measured with the same ear.
@@ -80,6 +81,22 @@ def after_last(song, last):
             if rise[i] >= rise[max(0, i - 9):i + 10].max() and rise[i] > LATE * ref]
 
 
+def sound(song, r, out, alone, half):
+    """The song with a tick on every cut, to be judged by ear."""
+    sr = 44100
+    y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(ROOT / 'assets' / 'audio' / (song + '.mp3')), '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'],
+                                     capture_output=True, check=True).stdout, np.float32)
+    y = np.zeros_like(y) if alone else y * .55
+    n = int(.045 * sr)
+    for t in sorted({n_['t'] for n_ in r['map']['notes']}):
+        i = int(t * sr)
+        k = min(n, len(y) - i)
+        u = np.arange(k) / sr
+        y[i:i + k] += .5 * np.sin(2 * np.pi * 1800 * u) * np.exp(-u * 90)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(sr), '-i', '-'] + (['-af', 'atempo=0.5'] if half else []) + ['-b:a', '160k', out],
+                   input=np.clip(y, -1, 1).astype(np.float32).tobytes(), check=True)
+
+
 def misses(r, level):
     i = LEVELS.index(level)
     return [(k, r[k], aim[i], what) for k, (aim, sign, what) in AIMS.items() if sign * (r[k] - aim[i]) < -.005]
@@ -100,6 +117,9 @@ def main():
     ap.add_argument('--bars', action='store_true')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--file', help='a map written elsewhere (one chart)')
+    ap.add_argument('--sound', metavar='OUT.mp3', help='writes the song with a tick on every cut (one chart)')
+    ap.add_argument('--alone', action='store_true', help='with --sound: the ticks without the song')
+    ap.add_argument('--half', action='store_true', help='with --sound: at half speed')
     o = ap.parse_args()
     songs = [s['id'] for s in json.loads((ROOT / 'songs.json').read_text())['songs']]
     todo = [(n.split('.')[0], n.split('.')[1:] or LEVELS) for n in o.names] or [(s, LEVELS) for s in songs]
@@ -118,6 +138,8 @@ def main():
             bad += sum(k not in said for k, *_ in miss)
             if o.bars:
                 bars(song, level, r)
+            if o.sound:
+                sound(song, r, o.sound, o.alone, o.half)
         late = after_last(song, r['last']) if not o.file else []
         if late and 'last' in said:
             print('      last: explained in the score')

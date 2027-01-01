@@ -18,7 +18,7 @@ So the timing was right and two things were wrong: **our low levels hopped from 
 
 ## 1. The idea
 1. **The player plays what you would hum.** Hum the phrase: those strokes get the cuts first. [K, O, U]
-2. **One line at a time.** A phrase has one leader. Change leader only where the music changes, never inside a phrase. [B, R]
+2. **One line at a time.** A phrase has one leader. Change leader only where the music changes, never inside a phrase (only a fill that plainly covers the tune may take the end of it). [B, R, V1]
 3. **A pulse the body can hold.** The waits between cuts are equal until the tune has a reason to break them. The break is the event.
 4. **A lower level is the same line with fewer notes**, never another line and never a random half of it. [S, R]
 5. **The last stroke of the song is cut, by both thumbs, on all levels.** Nothing strikes after it. [client]
@@ -32,8 +32,8 @@ Write it as comments (`#`) at the top of `tools/scores/<song>.hard.txt`. Look at
     python3 tools/ear.py <song>.hard --bars         tune, kick, snare and the cuts there are now, phrase by phrase
     python3 tools/arrange.py <song>.hard --dry --show        every instrument under the chart
 
-and fill in one line per section: `bars | leader | its steps | what the drums do | intensity 1-5 | the moment to remember`. Then three more lines: **the hook** (the 1 or 2 bars people would recognise the song by, step by step), **the key moments** (first beat, each drop, each stop, each new instrument), **the last stroke** (bar:step, from the sound, not from the grid).
-The tables are estimates: a tune the separation lost shows as an empty row (`MAPPING.md` §3.8, faults 9, 10, 13). Check whatever looks strange in the sound itself.
+and fill in one line per section: `bars | leader | its steps | what the drums do | repeats bars ... and what is different | intensity 1-5 | the moment to remember`. Give the 5 first, to the strongest section, then go down from there: the last chorus or drop is above the first. [V2] Then three more lines: **the hook** (the 1 or 2 bars people would recognise the song by, step by step), **the key moments** (first beat, each drop, each stop, each new instrument), **the last stroke** (bar:step, from the sound, not from the grid).
+The tables are estimates: a tune the separation lost shows as an empty row (`MAPPING.md` §3.8, faults 9, 10, 13). Check whatever looks strange in the sound itself; voices above all, slowed down or on the spectrum: they start late and swell.
 
 ### Step 2. Who leads, phrase by phrase
 Take the first that is really there and can be heard in the full song, not only in its own track:
@@ -43,9 +43,10 @@ Take the first that is really there and can be heard in the full song, not only 
 
 - If the drop's star *is* the kick or the bass (phonk, dubstep, hardstyle kicks between two tunes), it leads there. Say so in the sheet. [K]
 - When a new instrument enters and the ear goes to it, the cuts go to it too, from that bar. [P]
-- **The leader is silent for a beat or more**: the clearest drum fills the hole, on the beat. At most two lines in a phrase. [F]
+- **The leader is silent, or holds one note, for a beat or more**: the clearest drum fills the hole, on the beat. At most two lines in a phrase. [F, V1] Leave the hole empty when the drum would come just before the strong note of the phrase and steal its weight, or would glue two phrases together. [V2]
 - Hard and above may give the second line to the other thumb for a whole section (the client likes one thumb on the drums and one on the melody). On Easy and Medium the two thumbs share **one** line.
-- An equal phrase is treated the same way every time. If you skip a note of the tune, skip it in every equal bar. [P]
+- An equal phrase is treated the same way every time. If you skip a note of the tune, skip it in every equal bar. [P] When the tune comes back over other drums, or with a new voice on top, keep its steps and change only the cuts where the music changed: the player must feel the difference that the ear hears. [V1, V2]
+- Between two notes of the tune that count the same, cut the one with the sharper attack: the cut feels more in time.
 
 ### Step 3. The rhythm of each level
 Write **hard first**, then expert and expertplus by adding, normal and easy by taking away (92 % of the cuts of a level exist one level up: keep the steps, change arrows and lanes freely).
@@ -63,10 +64,13 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
 - **When you thin a phrase out**, keep: its first note, the note on the strongest beat, the highest or longest note, the accent that makes the hook. Take out first: passing notes between two beats, repeats of the same pitch, fills. Simplify reach and arrows before breaking the rhythm. [S, H]
 - **Many notes close together are welcome** (the client enjoys a row of blocks seen from afar and cut one after the other): prefer a steady run of 6-12 cuts to three pairs with holes. Steady runs are also easier than they look.
-- Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest. [K, P]
+- **Easy: 2 or 3 cuts in sight, never more than 4.** People who have never played drown in more [V3: «players get overwhelmed when there's more than two notes on screen at a time»]; at 2.2 s in sight that is 1.1-1.4 cuts a second. Single cuts far apart are no easier, they have no flow [V4]: in most phrases put one short run on consecutive beats (3-5 cuts), then a rest. The long rows are for Hard and above.
+- **Announce a change of wait**: on the cut where the pace changes, change lane or figure too; the player goes on with the old pace until something tells otherwise. After an off-beat figure, up to Hard, one plain bar. [V2, V3]
+- Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest, least of all in the first half of the song. [K, P, V2]
 
 ### Step 4. Arrows, lanes, doubles
-`MAPPING.md` §3.6, §3.9 and §3.10 as they are. In short: each thumb alternates; the tune's pitch goes up, the block goes up; the drums stay low and straight; a repeated phrase keeps its rhythm and comes back mirrored or a little richer; doubles only on the strongest strokes, the same stroke always the same way. Every section has one figure of its own.
+`MAPPING.md` §3.6, §3.9 and §3.10 as they are. In short: each thumb alternates; the tune's pitch goes up, the block goes up; the drums stay low and straight; a repeated phrase keeps its rhythm and comes back mirrored or a little richer; doubles only on the strongest strokes, the same stroke always the same way. Every section has one figure of its own: it starts on the leader's first stroke, never one cut before, and two different leaders next to each other do not get the same figure. [V1]
+Where drums fill in under a tune, lanes and heights go on following the tune; low and straight is for drums that lead alone. On Easy and Medium the two blocks of a double stand on the same row, or they do not look like one stroke. On Hard and above a special sound that returns (a boom, a scream) keeps the same thumb for its section. [V2]
 
 ### Step 5. The end
 1. Find the last stroke in the sound (spectrum with the 16ths drawn over it, not the tables). It may be off the 8ths: allowed for that cut on all levels.
@@ -74,11 +78,15 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 3. `python3 tools/ear.py <song>` prints `last:` if anything still strikes after the last cut. If it is music (a bass that goes on, echoes), take it out of the sound with `tailCuts` in `tools/song_edits.json`; if the last stroke sits in the final fade, shorten it with `fade`. Keep 1-3 s of tail. If it is only the breath of the last chord, write `# ear: last - why` in the expertplus score.
 
 ### Step 6. Speed
-Nothing to choose: `arrange.py` writes `leadTime` from the density and the BPM (`lead_of`, `MAPPING.md` §4.4). Roomy slow songs come slower, dense quick ones faster, on every level. If a chart looks too fast or too empty, it is usually the rhythm that is wrong.
+Nothing to choose: `arrange.py` writes `leadTime` from the density and the BPM (`lead_of`, `MAPPING.md` §4.4). Roomy slow songs come slower, dense quick ones faster, on every level. If a chart looks too fast or too empty, it is usually the rhythm that is wrong. The opposite fault exists: blocks seen for too long tempt the player to cut early and blur the beat [V5]. If testers cut early through a whole level, shorten the middle of that level in `js/config.js` before touching its charts.
 
 ### Step 7. Does it sound like the song?
     python3 tools/ear.py <song>                 the five charts against the aims
     python3 tools/ear.py <song>.easy --bars     where it goes wrong
+
+    python3 tools/ear.py <song>.easy --sound F.mp3            the song with a tick on every cut (--alone: the ticks only; --half: at half speed)
+
+Numbers do not hear. Somebody listens to the start, the middle and the end, Easy first: do the ticks alone sound like this song?
 
 | word | what | Easy · Medium · Hard · Expert · Expert+ |
 |---|---|---|
@@ -110,13 +118,20 @@ Whoever did not write the chart answers, with bar numbers, from the score and th
 
 Faults go back to the author; the chart is done when a reading finds none that matters.
 
+### Step 10. Somebody new plays it
+The author knows what is coming and cannot judge («mapper blindness» [V2]); friends are kind. Give Easy to somebody who has never played, without explaining, and watch: note the bars where they stop, hesitate or cut early on the first try. Then ask about those bars, and ask them to hum what they were cutting. A tester judges only levels near their own.
+
 ## 3. Where the sources disagree
 - *Tune or drums on the low levels?* The wiki's page on lower levels wants simplicity and a clear beat first; the Japanese charters, osu! and the players want the tune. Both are kept by taking **the notes of the tune that fall on the beat**, and drums only in the holes.
 - *Only on the beat on Easy?* Yes, except the hook's own accent.
 - *Exact repeats?* Same rhythm; mirrored or a little richer the second time.
-- *The last note on the last stroke*: no guide says it in so many words. It is the client's rule, and players do complain of it on BeatSaver («you can't hit the last note»).
+- *Start from the drums?* Two video guides for new mappers do, because drums are easier to place; it is the habit our players complain about. The client's rule stands.
+- *Cuts that are in no sound, to add a rhythm of one's own?* One osu! teacher likes them. Not here.
+- *Two cuts the same way on the low levels?* One mapper allows them for beginners. The client does not want them.
+- *The last note on the last stroke*: no guide says it in so many words, and none of the 23 videos. It is the client's rule, and players do complain of it on BeatSaver («you can't hit the last note»).
 
 ## 4. Sources
 [B] [BSMG wiki, intermediate mapping](https://bsmg.wiki/mapping/intermediate-mapping.html) and [lower difficulties](https://bsmg.wiki/mapping/downmapping.html) · [R] [BeatLeader ranking criteria](https://beatleader.wiki/en/ranking/rules/criteria) · [G] GalaxyMaster, [what makes a good map](https://docs.google.com/document/d/1E-BG62Y1BEsb0Vs6Lv7wErIY-zefeLkrfsTOwSc_EMY) · [S] [Skyler Wallace, guide to lower levels](https://github.com/SkylerWallace/bs-downmapper/blob/main/docs/mapping-guide.md) · [K] [Kisaragi Yukari, professional charter (CHUNITHM)](https://note.com/kisaragi_ykr/n/ne850ba974614) · [U] [Komugi, game with two lanes per hand](https://note.com/komugilake/n/n8c8d48188107) · [F] [Fushoku, Project Sekai charts](https://note.com/maengzombie/n/ne6e71861789a) · [Y] [Yutaro, charts for beginners](https://note.com/yutaro_sin42/n/n6abde54f5853) · [O] [Riverism on low levels of osu!](https://osu.ppy.sh/community/forums/topics/880746) and [osu! ranking criteria](https://osu.ppy.sh/wiki/en/Ranking_criteria/osu%21) · [H] Rock Band Network reductions, kept by the custom charters · [P] 2,920 reviews of maps read on [BeatSaver](https://beatsaver.com) and reviews of rhythm games on Steam.
-Not read, because unreachable from here: video guides, Reddit, `officialmech.github.io`, the papers on automatic charting, the store reviews of Beatstar and Magic Tiles.
+Videos, read as subtitles with the client's permission (23; these gave something): [V1] pishifat, [rhythm](https://www.youtube.com/watch?v=3BC_I2ufqC8) and [hitsounds and rhythm](https://www.youtube.com/watch?v=-DoZnsMzaMw), and [mapping advice](https://www.youtube.com/watch?v=B1BuW7Y5x2A) · [V2] [how ranked mappers choose rhythm](https://www.youtube.com/watch?v=5K2s_ZmBnaQ), Fruhead on [patterns](https://www.youtube.com/watch?v=HqP0bGWrkKc) and [testing](https://www.youtube.com/watch?v=qMsTXVv4nrY), Skyler Wallace, [critique](https://www.youtube.com/watch?v=2vOPCI99YmY) · [V3] MECH, [how I design maps](https://www.youtube.com/watch?v=0yb2KTXR7Vk) · [V4] [the secret to good rhythm games](https://www.youtube.com/watch?v=LTaGouotcF4) · [V5] Skyler Wallace, [second critique](https://www.youtube.com/watch?v=LzTN_ZrL_E4).
+Not read, because unreachable from here: Reddit, `officialmech.github.io`, the papers on automatic charting, the store reviews of Beatstar and Magic Tiles.
 [M] = measured here: note files of 50 maps of BeatSaver counted, nothing copied; the same tools on our 95 charts.
