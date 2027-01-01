@@ -574,31 +574,29 @@ export function audioClockTests({ ok, eq, near }) {
       eq((await until(a, a.unlock()))[0], true); eq(made.length, 2, 'the tap wakes it');
       a.stopPreview(0);
     }],
-    ['audio: the faint tick of a cut: on the beat when a little early, at once otherwise, never late, as loud as the music lets it', async () => {
+    ['audio: the blow of a cut: one sound for every block, at the very moment of the cut, as loud as the music lets it', async () => {
       const AudioEngine = await loadEngine();
       realT = 50;
       const data = new Float32Array(48000 * 20);
-      for (let i = 48000 * 10; i < data.length; i++) data[i] = (i % 2 ? 1 : -1) * 0.05;           // 10 s of silence, then treble
+      for (let i = 48000 * 10; i < data.length; i++) data[i] = 0.2 * Math.sin(i / 12);             // 10 s of silence, then 640 Hz
       const song = { duration: 20, sampleRate: 48000, getChannelData: () => data }, a = new AudioEngine({ hitSound: 'light' });
       await a.unlock();
       const ctx = current, last = () => ctx.sources[ctx.sources.length - 1], to = (s) => { realT += s - a.songTime(); a.songTime(); };
-      eq(a.hit({ t: 1, hand: 'L' }), 0, 'no song, no tick');
+      eq(a.hit(), 0, 'no song, no sound');
       a.play(song, { leadIn: 1 });
       to(4);
-      const quiet = a.hit({ t: 4.04 + LAT, hand: 'L' }), beat = ctx.sources.find((x) => x.buffer === song).startArgs.when + 4.04 + LAT, s = last();
-      ok(quiet > 0 && quiet < 0.05, `soft in the silence (${quiet})`);
-      near(s.startArgs.when, beat, 1e-6, 'on the beat of the note'); ok(s.playbackRate.value < 1, 'the left thumb is a little lower');
-      a.hit({ t: 4.3, hand: 'R' }); near(last().startArgs.when, ctx.currentTime, 1e-9, 'very early: at once'); ok(last().playbackRate.value > 1);
-      a.hit({ t: 3.95, hand: 'R' }); near(last().startArgs.when, ctx.currentTime, 1e-9, 'late: at once');
+      const quiet = a.hit(), one = last();
+      ok(quiet > 0 && quiet < 0.1, `soft in the silence (${quiet})`);
+      eq(one.startArgs.when, 0, 'now, whatever the beat'); eq(one.playbackRate.value, 1);
       to(12);
-      const loud = a.hit({ t: 12, hand: 'L' }), twin = a.hit({ t: 12, hand: 'R' });
-      ok(loud > 2 * quiet && loud <= 0.15, `it follows the music (${loud})`); ok(twin < loud, 'the two of a double do not add up');
-      a.setHitSound('strong'); ok(a.hit({ t: 12.1, hand: 'L' }) > 2 * loud - 1e-9);
+      const loud = a.hit();
+      ok(loud > 2 * quiet && loud <= 0.3, `it follows the music (${loud})`); ok(last().buffer === one.buffer, 'always the same sound'); eq(last().startArgs.when, 0);
+      a.setHitSound('strong'); ok(a.hit() > 1.4 * loud);
       const n = ctx.sources.length;
-      a.setHitSound('off'); eq(a.hit({ t: 12.1, hand: 'L' }), 0); a.hitSample(); eq(ctx.sources.length, n, 'off is silent');
+      a.setHitSound('off'); eq(a.hit(), 0); a.hitSample(); eq(ctx.sources.length, n, 'off is silent');
       a.setHitSound('light'); a.hitSample(); eq(ctx.sources.length, n + 1);
-      a.setOffsetMs(150); eq(a.hit({ t: 12.2, hand: 'L' }), 0, 'wireless headphones: no tick rather than a late one');
-      a.setOffsetMs(0); a.pause(); eq(a.hit({ t: 12.3, hand: 'L' }), 0, 'paused');
+      a.setOffsetMs(200); eq(a.hit(), 0, 'wireless headphones: none rather than a late one');
+      a.setOffsetMs(0); a.pause(); eq(a.hit(), 0, 'paused');
     }],
   ];
 }

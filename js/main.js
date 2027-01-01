@@ -904,7 +904,7 @@ function onFinish() {
 
 function handleEvent(ev) {
   switch (ev.type) {
-    case 'cut': haptics.cut(ev.note, ev.info.quality); safe(() => audio.hit(ev.note)); safe(() => renderer.noteCut(ev.note, ev.info)); break;
+    case 'cut': haptics.cut(ev.note, ev.info.quality); safe(() => audio.hit()); safe(() => renderer.noteCut(ev.note, ev.info)); break;
     case 'bad': haptics.bad(); safe(() => renderer.noteBadCut(ev.note, ev.info)); break;
     case 'miss': safe(() => renderer.noteMissed(ev.note)); break;
     case 'fail': onFail(); break;

@@ -11,7 +11,7 @@
 //   audio.levels() -> { bass, mid, high, rms } 0..1
 //   audio.playPreview(buf, start, dur, { rate }) / audio.setPreviewRate(r) / audio.stopPreview()
 //   audio.sfx('cut' | 'tick')           // the sounds of the menus
-//   audio.setHitSound('off' | 'light' | 'strong') / audio.hit(note)   // the faint tick of a note that is cut
+//   audio.setHitSound('off' | 'light' | 'strong') / audio.hit()   // the faint blow of a block that is cut
 //   audio.setBackground(hidden)         // on visibilitychange, pagehide, pageshow
 //
 // iOS Safari specifics handled here: unlock with a 1-sample silent buffer inside
@@ -76,13 +76,14 @@ const SFX = {                    // bands of noise: [from Hz, to Hz, seconds, vo
   tick: [[4200, 2200, 0.06, 0.16]],
 };
 
-// The tick of a cut (asked by the client: «una cosa molto poco percettibile»). High, glassy and short: measured on the 19 songs, at the
-// moments of the cuts a pure tick of 20 ms up there is heard over the drums with a third of the level that a click of noise needs.
-// It follows the music: TICK.follow x how much treble there is at that very moment, so it stays just above it, in a drop and in a break.
-const TICK = { low: 0.025, high: 0.15, follow: 1.5, S: 0.07, pitch: { L: 0.94, R: 1.05 } };
-const TICK_GAIN = { off: 0, light: 1, strong: 2.2 };
-const TICK_WAIT_S = 0.05;        // a cut this early is heard on the beat; earlier than that, at once
-const TICK_LATE_S = 0.12;        // sound that reaches the ear later than this (wireless headphones): better no tick than a late one
+// The blow of a cut, the same for every block, at the very moment of the cut: the block makes it, not the song. In time or not is up
+// to the player (the client, 1 January 2027: «come se fosse il cubo che viene tagliato che fa il suono… una cosa più grave… l'impatto
+// contro il cubo»; and very faint). A low body that falls, a harder one above it, and a little dust of noise; nothing that rings.
+// Its level follows the music: BLOW.follow x what the song has between 250 and 1500 Hz in that moment. Measured on the 19 songs, at
+// the cuts the body stands some 3 dB over the music around 300 Hz, and the sum keeps within full scale.
+const BLOW = { S: 0.15, low: 0.07, high: 0.3, follow: 1.7, band: [250, 1500], look: 0.03 };
+const BLOW_GAIN = { off: 0, light: 1, strong: 1.5 };
+const BLOW_LATE_S = 0.14;        // sound that reaches the ear later than this (wireless headphones): better none than a late one
 
 /** Value of the ramps [[time, value], ...] at time t. */
 function levelAt(env, t) {
@@ -152,8 +153,7 @@ export class AudioEngine {
     this._gain = null;            // the fades of _src, and their ramps
     this._env = null;
     this._rate = 1;               // song seconds per real second
-    this._tickGain = TICK_GAIN[opts.hitSound] ?? TICK_GAIN.light;
-    this._tickT = -1;             // note of the last tick
+    this._blowGain = BLOW_GAIN[opts.hitSound] ?? BLOW_GAIN.light;
     this._T0 = 0;                 // context time at which music position 0 is played into the graph
     this._frozen = 0;             // songTime while not playing
     this._floor = -Infinity;      // monotonic guard
@@ -488,7 +488,7 @@ export class AudioEngine {
     if (this._pv) { clearTimeout(this._pv.timer); this._pv.cycles = []; }
     this._src = this._gain = this._failSrc = null;
     if (this._tail) { clearTimeout(this._tail.timer); this._tail = null; }
-    this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = this._tickBuf = null;
+    this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = this._blowBuf = null;
     this.ctx = null;
     ctx.onstatechange = null;                        // our own doing: not an interruption
     setSession('auto');                              // or WebKit keeps the session: see the top of the file
@@ -1095,60 +1095,62 @@ export class AudioEngine {
     return this._noise;
   }
 
-  // ---- the tick of a cut ------------------------------------------------------------
-  setHitSound(id) { this._tickGain = TICK_GAIN[id] ?? TICK_GAIN.light; }
+  // ---- the blow of a cut ------------------------------------------------------------
+  setHitSound(id) { this._blowGain = BLOW_GAIN[id] ?? BLOW_GAIN.light; }
 
-  /** The tick, made once. */
-  _tick() {
-    if (!this._tickBuf) {
-      const ctx = this.ctx, sr = ctx.sampleRate, n = Math.ceil(TICK.S * sr);
-      this._tickBuf = ctx.createBuffer(1, n, sr);
-      const d = this._tickBuf.getChannelData(0), w = 2 * Math.PI / sr;
+  /** The sound, made once: always the same. */
+  _blow() {
+    if (!this._blowBuf) {
+      const ctx = this.ctx, sr = ctx.sampleRate, n = Math.ceil(BLOW.S * sr), W = (2 * Math.PI) / sr;
+      this._blowBuf = ctx.createBuffer(1, n, sr);
+      const d = this._blowBuf.getChannelData(0), pole = (hz) => 1 - Math.exp(-W * hz), hi = pole(2600), lo = pole(700);
+      let x = 7, a = 0, b = 0, c = 0, p = 0, q = 0, top = 0;
       for (let i = 0; i < n; i++) {
-        const s = i / sr, end = Math.min(1, (n - i) / (0.01 * sr));
-        d[i] = end * Math.min(1, s / 0.0004) * (0.66 * Math.sin(w * 6300 * i) * Math.exp(-s / 0.018) + 0.34 * Math.sin(w * 3350 * i) * Math.exp(-s / 0.012));
+        const t = i / sr;
+        x = (x * 16807) % 2147483647;                                          // noise, the same each time
+        a += hi * (x / 1073741823.5 - 1 - a); b += hi * (a - b); c += lo * (b - c);      // 700-2600 Hz
+        p += W * (240 + 230 * Math.exp(-t / 0.016)); q += W * (700 + 360 * Math.exp(-t / 0.012));
+        d[i] = Math.min(1, t / 0.0006, (n - i) / (0.02 * sr))
+          * (0.9 * Math.sin(p) * Math.exp(-t / 0.05) + 0.9 * Math.sin(q) * Math.exp(-t / 0.026) + 3.2 * (b - c) * Math.exp(-t / 0.015));
+        top = Math.max(top, Math.abs(d[i]));
       }
+      for (let i = 0; i < n; i++) d[i] /= top || 1;
     }
-    return this._tickBuf;
+    return this._blowBuf;
   }
 
-  /** How much treble the music has in the 20 ms from song position t (the size of the steps from sample to sample). */
-  _treble(t) {
-    const b = this._buffer;
-    if (!b) return 0;
-    const d = b.getChannelData(0), from = Math.max(1, Math.floor(t * b.sampleRate)), to = Math.min(d.length, from + Math.floor(0.02 * b.sampleRate));
-    let sum = 0;
-    for (let i = from; i < to; i++) { const x = d[i] - d[i - 1]; sum += x * x; }
+  /** How loud the song is in BLOW.band from position t (s) on. */
+  _body(t) {
+    const buf = this._buffer;
+    if (!buf) return 0;
+    const d = buf.getChannelData(0), sr = buf.sampleRate, from = Math.max(0, Math.floor(t * sr)), to = Math.min(d.length, from + Math.floor(BLOW.look * sr));
+    const lo = 1 - Math.exp((-2 * Math.PI * BLOW.band[0]) / sr), hi = 1 - Math.exp((-2 * Math.PI * BLOW.band[1]) / sr);
+    let p = 0, q = 0, sum = 0;
+    for (let i = from; i < to; i++) { p += hi * (d[i] - p); q += lo * (p - q); sum += (p - q) * (p - q); }
     return to > from ? Math.sqrt(sum / (to - from)) : 0;
   }
 
-  /**
-   * A note was cut: a faint tick. Together with the note's own beat in the music when the cut came a little early, at once otherwise.
-   * @param {{ t: number, hand: 'L'|'R' }} note  @returns {number} its level, 0 = none
-   */
-  hit(note) {
+  /** A block was cut, now. @returns {number} the level of its sound, 0 = none */
+  hit() {
     const ctx = this.ctx;
-    if (!this._tickGain || !ctx || ctx.state !== 'running' || this.state !== 'playing' || this._latency() + this._offset > TICK_LATE_S) return 0;
-    const now = ctx.currentTime, beat = this._T0 + note.t / this._rate, twin = Math.abs(note.t - this._tickT) < 0.02;
-    this._tickT = note.t;
-    const level = this._tickGain * clamp(TICK.follow * this._treble(note.t), TICK.low, TICK.high) * (twin ? 0.7 : 1);
-    this._ring(beat > now && beat - now <= TICK_WAIT_S ? beat : now, level, TICK.pitch[note.hand] || 1);
+    if (!this._blowGain || !ctx || ctx.state !== 'running' || this.state !== 'playing' || this._latency() + this._offset > BLOW_LATE_S) return 0;
+    const level = this._blowGain * clamp(BLOW.follow * this._body((ctx.currentTime - this._T0) * this._rate), BLOW.low, BLOW.high);
+    this._strike(level);
     return level;
   }
 
-  /** The tick alone: to hear what was chosen in the settings. */
-  hitSample() { if (this._tickGain && this.ctx && this.ctx.state === 'running') this._ring(this.ctx.currentTime, this._tickGain * 0.1, 1); }
+  /** The sound alone: to hear what was chosen in the settings. */
+  hitSample() { if (this._blowGain && this.ctx && this.ctx.state === 'running') this._strike(this._blowGain * 0.22); }
 
-  _ring(at, level, pitch) {
+  _strike(level) {
     try {
       const ctx = this.ctx, s = ctx.createBufferSource(), g = ctx.createGain();
-      s.buffer = this._tick();
-      s.playbackRate.value = pitch;
+      s.buffer = this._blow();
       g.gain.value = level;
       s.connect(g);
       g.connect(this._master);                       // past the analyser: the picture does not dance to it
       s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
-      s.start(at);
+      s.start();
     } catch (e) { /* never worth an error in a song */ }
   }
 
