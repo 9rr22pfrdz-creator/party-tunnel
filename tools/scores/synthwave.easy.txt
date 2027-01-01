@@ -71,4 +71,4 @@ tackda = 4 U11, 10 D02
 39 | 0 DO00, 12 UI01       | 2 U02, 8 DO00, 12 UI01
 # the last drum hit; the last three notes of the riff
 40 | 0 DO00                | 0 DO00
-41 | 8 U01, 14 D00         | 2 U01, 14 D00
+41 | 8 U01, 15 D00         | 2 U01, 15 D00

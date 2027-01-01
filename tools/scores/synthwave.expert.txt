@@ -103,4 +103,4 @@ fall   = 2 UO02, 5 DI11, 8 O01, 10 I00, 14 UO11
 39 | 0 D00, 4 U01, 7 D01, 9 U01, 11 D01, 13 U01, 15 D01 | 2 U02, 5 DI11, 8 O01, 10 UI01, 12 DO01, 14 UI01
 # the last drum hit; then left = the end of the riff, right = the C# behind it, a silent beat, both down on the last B
 40 | -                     | 0 D01, 9 U02
-41 | 2 U01, 5 D02, 8 U01, 14 D00 | 6 D01, 9 UO01, 14 D00
+41 | 2 U01, 5 D02, 8 U01, 15 D00 | 6 D01, 9 UO01, 15 D00

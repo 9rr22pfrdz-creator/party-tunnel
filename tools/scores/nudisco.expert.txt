@@ -98,4 +98,5 @@ drun    = 3 DI01, 5 UO01, 7 DI02, 9 U02
 42 | 0 D02, 9 U01, 12 DO01   | 4 D02, 8 U01, 13 DO01
 43 | 4 I01, 8 UO01           | 4 I01, 10 UO01, 12 DI01, 15 UO02
 # the question of the drop once more, as it was in Difficile, and both thumbs close it
-44 | 0 D00, 4 U01, 10 D01   | 3 D01, 7 U02, 10 D01
+44 | 0 D00, 4 U01, 10 D01, 15 U01 | 3 D01, 7 U02, 10 D01, 15 U02
+45 | 3 D00                  | 3 D00

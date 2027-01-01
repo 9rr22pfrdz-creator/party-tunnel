@@ -186,6 +186,18 @@ def test_base():
     check('the copied bars are found', any(x['lag'] == 16 and x['b0'] == 28 and x['b1'] == 35 and x['copied'] for x in rep), str(rep))
 
 
+# ---- 0. the speed of the blocks ---------------------------------------------------------
+def test_speed():
+    line = lambda nps: [i / nps for i in range(200)]
+    for d in V.DIFFS:
+        mid = V.lead_of(d, 135, line(V.LEAD_NPS[d]))
+        check(d + ': a middling chart runs at the speed of the level', abs(mid - LEAD[d]) < 0.026, str(mid))
+        check(d + ': more notes, faster', V.lead_of(d, 135, line(1.3 * V.LEAD_NPS[d])) < mid)
+        check(d + ': slower song, slower blocks', V.lead_of(d, 100, line(V.LEAD_NPS[d])) > mid)
+        ends = V.lead_of(d, 250, line(3 * V.LEAD_NPS[d])), V.lead_of(d, 60, line(V.LEAD_NPS[d] / 3))
+        check(d + ': it stays near the level', 0.85 * LEAD[d] < ends[0] and ends[1] < 1.25 * LEAD[d], str(ends))
+
+
 # ---- 1. format -----------------------------------------------------------------------
 def test_schema():
     m = pack('hard', BASE['hard'])
@@ -615,7 +627,7 @@ def test_fuzz():
 
 
 if __name__ == '__main__':
-    for f in (test_base, test_score, test_schema, test_scenes, test_runs, test_streams, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
+    for f in (test_base, test_speed, test_score, test_schema, test_scenes, test_runs, test_streams, test_global, test_view, test_document, test_warnings, test_set, test_fuzz):
         try:
             f()
         except Exception as e:                       # noqa: BLE001  a crash is a failure of that block, not of the run

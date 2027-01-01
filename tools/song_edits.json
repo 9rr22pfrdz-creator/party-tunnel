@@ -8,7 +8,8 @@
       "jump": {
         "from": 20,
         "to": 12
-      }
+      },
+      "fade": 0.5
     },
     "phonk1": {
       "file": "drift_phonk__130_bpm.wav",
@@ -37,7 +38,8 @@
       "jump": {
         "from": 33,
         "to": 21
-      }
+      },
+      "fade": 0.55
     },
     "synthwave": {
       "file": "synthwave__outrun__108_bpm.wav",
@@ -98,13 +100,20 @@
       "file": "neurofunk_drum_and_bass__174_bpm.wav",
       "sha256": "349bc462f3e60fde019b7ff69368516e0dd20ab54e88ccb978d1630894223423",
       "bpm": 175,
-      "jump": null
+      "jump": null,
+      "fade": 0.35
     },
     "bigbeat": {
       "file": "big_beat__breakbeat__132_bpm.wav",
       "sha256": "2d3cc7dfa5fc587e611b5d5512d9b9c9ccec76c63a3637f7e86194f2e54ee2b1",
       "bpm": 132,
-      "jump": null
+      "jump": null,
+      "tailCuts": [
+        [
+          136.79,
+          137.03
+        ]
+      ]
     },
     "hardstyle": {
       "file": "euphoric_hardstyle__150_bpm.wav",
@@ -116,8 +125,38 @@
       "file": "electro_house__big_room__128_bpm.wav",
       "sha256": "02cb7db615018f2a7d8b5d80a8a1385604ce990dc2c268e034b5426ef26af996",
       "bpm": 131.5,
-      "bpmPath": [[0, 128.1], [60, 130.6], [90, 133], [105, 133.3], [118, 134.9], [140, 135.1]],
-      "triplets": [[24, 77]],
+      "bpmPath": [
+        [
+          0,
+          128.1
+        ],
+        [
+          60,
+          130.6
+        ],
+        [
+          90,
+          133
+        ],
+        [
+          105,
+          133.3
+        ],
+        [
+          118,
+          134.9
+        ],
+        [
+          140,
+          135.1
+        ]
+      ],
+      "triplets": [
+        [
+          24,
+          77
+        ]
+      ],
       "jump": null
     },
     "psytrance": {
@@ -128,7 +167,13 @@
         "from": 44,
         "to": 104,
         "pulse": 0
-      }
+      },
+      "tailCuts": [
+        [
+          140.13,
+          140.352
+        ]
+      ]
     },
     "lostcartridge": {
       "file": "chiptune_glitch_hop__112_bpm.wav",
@@ -143,7 +188,25 @@
       "sha256": "3a1571e21577631dd3c3b185dcdcd11ff1cfbb34d30d3dbcb52a3e15feffc6be",
       "bpm": 135.5,
       "pickup": 4,
-      "jump": null
+      "jump": null,
+      "tailCuts": [
+        [
+          146.1,
+          146.19
+        ],
+        [
+          146.543,
+          146.633
+        ],
+        [
+          146.986,
+          147.06
+        ],
+        [
+          147.43,
+          147.49
+        ]
+      ]
     },
     "papercomet": {
       "file": "Paper_Comet_Future_bass_160_bpm.wav",

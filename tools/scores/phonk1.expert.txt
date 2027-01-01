@@ -39,7 +39,7 @@ wave    = 3 UO01, 6 DI11, 10 O02, 14 I00
 solo    = 3 U11, 6 D01, 8 U01, 10 D01, 12 U01
 high    = 3 U02, 6 D11, 10 U02, 14 D01
 highs   = 3 UO02, 6 D11, 10 UO02, 14 DI01
-peak    = 3 UO02, 6 DI11, 10 U12, 14 D11
+peak    = 3 UO02, 6 DI11, 10 U12, 14 D01
 
 # intro: the pad, then the snare roll
  2 | 0 D01, 12 U01                 | 6 D01

@@ -150,4 +150,4 @@ earlw = 0 D00, 4 U11, 7 DI01, 10 O01, 12 UI02
 65 | 0 UO02, 8 DI01, 12 UO02                  | 0 UO02, 4 DI01, 7 UO01, 10 DI01, 12 UO02
 # the drum fill: the square, right on the four beats, left 3 7 10 and 12 together; then both up, an empty beat, both down
 66 | 3 DI01, 7 O01, 10 UI01, 12 DO01          | 0 DI01, 4 O01, 8 UI01, 12 DO01
-67 | 0 U01, 8 D01                             | 0 U01, 8 D01
+67 | 0 U01, 4 D01, 8 U02, 12 D00             | 0 U01, 4 D01, 8 U02, 12 D00

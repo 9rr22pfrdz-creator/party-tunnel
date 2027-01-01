@@ -19,6 +19,9 @@ How a join is made
   4. a short equal-power crossfade that ends right before that hit.
 A jump may carry two optional keys that overrule this when a measurement says so: "pulse" = the switch
 instant, in 16ths from the bar line (step 3 is skipped); "nudgeMs" = added to the jump length (step 2).
+Two more optional keys belong to the end of a song (docs/MAPPING.md, "the last cut"): "tailCuts" = [[from, to], ...], seconds of the finished
+song to leave out after the last cut (echoes or a bar that goes on, which the player would hear as strokes nobody cuts), and "fade" = seconds of the
+final fade when the last stroke falls inside the usual one. After tailCuts bring `duration` and `musicEnd` of analysis/<song>.json up to date.
 Nothing is time-stretched, and level and tone are untouched. Dates and ids in the file's tags are dropped, the credit stays.
 """
 from __future__ import annotations
@@ -164,6 +167,16 @@ def fade_end(y: np.ndarray, sr: int, sec: float) -> np.ndarray:
     return y
 
 
+def leave_out(y: np.ndarray, sr: int, cuts: list) -> np.ndarray:
+    """Without the given stretches; 15 ms of crossfade at each place."""
+    n = int(0.015 * sr)
+    u = np.linspace(0, np.pi / 2, n)[:, None]
+    for a, b in sorted(cuts, reverse=True):
+        i, k = int(round(a * sr)), int(round(b * sr))
+        y = np.concatenate([y[:i], y[i:i + n] * np.cos(u) + y[k:k + n] * np.sin(u), y[k + n:]])
+    return y
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, type=Path)
@@ -189,7 +202,7 @@ def main() -> None:
             z = join(y, sr, info)
         else:
             z = y
-        z = fade_end(z, sr, FADE_OUT)
+        z = fade_end(leave_out(z, sr, c.get("tailCuts", [])), sr, c.get("fade", FADE_OUT))
         with tempfile.TemporaryDirectory() as td:
             wav = (o.wav_out or Path(td)) / f"{sid}.wav"
             wav.parent.mkdir(parents=True, exist_ok=True)

@@ -251,7 +251,11 @@
     {"id": 214, "t": 95.3132, "lane": 3, "row": 1, "hand": "R", "dir": "L", "chain": null},
     {"id": 215, "t": 95.9999, "lane": 3, "row": 1, "hand": "R", "dir": "UR", "chain": null},
     {"id": 216, "t": 96.3431, "lane": 0, "row": 1, "hand": "L", "dir": "UL", "chain": null},
-    {"id": 217, "t": 97.3713, "lane": 0, "row": 1, "hand": "L", "dir": "D", "chain": null},
-    {"id": 218, "t": 97.3713, "lane": 3, "row": 1, "hand": "R", "dir": "D", "chain": null}
+    {"id": 217, "t": 96.6861, "lane": 3, "row": 1, "hand": "R", "dir": "D", "chain": null},
+    {"id": 218, "t": 97.0288, "lane": 0, "row": 1, "hand": "L", "dir": "D", "chain": null},
+    {"id": 219, "t": 97.3713, "lane": 3, "row": 1, "hand": "R", "dir": "U", "chain": null},
+    {"id": 220, "t": 97.7134, "lane": 0, "row": 1, "hand": "L", "dir": "U", "chain": null},
+    {"id": 221, "t": 98.3969, "lane": 0, "row": 1, "hand": "L", "dir": "D", "chain": null},
+    {"id": 222, "t": 98.3969, "lane": 3, "row": 1, "hand": "R", "dir": "D", "chain": null}
   ]
 }

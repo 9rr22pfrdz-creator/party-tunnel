@@ -138,4 +138,4 @@ boom = 4 D10, 12 U01
 # end: the stop again, but the kicks go on (75:08); one beat of silence, both down to the floor
 75 | 4 D02, 8 UO01, 15 I02              | 4 D02, 12 UI01
 76 | 4 DO01, 12 UI02                    | 2 DO01, 8 UI02
-77 | 2 D00                              | 2 D00
+77 | 4 D00                              | 4 D00

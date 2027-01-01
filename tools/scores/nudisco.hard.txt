@@ -97,4 +97,5 @@ dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
 42 | 0 D02, 9 UO01           | 4 D02, 13 UO01
 43 | 4 I01, 8 UO01           | 4 I01, 12 UO01
 # the question of the drop once more, and both thumbs close it
-44 | 0 D01, 7 U02, 10 D01   | 0 D01, 3 U11, 10 D01
+44 | 0 D01, 7 U02           | 0 D01, 3 U11, 10 D01, 15 U01
+45 | 3 D01                  | 3 D01

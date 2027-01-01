@@ -41,7 +41,8 @@ export function noteZ(timeUntilHit, leadTime) {
 }
 
 // ---- Difficulty -----------------------------------------------------------
-// leadTime: seconds a note is on screen before its hit time (approach time).
+// leadTime: seconds a note is on screen before its hit time (approach time). It is the middle of the level: every chart carries its
+// own, slower for roomy, slow songs and faster for dense, quick ones (`lead_of` in tools/validate_maps.py, docs/MAPPING.md §4.4).
 // windowEarly / windowLate: how long before / after the perfect time a cut counts.
 // windowEarly must stay below the shortest gap between two cuts of the same thumb, so a
 // swipe can never reach the next note before the current one is due.
@@ -52,7 +53,7 @@ export function noteZ(timeUntilHit, leadTime) {
 export const DIFFICULTY = {
   easy: {
     id: 'easy', label: 'Facile',
-    leadTime: 2.0,
+    leadTime: 2.2,
     windowEarly: 0.205,
     windowLate: 0.265,
     energyPenaltyScale: 0.6,
@@ -60,7 +61,7 @@ export const DIFFICULTY = {
   },
   normal: {
     id: 'normal', label: 'Medio',
-    leadTime: 1.75,
+    leadTime: 1.95,
     windowEarly: 0.195,
     windowLate: 0.24,
     energyPenaltyScale: 0.75,
@@ -68,7 +69,7 @@ export const DIFFICULTY = {
   },
   hard: {
     id: 'hard', label: 'Difficile',
-    leadTime: 1.55,
+    leadTime: 1.7,
     windowEarly: 0.175,
     windowLate: 0.22,
     energyPenaltyScale: 1.0,
@@ -76,7 +77,7 @@ export const DIFFICULTY = {
   },
   expert: {
     id: 'expert', label: 'Esperto',
-    leadTime: 1.25,
+    leadTime: 1.4,
     windowEarly: 0.148,
     windowLate: 0.185,
     energyPenaltyScale: 1.0,    // not harsher than hard: errors already come faster here
@@ -84,7 +85,7 @@ export const DIFFICULTY = {
   },
   expertplus: {                 // asked by the client on 25 December 2026: "for the super pros"
     id: 'expertplus', label: 'Esperto+',
-    leadTime: 1.0,              // faster approach also keeps the screen readable: about as many notes in flight as on expert
+    leadTime: 1.15,
     windowEarly: 0.12,
     windowLate: 0.152,
     energyPenaltyScale: 1.0,

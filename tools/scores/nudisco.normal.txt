@@ -80,4 +80,5 @@ run    = 3 D01, 7 UI02, 13 D11
 42 | 0 UO02                  | 9 UO01
 43 | 4 I01                   | 4 I01
 # the question once more, with the arc of the drops, and both thumbs come down on its last chord
-44 | 0 D01, arc              | 0 D01, 3 U02, 10 D01
+44 | 0 D01, 7 U01           | 0 D01, 3 U02, 10 D01, 15 U01
+45 | 3 D01                  | 3 D01

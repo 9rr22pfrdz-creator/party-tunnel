@@ -141,4 +141,4 @@ late  = 0 DI00, 4 UO01, 7 DI00, 10 UO01
 65 | 8 UO02, 12 I01                     | 0 DI00, 4 UO01, 7 DI00, 10 O01
 # the drum fill, right on the four beats; then the two last chords: both up, an empty beat, both down
 66 | 3 DO01, 7 UI02, 10 DO01            | 0 UI01, 4 DO00, 8 UI01, 12 DO00
-67 | 0 U01, 8 D01                       | 0 U01, 8 D01
+67 | 0 U01, 4 D00, 8 U01, 12 D00       | 0 U01, 12 D00

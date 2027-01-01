@@ -87,4 +87,4 @@ up3    = 0 U01, 8 D00, 12 U01
 39 | 0 D00, 4 U01, 8 DO01, 12 UI01 | 2 U02, 8 DO01, 12 UI01
 # the last drum hit; the end of the low riff, as in the verse, 2 5 8 14
 40 | 0 DO01                | 0 DO01, 9 U02
-41 | 5 U02, 14 D00         | 2 D01, 8 U01, 14 D00
+41 | 5 U02, 15 D00         | 2 D01, 8 U01, 15 D00

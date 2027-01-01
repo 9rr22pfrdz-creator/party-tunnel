@@ -110,4 +110,5 @@ slam   = 0 D00, 4 UO01, 8 I02, 12 UO01
 # the piano: its high B is cut up on top both times; the song closes on a double that opens from above, used only here
 52 | 0 D00, 4 U01, 12 D02       | 0 D00, 8 U02, 14 D01
 53 | 0 U01, 4 D02, 12 U01       | 8 U02
-54 | 0 DO02                     | 0 DO02
+54 | 0 DO02                     | 0 DO02, 8 U01
+55 | 0 U01, 8 D01               | 8 D01

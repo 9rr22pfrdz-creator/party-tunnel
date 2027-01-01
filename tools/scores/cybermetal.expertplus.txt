@@ -28,6 +28,7 @@
 # Warnings kept. New figure 22: the drummer's own threes start there. Small screen (0.24 s of clear view instead of 0.28): blows that stay on
 # the top row; nothing is hidden on a normal phone, upright included. Corner: low notes of the solo, low start of the rolls and of the
 # eight. Density jump 56:12: the drums come back (also in Esperto). Flat at 68: the same hits as Esperto, all doubled.
+# ear: last - the last chord rings; what follows are its faint echoes
 
 # intro: from 4:00 left = all the kicks; 7:00 stutter
  0 | 14 D01                             |

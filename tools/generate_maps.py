@@ -313,7 +313,7 @@ class Rhythm:
         self.res = self.R['grid']
         self.breaths = Breaths(song, level)
         self.first = next(p for p in range(song.N) if song.P[p] >= V.FIRST_NOTE_MIN + 0.01)
-        self.last = max(p for p in range(song.N) if song.P[p] <= song.musicEnd - V.FADE_OUT - 0.005)
+        self.last = max(p for p in range(song.N) if song.P[p] <= song.musicEnd - 0.905)
         self.final = self.final_hit()
         strong = sum(1 for x in V.pulse_strength(song.a) if x >= 0.45) / song.musicEnd
         self.wanted = self.target = min(self.R['sps'], 0.85 * strong) * self.T.get('push', 1.0)

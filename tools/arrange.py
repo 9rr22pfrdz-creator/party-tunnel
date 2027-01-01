@@ -86,7 +86,7 @@ def chart(song, level, text):
     r4 = lambda v: round(v, 4)
     return {
         'version': 1, 'made': 'score', 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
-        'leadTime': V.read_config_leadtimes()[level], 'duration': r4(a['duration']), 'musicEnd': r4(a['musicEnd']),
+        'leadTime': V.lead_of(level, round(a['tempo']['bpm'], 2), [n['t'] for n in notes]), 'duration': r4(a['duration']), 'musicEnd': r4(a['musicEnd']),
         'beats': [r4(x) for x in a['beats']], 'downbeats': [r4(x) for x in a['downbeats']],
         'sections': [{'t0': r4(s['t0']), 't1': r4(s['t1']), 'energy': s['energy'], 'kind': s['kind']} for s in a['sections']],
         'events': [{'t': r4(e['t']), 'type': e['type']} for e in a['events']],

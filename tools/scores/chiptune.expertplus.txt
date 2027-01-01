@@ -111,4 +111,4 @@
 # end: the mouth, a run, silence, both down
 75 | 4 D02, 8 UO01, 10 DI01, 12 UO01, 15 DI01   | 4 D02, 8 UO01, 11 D01, 14 UI01
 76 | 2 UO01, 4 I01, 6 O01, 8 I01, 10 DO01, 12 UI02 | 1 DO01, 4 I01, 6 O01, 8 I01, 11 UO02
-77 | 2 D00                                      | 2 D00
+77 | 0 D01, 2 U01, 4 D00                       | 4 D00

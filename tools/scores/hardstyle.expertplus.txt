@@ -30,6 +30,7 @@
 # Warnings kept. Corner: the kick is low. New figure 8:04: the roll starts there, one thumb alone. Off sound 29:10 65:12: the A of the arpeggio and a
 # bass blow, soft, both measured on their tracks. Drop 37 71: the call A D E runs into the drop, as in Esperto (the empty beats are in 36). Density jump 64: stop, blows.
 # --- the kicks: 2 = floor first outside, o = always outside (when the tune cuts inward)
+# ear: last - the last kick holds its long distorted tail until 87:8, nothing strikes again
 beat  = 0 D10, 4 U01, 8 D00, 12 U01
 beat2 = 0 D00, 4 U01, 8 D10, 12 U01
 pick  = 0 D10, 4 U01, 8 D10, 12 UI01, 15 DO00

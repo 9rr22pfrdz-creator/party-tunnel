@@ -36,7 +36,7 @@ function bars(map) {
  */
 export function mixPoints(map, diffId) {
   const at = bars(map), first = map.notes[0].t, last = map.notes[map.notes.length - 1].t, D = DIFFICULTY[diffId];
-  const rest = Math.max(MARATHON.REST_S, D.leadTime + 0.1), clear = Math.max(MARATHON.OUT_S, D.windowLate + HIT.TOUCH_DELAY_S + 0.02);
+  const rest = Math.max(MARATHON.REST_S, (map.leadTime || D.leadTime) + 0.1), clear = Math.max(MARATHON.OUT_S, D.windowLate + HIT.TOUCH_DELAY_S + 0.02);
   let i = 0; while (at(i + 1) <= first - rest) i++; while (at(i) > first - rest) i--;
   let o = Math.max(0, i); while (at(o + 1) < last + clear) o++;
   const beat = (n) => at(o) + (at(o + 1) - at(o)) * n / 4, from = Math.ceil((last + clear - at(o)) / (at(o + 1) - at(o)) * 4 - 1e-6);

@@ -85,4 +85,5 @@ sweep  = 0 U00
 # the last kick, the piano, the end
 52 | 0 D00                  | -
 53 | 0 U02                  | -
-54 | 0 D02                  | 0 D02
+54 | 0 D02                  | 0 D02, 8 U01
+55 | 0 U01, 8 D01           | 8 D01

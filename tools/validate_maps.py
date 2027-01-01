@@ -133,7 +133,8 @@ RULES['expertplus']['slotGap_'] = {'outer': 0.165, (1, 0): 0.20}
 # §3.8, §3.9: charts written as a score ("made": "score" in the map) play the instruments, so the aims tuned on the
 # generated charts give way to the ranges seen in well-loved Beat Saber maps. Only what is listed here differs.
 SCORE = {
-    'easy': {'doublePct': (4, 20), 'diag': (0, 15), 'lr': (0, 25), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 80), 'splitFree': 0.80},
+    'easy': {'doublePct': (4, 20), 'diag': (0, 15), 'lr': (0, 25), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 80), 'splitFree': 0.80,
+             'grid': 1, 'offGrid': 12},
     'normal': {'doublePct': (6, 25), 'diag': (5, 40), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 75), 'splitFree': 0.38,
                'grid': 1, 'offGrid': 25},
     'hard': {'doublePct': (8, 25), 'diag': (15, 50), 'lr': (0, 20), 'dots': (0, 0), 'chains90': (0, 0), 'midRow': (30, 75), 'splitFree': 0.33,
@@ -179,6 +180,7 @@ HIDDEN = {
                ((1, 2), (1, 2)): (0, .47), ((1, 2), (0, 2)): (.28, .56), ((1, 2), (0, 1)): (.39, .56)},
 }
 HIDDEN['expertplus'] = {k: (round(0.8 * a, 3), round(0.8 * b, 3)) for k, (a, b) in HIDDEN['expert'].items()}     # 0.8 = its leadTime / that of expert
+HIDDEN_LEAD = {'easy': 2.0, 'normal': 1.75, 'hard': 1.55, 'expert': 1.25, 'expertplus': 1.0}      # the speed the table was made for
 
 GAP_TOL = 0.015            # §2: tolerance on every gap (the tempo of the songs drifts)
 TRAVEL_TOL = 0.003         # the distance formula is the physical limit: only rounding (table of §3.2)
@@ -188,7 +190,7 @@ CHAIN_STEP_TOL = 0.004
 ONSET_TOL = 0.030          # a note "is on an onset" when one is within 30 ms
 ON_ONSET_PCT = 98.0
 FIRST_NOTE_MIN, FIRST_NOTE_MAX = 2.0, 5.0
-FADE_OUT = 0.9             # s, tools/extend_songs.py
+AFTER_LAST = 0.45          # s of sound left after the last cut
 END_WITHIN = 3.5           # s, last hit to musicEnd
 SILENCE_RMS = 0.08         # envelope level (0..1) below which we call it silence
 SIMUL = 0.004              # notes closer than this are simultaneous
@@ -219,6 +221,19 @@ def read_config(name):
 def read_config_leadtimes():
     """leadTime per difficulty."""
     return read_config('leadTime')
+
+
+LEAD_NPS = {'easy': 1.4, 'normal': 2.2, 'hard': 3.1, 'expert': 4.0, 'expertplus': 5.5}      # notes/s of a middling chart of ours
+LEAD_BPM = 135.0
+
+
+def lead_of(level, bpm, times, base=None):
+    """How long the blocks of this chart stay in sight (s), from the habits of 1400 maps of Beat Saber (MAPPING.md §4.4): denser and quicker
+    songs come faster. Their averages are log(time) ~ -0.25 log(notes/s) - 0.15 log(BPM); here twice as much, which is how far single maps go."""
+    base = (base or read_config_leadtimes())[level]
+    nps = len(times) / max(1.0, max(times) - min(times))
+    k = (LEAD_NPS[level] / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
+    return round(base * min(1.22, max(0.88, k)) / 0.05) * 5 / 100
 
 
 def _num(src, name, where):
@@ -742,8 +757,12 @@ def check_schema(m, R_, leadtimes):
     if m['difficulty'] not in RULES:
         E('unknown difficulty %r' % m['difficulty'])
         return False
-    if abs(m['leadTime'] - leadtimes[m['difficulty']]) > 1e-9:
-        E('leadTime %.3f != js/config.js %.3f' % (m['leadTime'], leadtimes[m['difficulty']]))
+    if m.get('made') == 'score' and m['notes'] and all(isinstance(n.get('t'), (int, float)) for n in m['notes']):
+        want = lead_of(m['difficulty'], m['bpm'], [n['t'] for n in m['notes']], leadtimes)
+    else:
+        want = leadtimes[m['difficulty']]
+    if abs(m['leadTime'] - want) > 1e-9:
+        E('leadTime %.3f, this chart wants %.3f (lead_of; python3 tools/arrange.py writes it)' % (m['leadTime'], want))
     for key in ('beats', 'downbeats'):
         arr = m[key]
         if not arr or any(not isinstance(x, (int, float)) for x in arr):
@@ -1232,7 +1251,8 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         for p, s in zip(sw, sw[1:]):
             for n in (s['notes'] if s['kind'] == 'stack' else s['notes'][:1]):
                 r = HIDDEN[diff].get((left_view(h, tail_slot(p)), left_view(h, (n['lane'], n['row']))))
-                if r and r[0] + (GAP_TOL if r[0] else 0) <= n['t'] - p['t1'] < r[1] - GAP_TOL:
+                k = m['leadTime'] / HIDDEN_LEAD[diff]
+                if r and r[0] * k + (GAP_TOL if r[0] else 0) <= n['t'] - p['t1'] < r[1] * k - GAP_TOL:
                     hid.append(n)
                     break
     st['hiddenPairs'] = len(hid)
@@ -1268,9 +1288,10 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         E('end', 'the last double must be D+D on easy', t=last['t'])
     if last['t'] < end - END_WITHIN - GAP_TOL:
         E('end', 'last hit %.2f s before the end of the music (max %.0f)' % (end - last['t'], END_WITHIN), t=last['t'])
-    # a last hit in the first 0.1 s of the fade is still full (cosine): lostcartridge ends dry right after it
-    if notes[-1]['t'] > m['duration'] - FADE_OUT + 0.1:
-        E('end', 'note inside the final %.1f s fade' % FADE_OUT, t=notes[-1]['t'])
+    # the last cut falls on the last stroke of the song (client, 1 January 2027), even inside the fade if it is still clearly heard
+    # ("fade" in tools/song_edits.json makes the fade shorter); what remains must be long enough to see the cube split
+    if notes[-1]['t'] > m['duration'] - AFTER_LAST:
+        E('end', 'the last cut is less than %.2f s before the end of the file' % AFTER_LAST, t=notes[-1]['t'])
     after = [p for p in range(last['p'] + 5, len(strength)) if g.eighth(p) and strength[p] >= 0.7
              and min(env_at(ana, k, g.time(p)) / max(0.1, env_at(ana, k, last['t'])) for k in ('rms', 'low')) >= 0.5]
     if len(after) >= 2:

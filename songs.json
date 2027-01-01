@@ -221,35 +221,35 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/nudisco.easy.json",
-          "noteCount": 133,
+          "noteCount": 135,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/nudisco.normal.json",
-          "noteCount": 191,
+          "noteCount": 193,
           "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/nudisco.hard.json",
-          "noteCount": 267,
+          "noteCount": 269,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/nudisco.expert.json",
-          "noteCount": 350,
+          "noteCount": 354,
           "level": 8
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/nudisco.expertplus.json",
-          "noteCount": 503,
+          "noteCount": 507,
           "level": 13
         }
       ]
@@ -318,7 +318,7 @@
       "artist": "",
       "audio": "assets/audio/ambercoast.mp3",
       "bpm": 135,
-      "duration": 148.0,
+      "duration": 147.69,
       "musicEnd": 147.65,
       "preview": {
         "start": 42.98,
@@ -473,7 +473,7 @@
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/chiptune.expertplus.json",
-          "noteCount": 742,
+          "noteCount": 744,
           "level": 13
         }
       ]
@@ -508,28 +508,28 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/jerseyclub.normal.json",
-          "noteCount": 259,
+          "noteCount": 261,
           "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/jerseyclub.hard.json",
-          "noteCount": 365,
+          "noteCount": 367,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/jerseyclub.expert.json",
-          "noteCount": 481,
+          "noteCount": 485,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/jerseyclub.expertplus.json",
-          "noteCount": 681,
+          "noteCount": 685,
           "level": 13
         }
       ]
@@ -766,7 +766,7 @@
       "artist": "",
       "audio": "assets/audio/bigbeat.mp3",
       "bpm": 134,
-      "duration": 137.8,
+      "duration": 137.56,
       "musicEnd": 137.36,
       "preview": {
         "start": 71.85,
@@ -844,28 +844,28 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/drumandbass.normal.json",
-          "noteCount": 219,
+          "noteCount": 223,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/drumandbass.hard.json",
-          "noteCount": 303,
+          "noteCount": 307,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/drumandbass.expert.json",
-          "noteCount": 381,
+          "noteCount": 385,
           "level": 8
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/drumandbass.expertplus.json",
-          "noteCount": 580,
+          "noteCount": 586,
           "level": 13
         }
       ]
@@ -900,28 +900,28 @@
           "id": "normal",
           "label": "Medio",
           "map": "maps/dubstep.normal.json",
-          "noteCount": 197,
+          "noteCount": 201,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/dubstep.hard.json",
-          "noteCount": 262,
+          "noteCount": 266,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/dubstep.expert.json",
-          "noteCount": 338,
+          "noteCount": 342,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/dubstep.expertplus.json",
-          "noteCount": 549,
+          "noteCount": 553,
           "level": 13
         }
       ]
@@ -990,7 +990,7 @@
       "artist": "",
       "audio": "assets/audio/psytrance.mp3",
       "bpm": 144,
-      "duration": 142.04,
+      "duration": 141.82,
       "musicEnd": 141.7,
       "preview": {
         "start": 100.56,

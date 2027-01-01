@@ -133,4 +133,4 @@
 # end: a beat of silence before each double
 75 | 4 D02, 8 UO01, 12 DI01, 15 UO02            | 4 D02, 10 UO01, 14 DI01
 76 | 4 DI01, 8 O01, 12 UI02                     | 2 UO01, 6 DI01, 10 U02
-77 | 2 D00                                      | 2 D00
+77 | 4 D00                                      | 4 D00

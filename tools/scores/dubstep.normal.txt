@@ -96,4 +96,5 @@ swoop  = 0 DI02, 8 U00
 # the last kick, then the piano: low, high (its B); the other thumb the same; both
 52 | -                      | 0 D00, 8 U02
 53 | 0 D00, 8 U02           | -
-54 | 0 DO02                 | 0 DO02
+54 | 0 DO02                 | 0 DO02, 8 U01
+55 | 0 U01, 8 D01           | 8 D01
