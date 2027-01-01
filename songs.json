@@ -837,7 +837,7 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/drumandbass.easy.json",
-          "noteCount": 143,
+          "noteCount": 146,
           "level": 2
         },
         {
@@ -893,7 +893,7 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/dubstep.easy.json",
-          "noteCount": 133,
+          "noteCount": 137,
           "level": 2
         },
         {
