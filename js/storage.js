@@ -40,6 +40,7 @@ export function sanitizeSettings(s) {
   out.noFail = typeof src.noFail === 'boolean' ? src.noFail : DEFAULT_SETTINGS.noFail;
   out.volume = Math.max(0, Math.min(1, num(src.volume, DEFAULT_SETTINGS.volume)));
   out.block = ['full', 'outline'].includes(src.block) ? src.block : DEFAULT_SETTINGS.block;
+  out.hitSound = ['off', 'light', 'strong'].includes(src.hitSound) ? src.hitSound : DEFAULT_SETTINGS.hitSound;
   out.haptics = ['off', 'light', 'strong'].includes(src.haptics) ? src.haptics : DEFAULT_SETTINGS.haptics;
   out.lang = typeof src.lang === 'string' && LANG.test(src.lang) ? src.lang : DEFAULT_SETTINGS.lang;
   return out;

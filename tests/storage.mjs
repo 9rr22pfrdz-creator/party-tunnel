@@ -46,7 +46,8 @@ export function storageTests({ ok, eq }) {
       eq(s.pruneBest(['synthwave', 'nudisco'], ['easy', 'normal', 'hard', 'expert']), 3, 'removed');
       s = createStorage('old.key');                                   // persisted
       eq(Object.keys(s.getBest()).join(), 'synthwave:hard'); eq(s.getBest()['synthwave:hard'].score, 30);
-      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, block: 'full', volume: 0.5, haptics: 'strong', lang: null }), 'settings kept, the new ones as they start');
+      eq(JSON.stringify(s.getSettings()), JSON.stringify({ audioOffsetMs: 40, quality: 'low', noFail: true, block: 'full', volume: 0.5, hitSound: 'light', haptics: 'strong', lang: null }), 'settings kept, the new ones as they start');
+      s.saveSettings({ hitSound: 'strong' }); eq(s.getSettings().hitSound, 'strong'); s.saveSettings({ hitSound: 'x' }); eq(s.getSettings().hitSound, 'light');
       ok(!s.isWarned(), 'who played the old release has not read the warning about the flashes'); s.setWarned(); s = createStorage('old.key'); ok(s.isWarned(), 'read once, for ever');
       for (const [b, want] of [['outline', 'outline'], ['full', 'full'], ['x', 'full'], [3, 'full']]) { s.saveSettings({ block: b }); eq(createStorage('old.key').getSettings().block, want, `block ${b}`); }
       ok(s.isTutorialSeen(), 'tutorial flag kept'); eq(s.getLast().diffId, 'hard', 'favourite difficulty kept');

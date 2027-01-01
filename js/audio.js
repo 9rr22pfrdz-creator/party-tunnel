@@ -11,6 +11,7 @@
 //   audio.levels() -> { bass, mid, high, rms } 0..1
 //   audio.playPreview(buf, start, dur, { rate }) / audio.setPreviewRate(r) / audio.stopPreview()
 //   audio.sfx('cut' | 'tick')           // the sounds of the menus
+//   audio.setHitSound('off' | 'light' | 'strong') / audio.hit(note)   // the faint tick of a note that is cut
 //   audio.setBackground(hidden)         // on visibilitychange, pagehide, pageshow
 //
 // iOS Safari specifics handled here: unlock with a 1-sample silent buffer inside
@@ -74,6 +75,14 @@ const SFX = {                    // bands of noise: [from Hz, to Hz, seconds, vo
   cut: [[5200, 1800, 0.12, 0.5], [300, 1500, 0.8, 0.35]],
   tick: [[4200, 2200, 0.06, 0.16]],
 };
+
+// The tick of a cut (asked by the client: «una cosa molto poco percettibile»). High, glassy and short: measured on the 19 songs, at the
+// moments of the cuts a pure tick of 20 ms up there is heard over the drums with a third of the level that a click of noise needs.
+// It follows the music: TICK.follow x how much treble there is at that very moment, so it stays just above it, in a drop and in a break.
+const TICK = { low: 0.025, high: 0.15, follow: 1.5, S: 0.07, pitch: { L: 0.94, R: 1.05 } };
+const TICK_GAIN = { off: 0, light: 1, strong: 2.2 };
+const TICK_WAIT_S = 0.05;        // a cut this early is heard on the beat; earlier than that, at once
+const TICK_LATE_S = 0.12;        // sound that reaches the ear later than this (wireless headphones): better no tick than a late one
 
 /** Value of the ramps [[time, value], ...] at time t. */
 function levelAt(env, t) {
@@ -143,6 +152,8 @@ export class AudioEngine {
     this._gain = null;            // the fades of _src, and their ramps
     this._env = null;
     this._rate = 1;               // song seconds per real second
+    this._tickGain = TICK_GAIN[opts.hitSound] ?? TICK_GAIN.light;
+    this._tickT = -1;             // note of the last tick
     this._T0 = 0;                 // context time at which music position 0 is played into the graph
     this._frozen = 0;             // songTime while not playing
     this._floor = -Infinity;      // monotonic guard
@@ -477,7 +488,7 @@ export class AudioEngine {
     if (this._pv) { clearTimeout(this._pv.timer); this._pv.cycles = []; }
     this._src = this._gain = this._failSrc = null;
     if (this._tail) { clearTimeout(this._tail.timer); this._tail = null; }
-    this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = null;
+    this._master = this._mix = this._analyser = this._musicBus = this._previewBus = this._noise = this._tickBuf = null;
     this.ctx = null;
     ctx.onstatechange = null;                        // our own doing: not an interruption
     setSession('auto');                              // or WebKit keeps the session: see the top of the file
@@ -1082,6 +1093,63 @@ export class AudioEngine {
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     return this._noise;
+  }
+
+  // ---- the tick of a cut ------------------------------------------------------------
+  setHitSound(id) { this._tickGain = TICK_GAIN[id] ?? TICK_GAIN.light; }
+
+  /** The tick, made once. */
+  _tick() {
+    if (!this._tickBuf) {
+      const ctx = this.ctx, sr = ctx.sampleRate, n = Math.ceil(TICK.S * sr);
+      this._tickBuf = ctx.createBuffer(1, n, sr);
+      const d = this._tickBuf.getChannelData(0), w = 2 * Math.PI / sr;
+      for (let i = 0; i < n; i++) {
+        const s = i / sr, end = Math.min(1, (n - i) / (0.01 * sr));
+        d[i] = end * Math.min(1, s / 0.0004) * (0.66 * Math.sin(w * 6300 * i) * Math.exp(-s / 0.018) + 0.34 * Math.sin(w * 3350 * i) * Math.exp(-s / 0.012));
+      }
+    }
+    return this._tickBuf;
+  }
+
+  /** How much treble the music has in the 20 ms from song position t (the size of the steps from sample to sample). */
+  _treble(t) {
+    const b = this._buffer;
+    if (!b) return 0;
+    const d = b.getChannelData(0), from = Math.max(1, Math.floor(t * b.sampleRate)), to = Math.min(d.length, from + Math.floor(0.02 * b.sampleRate));
+    let sum = 0;
+    for (let i = from; i < to; i++) { const x = d[i] - d[i - 1]; sum += x * x; }
+    return to > from ? Math.sqrt(sum / (to - from)) : 0;
+  }
+
+  /**
+   * A note was cut: a faint tick. Together with the note's own beat in the music when the cut came a little early, at once otherwise.
+   * @param {{ t: number, hand: 'L'|'R' }} note  @returns {number} its level, 0 = none
+   */
+  hit(note) {
+    const ctx = this.ctx;
+    if (!this._tickGain || !ctx || ctx.state !== 'running' || this.state !== 'playing' || this._latency() + this._offset > TICK_LATE_S) return 0;
+    const now = ctx.currentTime, beat = this._T0 + note.t / this._rate, twin = Math.abs(note.t - this._tickT) < 0.02;
+    this._tickT = note.t;
+    const level = this._tickGain * clamp(TICK.follow * this._treble(note.t), TICK.low, TICK.high) * (twin ? 0.7 : 1);
+    this._ring(beat > now && beat - now <= TICK_WAIT_S ? beat : now, level, TICK.pitch[note.hand] || 1);
+    return level;
+  }
+
+  /** The tick alone: to hear what was chosen in the settings. */
+  hitSample() { if (this._tickGain && this.ctx && this.ctx.state === 'running') this._ring(this.ctx.currentTime, this._tickGain * 0.1, 1); }
+
+  _ring(at, level, pitch) {
+    try {
+      const ctx = this.ctx, s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = this._tick();
+      s.playbackRate.value = pitch;
+      g.gain.value = level;
+      s.connect(g);
+      g.connect(this._master);                       // past the analyser: the picture does not dance to it
+      s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
+      s.start(at);
+    } catch (e) { /* never worth an error in a song */ }
   }
 
   // ---- menu sounds ----------------------------------------------------------------

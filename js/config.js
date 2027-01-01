@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.11.0';
+export const VERSION = '1.11.1';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -205,6 +205,7 @@ export const DEFAULT_SETTINGS = {
   noFail: false,
   block: 'full',                // 'full' | 'outline': how the blocks are drawn
   volume: 1,
+  hitSound: 'light',            // 'off' | 'light' | 'strong': the tick of a note that is cut
   haptics: 'strong',            // 'off' | 'light' | 'strong': only in the phone app (js/native.js)
   lang: null,                   // 'it', 'pt-BR'…; null = the language of the phone
 };

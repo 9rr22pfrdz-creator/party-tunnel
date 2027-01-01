@@ -61,7 +61,7 @@ const storage = createStorage(undefined, nativeBackup);
 let settings = storage.getSettings();
 const haptics = createHaptics();
 haptics.setLevel(settings.haptics);
-const audio = new AudioEngine({ volume: settings.volume, offsetMs: settings.audioOffsetMs });
+const audio = new AudioEngine({ volume: settings.volume, offsetMs: settings.audioOffsetMs, hitSound: settings.hitSound });
 
 let ui = null;
 let renderer = null;
@@ -904,7 +904,7 @@ function onFinish() {
 
 function handleEvent(ev) {
   switch (ev.type) {
-    case 'cut': haptics.cut(ev.note, ev.info.quality); safe(() => renderer.noteCut(ev.note, ev.info)); break;
+    case 'cut': haptics.cut(ev.note, ev.info.quality); safe(() => audio.hit(ev.note)); safe(() => renderer.noteCut(ev.note, ev.info)); break;
     case 'bad': haptics.bad(); safe(() => renderer.noteBadCut(ev.note, ev.info)); break;
     case 'miss': safe(() => renderer.noteMissed(ev.note)); break;
     case 'fail': onFail(); break;
@@ -1128,6 +1128,7 @@ const handlers = {
     if ('quality' in patch) applyQuality();
     if ('block' in patch) safe(() => renderer.setBlock(settings.block));
     if ('noFail' in patch && game && !game.run) game.session.setNoFail(settings.noFail);
+    if ('hitSound' in patch) { audio.unlock(); audio.setHitSound(settings.hitSound); audio.hitSample(); }
     if ('haptics' in patch) { haptics.setLevel(settings.haptics); haptics.sample(); }
   },
   onWarned() { storage.setWarned(); },

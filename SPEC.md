@@ -221,6 +221,7 @@ when the window, the density, the borders or `PT_VIEW` change, and does nothing 
   `songTime()` (smooth, monotonic, compensated by `outputLatency|baseLatency` and the user offset),
   `perfToSongTime(perfMs)`, `levels()` (AnalyserNode → bass/mid/high/rms 0..1),
   `playPreview(buffer, start, dur, { rate })`, `sfx('cut' | 'tick')`, `failEffect()` (pitch/rate ramp down + fade).
+  `hit(note)`: the faint tick of a cut (setting `hitSound` off / light / strong), on the note's beat when the cut is ≤ 50 ms early, at once otherwise; its level follows the treble of the music at that moment; none when the sound arrives > 120 ms late (wireless headphones).
 - `js/input.js` — pointer events on the stage (touch-action none, preventDefault), blades + segments.
 - `js/game/session.js` — **pure logic, no DOM, no Three.js** (unit-testable in Node).
 - `js/game/autoplay.js` — `?autoplay=1` bot that injects synthetic swipes into the real input

@@ -24,6 +24,10 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
     options: [{ id: 'full', label: 'blocks.full' }, { id: 'outline', label: 'blocks.outline' }],
     value: 'full', label: 'blocks', cls: 'seg--sm', onChange: (id) => emit({ block: id }),
   });
+  const tick = createSegmented({
+    options: [{ id: 'off', label: 'hitSound.off' }, { id: 'light', label: 'hitSound.light' }, { id: 'strong', label: 'hitSound.strong' }],
+    value: 'light', label: 'hitSound', cls: 'seg--sm', onChange: (id) => emit({ hitSound: id }),
+  });
   const vib = hasHaptics && createSegmented({
     options: [{ id: 'off', label: 'off' }, { id: 'light', label: 'light' }, { id: 'strong', label: 'strong' }],
     value: 'strong', label: 'vibration', cls: 'seg--sm', onChange: (id) => emit({ haptics: id }),
@@ -44,6 +48,7 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
     h('div', { class: 'sets', 'data-scroll': 'y' }, [
       row('language', [langBtn]),
       row('volume', [volume.el, volOut], 'set-row--slider'),
+      row('hitSound', [tick.el]),
       row('audioDelay', [minus, offset.el, plus, offsetOut], 'set-row--slider'),
       row('blocks', [block.el]),
       row('graphics', [quality.el]),
@@ -59,6 +64,7 @@ export function createSettings({ onChange, onBack, onLanguages, hasHaptics = fal
     quality.set(['auto', 'high', 'low'].includes(s.quality) ? s.quality : 'auto');
     block.set(s.block === 'outline' ? 'outline' : 'full');
     noFail.set(!!s.noFail);
+    tick.set(s.hitSound || 'light');
     if (vib) vib.set(s.haptics || 'strong');
   }
   return { el, paint, set(settings = {}) { s = { ...s, ...settings }; paint(); } };
