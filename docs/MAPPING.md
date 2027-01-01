@@ -324,6 +324,8 @@ A song is on this ladder when its plans and scores say `# ladder: 2`. Songs with
 
 Expert+ came **slower and fuller** (his idea): 1.25 s in sight instead of 1.15, 31 % more cuts. Insane is the opposite: everything, fast. All the rest of §3.11 holds for both: every cut on a real sound, every arrow visible, no thumb twice the same way.
 
+In a slow song two thumbs in 8ths without a stop give BPM / 15 cuts a second and not one more, so there the aims of the three top levels are a share of that: Expert 60 %, Expert+ 72 %, Insane 85 % (`aim_sps` in `tools/validate_maps.py`; below 120, 131 and 136 BPM). There the difficulty comes from larger moves: two rows, lane and row together, 90° turns.
+
 What was learned:
 - **The number of cubes alone does not make it hard.** The same rhythm, one thumb zigzagging at a time: the simulated average player takes 75-79 % of Insane (upright and sideways); both zigzagging in the drops: 73-77 %, the chart in the game; both all the time: 67-74 %, but it looks like a storm. So each figure has one thumb that changes **lane** at every cut (`01-11`, a zigzag: 126 px, just possible in 8ths at 155 BPM) while the other changes **row** or slant; then they exchange. In the drops both may zigzag, on different rows. Lane and row together in an 8th is out of reach at this tempo.
 - **Never both thumbs on the inner lanes of the same row** within a 16th, and one zigzag at a time next to a run.

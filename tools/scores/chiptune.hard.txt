@@ -1,5 +1,6 @@
 # charting: 3
 # ladder: 2
+# the rhythm comes from tools/tables/chiptune.txt (and the song sheet stands there): change it there, not here
 # ear: again - the song has eleven short sections and nine bars that come once (6 7 14 23 48 49 60 73 and the end), each with a figure of its own in the music
 # ear: swell - after bar 3 the song never gets quiet: the break (40-43) is a drum roll at full strength, and the cuts thin out there as far as the blows allow
  1 | 8 D01                                      | 12 D01
@@ -7,10 +8,8 @@
  3 | 0 D01, 12 U02                              | 8 D01
  4 | 4 D01, 10 U02, 14 D01                      | 0 UI02, 8 DO11
  5 | 4 U02, 10 D01, 14 U02                      | 0 UI02, 8 DO11
-# roll
  6 | 4 D01, 10 U02, 14 D01                      | 0 U02, 8 D01, 12 U02
  7 | 2 U02, 6 D11, 10 U01                       | 0 D01, 4 U02, 8 D01, 12 U02
-# A
  8 | 0 D00, 4 U01, 8 D00, 11 U01                | 2 DO11, 6 UI02
  9 | 0 D00, 4 UO01, 10 D00, 14 U01              | 2 DO11, 7 UI02, 12 DO11
 10 | 2 DO11, 6 UI02                             | 0 U01, 4 D00, 8 U01, 11 D11
@@ -19,7 +18,6 @@
 13 | 0 U01, 4 D00, 10 U01, 14 D00               | 2 UI02, 7 DO01, 12 UI02
 14 | 3 U01, 9 D01, 14 U02                       | 0 D01, 6 U02, 12 D01
 15 | 3 D01, 8 U02                               | 0 U02, 6 D01
-# B
 16 | 0 D01, 8 U02                               | 0 UO02, 4 DI01, 10 UO02, 14 DI01
 17 | 0 D01, 5 U02, 12 D01                       | 3 U02, 8 DO11
 18 | 0 UO02, 4 DI01, 10 UO02, 14 DI01           | 0 U01, 8 D01
@@ -28,7 +26,6 @@
 21 | 4 U01, 8 D00, 12 U01                       | 0 D00, 6 U01, 10 D00, 14 U01
 22 | 0 D11, 4 U02, 8 D01, 12 U02                | 7 D01, 15 U11
 23 | 0 D01, 4 U02, 8 D01                        | 2 D01, 6 U02
-# C
 24 | 0 UO02, 4 DI01, 8 UO11, 11 DI01            | 14 DI01
 25 | 0 U02, 5 D01, 12 U02                       | 3 U02, 8 DO11
 26 | 0 DI01, 4 UO02, 8 DI01, 14 UO02            | 11 UO02
@@ -37,7 +34,6 @@
 29 | 3 UI02, 8 DO11                             | 0 U02, 5 D01, 12 U02
 30 | 11 UO02                                    | 0 DI01, 4 UO02, 8 DI01, 14 UO02
 31 | 0 D01, 6 U02, 13 D01                       | 3 D01, 8 U01
-# D
 32 | 6 UO02, 14 DI01                            | 0 D00, 4 U01, 8 D00, 11 U01
 33 | 6 UO02, 14 DI01                            | 0 D00, 4 U01, 8 D00, 11 U01
 34 | 6 UO02, 14 DI01                            | 0 D00, 4 U01, 8 D00, 11 U01
@@ -46,20 +42,16 @@
 37 | 0 D00, 4 U01, 8 D00, 11 U01                | 6 UO02, 14 DI01
 38 | 0 D00, 4 U01, 8 D00, 11 U01                | 6 UO02, 14 DI01
 39 | 0 D00, 4 U01, 8 D00                        | 8 UO02
-# E
 40 | 0 U01, 12 D11                              | 0 D11, 8 U02
 41 | 0 U02, 8 D11, 14 U02                       | 4 D11, 12 U02
 42 | 4 D01, 10 UI02, 14 D11                     | 0 D01, 8 U02, 12 D01
 43 | 8 U02                                      | 0 U02, 8 D01
-# F
 44 | 4 DI01, 8 O11, 14 DI01                     | 2 UO02, 6 DI01, 11 O11
 45 | 2 UO02, 6 DI01, 11 O11                     | 4 DI01, 8 O11, 14 DI01
 46 | 4 DI01, 8 O11, 14 DI01                     | 2 UO02, 6 DI01, 11 O11
 47 | 8 U02                                      | 0 UI02, 8 D01
-# G
 48 | 0 D01, 8 U02, 13 D01                       | 0 U02, 6 D01, 10 U02
 49 | 0 U02, 4 D01, 8 U02, 13 D01                | 2 D01, 6 U02, 10 D01
-# H
 50 | 0 U02, 8 D01, 12 U02                       | 0 UI02, 6 DO11, 10 UI02, 14 DO11
 51 | 0 D01, 4 U02, 8 D01, 11 U02                | 6 UI02, 14 DO11
 52 | 0 D01, 8 U02, 12 D01                       | 6 UI02, 10 DO11, 14 UI02
@@ -69,17 +61,14 @@
 56 | 0 D01, 4 U02, 8 D01, 11 U02                | 6 UI02, 14 DO11
 57 | 0 D01, 8 U02, 12 D01                       | 6 U01, 10 D00, 14 U01
 58 | 0 U02, 4 D01, 8 U02                        | 2 D11, 6 U02
-# I
 59 | 0 D01, 8 U01, 11 D11                       | 0 D01, 8 U11, 11 D01, 14 U02
 60 | 0 U01, 3 D11, 7 U02                        | 2 D01, 5 U02
 61 | 0 DO01, 4 U02, 8 D01, 14 U02               | 0 D01, 6 U02, 11 D01
 62 | 2 D01, 6 U02                               | 0 U11, 3 D01, 8 U02
-# J
 63 | 0 DI01, 4 UO02, 8 DI01, 11 UO02            | 14 DI01
 64 | 0 D01, 5 U02, 12 D01                       | 3 U02, 8 DO11
 65 | 0 UO02, 4 DI01, 10 UO02, 14 DI01           | 8 UO02
 66 | 3 U02, 8 D01                               | 0 D01, 6 U02, 13 D01
-# K
 67 | 0 U01, 4 D00, 8 U01, 11 D11                | 0 UI02, 6 DO11, 10 UI02, 14 DO11
 68 | 0 U01, 4 D00, 10 U01, 14 D00               | 2 UI02, 7 DO11, 12 UI01
 69 | 2 UI01, 6 DO11, 10 UI02, 14 DO11           | 0 D00, 4 U01, 8 D00, 11 U01
@@ -88,7 +77,6 @@
 72 | 0 D00, 4 U01, 10 D00, 14 U01               | 2 DO01, 7 UI02, 12 DO01
 73 | 3 D01, 9 U02, 14 D01                       | 0 U02, 6 D01, 12 U02
 74 | 8 U02                                      | 0 D01, 6 U02
-# L
 75 | 0 D01, 6 U02, 10 D01, 13 U02               | 4 D01, 8 U11, 11 D01
 76 | 2 D01, 6 U02, 10 D01, 13 U11               | 0 U02, 4 D01, 8 U02
 77 | 0 D01                                      | 0 D01

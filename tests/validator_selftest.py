@@ -643,6 +643,13 @@ def test_plans():
     for h in 'LR':
         ways = [found[k][h][0][0] for k in sorted(found) if h in found[k]]
         check('plan: thumb %s goes up and down in turn' % h, all(a != b for a, b in zip(ways, ways[1:])), ' '.join(ways))
+    import table as B
+    for f in sorted(os.listdir(B.TABLES)):
+        song, table = f[:-4], B.read(f[:-4])
+        for lv, d in table.items():
+            plan = {b[1]: tuple([(s, x[3]) for s, x in b[2][h]] for h in 'LR') for b in T.read(open(os.path.join(T.PLANS, '%s.%s.txt' % (song, lv)), encoding='utf-8').read()) if b[0] == 'bar'}
+            want = {n: tuple(sorted((B.STEP(w), w.endswith('?')) for w in side) for side in b) for n, b in d['bars'].items()}
+            check('table and plan of %s.%s have the same rhythm' % (song, lv), plan == want, 'bars %s' % [n for n in want if plan.get(n) != want[n]][:8])
     for f in sorted(os.listdir(T.PLANS)):
         name = f[:-4]
         want = {(b[1], h): b[2][h] for b in T.read(open(os.path.join(T.PLANS, f), encoding='utf-8').read()) if b[0] == 'bar' for h in 'LR'}

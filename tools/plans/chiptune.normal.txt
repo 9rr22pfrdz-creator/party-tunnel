@@ -1,5 +1,6 @@
 # charting: 3
 # ladder: 2
+# the rhythm comes from tools/tables/chiptune.txt (and the song sheet stands there): change it there, not here
 # ear: swell - after bar 3 the song never gets quiet: the break (40-43) is a drum roll at full strength, and the cuts thin out there as far as the blows allow
 # ear: again - the song has eleven short sections and nine bars that come once (6 7 14 23 48 49 60 73 and the end), each with a figure of its own in the music
 # ear: pace - the tune goes in threes (0 8 11 14) in sections C, H and J, and the waits with it
@@ -10,11 +11,9 @@
 @ L V 01-02 | R M 11-02
  4 | 4 | 0 8
  5 | 4 | 0 8
-# roll
 @ L V 01-02 | R V 01-02
  6 | 4 12 | 0 8
  7 | 4 12 | 0 8
-# A
 @ L V 00-01 | R M 11-02
  8 | 0 8 | 4 11
  9 | 0 | 4 12
@@ -27,7 +26,6 @@
 @ L V 01-02 | R V 01-02
 14 | 0 6 12 | 3 9
 15 | 0 | 3 8
-# B
 @ L V 00-01 | R W 01-02
 16 | 0 8 | 4
 @ L V 01-02 | R M 11-02
@@ -42,7 +40,6 @@
 @ L V 01-02 | R V 01-02
 22 | 0 8 | 0 4 12
 23 | 0 8 | 4 8
-# C
 @ L W 01-02 | R W 01-02
 24 | 0 8 | 4 11
 @ L V 01-02 | R M 11-02
@@ -59,7 +56,6 @@
 30 | 0 8 | 4 11
 @ L V 01-02 | R V 01-02
 31 | 0 8 | 3
-# D
 @ L W 01-02 | R V 00-01
 32 | 4 11 | 0 8
 33 | 4 11 | 0 8
@@ -70,14 +66,12 @@
 37 | 0 8 | 4 11
 38 | 0 8 | 4 11
 39 | 0 8 | 8
-# E
 @ L V 11-02 | R V 11-02
 40 | 0 | 8
 41 | 0 | 8
 @ L V 01-02 | R V 01-02
 42 | 0 | 8 12
 43 | 0 | 0 8
-# F
 @ L W 01-02 | R W 11-02
 44 | 8 14 | 4 11
 @ L W 11-02 | R W 01-02
@@ -86,10 +80,8 @@
 46 | 8 14 | 4 11
 @ L V 01-02 | R V 01-02
 47 | 8 | 0
-# G
 48 | 0 8 | 6 13
 49 | 0 8 | 4
-# H
 @ L V 01-02 | R M 11-02
 50 | 0 8 | 0 12
 51 | 0 8 | 4 11
@@ -105,12 +97,10 @@
 57 | 8 | 0 12
 @ L V 01-02 | R V 01-02
 58 | 4 | 0 8
-# I
 59 | 0 11 | 0 8 14
 60 | 0 7 | 3
 61 | 0 8 14 | 4 11
 62 | 3 | 0 8
-# J
 @ L W 01-02 | R W 01-02
 63 | 0 8 | 4 11
 @ L V 01-02 | R M 11-02
@@ -119,7 +109,6 @@
 65 | 0 8 | 4
 @ L V 01-02 | R V 01-02
 66 | 0 8 | 3
-# K
 @ L V 00-01 | R M 11-02
 67 | 0 8 14 | 0 4 11
 @ L M 11-02 | R V 00-01
@@ -133,7 +122,6 @@
 @ L V 01-02 | R V 01-02
 73 | 0 6 12 | 3 9
 74 | 0? 8 | 3
-# L
 75 | 0 8 | 4 11
 76 | 0 8 | 4
 77 | 0:D0 | 0:D0

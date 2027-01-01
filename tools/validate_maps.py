@@ -257,6 +257,16 @@ def lead_of(level, bpm, times, base=None, ladder=1):
     return round(base * min(1.22, max(0.88, k)) / 0.05) * 5 / 100
 
 
+SHARE = {'expert': 0.60, 'expertplus': 0.72, 'insane': 0.85}
+
+
+def aim_sps(level, bpm, ladder=2):
+    """Swings/s to aim at. On the ladder of six the upper levels of a slow song stay below the table: both thumbs in 8ths, without a
+    stop, are bpm / 15 cuts a second and a thumb cannot go faster than that there (MAPPING.md §3.14)."""
+    sps = rules_of(level, ladder)['sps']
+    return min(sps, SHARE[level] * bpm / 15) if ladder > 1 and level in SHARE else sps
+
+
 def _num(src, name, where):
     m = re.search(r'\b' + name + r'\s*[=:]\s*(-?[0-9.]+)', src)
     if not m:
@@ -1202,7 +1212,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     avg = S / span
     st.update(swings=S, hits=len(hits), sps=round(avg, 2), npsAvg=round(N / span, 2))
     dens45 = sum(1 for x in strength if x >= 0.45) / end
-    target = min(R['sps'], 0.85 * dens45) if diff not in TOP and m.get('ladder', 1) < 2 else R['sps']      # there the step up may come from doubles
+    target = aim_sps(diff, m['bpm']) if m.get('ladder', 1) > 1 else R['sps'] if diff in TOP else min(R['sps'], 0.85 * dens45)      # at the top the step up may come from doubles
     st['target'] = round(target, 2)
     room = R.get('density', 0.15)
     if not (1 - room) * target - 0.005 <= avg <= (1 + room) * target + 0.005:

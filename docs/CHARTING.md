@@ -1,6 +1,6 @@
-# PARTY TUNNEL: how to chart a song, step by step (version 3, 1 January 2027)
+# PARTY TUNNEL: how to chart a song, step by step (version 4, 2 January 2027)
 
-**Start here.** One person or agent can take one song, follow this page from top to bottom, and hand over five charts that fit with everybody else's. It says *what to play and in which order to work*. The limits of hands, eyes and time (gaps, turns, hidden arrows, doubles) are in `MAPPING.md` §2, §3.9, §3.10, §3.11 and the validator enforces them. Where the two disagree on **which sounds to play, pace, speed or ending, this page wins**.
+**Start here.** One person or agent can take one song, follow this page from top to bottom, and hand over six charts that fit with everybody else's. It says *what to play and in which order to work*. The limits of hands, eyes and time (gaps, turns, hidden arrows, doubles) are in `MAPPING.md` §2, §3.9, §3.10, §3.11, §3.14 and the validator enforces them. Where the two disagree on **which sounds to play, pace, speed or ending, this page wins**.
 
 Why it exists. The client and their friends, on the charts of 2026: «va a tempo o tagli note a caso?», «la melodia viene completamente ignorata», «c'è ancora un colpo nella canzone che il giocatore non taglia». Measured against 50 well-loved maps of Beat Saber with the same tools [M]:
 
@@ -31,6 +31,19 @@ So the timing was right and two things were wrong: **our low levels hopped from 
 
 So on the upper levels our charts had **too many different bars, not too many notes**. Each thumb had a sensible part of its own, but the two parts laid over each other made a new rhythm in every bar, and the player feels the sum, not the parts. Our songs were also too even: no real calm, no real peak. Read bar by bar, five loved maps do the same thing: one figure of one or two bars, both hands together, kept for 4 to 12 bars while the hands exchange and the places move; when it changes, the music changed.
 
+**The way of working since version 4** (the client, 1 January 2027: «fare prima quella più difficile che contiene tutte le note possibili e poi andare a fare quelle più semplici man mano»):
+
+    python3 tools/table.py <song> --start            once: makes tools/tables/<song>.txt from the old charts, with the old song sheet on top
+    python3 tools/table.py <song> --sound 8-15       what strikes in those bars, and what each level cuts there
+    (write the table: [insane] first, then each level below by taking away: step 3)
+    python3 tools/table.py <song>                    the sums: thumbs, doubles, cuts per second, each level inside the one above
+    python3 tools/table.py <song> --missed           loud strokes that a level leaves out
+    python3 tools/table.py <song> --try insane       movement, checks, listening figures and simulated players, in some ten seconds
+    python3 tools/table.py <song> --view insane 8-15 the movement, bar by bar
+    python3 tools/arrange.py <song> --set            at the end: writes the six charts
+
+`tools/tables/chiptune.txt` (Pixel Rush, which the client approved) is the example to open beside your own.
+
 ## 1. The idea
 1. **The player plays what you would hum.** Hum the phrase: those strokes get the cuts first. [K, O, U]
 2. **One line at a time.** A phrase has one leader. Change leader only where the music changes, never inside a phrase (only a fill that plainly covers the tune may take the end of it). [B, R, V1]
@@ -46,7 +59,7 @@ So on the upper levels our charts had **too many different bars, not too many no
 
 **Then the tune, by hand if need be.** When `tune.py` shows holes, or strokes that you cannot hum, write the tune yourself in `tools/tunes/<song>.txt` (one line per bar, `step:pitch`, `9 = 8` for a repeat) from the sound and from the picture of the full mix minus drums and bass, then `python3 tools/tune.py <song> --sheet`. From then on `ear.py` counts against your sheet. It is an hour that saves five wrong charts.
 
-Write it as comments (`#`) at the top of `tools/scores/<song>.hard.txt`. Look at the song with
+Write it as comments (`#`) at the top of `tools/tables/<song>.txt`. `--start` puts the old sheet there: its facts about the music were measured with care (steps, pitches, what is buried), use them; its list of parts for the thumbs is the old chart, do not. Look at the song with
 
     python3 tools/tune.py <song> --bars 8-15        the tune and its notes        (after tools/stems.py and tools/tune.py <song> DIR)
     python3 tools/ear.py <song>.hard --bars         tune, kick, snare and the cuts there are now, phrase by phrase
@@ -69,18 +82,24 @@ Take the first that is really there and can be heard in the full song, not only 
 - Between two notes of the tune that count the same, cut the one with the sharper attack: the cut feels more in time.
 
 ### Step 3. The rhythm of each level
-Write **hard first**, then expert and expertplus by adding, normal and easy by taking away (92 % of the cuts of a level exist one level up: keep the steps, change arrows and lanes freely).
+**From the top down, in one table** (`tools/tables/<song>.txt`).
 
-| | Easy | Medium | Hard | Expert | Expert+ |
-|---|---|---|---|---|---|
-| for whom | anybody, first minute | after 10-15 minutes | after a couple of hours | fluent players | the whole song under the thumbs |
-| ground pulse | one cut every 2 beats; every beat in the hook | every beat when the song is ≤ 125 BPM; faster songs 2 beats + runs of beats | beats and runs of 8ths | 8ths, 16ths of the hook | runs of 8ths and 16ths |
-| plays | the notes of the tune **on the beat**, first of all 1 and 3; the kick or snare there when the tune rests | + the tune's 8ths in the hook | the whole rhythm of the hook; drums in the holes | the tune nearly whole + the strongest drums | tune whole + drums, ghost notes of the riff |
-| off the beat | only the hook's own accent, alone, never two in a row; the place before and after it free | the hook's | free, in figures that return | free | free |
-| cuts per second, aim | 1.1-1.4 | 1.6-2.1 | 2.3-3.0 | 3.2-4.1 | 4.3-5.4 |
-| rest (before a strong stroke, never in its place) | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough |
+1. **Insane is the full sheet.** Bar by bar, with `--sound` in front of you, write every stroke that a listener can really hear: the whole tune, all kicks and snares, the riff with its small notes, the rolls. Not: hats that only keep time, the 16ths of the bass alone, echoes, the flutter of a held sound. Arrange it as a figure that returns (step 3b), one part for each thumb, doubles on the accents.
+2. **Each level below takes away what matters least, always the same things in equal bars.** Never every second cut. The order in which strokes go: doubles that are not on the strongest accents · ghost notes, passing 16ths, fills · drums under a tune that is there · second voice · repeats of one pitch · weak notes of the tune · the kick between two notes of the tune. What stays to the end: the first note of the phrase, the note on the strong beat, the highest or longest note, the accent that makes the hook, the strongest stroke of the bar.
+3. **Then read each level alone, as if the others did not exist.** Taking away leaves limps: a bar with waits of 3, 5, 2, 6. Where it limps, take a different note, not one more. Easy must be a pulse that carries the tune, not the leftovers of Insane.
+4. 92 % or more of the cuts of a level exist one level up (the tool says where not); arrows and lanes are free on each level.
 
-**Six levels, from 1.14.0** (`# ladder: 2` in plan and score, `MAPPING.md` §3.14; trial on Pixel Rush, the other songs follow once the client agrees). Cuts per second, aim: Easy 1.1-1.4 as above, Medium **2.2-2.5**, Hard **3.4-3.8**, Expert **4.6-5.0**, Expert+ **6.0-6.6**, Insane **7.2-7.8** (a song below 130 BPM stays lower, one that has not the strokes has no Insane). The client found the first charts written with this page «un pochino troppo semplici»: **a clearer rhythm must not cost cuts**. When you straighten a figure, count the cuts before and after.
+| | Easy | Medium | Hard | Expert | Expert+ | Insane |
+|---|---|---|---|---|---|---|
+| for whom | anybody, first minute | after 10-15 minutes | after a couple of hours | fluent players | very good ones, not at the first try | the best there are |
+| ground pulse | one cut every 2 beats; every beat in the hook | every beat when the song is ≤ 125 BPM; faster songs 2 beats + runs of beats | beats and runs of 8ths | 8ths, 16ths of the hook | 8ths of both thumbs, runs of 16ths | both thumbs nearly all the time |
+| plays | the notes of the tune **on the beat**, first of all 1 and 3; the kick or snare there when the tune rests | + the tune's 8ths in the hook | the whole rhythm of the hook; drums in the holes | the tune nearly whole + the strongest drums | tune whole + drums, doubles on the accents | everything |
+| off the beat | only the hook's own accent, alone, never two in a row; the place before and after it free | the hook's | free, in figures that return | free | free | free |
+| **cuts per second, aim** | 1.1-1.45 | 2.1-2.5 | 3.3-3.8 | 4.5-5.0 | 5.8-6.6 | 7.0-7.8 |
+| …slow songs: 104 · 110 · 123 · 130 BPM | the same | the same | the same | 4.1 · 4.4 · 4.8 · 4.8 | 5.0 · 5.3 · 5.9 · 6.2 | 5.9 · 6.2 · 7.0 · 7.4 |
+| rest (before a strong stroke, never in its place) | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough | same |
+
+The client found the first charts written with this page «un pochino troppo semplici»: **a clearer rhythm must not cost cuts**. Stay in the upper half of these ranges from Medium up (Easy stays open to everybody). All songs are to have Insane; if the music really has not the strokes for it, say so instead of inventing them.
 
 - **Pace.** In a phrase choose one wait (2 beats, 1 beat, an 8th) and keep it for at least 4 cuts. Change it at the half or end of the phrase, or for the hook. `x...x...x...x...` is never boring on Easy if arrows and lanes follow the tune; `x...x.....x.x...` always sounds random.
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
@@ -92,8 +111,8 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 - **Announce a change of wait**: on the cut where the pace changes, change lane or figure too; the player goes on with the old pace until something tells otherwise. After an off-beat figure, up to Hard, one plain bar. [V2, V3]
 - Intensity follows the sheet: intro light, verse medium, before the drop lighter and then growing with a taste of the drop's figure, drop full, last drop the fullest. No level has one bar much harder than the rest, least of all in the first half of the song. [K, P, V2]
 
-### Step 3b. Hard, Expert, Expert+: the figure
-The three upper levels are **one chart with three finishes**, not three charts.
+### Step 3b. Hard to Insane: the figure
+The four upper levels are **one chart with four finishes**, not four charts.
 
 1. **Choose the figure.** For each phrase write one or two bars as a single line of 16ths, both thumbs together (`0 2 4 6 8`, `0 4 8 11 14`). It holds the strokes of the leader; the drums fill only where the line stays simple. If you cannot tap it with one finger after two tries, it is too odd.
 2. **Keep it.** 4 bars at least, 8 where the music stays the same. Inside, change one or two cuts of a bar when the tune changes, never the whole bar. Call and answer is fine: A B A B is two figures, each coming back every second bar.
@@ -113,12 +132,13 @@ The three upper levels are **one chart with three finishes**, not three charts.
 12. **After a hard bar, an easy one.** And a new hard figure is shown once slowly, or with half its notes, before it comes at full length.
 
 ### Step 4. Arrows, lanes, doubles
-**Work in two passes.** First the rhythm and which thumb plays what, as a *plan* in `tools/plans/<song>.<level>.txt`; then the movement:
+**Work in two passes.** First the rhythm and which thumb plays what, in the table of step 3 (`--try` makes from it the *plans* `tools/plans/<song>.<level>.txt`: do not write in those); then the movement, which `--try` also looks for with
 
     python3 tools/thumbs.py <song>.<level>      looks for arrows and places without a jolt and writes tools/scores/<song>.<level>.txt
 
 It gives the same gesture each time a rhythm comes back, moves up and down with the tune, and stays inside the limits of hands and eyes; the plan says what each section looks like (`@ L V 00-01 | R M 11-02` = preferred line of the cut and home of each thumb) and fixes the gestures that matter (`0:D0`). When it stops at a bar, the thumbs arrive there wrong: change the thumb, drop a weak stroke before it, or mark it `?`. **Changing the rhythm of a plan takes a minute; do it until the sums are right, and only then look at arrows.** After the last run, go over the score by hand for the gestures the music asks for; do not run the tool on it again.
 
+- **Movement on the two top levels** (`@` lines of the table): one thumb changes lane at every cut (`W 01-11` or `M 11-01`, a zigzag), the other changes row or slant (`V 01-02`, `W 01-02`); a style stays for a whole section and is exchanged when the thumbs exchange. In the last drop both may zigzag. Lower levels: outer lanes, one thumb straight (`V`), one slanted (`W`, `M`). Give every section a style of its own, the drop the largest one.
 - **Count the strokes.** Each thumb goes down, up, down, up. Two thumbs that must meet in a double the same way need the right number of cuts before it: one cut more or less in the bar before is the whole secret (`?` lets the tool choose).
 - **One thumb cannot cut twice in two 16ths above about 150 BPM** up to Expert (0.19 s at 155): give the second cut to the other thumb, and exchange the thumbs at the bar line (`9 = x8`) when step 14 meets step 0.
 
@@ -160,7 +180,7 @@ Insane: `pace` 40, `beat` 25, `tune` 45, `hook` 85, `lost` at most 30, `again` 4
     python3 tools/ear.py <song> --check
     node tests/playable.mjs maps/<song>.*.json && node tests/bot-check.mjs maps/<song>.*.json
 
-Put `# charting: 3` in the plan and the score once they follow this page (`2` = the version before, without the last three words).
+`--try` writes `# charting: 3` and `# ladder: 2` in the plans by itself. `node tests/playable.mjs` and `node tests/bot-check.mjs` on the written charts close the work. What the simulated players should do: average player 99 % or more on Easy and Medium, 97-100 on Hard and Expert, 75-90 on Expert+, 60-78 on Insane; the good one 99 or more up to Expert+, 93-99 on Insane. "Too soft" on Expert is normal.
 
 ### Step 9. Somebody else reads it
 Whoever did not write the chart answers, with bar numbers, from the score and the tables:

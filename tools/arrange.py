@@ -27,6 +27,7 @@ One stroke = one cube: no chains, no stacks (docs/MAPPING.md §3.8).
 Two strokes on the same 16th are a double. generate_maps.py leaves the levels that have a score to this tool.
 """
 import argparse
+import fcntl
 import json
 import os
 import re
@@ -190,17 +191,19 @@ def show(m):
 
 def update_catalog(m, res):
     path = os.path.join(ROOT, 'songs.json')
-    with open(path, encoding='utf-8') as f:
+    with open(path, 'r+', encoding='utf-8') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)                       # several songs may be written at the same time, each by its own author
         cat = json.load(f)
-    levels = next(s for s in cat['songs'] if s['id'] == m['song'])['difficulties']
-    if not any(d['id'] == m['difficulty'] for d in levels):
-        levels.append({'id': m['difficulty'], 'label': LABELS[m['difficulty']], 'map': 'maps/%s.%s.json' % (m['song'], m['difficulty'])})
-        levels.sort(key=lambda d: V.DIFFS.index(d['id']))
-    for d in levels:
-        if d['id'] == m['difficulty']:
-            d['noteCount'], d['level'] = len(m['notes']), res['stats']['level']
-    with open(path, 'w', encoding='utf-8') as f:
+        levels = next(s for s in cat['songs'] if s['id'] == m['song'])['difficulties']
+        if not any(d['id'] == m['difficulty'] for d in levels):
+            levels.append({'id': m['difficulty'], 'label': LABELS[m['difficulty']], 'map': 'maps/%s.%s.json' % (m['song'], m['difficulty'])})
+            levels.sort(key=lambda d: V.DIFFS.index(d['id']))
+        for d in levels:
+            if d['id'] == m['difficulty']:
+                d['noteCount'], d['level'] = len(m['notes']), res['stats']['level']
+        f.seek(0)
         f.write(json.dumps(cat, indent=2, ensure_ascii=False) + '\n')
+        f.truncate()
 
 
 def main():
