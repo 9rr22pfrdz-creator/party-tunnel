@@ -14,7 +14,10 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
 - Dalla 1.10.1 nei menu lo sfondo cambia nell'istante in cui si tocca una canzone (chiesto da lui): un solo shader con la prima figura di ogni canzone (`front` in `js/render/scenery.js`), senza dissolvenza.
 - Ancora da capire giocando: quanto è dura (tacche, quanti tagli per riaverne una) e come suonano i passaggi. I giocatori finti non sbagliano a grappoli come le persone: i numeri vengono da un conto a parte
   (chi sbaglia 1 nota su 100 arriva di solito alla 3ª–5ª canzone, 1 su 250 alla 10ª, finirla è raro).
-- Dopo la maratona: **la campagna**. Prima il cliente prova la maratona, poi ne parla lui con calma: non cominciare senza averne parlato.
+- **Campagna** (ne ha parlato lui il 1 gennaio 2027, poi messa in pausa: prima la velocità dei cubi, vedi sotto). Scopo: insegnare a giocare. Chi l'ha provato non riesce quasi a fare Medio:
+  Facile deve andare bene per tutti, Medio dopo 10–15 minuti, Difficile dopo un paio d'ore. Percorso di canzoni, ognuna con una sfida da superare per aprire la successiva; capitoli; almeno qualche ora.
+  Bozza in `docs/prototipi/campagna/`: le 53 tappe di quattro capitoli (`tappe.mjs`), provate da giocatori simulati (`prova.mjs`, risultati in `numeri.json`: circa 3 ore per una persona media). Lui non l'ha ancora vista.
+- **Velocità dei cubi** (chiesto il 1 gennaio 2027, viene prima della campagna): in Beat Saber cambia da canzone a canzone anche a parità di difficoltà; da noi è una sola per difficoltà. Ricerca in corso.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
 
