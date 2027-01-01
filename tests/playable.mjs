@@ -26,6 +26,8 @@ export const LIMITS = {
   expert: { novice: {}, average: { min: 0.92, soft: 0.985 }, good: { min: 0.995 }, expert: { min: 0.998 } },
   // Esperto+ is for the very best: the average player is meant to fail, the good one to sweat
   expertplus: { novice: {}, average: { soft: 0.90 }, good: { min: 0.95, soft: 0.995 }, expert: { min: 0.99 } },
+  // Insane: also the good player is meant to fail at first; the very best one must be able to do it all
+  insane: { novice: {}, average: { soft: 0.80 }, good: { min: 0.85, soft: 0.985 }, expert: { min: 0.97 } },
 };
 const SPOT_RATE = 0.6, SPOT_RATE_PLUS = 0.85;      // Esperto+ may have places that a good player learns only by repeating
 
@@ -72,10 +74,10 @@ export function judge(diff, possible, sims, runs) {
       const r = by[skill], lim = LIMITS[diff][skill];
       if (lim.min !== undefined && r.hitRate < lim.min) (lim.warn ? warnings : errors).push(`${view}: ${skill} player hits ${pct(r.hitRate)} % (min ${pct(lim.min)})`);
       if (lim.soft !== undefined && r.hitRate > lim.soft && view === 'landscape') warnings.push(`too soft for ${diff}: ${skill} player hits ${pct(r.hitRate)} %`);
-      if (skill !== 'novice' && !(skill === 'average' && diff === 'expertplus') && r.failed) errors.push(`${view}: ${skill} player runs out of energy at ${r.failTime?.toFixed(1)} s`);
-      else if (skill === 'average' && r.failRate > 0 && diff !== 'expertplus') warnings.push(`${view}: average player fails in ${Math.round(r.failRate * 100)} % of the runs`);
+      if (skill !== 'novice' && !(skill === 'average' && diff === 'expertplus') && !(skill !== 'expert' && diff === 'insane') && r.failed) errors.push(`${view}: ${skill} player runs out of energy at ${r.failTime?.toFixed(1)} s`);
+      else if (skill === 'average' && r.failRate > 0 && !['expertplus', 'insane'].includes(diff)) warnings.push(`${view}: average player fails in ${Math.round(r.failRate * 100)} % of the runs`);
     }
-    const stop = by.good.worstSpots.filter((s) => s.reason !== 'lapse' && s.failRate >= (runs < 5 ? 0.99 : diff === 'expertplus' ? SPOT_RATE_PLUS : SPOT_RATE));
+    const stop = by.good.worstSpots.filter((s) => s.reason !== 'lapse' && s.failRate >= (runs < 5 ? 0.99 : ['expertplus', 'insane'].includes(diff) ? SPOT_RATE_PLUS : SPOT_RATE));
     if (stop.length) errors.push(`${view}: ${stop.length} spots stop a good player: ${stop.slice(0, 5).map((s) => `${at(s)} ${Math.round(s.failRate * 100)} %`).join(', ')}`);
   }
   return { errors, warnings };

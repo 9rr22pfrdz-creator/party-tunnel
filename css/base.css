@@ -472,6 +472,7 @@ button:disabled { cursor: default; }
 .diff-hard   { --dc: #ffb02e; }
 .diff-expert { --dc: #ff5d77; }
 .diff-expertplus { --dc: #c98aff; }
+.diff-insane { --dc: #ffffff; }
 .diff-other  { --dc: #cfc4ff; }
 
 /* ---- song line (title + difficulty pill) ---------------------------------------------------- */

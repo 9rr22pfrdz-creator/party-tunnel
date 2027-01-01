@@ -29,6 +29,9 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
   - **Livelli alti** (chiesto il 1 gennaio 2027, dopo aver provato le prime due: «aumentando il numero di note… tante sembrano un pochino messe a caso… applica tutto anche a tutte le altre difficoltà», «siamo già a un ottimo livello, però possiamo arrivare alla perfezione»).
     Confronto fra 110 mappe amate e 138 bocciate: da noi troppe battute tutte diverse, non troppe note. Regole nuove in `CHARTING.md`, passo 3b; strumenti nuovi `tools/thumbs.py` (dal piano alla partitura) e i fogli della melodia scritti a mano (`tools/tunes/`).
     Prova: **Pixel Rush** rifatta su tutti e cinque i livelli, online dalla 1.13.0, riletta da due lettori indipendenti. Aspetta il suo parere. Poi le altre 16, e un ripasso dei livelli alti di Iron Sunrise e Mirrorball Fever.
+  - **Sei livelli, prova su Pixel Rush** (online dalla 1.14.0). Il cliente, 1 gennaio 2027: regole nuove approvate («molto meglio a livello di ritmo»), ma tutti i livelli «un pochino troppo semplici»; vuole un livello sopra Esperto+ e una sfida vera anche per i più bravi del mondo.
+    Nuovo **Insane** (nome provvisorio) e Medio, Difficile, Esperto, Esperto+ più pieni; Facile fermo. Tagli al secondo: Medio 2,0 → 2,4, Difficile 3,2 → 3,7, Esperto 3,9 → 4,9, Esperto+ 5,0 → 6,5, Insane 7,7. Regole: `MAPPING.md` §3.14, `CHARTING.md` passi 3 e 3b.
+    **Da decidere con lui**: se la difficoltà è giusta; i nomi («Esperto+» viene da Beat Saber: proposta Facile, Medio, Difficile, Esperto, Maestro, Insane; «Impossible» sconsigliato); come si apre Insane (proposta: finendo Esperto+ di quella canzone; nella prova è aperto a tutti). Solo dopo il suo sì le altre canzoni, una volta sola, già con sei livelli.
   - Non letto: Reddit (bloccato da qui). I sottotitoli dei 23 video-guida sono stati letti con il suo permesso.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)

@@ -2,7 +2,7 @@
 // rendering, hit detection and map generation agree on the same numbers.
 // Units: world = meters, screen = CSS pixels, time = seconds.
 
-export const VERSION = '1.13.0';
+export const VERSION = '1.14.0';
 
 // ---- Grid ---------------------------------------------------------------
 export const LANES = 4;          // lane 0 = leftmost … lane 3 = rightmost
@@ -91,8 +91,16 @@ export const DIFFICULTY = {
     energyPenaltyScale: 1.0,
     colorShift: 0.345,
   },
+  insane: {                     // asked by the client on 1 January 2027: above all, "very many notes and very fast". Only songs that can feed it have it
+    id: 'insane', label: 'Insane',
+    leadTime: 0.95,
+    windowEarly: 0.10,
+    windowLate: 0.126,
+    energyPenaltyScale: 1.0,
+    colorShift: 0.29,
+  },
 };
-export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert', 'expertplus'];
+export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'expert', 'expertplus', 'insane'];
 
 // ---- Hit detection (all generous on purpose) -------------------------------
 export const HIT = {

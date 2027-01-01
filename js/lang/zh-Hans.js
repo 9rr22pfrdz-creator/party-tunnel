@@ -39,6 +39,7 @@ export default {
   'diff.hard': '困难',
   'diff.expert': '专家',
   'diff.expertplus': '专家+',
+  'diff.insane': 'Insane',
   'level': '等级 {n}',
   'record': '最佳成绩',
   'noRecord': '暂无',

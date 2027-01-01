@@ -39,6 +39,7 @@ export default {
   'diff.hard': 'HARD',
   'diff.expert': 'EXPERT',
   'diff.expertplus': 'EXPERT+',
+  'diff.insane': 'Insane',
   'level': 'レベル{n}',
   'record': '自己ベスト',
   'noRecord': '記録なし',

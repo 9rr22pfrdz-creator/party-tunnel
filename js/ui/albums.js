@@ -146,7 +146,7 @@ export function createAlbums(m, on) {
     nowTitle.textContent = s.title; nowFacts.textContent = songFacts(s);
     for (const b of lv.children) {
       const id = b.dataset.id, yes = id === m.diffId, level = songLevel(s, id), r = rec(s.id, id);
-      b.classList.toggle('is-on', yes); b.setAttribute('aria-checked', String(yes)); b.disabled = !hasDiff(s, id) && !yes;
+      b.classList.toggle('is-on', yes); b.setAttribute('aria-checked', String(yes)); b.hidden = !hasDiff(s, id) && !yes;
       b.children[0].textContent = diffLabel(id); b.children[1].textContent = level || '·'; b.children[2].textContent = r ? r.rank : '·';
       b.setAttribute('aria-label', [diffLabel(id), level && t('level', { n: level }), r && r.rank].filter(Boolean).join(', '));
     }

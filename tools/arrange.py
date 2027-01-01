@@ -102,6 +102,12 @@ def parse(text):
     return bars
 
 
+def ladder_of(text):
+    """2 when the score has the line "# ladder: 2": the song has six levels (docs/MAPPING.md §3.14)."""
+    m = re.search(r'(?m)^# ladder: (\d)', text)
+    return int(m[1]) if m else 1
+
+
 def chart(song, level, text):
     """The map (same shape as those of generate_maps.py)."""
     a = V.load_analysis(song)
@@ -114,9 +120,10 @@ def chart(song, level, text):
                       'dir': ARROW[x][arrow], 'chain': None})
     notes.sort(key=lambda n: (n['t'], n['lane'], n['row']))
     r4 = lambda v: round(v, 4)
+    ladder = ladder_of(text)
     return {
-        'version': 1, 'made': 'score', 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
-        'leadTime': V.lead_of(level, round(a['tempo']['bpm'], 2), [n['t'] for n in notes]), 'duration': r4(a['duration']), 'musicEnd': r4(a['musicEnd']),
+        'version': 1, 'made': 'score', **({'ladder': ladder} if ladder > 1 else {}), 'song': song, 'difficulty': level, 'bpm': round(a['tempo']['bpm'], 2),
+        'leadTime': V.lead_of(level, round(a['tempo']['bpm'], 2), [n['t'] for n in notes], ladder=ladder), 'duration': r4(a['duration']), 'musicEnd': r4(a['musicEnd']),
         'beats': [r4(x) for x in a['beats']], 'downbeats': [r4(x) for x in a['downbeats']],
         'sections': [{'t0': r4(s['t0']), 't1': r4(s['t1']), 'energy': s['energy'], 'kind': s['kind']} for s in a['sections']],
         'events': [{'t': r4(e['t']), 'type': e['type']} for e in a['events']],
@@ -125,7 +132,7 @@ def chart(song, level, text):
 
 
 SHOWN = ('kick', 'clap', 'drums-mid', 'hat', 'bass', 'melody', 'lead')
-LABELS = dict(easy='Facile', normal='Medio', hard='Difficile', expert='Esperto', expertplus='Esperto+')
+LABELS = dict(easy='Facile', normal='Medio', hard='Difficile', expert='Esperto', expertplus='Esperto+', insane='Insane')
 SIGN = dict(U='↑', D='↓', L='←', R='→', UL='↖', UR='↗', DL='↙', DR='↘', ANY='•')
 
 

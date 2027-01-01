@@ -12,7 +12,8 @@ const { RULES } = MARATHON;
 /** The songs of the marathon that can be played on this difficulty: [song]. */
 export function marathonSongs(json, songs, diffId) {
   const ids = Array.isArray(json?.marathon?.songs) ? json.marathon.songs : songs.map((s) => s.id);
-  return ids.map((id) => songs.find((s) => s.id === id)).filter((s, i, all) => s && all.indexOf(s) === i && s.difficulties.some((d) => d.id === diffId));
+  const list = ids.map((id) => songs.find((s) => s.id === id)).filter((s, i, all) => s && all.indexOf(s) === i);
+  return list.every((s) => s.difficulties.some((d) => d.id === diffId)) ? list : [];       // a level that only some songs have has no marathon
 }
 
 /** The points of who never misses and always cuts perfectly. notes: how many there are in all. */

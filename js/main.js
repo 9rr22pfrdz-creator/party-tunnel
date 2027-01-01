@@ -633,6 +633,7 @@ const marathonData = () => ({ marathon: { songs: Object.fromEntries(DIFFICULTY_O
 const edition = () => (plan && plan.marathon && plan.marathon.edition) || 1;
 
 async function startMarathon(diffId, { from = FLAGS.from, short = FLAGS.short } = {}) {
+  for (let i = DIFFICULTY_ORDER.indexOf(diffId); i > 0 && !marathonSongs(plan, catalog, diffId).length;) diffId = DIFFICULTY_ORDER[--i];       // the closest level below that every song has
   const songs = marathonSongs(plan, catalog, diffId);
   if (!songs.length) { showToast(t('err.song')); return false; }
   const token = ++startToken;

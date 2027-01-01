@@ -98,8 +98,10 @@ def tune_of(song):
     return out
 
 
-def solve(song, level, plan):
-    R = dict(V.RULES[level], **V.SCORE[level])
+def solve(song, level, plan, ladder=1):
+    R = V.rules_of(level, ladder)
+    # how much a thumb likes to stay where it is: the two highest levels are hard because of the moves, not only of the number of cubes
+    HOME, FAR, CLOSE = {'insane': (1.6, .001, 0), 'expertplus': (1.0, .003, .4) if ladder > 1 else (.8, .004, .6)}.get(level, (.8, .004, .6))
     a = V.load_analysis(song)
     P = np.array(a['grid']['pulses'])
     P = P[int(np.argmin(np.abs(P - a['downbeats'][0]))):]
@@ -112,7 +114,7 @@ def solve(song, level, plan):
             for s, fix in d[h]:
                 hits.setdefault(16 * n + s, {})[h] = (fix, style[h])
     order = sorted(hits)
-    lead = V.lead_of(level, a['tempo']['bpm'], [float(P[k]) for k in order])
+    lead = V.lead_of(level, a['tempo']['bpm'], [float(P[k]) for k in order for _ in hits[k]], ladder=ladder)
     hidden = {k: (x * lead / V.HIDDEN_LEAD[level], y * lead / V.HIDDEN_LEAD[level]) for k, (x, y) in V.HIDDEN[level].items()}
     where = {k: i for i, k in enumerate(order)}
 
@@ -127,6 +129,11 @@ def solve(song, level, plan):
                 break
 
     # how long the arrow of a cube stays in sight behind ONE earlier cube, phone upright and on its side (§4.1)
+    run = {}                                             # how long the run of 16ths is in which a stroke stands
+    for k in order:
+        run[k] = run[k - 1] + 1 if k - 1 in run else 1
+    for k in reversed(order):
+        run[k] = run.get(k + 1, 0) if k + 1 in run else run[k]
     step = 60.0 / a['tempo']['bpm'] / 4
     back = int(0.62 * lead / step)
     sight = {}
@@ -137,7 +144,7 @@ def solve(song, level, plan):
                 for x in range(12):
                     c = V.clear_views([two[0], two[x + 1]], lead, view, [1])[1]
                     if c < R['view'] - .011:
-                        sight[g, s1, x] = sight.get((g, s1, x), 0) + (1.3 if view == 'portrait' else 6.0)
+                        sight[g, s1, x] = sight.get((g, s1, x), 0) + ((3.5 if ladder > 1 else 1.3) if view == 'portrait' else 6.0)
 
     def unseen(k, h, lane, row, i, path):
         """Cost of a cube whose arrow shows too late behind the cubes before it."""
@@ -205,7 +212,7 @@ def solve(song, level, plan):
                         if k in pitch:
                             e += .6 * abs(row / 2 - (.25 + .5 * pitch[k] + (.25 if up else -.25)))
                     if not fl:
-                        e += .8 * (lane != hl)
+                        e += HOME * (lane != hl)
                     if lane == 1 and row == 2:
                         e += 1.2
                     if (lane, row) not in hid:
@@ -221,8 +228,10 @@ def solve(song, level, plan):
                         room = gap - (R['travel'][0] + R['travel'][1] * d)
                         if room < 0:
                             continue
-                        e += .004 * d + (.6 if room < .03 else 0)
+                        e += FAR * d + (CLOSE if room < .03 else 0)
                         far = max(abs(o[0] - lane), abs(o[1] - row))
+                        if level in V.TOP and run[k] > 8 and run.get(k - 2) == run[k] and abs(o[0] - lane) + abs(o[1] - row) > 1:
+                            continue
                         if far >= 2:
                             if R['move2'] and gap < R['move2'] + .02:
                                 continue
@@ -258,7 +267,7 @@ def solve(song, level, plan):
             return None
         c = {'down': 0, 'up': 0, 'open': -.2, 'closed': .4, 'split': .8}[shape]
         if l[1] and r[1]:
-            if l[2] == r[2] and not (shape in ('up', 'down', 'open')):
+            if l[2] == r[2] and (level in V.TOP or shape not in ('up', 'down', 'open')):
                 return None
             c += 1.0
         if l[2] != r[2] and shape != 'split':
@@ -272,7 +281,7 @@ def solve(song, level, plan):
         def meet(o, h, st):
             """Both thumbs on the inner lanes one right after the other, one of them going inward."""
             q = st['last'][V.OTHER[h]]
-            return bool(o[1] and q and q[2] and t - q[0] < .25 and ('I' in o[0] or 'I' in q[1]))
+            return bool(o[1] and q and q[2] and (t - q[0] < .25 and ('I' in o[0] or 'I' in q[1]) or level in V.TOP and t - q[0] < .15 and o[2] == q[3]))
         new = []
         for st in states:
             opt = {h: options(k, h, st) for h in want}
@@ -331,8 +340,9 @@ def main():
     o = ap.parse_args()
     song, level = o.name.split('.')
     with open(os.path.join(PLANS, o.name + '.txt'), encoding='utf-8') as f:
-        plan = read(f.read())
-    found, cost = solve(song, level, plan)
+        text = f.read()
+    plan = read(text)
+    found, cost = solve(song, level, plan, A.ladder_of(text))
     lines = []
     for b in plan:
         if b[0] == '#':

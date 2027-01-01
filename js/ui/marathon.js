@@ -1,4 +1,4 @@
-// Party Tunnel UI — the page of the marathon: all its songs with how far the player got, the best runs, the five difficulties,
+// Party Tunnel UI — the page of the marathon: all its songs with how far the player got, the best runs, the difficulties that every song has,
 // the points to aspire to (nobody misses, every cut is perfect) and the cube.
 import { h, onTap } from './dom.js';
 import { iconButton } from './controls.js';
@@ -39,12 +39,14 @@ export function createMarathon(m, on) {
 
   let built = '';
   const songsOf = (d) => m.marathon.songs[d] || [], bestOf = (d) => (m.marathon.runs[d] || [])[0];
+  /** The level chosen in the songs, or the closest one below that every song has. */
+  const level = () => DIFFICULTY_ORDER.slice(0, DIFFICULTY_ORDER.indexOf(m.diffId) + 1).reverse().find((d) => songsOf(d).length) || m.diffId;
   const farthest = (d) => (m.marathon.runs[d] || []).reduce((n, r) => Math.max(n, r.done ? r.of + 1 : r.song), 0);
 
   return {
-    el, slot,
+    el, slot, level,
     paint() {
-      const d = m.diffId, songs = songsOf(d), runs = m.marathon.runs[d] || [], best = bestOf(d), far = farthest(d);
+      const d = level(), songs = songsOf(d), runs = m.marathon.runs[d] || [], best = bestOf(d), far = farthest(d);
       if (!songs.length) return;
       how.textContent = t('run.how', { n: songs.length, min: Math.round(songs.reduce((s, x) => s + (Number(x.duration) || 0), 0) / 60) });
       const key = songs.map((s) => s.id).join();
@@ -60,7 +62,7 @@ export function createMarathon(m, on) {
       none.hidden = runs.length > 0;
       for (const b of lv.children) {
         const id = b.dataset.id, yes = id === d, n = farthest(id), of = songsOf(id).length;
-        b.classList.toggle('is-on', yes); b.setAttribute('aria-checked', String(yes)); b.disabled = !of;
+        b.classList.toggle('is-on', yes); b.setAttribute('aria-checked', String(yes)); b.hidden = !of;
         b.children[0].textContent = diffLabel(id); b.children[1].textContent = n ? Math.min(n, of) : '·'; b.children[2].textContent = n ? `/${of}` : '·';
         b.setAttribute('aria-label', [diffLabel(id), n && t('run.song', { n: Math.min(n, of), total: of })].filter(Boolean).join(', '));
       }

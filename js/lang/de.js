@@ -39,6 +39,7 @@ export default {
   'diff.hard': 'Schwer',
   'diff.expert': 'Experte',
   'diff.expertplus': 'Experte+',
+  'diff.insane': 'Insane',
   'level': 'Level {n}',
   'record': 'Dein Rekord',
   'noRecord': 'Noch keiner',

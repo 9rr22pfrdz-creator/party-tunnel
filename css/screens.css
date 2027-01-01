@@ -182,7 +182,8 @@ p { margin: 0; }
 .eq i:nth-child(3) { animation-duration: 0.61s; }
 @keyframes eq { from { transform: scaleY(0.25); } }
 /* the five difficulties: name, level, best result */
-.lvls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.lvls { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }        /* five or six: not every song has the highest level */
+.lvls:has(> :nth-child(6):not([hidden])) .lvl-name { font-size: min(11px, 2.8vw); }
 .lvl { border-radius: 13px; padding: 7px 0 6px; text-align: center; line-height: 1.15; background: #0b0620cc; border: 1.5px solid #ffffff24; transition: background 0.15s, color 0.15s; }
 .lvl b { display: block; font: 800 19px/1.2 var(--f-display); color: var(--dc); }
 .lvl-name { display: block; font-size: 13px; letter-spacing: -0.01em; white-space: nowrap; }

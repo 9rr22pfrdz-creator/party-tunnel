@@ -305,6 +305,31 @@ In a song that swings, the 16ths in between (odd steps) always come late, while 
 - The two 16ths of an 8th are not equal: even → odd is the long one, odd → even the short one (at 113 BPM 0.156 s and 0.110 s). Judge pairs by seconds. The natural pair leans on the short gap: 3→4, 7→8, 15→0, the little push into the beat.
 - How to see it: the median distance of the hits from a straight grid, step by step in the beat. If steps 1 and 3 are both more than 10 ms late on every track, it swings.
 
+### 3.14 The ladder of six levels and `insane`, since 1.14.0 (trial on Pixel Rush)
+The client on 1 January 2027, after playing Pixel Rush remade: the rhythm is much better, but all levels are «un pochino troppo semplici»: he was getting through Expert+, and «sono sicuro che qualche asiatico saprebbe fare molto meglio di me e voglio che anche quella fetta di mercato sia soddisfatta». So there is one more level on top, **Insane** (name provisional), and Medium to Expert+ move up to fill the room. **Easy does not move**: it stays open to everybody.
+
+A song is on this ladder when its plans and scores say `# ladder: 2`. Songs without the line keep the limits of §3.10 and §3.11 until they are written again. Not every song gets Insane: only one that has the strokes for it. The game shows the sixth button only where the chart exists, and the marathon uses only levels that every song has.
+
+| on the ladder of six | Medium | Hard | Expert | Expert+ | Insane |
+|---|---|---|---|---|---|
+| swings/s over the song, aim | 2.3 | 3.6 | 4.8 | 6.3 | 7.7 |
+| densest 4 s, at most | 3.6 | 5.25 | 7.5 | 9.5 | 10.4 |
+| …of one thumb | – | 3.0 | 4.0 | 5.0 | 5.25 |
+| before and after a double, 155 BPM | as before | 3 sixteenths | 2 | 2 | 2 |
+| breather | as before | 0.38 s in 8 bars | 0.36 s in 8 bars | as before | as Expert+ |
+| run of 16ths, hits at most | – | – | 16 | 32 | 64, over 8 hits only one lane or one row at a time |
+| cubes seen for (Pixel Rush) | 1.90 s | 1.65 s | 1.35 s | 1.25 s | 0.90 s |
+| Pixel Rush: swings/s, average and densest | 2.4 · 3.5 | 3.7 · 5.25 | 4.9 · 7.25 | 6.5 · 8.5 | 7.7 · 9.75 |
+| simulated player, average / good / expert | 99.9 / 100 / 100 | 99.8 / 100 / 100 | 99 / 100 / 100 | 87-90 / 99.7 / 100 | 73-77 / 98-99.7 / 100 |
+
+Expert+ came **slower and fuller** (his idea): 1.25 s in sight instead of 1.15, 31 % more cuts. Insane is the opposite: everything, fast. All the rest of §3.11 holds for both: every cut on a real sound, every arrow visible, no thumb twice the same way.
+
+What was learned:
+- **The number of cubes alone does not make it hard.** The same rhythm, one thumb zigzagging at a time: the simulated average player takes 75-79 % of Insane (upright and sideways); both zigzagging in the drops: 73-77 %, the chart in the game; both all the time: 67-74 %, but it looks like a storm. So each figure has one thumb that changes **lane** at every cut (`01-11`, a zigzag: 126 px, just possible in 8ths at 155 BPM) while the other changes **row** or slant; then they exchange. In the drops both may zigzag, on different rows. Lane and row together in an 8th is out of reach at this tempo.
+- **Never both thumbs on the inner lanes of the same row** within a 16th, and one zigzag at a time next to a run.
+- **With the phone upright the cube in front hides the arrow behind it** much sooner at this density: `thumbs.py` pays three times more for a hidden arrow on this ladder, and it was worth it (0 hidden arrows left on the two top levels).
+- The good simulated player never fails Insane. He has no nerves and does not tire: only people can tell whether it is hard enough.
+
 ## 4. Readability
 ### 4.1 No arrow hidden behind the note before it
 Far notes converge near the top row in the middle of the screen, so a nearer cube on the inner lane hides what follows. **Forbidden gaps between two consecutive notes A → B on the same half** [M]. The values cover both cameras, the old one (`CAM_DIST` 5.6, `BOOST` 1.15) and the one of §9 (9.5, 0.5), so the charts stay valid with either. Since 1.2.4 landscape is seen a little from above (vanishing point just above the grid, client: «alza la visuale»): it hides less than the table says, so the table is on the safe side. Breaking the table alone is W; the full sum below, with the camera now in `layout.js`, is the ERROR in landscape and W in portrait and on a small screen (667 × 375, iPhone SE).
@@ -370,7 +395,7 @@ Asked by the client: in Beat Saber songs of the same difficulty do not run at th
 - **Sounds without a block [M, rough: strong onsets on the 16ths]**, Esperto+: the roomy songs already play 84-90 % of theirs (Tropic Voltage, Rubber City, Lost Cartridge, Amber Coast, Marimba Moon, Mirrorball Fever). The rich, fast ones play 27-55 % (Sugar Rocket 27, Night Circuit 37, Iron Sunrise 37, Chrome Riot 40, Gravity Bloom 46, Heavy Traffic 50, Paper Comet 52, Pixel Rush 55): at 10-12
   sixteenths a second no thumb could play them all, at any speed of the blocks. What can be done: fewer doubles and more single notes, so the same number of blocks plays more different sounds. Room for it where there are only 4-4.4 strokes a second: Iron Sunrise, Ghost Drift, Stampede, Gravity Bloom, Neon Horizon.
 
-## 5. The difficulties of one song (Esperto+: §3.11)
+## 5. The difficulties of one song (Esperto+: §3.11, six levels: §3.14)
 - **Order of work**: (1) build `hard` with the present rhythm code and weights; (2) `expert` = all hits of hard + more real sounds (off 16ths, second layer, runs); (3) `normal` = a subset of hard on 8ths; (4) `easy` = a subset of normal. Rank by onset strength × metric weight × phrase role. ≥ 92 % of a level's hits exist in the next one up (W; old charts 79–96 %). Drop downbeats, impacts and the final hit are in all four.
 - **Placement** is searched again per level. Accents keep their type where the level allows it (chain of 3 → 2 → single; stack → single; double stays a double).
 - **Steps**: swings/s and the densest 4 s of a level = 60–90 % of the level above. [S]

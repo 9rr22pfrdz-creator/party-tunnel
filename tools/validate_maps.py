@@ -36,7 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Grid, directions
 # ---------------------------------------------------------------------------
 LANES, ROWS = 4, 3
-DIFFS = ['easy', 'normal', 'hard', 'expert', 'expertplus']
+DIFFS = ['easy', 'normal', 'hard', 'expert', 'expertplus', 'insane']
+TOP = ('expertplus', 'insane')             # the levels that exist only as scores, with long runs of 16ths
 DIR8 = ['U', 'D', 'L', 'R', 'UL', 'UR', 'DL', 'DR']
 DIR_KEYS = DIR8 + ['ANY']
 SECTION_KINDS = {'intro', 'build', 'drop', 'break', 'outro', 'verse'}
@@ -129,6 +130,9 @@ for _d, _r in RULES.items():       # older names, still read by some scripts
               maxDiagonalPct=15.0 if _d == 'easy' else 100.0)
 RULES['expert']['slotGap_'] = {'outer': 0.21, (1, 0): 0.23}      # inner (1,1) and (1,2): the visibility sum
 RULES['expertplus']['slotGap_'] = {'outer': 0.165, (1, 0): 0.20}
+# The level above all (§3.14), since 1.14.0: what two very quick thumbs can do, and no more.
+RULES['insane'] = dict(RULES['expertplus'], turnGap=0.18, turnPct=20, sps=7.7, peak=10.4, peakThumb=5.25, fatigue=16.0, run=64,
+                       view=0.24, queue=13, eatGap=0.24, topGap=0.18, innerTop=16, alternate=(45, 100))
 
 # §3.8, §3.9: charts written as a score ("made": "score" in the map) play the instruments, so the aims tuned on the
 # generated charts give way to the ranges seen in well-loved Beat Saber maps. Only what is listed here differs.
@@ -147,11 +151,25 @@ for _d, _r in SCORE.items():
     _r.update(rows=((8, 38), (8, 36)), outer=(40, 88), balance=0.75, beatOwner=8, vertical=24, riff=35, density=0.22,
               repeats=2, repeatRest=2.0)
 SCORE['expertplus'].update(vertical=32, beatOwner=12)
+SCORE['insane'] = dict(SCORE['expertplus'], vertical=48, beatOwner=16)
+
+# The ladder of six levels (§3.14): a score with the line "# ladder: 2" has one more level above, and the ones below move up to fill the room.
+# Only what differs from the tables above. Songs without the line keep the old ladder until they are written again.
+LADDER = {
+    'normal': dict(sps=2.3, peak=3.6),
+    'hard': dict(sps=3.6, peak=5.25, peakThumb=3.0, breather=(0.38, 8), queue=9),
+    'expert': dict(sps=4.8, doubleFree=0.18, splitFree=0.18, peak=7.5, peakThumb=4.0, handGap=0.18, travel=(0.14, 0.0006), slotGap_={'outer': 0.18, (1, 0): 0.21}, breather=(0.36, 8), queue=11),
+    'expertplus': dict(sps=6.3, peak=9.5, queue=13, peakThumb=5.0, fatigue=12.0),
+}
 
 
 def rules_for(m):
-    R = RULES[m['difficulty']]
-    return dict(R, **SCORE[m['difficulty']]) if m.get('made') == 'score' else R
+    return rules_of(m['difficulty'], m.get('ladder', 1)) if m.get('made') == 'score' else RULES[m['difficulty']]
+
+
+def rules_of(level, ladder=1):
+    """The limits of a chart written as a score."""
+    return {**RULES[level], **SCORE[level], **(LADDER.get(level, {}) if ladder > 1 else {})}
 
 
 def pair_shape(l, r):
@@ -180,7 +198,8 @@ HIDDEN = {
                ((1, 2), (1, 2)): (0, .47), ((1, 2), (0, 2)): (.28, .56), ((1, 2), (0, 1)): (.39, .56)},
 }
 HIDDEN['expertplus'] = {k: (round(0.8 * a, 3), round(0.8 * b, 3)) for k, (a, b) in HIDDEN['expert'].items()}     # 0.8 = its leadTime / that of expert
-HIDDEN_LEAD = {'easy': 2.0, 'normal': 1.75, 'hard': 1.55, 'expert': 1.25, 'expertplus': 1.0}      # the speed the table was made for
+HIDDEN['insane'] = {k: (round(0.7 * a, 3), round(0.7 * b, 3)) for k, (a, b) in HIDDEN['expert'].items()}
+HIDDEN_LEAD = {'easy': 2.0, 'normal': 1.75, 'hard': 1.55, 'expert': 1.25, 'expertplus': 1.0, 'insane': 0.875}      # the speed the table was made for
 
 GAP_TOL = 0.015            # §2: tolerance on every gap (the tempo of the songs drifts)
 TRAVEL_TOL = 0.003         # the distance formula is the physical limit: only rounding (table of §3.2)
@@ -223,16 +242,18 @@ def read_config_leadtimes():
     return read_config('leadTime')
 
 
-LEAD_NPS = {'easy': 1.4, 'normal': 2.2, 'hard': 3.1, 'expert': 4.0, 'expertplus': 5.5}      # notes/s of a middling chart of ours
+LEAD_NPS = {'easy': 1.4, 'normal': 2.2, 'hard': 3.1, 'expert': 4.0, 'expertplus': 5.5, 'insane': 7.7}      # notes/s of a middling chart of ours
+LEAD_NPS2 = dict(LEAD_NPS, normal=2.5, hard=3.8, expert=4.9, expertplus=6.3)      # ...on the ladder of six levels
+LEAD_BASE2 = {'expertplus': 1.3}          # there Esperto+ is fuller and comes a little slower; the quickest blocks belong to the level above
 LEAD_BPM = 135.0
 
 
-def lead_of(level, bpm, times, base=None):
+def lead_of(level, bpm, times, base=None, ladder=1):
     """How long the blocks of this chart stay in sight (s), from the habits of 1400 maps of Beat Saber (MAPPING.md §4.4): denser and quicker
     songs come faster. Their averages are log(time) ~ -0.25 log(notes/s) - 0.15 log(BPM); here twice as much, which is how far single maps go."""
-    base = (base or read_config_leadtimes())[level]
+    base = LEAD_BASE2.get(level) if ladder > 1 and level in LEAD_BASE2 else (base or read_config_leadtimes())[level]
     nps = len(times) / max(1.0, max(times) - min(times))
-    k = (LEAD_NPS[level] / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
+    k = ((LEAD_NPS2 if ladder > 1 else LEAD_NPS)[level] / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
     return round(base * min(1.22, max(0.88, k)) / 0.05) * 5 / 100
 
 
@@ -758,7 +779,7 @@ def check_schema(m, R_, leadtimes):
         E('unknown difficulty %r' % m['difficulty'])
         return False
     if m.get('made') == 'score' and m['notes'] and all(isinstance(n.get('t'), (int, float)) for n in m['notes']):
-        want = lead_of(m['difficulty'], m['bpm'], [n['t'] for n in m['notes']], leadtimes)
+        want = lead_of(m['difficulty'], m['bpm'], [n['t'] for n in m['notes']], leadtimes, m.get('ladder', 1))
     else:
         want = leadtimes[m['difficulty']]
     if abs(m['leadTime'] - want) > 1e-9:
@@ -922,7 +943,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     if st['off8Pct'] > R.get('offGrid', 100) + PCT_TOL:
         E('grid', '%.0f %% of the hits are off the 8ths (max %d, and only to follow the riff)' % (st['off8Pct'], R['offGrid']))
     miss = [s for s in swings if not near(onsets, s['t0'], ONSET_TOL)]
-    if miss and diff == 'expertplus':
+    if miss and diff in TOP:
         R_.W('off-sound', '%d cuts stand on no sound, look at each one: %s' % (len(miss), ' '.join('%d:%02d' % divmod(g.pulse(s['t0']), 16) for s in miss[:24])), t=miss[0]['t0'], notes=miss[0]['notes'])
     st['onOnsetPct'] = round(pct(S - len(miss), S), 1)
     if st['onOnsetPct'] < ON_ONSET_PCT:
@@ -1152,7 +1173,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
                     outer += any(n['lane'] in (0, 3) for x in (s, o) for n in x['notes'])
                 inward = GV[s['eff']][0] > 0.1 if s['hand'] == 'L' else GV[s['eff']][0] < -0.1
                 mine, theirs = (1, 2) if s['hand'] == 'L' else (2, 1)
-                if diff == 'expertplus' and s['hand'] == 'L' and dt < 0.15 and tail_slot(s) == (1, tail_slot(s)[1]) and head_slot(o) == (2, tail_slot(s)[1]) \
+                if diff in TOP and s['hand'] == 'L' and dt < 0.15 and tail_slot(s) == (1, tail_slot(s)[1]) and head_slot(o) == (2, tail_slot(s)[1]) \
                         and not (s['dir'] == o['dir'] and s['dir'] in 'UD' and dt < SIMUL):
                     W('thumbs-meet', 'both thumbs on the inner lanes of row %d, %.3f s apart' % (tail_slot(s)[1], dt), t=o['t0'], notes=s['notes'] + o['notes'])
                 if s['dir'] != 'ANY' and inward and tail_slot(s)[0] == mine and dt < 0.20 - 1e-6 \
@@ -1181,7 +1202,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     avg = S / span
     st.update(swings=S, hits=len(hits), sps=round(avg, 2), npsAvg=round(N / span, 2))
     dens45 = sum(1 for x in strength if x >= 0.45) / end
-    target = min(R['sps'], 0.85 * dens45) if diff != 'expertplus' else R['sps']      # there the step up may come from doubles
+    target = min(R['sps'], 0.85 * dens45) if diff not in TOP and m.get('ladder', 1) < 2 else R['sps']      # there the step up may come from doubles
     st['target'] = round(target, 2)
     room = R.get('density', 0.15)
     if not (1 - room) * target - 0.005 <= avg <= (1 + room) * target + 0.005:
@@ -1203,8 +1224,8 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
             E('peak-thumb', '%.2f swings/s of one thumb in 4 s (max %.1f)' % (c / 4.0, R['peakThumb']), t=at, hand=h)
     tired = longest_true(ts, lambda c: c / 4.0 >= 0.85 * R['peak'] - 1e-6)
     st['fatigue'] = round(tired[0], 1)
-    if tired[0] > 8.0 + 1e-6:
-        (E if diff in ('hard', 'expert', 'expertplus') else W)('fatigue', '%.1f s without a break at >= 85 %% of the 4 s limit (max 8)' % tired[0], t=tired[1])
+    if tired[0] > R.get('fatigue', 8.0) + 1e-6:
+        (E if diff in ('hard', 'expert') + TOP else W)('fatigue', '%.1f s without a break at >= 85 %% of the 4 s limit (max %g)' % (tired[0], R.get('fatigue', 8.0)), t=tired[1])
     breath, bars = R['breather']
     t0, stretch, count = hits[0]['t'], (0.0, hits[0]['t']), 0
     for a, b in zip(hits, hits[1:] + [None]):
@@ -1350,7 +1371,7 @@ def check_runs(hits, diff, R, R_, g, m, st):
     st['runs'], st['longestRun'] = sum(1 for r in runs if len(r) > 2), max([len(r) for r in runs] or [1])
     drops = {g.pulse(e['t']) // 16 for e in m['events'] if e['type'] == 'drop'}
     name = '8th' if step == 2 else '16th'
-    if diff not in ('expert', 'expertplus'):
+    if diff not in ('expert',) + TOP:
         pairs = {}
         for r in runs:
             if len(r) > 2:
@@ -1364,7 +1385,7 @@ def check_runs(hits, diff, R, R_, g, m, st):
             if len(l) > most:
                 E('pairs', '%d pairs of %ss in one bar (max %d)' % (len(l), name, most), t=l[0]['t'])
         return
-    if diff == 'expertplus':
+    if diff in TOP:
         check_streams(runs, hits, R_, g, m)
         return
     long_runs = 0
@@ -1408,14 +1429,14 @@ def check_runs(hits, diff, R, R_, g, m, st):
 
 
 def check_streams(runs, hits, R_, g, m):
-    """Runs of 16ths on expertplus (§3.11): longer than on expert, and the thumbs may move, but less the longer they are."""
-    E, long_runs = R_.E, 0
+    """Runs of 16ths on expertplus (§3.11) and insane (§3.14): longer than on expert, and the thumbs may move, but less the longer they are."""
+    E, long_runs, most = R_.E, 0, RULES[m['difficulty']].get('run', 32)
     for r in runs:
         n, t = len(r), r[0]['t']
         if n < 3:
             continue
-        if n > 32:
-            E('run-length', '%d hits in a run of 16ths (max 32)' % n, t=t)
+        if n > most:
+            E('run-length', '%d hits in a run of 16ths (max %d)' % (n, most), t=t)
         bad = next((h for a, h in zip(r, r[1:]) if (a['L'] and h['L']) or (a['R'] and h['R'])), None)
         if bad:
             E('run-hands', 'run of %d: the thumbs do not alternate' % n, t=bad['t'])
@@ -1426,13 +1447,13 @@ def check_streams(runs, hits, R_, g, m):
             (l0, r0), (l1, r1) = tail_slot(a), head_slot(b)
             dl, dr = abs(l1 - l0), abs(r1 - r0)
             at = dict(t=b['t0'], hand=b['hand'], notes=b['notes'])
-            if n > 16 and (dl or dr > 1):
+            if n > most // 2 and (dl or dr > 1):
                 E('run-shape', 'run of %d: a thumb moves %d lane + %d rows (in place or one row)' % (n, dl, dr), **at)
             elif n > 8 and dl + dr > 1:
                 E('run-shape', 'run of %d: a thumb moves %d lane + %d rows (max one of them)' % (n, dl, dr), **at)
             if turn_angle(a['eff'], b['eff']) < 130:
                 E('run-turn', 'run of %d: turn of %d degrees inside it' % (n, turn_angle(a['eff'], b['eff'])), **at)
-        if n > 16:
+        if n > most // 2:
             long_runs += 1
             if not any(s['kind'] in ('drop', 'build') and s['t0'] - 0.1 <= t < s['t1'] for s in m['sections']):
                 E('run-length', 'run of %d outside a drop or a build' % n, t=t)
@@ -1440,7 +1461,7 @@ def check_streams(runs, hits, R_, g, m):
             if i + 1 < len(hits) and hits[i + 1]['t'] - r[-1]['t'] < 0.5 * g.beat(r[-1]['t']) - GAP_TOL:
                 E('run-rest', 'only %.3f s of rest after a run of %d (half a beat)' % (hits[i + 1]['t'] - r[-1]['t'], n), t=hits[i + 1]['t'])
     if long_runs > 6:
-        E('run-length', '%d runs of more than 16 (max 6 per song)' % long_runs)
+        E('run-length', '%d runs of more than %d (max 6 per song)' % (long_runs, most // 2))
 
 
 def same_or_mirror(a, b):
@@ -1729,7 +1750,7 @@ def validate_set(maps, ana=None, results=None):
                 worst = max(worst, (run, a + 16 - 16 * run))
         if worst[0]:
             R_.W('set-flat', '%s: no more hits than the level below for %d bars, with sounds left to play' % (hi, worst[0]), t=g.time(worst[1]))
-    for lo, hi in (('hard', 'expert'), ('expert', 'expertplus')):
+    for lo, hi in (('hard', 'expert'), ('expert', 'expertplus'), ('expertplus', 'insane')):
         if lo not in ps or hi not in ps:
             continue
         sw = {d: sorted(s['t0'] for v in group_swings(maps[d]['notes']).values() for s in v) for d in (lo, hi)}

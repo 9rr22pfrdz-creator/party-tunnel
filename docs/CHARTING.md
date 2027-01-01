@@ -80,6 +80,8 @@ Write **hard first**, then expert and expertplus by adding, normal and easy by t
 | cuts per second, aim | 1.1-1.4 | 1.6-2.1 | 2.3-3.0 | 3.2-4.1 | 4.3-5.4 |
 | rest (before a strong stroke, never in its place) | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough |
 
+**Six levels, from 1.14.0** (`# ladder: 2` in plan and score, `MAPPING.md` §3.14; trial on Pixel Rush, the other songs follow once the client agrees). Cuts per second, aim: Easy 1.1-1.4 as above, Medium **2.2-2.5**, Hard **3.4-3.8**, Expert **4.6-5.0**, Expert+ **6.0-6.6**, Insane **7.2-7.8** (a song below 130 BPM stays lower, one that has not the strokes has no Insane). The client found the first charts written with this page «un pochino troppo semplici»: **a clearer rhythm must not cost cuts**. When you straighten a figure, count the cuts before and after.
+
 - **Pace.** In a phrase choose one wait (2 beats, 1 beat, an 8th) and keep it for at least 4 cuts. Change it at the half or end of the phrase, or for the hook. `x...x...x...x...` is never boring on Easy if arrows and lanes follow the tune; `x...x.....x.x...` always sounds random.
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
 - **When you thin a phrase out**, keep: its first note, the note on the strongest beat, the highest or longest note, the accent that makes the hook. Take out first: passing notes between two beats, repeats of the same pitch, fills. Simplify reach and arrows before breaking the rhythm. [S, H]
@@ -100,6 +102,7 @@ The three upper levels are **one chart with three finishes**, not three charts.
 4. **Hard** = the figure in 8ths, plus the accent of the tune that is off the 8ths.
    **Expert** = the same figure **+ 16ths always in the same spot** of it (the end of the bar, the pick-up of the tune), so that the player waits for them.
    **Expert+** = the same figure + the same 16ths + **doubles on its accents**, longer runs in the peaks. Not a third rhythm laid on top.
+   **Insane** (six levels only) = the same figure with its holes filled in 8ths by the thumb that was waiting, doubles on every accent, the 16ths of the riff whole. Both hands go nearly all the time; what moves the rhythm is where the doubles and the pairs fall. Example, question of Pixel Rush A: Hard `0 2 4 6 8 11`, Expert `0 2 4 6 8 10 11 14`, Expert+ `0D 2 4 5 6 8 10 11 12 14`, Insane the same with doubles on 8 and 14 too. Doubles must leave from a place where both thumbs can go on: decide them before the arrows.
 5. **Runs of 16ths start on an 8th, end on a beat or an 8th, and alternate the thumbs.** One thumb twice in a row at that speed breaks the run. After a run of five or more, a beat to breathe. **Pairs have a rule of their own** (above 150 BPM Expert has room for nothing longer): always in the same spot of the figure, one of the two strokes on an 8th, both on a sound you can name. The gallop that falls on the beat (`3-4 7-8 11-12`) is right.
 6. **One thumb on the drums and one on the tune is welcome when the sum stays one figure.** Two independent figures (three strokes against four) make the waits change at every cut: a special moment of a bar or two that the tune itself asks for, not the way of a whole section. If the tune is in threes (`0 3 6 8 11 14`) let both thumbs play the threes and the drums keep to the strokes that fall on them.
 7. **Not every sound that is there.** The player can cut everything, the ear cannot follow everything: two equal streams of cuts say nothing. «If everything is emphasized, nothing is» [B]; players complain of maps that follow «only the fastest rhythm» and of «hard for the sake of being hard» [P].
@@ -150,7 +153,7 @@ Numbers do not hear. Somebody listens to the start, the middle and the end, Easy
 | `swell` | swing of the cuts per four bars, from calm to full, over their mean | ≥ 17 · 18 · 18 · 19 · 19 % |
 | `runs` | runs of 16ths that start on an 8th | – · – · ≥ 40 · 45 · 60 % |
 
-They are aims for a whole song, not laws for a bar. A miss with a musical reason is fine: write `# ear: <word> - <reason>` in that score (for example `# ear: tune - the drop belongs to the kick, bars 24-39`). A miss without a reason is a fault. Never move a cut off a sound to please a number.
+Insane: `pace` 40, `beat` 25, `tune` 45, `hook` 85, `lost` at most 30, `again` 45, `swell` 19, `runs` 60. They are aims for a whole song, not laws for a bar. A miss with a musical reason is fine: write `# ear: <word> - <reason>` in that score (for example `# ear: tune - the drop belongs to the kick, bars 24-39`). A miss without a reason is a fault. Never move a cut off a sound to please a number.
 
 ### Step 8. The checks
     python3 tools/arrange.py <song> --set                                0 errors; read every warning
@@ -213,6 +216,11 @@ Iron Sunrise and Mirrorball Fever, remade on all levels on 1 January 2027: an au
 - **A number may miss its aim.** `swell` and `again` stayed a little low because the song never rests after bar 3 and has nine bars that come once; the scores say so.
 - **Random polishing of arrows ruins gestures.** A program that changes one arrow at a time until the errors go away leaves a chart without errors and without shape. `thumbs.py` searches whole phrases and holds on to the gesture of the bar that came before with the same rhythm.
 
+**Pixel Rush again, on six levels** (1 January 2027, same evening):
+- **Ladder first.** The rhythm of all levels stays in one table; the new top level was written by filling the table, and Medium to Expert+ by moving each figure one step up. So every level still holds the one below.
+- **Look for loud strokes that nobody cuts**, after the table is full: list the strongest 16ths of every bar that are not cut. It found a drum roll with its first accents missing on four levels.
+- **Movement per phrase, not per note**: one style for each thumb for a whole section (`@` lines of the plan), exchanged when the thumbs exchange. The eye learns it in two bars, also at Insane speed.
+
 ## 6. Ranking of the songs
 Made with `ear.py` on 1 January 2027, the farthest from the aims first: the order in which to remake them. Figures are Easy · Medium · Hard · Expert · Expert+. *Pace*: cuts that wait as long as the one before; *on the tune*: cuts on a strong note of the tune where there is one. The remade songs are at the bottom; the tune figures of the first two are low for the reason given in section 5. Iron Sunrise and Mirrorball Fever were made before step 3b: their upper levels are to be looked at again.
 
@@ -236,4 +244,4 @@ Made with `ear.py` on 1 January 2027, the farthest from the aims first: the orde
 | 16 | Paper Comet (`papercomet`) | 91 · 88 · 100 · 100 · 100 | 27 · 26 · 46 · 66 · 73 | 74 · 73 · 76 · 75 · 73 | 25 · 35 · 58 · 71 · 83 |
 | done | Iron Sunrise (`hardstyle`) | 79 · 82 · 88 · 91 · 91 | 65 · 57 · 52 · 55 · 58 | 35 · 40 · 48 · 53 · 53 | 10 · 18 · 29 · 37 · 42 |
 | done | Mirrorball Fever (`nudisco`) | 81 · 87 · 92 · 91 · 90 | 54 · 46 · 39 · 35 · 59 | 18 · 34 · 43 · 40 · 36 | 19 · 40 · 65 · 77 · 84 |
-| done | Pixel Rush (`chiptune`) | counted against the tune written by hand | 47 · 46 · 46 · 43 · 48 | 91 · 86 · 89 · 89 · 86 | 32 · 41 · 65 · 73 · 80 |
+| done | Pixel Rush (`chiptune`), Insane last | counted against the tune written by hand | 47 · 38 · 47 · 50 · 53 · 53 | 91 · 85 · 88 · 85 · 83 · 75 | 32 · 53 · 73 · 83 · 88 · 92 |

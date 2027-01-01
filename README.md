@@ -10,7 +10,7 @@ Le note — cubi luminosi con una freccia — arrivano lungo un tunnel psichedel
 - Striscia il pollice **attraverso la nota, nel verso della freccia** (le note con il pallino accettano qualsiasi verso). Pollice sinistro per le note magenta, destro per quelle azzurre.
 - Il cubo aspetta scuro: taglia quando **si accende**.
 
-Diciannove brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); ogni mappa ha un livello, da 1 a 10 e oltre per l'Esperto+. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
+Diciannove brani, cinque difficoltà (Facile / Medio / Difficile / Esperto / Esperto+); Pixel Rush ne ha in prova una sesta, Insane. Ogni mappa ha un livello, da 1 a 10 e oltre per le più alte. Combo, moltiplicatore ×1/×2/×4/×8, precisione e voto finale.
 Quattro album; in **Pratica** si rallenta, si sceglie un tratto e lo si ripete, anche con le note di un colore solo. Nella **Maratona** le canzoni vanno tutte di fila, una mixata nell'altra: ogni errore svuota una tacca e azzera il moltiplicatore. Il gioco parla quattordici lingue.
 Nelle impostazioni: lingua, ritardo audio (utile con le cuffie Bluetooth), qualità grafica, modalità senza fallimento, volume.
 

@@ -39,6 +39,7 @@ export default {
   'diff.hard': '困難',
   'diff.expert': '專家',
   'diff.expertplus': '專家+',
+  'diff.insane': 'Insane',
   'level': '等級 {n}',
   'record': '最佳成績',
   'noRecord': '尚無紀錄',

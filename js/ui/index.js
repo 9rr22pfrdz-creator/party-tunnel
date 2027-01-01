@@ -22,6 +22,7 @@ import { createTutorial } from './tutorial.js';
 import { createPause, createResults, createFail, createRunEnd } from './endscreens.js';
 import { createCutter } from './cut.js';
 import { DIFF_COLOR } from './diff.js';
+import { pickDifficulty } from '../game/catalog.js';
 import { createGlide } from './glide.js';
 import { installTurnedScroll, scrollerOf } from './scroll.js';
 import { textButton } from './controls.js';
@@ -172,7 +173,7 @@ export function createUI(root, handlers = {}, features = {}) {
       call('onCut', x, y, dx, dy, colorOf(el));
       if (now === 'title') call('onStart');
       else if (now === 'practice') call('onDrill', practice.state);
-      else if (now === 'marathon' || now === 'runend') call('onMarathon', now === 'runend' ? gameCtx.diffId : model.diffId);
+      else if (now === 'marathon' || now === 'runend') call('onMarathon', now === 'runend' ? gameCtx.diffId : marathon.level());
       else if (now === 'albums') call('onPlay', model.songId, model.diffId);
       else call('onPlay', gameCtx.song ? gameCtx.song.id : model.songId, gameCtx.diffId || model.diffId);
     },
@@ -308,6 +309,8 @@ export function createUI(root, handlers = {}, features = {}) {
 
     /** Another song or difficulty; byHand: the player did it here. */
     select(songId, diffId, byHand = false) {
+      const has = model.songs.find((s) => s.id === songId);
+      if (has && has.difficulties.length) diffId = pickDifficulty(has, diffId);        // not every song has the highest level
       const song = songId !== model.songId, diff = diffId !== model.diffId;
       model.songId = songId; model.diffId = diffId;
       albums.paint(byHand && song ? true : null);

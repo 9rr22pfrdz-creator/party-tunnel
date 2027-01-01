@@ -35,12 +35,12 @@ function world(n, opts = {}) {
 
 export function catalogTests({ ok, eq }) {
   return [
-    ['catalog: songs.json has every finished song, each with its five difficulties in order', () => {
+    ['catalog: songs.json has every finished song, each with its five difficulties in order, some with the sixth', () => {
       const songs = cleanCatalog(loadJSON('songs.json'));
       for (const id of ['synthwave', 'moombahton', 'nudisco', 'phonk1', 'phonk2', 'dubstep', 'chiptune', 'afrohouse', 'happyhardcore', 'cybermetal', 'jerseyclub', 'drumandbass', 'bigbeat', 'hardstyle', 'electrohouse', 'psytrance', 'lostcartridge', 'ambercoast', 'papercomet']) {
         const s = songs.find((x) => x.id === id);
         ok(s, `${id} is in the catalog`);
-        eq(s.difficulties.map((d) => d.id).join(), DIFFICULTY_ORDER.join(), id);
+        eq(s.difficulties.map((d) => d.id).join(), DIFFICULTY_ORDER.slice(0, s.difficulties.length).join(), id); ok(s.difficulties.length >= 5, id);
       }
       ok(!songs.some((s) => /^track\d/.test(s.id)), 'no test songs left');
     }],
@@ -57,7 +57,7 @@ export function catalogTests({ ok, eq }) {
       eq(cleanAlbums(null, []).length, 0);
     }],
     ['catalog: broken entries are dropped, difficulties sorted and completed', () => {
-      const songs = cleanCatalog({ songs: [null, { id: 'a' }, { id: 'x', audio: 'x.mp3', difficulties: [{ id: 'expert', map: 'e' }, { id: 'insane', map: 'i' }, { id: 'easy', map: 'f', label: 'Super' }, { id: 'hard' }] },
+      const songs = cleanCatalog({ songs: [null, { id: 'a' }, { id: 'x', audio: 'x.mp3', difficulties: [{ id: 'expert', map: 'e' }, { id: 'nolevel', map: 'i' }, { id: 'easy', map: 'f', label: 'Super' }, { id: 'hard' }] },
         { id: 'x', audio: 'dup.mp3', difficulties: diffs('easy') }, { id: 'nomaps', audio: 'n.mp3' }] });
       eq(songs.map((s) => s.id).join(), 'x');
       eq(songs[0].difficulties.map((d) => `${d.id}=${d.label}`).join(), `easy=Super,expert=${DIFFICULTY.expert.label}`);

@@ -39,6 +39,7 @@ export default {
   'diff.hard': '어려움',
   'diff.expert': '전문가',
   'diff.expertplus': '전문가+',
+  'diff.insane': 'Insane',
   'level': '레벨 {n}',
   'record': '내 최고 기록',
   'noRecord': '기록 없음',

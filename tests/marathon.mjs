@@ -6,6 +6,7 @@ import { cleanCatalog } from '../js/game/catalog.js';
 import { loadJSON, makeProjector, simulateBot } from './helpers.mjs';
 
 const R = MARATHON.RULES;
+const has = (song, d) => song.difficulties.some((x) => x.id === d);
 const chart = (n, gap = 0.5) => ({ song: 'x', difficulty: 'hard', bpm: 120, leadTime: DIFFICULTY.hard.leadTime, duration: 3 + n * gap + 2, musicEnd: 3 + n * gap + 1, beats: [], downbeats: Array.from({ length: Math.ceil(n * gap / 2) + 3 }, (_, i) => i * 2), sections: [], events: [],
   notes: Array.from({ length: n }, (_, i) => ({ id: i, t: 3 + i * gap, lane: i % 2 ? 2 : 1, row: 0, hand: i % 2 ? 'R' : 'L', dir: i % 4 < 2 ? 'D' : 'U' })) });
 /** A note cut perfectly, a note lost. */
@@ -18,12 +19,13 @@ export function marathonTests({ ok, eq }) {
     ['marathon: every song of the catalog once, on every difficulty; a list that is damaged or missing still gives one', () => {
       ok(json.marathon.edition >= 1);
       eq([...json.marathon.songs].sort().join(), songs.map((s) => s.id).sort().join(), 'a song was added or taken away: write it in "marathon" and raise its edition');
-      for (const d of DIFFICULTY_ORDER) eq(marathonSongs(json, songs, d).map((s) => s.id).join(), json.marathon.songs.join(), d);
+      for (const d of DIFFICULTY_ORDER) eq(marathonSongs(json, songs, d).map((s) => s.id).join(), songs.every((s) => has(s, d)) ? json.marathon.songs.join() : '', `${d}: all of them, or no marathon on a level that only some have`);
+      for (const d of DIFFICULTY_ORDER.slice(0, 5)) ok(songs.every((s) => has(s, d)), `${d} is on every song`);
       eq(marathonSongs({}, songs, 'easy').length, songs.length);
       eq(marathonSongs({ marathon: { songs: ['nope', 'dubstep', 'dubstep'] } }, songs, 'easy').length, 1);
     }],
     ['marathon: every song comes in with time to breathe, leaves after its last note, and never plays on in silence', () => {
-      for (const s of songs) for (const d of DIFFICULTY_ORDER) {
+      for (const s of songs) for (const d of DIFFICULTY_ORDER) if (has(s, d)) {
         const m = map(s.id, d), p = mixPoints(m, d), first = m.notes[0].t, last = m.notes[m.notes.length - 1].t, k = `${s.id} ${d}`, bar = 240 / m.bpm;
         ok(first - p.into >= MARATHON.REST_S - 1e-6 && first - p.into >= 0.9 * m.leadTime - 1e-6, `${k}: ${(first - p.into).toFixed(2)} s before the first note`);
         ok(first - p.into < 4.2 && p.into > -bar, `${k}: comes in at ${p.into}`);

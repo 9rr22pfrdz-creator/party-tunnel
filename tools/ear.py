@@ -20,17 +20,17 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-LEVELS = ['easy', 'normal', 'hard', 'expert', 'expertplus']
+LEVELS = ['easy', 'normal', 'hard', 'expert', 'expertplus', 'insane']
 AIMS = {  # word: (aim per level, +1 = at least / -1 = at most, what it is)
-    'pace': ((.50, .50, .45, .45, .45), 1, 'cuts that wait as long as the one before them'),
-    'beat': ((.75, .60, .45, .35, .30), 1, 'cuts on the beat'),
-    'tune': ((.60, .60, .55, .50, .50), 1, 'cuts on a strong note of the tune, where there is one'),
-    'hook': ((.25, .40, .55, .65, .75), 1, 'strongest notes of the tune that are cut'),
-    'lost': ((.05, .08, .10, .12, .20), -1, 'cuts on neither the tune nor a clear drum'),
+    'pace': ((.50, .50, .45, .45, .45, .40), 1, 'cuts that wait as long as the one before them'),
+    'beat': ((.75, .60, .45, .35, .30, .25), 1, 'cuts on the beat'),
+    'tune': ((.60, .60, .55, .50, .50, .45), 1, 'cuts on a strong note of the tune, where there is one'),
+    'hook': ((.25, .40, .55, .65, .75, .85), 1, 'strongest notes of the tune that are cut'),
+    'lost': ((.05, .08, .10, .12, .20, .30), -1, 'cuts on neither the tune nor a clear drum'),
     # since version 3 of the guide, from 110 well-loved maps against 138 disliked ones: the rhythm of BOTH thumbs together
-    'again': ((.60, .55, .50, .45, .45), 1, 'bars whose rhythm, both thumbs together, is that of the bar 1, 2, 4 or 8 before'),
-    'swell': ((.17, .18, .18, .19, .19), 1, 'swing of the density from calm to full (spread of the cuts per four bars over their mean)'),
-    'runs': ((0, 0, .40, .45, .60), 1, 'runs of 16ths that start on an 8th'),
+    'again': ((.60, .55, .50, .45, .45, .45), 1, 'bars whose rhythm, both thumbs together, is that of the bar 1, 2, 4 or 8 before'),
+    'swell': ((.17, .18, .18, .19, .19, .19), 1, 'swing of the density from calm to full (spread of the cuts per four bars over their mean)'),
+    'runs': ((0, 0, .40, .45, .60, .60), 1, 'runs of 16ths that start on an 8th'),
 }
 SINCE3 = ('again', 'swell', 'runs')      # asked only of a score that says `# charting: 3`
 
@@ -146,6 +146,8 @@ def main():
     print('%-26s cuts/s  ' % 'chart' + '  '.join(AIMS))
     for song, levels in todo:
         for level in levels:
+            if len(levels) > 1 and not (ROOT / 'maps' / ('%s.%s.json' % (song, level))).exists():      # the sixth level, only some songs have it
+                continue
             r = read(song, level, o.file)
             miss = misses(r, level)
             score = ROOT / 'tools' / 'scores' / ('%s.%s.txt' % (song, level))

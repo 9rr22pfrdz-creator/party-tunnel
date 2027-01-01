@@ -39,6 +39,7 @@ export default {
   'diff.hard': 'Zor',
   'diff.expert': 'Uzman',
   'diff.expertplus': 'Uzman+',
+  'diff.insane': 'Insane',
   'level': 'seviye {n}',
   'record': 'Rekorun',
   'noRecord': 'Henüz yok',
