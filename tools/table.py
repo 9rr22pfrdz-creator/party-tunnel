@@ -4,6 +4,8 @@
     python3 tools/table.py bigbeat                       checks the whole table: thumbs, doubles, totals, every level inside the one above
     python3 tools/table.py bigbeat --sound 8-15          what strikes in those bars, 16th by 16th, and what each level cuts there
     python3 tools/table.py bigbeat --sums 8-15           only the sums: the rhythm of both thumbs together, all levels
+    python3 tools/table.py bigbeat --flow insane         down or up of every cut (d u left, D U right, V both down, A both up, # one up and
+                                                         one down): where a double comes out wrong, and the last stroke
     python3 tools/table.py bigbeat --missed              the loud strokes that a level leaves out
     python3 tools/table.py bigbeat --try insane expert   writes the plans, looks for the movement, checks, plays them with simulated
                                                          players (nothing goes into maps/); without names: all levels
@@ -216,6 +218,32 @@ def missed(song, table):
         print('%s, loud and not cut, step(strength): %s' % (lv, ' | '.join(out) or 'nothing'))
 
 
+def flow(song, table, lv):
+    """each thumb goes down, up, down... (a stroke marked ? may be taken twice: not counted here)"""
+    n, out, split = [0, 0], [], []
+    for b, sides in sorted(table[lv]['bars'].items()):
+        row = ['.'] * 16
+        for s in range(16):
+            d = []
+            for h in (0, 1):
+                w = next((w for w in sides[h] if STEP(w) == s), None)
+                if w:
+                    want = re.search(r':([DU])', w)
+                    n[h] = (0 if want[1] == 'D' else 1) if want else n[h]
+                    d.append((h, n[h] % 2))
+                    n[h] += 1
+            if len(d) == 2:
+                row[s] = {(0, 0): 'V', (1, 1): 'A'}.get((d[0][1], d[1][1]), '#')
+                if row[s] == '#':
+                    split.append('%d:%d' % (b, s))
+            elif d:
+                row[s] = ('du', 'DU')[d[0][0]][d[0][1]]
+        out.append('%3d %s' % (b, ' '.join(''.join(row[i:i + 4]) for i in (0, 4, 8, 12))))
+    for i in range(0, len(out), 4):
+        print('    '.join(out[i:i + 4]))
+    print('doubles one up and one down: %s' % (' '.join(split) or 'none'))
+
+
 def write(song, table, levels):
     for lv in levels:
         d = table[lv]
@@ -291,6 +319,7 @@ def main():
     ap.add_argument('--sound', metavar='BARS')
     ap.add_argument('--sums', metavar='BARS')
     ap.add_argument('--missed', action='store_true')
+    ap.add_argument('--flow', choices=V.DIFFS)
     ap.add_argument('--try', dest='attempt', nargs='*', metavar='LEVEL')
     ap.add_argument('--view', nargs=2, metavar=('LEVEL', 'BARS'))
     ap.add_argument('--start', action='store_true')
@@ -311,6 +340,8 @@ def main():
         return None
     if o.missed:
         return missed(o.song, table)
+    if o.flow:
+        return flow(o.song, table, o.flow)
     if o.attempt is not None:
         levels = o.attempt or list(table)
         write(o.song, table, levels)
