@@ -1,104 +1,87 @@
-# Amber Coast, Medio: the Difficile with things taken away (every hit exists there). The reading of the song is at its top.
-# One thumb has two or three kicks a bar, the other the notes one sings:
-#   8-15   riff A as 6 11, always     16-31  the theme: 0 6 | 6 10 14 (falls in 17, rises in 21) | 6 14 | 6 12     32-47  riff B whole, 0 3 6 9 14, strictly thumb after
-#   thumb: with five notes the next bar starts with the other thumb. That is the thing to remember of this level; B rests, C walks down
-#   48-55  two strums with both, then left right left right     56-63  riff A, then a third kick     64-79  the theme over three kicks; 72 = the strum of the break
-# Warnings kept: like the Difficile. hidden-table 33: the threes come down one row, 5 steps apart.
-
-half = 0 D00, 8 U01
-hals = 0 DO00, 8 UI01
-kd   = 0 D00, 4 U01, 8 D00
-ku   = 0 U01, 4 D00, 8 U01
-kus  = 0 UI01, 4 D10, 8 UO01
-# intro: left = the soft beat, right = one note of the guitar
- 1 | 4 D00, 12 U01           | 8 D02
- 2 | 4 D00, 12 U01           | 0 U01
- 3 | 4 D00, 12 U01           | 10 D02
- 4 | 4 D10, 12 U01           | 6 U01
- 5 | 4 DO00, 12 UI01         | 8 D11, 14 U02
- 6 | 4 DO00, 12 UI01         | 6 D01
- 7 | 4 D00, 8 U01            | 6 U02
-# drop 1: right = kick, left = the riff, 6 11
- 8 | 0 D01, 6 U02, 11 D11    | 0 D01, 8 U01
- 9 | 6 U02, 11 D11           | half
-10 | 6 UO02, 11 DI11         | hals
-11 | 6 UO02, 11 DI11         | hals
-12 | 6 U02, 11 D11           | half
-13 | 6 U02, 11 D11           | half
-14 | 6 UO02, 11 DI11         | hals
-15 | 6 U02                   | 0 D00, 4 U01
-# drop 2: left = kick, right = the theme
-16 | half                    | 0 D02, 6 U11
-17 | half                    | 6 D02, 10 U01, 14 D00
-18 | hals                    | 6 UO02, 14 DI01
-19 | 0 D00, 4 U01            | 6 U02, 12 D11
-20 | half                    | 0 U02, 6 D11
-21 | half                    | 6 U00, 10 D01, 14 U02
-22 | hals                    | 6 D02
-23 | 0 D00, 4 U01            | 6 U02
-# second strain: thumbs swapped
-24 | 0 DO02, 6 UI01          | 0 DO00, 8 UI01
-25 | 6 D11, 10 U01, 14 D02   | half
-26 | 6 U02, 14 D00           | hals
-27 | 6 U02, 12 D02           | 0 D00, 4 U01
-28 | 6 U12, 14 D01           | half
-29 | 10 U01, 14 D00          | half
-30 | 4 U02, 10 D00           | hals
-31 | 7 U01                   | 0 D00, 4 U01
-# riff B in threes: thumb after thumb, 0 3 6 9 14; the next bar starts with the other thumb
-32 | 0 D00, 6 U01, 14 D11    | 3 D02, 9 U11
-33 | 3 U02, 9 D11            | 0 D00, 6 U01, 14 D11
-34 | 0 U01, 8 D00            | 6 U02
-35 | 0 U01, 4 D11, 10 U01    | 7 D02, 14 U00
-36 | 0 DO00, 6 UI01, 14 DO01 | 3 DO02, 9 UI11
-37 | 3 UI02, 9 DO11          | 0 DO00, 6 UI01, 14 DO01
-38 | 0 UI01, 8 DO00          | 6 UI02
-39 | 0 U01, 4 D00            | 2 D02, 7 U01
-40 | 3 U02, 9 D11            | 0 D00, 6 U01, 14 D11
-41 | 0 U01, 6 D00, 14 U11    | 3 U02, 9 D11
-42 | 6 D02                   | 0 U01, 8 D00
-43 | 7 U02, 14 D00           | 0 U01, 4 D11, 10 U01
-44 | 3 UO02, 9 DI11          | 0 DI00, 6 UO01, 14 DI01
-45 | 0 UO01, 6 DI00, 14 UO01 | 3 UO02, 9 DI11
-46 | 6 DI02                  | 0 UO01, 8 DI00
-47 | 6 U02                   | 0 U01, 4 D00, 8 U01
-# break: strums with both, the climb thumb after thumb
-48 | 0 DI02, 6 UO01          | 0 DI02, 6 UO01
-49 | 0 D00, 6 U01            | 3 D11, 11 U02
-50 | 0 D02                   | 6 D01
-51 | 0 U01                   | 6 U02
-52 | 0 DO02, 6 UI01          | 0 DO02, 6 UI01
-53 | 0 D00, 6 U01            | 3 D01, 11 U02
-54 | 0 D02                   | 6 D01, 14 U00
-55 | 0 U01, 6 D02            | 3 D01, 9 U02
-# the kick is back: riff A, then with three kicks a bar
-56 | 6 U02, 11 D11           | half
-57 | 6 UO02, 11 DI11         | half
-58 | 6 U02, 11 D11           | half
-59 | 6 UO02                  | half
-60 | kd                      | 0 D01, 6 U02, 11 D11
-61 | ku                      | 6 UO02, 11 DI11
-62 | kd                      | 6 U02, 11 D11
-63 | kus                     | 6 U02
-# last drop: right = theme over three kicks
-64 | kd                      | 0 D02, 6 U01
-65 | 0 U01, 4 D00            | 6 D02, 10 U01, 14 D00
-66 | kus                     | 6 UO02, 14 DI01
-67 | 0 D00, 4 U01            | 6 U02, 12 D11
-68 | kd                      | 0 U02, 6 D01
-69 | 0 U01, 4 D00            | 6 U00, 10 D01, 14 U02
-70 | kus                     | 6 D02
-71 | 0 D00, 4 U01            | 6 U02
-# thumbs swapped
-72 | 0 DO02, 6 UI01          | 0 DO02, 6 UI01, 12 DO00
-73 | 6 D11, 10 U01, 14 D02   | 0 U01, 4 D00
-74 | 6 U02, 14 D00           | kus
-75 | 6 U02, 12 D02           | 0 D00, 4 U01
-76 | 6 U02, 14 D01           | kd
-77 | 10 U01, 14 D00          | 0 U01, 8 D00
-78 | 4 U02, 10 D00           | 0 U01, 8 D00
-79 | 6 U11                   | ku
-# outro
-80 | 0 D01, 6 U02            | 3 D01, 10 U02
-81 | 0 D00, 6 U01            | 3 D02, 10 U01
-82 | 0 D00                   | 0 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/ambercoast.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the guitar's figures, 0 3 6 and 0 3 6 9 12 14, over the kick: waits of 3 3 2 and the slide 6 7 8 10: the same every two bars
+# ear: again - two bars of theme, and the fourth is another one, the high note (19 27 67 75); 22-23, 30-31, 46-47 and 70-71 close their parts
+ 1 | 6 D10, 14 U01                              | 10 D10
+ 2 | 6 D00                                      | 3 U12, 14 D00
+ 3 | 6 U02, 14 D10                              | 10 U01
+ 4 | 8 U01                                      | 3 D10, 14 U10
+ 5 | 3 D00, 14 U12                              | 6 D00
+ 6 | 6 D10                                      | 0 U01, 14 D10
+ 7 | 0 U01                                      | 6 U12
+ 8 | 0 D00, 4 U10, 11 D10                       | 0 D10, 8 UO01
+ 9 | 4 UO01, 11 DI10                            | 0 DI10, 8 UO02
+10 | 4 UO02, 11 D10                             | 0 DI10, 8 UO01
+11 | 4 UO01, 11 DI10                            | 0 DI10, 8 UO02
+12 | 4 UO02, 11 D10                             | 0 DI10, 8 UO01
+13 | 4 UO01, 11 DI10                            | 0 DI10, 8 UO02
+14 | 4 UO02, 11 D10                             | 0 D10, 8 UO01
+15 | 4 UO01                                     | 0 DI10, 8 UO02
+16 | 0 D00, 6 U01, 12 D10                       | 0 D00, 8 U01
+17 | 4 U10, 12 D00                              | 0 D10, 8 U10, 14 D00
+18 | 0 U01, 8 D10                               | 6 U01, 12 D10
+19 | 0 U12, 9 D00                               | 6 U02, 12 D00
+20 | 0 U01, 8 D10                               | 6 U01, 12 D10
+21 | 0 U12, 8 DI10, 14 UO01                     | 4 U10, 12 D00
+22 | 6 D00, 12 U00                              | 0 U01, 8 D10
+23 | 0 D10, 9 U01                               | 6 U12
+24 | 0 D00, 8 U02                               | 0 D00, 6 U01, 12 D10
+25 | 4 D10, 12 U10                              | 0 U00, 8 DI10, 14 UO01
+26 | 0 D00, 8 U01                               | 6 D00, 12 U01
+27 | 0 D10, 9 U02                               | 6 D10, 12 U10
+28 | 0 D00, 6 U01, 12 D10                       | 0 D00, 8 U02
+29 | 4 U12, 12 DO01                             | 0 D10, 8 UO01, 14 D00
+30 | 0 U02, 8 D00                               | 4 U01, 12 D10
+31 | 0 U01                                      | 4 U12
+32 | 0 D10, 6 U12                               | 0 D00, 12 U01
+33 | 0 D00, 6 U01                               | 3 D10, 12 U10
+34 | 0 D10, 8 U10                               | 0 D00, 6 U01
+35 | 4 D00, 10 U01                              | 0 D10, 7 U12
+36 | 3 D10, 12 U00                              | 0 D00, 6 U01
+37 | 3 D10, 12 U01                              | 0 D10, 6 U02
+38 | 6 D00                                      | 0 D00, 8 U01
+39 | 4 U12                                      | 0 D10, 7 U12
+40 | 0 D10, 6 UO01, 12 DI10                     | 0 D00, 9 UO01
+41 | 3 UO02, 9 D10                              | 0 DI10, 6 UO02, 12 DI10
+42 | 0 UO01, 8 DI10                             | 6 UO01
+43 | 4 UO02, 10 D10                             | 0 D10, 7 U12
+44 | 0 UO01, 6 DI10, 12 UO02                    | 3 D00, 9 U01
+45 | 3 D00, 9 U01                               | 0 DI10, 6 UO02, 12 D10
+46 | 0 DI10, 8 UO01                             | 6 UO01
+47 | -                                          | 0 DI10, 8 UO02
+48 | 0 D10                                      | 0 D00, 6 U01
+49 | 3 U10, 11 D00                              | 0 D10, 6 U12
+50 | -                                          | 0 D00, 6 U01
+51 | -                                          | 0 D10
+52 | 6 U01                                      | 0 U10
+53 | 0 D10, 6 U12                               | 3 D00, 11 U12
+54 | 0 D00, 6 U01                               | -
+55 | 0 D10, 6 U12                               | -
+56 | 0 DO01, 6 U10, 11 D00                      | 0 DO01, 8 U02
+57 | 6 U01, 11 D10                              | 0 D10, 8 U01
+58 | 6 U02, 11 D10                              | 0 D10, 8 U12
+59 | 6 UO01                                     | 0 DO01, 8 U02
+60 | 0 D00, 4 U01, 11 D10                       | 0 D10, 8 UO01, 14 D00
+61 | 0 U12, 8 DO01, 14 U02                      | 4 U01, 11 D10
+62 | 4 D00, 11 U01                              | 0 U12, 8 DO01, 14 U02
+63 | 0 D10, 8 U12                               | 4 D00, 8 U01
+64 | 0 D00, 4 U01, 8 DI10                       | 0 D10, 6 UO01, 12 DI10
+65 | 0 UO01, 8 D00, 12 U01                      | 4 UO02, 10 D10, 14 UO01
+66 | 0 DI10, 6 UO01, 12 DI10                    | 4 DI10, 8 UO00
+67 | 6 UO02, 12 D10                             | 0 D10, 9 UO01
+68 | 4 U01, 8 DI10                              | 0 DI10, 6 UO01, 12 DI10
+69 | 0 UO01, 8 D00, 12 U01                      | 4 UO02, 10 D10, 14 UO01
+70 | 0 DI10, 8 UO01                             | 6 DI10, 12 UO10
+71 | 0 D10, 6 U12                               | 0 D00, 9 U01
+72 | 0 D00, 6 U01, 12 D10                       | 0 D10, 8 UO01, 14 D00
+73 | 0 UO01, 8 D00, 12 U01                      | 4 UO02, 10 D10, 14 UO01
+74 | 0 DI10, 6 UO01, 12 DI10                    | 4 DI10, 8 UO00
+75 | 6 UO02, 12 D10                             | 0 D10, 9 UO01
+76 | 4 U01, 8 DI10                              | 0 DI10, 6 UO01, 12 DI10
+77 | 0 UO01, 8 D00, 12 U01                      | 4 UO10, 8 D00, 14 U01
+78 | 0 DI10, 6 UO01, 12 DI10                    | 4 D10, 8 UO01
+79 | 4 UO02                                     | 0 DI10, 8 UO02
+80 | 0 D00, 10 U01                              | 6 D00
+81 | 0 D10, 10 U02                              | 6 U01
+82 | 0 D00                                      | 0 D10

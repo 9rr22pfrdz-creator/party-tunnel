@@ -1,0 +1,98 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/ambercoast.txt (and the song sheet stands there): change it there, not here
+# ear: beat - the guitar is alone in 1-7 and plays on 6 and 14; the riff of 32-47 goes in threes, 0 6 12: everywhere else Easy is on the beat
+# ear: pace - 0 8 on the kick, 0 6 12 where the riff goes in threes, 0 4 8 12 in the last drop: each holds for its part, the last bar of four is shorter
+# ear: swell - the break (48-55) has one or two cuts a bar, the last drop three or four: a song of long parts on one loudness
+@ L V | R V
+ 1 | 6 | 14
+ 2 | 6 | 14
+ 3 | 6 | 14
+ 4 | 8 | 14
+ 5 | 6 | 14
+ 6 | 6 | 14
+ 7 | 6 | -
+@ L W | R W
+ 8 | 8 | 0
+ 9 | 8 | 0
+10 | 8 | 0
+11 | 8 | 0
+12 | 8 | 0
+13 | 8 | 0
+14 | 8 | 0
+15 | - | 0
+@ L VW | R VW
+16 | 0 | 0 8
+17 | 0 | 8
+18 | 0 | 8
+19 | 0 12 | 6
+20 | 8 | 0
+21 | 8 | 0
+22 | 8 | 0
+23 | - | 0 6
+@ L M | R M
+24 | 0 8 | 0
+25 | 0 | 8
+26 | 0 | 8
+27 | 0 12 | 6
+28 | 8 | 0
+29 | 8 | 0
+30 | 0 | 0 8
+31 | 0 | -
+@ L VM | R VM
+32 | 0 6 | 0 12
+33 | 0 12 | 6
+34 | 8 | 0
+35 | 4 | 0
+36 | 0 12 | 6
+37 | 6 | 0 12
+38 | 0 | 8
+39 | 0 | 4
+@ L W | R W
+40 | 6 | 0 12
+41 | 0 12 | 6
+42 | 8 | 0
+43 | 4 | 0
+44 | 6 | 0 12
+45 | 0 12 | 6
+46 | 8 | 0
+47 | - | 0
+@ L V | R V
+48 | 0 | 0
+49 | 0 | 6
+50 | 0 | -
+51 | - | 0
+52 | 0 | -
+53 | 0 | 6
+54 | 6 | 0
+55 | - | 0
+@ L M | R M
+56 | 0 | 8
+57 | 0 | 8
+58 | 0 | 8
+59 | 0 | 8
+60 | 0 | 8
+61 | 0 8 | 4
+62 | 4 | 0 8
+63 | 0 | -
+@ L WM | R WM
+64 | 4 12 | 0 8
+65 | 8 | 0
+66 | 4 12 | 0 8
+67 | 6 | 0 12
+68 | 0 8 | 4 12
+69 | 0 | 8
+70 | 0 | 8
+71 | 0 | 6
+72 | 0 8 | 0 12
+73 | 0 | 8
+74 | 0 8 | 4 12
+75 | 0 12 | 6
+76 | 4 12 | 0 8
+77 | 8 | 0
+78 | 4 12 | 0 8
+79 | - | 0
+@ L V | R V
+80 | 0 | 6
+81 | 6 | 0
+82 | 0 | 0

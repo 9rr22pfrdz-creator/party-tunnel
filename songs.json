@@ -235,36 +235,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/nudisco.easy.json",
-          "noteCount": 138,
+          "noteCount": 104,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/nudisco.normal.json",
-          "noteCount": 195,
+          "noteCount": 178,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/nudisco.hard.json",
-          "noteCount": 277,
+          "noteCount": 248,
           "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/nudisco.expert.json",
-          "noteCount": 356,
+          "noteCount": 310,
           "level": 8
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/nudisco.expertplus.json",
-          "noteCount": 507,
-          "level": 13
+          "noteCount": 394,
+          "level": 11
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/nudisco.insane.json",
+          "noteCount": 442,
+          "level": 12
         }
       ]
     },
@@ -354,36 +361,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/ambercoast.easy.json",
-          "noteCount": 189,
+          "noteCount": 186,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/ambercoast.normal.json",
-          "noteCount": 332,
-          "level": 4
+          "noteCount": 326,
+          "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/ambercoast.hard.json",
-          "noteCount": 471,
+          "noteCount": 447,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/ambercoast.expert.json",
-          "noteCount": 609,
+          "noteCount": 560,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/ambercoast.expertplus.json",
-          "noteCount": 800,
+          "noteCount": 683,
           "level": 12
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/ambercoast.insane.json",
+          "noteCount": 789,
+          "level": 13
         }
       ]
     },

@@ -1,98 +1,88 @@
-# Amber Coast, Facile: the Medio with things taken away, only 8ths, two or three hits a bar, at least a beat between two hits.
-# One thumb has the ONE of every bar, down and up; the other adds one thing, 8 = the kick, 6 = the riff or the tune, and the tune sits on the inner
-# lane. The third hit comes where the music slides: 0 6 10 in the second bar of the theme, 0 6 12 on the high note, 0 4 10 in the walk down.
-# 32-47: the bar starts with one thumb, the next with the other. Break: the strum with both, then thumb after thumb. 56-63: the same hands as drop 1.
-# Warnings kept. accents: doubles where parts begin. sections: the break is nearly as full as the rest, nobody should wait. vertical-run: up and
-# down is what this level is made of.
-
-# intro: the soft beat, thumb after thumb
- 1 | 4 D00                   | 12 D01
- 2 | 4 U01                   | 12 U02
- 3 | 4 D00                   | 10 D02
- 4 | 4 U01                   | 12 U01
- 5 | 4 D00                   | 14 D02
- 6 | 4 U01, 12 D00           | -
- 7 | 4 U01                   | 8 U01
-# drop 1: right = the one of every bar, left = kick on 8, riff on 6
- 8 | 0 D02, 8 U01            | 0 D02
- 9 | 6 D11                   | 0 U01
-10 | 8 U01                   | 0 D00
-11 | 6 D02                   | 0 U01
-12 | 8 O01                   | 0 D00
-13 | 6 U11                   | 0 U01
-14 | 8 D00                   | 0 D00
-15 | 4 U01                   | 0 U01
-# drop 2: left = beat, right = theme
-16 | 0 D00                   | 0 D02, 6 U01
-17 | 0 U01, 10 D00           | 6 D11
-18 | 0 U01                   | 6 U02
-19 | 0 D00                   | 6 D02, 12 U11
-20 | 0 U01                   | 6 D11
-21 | 0 D00, 10 U01           | 6 U11
-22 | 0 D00                   | 8 D00
-23 | 0 U01                   | 6 U02
-# thumbs swapped
-24 | 0 DO02, 6 UI01          | 0 DO00
-25 | 6 D11                   | 0 U01, 10 D00
-26 | 6 U11                   | 0 U01
-27 | 6 D02, 12 U11           | 0 D00
-28 | 6 D11                   | 0 U01
-29 | 10 U02                  | 0 D00
-30 | 8 D02                   | 0 U01
-31 | 4 U01                   | 0 D00
-# riff B: 0 6, the next bar starts with the other thumb
-32 | 0 D00                   | 6 U02
-33 | 6 U02                   | 0 D00
-34 | 0 D00                   | 8 U01
-35 | 4 U11                   | 0 D00, 10 U01
-36 | 0 DO00                  | 6 DO02
-37 | 6 UI02                  | 0 UI01
-38 | 0 DO00                  | 8 DO00
-39 | 4 UI01                  | 0 UI01
-40 | 0 D00, 6 U02            | 0 D00
-41 | 0 D00                   | 6 U02
-42 | 8 U01                   | 0 D00
-43 | 0 D00, 10 U01           | 4 U11
-44 | 6 DO02                  | 0 DO00
-45 | 0 UI01                  | 6 UI02
-46 | 8 DO00                  | 0 DO00
-47 | 0 UI01                  | 4 UI01
-# break: the strum with both, then thumb after thumb
-48 | 0 D02                   | 0 D02
-49 | 0 U01                   | 6 U02
-50 | 0 D02                   | 6 D11
-51 | 0 U01                   | 6 U02
-52 | 0 DO02                  | 0 DO02
-53 | 0 UI01                  | 6 UI02
-54 | 0 D02                   | 6 D11
-55 | 0 U01                   | 6 U02
-# the kick is back
-56 | 8 D00                   | 0 D00
-57 | 6 U11                   | 0 U01
-58 | 8 D00                   | 0 D00
-59 | 6 U02                   | 0 U01
-60 | 4 D00                   | 0 D00, 8 U01
-61 | 6 U11                   | 0 D00
-62 | 4 D00                   | 0 U01, 8 D00
-63 | 6 U02                   | 0 U01
-# last drop
-64 | 0 D00                   | 0 D02, 6 U01
-65 | 0 U01, 10 D00           | 6 D11
-66 | 0 U01, 8 D00            | 4 U01
-67 | 0 U01                   | 6 D02, 12 U11
-68 | 0 D00                   | 6 D11
-69 | 0 U01, 10 D00           | 6 U11
-70 | 0 U01, 8 D00            | 4 D00
-71 | 0 U01                   | 4 U01
-72 | 0 DO02, 6 UI01          | 0 DO02
-73 | 6 D11                   | 0 U01, 10 D00
-74 | 4 U01                   | 0 U01, 8 D00
-75 | 6 D02, 12 U11           | 0 U01
-76 | 4 D01                   | 0 D00, 8 U01
-77 | 10 U02                  | 0 D00
-78 | 8 D02                   | 0 U01
-79 | 4 U01                   | 0 D00, 8 U01
-# outro
-80 | 0 D01                   | 6 D02
-81 | 0 U01                   | 6 U02
-82 | 0 D00                   | 0 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/ambercoast.txt (and the song sheet stands there): change it there, not here
+# ear: beat - the guitar is alone in 1-7 and plays on 6 and 14; the riff of 32-47 goes in threes, 0 6 12: everywhere else Easy is on the beat
+# ear: pace - 0 8 on the kick, 0 6 12 where the riff goes in threes, 0 4 8 12 in the last drop: each holds for its part, the last bar of four is shorter
+# ear: swell - the break (48-55) has one or two cuts a bar, the last drop three or four: a song of long parts on one loudness
+ 1 | 6 D10                                      | 14 D10
+ 2 | 6 U01                                      | 14 U01
+ 3 | 6 D10                                      | 14 D10
+ 4 | 8 U10                                      | 14 U10
+ 5 | 6 D00                                      | 14 D00
+ 6 | 6 U01                                      | 14 U01
+ 7 | 6 D10                                      | -
+ 8 | 8 UO01                                     | 0 D10
+ 9 | 8 DI10                                     | 0 UO01
+10 | 8 UO01                                     | 0 D10
+11 | 8 DI10                                     | 0 UO01
+12 | 8 UO01                                     | 0 D10
+13 | 8 D10                                      | 0 UO01
+14 | 8 UO01                                     | 0 D10
+15 | -                                          | 0 U12
+16 | 0 D00                                      | 0 D00, 8 U01
+17 | 0 U01                                      | 8 D10
+18 | 0 D10                                      | 8 U10
+19 | 0 U10, 12 D00                              | 6 D00
+20 | 8 U12                                      | 0 U01
+21 | 8 D10                                      | 0 D10
+22 | 8 U10                                      | 0 U01
+23 | -                                          | 0 D10, 6 U12
+24 | 0 D00, 8 U01                               | 0 D00
+25 | 0 D10                                      | 8 U01
+26 | 0 U12                                      | 8 D10
+27 | 0 D00, 12 U01                              | 6 UO01
+28 | 8 D10                                      | 0 D10
+29 | 8 U10                                      | 0 U12
+30 | 0 D00                                      | 0 D00, 8 U01
+31 | 0 U12                                      | -
+32 | 0 D10, 6 U01                               | 0 D10, 12 U10
+33 | 0 D00, 12 U01                              | 6 D00
+34 | 8 D10                                      | 0 U12
+35 | 4 U10                                      | 0 D10
+36 | 0 D00, 12 U01                              | 6 U01
+37 | 6 D10                                      | 0 D00, 12 U01
+38 | 0 U12                                      | 8 D10
+39 | 0 D10                                      | 4 U10
+40 | 6 UO01                                     | 0 D00, 12 U01
+41 | 0 D00, 12 U01                              | 6 D10
+42 | 8 D10                                      | 0 U12
+43 | 4 U10                                      | 0 D00
+44 | 6 D00                                      | 0 U01, 12 D10
+45 | 0 U01, 12 D10                              | 6 UO01
+46 | 8 U10                                      | 0 D00
+47 | -                                          | 0 U12
+48 | 0 D00                                      | 0 D10
+49 | 0 U01                                      | 6 U01
+50 | 0 D10                                      | -
+51 | -                                          | 0 D10
+52 | 0 U12                                      | -
+53 | 0 D00                                      | 6 U01
+54 | 6 U01                                      | 0 D00
+55 | -                                          | 0 U12
+56 | 0 D10                                      | 8 D10
+57 | 0 U10                                      | 8 U01
+58 | 0 D00                                      | 8 D10
+59 | 0 U12                                      | 8 U01
+60 | 0 D10                                      | 8 D10
+61 | 0 U01, 8 D00                               | 4 U10
+62 | 4 U10                                      | 0 D00, 8 U01
+63 | 0 D10                                      | -
+64 | 4 UO01, 12 D00                             | 0 D10, 8 UO01
+65 | 8 U01                                      | 0 DI10
+66 | 4 D10, 12 UO01                             | 0 UO02, 8 D10
+67 | 6 DI10                                     | 0 UO01, 12 D00
+68 | 0 UO02, 8 D10                              | 4 U10, 12 D10
+69 | 0 UO01                                     | 8 U01
+70 | 0 D00                                      | 8 DI10
+71 | 0 U12                                      | 6 UO01
+72 | 0 D10, 8 UO01                              | 0 D00, 12 U01
+73 | 0 DI10                                     | 8 D10
+74 | 0 UO02, 8 D10                              | 4 U10, 12 D00
+75 | 0 UO01, 12 D10                             | 6 U01
+76 | 4 U10, 12 D00                              | 0 D10, 8 UO01
+77 | 8 U01                                      | 0 DI10
+78 | 4 DI10, 12 UO01                            | 0 UO01, 8 D10
+79 | -                                          | 0 U12
+80 | 0 D10                                      | 6 D00
+81 | 6 U10                                      | 0 U01
+82 | 0 D00                                      | 0 D10

@@ -1,0 +1,61 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/nudisco.txt (and the song sheet stands there): change it there, not here
+# ear: tune - the chords of the question fall a 16th before the beat, 3 7 15: these levels walk on the floor there and sing only the answer
+# ear: pace - chords in threes against the floor, 0 3 6 10 13 and 3-4 7-8: waits of 3 3 4 3 3, the same every two bars; it is the hook
+# ear: again - the hook is two bars long and every third answer stops on the 13 (11 19 27 39), with breaks of two bars between the drops (14 22 30 42)
+# ear: swell - a floor that never changes: the calm is the breaks of two bars (6-7, 14-15, 22-23, 30-31, 42-43) with three to six cuts; the peak is 24-29 and 36-41
+@ L V | R V
+ 1 | 4 12 | 8
+ 2 | 4 | 0 12
+ 3 | 0 7 | 4 12
+ 4 | 0 12 | 4
+ 5 | 3 10 | 0 7
+ 6 | 4 12 | 8
+ 7 | 8 | 4
+@ L W | R W
+ 8 | 0 8 | 0 4 8 12
+ 9 | 0 6 | 3 10
+10 | 0 8 | 4 12
+11 | 0 6 | 3 10
+12 | 0 8 | 4 12
+13 | 0 6 | 3 10
+@ L M | R M
+14 | 4 | 12
+15 | 4 | 9
+@ L VM | R VM
+16 | 0 4 12 | 0 8 14
+17 | 0 6 | 3 10
+18 | 0 8 14 | 4 12
+19 | 3 | 0 6
+20 | 0 8 | 4 12
+21 | 0 6 | 3 10
+@ L M | R M
+22 | 4 12 | 4 12
+23 | 4 | 9
+@ L VW | R VW
+24 | 0 4 12 | 0 8 14
+25 | 0 6 13 | 3 10
+26 | 4 12 | 0 8 14
+27 | 0 6 | 3
+28 | 4 12 | 0 8 14
+29 | 0 6 13 | 3 10
+@ L V | R V
+30 | 4 | 0 8
+31 | 0 4 | 0 9
+32 | 0 6 | 0 12
+33 | 0 6 | 3 12
+34 | 0 6 | 3 12
+35 | 0 4 | 0 8
+@ L WM | R WM
+36 | 0 8 14 | 0 4 12
+37 | 3 10 | 0 7 13
+38 | 0 8 14 | 4 12
+39 | 3 10 | 0 7
+40 | 0 4 12 | 0 8 14
+41 | 0 7 13 | 3 10
+@ L V | R V
+42 | 4 | 0 9
+43 | 4 | 8
+44 | 0 10 | 7 15
+45 | 3 | 3

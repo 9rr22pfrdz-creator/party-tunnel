@@ -1,129 +1,52 @@
-# Mirrorball Fever (nudisco), Difficile. Read from the ten separate tracks and checked on the sound (attacks, pitches, bars that come back).
-# charting: 2
-#
-# SONG SHEET. Steps are 16ths, 0-15; bars count from 0. Q = question bar (even), A = answer bar (odd).
-# bars   | leader                     | its steps                                | what the drums do                     | intensity | the moment to remember
-#  1- 5  | claps, then the chords     | claps 4 12; Q 3 6 14, A 0 3 5 7 13       | the loop behind a filter, clap ahead  | 2 | 5, the first answer in full
-#  6- 7  | claps                      | 4 8 12                                   | the filter closes                     | 1 | 7:12 both hands clap, then a beat of silence
-#  8-13  | chords over the floor      | Q 3 7 10, A 0 3 6 10 13                  | kick 0 4 8 12, clap 4 12, hats off    | 4 | 8:0
-# 14-15  | claps, one stab            | 4 8 12, 15:9                             | no kick, the clap almost alone        | 2 | 15:9 the stab, 15:12 hands that clap
-# 16-21  | chords + two high notes    | Q 3 7 10 14-15, A 0 3 6 10 13            | floor                                 | 4 | la-si-do sharp, 14-15-0, from Q into A
-# 22-23  | claps, one stab            | 4 8 12, 23:9                             | no kick                               | 2 | 22, three claps with both hands
-# 24-29  | the same, third time       | as 16-21                                 | floor                                 | 5 | 29, the fullest bar
-# 30-31  | held chord, the kick       | 0 4 8 12; 31: 9 and 15                   | kick, the chord swells after each one | 3 | 31:9
-# 32-34  | all together               | 3 6 9 14                                 | kick alone                            | 3, 3, 4 | it grows bar by bar
-# 35     | the kick                   | 0 2 4 6 8 10, clap 12                    | the kick runs, then a beat of silence | 4 | the run
-# 36-41  | chords, pulled in          | Q 3 7 9 11 14-15, A 0 3 5 7 10 13        | floor, slap of the bass on 9          | 5 | 36:0, and the run 3 5 7 in every answer
-# 42-43  | held chord, claps          | 42: 9 13; 43: 4 8 12                     | floor, then the clap                  | 2 | 43:4 hands that clap
-# 44-45  | the question, last time    | 0 3 7 10 15, 45:3                        | nothing                               | 2 | 45:3
-# THE HOOK   Q  . . . 3 . . . 7 . . 10 . . . . .    A  0 . . 3 . . 6 . . . 10 . . 13 . .
-#   last drop  Q  . . . 3 . . . 7 . 9 . 11 . . . .    A  0 . . 3 . 5 . 7 . . 10 . . 13 . .
-#   Measured on the finished song (tonal part only, 180-2500 Hz): the strongest strokes are 3 and 7 and 10 of the question,
-#   3 and 6 and 13 of the answer, 3 5 7 13 in the last drop. 0 of the answer is the do sharp where la-si lands; the kick covers it.
-#   In the questions of the last drop (36, 38, 40) the third chord moves: 9 is the slap of the bass, the loudest stroke of the bar,
-#   11 the bright chord of guitar and keyboard. 10 is only its soft start: a cut there and none on 11 feels early.
-#   The row 'tune' of the tables does not see this: it gives 1-4 to 0, 10 and 13 of the answers and 9 to the far softer 14-15.
-#   That is why `tune` and `lost` of tools/ear.py read low here.
-# KEY MOMENTS   8:0 · 15:9 · 16:0 · 24:0 · 31:9 · 32 (new figure) · 36:0 · 40:0 (the thumbs swap) · 45:3
-# LAST STROKE   45:3, off the 8ths, a chord on its own; the echo on 45:6-7 is faint.
-#
-# More on the instruments:
-#   drums    four kicks on the floor, clap on 4 and 12, hats on 2 6 10 14. Never a fill: the only change is bar 35, where the kick
-#            doubles its speed up to the clap on 12; then the bass alone, 13 and 15, calls the last drop. Bar 7 ends in the same
-#            way. Those two notes stay free: one empty beat before a drop.
-#   chords   keyboard + synth + guitar. Q: 3 (G) 7 (Bm, higher) 10 (Em, wide). A: 0 (A) 3 (A) 6 (Bm/D, higher) 9-10 (Bm, down low,
-#            with the slap of the bass) 13 (A); in 5, 9, 13, 21, 29 and 41 also 15 (up again); 11, 17, 19, 25 and 27 close on 13
-#   bass     2 5 6 7 13 15 | 2 3 5 6 9 10 13 15, in the holes of the chords. In the last drop it slaps on 9 in the question too
-#
-# WHO PLAYS. One thumb is the floor, the other the chords, for a whole drop; they swap at every drop and at bar 40.
-#   Question   the floor has all four beats, 0 4 8 12, the chords 3 7 10 (14): each stab falls one 16th before a beat and pulls it,
-#              ta-dum, ta-dum, then the steady row 8 10 12 14 runs into the answer. Bar 8 leaves out the 4, after the double.
-#   Answer     the riff alone, with the one kick its hole needs: 0 3 6 (8) 10 13. Waits 3 3 2 2 3 3: no pair of 16ths, a row.
-#   Last drop  the question has the chord on 11, one 16th before the clap: 7-8, 11-12, the ta-dum goes on to the end of the bar. The 4
-#              stays free in all three, two pairs of 16ths in a bar are the most for this level; so does the 9, between 8 and 11.
-#              The answer runs from hand to hand, 0 3 5 7 9 (10) 13; 41 is the whole of it, up to 15.
-# 7 and 6 are cut up on top, 10 and 11 down low. Floor: down on the kick, up on the clap. It goes up and down in place (drop 1), in a
-# circle, down on the outer lane and up on the inner one (drop 2), slanted (drop 3).
-# Drops 1 and 4 open with both thumbs down; 2 and 3 like a bow, one thumb up and out, the other down and out.
-# Hands that clap: in the breaks and in bar 43 both thumbs close on the clap; after it, one empty beat, the drop opens.
-# ear: pace - in the question each stab falls one 16th before or after a beat (3-4, 7-8): the waits 3 1 3 1 are the riff itself
-# ear: tune - the floor thumb has four beats in every question, and the table rates 0, 10 and 13 of the answer far below what is heard
-
-# --- the floor: question (even bars) and answer (odd bars)
-pumpQ  = 0 D00, 4 U01, 8 D00, 12 U01
-pumpA  = 0 D00, 8 U01
-wheelQ = 0 D01, 4 U11, 8 D01, 12 U01
-wheelA = 0 D01, 8 U11
-swayQ  = 0 DI00, 4 UO01, 8 DI00, 12 UO01
-swayA  = 0 DI00, 8 UO01
-slapA  = 0 D01, 5 U11, 9 D01, 13 U11
-# --- the chords: ask (even bars), tell (odd bars), close (the answer without 0 and 15). d = in diagonal arcs;
-# ask+ ends with the two high notes, and then the answer starts on 3, because the thumb has just played them
-ask    = 3 D01, 7 U02, 10 D11
-tell   = 0 U01, 3 D11, 6 U02, 10 D00, 15 U01
-ask+   = 3 D01, 7 U02, 10 D11, 14 U01
-close  = 3 D11, 6 U02, 10 D00, 13 U01
-dask   = 3 DI01, 7 UO02, 10 DI01
-dask+  = 3 DI01, 7 UO02, 10 DI01, 14 UO11
-dclose = 3 DI01, 6 UO02, 10 DI00, 13 UO01
-last+  = 3 DI01, 7 UO02, 11 DI01, 14 UO11
-
-# intro: left claps, right finds the chords; 3 and 5 = the answer as the last drop will have it, 4 = a row of 8ths
- 1 | 4 D01, 12 U01           | 8 U01
- 2 | 4 D01, 12 U01           | 0 D01, 8 U01
- 3 | 5 D01, 13 U01           | 3 D01, 7 U02, 10 D11
- 4 | 4 D01, 8 U01, 12 D01    | 6 U01, 10 D11, 14 U02
- 5 | 0 U01, 5 D11, 13 U01    | ask, 15 U01
-# the filter closes: three claps from hand to hand, then the hands open one by one and clap together
- 6 | 4 D02, 12 U01           | 8 D02
- 7 | 8 DO01, 12 I01          | 4 UO01, 12 I01
-# drop 1: left = floor, right = chords
- 8 | 0 DO01, 3 U11, 8 D01, 12 U01 | 0 DO01, 7 U02, 10 D11
- 9 | 8 D00, 13 U01           | tell
-10 | pumpQ                   | dask
-11 | pumpA                   | 0 UO11, dclose
-12 | pumpQ                   | ask
-13 | 0 D00, 4 U01, 8 D00, 13 UO01 | 0 U01, 3 D11, 6 U02, 10 D00, 15 UO01
-# break: every clap; together, then one hand at a time, the stab on 9, together
-14 | 4 I01, 12 UO01          | 4 I01, 8 UO01
-15 | 12 I01                  | 4 DI01, 9 UO02, 12 I01
-# drop 2: right = floor, left = chords, now with the two high notes
-16 | 0 UO02, dask+           | 0 DO01, 4 U01, 8 D01, 12 U11
-17 | dclose                  | wheelA
-18 | ask+                    | wheelQ
-19 | close                   | wheelA
-20 | dask                    | wheelQ
-21 | 0 UO01, 3 DI02, 6 UO11, 10 DI01, 15 UO02 | 0 D01, 4 U11, 8 D01, 13 UO01
-# second break, fuller: close, open, close
-22 | 4 I01, 8 UO01, 12 I01   | 4 I01, 8 UO01, 12 I01
-23 | 4 UO01, 12 I01          | 9 UO02, 12 I01
-# drop 3: left = floor again, slanted
-24 | 0 DO01, 4 U01, 8 DI00, 12 UO01 | 0 UO02, dask+
-25 | swayA                   | close
-26 | swayQ                   | ask+
-27 | swayA                   | dclose
-28 | swayQ                   | dask+
-29 | 0 DI00, 4 UO01, 8 DI00, 13 UO11 | 3 D11, 6 U02, 10 D00, 15 U11
-# held chord that swells after every kick: one long cut for each kick, one hand after the other; 31 the two stabs, 9 and 15
-30 | 0 D02, 8 U00            | 4 D02, 12 U00
-31 | 0 D02, 9 U02            | 4 D02, 15 U02
-# verse: the kick on 0 and 12 and the stabs 3 6 9 make one even row, then the stab on 14: in place, then across, then from the top;
-# 34 leaves 12 free, so the last and loudest stab stands alone
-32 | 0 D01, 6 U01, 12 D01    | 3 D01, 9 U01, 14 D01
-33 | 0 UO11, 6 DI01, 12 UO11 | 3 UO11, 9 DI01, 14 UO11
-34 | 0 DI02, 6 UO11          | 3 DI02, 9 UO11, 14 DI02
-# build: the kick runs, the hands climb after it
-35 | 0 D00, 4 U10, 8 D11, 12 U01 | 2 U00, 6 D01, 10 U01
-# last drop: right = floor and the slap of the bass, left = chords; a double at the start of every question
-36 | 0 D02, 7 U02, 11 DI01, 14 UO11 | 0 D02, 3 U11, 8 D01, 12 U02
-37 | 3 DI01, 7 UO02, 10 DI01 | slapA
-38 | 0 UO11, last+           | 0 DO01, 8 I01, 12 UO02
-39 | 3 DI02, 7 UO01          | 0 D01, 5 U11, 10 D01, 13 U11
-40 | 0 D01, 3 U11, 8 D01, 12 U02 | 0 D01, 7 U02, 11 DI01, 14 UO11
-41 | slapA                   | 3 D01, 7 U02, 10 D01, 15 UO01
-# held chord, then the last clap
-42 | 0 D02, 9 UO01           | 4 D02, 13 UO01
-43 | 4 I01, 8 UO01           | 4 I01, 12 UO01
-# the question of the drop once more, and both thumbs close it
-44 | 0 D01, 7 U02           | 0 D01, 3 U11, 10 D01, 15 U01
-45 | 3 D01                  | 3 D01
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/nudisco.txt (and the song sheet stands there): change it there, not here
+# ear: pace - chords in threes against the floor, 0 3 6 10 13 and 3-4 7-8: waits of 3 3 4 3 3, the same every two bars; it is the hook
+# ear: again - the hook is two bars long and every third answer stops on the 13 (11 19 27 39), with breaks of two bars between the drops (14 22 30 42)
+# ear: swell - a floor that never changes: the calm is the breaks of two bars (6-7, 14-15, 22-23, 30-31, 42-43) with three to six cuts; the peak is 24-29 and 36-41
+# ear: runs - ta-dum: every stab comes a 16th before the beat, 3-4, 7-8, 11-12, and the pair starts on it
+ 1 | 4 D10, 12 U12                              | 8 D10
+ 2 | 4 D00, 12 U01                              | 0 U01, 6 D00, 14 U02
+ 3 | 0 D10, 7 U02, 12 D00                       | 4 D10, 10 U01
+ 4 | 4 U01, 12 D10                              | 0 D10, 6 U12, 14 D00
+ 5 | 0 U02, 5 D00, 10 U01                       | 3 U01, 7 D10, 13 U02
+ 6 | 0 D10, 8 U12                               | 4 D00, 12 U01
+ 7 | 4 D00, 12 U02                              | 8 D10, 12 U02
+ 8 | 0 D10, 3 UO01, 7 D00, 12 UO02              | 0 D00, 4 UO01, 8 DI10
+ 9 | 3 DI10, 8 UO01, 13 D10                     | 0 UO02, 6 D10, 10 UO01
+10 | 3 UO02, 7 D00, 12 U01                      | 0 DI10, 4 UO02, 8 D10
+11 | 3 DI10, 8 UO01                             | 0 UO01, 6 DI10, 10 UO02
+12 | 0 DI10, 4 UO02, 8 D10                      | 3 D00, 7 UO01, 12 DI10
+13 | 0 UO01, 6 DI10, 10 UO02                    | 3 UO02, 8 D00
+14 | 4 D10, 12 U12                              | 8 U01
+15 | 9 DO01, 12 U02                             | 4 D10, 12 U02
+16 | 0 D10, 4 U01, 8 D00, 14 U02                | 0 D00, 3 U01, 7 D10, 12 U02
+17 | 3 DI10, 8 UO01, 13 D10                     | 0 D00, 6 U01, 10 D10
+18 | 3 U02, 7 D10, 12 U01                       | 0 U02, 4 D00, 8 U01, 14 D10
+19 | 0 D00, 6 U12                               | 3 U12, 10 D00
+20 | 0 D10, 4 U02, 8 D00                        | 3 U01, 7 D10, 12 U02
+21 | 0 U01, 6 D10, 10 U02                       | 3 D00, 8 U01
+22 | 8 D00, 12 U10                              | 4 D10, 12 UO01
+23 | 9 DO01, 12 U02                             | 4 D00, 12 U02
+24 | 0 D00, 4 U01, 8 D10, 12 U02                | 0 D10, 3 UO01, 7 D00, 10 U01, 14 D10
+25 | 0 D00, 6 U01, 10 D10                       | 3 U02, 8 D00, 13 U01
+26 | 3 U02, 7 D00, 10 U01, 14 D10               | 0 DI10, 4 UO01, 8 D10, 12 U02
+27 | 3 U12, 10 D00                              | 0 D00, 6 U12
+28 | 3 U02, 7 D00, 10 U01, 14 D10               | 0 DI10, 4 UO01, 8 D10, 12 U02
+29 | 3 U02, 8 D00, 13 U01                       | 0 D00, 6 U01, 10 D10
+30 | 0 D10, 8 U12                               | 0 U02, 4 D00, 12 U12
+31 | 0 D00, 9 U02                               | 4 D10, 12 U01
+32 | 0 D10, 3 U01, 9 D00                        | 0 D00, 6 U01, 12 D10
+33 | 0 U02, 6 D10, 12 U01                       | 3 U02, 9 D00, 14 U01
+34 | 0 D00, 6 U02, 12 D10                       | 3 D10, 9 U02, 14 D00
+35 | 0 U01, 4 D00, 8 U02                        | 2 U01, 6 D10, 10 U12
+36 | 0 D10, 3 UO01, 7 D00, 12 U02               | 0 DO01, 4 U02, 8 DI10, 14 UO01
+37 | 0 DI10, 5 UO01, 10 D00, 13 U10             | 3 DI10, 7 UO02
+38 | 0 DO01, 4 U02, 8 DI10, 14 UO01             | 0 D10, 3 UO01, 7 D00, 12 U02
+39 | 3 D10, 7 UO02                              | 0 DI10, 5 UO01, 10 DI10
+40 | 0 DI10, 4 UO01, 8 D00, 14 U02              | 3 UO02, 7 D10, 12 UO01
+41 | 3 DI10, 7 UO01                             | 0 DI10, 5 UO01, 10 D00, 13 U10
+42 | 0 D00, 4 U02, 12 D10                       | 0 D00, 9 U01
+43 | 8 U12                                      | 4 D10, 12 U02
+44 | 0 D00, 3 U01, 10 D10, 15 U02               | 0 D00, 7 U01
+45 | 3 D00                                      | 3 D10

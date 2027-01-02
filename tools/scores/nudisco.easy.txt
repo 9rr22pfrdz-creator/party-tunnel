@@ -1,91 +1,51 @@
-# Mirrorball Fever (nudisco), Facile. The song sheet is at the top of nudisco.hard.txt.
-# charting: 2
-#
-# The riff of this song is nearly all off the beat: question 3 7 10, answer 0 3 6 10 13, over four kicks. On Facile nobody can
-# play it whole, and a cut here and there would sound random. So the two bars of the riff get one clear job each:
-#   question (even bars)   THE BEAT: one cut on every kick and clap, 0 4 8 12. Four equal waits, the foot taps with them.
-#   answer (odd bars)      THE RIFF: its first three strokes, 0 3 6, da da DA, then more than a beat to breathe. Equal waits again,
-#                          only quicker, and always the same gesture: two in the middle, the third up on the top row.
-# Why the answer and not the question: its first stroke is on the kick, so the body starts from a beat it already holds, and 3 is
-# the strongest stroke of the whole riff. The two stabs 3 and 6 are one figure with 0, so they stay together (the guide wants one
-# at a time). Nothing else leaves the beat: only the riff of 39, the chord on 9 of 31 and 42, and the closing bars.
-# One thumb has 0 8 | 0 6, the other 4 12 | 3: always one after the other. They swap parts at every drop and in bar 40.
-#   intro 1-7      the clap, one cut every two beats; 4 has all four beats, a taste of the question; 7 both hands clap, then silence
-#   drops 1-3      as above. The first bar opens with a double on 0 and leaves the clap on 4 free
-#   breaks         the clap alone, two beats apart, with both hands. The stab on 9 of 15 and 23 is left out: at most 12 % of the cuts of
-#                  this level may leave the 8ths, and they go to the riff first, then to the held chords
-#   30-31          the held chord: wide cuts to the side, up on top, out on the swells, back in on 31 and on its stab, 9.
-#                  42 is the same chord, louder: 0 and 9 again, out to the side on the 9, the strongest chord of the song
-#   verse 32-35    the kick alone, and the hands climb one row per bar: low (two cuts to begin with), middle, top.
-#                  Medio plays the row 0 3 6 9 here, too quick for this level, which keeps the beat under it
-#   last drop      the riff changes, 0 3 5 7: too close for this level. So the beat goes on through the answers of 37 and 41, one
-#                  steady row, and only the end of the phrase breaks it: 39 plays the riff, 0 3 7, with the gesture of drops 1-3.
-#                  Then silence, and both hands open 40, one down and one up
-# ear: tune - the question is played as the beat, its stabs 3 and 7 are off the 8ths; the riff is in the answer, 0 3 6
-# ear: hook - the table gives its 7-9 to la-si on 14-15, soft in the mix and too quick for this level; the stabs 3 and 6 are cut
-# Warnings kept: queue (five cuts in sight, only where the beat runs on from one bar to the next) · accents (every kick is as strong
-# as a double) · density-jump (33, four beats after the slow cuts of 30-32) · set-shared (90 %: in the verse and in 37 and 41 Medio
-# plays the riff off the beat, too quick here, and this level keeps the kicks under it; Esperto+ has them all).
-
-# --- the question: kick, clap (two ways, in turns). The answer: kick and high chord; the other thumb has the stab on 3
-askK = 0 D00, 8 U00
-askC = 4 D01, 12 U01
-askD = 4 U01, 12 D01
-tell = 0 D11, 6 U02
-
-# intro: the clap, from hand to hand; 4 = every beat
- 1 | 4 D01                   | 12 D01
- 2 | 4 U01                   | 12 U01
- 3 | 4 D01                   | 12 D01
- 4 | 0 U01, 8 D01            | 4 U01, 12 D01
- 5 | 4 U01                   | 12 U01
- 6 | 4 D01                   | 12 O01
- 7 | 4 I01                   | 4 I01
-# drop 1: right = kick and high chord
- 8 | 0 D01, 12 U01           | 0 D01, 8 U00
- 9 | 3 D11                   | tell
-10 | askD                    | askK
-11 | 3 U11                   | tell
-12 | askC                    | askK
-13 | 3 D11                   | tell
-# break: hands that clap
-14 | 4 I01, 12 O01           | 4 I01
-15 | -                       | 4 O01
-# drop 2: left = kick and high chord
-16 | 0 D01, 8 U00            | 0 D01, 12 U01
-17 | tell                    | 3 D11
-18 | askK                    | askD
-19 | tell                    | 3 U11
-20 | askK                    | askC
-21 | tell                    | 3 D11
-# second break: both hands on every clap
-22 | 4 I01, 12 O01           | 4 I01, 12 O01
-23 | 4 I01                   | 4 I01
-# drop 3: right again
-24 | 0 D01, 12 U01           | 0 D01, 8 U00
-25 | 3 D11                   | tell
-26 | askD                    | askK
-27 | 3 U11                   | tell
-28 | askC                    | askK
-29 | 3 D11                   | tell
-# held chord
-30 | 8 O02                   | 0 O02
-31 | 9 I02                   | 0 I02
-# verse: low, middle, top; 35 = the build
-32 | 8 U00                   | 0 U00
-33 | 4 D11, 12 U11           | 0 D11, 8 U11
-34 | 4 D02                   | 0 D02, 8 U02
-35 | 4 U02                   | 0 D01, 8 U02
-# last drop: the beat, and the riff at the end of the phrase, in 39
-36 | 0 D02, 8 U00            | 0 D02, 12 U01
-37 | 0 D11, 8 U01            | 4 D01, 12 U01
-38 | askK                    | askC
-39 | 0 D11, 7 U02            | 3 D11
-40 | 0 D02, 12 U01           | 0 U02, 8 D00
-41 | 4 D01, 12 U01           | 0 U11, 8 D01
-# held chord, last clap
-42 | 9 O02                   | 0 U02
-43 | 4 I01                   | 4 I01
-# the question of the drop once more, and both thumbs close it
-44 | 0 D01, 7 U01           | 0 D01, 10 U01
-45 | 3 D01                  | 3 D01
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/nudisco.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the question is the floor, 0 8 or 0 4 8 12, the answer the two first chords, 0 6: one bar you walk, one bar you sing
+# ear: tune - the chords of the question fall a 16th before the beat, 3 7 15: these levels walk on the floor there and sing only the answer
+# ear: hook - the chords of the question fall a 16th before the beat, 3 7 15: these levels walk on the floor there and sing only the answer
+ 1 | 4 D10                                      | 12 D10
+ 2 | 4 U01                                      | 12 U10
+ 3 | 4 D10                                      | 12 D00
+ 4 | 4 U00                                      | 12 U12
+ 5 | 0 D00                                      | 7 D10
+ 6 | 4 U01                                      | 12 U10
+ 7 | 4 D10                                      | -
+ 8 | 8 UO01                                     | 0 D00
+ 9 | 0 DI10                                     | 6 U01
+10 | 8 UO01                                     | 0 D10
+11 | 0 DI10                                     | 6 UO01
+12 | 8 UO01                                     | 0 D10
+13 | 0 D10                                      | 6 UO01
+14 | 12 U10                                     | 4 D00
+15 | -                                          | 4 U12
+16 | 0 D00                                      | 0 D10, 8 U10
+17 | 6 U01                                      | 0 D00
+18 | 0 D10                                      | 8 U01
+19 | 6 U01                                      | 0 D10
+20 | 0 D10                                      | 8 U01
+21 | 6 U01                                      | 0 D10
+22 | 12 D00                                     | 4 U10, 12 D00
+23 | 4 U12                                      | -
+24 | 0 D10, 8 U10                               | 4 U01, 12 D10
+25 | 0 D00                                      | 6 U01
+26 | 4 U01, 12 D10                              | 0 D10, 8 U10
+27 | 6 UO01                                     | 0 D00
+28 | 0 D10, 8 U10                               | 4 U01, 12 D10
+29 | 0 D00                                      | 6 UO01
+30 | 8 U01                                      | 0 D00
+31 | 0 D10                                      | 9 U12
+32 | 0 U10, 12 D00                              | 6 D10
+33 | 6 U01                                      | 0 U10, 12 D00
+34 | 0 D10, 12 U10                              | 6 U01
+35 | 4 D00                                      | 0 D10, 8 U00
+36 | 4 U01, 12 D10                              | 0 D10, 8 U10
+37 | 7 UO01                                     | 0 D00
+38 | 0 D10, 8 U10                               | 4 U01, 12 DI10
+39 | 0 D00                                      | 7 UO01
+40 | 4 U01, 12 DI10                             | 0 D10, 8 U10
+41 | 7 UO01                                     | 0 D00
+42 | 0 D10                                      | 9 U01
+43 | 4 U10                                      | -
+44 | 0 D00, 10 U01                              | -
+45 | 3 D10                                      | 3 D10

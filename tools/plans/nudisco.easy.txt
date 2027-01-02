@@ -1,0 +1,60 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/nudisco.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the question is the floor, 0 8 or 0 4 8 12, the answer the two first chords, 0 6: one bar you walk, one bar you sing
+# ear: tune - the chords of the question fall a 16th before the beat, 3 7 15: these levels walk on the floor there and sing only the answer
+# ear: hook - the chords of the question fall a 16th before the beat, 3 7 15: these levels walk on the floor there and sing only the answer
+@ L V | R V
+ 1 | 4 | 12
+ 2 | 4 | 12
+ 3 | 4 | 12
+ 4 | 4 | 12
+ 5 | 0 | 7
+ 6 | 4 | 12
+ 7 | 4 | -
+@ L W | R W
+ 8 | 8 | 0
+ 9 | 0 | 6
+10 | 8 | 0
+11 | 0 | 6
+12 | 8 | 0
+13 | 0 | 6
+@ L M | R M
+14 | 12 | 4
+15 | - | 4
+@ L VM | R VM
+16 | 0 | 0 8
+17 | 6 | 0
+18 | 0 | 8
+19 | 6 | 0
+20 | 0 | 8
+21 | 6 | 0
+@ L M | R M
+22 | 12 | 4 12
+23 | 4 | -
+@ L VW | R VW
+24 | 0 8 | 4 12
+25 | 0 | 6
+26 | 4 12 | 0 8
+27 | 6 | 0
+28 | 0 8 | 4 12
+29 | 0 | 6
+@ L V | R V
+30 | 8 | 0
+31 | 0 | 9
+32 | 0 12 | 6
+33 | 6 | 0 12
+34 | 0 12 | 6
+35 | 4 | 0 8
+@ L WM | R WM
+36 | 4 12 | 0 8
+37 | 7 | 0
+38 | 0 8 | 4 12
+39 | 0 | 7
+40 | 4 12 | 0 8
+41 | 7 | 0
+@ L V | R V
+42 | 0 | 9
+43 | 4 | -
+44 | 0 10 | -
+45 | 3 | 3
