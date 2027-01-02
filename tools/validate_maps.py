@@ -163,13 +163,26 @@ LADDER = {
 }
 
 
+# The ladder since 2 January 2027 (§3.15, "# ladder: 3"): as many cuts as the maps that people love, and a hand that goes from place to place like theirs.
+LADDER3 = {
+    'easy': dict(sps=1.3, lr=(0, 35), midRow=(8, 60)),
+    'normal': dict(sps=1.85, peak=3.3, lr=(0, 30), midRow=(8, 60)),
+    'hard': dict(sps=2.65, peak=4.5, peakThumb=3.0, breather=(0.55, 8), queue=8, midRow=(8, 55)),
+    'expert': dict(sps=3.5, peak=6.0, peakThumb=3.5, doubleFree=0.18, splitFree=0.18, breather=(0.42, 8), queue=9, midRow=(8, 50)),
+    'expertplus': dict(sps=4.5, travel=(0.145, 0.00047), peak=7.5, peakThumb=4.25, queue=11, midRow=(8, 50)),
+    'insane': dict(sps=5.6, travel=(0.145, 0.00047), peak=9.0, peakThumb=4.9, queue=12, midRow=(8, 50)),
+}
+for _d, _r in LADDER3.items():
+    _r.update(doublePct=(6, 46 if _d in TOP else 36), diag=(0 if _d in ('easy', 'normal') else 15, 60), rows=((28, 75), (5, 45)), outer=(20, 70), innerTop=16, twoSlot=(0, 45), vertical=30, density=0.25, beatOwner=4, saw=22)
+
+
 def rules_for(m):
     return rules_of(m['difficulty'], m.get('ladder', 1)) if m.get('made') == 'score' else RULES[m['difficulty']]
 
 
 def rules_of(level, ladder=1):
     """The limits of a chart written as a score."""
-    return {**RULES[level], **SCORE[level], **(LADDER.get(level, {}) if ladder > 1 else {})}
+    return {**RULES[level], **SCORE[level], **(LADDER.get(level, {}) if ladder > 1 else {}), **(LADDER3[level] if ladder > 2 else {})}
 
 
 def pair_shape(l, r):
@@ -244,6 +257,7 @@ def read_config_leadtimes():
 
 LEAD_NPS = {'easy': 1.4, 'normal': 2.2, 'hard': 3.1, 'expert': 4.0, 'expertplus': 5.5, 'insane': 7.7}      # notes/s of a middling chart of ours
 LEAD_NPS2 = dict(LEAD_NPS, normal=2.5, hard=3.8, expert=4.9, expertplus=6.3)      # ...on the ladder of six levels
+LEAD_NPS3 = dict(easy=1.3, normal=1.85, hard=2.7, expert=3.6, expertplus=4.5, insane=5.6)        # ...on the ladder of 2027, as many as in the loved maps
 LEAD_BASE2 = {'expertplus': 1.3}          # there Esperto+ is fuller and comes a little slower; the quickest blocks belong to the level above
 LEAD_BPM = 135.0
 
@@ -253,7 +267,7 @@ def lead_of(level, bpm, times, base=None, ladder=1):
     songs come faster. Their averages are log(time) ~ -0.25 log(notes/s) - 0.15 log(BPM); here twice as much, which is how far single maps go."""
     base = LEAD_BASE2.get(level) if ladder > 1 and level in LEAD_BASE2 else (base or read_config_leadtimes())[level]
     nps = len(times) / max(1.0, max(times) - min(times))
-    usual = LEAD_NPS2[level] * aim_sps(level, bpm) / rules_of(level, 2)['sps'] if ladder > 1 else LEAD_NPS[level]      # a slow song has fewer, by tempo
+    usual = LEAD_NPS3[level] if ladder > 2 else LEAD_NPS2[level] * aim_sps(level, bpm) / rules_of(level, 2)['sps'] if ladder > 1 else LEAD_NPS[level]      # a slow song has fewer, by tempo
     k = (usual / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
     return round(base * min(1.22, max(0.88, k)) / 0.05) * 5 / 100
 
@@ -265,7 +279,7 @@ def aim_sps(level, bpm, ladder=2):
     """Swings/s to aim at. On the ladder of six the upper levels of a slow song stay below the table: both thumbs in 8ths, without a
     stop, are bpm / 15 cuts a second and a thumb cannot go faster than that there (MAPPING.md §3.14)."""
     sps = rules_of(level, ladder)['sps']
-    return min(sps, SHARE[level] * bpm / 15) if ladder > 1 and level in SHARE else sps
+    return min(sps, SHARE[level] * bpm / 15) if ladder == 2 and level in SHARE else sps
 
 
 def _num(src, name, where):
@@ -355,6 +369,7 @@ def project_notes(lay, lane, row, tu, lead, hit=None):
 
 VIEWS = {'landscape': (844, 390), 'portrait': (390, 844), 'small': (667, 375)}
 VIEW_DT = 0.02
+QUEUE_MAX = 1.5        # §4: % of the time in which a coming cube is more than a quarter covered by the ones before it
 
 
 _HIT = {}
@@ -447,6 +462,44 @@ def clear_views(notes, lead, view='landscape', only=None):
         covered += bits[np.bitwise_or.reduce(np.where(np.abs(dx + (a - 4) * r) < size, rows, 0), axis=2)]
     clear = (covered < 0.35 * 81).sum(axis=1) * VIEW_DT
     return {int(i): float(c) for i, c in zip(want, clear)}
+
+
+def covered_share(notes, lead, view='portrait', dt=0.02):
+    """§4: how far the cubes of the queue stand behind each other. For every note, while it comes (from 62 % of its way to 0.15 s before
+    its time), the share of that time in which more than a quarter of the cube is covered by earlier cubes. numpy array, in time order."""
+    import numpy as np
+    lay, n = screen_layout(*VIEWS[view]), len(notes)
+    notes = sorted(notes, key=lambda x: x['t'])
+    t = np.array([x['t'] for x in notes], float)
+    lane, row = np.array([x['lane'] for x in notes], int), np.array([x['row'] for x in notes], int)
+    tu, half = np.arange(0.15, 0.62 * lead, dt), lay['box'] / 2.0
+    lo, hi = np.searchsorted(t, t - lead - 0.02), np.searchsorted(t, t - 0.02)
+    J = max(1, int((hi - lo).max()))
+    o = np.minimum(lo[:, None] + np.arange(J), n - 1)
+    x, y, s = project_notes(lay, lane[:, None], row[:, None], tu[None, :], lead)
+    otu = t[o][:, None, :] - t[:, None, None] + tu[None, :, None]
+    ox, oy, os_ = project_notes(lay, lane[o][:, None, :], row[o][:, None, :], otu, lead)
+    there = (otu > -0.02) & (otu <= lead) & (np.arange(J) < (hi - lo)[:, None])[:, None, :]
+    size, r = half * os_, (half / 4.5 * s)[:, :, None]
+    dx, dy, rows = x[:, :, None] - ox, y[:, :, None] - oy, np.zeros(otu.shape, np.int16)
+    for b in range(9):
+        rows |= (np.abs(dy + (b - 4) * r) < size).astype(np.int16) << b
+    rows[~there] = 0
+    bits, c = np.array([bin(k).count('1') for k in range(512)]), np.zeros(x.shape, int)
+    for a in range(9):
+        c += bits[np.bitwise_or.reduce(np.where(np.abs(dx + (a - 4) * r) < size, rows, 0), axis=2)]
+    return (c > 0.25 * 81).mean(axis=1)
+
+
+def queue_cover(gap, lead):
+    """{(slot of the cube before, slot of the cube `gap` s later): covered_share of the second}, slots 3 * lane + row."""
+    out = {}
+    for s1 in range(12):
+        for x in range(12):
+            c = covered_share([dict(t=0.0, lane=s1 // 3, row=s1 % 3), dict(t=gap, lane=x // 3, row=x % 3)], lead)[1]
+            if c > 0.02:
+                out[s1, x] = float(c)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1213,7 +1266,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     avg = S / span
     st.update(swings=S, hits=len(hits), sps=round(avg, 2), npsAvg=round(N / span, 2))
     dens45 = sum(1 for x in strength if x >= 0.45) / end
-    target = aim_sps(diff, m['bpm']) if m.get('ladder', 1) > 1 else R['sps'] if diff in TOP else min(R['sps'], 0.85 * dens45)      # at the top the step up may come from doubles
+    target = aim_sps(diff, m['bpm'], m['ladder']) if m.get('ladder', 1) > 1 else R['sps'] if diff in TOP else min(R['sps'], 0.85 * dens45)      # at the top the step up may come from doubles
     st['target'] = round(target, 2)
     room = R.get('density', 0.15)
     if not (1 - room) * target - 0.005 <= avg <= (1 + room) * target + 0.005:
@@ -1260,7 +1313,7 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
     st['dirs'] = hist
     st['diagonalPct'] = round(pct(sum(hist[d] for d in DIAGONALS), N), 1)
     st['lrPct'], st['dotPct'] = round(pct(hist['L'] + hist['R'], N), 1), round(pct(hist['ANY'], N), 1)
-    if diff == 'easy' and st['diagonalPct'] > 15:
+    if diff == 'easy' and st['diagonalPct'] > (15 if m.get('ladder', 1) < 3 else 20):
         E('diagonals', '%.1f %% diagonal arrows (max 15)' % st['diagonalPct'])
     for key, name, rng in (('diagonalPct', 'diagonals', R['diag']), ('lrPct', 'left-right', R['lr']), ('dotPct', 'dots', R['dots'])):
         if not rng[0] - PCT_TOL <= st[key] <= rng[1] + PCT_TOL and not (diff == 'easy' and st[key] > 15 and name == 'diagonals'):
@@ -1278,6 +1331,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
             low = [i for i, c in clear_views(notes, m['leadTime'], view).items() if c < R['view'] - 0.011]
             if low:
                 W('view-' + view, '%d arrows hidden too long %s' % (len(low), what), t=notes[low[0]]['t'], notes=[notes[i] for i in low])
+        st['queueCovered'] = round(100 * float(covered_share(notes, m['leadTime']).mean()), 1)
+        if st['queueCovered'] > QUEUE_MAX:
+            W('queue-cover', 'the cubes stand half behind each other: %.1f %% of the time they come, phone upright (at most %.1f)' % (st['queueCovered'], QUEUE_MAX))
     hid = []
     for h, sw in by.items():
         for p, s in zip(sw, sw[1:]):
@@ -1299,9 +1355,9 @@ def validate(m, ana=None, leadtimes=None, portrait=True):
         why = None
         if (h['L'] and h['R']) or s['kind'] != 'single':
             why = 'not a single note'
-        elif s['dir'] not in ('U', 'D'):
+        elif s['dir'] not in ('U', 'D') and (m.get('ladder', 1) < 3 or diff in ('easy', 'normal')):
             why = 'not vertical'
-        elif head_slot(s)[0] not in (0, 3):
+        elif head_slot(s)[0] not in (0, 3) and m.get('ladder', 1) < 3:
             why = 'not on an outer lane'
         elif i and hits[i - 1][s['hand']] is not None:
             why = 'same thumb twice'
@@ -1613,6 +1669,12 @@ def check_aims(m, ana, g, R, R_, st, by, swings, hits, streaks, moves, reset_lis
             W('position', '%s: %.0f %% of the notes (aim %d-%d)' % (name, v, lo, hi))
     if st['innerTopPct'] > R['innerTop'] + PCT_TOL:
         W('inner-top', '%.1f %% of the notes on the inner top slots (max %d)' % (st['innerTopPct'], R['innerTop']))
+    # the same cube again and again (§3.15): same arrow and same place as two cuts before, one thumb
+    same = [(a['t0'], h) for h, sw in by.items() for a, b in zip(sw, sw[2:])
+            if (a['dir'], head_slot(a)) == (b['dir'], head_slot(b)) and b['t0'] - a['t0'] < 1.6]
+    st['sawPct'] = round(pct(len(same), max(1, S - 4)), 1)
+    if st['sawPct'] > R.get('saw', 100):
+        (E if st['sawPct'] > 1.5 * R['saw'] else W)('saw', '%.0f %% of the cuts are the same cube as two cuts before (at most %d; loved maps 5-20)' % (st['sawPct'], R['saw']), t=same[0][0], hand=same[0][1])
     corner, vert = [], (0, 0, 'L')
     for h, sw in by.items():
         run = 0

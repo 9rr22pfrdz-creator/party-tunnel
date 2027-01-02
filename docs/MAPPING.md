@@ -332,6 +332,41 @@ What was learned:
 - **With the phone upright the cube in front hides the arrow behind it** much sooner at this density: `thumbs.py` pays three times more for a hidden arrow on this ladder, and it was worth it (0 hidden arrows left on the two top levels).
 - The good simulated player never fails Insane. He has no nerves and does not tire: only people can tell whether it is hard enough.
 
+### 3.15 What people love: fewer cuts, gestures that move, hands that talk (`# ladder: 3`), since 1.19.0 (Gravity Bloom)
+The client on 2 January 2027, after playing the songs of §3.14: «sono molto difficili da leggere… un po' pesanti»; «non sono molto belle note così in successione, tutte dritte, mezze coperte… in tutte le canzoni non va bene»; «non vengono fatte così perché quelle così non piacciono. Dobbiamo farle belle che piacciono»; «erano molto difficili, sì, ma non per questo molto belle». **Hard is not a merit.** This section wins over §3.5, §3.6, §3.10, §3.11, §3.14 and `CHARTING.md` where they disagree. Songs with `# ladder: 3` in their table follow it; the others wait for the client's verdict on Gravity Bloom and are then written again.
+
+**Measured**, cut by cut, on some 45 maps that people love (curators' picks, high votes; 8 of them dubstep, listened to next to their audio). Middle map, Easy · Medium · Hard · Expert · Expert+:
+
+| | loved | ours on ladder 2 | Gravity Bloom now (+ Insane) |
+|---|---|---|---|
+| cuts per second | 1.3 · 1.8 · 2.65 · 3.6 · 4.5 | 1.4 · 2.4 · 3.6 · 4.9 · 6.0 (Insane 7.0) | 1.5 · 1.9 · 2.8 · 3.6 · 4.3 (5.4) |
+| **the same cube (arrow and place) as two cuts of that hand before** | 0 · 4 · 9 · 15 · 14 % | 0 · 7 · **54 · 58 · 60 %** (67) | 0 · 0 · 1 · 0 · 1 % (2) |
+| way from cut to cut, in cells | 1.2 · 1.2 · 1.4 · 1.5 · 1.8 | 0.9-1.1 | 1.6 · 1.4 · 1.6 · 1.4 · 1.2 (1.05) |
+| diagonal arrows, Expert+ | 36 % | 50 % | 30 % |
+| doubles, share of the hits | 14-19 % | 6-21 % (Insane 32) | 10 · 9 · 18 · 18 · 25 % (30) |
+| doubles both down / both up / one up one down | 73/25/0 · 46/33/18 · 38/30/29 · 31/28/40 · 31/25/42 | half down, half up, hardly ever one up and one down | 67/33/0 · 93/7/0 · 59/15/26 · 55/27/18 · 52/13/35 |
+| calmest against fullest part | 0.42 | 0.62 | 0.56 |
+
+The third row was the fault, and **our own tool made it**: `thumbs.py` paid for every move away from home, so each thumb went up and down in one place for the whole song. Every chart passed every check and every song felt the same.
+
+**The rules**
+1. **Never fuller than loved maps.** The aims are `LADDER3` in `tools/validate_maps.py`: 1.3 · 1.85 · 2.65 · 3.5 · 4.5 cuts a second, Insane 5.6. When in doubt take the note out: "if everything is emphasised, nothing is" [BSMG]. What gets a cut is the strongest sounds of the bar; the rest is heard, not cut.
+2. **The gesture moves.** A thumb comes back to the same cube after two cuts once in ten, not once in two (`[saw]`: warning above 22 %, error above 33 %). Down cuts land low, next to the middle (`↓10` of the left thumb); up cuts go to the middle row outside or to the top (`↑01`, `↖01`, `↑02`). Hardly anything on the inner middle places.
+3. **The hands talk.** They share one line of melody: the left asks on 2 6 10, the right answers on 0 4 8, then they exchange. One thumb on the drums and the other on the tune is a colour for one section, not the way of the whole song: it is what nailed the drum thumb to one place.
+4. **A phrase that comes back brings its gesture back**, the same or mirrored: 22-29 % of the cuts of loved maps are the cube of four or eight cuts before. Variety inside the phrase, recognition between phrases.
+5. **Each section has a gesture of its own** (`@` lines of the table): up and down in an intro, outwards in the first drop, towards the middle on a held chord. When the music changes, the player's hands must notice.
+6. **Silence is part of it.** Before a drop, nearly nothing. In half time (dubstep) a drop is *wide and slow*: kick, growl, snare, hole. Bursts only where the ear hears a stutter.
+7. **Doubles on the strongest sounds** of the bar. On the first beat of the big bars both straight down; the others up, down, or one up and one down, more of these from Hard up. All down is as dull as all in one place.
+8. **The lower levels are chosen by gesture, not only by rhythm** [BSMG, downmapping]: keep the cuts that make the movement of the phrase, then look whether each thumb still goes down and up by itself.
+9. **Cubes must not cover each other** (`[queue-cover]`).
+10. **A chart that passes the checks is not yet a good chart.** Put it next to a loved one: same numbers? then read it bar by bar and say what each gesture answers to.
+
+**The tools.** `tools/hands.py` shares one line of strokes between the thumbs (a row of the table with one column, `0+ 2 4 8+ 14`; `+` both, `4L` this thumb, `8+:D` both down). `tools/learn_moves.py` counted how hands go from cube to cube in 18-40 loved maps per level; `tools/moves.json` holds only those sums, no map of anybody, and `tools/thumbs.py` prefers the moves that people make. `tools/ear.py --check` and the simulated players as before; the average player now takes 95 % of Expert+ and 87 % of Insane, and "too soft" is not a fault on this ladder.
+
+**Not known.** Whether it is *beautiful*: no program can tell, only the client with the phone. Reddit cannot be read from here.
+
+Read for this: BSMG wiki (intermediate mapping, downmapping), ScoreSaber ranking criteria, Curators' Picks: Dubstep and the reviews under its maps (Colors, Smoke, Enigma, Hollow, First of the Year, BREAKSH!T, Overthinker), the official team on PlayStation Blog, GalaxyMaster's essay.
+
 ## 4. Readability
 *The client, 2 January 2027, after ten songs on six levels:* «ci sono un po' troppe note, tutte di fila, una dietro l'altra, mezze nascoste… sono molto difficili da leggere… un po' pesanti». Measured [M], phone upright, share of the time in which a cube on the last three fifths of its way is more than a quarter covered by the cubes before it: Hard 8-10 %, Expert 9 %, Expert+ 8 %, Insane 8 %, about twice what it was before the six levels (more notes, and Expert+ also slower: 8 cubes in sight at once; loved maps of Beat Saber have about 4).
 The check of §4.1 did not see it: it asks that the *arrow* be clear for long enough, not that the *queue* be clear.

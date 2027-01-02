@@ -25,6 +25,8 @@ The table, tools/tables/<song>.txt. Write [insane] first, with every stroke the 
                                     too); 8-11 = the same in four bars; `4:UO02` and `6?` as in a plan; - = nothing
     [expertplus]
     ...
+With `# ladder: 3` (since 2 January 2027, docs/MAPPING.md §3.15) a level is one line of strokes, and the tool shares it between the thumbs:
+    16 | 0+ 2 4 8+ 14               bars | 16ths; + = both thumbs; 4L = the left one; 8+:D = going down
 """
 import argparse
 import json
@@ -39,6 +41,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arrange as A                                                                             # noqa: E402
+from hands import share                                                                         # noqa: E402
 import thumbs as T                                                                              # noqa: E402
 import validate_maps as V                                                                       # noqa: E402
 
@@ -47,6 +50,11 @@ TMP = os.path.join(tempfile.gettempdir(), 'pt-table')
 STEP = lambda w: int(re.match(r'\d+', w)[0])
 TOP_DOWN = V.DIFFS[::-1]
 LOUD = {'easy': .97, 'normal': .88, 'hard': .8, 'expert': .66, 'expertplus': .56, 'insane': .5}
+
+
+def ladder_in(song, path=None):
+    with open(path or os.path.join(TABLES, song + '.txt'), encoding='utf-8') as f:
+        return max(2, A.ladder_of(f.read()))
 
 
 def span(text):
@@ -83,6 +91,14 @@ def read(song, path=None):
         if now is None:
             raise SystemExit('table, line %d: stands before the first [level]' % i)
         w = [x.strip() for x in line.lstrip('@').split('|')]
+        if len(w) == 2 and line[0] != '@' and now is not common:                   # a line of strokes: who cuts them is found below
+            for n, _ in span(w[0]):
+                if n in now['bars'] or n in now.setdefault('line', {}):
+                    raise SystemExit('table, line %d: bar %d is written twice in this level' % (i, n))
+                now['line'][n] = [re.match(r'(\d+)(\+?)([LR]?)(?::([UD]))?$', k) for k in w[1].split() if k != '-']
+                if None in now['line'][n]:
+                    raise SystemExit('table, line %d: cannot read "%s"' % (i, w[1]))
+            continue
         if len(w) != 3:
             raise SystemExit('table, line %d: bars | left | right, not "%s"' % (i, line))
         for n, x in span(w[0]):
@@ -95,7 +111,18 @@ def read(song, path=None):
                 raise SystemExit('table, line %d: bar %d is written twice in this level' % (i, n))
             l, r = ([k for k in s.split() if k != '-'] for s in w[1:])
             now['bars'][n], now['x'][n] = ((r, l) if x else (l, r)), x
-    for d in levels.values():
+    for lv, d in levels.items():
+        if d.get('line'):
+            R = V.rules_of(lv, 3)
+            if d['bars']:
+                raise SystemExit('table: a level is written all in lines of strokes or all in two columns')
+            _, P = pulses(song)
+            line = [(16 * n + int(m[1]), 'two' if m[2] else 'one', m[3] or None, m[4]) for n in sorted(d['line']) for m in d['line'][n]]
+            d['bars'], d['x'] = {n: ([], []) for n in d['line']}, {n: False for n in d['line']}
+            for k, who, reset in share(line, float(np.median(np.diff(P))), R['doubleFree'] - .003, R['handGap'] - .003,
+                                         ({'easy': 4.0, 'normal': .8, 'hard': .3}.get(lv, 0), R['splitFree'] - .003)):
+                for h in who:
+                    d['bars'][k // 16]['LR'.index(h)].append('%d%s' % (k % 16, ':D' if reset else ''))
         style = {**common['style'], **d['style']}
         d['style'] = {n: (style.get(n, ('VWM 01-02',) * 2)[::-1] if d['x'][n] else style.get(n, ('VWM 01-02',) * 2)) for n in d['bars']}
         said = {e.split()[2] for e in d['ear']}
@@ -117,7 +144,7 @@ def at(bars):
 
 def check(song, table):
     a, P = pulses(song)
-    bad, ladder = 0, 2
+    bad, ladder = 0, ladder_in(song)
     for lv, d in table.items():
         R, hits = V.rules_of(lv, ladder), at(d['bars'])
         name = lambda k: '%d:%02d' % divmod(k, 16)
@@ -247,7 +274,7 @@ def flow(song, table, lv):
 def write(song, table, levels):
     for lv in levels:
         d = table[lv]
-        out, now = ['# charting: 3', '# ladder: 2', '# the rhythm comes from tools/tables/%s.txt (and the song sheet stands there): change it there, not here' % song] + d['ear'], None
+        out, now = ['# charting: 3', '# ladder: %d' % ladder_in(song), '# the rhythm comes from tools/tables/%s.txt (and the song sheet stands there): change it there, not here' % song] + d['ear'], None
         for n, (l, r) in d['bars'].items():
             if d['style'][n] != now:
                 now = d['style'][n]

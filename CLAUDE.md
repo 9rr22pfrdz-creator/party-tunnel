@@ -7,15 +7,16 @@ Il cliente parla italiano, non è un tecnico: rispondigli in italiano, in parole
 
 - `docs/TODO.md` — a che punto siamo, cosa aspetta il parere del cliente, cosa NON iniziare senza il suo via.
 - `docs/CANZONI.md` — canzoni fatte, prompt di quelle da generare, come arrivano le tracce.
-- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**, §3.12 terzine, §3.14 i sei livelli.
+- `docs/MAPPING.md` — le regole delle mappe. Per fare o cambiare una mappa: **§3.8 metodo ed errori tipici, §3.9 flusso e doppie, §3.10 confini**, §3.12 terzine, §3.14 i sei livelli, e prima di tutto **§3.15: cosa piace** (vale più delle altre).
 - `docs/CHARTING.md` — **come si fa una mappa, passo per passo**: si comincia da lì, con `tools/table.py`.
 - `app/LEGGIMI.md` — l'app per iPhone (guscio Swift, vibrazione): come si prova e come è fatta.
 - `SPEC.md` — formato dei file e del gioco. `README.md` — comandi.
 
 ## Le mappe in breve
 
-1. Il ritmo di tutti i livelli si scrive in una tabella (`tools/tables/<canzone>.txt`), prima Insane con tutte le note, poi gli altri togliendo; `tools/table.py` ne fa piani e partiture. Si parte dalle tracce separate:
-   un pollice tiene il tempo, l'altro suona la melodia; stesso riff, stesso ritmo di tagli.
+0. **Belle, non piene.** Mai più note delle mappe amate di Beat Saber (`MAPPING.md` §3.15). «Erano molto difficili, sì, ma non per questo molto belle.» Una canzone alla volta; le altre aspettano il suo giudizio su Gravity Bloom.
+1. Il ritmo di tutti i livelli si scrive in una tabella (`tools/tables/<canzone>.txt`), prima Insane, poi gli altri togliendo: una riga sola per battuta, che i due pollici si dividono come in un dialogo (`tools/hands.py`); `tools/table.py` ne fa piani e partiture.
+   Il gesto si muove (mai lo stesso cubo avanti e indietro), la frase che torna riporta il suo gesto, ogni sezione ha il suo, e prima del drop c'è silenzio.
 2. Un pollice non taglia mai due volte di fila nello stesso verso, salvo un vero stacco della musica.
 3. Nelle doppie le due frecce seguono il flusso dei pollici: giù+giù, su+su, una su e una giù, aperte, chiuse. Mai tutte e due
    a sinistra o tutte e due a destra.
@@ -42,6 +43,7 @@ Si salva su `main` (niente pull request); il gioco online si aggiorna con `git p
 
 ## Vincoli del cliente
 
+- L'aspetto del gioco (visuale, grandezza dei cubi, colori) non si cambia di propria iniziativa: prima si propone e si prova con lui.
 - Mai guardare né usare il vecchio repository `tunnel-ritmo`: questo gioco è fatto da capo.
 - Non aggiungere al repository le tracce separate né i WAV originali.
 - Il progetto dell'app per iPhone ha avuto il via; invio agli store, account a pagamento, campagna e pagamenti: solo dopo il suo via.

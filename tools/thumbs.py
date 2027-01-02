@@ -33,11 +33,13 @@ import arrange as A                                                             
 import validate_maps as V                                                                       # noqa: E402
 
 PLANS = os.path.join(V.ROOT, 'tools', 'plans')
+MOVES = os.path.join(V.ROOT, 'tools', 'moves.json')
 LINES = {'V': ('U', 'D'), 'W': ('UO', 'DI'), 'M': ('UI', 'DO'), 'H': ('I', 'O')}
 LINE = {a: k for k, v in LINES.items() for a in v}
 FIX = re.compile(r'^(UI|UO|DI|DO|U|D|I|O|V|W|M|H)?([01])?([012])?$')
 G = {a: V.GV[A.LEFT[a]] for a in LINE}                 # everything is thought for the left thumb, the right one is mirrored
 WIDTH = 90
+QUEUE = 10.0                                            # cost of a cube that is more than a quarter covered all the way (`V.queue_cover`)
 
 
 def read(text):
@@ -98,10 +100,34 @@ def tune_of(song):
     return out
 
 
+def habits(level):
+    """{(cube before, or None; cube): cost}: 0 for the commonest move, more for the rare ones (tools/moves.json)."""
+    with open(MOVES, encoding='utf-8') as f:
+        m = json.load(f)
+    own, out = m['expertplus' if level == 'insane' else level], {}
+    near = m['normal' if level == 'easy' else 'expert' if level in V.TOP else 'hard']
+    cubes = ['%s%d%d' % (x, l, r) for x in LINE for l in (0, 1) for r in (0, 1, 2)]
+    for x in [None] + cubes:
+        p = {}
+        for y in cubes:
+            a, b, c = own['cube'].get(y, 0), near['cube'].get(y, 0), own['move'].get('%s %s' % (x, y), 0) + .4 * near['move'].get('%s %s' % (x, y), 0)
+            p[y] = (a + .4 * b) / 1400 if x is None else c + .02 * (a + .4 * b) / 1.4 + 1e-3
+        top = max(p.values())
+        for y in cubes:
+            out[x, y] = -math.log(max(p[y], 1e-6) / top) if top else 9
+    return out
+
+
+SAW = (1.7, .25, .6)                                     # cost of the same cube as 2 cuts before, as 4 before, of the same place as 2 before
+
+
 def solve(song, level, plan, ladder=1):
     R = V.rules_of(level, ladder)
     # how much a thumb likes to stay where it is: the two highest levels are hard because of the moves, not only of the number of cubes
     HOME, FAR, CLOSE = {'insane': (1.6, .001, 0), 'expertplus': (1.0, .003, .4) if ladder > 1 else (.8, .004, .6)}.get(level, (.8, .004, .6))
+    learnt = None
+    if ladder > 2:                                       # how a hand goes from cube to cube in the maps that people love (§3.15)
+        HOME, FAR, CLOSE, learnt = 0, 0, .2, habits(level)
     a = V.load_analysis(song)
     P = np.array(a['grid']['pulses'])
     P = P[int(np.argmin(np.abs(P - a['downbeats'][0]))):]
@@ -135,8 +161,8 @@ def solve(song, level, plan, ladder=1):
     for k in reversed(order):
         run[k] = run.get(k + 1, 0) if k + 1 in run else run[k]
     step = 60.0 / a['tempo']['bpm'] / 4
-    back = int(0.62 * lead / step)
-    sight = {}
+    back, far = int(0.62 * lead / step), int(.9 * lead / step)
+    sight, crowd = {}, {}
     for g in range(1, back + 1):
         for s1 in range(12):
             for view in ('portrait', 'landscape'):
@@ -146,16 +172,22 @@ def solve(song, level, plan, ladder=1):
                     if c < R['view'] - .011:
                         sight[g, s1, x] = sight.get((g, s1, x), 0) + ((3.5 if ladder > 1 else 1.3) if view == 'portrait' else 6.0)
 
+    # ... and how long the cube itself stands half behind ONE earlier cube while it comes, phone upright (§4, the client: «mezze nascoste»)
+    for g in range(1, int(.9 * lead / step) + 1):
+        for (s1, x), c in V.queue_cover(g * step, lead).items():
+            crowd[g, s1, x] = QUEUE * c
+
     def unseen(k, h, lane, row, i, path):
         """Cost of a cube whose arrow shows too late behind the cubes before it."""
-        x, c = 3 * (lane if h == 'L' else 3 - lane) + row, 0.0
+        x, c, q = 3 * (lane if h == 'L' else 3 - lane) + row, 0.0, 0.0
         for j in range(i - 1, max(-1, i - 9), -1):
             g = k - order[j]
-            if g > back:
+            if g > far:
                 break
             for h1, o in path[j].items():
-                c = max(c, sight.get((g, 3 * (o[1] if h1 == 'L' else 3 - o[1]) + o[2], x), 0))
-        return c
+                two = (g, 3 * (o[1] if h1 == 'L' else 3 - o[1]) + o[2], x)
+                c, q = max(c, sight.get(two, 0)), max(q, crowd.get(two, 0))
+        return c + q
 
     def slot_gap(la, ro):
         return R['slotGap'] or (R['slotGap_']['outer'] if la == 0 else R['slotGap_'].get((la, ro), 0))
@@ -178,10 +210,14 @@ def solve(song, level, plan, ladder=1):
             if fa and (fa != arrow if fa not in LINES else fa != ln):
                 continue
             c = 0.0
-            if not fa and ln not in lines:
+            if not fa and not learnt and ln not in lines:
                 if ln == 'H':
                     continue
                 c += 3.0
+            if learnt and last and last[1] in 'IO' and not fa:           # a cut to the side stands for the up or the down that was due: the next one is the other
+                due = [x for x in st['old'][h][1:2] if x[0] in 'UD']
+                if arrow in 'IO' or due and arrow[0] != due[0][0]:
+                    continue
             if last:
                 ang = V.turn_angle(A.LEFT[last[1]], A.LEFT[arrow])
                 gap = t - last[0]
@@ -193,11 +229,13 @@ def solve(song, level, plan, ladder=1):
                 elif ang < 100:
                     if gap < max(R['turnGap'], 0.6):
                         continue
-                    c += 2.5
+                    c += 2.5 if not learnt else .3
                 elif ang < 170:
-                    c += .25
+                    c += .25 if not learnt else 0
             elif not fa and arrow[0] != 'D':
                 continue
+            if learnt and not fa and ln not in lines and lines != 'VWM':            # every section has its own family of arrows, but not only that
+                c += .9 if level == 'easy' else 1.5
             up, down = arrow[0] == 'U', arrow[0] == 'D'
             for lane in (0, 1):
                 if fl and int(fl) != lane:
@@ -207,14 +245,21 @@ def solve(song, level, plan, ladder=1):
                         continue
                     e = c
                     hl, hr = home[2:] if up else home[:2] if down else (lane, 1)
-                    if not fr:
+                    if learnt:
+                        now = '%s%d%d' % (arrow, lane, row)
+                        e += .55 * learnt['%s%d%d' % last[1:] if last else None, now] + .12 * learnt[None, now]
+                        old = st['old'][h]                              # the cubes before, newest first
+                        e += SAW[0] * (len(old) > 1 and old[1] == now) + SAW[1] * (len(old) > 3 and old[3] == now) + SAW[2] * (len(old) > 1 and old[1][-2:] == now[-2:] and old[1] != now)
+                        if k in pitch and not fr:
+                            e += .7 * abs(row / 2 - (.25 + .5 * pitch[k] + (.25 if up else -.25)))
+                    elif not fr:
                         e += .8 * abs(row - hr) + (4 if up and row == 0 or down and row == 2 else 0)
                         if k in pitch:
                             e += .6 * abs(row / 2 - (.25 + .5 * pitch[k] + (.25 if up else -.25)))
                     if not fl:
                         e += HOME * (lane != hl)
                     if lane == 1 and row == 2:
-                        e += 1.2
+                        e += 1.2 if not learnt else .3
                     if (lane, row) not in hid:
                         hid[lane, row] = unseen(k, h, lane, row, where[k], st['path'])
                     e += hid[lane, row]
@@ -228,14 +273,14 @@ def solve(song, level, plan, ladder=1):
                         room = gap - (R['travel'][0] + R['travel'][1] * d)
                         if room < 0:
                             continue
-                        e += FAR * d + (CLOSE if room < .03 else 0)
+                        e += FAR * d + (CLOSE if room < .03 else 0) + (1.5 if learnt and room < .045 else 0)
                         far = max(abs(o[0] - lane), abs(o[1] - row))
                         if level in V.TOP and run[k] > 8 and run.get(k - 2) == run[k] and abs(o[0] - lane) + abs(o[1] - row) > 1:
                             continue
                         if far >= 2:
                             if R['move2'] and gap < R['move2'] + .02:
                                 continue
-                            e += 1.5
+                            e += 1.5 if not learnt else 0
                         if o == (1, 2) and (s == (1, 2) or gap < R['topGap']):
                             continue
                         lo, hi = hidden.get((o, s), (9, 9))
@@ -244,14 +289,16 @@ def solve(song, level, plan, ladder=1):
                         if o == s:
                             e += .8
                     if ref:
-                        if LINE[ref[0]] != ln:
+                        if learnt:                                          # the phrase comes back: so does its gesture
+                            e += (0, 1.5)[ref[0][0] != arrow[0]] or 1.3 * (ref[0] != arrow) + .9 * (ref[1] != lane) + .9 * (ref[2] != row)
+                        elif LINE[ref[0]] != ln:
                             e += 1.1
                         elif ref[0] == arrow:
                             e += .5 * (ref[1] != lane) + .5 * (ref[2] != row)
                         else:
                             e += .4 * (ref[1] != lane)
                     flat = st['flat'][h]
-                    if ln == 'V' and flat > 7:
+                    if ln == 'V' and flat > 7 and not learnt:
                         e += .12 * (flat - 7)
                     out.append((e, (arrow, lane, row)))
         out.sort(key=lambda x: x[0])
@@ -263,9 +310,11 @@ def solve(song, level, plan, ladder=1):
         shape = V.pair_shape(a_, b_)
         if shape is None or (shape == 'split' and free < R['splitFree'] - V.GAP_TOL) or (shape == 'closed' and (l[1] or r[1])):
             return None
-        if level in ('easy', 'normal') and LINE[l[0]] != LINE[r[0]] and 'V' in (LINE[l[0]], LINE[r[0]]):
+        if level in ('easy', 'normal') and LINE[l[0]] != LINE[r[0]] and (ladder > 2 or 'V' in (LINE[l[0]], LINE[r[0]])):
             return None
-        c = {'down': 0, 'up': 0, 'open': -.2, 'closed': .4, 'split': .8}[shape]
+        if ladder > 2 and l[1] and r[1] and ('I' in l[0] or 'I' in r[0]):
+            return None
+        c = {'down': 0, 'up': 0, 'open': -.2, 'closed': .4, 'split': .8 if ladder < 3 else .2}[shape]
         if l[1] and r[1]:
             if l[2] == r[2] and (level in V.TOP or shape not in ('up', 'down', 'open')):
                 return None
@@ -274,7 +323,7 @@ def solve(song, level, plan, ladder=1):
             c += .5
         return c + .7 * (st['shape'] == shape)
 
-    states = [dict(cost=0.0, last={'L': None, 'R': None}, slots={'L': {}, 'R': {}}, flat={'L': 0, 'R': 0}, hit=None, shape='', path=())]
+    states = [dict(cost=0.0, last={'L': None, 'R': None}, old={'L': (), 'R': ()}, slots={'L': {}, 'R': {}}, flat={'L': 0, 'R': 0}, hit=None, shape='', path=())]
     for i, k in enumerate(order):
         t, want = float(P[k]), hits[k]
         free = min(t - P[order[i - 1]] if i else 9, P[order[i + 1]] - t if i + 1 < len(order) else 9)
@@ -322,11 +371,12 @@ def solve(song, level, plan, ladder=1):
             seen[key] = seen.get(key, 0) + 1
             slots = dict(st['slots'])
             flat = dict(st['flat'])
+            old = dict(st['old'], **{h: (('%s%d%d' % v,) + st['old'][h])[:4] for h, v in o.items()})
             for h, v in o.items():
                 slots[h] = dict(slots[h])
                 slots[h][v[1], v[2]] = t
                 flat[h] = flat[h] + 1 if LINE[v[0]] == 'V' else 0
-            states.append(dict(cost=cost, last=last, slots=slots, flat=flat, hit=t if o else st['hit'], path=st['path'] + (o,),
+            states.append(dict(cost=cost, last=last, old=old, slots=slots, flat=flat, hit=t if o else st['hit'], path=st['path'] + (o,),
                                shape=V.pair_shape(A.LEFT[o['L'][0]], V.MIRROR_X[A.LEFT[o['R'][0]]]) if len(o) == 2 else st['shape']))
             if len(states) >= 2 * WIDTH:
                 break

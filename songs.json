@@ -943,42 +943,42 @@
           "label": "Facile",
           "map": "maps/dubstep.easy.json",
           "noteCount": 134,
-          "level": 1
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/dubstep.normal.json",
-          "noteCount": 228,
-          "level": 4
+          "noteCount": 178,
+          "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/dubstep.hard.json",
-          "noteCount": 324,
-          "level": 7
+          "noteCount": 258,
+          "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/dubstep.expert.json",
-          "noteCount": 434,
-          "level": 10
+          "noteCount": 328,
+          "level": 8
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/dubstep.expertplus.json",
-          "noteCount": 540,
-          "level": 13
+          "noteCount": 398,
+          "level": 10
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/dubstep.insane.json",
-          "noteCount": 604,
-          "level": 14
+          "noteCount": 494,
+          "level": 12
         }
       ]
     },

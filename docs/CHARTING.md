@@ -1,4 +1,8 @@
-# PARTY TUNNEL: how to chart a song, step by step (version 4, 2 January 2027)
+# PARTY TUNNEL: how to chart a song, step by step (version 5, 2 January 2027)
+
+> **Version 5: read `MAPPING.md` §3.15 first. It wins over this page.** The client played the songs made with version 4 and did not love them: too many notes, all straight, in one place, in every song.
+> What changes here: (a) the cuts per second of step 3 are now **1.3 · 1.85 · 2.65 · 3.5 · 4.5 · 5.6**; (b) write **one line per bar**, `16 | 0+ 2 4 8+ 14`, and let `tools/hands.py` share it: no more "one thumb on the drums" as the way of a whole song; (c) put `# ladder: 3` on top of the table and a family of gestures per section (`@`);
+> (d) Insane is the fullest level, not "every sound"; (e) step 7b below. The example to open beside your own is now `tools/tables/dubstep.txt`. **One song at a time, and none before the client has approved Gravity Bloom.**
 
 **Start here.** One person or agent can take one song, follow this page from top to bottom, and hand over six charts that fit with everybody else's. It says *what to play and in which order to work*. The limits of hands, eyes and time (gaps, turns, hidden arrows, doubles) are in `MAPPING.md` §2, §3.9, §3.10, §3.11, §3.14 and the validator enforces them. Where the two disagree on **which sounds to play, pace, speed or ending, this page wins**.
 
@@ -174,6 +178,10 @@ Numbers do not hear. Somebody listens to the start, the middle and the end, Easy
 | `runs` | runs of 16ths that start on an 8th | – · – · ≥ 40 · 45 · 60 % |
 
 Insane: `pace` 40, `beat` 25, `tune` 45, `hook` 85, `lost` at most 30, `again` 45, `swell` 19, `runs` 60. They are aims for a whole song, not laws for a bar. A miss with a musical reason is fine: write `# ear: <word> - <reason>` in that score (for example `# ear: tune - the drop belongs to the kick, bars 24-39`). A miss without a reason is a fault. Never move a cut off a sound to please a number.
+
+### Step 7b. Next to a loved map (version 5)
+Before the checks, fill in this row for each level and compare it with the table of `MAPPING.md` §3.15: cuts per second · same cube after two cuts · way from cut to cut · diagonals · doubles and their three shapes · calmest against fullest part. `--try` prints most of it. Then read four bars of each section with `--view` and say in words what the gesture answers to ("growl: both down, then the hands open"). If the words are the same for two sections, one of them is wrong.
+The limits of version 4 for `again` stay; a bar that the music repeats must be **the same row** in the table (`17,19,21 | …`), or the repetition is lost: the first draft of Gravity Bloom had 25 % where loved maps have 50.
 
 ### Step 8. The checks
     python3 tools/arrange.py <song> --set                                0 errors; read every warning
