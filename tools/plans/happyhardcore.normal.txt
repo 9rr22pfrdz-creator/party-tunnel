@@ -1,0 +1,92 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/happyhardcore.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the push on 7 is the song: 0 4 7 12 waits 4, 3, 5 and 4, the same in every bar of the drops
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+@ L V | R V
+ 1 | 7 | 14
+ 2 | 4 | 10
+ 3 | 0 7 | -
+ 4 | 0 | 0 7
+ 5 | - | 0 7
+ 6 | 0 | 6
+ 7 | 0 | 6
+ 8 | 4 12 | 8
+ 9 | 4 | 0
+@ L W | R W
+10 | 0 7 | 0 12
+11 | 0 7 | 4 12
+12 | 0 7 | 4 12
+13 | 0 7 | 4
+14 | 0 7 | 4 12
+15 | 0 7 | 4
+@ L V | R V
+16 | 0 | 0 8
+17 | 0 | 8
+18 | 0 8 | 4
+@ L W | R W
+19 | 0 12 | 0 7
+20 | 4 12 | 0 7
+21 | 4 12 | 0 7
+22 | 4 | 0 7
+23 | 4 12 | 0 7
+24 | 4 | 0 7
+@ L V | R V
+25 | 0 | 0 8
+26 | 4 | 0 8
+@ L M | R M
+27 | 0 8 | 0 11
+28 | 0 8 | 4 11
+29 | 0 8 | 4 11
+30 | 0 | -
+31 | 0 11 | 0 8
+32 | 4 11 | 0 8
+33 | 4 12 | 0 8
+34 | 4 | 0 10
+@ L VW | R VW
+35 | 0 6 | 0 12
+36 | 0 6 | 4 12
+37 | 0 6 | 4 12
+38 | 0 | -
+39 | 4 12 | 0 6
+40 | 4 | 0 6
+@ L V | R V
+41 | 0 | -
+42 | 8 | -
+43 | 7 | 0
+44 | 7 | 0
+45 | 7 | 0
+46 | 7 | 0
+47 | 8 | 0
+48 | 4 12 | 0 8
+49 | 4 12 | 0 8
+50 | 4 | 0
+@ L VW | R VW
+51 | 0 12 | 0 6
+52 | 4 12 | 0 6
+53 | 4 12 | 0 6
+54 | - | 0
+55 | 0 6 | 4 12
+56 | 0 6 | 4
+@ L V | R V
+57 | 0 | 0
+58 | 8 | 8
+59 | 0 | 7
+60 | 0 | 7
+61 | 0 | 7
+62 | 0 | 7
+63 | 0 | 8
+64 | 0 8 | 4 12
+65 | 0 8 | 4 12
+66 | 0 | 4
+@ L WM | R WM
+67 | 0 8 | 0 12
+68 | 0 6 | 4 12
+69 | 0 8 | 4 12
+70 | 0 12 | 4
+71 | 4 12 | 0 8
+72 | 4 | 0
+@ L V | R V
+73 | 6 | 0 11
+74 | 0 8 | -
+75 | 0 | 0

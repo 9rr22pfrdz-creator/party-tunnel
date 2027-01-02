@@ -1,0 +1,77 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/papercomet.txt (and the song sheet stands there): change it there, not here
+# ear: swell - kick and bass are of one loudness in 40 of the 64 bars; the calm ones (30-35, 54-63, the ends of the phrases) have one to five cuts less
+@ L V | R V
+ 1 | 2 | 8
+ 2 | 0 | 8
+ 3 | 8 | -
+ 4 | 8 | 0
+ 5 | 8 | 0
+ 6 | - | 0
+ 7 | 6 | -
+@ L W | R W
+ 8 | 0 | 8
+ 9 | 0 | 8
+10 | 0 | 8
+11 | 0 | -
+12 | 0 8 | 0
+13 | 8 | 0
+14 | 8 | 0
+15 | - | 0
+@ L VM | R VM
+16 | 0 | 0 12
+17 | 12 | 4
+18 | 12 | 4
+19 | - | 4
+20 | 4 | 12
+21 | 0 | -
+22 | 6 | 0
+23 | - | 0
+@ L VW | R VW
+24 | 0 | 0 8
+25 | 0 | 8
+26 | 0 | 8
+27 | 0 | 8
+28 | 0 | 8
+29 | 0 | -
+@ L V | R V
+30 | 0 | 0
+31 | 0 | -
+@ L M | R M
+32 | 8 | 0
+33 | 8 | 0
+34 | 8 | 0
+35 | - | 0
+36 | 0 | 8
+37 | 0 | 8
+38 | 0 | 8
+39 | 0 8 | 0
+@ L VM | R VM
+40 | 8 | 0
+41 | 8 | -
+42 | 8 | 0
+43 | - | 6
+@ L W | R W
+44 | 8 | 0
+45 | 8 | 0
+46 | 8 | 0
+47 | - | 6
+@ L WM | R WM
+48 | 0 | 0 8
+49 | 0 | 8
+50 | 0 | 8
+51 | 0 | -
+52 | 0 | 8
+53 | 0 | 8
+@ L V | R V
+54 | 0 | -
+55 | - | 8
+56 | 0 | 8
+57 | 0 | -
+58 | 8 | 0
+59 | - | 0
+60 | 0 | 8
+61 | 0 | 8
+62 | 0 | -
+63 | 0 12 | 12

@@ -1,94 +1,67 @@
-# Paper Comet, Esperto: the Difficile and what it leaves out; the reading of the song is at the top of papercomet.hard.txt.
-# At 164.5 BPM two 8ths of one thumb are 0.182 s, less than the Esperto allows: 8ths always go from thumb to thumb.
-# One thumb has the whole kick, the other the hook: 0 10 14 | 2 6 10 in drop 1, 0 4 8 11 14 | 2 6 10 in the last drop. 24-29 the cascade runs on through the
-# bar, 0 2 4 6 8 10 12 14. 40-43 = the hook WHOLE, 0 4 8 10 11 13 14 | 2 4 6 8 10 12 14, shared by the two thumbs, no drums to help. 32-35 the bells. 50 = the hook against the kick, up against down.
-# 7 15 23 47 55 the run up: five 8ths, left right left right left. 38 the kicks.
-# Warnings kept: as in the Difficile. "Average player too soft": straight 8ths, never a trap.
-
-k    = 0 D00, 4 U01, 8 D00, 12 U01
-ks   = 0 DO00, 4 UI01, 8 DO00, 12 UI01
-kw   = 0 D00, 4 UI01, 8 D10, 12 UO01
-khs  = 0 DO00, 8 UI01
-kr   = 0 DO00, 4 UI01, 8 O01
-# hook: a = first bar, b = second bar
-ta   = 0 D02, 10 U01, 14 D11
-tb   = 2 U02, 6 D11, 10 U02
-tas  = 0 D02, 10 UO01, 14 DI11
-tbs  = 2 UO02, 6 DI11, 10 UO02
-# the hook with its accents 8 11 14 > 2
-ha   = 0 D02, 4 U01, 8 D01, 11 U02, 14 D11
-# five chords in 8ths before a drop: one thumb 0 4 8, the other 2 6
-up3  = 0 U01, 4 D00, 8 U02
-up2  = 2 D00, 6 U01
-# intro
- 1 | 2 D00                   | 8 D02
- 2 | 0 U02, 8 D01            | 4 U02, 10 D01, 14 U02
- 3 | 4 U01                   | 2 D01, 8 U02
- 4 | k                       | ta
- 5 | khs                     | 2 U02, 6 D11, 12 U02
- 6 | 10 D01, 14 U01          | 0 D01, 4 U02, 8 D02
- 7 | up2                     | up3
-# drop 1
- 8 | k                       | ta
- 9 | kr                      | 2 U01, 6 D11, 10 U02
-10 | kw                      | tas
-11 | ks                      | 2 UO01, 6 DI00, 12 U01
-12 | k                       | 0 D02, 10 U11, 14 D02
-13 | kr                      | 2 U01, 6 D11, 10 U02
-14 | 0 D00, 4 U01, 12 D01    | 2 D00, 6 U01, 10 D11, 14 U02
-15 | 2 U02, 6 D01, 10 U02    | 4 D01, 8 U02
-# off-beat: thumbs swapped
-16 | 2 D02, 6 U11, 10 D01, 14 U02 | k
-17 | 2 D02, 6 U11, 10 D01, 14 U02 | ks
-18 | 2 DI02, 6 UO11, 10 DI01, 14 UO02 | k
-19 | 2 DI02, 6 UO11, 10 DI01 | kr
-20 | 2 U02, 6 D11, 10 U01, 14 D11 | k
-21 | 2 U02, 6 D11, 10 U02, 14 D11 | 0 D00, 4 U01, 12 O01
-22 | 6 U02, 10 D01           | 0 D00, 14 U01
-23 | up3                     | up2
-# drop 2: the cascade in 8ths
-24 | 0 D02, 4 U11, 8 D02, 12 U11 | 2 D02, 6 U00, 10 D02, 14 U01
-25 | 0 D02, 4 U11, 8 D02, 12 U11 | 2 D02, 6 U00
-26 | 0 DO02, 4 UI01, 8 DO02, 12 UI01 | 2 DO02, 6 UI00, 10 DO02, 14 UI01
-27 | 0 D02, 4 U01, 8 D02     | 2 D02, 6 U00
-28 | 0 U02, 4 D11, 8 U02, 12 D11 | 2 D02, 6 U00, 10 D02, 14 U01
-29 | 0 UI02, 4 DO01, 8 UI02  | 2 DO02, 6 UI00, 12 DO02
-# break
-30 | 0 D00, 12 U02           | 0 U01, 4 D02, 8 U01
-31 | 4 D02, 12 U01           | 0 D02, 8 U01
-# half time: left = chords, right = the line in 8ths
-32 | 0 D00, 6 U11, 10 D00    | 0 D01, 8 U02, 12 D11
-33 | 0 UI01, 3 DO00, 6 UI01, 10 DO02 | 8 UO02, 12 DI11
-34 | 0 UI01, 6 DO00, 10 U01  | 8 UO02, 12 DI11
-35 | 0 D00, 3 U01, 6 D00, 10 U02 | 8 UO02
-36 | k                       | 0 D02, 6 U11, 10 D01, 14 U02
-37 | ks                      | 2 D02, 6 U11, 10 D01, 14 U02
-38 | 0 D00, 4 U01, 8 DI11, 12 O01 | 2 D00, 6 U01, 10 D02
-39 | 0 UI01, 4 DO00, 8 UI02  | 0 UI01, 4 DO00, 8 UI02
-# vocal chops: the hook whole, thumbs in turn
-40 | 0 D02, 8 U01, 11 D01, 14 U01 | 0 D02, 4 U11, 10 D00, 13 U00
-41 | 4 D01, 8 U02, 12 D02    | 2 D11, 6 U00, 10 D12
-42 | 0 U02, 8 D01, 11 U01, 14 D01 | 0 U02, 4 D02, 10 U00, 13 D00
-43 | 4 U01                   | 2 U00, 6 D00, 12 U02
-44 | ks                      | tas
-45 | k                       | tbs
-46 | kw                      | 0 D02, 6 U02, 10 D01, 14 U01
-47 | 4 D01, 8 U02            | 2 D00, 6 U01
-# last drop: thumbs swapped, hook fuller
-48 | ha                      | k
-49 | 2 UO01, 6 I01, 10 DO02  | kr
-50 | 0 UI02, 4 DO01, 8 UI01, 11 DO02, 14 UI01 | k
-51 | 2 DO01, 6 I01, 12 UO01  | kw
-52 | 0 D02, 4 U11, 8 D01, 11 U01, 14 D02 | k
-53 | 2 U01, 6 D11, 10 U02    | ks
-54 | 0 D00, 10 U01           | 0 D00, 6 U02, 14 D02
-55 | 0 D01, 4 U02, 8 D02     | 2 U01, 6 D01
-# music box: right = tune, left = the pedal between
-56 | 2 U10, 10 D00           | 0 U01, 4 D02, 8 U01, 12 D11
-57 | 4 U10, 14 D00           | 0 U01, 6 D02, 10 U02
-58 | 2 U00, 10 D00           | 0 D01, 4 U02, 8 D01, 12 U01
-59 | 4 U00                   | 0 D01, 8 U02
-60 | k                       | ta
-61 | khs                     | tb
-62 | 0 D00                   | 6 D02
-63 | 0 U01, 12 D00           | 4 U01, 12 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/papercomet.txt (and the song sheet stands there): change it there, not here
+# ear: again - a phrase is two bars, twice, and its last bar stops after the run up (11 15 23 29 47 51 55): three bars out of four come back, and every part brings its own pair
+ 1 | 2 D10, 12 U12                              | 8 D10
+ 2 | 4 D00                                      | 0 U12, 8 D00
+ 3 | 2 U01, 8 D10                               | 4 U02
+ 4 | 4 U02, 10 D00                              | 0 D10, 8 U01, 14 D10
+ 5 | 0 U01, 4 D10, 8 U12                        | 2 UO01, 6 D00, 12 U12
+ 6 | 0 D00, 8 U02                               | 4 D10, 14 U02
+ 7 | 2 D10, 6 U01                               | 4 D00, 8 U01
+ 8 | 0 D00, 4 U02, 8 D10, 11 UO01               | 0 D10, 10 UO01, 14 D00
+ 9 | 0 DI10, 4 UO02, 8 D00, 12 U01              | 2 U02, 6 DI10, 10 UO01
+10 | 0 D10, 8 UO01, 11 DI10                     | 0 D10, 4 UO02, 10 D00, 14 U01
+11 | 0 UO02, 4 D00, 8 U12                       | 2 DI10, 6 UO01
+12 | 0 D10, 8 UO01, 11 DI10                     | 0 D10, 4 UO02, 10 D00, 14 U01
+13 | 0 UO02, 4 D00, 8 U01, 12 D10               | 2 DI10, 6 UO01, 10 D00
+14 | 6 UO01, 10 DI10                            | 0 U02, 4 D10, 8 UO01, 14 DI10
+15 | 0 UO02, 4 DI10, 8 UO01                     | 2 UO02, 6 D00, 10 U01
+16 | 0 D00, 2 U00, 6 D10, 10 U02                | 0 D10, 4 U02, 7 D00, 12 U01
+17 | 0 D00, 4 U01, 7 DI10, 12 UO01              | 2 D10, 6 U02, 10 D00
+18 | 2 D10, 6 U02, 10 D00                       | 0 U01, 4 D10, 7 U00, 12 D10
+19 | 0 U01, 4 D10, 10 U12                       | 2 U01, 6 D00
+20 | 2 D00, 6 U02, 10 D00                       | 0 U02, 4 D10, 7 U00, 12 D10
+21 | 0 U01, 6 D10, 14 U12                       | 4 U01, 10 D00
+22 | 6 D00, 14 U02                              | 0 U02, 10 D10
+23 | 2 D10, 6 U01                               | 0 U01, 4 D00, 8 U12
+24 | 0 D00, 2 U00, 8 D10, 14 UO01               | 0 D10, 6 U02, 11 D00
+25 | 2 D00, 6 U02, 12 D10                       | 0 U01, 4 D10, 8 U12
+26 | 2 U01, 8 DI10, 14 UO01                     | 0 DI10, 6 UO01, 11 D00
+27 | 2 D00, 6 U02, 12 D10                       | 0 U02, 4 D10, 8 U12
+28 | 2 U01, 8 DI10, 14 UO01                     | 0 DI10, 6 UO01, 11 D10
+29 | 2 D10, 6 U01                               | 0 U01, 4 D00, 8 U12
+30 | 0 D00, 4 U02, 12 D10                       | 0 D10, 8 U01
+31 | 4 U12, 12 D00                              | 0 D00, 8 U02
+32 | 0 U02, 8 DI10                              | 0 DI10, 6 UO01, 12 D10
+33 | 0 UO01, 6 D10, 12 U12                      | 3 U01, 8 D00
+34 | 6 D00, 12 U02                              | 0 U02, 8 DI10
+35 | 3 DI10, 10 UO01                            | 0 UO01, 6 D10, 10 U02
+36 | 0 D10, 4 U02, 10 D00                       | 0 D00, 8 U01, 14 DI10
+37 | 0 U01, 4 D10, 8 U12                        | 2 UO01, 6 D00, 12 U02
+38 | 0 D00, 4 U02, 8 DI10, 12 UO01              | 2 D10, 6 U01, 10 D00
+39 | 0 D10, 8 U12                               | 0 U02, 4 DI10, 8 UO01
+40 | 0 D00, 4 U01, 10 D10, 14 U02               | 0 D10, 8 U02, 11 D00
+41 | 4 D00, 8 U01, 12 D10                       | 2 U01, 6 D10, 10 U02
+42 | 0 U12, 8 D00, 11 U01                       | 0 D00, 4 U01, 10 D10, 14 U02
+43 | 2 D10, 6 U02, 12 D00                       | 4 D00, 6 U00, 12 D10
+44 | 0 U12, 8 D10, 11 UO01                      | 4 UO01, 10 D00, 14 U02
+45 | 0 D00, 4 U02, 8 DI10, 12 UO01              | 2 DI10, 6 UO01, 10 D00
+46 | 4 D10, 10 UO02                             | 0 U02, 8 DI10, 14 UO01
+47 | 2 DI10, 6 UO01                             | 4 D00, 8 U12
+48 | 0 D00, 4 U02, 8 D10, 11 UO01               | 0 D10, 8 U00, 10 D00, 14 U02
+49 | 0 D00, 4 U02, 8 DI10, 12 UO01              | 2 DI10, 6 UO01, 10 D00, 12 U00
+50 | 0 D00, 4 U02, 8 D10, 11 UO01               | 0 D10, 8 U00, 10 D00, 14 U02
+51 | 0 D00, 4 U02, 8 DI10                       | 2 DI10, 6 UO01
+52 | 4 UO01, 8 D10, 11 UO01                     | 0 D10, 8 U00, 10 D00, 14 U01
+53 | 0 D00, 4 U02, 8 DI10, 12 UO01              | 2 DI10, 6 UO01, 10 D00, 12 U00
+54 | 0 D00, 6 U12, 14 D10                       | 0 D10, 10 U12
+55 | 4 U02, 8 D00                               | 2 DI10, 6 UO01
+56 | 4 U01, 12 D10                              | 0 D00, 8 U02
+57 | 6 U12                                      | 0 D10, 10 U12
+58 | 0 D00, 8 U02                               | 4 D00, 12 U01
+59 | 0 D10, 8 U12                               | 4 D10
+60 | 0 D00, 4 U01                               | 0 U12, 8 D00
+61 | 0 D10, 8 U02                               | 2 U02
+62 | 6 D00                                      | 0 D10
+63 | 4 U01, 12 D10                              | 0 U01, 12 D00

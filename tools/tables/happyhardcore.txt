@@ -1,0 +1,267 @@
+# Sugar Rocket (happy hardcore, 177 BPM, 76 bars, a 16th = 0.085 s, bar line right). Tune by hand in tools/tunes/happyhardcore.txt; every attack measured on the separate tracks.
+# THE PUSH: the tune changes chord on 7, one 16th before the third beat. It is never moved to the 8. Only A3 comes down on the 8.
+# DRUMS: kick 0 4 8 12, clap 4 12, open hat 2 6 10 14. Easy = the claps, and the first beat of every part.
+#
+#  1-5    intro, the piano tune 0 4 7 10 14 | 0 2 4 7 10 12 14; 4:00 first kick and crash.   6-7 chords 0 3 6 8 11 14.   8-9 chord chopped, then in threes
+#  10-15  A1  the drop: 0 2 4 (6) 7 9 11 14, every bar the same; 13 stops after the 7.   16-18 break: two long chords, one chopped
+#  19-24  A2  an octave up, 0 4 7 9 10 12 14 and the bar with 2 and 6; 22 stops on the 10.   25-26 chords going up
+#  27-34  B   gabber: kick, snare and one hammered note together, 0 4 8 11 14: the heavy bars, both thumbs; 30 two chords only; 33 all 8ths; 34 stutter
+#  35-40  C   the bounce: one thumb the kick, the other the stabs 6 10 14 | 2 6 8 10 12 14; 38 two chords, 40 stops on the 10
+#  41-46  break: 41:00 stop; the piano tune, push on 7.   47-50 build, roll, hole.   51-66 = 35-50, one stab more
+#  67-72  A3  LAST DROP, THE PEAK: big doubles on 0 4 8, then 11 14 | stabs 2 6 10 14 between the kicks; 70 the only hole
+#  73-75  the chords of 6-7; 74 three chords; last stroke 75:00, both straight down
+# doubles: keep
+# ladder: 3
+
+[all]
+@ 1-9,16-18,25-26,41-50,57-66,73-75 | V | V
+@ 10-15,19-24 | W | W
+@ 27-34 | M | M
+@ 35-40,51-56 | VW | VW
+@ 67-72 | WM | WM
+
+[insane]
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+# ear: swell - the song is loud from 10 to 73; its calm bars (16-17, 30, 38, 41-46, 57-62) have one to five cuts
+# ear: runs - the push again: the tune strikes on 7 and 11, one 16th before the beat, so the pairs start there
+1 | 7 14
+2 | 4 10 14
+3,9 | 0 2 4 7 10
+4 | 0+ 4 7 10 14
+5 | 0 2 4 7 10 14
+6,7 | 0+ 3 6 8 11 14
+8 | 0 4 6 8 10 12 14
+10 | 0+:D 2 4+ 6 7 9 11 12 14
+11 | 0+ 2 4 6 7 9 11 12 14
+12,14 | 0+ 2 4+ 6 7 9 11 12 14
+13 | 0+ 2 4 6 7 12+ 14
+15 | 0+ 2 4+ 7 9 11 12
+16 | 0+ 3 8+ 12 14
+17 | 0+ 3 8+ 12
+18 | 0 2 4 6 7 8 9 10
+19 | 0+:D 4+ 7 9 10 12+ 14
+20 | 0+ 2 4 6 7 9 10 12+ 14
+21,23 | 0+ 4+ 7 9 10 12+ 14
+22 | 0+ 2 4 6 7 9 10
+24 | 0+ 2 4+ 6 7 9 10 12
+25 | 0+ 4 6 8+ 10 12 14
+26 | 0+ 2 4 6 8+ 10
+27 | 0+:D 4+ 8+ 11+ 14+
+28 | 0+ 4+ 8+ 11 14
+29 | 0+ 4+ 8+ 11+ 14
+30 | 0+ 8+
+31 | 0+ 4+ 8+ 11+ 14+
+32 | 0+ 4+ 8+ 10 11 14
+33 | 0+ 2 4+ 6 8+ 10 12+ 14
+34 | 0 2 4+ 7 10+
+35 | 0+:D 4 6+ 8 10+ 12 14+
+36,72 | 0 2+ 4 6+ 8 10+ 12 14
+37,39 | 0+ 4 6+ 8 10+ 12 14+
+38,54 | 0+ 8+ 12
+40,56 | 0 2+ 4 6+ 8 10+
+41,57 | 0+ 12
+42,58 | 0 2 4 6 8 10
+43,45,59,61 | 0+ 4 7 9 11 14
+44,60 | 0 2 4 7 10 12 14
+46,62 | 0 4 7 10+ 14
+47,63 | 0 4 6 8 12 14
+48,64 | 0+ 4 6 8 12+ 14
+49,65 | 0+ 2 4 6 8+ 10 12 14
+50,66 | 0 2 4 6 8+ 10
+51 | 0+:D 2 4 6+ 8 10+ 12 14+
+52,68 | 0 2+ 4 6+ 8 10+ 12 14+
+53,55 | 0+ 2 4 6+ 8 10+ 12 14+
+67 | 0+:D 2+ 4+ 6 8+ 10 11 12 14
+69,71 | 0+ 2+ 4+ 6 8+ 10 11 12 14
+70 | 0 2+ 4 6+ 8 12+
+73 | 0+ 3 6 8+ 11 14
+74 | 0+ 4+ 8+
+75 | 0+:D
+
+[expertplus]
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+# ear: runs - the push again: the tune strikes on 7 and 11, one 16th before the beat, so the pairs start there
+1 | 7 14
+2 | 4 10 14
+3,9 | 0 4 7 10
+4 | 0+ 4 7 10 14
+5,44,60 | 0 4 7 10 14
+6,7 | 0 3 6 8 11 14
+8 | 0 4 8 10 12 14
+10 | 0+:D 2 4 6 7 9 12 14
+11 | 0 2 4 6 7 9 12 14
+12,14 | 0+ 2 4 6 7 9 12 14
+13 | 0 2 4 7 12+
+15 | 0 2 4 7 9 12
+16 | 0+ 8 12
+17,30 | 0+ 8+
+18,26 | 0 2 4 6 8 10
+19 | 0+:D 4+ 7 9 10 12 14
+20 | 0 2 4 6 7 9 10 12 14
+21,23 | 0+ 4+ 7 9 10 12 14
+22 | 0 2 4 6 7 9
+24 | 0 2 4 6 7 9 12
+25 | 0+ 4 8 10 12 14
+27 | 0+:D 4 8+ 11 14
+28 | 0 4+ 8+ 11 14
+29,32 | 0+ 4 8+ 11 14
+31 | 0+ 4+ 8+ 11 14
+33 | 0+ 2 4 6 8+ 10 12 14
+34 | 0 2 4 7 10+
+35,51 | 0+:D 4 6 8 10+ 12 14
+36,52 | 0 2+ 4 6 8 10+ 12 14
+37,39 | 0+ 4 6 8 10+ 12 14
+38,54 | 0+ 8+ 12
+40,56 | 0 2+ 4 6 8 10+
+41,57 | 0+ 12
+42,58 | 0 4 8 10
+43,45,59,61 | 0+ 4 7 11 14
+46,62 | 0 4 7 14
+47,63 | 0 4 8 12 14
+48,64 | 0 4 6 8 12 14
+49,65 | 0 2 4 6 8 10 12 14
+50,66 | 0 2 4 6 8+
+53,55 | 0+ 4 6+ 8 10+ 12 14+
+67 | 0+:D 2 4+ 6 8+ 11 12 14
+68 | 0 2+ 4 6+ 8 10+ 12 14
+69,71 | 0+ 2 4+ 6 8+ 11 12 14
+70 | 0 2+ 4 6 12+
+72 | 0 2+ 4 6+ 8 10+ 12
+73 | 0+ 3 6 8 11 14
+74 | 0 4 8+
+75 | 0+:D
+
+[expert]
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+# ear: swell - the song is loud from 10 to 73; its calm bars (16-17, 30, 38, 41-46, 57-62) have one to five cuts
+1 | 7 14
+2 | 4 10 14
+3 | 0 4 7
+4 | 0+ 4 7 10 14
+5,9,44,60 | 0 4 7 10
+6,7 | 0 3 6 8 11
+8,48,63 | 0 4 8 12 14
+10,19 | 0+:D 4 7 9 12 14
+11,12,14,20 | 0 2 4 7 9 12 14
+13 | 0 4 7 12
+15 | 0 4 7 9 12
+16 | 0+ 8 12
+17,38,54 | 0 8+
+18,40,56 | 0 2 4 6 8 10
+21,23 | 0 4 7 9 12 14
+22 | 0 2 4 7 9
+24 | 0 2 4 7 9 12
+25 | 0+ 4 8 12
+26 | 0 4 6 8 10
+27 | 0+:D 4 8 11 14
+28,29,32 | 0 4 8+ 11 14
+30 | 0+ 8+
+31 | 0+ 4 8+ 11 14
+33,52,65 | 0 2 4 6 8 10 12 14
+34 | 0 2 4 7 10+
+35,51 | 0+:D 4 6 8 10 12 14
+36,68,72 | 0 2 4 6 8 10 12
+37,39,49,53,55 | 0 4 6 8 10 12 14
+41,57 | 0+ 12
+42,58 | 0 4 8
+43,45,59,61 | 0+ 7 14
+46 | 0 7 14
+47 | 0 4 8 12
+50,66 | 0 2 4 8+
+62 | 0 4 7 14
+64 | 0 4 6 8 12 14
+67 | 0+:D 4+ 8+ 12 14
+69,71 | 0+ 4+ 8+ 12 14
+70 | 0 2 4 6 12+
+73 | 0+ 3 6 8 11
+74 | 0 4 8+
+75 | 0+:D
+
+[hard]
+# ear: pace - the push on 7 is the song: 0 4 7 12 waits 4, 3, 5 and 4, the same in every bar of the drops
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+1 | 7 14
+2 | 4 10
+3,5,9,13,22 | 0 4 7
+4 | 0+ 4 7 14
+6,7 | 0 6 11
+8,47,48,63,64 | 0 4 8 12
+10,19 | 0+:D 4 7 12 14
+11,12,14,20,21,23 | 0 4 7 12 14
+15,24 | 0 4 7 12
+16 | 0+ 8
+17,30,38,54 | 0 8+
+18 | 0 4 6 8
+25 | 0+ 4 8 12
+26 | 0 4 8
+27 | 0+:D 4 8 11 14
+28,32 | 0 4 8 11 14
+29 | 0 4 8 11
+31 | 0+ 4 8 11 14
+33,49,65 | 0 4 6 8 12 14
+34 | 0 4 10+
+35 | 0+:D 4 6 10 12 14
+36,52,68 | 0 4 6 8 10 12
+37,39 | 0 4 6 10 12 14
+40,56,72 | 0 4 6 8 10
+41,57 | 0+
+42,58 | 0 8
+43,45,59,61 | 0+ 7 14
+44,60 | 0 7 10
+46,62 | 0 7
+50,66,74 | 0 4 8+
+51 | 0+:D 6 8 10 12 14
+53,55 | 0 4 6 8 10 12 14
+67 | 0+:D 4 8+ 12 14
+69,71 | 0+ 4 8+ 12 14
+70 | 0 4 6 12+
+73 | 0+ 6 11
+75 | 0+:D
+
+[normal]
+# ear: pace - the push on 7 is the song: 0 4 7 12 waits 4, 3, 5 and 4, the same in every bar of the drops
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+1 | 7 14
+2 | 4 10
+3,5,43,44,45,46,59,60,61,62 | 0 7
+4 | 0+ 7
+6,7 | 0 6
+8 | 4 8 12
+9,50,66,72 | 0 4
+10,19 | 0+:D 7 12
+11,12,14,20,21,23 | 0 4 7 12
+13,15,22,24 | 0 4 7
+16,25 | 0+ 8
+17 | 0 8+
+18,26 | 0 4 8
+27 | 0+:D 8 11
+28,29,32 | 0 4 8 11
+30,38,54 | 0
+31 | 0+ 8 11
+33,48,49,64,65,69,71 | 0 4 8 12
+34 | 0 4 10
+35,51 | 0+:D 6 12
+36,37,39,52,53,55,68 | 0 4 6 12
+40,56 | 0 4 6
+41,57 | 0+
+42,58 | 8
+47,63,74 | 0 8
+67 | 0+:D 8 12
+70 | 0 4 12
+73 | 0+ 6 11
+75 | 0+:D
+
+[easy]
+# ear: pace - the push on 7 is the song: 0 4 7 12 waits 4, 3, 5 and 4, the same in every bar of the drops
+# ear: again - six parts of four to eight bars, each with its own bar, and every part closes with a bar that stops short (13 22 34 40 50 70); 51-66 repeat 35-50 sixteen bars later, which this count does not see
+1 | 7
+2,9,13,15,22,24,40,56,72 | 4
+3,5,6,7,30,34,38,50,54,66,74 | 0
+4,16,25,41,57,73 | 0+
+8,11,12,14,20,21,23,36,37,39,52,53,55,68,69,70,71 | 4 12
+10,19,35,51,67 | 0+ 12
+17,18,26,28,29,31,32,33,47,48,49,63,64,65 | 0 8
+27 | 0+ 8
+42,58 | 8
+43,44,45,46,59,60,61,62 | 0 7
+75 | 0+:D

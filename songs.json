@@ -592,35 +592,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/papercomet.easy.json",
-          "noteCount": 128,
+          "noteCount": 112,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/papercomet.normal.json",
-          "noteCount": 200,
-          "level": 3
+          "noteCount": 196,
+          "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/papercomet.hard.json",
-          "noteCount": 301,
+          "noteCount": 278,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/papercomet.expert.json",
-          "noteCount": 386,
+          "noteCount": 344,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/papercomet.expertplus.json",
-          "noteCount": 560,
+          "noteCount": 435,
+          "level": 12
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/papercomet.insane.json",
+          "noteCount": 522,
           "level": 13
         }
       ]
@@ -648,35 +655,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/happyhardcore.easy.json",
-          "noteCount": 149,
+          "noteCount": 128,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/happyhardcore.normal.json",
-          "noteCount": 230,
+          "noteCount": 220,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/happyhardcore.hard.json",
-          "noteCount": 329,
-          "level": 7
+          "noteCount": 320,
+          "level": 8
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/happyhardcore.expert.json",
-          "noteCount": 436,
-          "level": 9
+          "noteCount": 400,
+          "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/happyhardcore.expertplus.json",
-          "noteCount": 622,
+          "noteCount": 501,
+          "level": 12
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/happyhardcore.insane.json",
+          "noteCount": 610,
           "level": 13
         }
       ]

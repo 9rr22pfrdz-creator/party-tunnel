@@ -1,77 +1,67 @@
-# Paper Comet, Facile: the Medio with things taken away, two hits a bar, never less than a beat between two hits.
-# One thumb has the ONE of every bar, the other one note of the tune: 8 | 6. Part 2: 10 | 6. Cascade 0 4 8 | 0 8. Voice 0 4 8 | 6. A long rest after every crash.
-# Warnings kept: as in the Medio.
-
-# intro
- 1 | 2 D00                   | 8 D02
- 2 | 0 U01                   | 8 U02
- 3 | 4 D10                   | -
-# groove
- 4 | 0 U01                   | 8 D02
- 5 | 0 D00                   | 12 U02
- 6 | 0 U01                   | 8 D01
- 7 | -                       | 2 U11
-# drop 1: left = the one of every bar, right = the tune
- 8 | 0 D01                   | 0 D01, 8 U01
- 9 | 0 U01                   | 6 D12
-10 | 0 D00                   | 8 U01
-11 | 0 U01                   | 6 D12
-12 | 0 DO00                  | 8 UO01
-13 | 0 UI01                  | 6 DI02
-14 | 0 D00                   | 6 U02
-15 | 2 U01                   | -
-# second half: right = the one, left = the stab
-16 | 10 D11                  | 0 D00
-17 | 6 U02                   | 0 U01
-18 | 10 D01                  | 0 D00
-19 | 6 U02                   | 0 U01
-20 | 10 DI01                 | 0 DO00
-21 | 6 UO02                  | 0 UI01
-22 | 6 D02                   | 0 D00
-23 | 2 U01                   | -
-# drop 2: the cascade, on the beat
-24 | 0 D02, 8 U02            | 4 U11
-25 | 0 D02                   | 8 D01
-26 | 0 U02, 8 D02            | 4 U01
-27 | 0 U02                   | 8 D01
-28 | 0 D02, 8 U02            | 4 U11
-29 | 0 D02                   | 8 D00
-# break: both up, then two soft ones
-30 | 0 U01                   | 0 U01
-31 | 0 D02                   | 4 D01
-# half time: the bells
-32 | 0 U01, 12 D10           | 6 U12
-33 | 6 U01                   | 0 D02
-34 | 0 D00                   | 6 U12
-35 | 0 U01                   | 6 D01
-36 | 0 D00                   | 6 U12
-37 | 0 U01                   | 6 D01
-38 | 0 D00                   | 4 U01
-39 | 0 U01                   | 0 D01
-# the voice: thumb after thumb
-40 | 4 D11                   | 0 U02, 8 D01
-41 | 8 U02                   | -
-42 | 4 D01                   | 0 U02, 8 D01
-43 | 6 U02                   | -
-44 | 0 DO00                  | 8 UO01
-45 | 0 UI01                  | 6 DI01
-46 | 0 D00                   | 8 U01
-47 | 4 U01                   | -
-# last drop: thumbs swapped
-48 | 0 D01, 8 U01            | 0 D01
-49 | 6 D12                   | 0 U01
-50 | 8 U01                   | 0 D00
-51 | 6 D02                   | 0 U01
-52 | 8 U01                   | 0 D00
-53 | 6 D02                   | 0 U01
-54 | 0 U01                   | 0 D00, 14 U02
-55 | -                       | 4 D01
-# music box
-56 | 0 D01                   | 8 U02
-57 | 0 U01                   | 6 D12
-58 | 0 D01                   | 8 U02
-59 | 0 U02                   | 4 D02
-60 | 0 D00                   | 8 U02
-61 | 0 U01                   | 10 D12
-62 | 0 D00                   | 6 U02
-63 | 0 U01, 12 D00           | 12 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/papercomet.txt (and the song sheet stands there): change it there, not here
+# ear: swell - kick and bass are of one loudness in 40 of the 64 bars; the calm ones (30-35, 54-63, the ends of the phrases) have one to five cuts less
+ 1 | 2 D10                                      | 8 D10
+ 2 | 0 U10                                      | 8 U01
+ 3 | 8 D00                                      | -
+ 4 | 8 U01                                      | 0 D00
+ 5 | 8 D10                                      | 0 U12
+ 6 | -                                          | 0 D10
+ 7 | 6 U10                                      | -
+ 8 | 0 D00                                      | 8 UO01
+ 9 | 0 U01                                      | 8 DI10
+10 | 0 D10                                      | 8 UO01
+11 | 0 UO01                                     | -
+12 | 0 D00, 8 U01                               | 0 D00
+13 | 8 DI10                                     | 0 U01
+14 | 8 UO01                                     | 0 D10
+15 | -                                          | 0 UO01
+16 | 0 D10                                      | 0 D00, 12 U10
+17 | 12 U10                                     | 4 D10
+18 | 12 D00                                     | 4 U01
+19 | -                                          | 4 D00
+20 | 4 U01                                      | 12 U12
+21 | 0 D10                                      | -
+22 | 6 U12                                      | 0 D10
+23 | -                                          | 0 U10
+24 | 0 D00                                      | 0 D00, 8 U01
+25 | 0 U01                                      | 8 D10
+26 | 0 D10                                      | 8 U12
+27 | 0 U01                                      | 8 D10
+28 | 0 D10                                      | 8 U10
+29 | 0 U10                                      | -
+30 | 0 D00                                      | 0 D00
+31 | 0 U12                                      | -
+32 | 8 D10                                      | 0 U01
+33 | 8 UO01                                     | 0 D10
+34 | 8 D10                                      | 0 U01
+35 | -                                          | 0 D00
+36 | 0 U01                                      | 8 U12
+37 | 0 D00                                      | 8 D10
+38 | 0 U01                                      | 8 U10
+39 | 0 D10, 8 U10                               | 0 D00
+40 | 8 D00                                      | 0 U01
+41 | 8 U01                                      | -
+42 | 8 D10                                      | 0 D10
+43 | -                                          | 6 U10
+44 | 8 UO01                                     | 0 D00
+45 | 8 DI10                                     | 0 U01
+46 | 8 UO01                                     | 0 D10
+47 | -                                          | 6 U10
+48 | 0 D00                                      | 0 D00, 8 U01
+49 | 0 U01                                      | 8 DI10
+50 | 0 D10                                      | 8 UO01
+51 | 0 U12                                      | -
+52 | 0 D10                                      | 8 D10
+53 | 0 UO01                                     | 8 U10
+54 | 0 D00                                      | -
+55 | -                                          | 8 D00
+56 | 0 U10                                      | 8 U01
+57 | 0 D00                                      | -
+58 | 8 U01                                      | 0 D10
+59 | -                                          | 0 U12
+60 | 0 D10                                      | 8 D00
+61 | 0 U10                                      | 8 U01
+62 | 0 D00                                      | -
+63 | 0 U01, 12 D10                              | 12 D10
