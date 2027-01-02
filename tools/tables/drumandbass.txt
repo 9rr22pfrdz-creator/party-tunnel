@@ -1,475 +1,243 @@
 # Night Circuit (neurofunk drum and bass, 175 BPM, 72 bars, C minor, a loop of 8 bars C C Eb F | G G G G). The bar line is right: kick and phrases on step 0.
-# An 8th is 0.171 s: one thumb in 8ths is at its limit, so the top levels live from two thumbs in alternating 8ths and 16ths and from doubles.
-# The tune (bass growls that open, hook, synth, stabs, chords, knocks) is written by hand in tools/tunes/drumandbass.txt: the machine took the
-# held bass that comes back after each kick for strokes. Only what opens from silence or changes its note counts.
+# An 8th is 0.171 s: one thumb in 8ths is at its limit, so a full bar is two thumbs in turn, each every 0.34 s and always moving; a double only on the kick
+# of the first beat and on the snares. The tune (bass growls that open, hook, synth, stabs, chords, knocks) is in tools/tunes/drumandbass.txt.
 #
-# THE RULE OF THE DROPS. The beat leads: kick 0, snare 4, kick 10, snare 12, loud hat on 8; the light hats are on 2 6 14. The growls go in threes
-# and sixes against it, but most of their strong strokes fall on the same 0 4 8 10 12. So there is ONE figure of both thumbs: doubles = the beat,
-# single cuts = growl and hats between. Where the growl leaves the beat for a bar (30-31, 33, 41) the figure leaves it too.
+# THE RULE OF THE DROPS. Kick 0, snare 4, hat 8, kick 10, snare 12. The growls go in threes and sixes against it but most of their strong strokes fall on
+# the same steps: ONE figure, doubles = the beat, single cuts = growl and hats between. The hole after 4 is always in the same place up to Expert.
 #
-#   2-3    intro   hats on the beats, the two gusts on 2:14 and 3:02
-#   4-7    wheel   metal stabs in threes, 0 4 7 10 12 15 | 2 5 8 11 14: the seed of 33. Hard 0 4 12 15 | 2 5 8 11
-#   8-11   boom on 8:0, then small drums 0 4 6-7-8 12 (+ 14 15 on the two top levels). Hard: the beats
-#   12-15  roll    halves, beats, 8ths, 16ths: each level as far as it can. 15 = one chord on 8ths, snare 12, then silence
-#   16-27  A       question 0 2 4 6 8 10 12 14, double on 0 4 10 12 (pick-up 16:15, 24:15); answer = the same with the growls of 17 on 2 6 8 12.
-#                  Hard question 0 4 10 12, answer the run of 8ths 0-12. 20-23 drums nearly alone: same beat, the snare 4 of 21 and 23 is weak
-#   18-19, 26-27, 50-51, 58-59   THE HOOK, a bass that talks: 12 14 | 0 4 8 10 12 14 (G F | F F F F F Eb), on all levels. Insane: 19 and 51 nearly all
-#                  doubles. Hard 0 4 12 14 | 0 4 8 10 12 14. Easy: 12 | 0 4 12 (three beats in a row are enough at this speed); only 55 has a cut on every beat
-#   28-29  synth   one A hammered 7-8-9 14 | 2-3 6 8-9 14 over the beat
-#   30-31  sixes   growl, note, note: 0 6 12 | 2 8; double on each growl (Insane). Hard 0 4 6 10 12 | 0 2 6 8 12. Medium and Easy 0 6 12 | 2 8. Stop on 31:12
-#   32-43  B       the beat with the ghost roll 6-7-8-9-10 that grows into the kick, the loudest stroke of B. 33 and 41: five growls in threes,
-#                  0 3 6 9 12. Hard 0 4 8 10 12 (14)
-#   44-47  climb   chord on 8ths, louder and louder; each level starts calm and ends at its fastest; roll in 47, snare 12, silence
-#   48-59  C       A at full strength, the fullest part. 49:12 and 57:12 the scream (both thumbs). 52-54 the growls open like a mouth on 4.
-#   55             THE PEAK: a run on every 8th, 0 2 4 6 8 10 12; Insane all in doubles
-#   56-57          gallop: ghosts just before the beat, 7-8 11-12 15-0 3-4
-#   60-63  climb   small drums 6-7-8-9-10 under the chord; snare 63:12, silence
-#   64-67  great hits with nothing between: 64:0 14, 65:0 14, 66:0; the hook naked 66:12 14 | 67:0 8 10 12 14. All in doubles on Insane, nearly all on
-#                  Expert+ and Expert
-#   68-71  68:0 the greatest hit; knocks 6 12 | 2 8 12 14, then every 8th, thumb after thumb: faster and faster. THE LAST STROKE IS THE SNARE 71:12
-#                  (98.40 s), both thumbs straight down on every level, after a free 8th (top), three 16ths or a beat (below)
+#   2-3    intro   hats, the gusts on 2:14 and 3:02
+#   4-7    wheel   stabs in threes, 0 4 7 (10) 12 15 | 2 5 8 11 14
+#   8-11   boom on 8:0, then small drums 0 4 6 (7) 8 12
+#   12-15  roll    it starts nearly empty (halves) and doubles its speed: the run is felt because of the calm before it. 15 = chord on 8ths, then silence
+#   16-27  A       question 0 4 8 10 12, answer a row of 8ths; 23 ends the phrase early: a breath
+#   18-19, 26-27, 50-51, 58-59   THE HOOK, a bass that talks: 12 14 | 0 4 8 10 12 14. Same rows every time, used nowhere else
+#   28-29  synth   7-8-9 over the beat on the top levels      30-31  sixes   0 6 12 | 0 6: then silence before B
+#   32-43  B       the beat with the small roll 6-7-8 (Expert+), growls in threes in 33 and 41 (0 3 6 9 12); 39 and 43 end early
+#   44-47  climb   from one cut every two beats to a run; silence
+#   48-59  C       as A and fuller. 53 holds back so that 54-55 can be THE PEAK (two bars of 8ths). 56-57 gallop 7-8 11-12
+#   60-63  climb   again from nearly nothing
+#   64-67  great hits with nothing between: 64:0 14, 65:0 14, 66:0; the hook naked 66:12 14 | 67:0 8 10 12
+#   68-71  68:0, knocks 6 12 | 2 8 12 14, then every 8th, faster and faster. THE LAST STROKE IS THE SNARE 71:12, both thumbs straight down on every level
 #
-# Leader: the drums in 2-3, 8-29, 32-63 (the growl sits in their holes), the bass in 30-31, 33, 41 and in the hook, the chord in 15, 44-47, 64-71.
-# Levels: Expert+ = Insane without the doubles on hats and growls; Expert = doubles on section starts and snares, runs of 16ths only 6-7-8 and the
-# synth; Hard = 8ths; Medium = question 0 (4) 10 12 and answer on the beats; Easy = the snares 4 12 by two thumbs in turn, the hook on the beats.
-# The thumbs exchange with the riffs (x); at 175 BPM a thumb in 8ths has no time to change lane, so the zigzag shows only where it has 3 steps.
-# Left out on purpose: Medium 4 in 16 24 32 40 48 56 (the longest rest of the level, every 8 bars, and the double on the drop); Hard 31:4 (the sixes);
-# Easy every kick or snare that would be the third in a bar.
+# What grows from A to B to C: A question and answer with holes; B the roll inside the beat; C doubles on both snares and the peak.
+# ladder: 3
 
 [all]
-@ 2-3,12-15 | V 01-02 | V 01-02
-@ 68-71 | V 01-02 | W 01-02
-@ 4-7 | V 01-02 | W 01-02
-@ 8-11,60-63 | V 00-01 | V 01-02
-@ 16-17,20-25 | V 00-01 | W 01-02
-@ 18-19,26-27,50-51,58-59 | W 01-02 | W 01-02
-@ 28-31 | W 01-02 | V 01-02
-@ 32-39 | V 00-01 | V 00-01
-@ 40-43 | V 00-01 | W 00-01
-@ 44-47,64-67 | V 00-01 | V 00-01
-@ 48-49,52-57 | M 00-01 | W 01-02
+@ 2-7 | V | V
+@ 8-15 | W | W
+@ 16-27 | VW | VW
+@ 28-31 | M | M
+@ 32-43 | V | V
+@ 44-47,60-63 | VM | VM
+@ 48-59 | W | W
+@ 64-71 | V | V
 
 [insane]
-@ 2-3 | V 01-02 | V 01-02
-@ 4-7 | W 01-02 | M 11-01
-@ 8-11 | V 00-01 | M 10-01
-@ 12-14 | V 01-02 | W 01-11
-@ 15 | V 01-02 | V 01-02
-@ 16-17,20-25 | W 01-11 | V 00-02
-@ 18-19,26-27,50-51,58-59 | W 01-02 | W 01-02
-@ 28-31 | V 00-02 | W 11-01
-@ 32-43 | W 01-11 | V 00-01
-@ 44-47 | V 00-01 | V 01-11
-@ 48-49,52-57 | M 11-01 | W 01-02
-@ 60-63 | V 00-01 | M 10-01
-@ 64,66 | V 00-01 | V 00-01
-@ 65,67 | W 01-02 | W 01-02
-@ 68-71 | V 00-02 | V 01-11
-2 | 0 8 14 | 4 12
-3 | 2 8 10 14 | 0 4 8 12
-4,x6 | 0 4 10 12 | 0 7 12 15
-5,x7 | 2 5 8 12 | 4 8 11 14
-8 | 0 6 8 14 | 0 4 7 12 15
-9 | 0 6 8 14 | 4 7 12 15
-10,11 | 0 4 7 10 14 | 2 6 8 12 15
-12 | 0 4 8 12 | 2 6 10 14
-13 | 0 4 8 10 12 14 | 2 6 9 11 13 15
-14 | 0 2 4 6 8 10 12 14 | 1 3 5 7 9 11 13 15
-15 | 0 4 6 8 12 | 2 4 8 10 12
-16,x24 | 0 4 6 10 12 14 | 0 2 4 8 10 12 15
-17,x25 | 0 4 6 10 12 | 2 4 8 10 12
-18,x26 | 0 4 8 12 14 | 0 2 4 10 12 14
-19,x27 | 0 4 8 10 12 14 | 0 2 4 8 10 12 14
-x20 | 0 4 6 10 12 | 0 2 4 8 10 12
-x21 | 0 4 6 8 12 14 | 0 2 8 10 12
-x22 | 0 4 6 10 12 | 0 2 4 8 10 12
-x23 | 0 4 8 10 12 | 0 2 6 8 10 12
-28 | 0 4 8 10 12 | 0 4 7 9 12 14
-29 | 0 2 4 8 10 12 | 0 3 6 9 12 14
-30 | 0 4 6 10 12 | 0 2 6 8 12 14
-31 | 0 2 6 8 12 | 2 4 8 10 12
-32,x40 | 0 4 7 9 12 14 | 0 4 6 8 10 12
-33,x41 | 0 3 6 9 12 | 0 4 8 10 12
-x34,42 | 0 4 7 9 12 14 | 0 4 6 8 10 12
-35,x43 | 0 4 7 9 12 14 | 0 4 6 8 10 12
-x36,38 | 0 4 7 9 12 14 | 0 4 6 8 10 12
-37 | 0 4 6 8 12 | 0 2 4 8 10 12 14
-x39 | 0 4 6 8 10 12 | 0 2 4 8 10 12
-44 | 0 8 12 | 0 4 10
-45 | 0 8 12 | 4 10 14
-46 | 0 4 8 12 | 2 6 10 14
-47 | 0 2 4 6 8 10 12 | 1 3 5 7 9 12
-48 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-49 | 0 4 6 8 12 | 0 2 4 8 10 12
-50 | 0 4 8 12 14 | 0 2 4 10 12 14
-51 | 0 4 8 10 12 14 | 0 2 4 8 10 12 14
-x52 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-x53 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-x54 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-x55 | 0 2 4 6 8 10 12 | 0 2 4 6 8 10 12
-56 | 0 4 6 8 11 14 | 0 4 7 10 12 15
-57 | 0 3 6 8 10 12 | 2 4 7 10 12
-x58 | 0 4 8 12 14 | 0 2 4 10 12 14
-x59 | 0 4 8 10 12 14 | 0 2 4 8 10 12 14
-60 | 0 6 8 10 14 | 0 4 7 9 12
-x61,62 | 0 6 8 10 14 | 4 7 9 12
-x63 | 0 6 8 10 12 | 4 7 9 12
-64 | 0 14 | 0 14
-65 | 0 14 | 0 14
-66 | 0 12 14 | 0 12 14
-67 | 0 8 10 12 14 | 0 8 10 12 14
-68 | 0 6 | 0 12
-69 | 2 12 | 8 14
-70 | 0 4 8 12 | 2 6 10 14
-71 | 0 4 8 12:D | 2 6 10 12:D
+2 | 0 4 8 12 14
+3 | 2 4 8 12 14
+4,6 | 0+ 4 7 10 12+ 15
+5,7 | 2 5 8 11 14
+8 | 0+ 4 6 7 8 12 14
+9,10,11 | 0 4 6 7 8 12 14
+12,44 | 0 4 8 12
+13,46,70 | 0 2 4 6 8 10 12 14
+14 | 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+15,17,25 | 0 2 4+ 6 8+ 10 12+
+16,24 | 0+:D 2 4+ 6 8 10 12+ 14 15
+18,26 | 0+ 2 4+ 8 10 12 14+
+19,27 | 0+ 4+ 6 8+ 10 12 14+
+20,22 | 0+ 4+ 6 8 10 12+
+21 | 0 2 4+ 6 8 10 12+ 14
+23 | 0 2 4+ 6 8 10 12+
+28 | 0+ 4+ 6 7 8 9 12+ 14
+29 | 0+ 2 3 4 6 7 8 9 12+ 14
+30 | 0+ 2 4 6+ 8 10 12+ 14
+31 | 0 2+ 4 6+ 8 10 12+
+32,34,36,38,40,42 | 0+ 4+ 6 7 8 9 10 12+
+33,41 | 0+ 3+ 6+ 9+ 12+
+35,37,39,43 | 0+ 4+ 6 8 10 12+ 14
+45 | 0 2 4 8 10 12 14
+47,57 | 0 2 3 4 6 7 8 10 12+
+48 | 0+:D 2 4+ 6 8 10 12+ 14
+49 | 0+ 2 4+ 6 8+ 10 12+
+50,58 | 0+ 2 4+ 6 8 10 12 14+
+51,59 | 0+ 2 4+ 6 8+ 10 12 14+
+52 | 0+ 2 4+ 6 8+ 10 12+ 14
+53 | 0+ 2 4+ 6 8 9 10 12+ 14
+54,55 | 0+ 2 4+ 6 8 10 12+ 14
+56 | 0+:D 2 3 4 6 7 8 11 12 15
+60 | 0 4 6 8 12
+61 | 0 2 4 6 7 8 10 12 14
+62 | 0 2 4 6 7 8 9 10 12 14
+63 | 0 2 4 6 7 8 9 10 12+
+64 | 0+:D 14+
+65 | 0+ 14+
+66 | 0+ 12+ 14+
+67 | 0+ 8+ 10+ 12+ 14+
+68 | 0+:D 6 12+
+69 | 2 8+ 12 14
+71 | 0 2 4 6 8 10 12+:D
 
 [expertplus]
-# ear: lost - the light hats on 2 6 14 and the ghost strokes on 7 9 (11 15 in 56) are real and audible but softer than a clear drum; they are what makes it drum and bass
-# ear: swell - two thirds of the song are drop at one constant loudness, and the breaks are rolls, small drums and a chord on every 8th: they cannot go much emptier
-@ 2-3 | V 01-02 | V 01-02
-@ 4-7 | W 01-02 | M 11-01
-@ 8-11 | V 00-01 | M 10-01
-@ 12-15 | V 01-02 | W 01-11
-@ 16-17,20-25 | W 01-11 | V 00-02
-@ 18-19,26-27,50-51,58-59 | W 01-02 | W 01-02
-@ 28-31 | V 00-02 | W 11-01
-@ 32-43 | W 01-11 | V 00-01
-@ 44-47 | V 00-01 | V 01-11
-@ 48-49,52-57 | M 11-01 | W 01-02
-@ 60-63 | V 00-01 | M 10-01
-@ 64,66 | V 00-01 | V 00-01
-@ 65,67 | W 01-02 | W 01-02
-@ 68-71 | V 00-02 | V 01-11
-2 | 0 8 14 | 4 12
-3 | 2 8 14 | 0 4 8 12
-4,x6 | 0 7 12 | 0 4 10 15
-5,x7 | 2 5 11 | 4 8 14
-8 | 0 6 8 | 0 4 7 12
-9 | 0 6 8 | 4 7 12
-10,11 | 0 6 8 14 | 4 7 12 15
-12 | 0 8 | 4 12
-13 | 0 4 8 12 | 2 6 10 14
-14 | 0 4 8 10 12 14 | 2 6 9 11 13 15
-15 | 0 4 8 12 | 2 6 10 12
-16,x24 | 0 4 10 12 14 | 0 4 8 10 12 15
-17,x25 | 0 4 6 10 12 | 2 4 8 10 12
-18,x26 | 0 4 10 12 14 | 0 4 8 12
-19,x27 | 0 4 8 12 14 | 0 4 8 10 12
-x20,x22 | 0 4 6 10 12 | 0 4 8 12
-21,23 | 0 4 8 12 | 0 2 6 10 12
-28 | 0 8 10 12 | 0 4 7 9 12 14
-29 | 0 2 4 8 10 12 | 3 6 9 12 14
-30 | 0 4 6 10 12 | 0 2 8 12 14
-31 | 0 2 6 8 12 | 4 10 12
-32,x40 | 0 4 7 9 12 | 0 6 8 10 12
-33,x41 | 0 3 6 9 12 | 0 4 10 12
-x34,42 | 0 4 7 9 12 14 | 0 6 8 10 12
-35,x43 | 0 4 7 9 12 14 | 0 6 8 10 12
-x36,38 | 0 4 7 9 12 | 0 6 8 10 12
-37 | 0 4 8 12 | 0 4 6 10 12 14
-x39 | 0 4 8 12 | 0 4 6 10 12
-44 | 0 8 12 | 0 4 10
-45 | 0 8 | 4 12 14
-46 | 0 4 8 12 | 2 6 10 14
-47 | 0 4 7 9 12 | 2 6 8 10 12
-48 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-49 | 0 4 6 10 12 | 0 2 4 8 10 12
-50 | 0 4 8 12 14 | 0 4 10 12
-51 | 0 4 8 12 14 | 0 4 8 10 12
-x52,x53,x54 | 0 4 6 10 12 14 | 0 2 4 8 10 12
-55 | 0 4 6 8 10 12 | 0 2 4 8 10 12
-56 | 0 6 8 11 14 | 0 4 7 10 12 15
-57 | 0 3 6 8 12 | 2 4 7 10 12
-x58 | 0 4 8 12 14 | 0 4 10 12
-x59 | 0 4 8 12 14 | 0 4 8 10 12
-60 | 0 6 8 12 | 0 4 7 10
-x61,62 | 0 6 8 12 | 4 7 10
-x63 | 0 6 8 12 | 4 7 10 12
-64 | 0 14 | 0 14
-65 | 0 14 | 0 14
-66 | 0 12 14 | 0 12 14
-67 | 0 8 12 14 | 0 10 12 14
-68 | 0 6 | 0 12
-69 | 2 12 | 8 14
-70 | 0 4 8 12 | 2 6 10 14
-71 | 0 4 8 12:D | 2 6 10 12:D
+# ear: again - the phrase is eight bars long and comes back whole: 18 26 50 58 and 19 27 51 59 are the same hook, 32 34 36 38 40 42 the same bar; inside the phrase every pair of bars is a question and an answer
+# ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
+2 | 0 4 8 12 14
+3,69 | 2 8 12 14
+4,6 | 0 4 7 10 12 15
+5,7 | 2 5 8 11 14
+8 | 0+ 4 6 7 8 12
+9,11 | 0 4 6 7 8 12 14
+10 | 0 4 6 7 8 12
+12 | 0 8
+13,44,45,60 | 0 4 8 12
+14 | 0 2 4 6 8 9 10 11 12 13 14
+15,17,23,25,31,49 | 0 2 4 6 8 10 12+
+16,24 | 0+:D 4 6 8 10 12+ 15
+18,26 | 0+ 4+ 8 10 12 14
+19,27,51,59 | 0+ 4 6 8 10 12 14+
+20,22 | 0+ 4 6 8 10 12+
+21,70 | 0 2 4 6 8 10 12 14
+28,29 | 0+ 4 7 8 9 12+ 14
+30 | 0+ 2 4 6 8 10 12 14
+32,34,36,38,40,42 | 0+ 4 6 7 8 10 12+
+33,41 | 0+ 3 6+ 9 12+
+35,37 | 0+ 4 6 8 10 12 14
+39,43 | 0+ 4+ 8 10 12+
+46 | 0 4 8 10 12 14
+47 | 0 2 4 6 7 8 10 12+
+48 | 0+:D 4+ 6 8 10 12 14
+50,58 | 0+ 4+ 8 10 12 14+
+52 | 0+ 4+ 6 8 10 12 14
+53 | 0+ 2 4 6 8
+54 | 0+ 2 4 6 8 10 12+ 14
+55 | 0+ 2 4+ 6 8 10 12+ 14
+56 | 0+:D 4 7 8 11 12 15
+57 | 0 3 4 7 8 12+
+61 | 0 4 6 8 12
+62 | 0 2 4 6 7 8 10 12 14
+63 | 0 4 6 7 8 10 12+
+64 | 0+:D 14+
+65 | 0+ 14+
+66 | 0+ 12 14+
+67 | 0+ 8+ 10 12+ 14
+68 | 0+:D 6 12
+71 | 0 2 4 6 8 12+:D
 
 [expert]
-# ear: lost - the light hats on 2 6 14 and the ghost strokes on 7 9 (11 15 in 56) are real and audible but softer than a clear drum; they are what makes it drum and bass
-# ear: swell - two thirds of the song are drop at one constant loudness, and the breaks are rolls, small drums and a chord on every 8th: they cannot go much emptier
-2 | 0 8 14 | 4 12
-3 | 4 8 | 0 8 12
-4,x6 | 0 7 12 | 4 10 15
-5,x7 | 2 8 | 5 11
-8 | 0 6 8 | 0 4 7 12
-9,10,11 | 0 6 8 | 4 7 12
-12 | 0 | 8
-13 | 0 8 12 | 4 10 14
-14 | 0 4 8 12 | 2 6 10 14
-15 | 2 6 10 12 | 0 4 8 12
-16,x24 | 0 8 12 | 0 4 10 15
-17,x25 | 0 4 8 12 | 2 6 10 12
-18,x26 | 0 10 14 | 0 4 12
-19,x27 | 4 8 12 | 0 4 10 14
-20,22 | 0 6 10 | 0 4 8 12
-21,23 | 0 4 8 12 | 2 6 10
-28 | 0 8 10 14 | 0 4 7 9 12
-29 | 0 3 6 9 12 | 2 4 8 10 14
-30 | 0 4 6 10 12 | 2 8 14
-31 | 0 2 6 8 12 | 4 10 12
-32,x40 | 0 7 12 | 0 4 6 8 10
-33,x41 | 0 3 6 9 12 | 0 4 10
-34,x42 | 0 4 12 | 4 10 14
-x35,43 | 0 7 12 | 4 6 8 10 14
-36,x38 | 0 7 12 | 4 6 8 10
-37,x39 | 0 4 8 12 | 0 4 10
-44 | 0 8 | 0 4 12
-45 | 0 8 | 4 12
-46 | 0 8 12 | 4 10 14
-47 | 0 4 8 12 | 2 6 10 12
-48 | 0 4 8 12 | 0 4 6 10 14
-49 | 0 4 8 12 | 0 4 6 10 12
-50 | 0 10 14 | 0 4 12
-51 | 0 4 8 12 | 4 10 14
-52,54 | 0 4 8 12 | 0 4 6 10 14
-53 | 0 4 8 12 | 0 2 6 10 14
-55 | 0 4 8 12 | 0 2 6 10 12
-x56 | 0 7 11 15 | 0 4 8 10 12
-x57 | 3 7 12 | 0 4 8 10 12
-58 | 0 10 14 | 0 4 12
-59 | 0 4 8 12 | 4 10 14
-60 | 0 6 8 | 0 4 7 10 12
-61,62 | 0 6 8 | 4 7 10 12
-63 | 0 6 8 12 | 4 7 10 12
-64 | 0 14 | 0 14
-65 | 0 14 | 0 14
-66 | 0 12 14 | 0 12 14
-67 | 0 8 12 | 0 10 14
-68 | 0 6 | 0 12
-69 | 2 12 | 8 14
-70 | 0 6 10 14 | 4 8 12
-71 | 2 6 12:D | 0 4 8 12:D
+# ear: again - the phrase is eight bars long and comes back whole: 18 26 50 58 and 19 27 51 59 are the same hook, 32 34 36 38 40 42 the same bar; inside the phrase every pair of bars is a question and an answer
+# ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
+# ear: runs - the two 16ths of 56 and 57 are the gallop of the drums, a knock just before the beat (7-8, 11-12): three 16ths in a row are too fast for this level at 175 BPM
+2,62 | 0 4 8 12 14
+3 | 2 8 12
+4,6 | 0 4 7 12 15
+5,7 | 2 5 8 11 14
+8 | 0+ 4 6 8 12
+9,10,11 | 0 4 6 8 12
+12,44,60 | 0 8
+13,45,46,61 | 0 4 8 12
+14,70 | 0 2 4 6 8 10 12 14
+15,47 | 0 2 4 6 8 12+
+16,24 | 0+:D 4 8 10 12
+17,25 | 2 4 6 8 10 12
+18,26,50,58 | 0+ 4 10 12 14
+19,27,51,59 | 0+ 4 8 10 12 14
+20,22 | 0+ 4 8 10 12
+21 | 0 4 8 10 12
+23,39,43 | 0 4 8 10
+28,29 | 0+ 4 7 8 12 14
+30 | 0+ 4 6 10 12
+31 | 0 4 6 10
+32,34,35,36,37,38,40,42 | 0+ 4 6 8 10 12
+33,41 | 0+ 3 6 9 12
+48 | 0+:D 4+ 8 10 12 14
+49 | 0 4 6 8 10 12+
+52 | 0+ 4+ 8 10 12 14
+53 | 0 2 4 6 8
+54 | 0+ 4 6 8 10 12+
+55 | 0+ 2 4 6 8 10 12+
+56 | 0+:D 4 7 8 11 12
+57 | 0 4 7 8 12+
+63 | 0 4 6 8 12+
+64 | 0+:D 14
+65 | 0 14
+66 | 0 12 14
+67 | 0 8 10 12
+68 | 0+:D 6 12
+69 | 2 8 12 14
+71 | 0 4 6 8 12+:D
 
 [hard]
-@ 36-39,60-63 | W 00-01 | V 01-02
-2 | 0 8 | 4 12
-3 | 0 8 12 | 4 8
-4 | 4 15 | 0 12
-5 | 5 11 | 2 8
-6 | 4 15 | 0 12
-7 | 5 11 | 2 8
-8 | 0 8 | 0 4 12
-9 | 0 8 | 4 12
-10 | 0 8 | 4 12
-11 | 0 8 | 4 12
-12 | 0 | 8
-13 | 0 8 | 4 12
-14 | 0 8 12 | 4 10 14
-15 | 0 8 | 4 12
-16 | 0 4 12 | 0 10
-17 | 2 6 10 | 0 4 8 12
-18 | 0 4 14 | 0 12
-19 | 4 10 14 | 0 8 12
-20 | 4 10 | 0 4 12
-21 | 0 8 12 | 4 10
-22 | 4 10 | 0 4 12
-23 | 0 8 12 | 4 10
-24 | 0 10 | 0 4 12
-25 | 0 4 8 12 | 2 6 10
-26 | 0 12 | 0 4 14
-27 | 0 8 12 | 4 10 14
-28 | 0 4 10 | 4 8 12
-29 | 0 4 8 12 | 2 6 10
-30 | 4 10 | 0 6 12
-31 | 0 6 12 | 2 8 12
-32 | 0 4 10 | 0 8 12
-33 | 0 6 12 | 3 9
-34 | 4 10 14 | 0 4 12
-35 | 4 8 12 | 0 4 10 14
-36 | 0 6 10 | 4 8 12
-37 | 0 4 10 | 0 8 12
-38 | 0 6 10 | 4 8 12
-39 | 0 4 10 | 0 8 12
-40 | 0 4 10 | 0 8 12
-41 | 0 6 12 | 3 9
-42 | 4 10 14 | 0 4 12
-43 | 4 8 12 | 0 4 10 14
-44 | 0 | 8
-45 | 0 | 8
-46 | 0 8 | 4 12
-47 | 0 4 8 12 | 2 6 12
-48 | 0 8 12 | 0 4 10
-49 | 0 8 12 | 0 4 12
-50 | 0 10 14 | 0 4 12
-51 | 4 8 12 | 0 4 10 14
-52 | 0 4 10 | 4 8 12
-53 | 0 4 8 12 | 2 6 10
-54 | 0 8 12 | 0 4 10
-55 | 2 6 10 | 0 4 8 12
-56 | 0 4 10 | 0 8 12
-57 | 0 4 12 | 0 8 12
-58 | 0 4 12 | 0 10 14
-59 | 0 4 10 14 | 4 8 12
-60 | 4 12 | 0 8
-61 | 4 12 | 0 8
-62 | 4 12 | 0 8
-63 | 4 12 | 0 8 12
-64 | 0 14 | 0
-65 | 14 | 0
-66 | 12 | 0 14
-67 | 0 10 | 8 12
-68 | 0 6 | 0 12
-69 | 2 8 14 | 12
-70 | 4 12 | 0 8 14
-71 | 0 4 8 12 | 2 6 12
+# ear: again - the phrase is eight bars long and comes back whole: 18 26 50 58 and 19 27 51 59 are the same hook, 32 34 36 38 40 42 the same bar; inside the phrase every pair of bars is a question and an answer
+# ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
+2,9,10,11,15,21,35,37,46,57,62,63,70 | 0 4 8 12
+3,69 | 2 8 12
+4,6 | 0 4 12
+5,7 | 2 5 8 11
+8 | 0+ 4 8 12
+12,13,44,45,60,61 | 0 8
+14,19,27,51,59 | 0 4 8 10 12 14
+16,24 | 0+:D 4 10 12
+17,25 | 4 6 8 12
+18,26,50,58 | 0+ 4 12 14
+20,22 | 0 4 10 12
+23,39,43 | 0 4 8
+28,29 | 0 4 8 12 14
+30 | 0 6 12
+31 | 0 6
+32,34,36,38,40,42,52 | 0+ 4 10 12
+33,41 | 0 3 6 9 12
+47 | 0 4 6 8 12
+48 | 0+:D 4 8 10 12
+49 | 0 4 8 12+
+53 | 0 4 6 8
+54 | 0+ 4 6 8 10 12
+55 | 0 2 4 6 8 10 12
+56 | 0+:D 4 8 12
+64 | 0+:D 14
+65 | 0 14
+66 | 0 12 14
+67 | 0 8 10 12
+68 | 0+:D 6 12
+71 | 0 4 8 12+:D
 
 [normal]
-@ 4-7,28-29 | V 01-02 | V 01-02
-2 | 8 | 0
-3 | 8 | 0
-4 | 4 | 0 12
-5 | 2 | 8
-6 | 0 12 | 4
-7 | 8 | 2
-8 | 0 | 0
-9 | 4 12 | 0 8
-10 | - | 0
-11 | 0 8 | 4 12
-12 | 0 | 8
-13 | 0 | 8
-14 | 0 8 | 4 12
-15 | 0 8 | 4
-16 | 0 12 | 0 10
-17 | 4 12 | 0 8
-18 | 4 | 0 12
-19 | 0 8 | 4 12
-20 | 0 10 | 4 12
-21 | 0 8 | 4 12
-22 | 0 10 | 4 12
-23 | 0 8 | 4 12
-24 | 0 12 | 10
-25 | 4 12 | 0 8
-26 | 4 | 0 12
-27 | 0 8 | 4 12
-28 | 0 8 | 4 12
-29 | 0 8 | 4 12
-30 | 0 | 6 12
-31 | 2 | 8
-32 | 0 10 | 0 12
-33 | 0 12 | 6
-34 | 4 12 | 0 10
-35 | 4 12 | 0 10
-36 | 6 | 0 12
-37 | 0 8 | 4 12
-38 | 0 12 | 6
-39 | 4 12 | 0 8
-40 | 10 | 0 12
-41 | 0 12 | 6
-42 | 4 12 | 0 10
-43 | 4 12 | 0 10
-44 | 8 | 0
-45 | 8 | 0
-46 | 0 8 | 4 12
-47 | 0 8 | 4
-48 | 0 12 | 0 10
-49 | 4 12 | 0 8
-50 | 4 | 0 12
-51 | 0 8 | 4 12
-52 | 0 10 | 4 12
-53 | 0 8 | 4 12
-54 | 0 10 | 4 12
-55 | 0 8 | 4 12
-56 | 0 12 | 10
-57 | 4 12 | 0 8
-58 | 4 | 0 12
-59 | 0 8 | 4 12
-60 | 0 | -
-61 | 8 | 0
-62 | 8 | 0
-63 | 8 | 0
-64 | 0 | 0 14
-65 | 0 | 14
-66 | 0 | 12
-67 | 0 10 | 8
-68 | 0 | 0 6 12
-69 | 2 14 | 8
-70 | 8 | 4 12
-71 | 0 12 | 4 12
+# ear: again - the phrase is eight bars long and comes back whole: 18 26 50 58 and 19 27 51 59 are the same hook, 32 34 36 38 40 42 the same bar; inside the phrase every pair of bars is a question and an answer
+# ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
+2 | 0 8 12
+3 | 8 12
+4,6 | 4 12
+5,7,69 | 2 8
+8 | 0+ 8
+9,10,15,47,63 | 0 4 8
+11,23,39,43,53 | 0 4
+12,13,44,45,61,67 | 0 8
+14,19,21,27,28,29,35,37,46,49,51,55,57,59,62,70 | 0 4 8 12
+16,24,48 | 0+:D 12
+17,25 | 4 8 12
+18,20,22,26,32,34,36,38,40,42,50,52,54,56,58 | 0 4 12
+30,33,41 | 0 6 12
+31 | 0 6
+60 | 8
+64 | 0+:D
+65 | 0
+66 | 0 12
+68 | 0+:D 6 12
+71 | 0 4 12+:D
 
 [easy]
-# ear: pace - the hook is two beats, one beat, one beat, two beats: three cuts in a row on the beat are the most a beginner should get at 175 BPM
-@ 2-15,44-47,68-71 | V 01-02 | V 01-02
-@ 16-31,48-59 | V 00-01 | V 00-01
-@ 16,64 | W 01-02 | W 01-02
-@ 48 | M 01-02 | M 01-02
-@ 32-43,60-63,65-67 | V 01-02 | V 00-01
-2 | 0 | 8
-3 | 0 | 8
-4 | 0 | 12
-5 | 8 | -
-6 | 12 | 4
-7 | 8 | -
-8 | 0 | 0
-9 | 8 | 0
-10 | 0 | -
-11 | 8 | 0
-12 | - | 0
-13 | 0 | 8
-14 | 8 | 0
-15 | 8 | 0
-16 | 0 | 0 12
-17 | 4 | 12
-18 | 4 | 12
-19 | 0 | 4 12
-20 | 0 | -
-21 | 12 | 4
-22 | 12 | 4
-23 | 12 | 4
-24 | 12 | 0
-25 | 12 | 4
-26 | 12 | 4
-27 | 4 12 | 0
-28 | - | 0
-29 | 4 | 12
-30 | 0 12 | 6
-31 | 8 | 2
-32 | 0 | 0 12
-33 | 0 12 | 6
-34 | 12 | 4
-35 | 12 | 4
-36 | - | 12
-37 | 4 | 12
-38 | 12 | -
-39 | 12 | 4
-40 | 12 | 0
-41 | 6 | 0 12
-42 | 4 | 12
-43 | 4 | 12
-44 | 0 | -
-45 | - | 0
-46 | 0 | 8
-47 | - | 0
-48 | 0 12 | 0
-49 | 12 | 4
-50 | 12 | 4
-51 | 4 12 | 0
-52 | - | 0
-53 | 4 | 12
-54 | 4 | 12
-55 | 0 8 | 4 12
-56 | 0 | -
-57 | 12 | 4
-58 | 12 | 4
-59 | 4 12 | 0
-60 | - | 0
-61 | 0 | -
-62 | 8 | 0
-63 | 0 | -
-64 | 0 | 0
-65 | - | 0
-66 | 12 | 0
-67 | - | 0
-68 | 0 12 | 0
-69 | 8 | 2
-70 | 12 | 4
-71 | 12 | 4 12
+# ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
+2,9,10,12,13,14,15,44,45,46,47,61,62,63,67,70 | 0 8
+3,5,7,60 | 8
+4,6,17,18,20,21,22,25,26,28,29,34,35,36,37,38,42,49,50,52,54,56,57,58 | 4 12
+8 | 0+
+11,65 | 0
+16,24,48,68 | 0+ 12
+19,27,51,59 | 0 4 12
+23,39,43,53 | 4
+30,33,41 | 0 6 12
+31 | 0 6
+32,40,66 | 0 12
+55 | 0 4 8
+64 | 0+:D
+69 | 2 8
+71 | 0 12+:D

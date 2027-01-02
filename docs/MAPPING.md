@@ -350,10 +350,10 @@ The client on 2 January 2027, after playing the songs of §3.14: «sono molto di
 The third row was the fault, and **our own tool made it**: `thumbs.py` paid for every move away from home, so each thumb went up and down in one place for the whole song. Every chart passed every check and every song felt the same.
 
 **The rules**
-1. **Never fuller than loved maps.** The aims are `LADDER3` in `tools/validate_maps.py`: 1.3 · 1.85 · 2.65 · 3.5 · 4.5 cuts a second, Insane 5.6. When in doubt take the note out: "if everything is emphasised, nothing is" [BSMG]. What gets a cut is the strongest sounds of the bar; the rest is heard, not cut.
+1. **Never fuller than loved maps of that genre** (§3.16). The aims, for a song of 140 BPM, are `LADDER3` in `tools/validate_maps.py`: 1.3 · 1.85 · 2.65 · 3.5 · 4.5 cuts a second, Insane 5.6. When in doubt take the note out: "if everything is emphasised, nothing is" [BSMG]. What gets a cut is the strongest sounds of the bar; the rest is heard, not cut.
 2. **The gesture moves.** A thumb comes back to the same cube after two cuts once in ten, not once in two (`[saw]`: warning above 22 %, error above 33 %). Down cuts land low, next to the middle (`↓10` of the left thumb); up cuts go to the middle row outside or to the top (`↑01`, `↖01`, `↑02`). Hardly anything on the inner middle places.
 3. **The hands talk.** They share one line of melody: the left asks on 2 6 10, the right answers on 0 4 8, then they exchange. One thumb on the drums and the other on the tune is a colour for one section, not the way of the whole song: it is what nailed the drum thumb to one place.
-4. **A phrase that comes back brings its gesture back**, the same or mirrored: 22-29 % of the cuts of loved maps are the cube of four or eight cuts before. Variety inside the phrase, recognition between phrases.
+4. **A phrase that comes back brings its gesture back**, the same (the tune) or mirrored (drums, bass; §3.16): 22-29 % of the cuts of loved maps are the cube of four or eight cuts before. Variety inside the phrase, recognition between phrases.
 5. **Each section has a gesture of its own** (`@` lines of the table): up and down in an intro, outwards in the first drop, towards the middle on a held chord. When the music changes, the player's hands must notice.
 6. **Silence is part of it.** Before a drop, nearly nothing. In half time (dubstep) a drop is *wide and slow*: kick, growl, snare, hole. Bursts only where the ear hears a stutter.
 7. **Doubles on the strongest sounds** of the bar. On the first beat of the big bars both straight down; the others up, down, or one up and one down, more of these from Hard up. All down is as dull as all in one place.
@@ -366,6 +366,35 @@ The third row was the fault, and **our own tool made it**: `thumbs.py` paid for 
 **Not known.** Whether it is *beautiful*: no program can tell, only the client with the phone. Reddit cannot be read from here.
 
 Read for this: BSMG wiki (intermediate mapping, downmapping), ScoreSaber ranking criteria, Curators' Picks: Dubstep and the reviews under its maps (Colors, Smoke, Enigma, Hollow, First of the Year, BREAKSH!T, Overthinker), the official team on PlayStation Blog, GalaxyMaster's essay.
+
+### 3.16 The second look: genre, peaks, width (`# ladder: 3`), since 1.20.0 (Night Circuit, Pixel Rush)
+The client on 2 January 2027, after Gravity Bloom: «abbastanza piacevole, bella, forse un po' troppo facile… ci sta che ci siano canzoni un pochino più facili… controlla bene tra le varie fonti se ti fossi dimenticato qualcosa». Loved maps counted again, this time **by genre** (21-25 drum and bass, 25 dubstep, 14-22 chiptune and game music; middle map, Easy · Medium · Hard · Expert · Expert+) [M]:
+
+| | drum and bass | chiptune, game music | dubstep | what we had missed |
+|---|---|---|---|---|
+| cuts per second | 1.7 · 2.5 · 3.1 · 4.2 · 5.2 | 1.2 · 1.7 · 3.0 · 3.8 · 4.7 | 1.4 · 1.9 · 2.6 · 3.7 · 4.4 | one aim for every song was wrong |
+| densest 4 s | 2.8 · 4.8 · 5.6 · 6.5 · 9.0 | 2.5 · 3.1 · 4.3 · 5.8 · 6.6 | 2.5 · 3.4 · 4.5 · 6.0 · 7.8 | 1.5-1.7 times the average, ours 1.25-1.4 |
+| calm against full | .39 · .37 · .44 · .39 · .40 | .40 · .41 · .50 · .50 · .53 | – · – · .44 · .45 · .34 | ours .56-.60 |
+| a hand cuts twice in the same place, Expert+ | 3 % | 8 % | 5 % | Gravity Bloom 19 % |
+| cells from cut to cut, Expert · Expert+ | 1.7 · 1.8 | 1.5 · 1.7 | 1.5 · 1.85 | 1.4 · 1.2 |
+| slanted, Hard · Expert · Expert+ | 17 · 25 · 38 % | 20 · 27 · 34 % | 15 · 23 · 36 % | 26 · 22 · 30 % |
+
+**The rules, after those of §3.15**
+11. **The number of cuts depends on the song.** `aim_sps` moves with the tempo (+0.4 % per BPM above 140, at most +15 %, at least -8 %; Easy never). A song with many notes may be harder than one with few: no levelling.
+12. **Hard comes from peaks, not from the average.** One or two places per song at 1.4-1.6 times the average for 3-6 seconds, and the bar before them held back (Night Circuit: 53 stops early, 54-55 run). Calm really calm: a roll that starts from one cut every two beats is felt, one that starts full is not. Phrases end early now and then (every 8 bars at most) and the next one begins on fresh hands.
+13. **Hands stay wide when it gets full.** In loved maps the fullest quarter of a chart travels as far per cut as the calmest (Expert+ 1.81 against 1.88 cells). Ours used to shrink to 1.0: the thumbs sawed in place just where the song asks most, and it felt easy and dull. `STAY`, `REACH`, `SLANT` and `FAMILY` in `tools/thumbs.py`; only pairs under 0.2 s may stay where they are.
+14. **Fast songs: two hands in turn, not doubles with fills.** A double with single cuts an 8th around it makes one thumb saw. Above 160 BPM a full Expert+ bar is a row of 8ths, each thumb every second one, with a double on the first kick and on a snare.
+15. **The tune is copied, drums may be mirrored.** When the recognisable phrase comes back, high stays high and low stays low [Shoegazer]. The hook has rows of its own, used nowhere else, or it does not stand out.
+16. **Say what grows.** One line in the song sheet for each return: what stays, what is new (Night Circuit A, B, C). Reviewers complain of drops that are all the same («very intense parts with no variation»).
+17. **Strong and light beats at the same number of cuts**: wide, slanted or double on the strong ones; straight and near on the light ones. It is the first way to raise a level without adding notes.
+
+**In the two songs** (loved of the genre → ours; six levels, cuts a second): drum and bass → Night Circuit 1.4 · 2.1 · 3.0 · 3.9 · 5.3 (Insane 6.6); chiptune → Pixel Rush 1.4 · 2.1 · 3.0 · 3.7 · 4.8 (6.4). Expert+ now travels 1.45 and 1.6 cells, slanted 35 and 33 %, twice in place 13 and 7 %.
+
+**How well a rhythm that comes back brings its gesture back** [M]: in loved maps 62 % of the bars have a rhythm already heard, and of those about 28 % of the cubes and 45 % of the arrows are the same, straight or mirrored. Ours 29-54 %: enough, no need to copy every bar.
+
+**Write with `tools/rows.py`**: all six levels of a bar on one line, `16: 0+ 2 4+ 8 / 0+ 4 8 / …`, so that one sees at once what each level takes away.
+
+Read for this, in the second round: BeatSaver ratings and reviews by genre (34600, ae3c, a73f, 1188e, 2a035 praised; 2c401, 2a16d, 2c293, 3bef7, 4154c, 4eea9 criticised for constant intensity, artificial or «gallopy» doubles; 44102, ac0a, 49cac for game music), [Shoegazer on pattern stress and motifs](https://docs.google.com/document/d/1zdAM1O2seIhjRB48sjgqIlnwWdMrpVnCtgCoIQSUo3A), [Happy Elements on top levels](https://note.com/happyelements/n/n280fc567f976), [PID. on a chart with a late finale](https://note.com/_p_i_d_/n/ndde8dfa7773f), the Cytoid community on overlap (about a sixth of a note on a phone). Could not be read from here: Reddit, arxiv.org, pmc.ncbi.nlm.nih.gov, game8.jp, cytoid.wiki. Nobody seems to have written on two-thumb swipes, nor on charting drum and bass.
 
 ## 4. Readability
 *The client, 2 January 2027, after ten songs on six levels:* «ci sono un po' troppe note, tutte di fila, una dietro l'altra, mezze nascoste… sono molto difficili da leggere… un po' pesanti». Measured [M], phone upright, share of the time in which a cube on the last three fifths of its way is more than a quarter covered by the cubes before it: Hard 8-10 %, Expert 9 %, Expert+ 8 %, Insane 8 %, about twice what it was before the six levels (more notes, and Expert+ also slower: 8 cubes in sight at once; loved maps of Beat Saber have about 4).

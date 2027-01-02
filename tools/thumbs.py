@@ -120,6 +120,11 @@ def habits(level):
 
 SAW = (1.7, .25, .6)                                     # cost of the same cube as 2 cuts before, as 4 before, of the same place as 2 before
 
+FAMILY = {'easy': .9, 'normal': 1.5, 'hard': 1.5, 'expert': 1.0, 'expertplus': .5, 'insane': .5}                     # cost of an arrow outside the family of the section
+SLANT = {'expert': -.25, 'expertplus': -.45, 'insane': -.2}                # slanted cuts grow with the level: 17-20 % Hard, 23-27 Expert, 34-38 Expert+
+STAY = {'hard': 1.2, 'expert': 1.6, 'expertplus': 2.6, 'insane': 2.2}        # cost of cutting twice in the same place (3-8 % of the cuts in loved maps)
+REACH = {'hard': .25, 'expert': .4, 'expertplus': .9, 'insane': .8}         # cost of each cell less than a full move
+
 
 def solve(song, level, plan, ladder=1):
     R = V.rules_of(level, ladder)
@@ -235,7 +240,9 @@ def solve(song, level, plan, ladder=1):
             elif not fa and arrow[0] != 'D':
                 continue
             if learnt and not fa and ln not in lines and lines != 'VWM':            # every section has its own family of arrows, but not only that
-                c += .9 if level == 'easy' else 1.5
+                c += FAMILY[level]
+            if learnt and len(arrow) == 2:
+                c += SLANT.get(level, 0)
             up, down = arrow[0] == 'U', arrow[0] == 'D'
             for lane in (0, 1):
                 if fl and int(fl) != lane:
@@ -287,7 +294,9 @@ def solve(song, level, plan, ladder=1):
                         if lo <= gap < hi:
                             e += 5
                         if o == s:
-                            e += .8
+                            e += .8 if not learnt else STAY.get(level, .8) * min(1, max(.3, (gap - .13) / .12))      # a very fast pair may stay in place
+                        if learnt:                                          # big sound, big movement: loved maps go 1.4-1.85 cells from cut to cut
+                            e += REACH.get(level, 0) * min(1, max(0, (gap - .13) / .12)) * max(0, 1.9 - math.hypot(o[0] - lane, o[1] - row))
                     if ref:
                         if learnt:                                          # the phrase comes back: so does its gesture
                             e += (0, 1.5)[ref[0][0] != arrow[0]] or 1.3 * (ref[0] != arrow) + .9 * (ref[1] != lane) + .9 * (ref[2] != row)

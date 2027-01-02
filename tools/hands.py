@@ -39,7 +39,7 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9)):
                     c += 1.1 if kind == 'two' and h != 'LR' else 1.5 if kind == 'one' and h == 'LR' else 0
                     gap = lambda p: (k - p) * step if p is not None else 9
                     if h == 'LR':
-                        if min(gap(l), gap(r)) < max(.2, free, hand):
+                        if min(gap(l), gap(r)) < max(free, hand):
                             continue
                         if a == b:
                             c += a * (.1 + 1.25 * (k % 16 == 0)) + .35 * (split[0] < .6 and not a and k % 16 > 0)
@@ -49,7 +49,7 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9)):
                             c += 2.5 * ((a, b) != ((0, 0) if want == 'D' else (1, 1)))
                     else:
                         g, w = gap(l if h == 'L' else r), a if h == 'L' else b
-                        if g < max(.2, hand):
+                        if g < hand:
                             continue
                         if last == h and i < 4:
                             c += 4
@@ -74,6 +74,6 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9)):
                     if s not in new or c < new[s][0]:
                         new[s] = (c, path + ((k, h, reset),))
         if not new:
-            raise SystemExit('hands: no thumb is free at %d:%d' % divmod(k, 16))
+            raise SystemExit('hands: no thumb is free at %d:%d (least gap %.2f s)' % (*divmod(k, 16), hand))
         best = dict(sorted(new.items(), key=lambda x: x[1][0])[:400])
     return min(best.values(), key=lambda x: x[0])[1]

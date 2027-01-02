@@ -466,43 +466,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/chiptune.easy.json",
-          "noteCount": 166,
-          "level": 1
+          "noteCount": 168,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/chiptune.normal.json",
-          "noteCount": 284,
+          "noteCount": 248,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/chiptune.hard.json",
-          "noteCount": 429,
-          "level": 8
+          "noteCount": 352,
+          "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/chiptune.expert.json",
-          "noteCount": 577,
-          "level": 10
+          "noteCount": 430,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/chiptune.expertplus.json",
-          "noteCount": 761,
-          "level": 13
+          "noteCount": 561,
+          "level": 11
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/chiptune.insane.json",
-          "noteCount": 895,
-          "level": 14
+          "noteCount": 750,
+          "level": 13
         }
       ]
     },
@@ -879,42 +879,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/drumandbass.easy.json",
-          "noteCount": 136,
-          "level": 1
+          "noteCount": 138,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/drumandbass.normal.json",
-          "noteCount": 224,
+          "noteCount": 205,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/drumandbass.hard.json",
-          "noteCount": 360,
-          "level": 8
+          "noteCount": 288,
+          "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/drumandbass.expert.json",
-          "noteCount": 478,
-          "level": 10
+          "noteCount": 374,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/drumandbass.expertplus.json",
-          "noteCount": 610,
-          "level": 13
+          "noteCount": 502,
+          "level": 12
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/drumandbass.insane.json",
-          "noteCount": 712,
+          "noteCount": 630,
           "level": 14
         }
       ]

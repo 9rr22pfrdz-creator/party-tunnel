@@ -166,11 +166,11 @@ LADDER = {
 # The ladder since 2 January 2027 (§3.15, "# ladder: 3"): as many cuts as the maps that people love, and a hand that goes from place to place like theirs.
 LADDER3 = {
     'easy': dict(sps=1.3, lr=(0, 35), midRow=(8, 60)),
-    'normal': dict(sps=1.85, peak=3.3, lr=(0, 30), midRow=(8, 60)),
-    'hard': dict(sps=2.65, peak=4.5, peakThumb=3.0, breather=(0.55, 8), queue=8, midRow=(8, 55)),
-    'expert': dict(sps=3.5, peak=6.0, peakThumb=3.5, doubleFree=0.18, splitFree=0.18, breather=(0.42, 8), queue=9, midRow=(8, 50)),
-    'expertplus': dict(sps=4.5, travel=(0.145, 0.00047), peak=7.5, peakThumb=4.25, queue=11, midRow=(8, 50)),
-    'insane': dict(sps=5.6, travel=(0.145, 0.00047), peak=9.0, peakThumb=4.9, queue=12, midRow=(8, 50)),
+    'normal': dict(sps=1.95, peak=3.6, lr=(0, 30), midRow=(8, 60)),
+    'hard': dict(sps=2.8, peak=5.25, peakThumb=3.3, breather=(0.55, 8), queue=8, midRow=(8, 55)),
+    'expert': dict(sps=3.8, peak=6.75, peakThumb=4.0, doubleFree=0.18, splitFree=0.18, breather=(0.42, 8), queue=9, midRow=(8, 50)),
+    'expertplus': dict(sps=4.8, travel=(0.145, 0.00047), peak=9.0, peakThumb=5.0, queue=12, midRow=(8, 50)),
+    'insane': dict(sps=6.1, travel=(0.145, 0.00047), peak=10.5, peakThumb=5.6, queue=13, midRow=(8, 50)),
 }
 for _d, _r in LADDER3.items():
     _r.update(doublePct=(6, 46 if _d in TOP else 36), diag=(0 if _d in ('easy', 'normal') else 15, 60), rows=((28, 75), (5, 45)), outer=(20, 70), innerTop=16, twoSlot=(0, 45), vertical=30, density=0.25, beatOwner=4, saw=22)
@@ -279,6 +279,8 @@ def aim_sps(level, bpm, ladder=2):
     """Swings/s to aim at. On the ladder of six the upper levels of a slow song stay below the table: both thumbs in 8ths, without a
     stop, are bpm / 15 cuts a second and a thumb cannot go faster than that there (MAPPING.md §3.14)."""
     sps = rules_of(level, ladder)['sps']
+    if ladder > 2:                                       # fast songs carry more cuts in loved maps too: drum and bass 1.1-1.2 x the middle one, slow songs less
+        return sps * (1 if level == 'easy' else min(1.15, max(.92, 1 + .004 * (bpm - 140))))
     return min(sps, SHARE[level] * bpm / 15) if ladder == 2 and level in SHARE else sps
 
 

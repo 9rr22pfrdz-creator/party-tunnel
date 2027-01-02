@@ -1,8 +1,8 @@
-# PARTY TUNNEL: how to chart a song, step by step (version 5, 2 January 2027)
+# PARTY TUNNEL: how to chart a song, step by step (version 6, 2 January 2027)
 
-> **Version 5: read `MAPPING.md` §3.15 first. It wins over this page.** The client played the songs made with version 4 and did not love them: too many notes, all straight, in one place, in every song.
-> What changes here: (a) the cuts per second of step 3 are now **1.3 · 1.85 · 2.65 · 3.5 · 4.5 · 5.6**; (b) write **one line per bar**, `16 | 0+ 2 4 8+ 14`, and let `tools/hands.py` share it: no more "one thumb on the drums" as the way of a whole song; (c) put `# ladder: 3` on top of the table and a family of gestures per section (`@`);
-> (d) Insane is the fullest level, not "every sound"; (e) step 7b below. The example to open beside your own is now `tools/tables/dubstep.txt`. **One song at a time, and none before the client has approved Gravity Bloom.**
+> **Version 6: read `MAPPING.md` §3.15 and §3.16 first. They win over this page.** The client played the songs made with version 4 and did not love them: too many notes, all straight, in one place, in every song.
+> What changes here: (a) the cuts per second of step 3, by genre, in the table there; (a2) peaks and real calm, wide gestures also where it is full (§3.16); (b) write **one line per bar**, `16 | 0+ 2 4 8+ 14`, and let `tools/hands.py` share it: no more "one thumb on the drums" as the way of a whole song; (c) put `# ladder: 3` on top of the table and a family of gestures per section (`@`);
+> (d) Insane is the fullest level, not "every sound"; (e) step 7b below. The example to open beside your own is now `tools/tables/dubstep.txt`. For a fast song open `drumandbass.txt`, for one led by its tune `chiptune.txt`. Write with `tools/rows.py`, all levels on one line. **The other songs wait for the client's word on these two.**
 
 **Start here.** One person or agent can take one song, follow this page from top to bottom, and hand over six charts that fit with everybody else's. It says *what to play and in which order to work*. The limits of hands, eyes and time (gaps, turns, hidden arrows, doubles) are in `MAPPING.md` §2, §3.9, §3.10, §3.11, §3.14 and the validator enforces them. Where the two disagree on **which sounds to play, pace, speed or ending, this page wins**.
 
@@ -99,11 +99,12 @@ Take the first that is really there and can be heard in the full song, not only 
 | ground pulse | one cut every 2 beats; every beat in the hook | every beat when the song is ≤ 125 BPM; faster songs 2 beats + runs of beats | beats and runs of 8ths | 8ths, 16ths of the hook | 8ths of both thumbs, runs of 16ths | both thumbs nearly all the time |
 | plays | the notes of the tune **on the beat**, first of all 1 and 3; the kick or snare there when the tune rests | + the tune's 8ths in the hook | the whole rhythm of the hook; drums in the holes | the tune nearly whole + the strongest drums | tune whole + drums, doubles on the accents | everything |
 | off the beat | only the hook's own accent, alone, never two in a row; the place before and after it free | the hook's | free, in figures that return | free | free | free |
-| **cuts per second, aim** | 1.1-1.45 | 2.1-2.5 | 3.3-3.8 | 4.5-5.0 | 5.8-6.6 | 7.0-7.8 |
-| …slow songs: 104 · 110 · 123 · 130 BPM | the same | the same | the same | 4.1 · 4.4 · 4.8 · 4.8 | 5.0 · 5.3 · 5.9 · 6.2 | 5.9 · 6.2 · 7.0 · 7.4 |
+| **cuts per second, aim** (song of 140 BPM) | 1.3-1.5 | 1.8-2.0 | 2.7-3.0 | 3.5-3.9 | 4.4-4.9 | 5.5-6.3 |
+| …drum and bass, 170 BPM and above | 1.4-1.6 | 2.1-2.4 | 3.0-3.3 | 3.9-4.3 | 5.1-5.5 | 6.3-6.8 |
+| …slow songs, below 120 BPM | the same | the same | 2.5-2.8 | 3.2-3.6 | 4.1-4.6 | 5.1-5.8 |
 | rest (before a strong stroke, never in its place) | 3 free beats every 8 bars or so | 1-2 free beats every 4 bars | 1 free beat every 8 bars | same | half a beat is enough | same |
 
-The client found the first charts written with this page «un pochino troppo semplici»: **a clearer rhythm must not cost cuts**. Stay in the upper half of these ranges from Medium up (Easy stays open to everybody). All songs are to have Insane; if the music really has not the strokes for it, say so instead of inventing them.
+The client found the first charts written with this page «un pochino troppo semplici»: and then the fuller ones heavy and not beautiful. **What makes a level hard is its peaks and its wide gestures, not its average** (§3.16). Never above these ranges. All songs are to have Insane; if the music really has not the strokes for it, say so instead of inventing them.
 
 - **Pace.** In a phrase choose one wait (2 beats, 1 beat, an 8th) and keep it for at least 4 cuts. Change it at the half or end of the phrase, or for the hook. `x...x...x...x...` is never boring on Easy if arrows and lanes follow the tune; `x...x.....x.x...` always sounds random.
 - **But not a metronome.** The same row of beats under every song is the other way to fail: the hook must be recognisable from the cuts alone, even on Easy. Where the hook is off the beat, put the cut on the hook and not on the nearest beat. [Y]
@@ -188,7 +189,7 @@ The limits of version 4 for `again` stay; a bar that the music repeats must be *
     python3 tools/ear.py <song> --check
     node tests/playable.mjs maps/<song>.*.json && node tests/bot-check.mjs maps/<song>.*.json
 
-`--try` writes `# charting: 3` and `# ladder: 2` in the plans by itself. `node tests/playable.mjs` and `node tests/bot-check.mjs` on the written charts close the work. What the simulated players should do: average player 99 % or more on Easy and Medium, 97-100 on Hard and Expert, 75-90 on Expert+, 60-78 on Insane; the good one 99 or more up to Expert+, 93-99 on Insane. "Too soft" on Expert is normal.
+`--try` writes `# charting: 3` and the ladder of the table in the plans by itself. `node tests/playable.mjs` and `node tests/bot-check.mjs` on the written charts close the work. What the simulated players should do: average player 99 % or more on Easy and Medium, 97-100 on Hard and Expert, 80-96 on Expert+, 60-90 on Insane; the good one 99 or more up to Expert+, 93-99 on Insane. "Too soft" on Expert is normal.
 
 ### Step 9. Somebody else reads it
 Whoever did not write the chart answers, with bar numbers, from the score and the tables:
