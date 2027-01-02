@@ -4,13 +4,15 @@ In the maps that people love the line walks from hand to hand, and only now and 
 of sharing it that keeps that, and that lets both thumbs come down together on the doubles."""
 
 
-def share(line, step, free=.2, hand=.2, split=(4.0, 9), keep=False):
+def share(line, step, free=.2, hand=.2, split=(4.0, 9), keep=False, clock=None):
     """line: [(16th from the start, 'two' | 'one', 'L' | 'R' | None, want: 'D' | 'U' | None)] in order; step = seconds of a 16th.
     -> [(16th, 'L' | 'R' | 'LR', reset)]
     Both thumbs can only go the same way on a double when the single cuts since the last one are even, whoever makes them: where they are
     odd, a double without an arrow of its own may be cut by one thumb, or a stroke on a first or third beat by both (free = room it needs).
     keep: on the three top levels a double on a first or third beat is given up last of all (the line '# doubles: keep' in the song sheet).
+    clock: 16th -> second, for songs in threes or with swing ('# clock: real' in the song sheet); without it every 16th lasts the same.
     split = (cost of one up and one down, room it needs): none on Easy, four doubles in ten on the top levels of loved maps; on a first beat both come down."""
+    now = clock or (lambda k: k * step)
     START = (None, None, 0, 0, None, 0)                   # last 16th of L, of R, next way of L, of R (0 down), who cut last, how many L more than R
     best = {START: (0.0, ())}
     # the bar before this one with the same strokes: its thumbs come back, as they were or exchanged
@@ -22,13 +24,13 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9), keep=False):
     like = {n: next((n - b for b in (2, 4, 1, 8, 12, 3, 6, 16, 28) if bars.get(n - b) == bars[n]), None) for n in bars}
     for i, (k, kind, who, want) in enumerate(line):
         new = {}
-        quiet = (k - line[i - 1][0]) * step if i else 9
+        quiet = now(k) - now(line[i - 1][0]) if i else 9
         o = like[k // 16]
         again = o is not None and k // 16 - o >= 12               # a whole part comes back: its thumbs exchanged, so that it is not the same road twice
         ref, head = (at[16 * o + k % 16], (first[o], first[k // 16])) if o is not None else (None, None)
         for (l, r, wl, wr, last, lean), (c0, path) in best.items():
             last_two = last == 'LR'
-            open_ = lambda i, room: quiet >= room and (i + 1 == len(line) or (line[i + 1][0] - k) * step >= room)
+            open_ = lambda i, room: quiet >= room and (i + 1 == len(line) or now(line[i + 1][0]) - now(k) >= room)
             wide = open_(i, free)
             for h in ([who] if who else ['L', 'R'] + (['LR'] if wide and i > 3 and k % 8 == 0 else []) if kind == 'one' else ['LR'] if want else ['LR', 'L', 'R']):
                 for reset in ((False, True) if quiet >= 8 * step - 1e-6 and i else (False,)):
@@ -38,7 +40,7 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9), keep=False):
                             continue
                         c += 4
                     c += (2.6 if keep and split[0] == 0 and k % 8 == 0 else 1.1) if kind == 'two' and h != 'LR' else 1.5 if kind == 'one' and h == 'LR' else 0
-                    gap = lambda p: (k - p) * step if p is not None else 9
+                    gap = lambda p: now(k) - now(p) if p is not None else 9
                     if h == 'LR':
                         if min(gap(l), gap(r)) < max(free, hand):
                             continue

@@ -1430,7 +1430,8 @@ def check_runs(hits, diff, R, R_, g, m, st):
         return
     runs, cur = [], [hits[0]]
     for h in hits[1:]:
-        if g.neighbours(cur[-1]['p'], h['p'], step):
+        # ladder 3: on Expert and above thirds of a beat are no run of 16ths (each thumb has two of them, .30 s, as with the 8ths of a fast song)
+        if g.neighbours(cur[-1]['p'], h['p'], step) and not (m.get('ladder', 1) > 2 and diff in ('expert',) + TOP and g.in_three(h['p'])):
             cur.append(h)
         else:
             runs.append(cur)

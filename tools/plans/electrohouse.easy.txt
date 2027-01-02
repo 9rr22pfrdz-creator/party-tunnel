@@ -1,104 +1,92 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/electrohouse.txt (and the song sheet stands there): change it there, not here
-# ear: last - 76:04 is the last stroke: at 139.56 s only a soft piano note sounds under the crash, and at 139.70 s the crash is cut off, which is no stroke
-# ear: swell - only 50-53 is really calm and it is thinned to four cuts; build, drop and melody follow without a pause, and a bar of three has room for ten to twelve cuts where a straight one has sixteen
-@ L V 01-02 | R V 01-02
+# ear: swell - only the intro, 36-41 and 50-55 are calm and they are thinned; build, drop and melody follow without a pause, and a bar of three has room for ten to twelve cuts where a straight one has sixteen
+@ L V | R V
  1 | 4 | 8
  2 | 0 | 8
  3 | 0 | 8
+@ L W | R W
  4 | 4 | 4
  5 | 0 | 8
- 6 | 0 12 | 8
- 7 | 8 | 0
-@ L V 00-01 | R V 00-01
+ 6 | 0 | 8
+ 7 | 0 8 | 4
+@ L VW | R VW
  8 | 8 | 0 8
  9 | 0 | 8
 10 | 0 8 | 4
-11 | 4 | 0 8
-12 | 4 | 8
+11 | 0 | 8
+12 | - | 4
 13 | 0 | 8
 14 | 0 8 | 4
-15 | 4 | 0 8
-@ L V 01-02 | R V 00-01
-16 | 4 | 8
+15 | 0 | 8
+16 | 4 | 12
 17 | 0 | 8
-18 | 0 8 | 4
-@ L V 00-01 | R V 01-02
-19 | 4 | 0 8
-@ L V 01-02 | R V 01-02
-20 | 4 | 8
+18 | 4 | 0 8
+19 | 0 | 8
+@ L V | R V
+20 | 4 | 4
 21 | 0 | 8
-22 | 0 8 | 4
-23 | 8 | 0 12
-@ L V 00-01 | R V 00-01
-24 | 0 8 | 4
-25 | 8 | 0
-26 | 4 | 0 8
-27 | 0 8 | 4
-28 | 8 | 4
-29 | 8 | 0
-30 | 4 | 0 8
-31 | 0 8 | 4
-@ L V 00-01 | R V 01-02
-32 | 8 | 4
-33 | 8 | 0
-34 | 4 | 0 8
-@ L V 01-02 | R V 00-01
-35 | 0 8 | 4
-@ L V 01-02 | R V 01-02
-36 | 8 | 4
-37 | 8 | 0
-38 | 8 | 0
-39 | 8 | 4 12
-40 | 0 8 | 4 12
-41 | 0 8 | 4
-@ L V 00-01 | R V 01-02
-42 | 8 | 0 8
-43 | 0 | 8
-44 | 0 8 | 4
-@ L V 01-02 | R V 00-01
+22 | 8 | 0 12
+23 | 0 | 8
+@ L W | R W
+24 | 0 8 | 8
+25 | 0 | 8
+26 | 0 8 | 4
+27 | 0 | 8
+28 | - | 4
+29 | 0 | 8
+30 | 0 8 | 4
+31 | 0 | 8
+@ L VM | R VM
+32 | - | 4
+33 | 0 | 8
+34 | 0 | 8
+35 | 0 | 8
+@ L V | R V
+36 | 4 | 4
+37 | 0 | 8
+38 | 0 | 8
+39 | 0 8 | 4
+40 | 8 | 0
+41 | 0 | 4
+@ L VW | R VW
+42 | 0 8 | 8
+43 | 8 | 0
+44 | 4 | 0 8
 45 | 8 | 0
-46 | 8 | 4
-47 | 8 | 0
+46 | - | 4
+47 | 0 | 0 8
 48 | 4 | 0 8
-@ L V 00-01 | R V 01-02
-49 | 0 8 | 4
-@ L V 00-01 | R V 00-01
-50 | 8 | 4
-51 | 8 | 0
-52 | 8 | 0
-53 | 8 | 0
-54 | 8 | 0
-55 | 4 | 0 8
-56 | 0 | 8
+49 | 0 8 | -
+@ L V | R V
+50 | - | 4
+51 | 0 8 | -
+52 | 0 8 | -
+53 | - | 0
+54 | - | 0 8
+55 | - | 0 8
+56 | 0 8 | -
 57 | 0 8 | 4
-@ L W 01-02 | R V 01-02
-58 | 8 | 4
-59 | 4 | 0 8
-@ L V 01-02 | R W 01-02
+@ L VM | R VM
+58 | 8 | 0 8
+59 | 0 | 8
 60 | 0 8 | 4
-@ L W 01-02 | R V 01-02
 61 | 8 | 0
-62 | 8 | 4
-63 | 4 | 0 8
-@ L V 01-02 | R V 01-02
-64 | 0 | 8
-65 | 4 12 | 8
-66 | 8 | 0 12
-67 | 0 8 | 4
-@ L V 01-02 | R W 01-02
-68 | 4 | 0 8
-@ L W 01-02 | R V 01-02
-69 | 0 | 8
-70 | 0 8 | 4
-@ L V 01-02 | R W 01-02
-71 | 4 | 0 8
-@ L W 01-02 | R V 01-02
-72 | 4 | 8
+62 | 4 | -
+63 | 8 | 0
+64 | 4 | 0 8
+65 | 0 | 8
+@ L V | R V
+66 | 0 | 8
+67 | 0 | 4
+@ L WM | R WM
+68 | 0 8 | 8
+69 | 8 | 0
+70 | 4 | 0 8
+71 | 0 | 8
+72 | - | 4
 73 | 0 | 8
 74 | 0 8 | 4
-@ L V 01-02 | R W 01-02
-75 | 4 | 0 8
-@ L W 01-02 | R V 01-02
-76 | 4:D0 | 4:D0
+75 | 8 | 0 8
+76 | 4 | 4

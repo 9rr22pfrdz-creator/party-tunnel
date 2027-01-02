@@ -816,43 +816,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/bigbeat.easy.json",
-          "noteCount": 194,
-          "level": 2
+          "noteCount": 164,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/bigbeat.normal.json",
-          "noteCount": 330,
+          "noteCount": 284,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/bigbeat.hard.json",
-          "noteCount": 482,
+          "noteCount": 392,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/bigbeat.expert.json",
-          "noteCount": 658,
-          "level": 10
+          "noteCount": 505,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/bigbeat.expertplus.json",
-          "noteCount": 806,
+          "noteCount": 639,
           "level": 12
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/bigbeat.insane.json",
-          "noteCount": 940,
-          "level": 14
+          "noteCount": 745,
+          "level": 13
         }
       ]
     },
@@ -1005,43 +1005,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/electrohouse.easy.json",
-          "noteCount": 190,
+          "noteCount": 166,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/electrohouse.normal.json",
-          "noteCount": 312,
+          "noteCount": 292,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/electrohouse.hard.json",
-          "noteCount": 498,
-          "level": 7
+          "noteCount": 398,
+          "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/electrohouse.expert.json",
-          "noteCount": 592,
+          "noteCount": 518,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/electrohouse.expertplus.json",
-          "noteCount": 684,
-          "level": 10
+          "noteCount": 592,
+          "level": 11
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/electrohouse.insane.json",
-          "noteCount": 796,
-          "level": 13
+          "noteCount": 662,
+          "level": 12
         }
       ]
     },

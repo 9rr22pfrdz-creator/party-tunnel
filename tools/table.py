@@ -73,7 +73,7 @@ def read(song, path=None):
     """{level: {'bars': {n: (left, right)}, 'style': {n: (left, right)}, 'ear': [lines]}} for the levels that are there, lowest first"""
     with open(path or os.path.join(TABLES, song + '.txt'), encoding='utf-8') as f:
         text = f.read()
-    keep = '# doubles: keep' in text.splitlines()
+    keep, real = ('# %s' % x in text.splitlines() for x in ('doubles: keep', 'clock: real'))
     levels, now, common = {}, None, {'bars': {}, 'style': {}, 'ear': [], 'x': {}}
     for i, line in enumerate(text.splitlines(), 1):
         m = re.match(r'\[(\w+)\]\s*$', line)
@@ -121,7 +121,7 @@ def read(song, path=None):
             line = [(16 * n + int(m[1]), 'two' if m[2] else 'one', m[3] or None, m[4]) for n in sorted(d['line']) for m in d['line'][n]]
             d['bars'], d['x'] = {n: ([], []) for n in d['line']}, {n: False for n in d['line']}
             for k, who, reset in share(line, float(np.median(np.diff(P))), R['doubleFree'] - .003, R['handGap'] - .003,
-                                         ({'easy': 4.0, 'normal': .8, 'hard': .3}.get(lv, 0), R['splitFree'] - .003), keep):
+                                         ({'easy': 4.0, 'normal': .8, 'hard': .3}.get(lv, 0), R['splitFree'] - .003), keep, (lambda k: float(P[k])) if real else None):
                 for h in who:
                     d['bars'][k // 16]['LR'.index(h)].append('%d%s' % (k % 16, ':D' if reset else ''))
         style = {**common['style'], **d['style']}
