@@ -1,89 +1,60 @@
-# Dubstep, Facile: the Medio with things taken away (every hit exists there). A beat between two hits, always: at this speed an 8th is
-# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
-# too fast. The song is described at the top of the hard score.
-# One thumb is the drums: DUM (0, down), TSCHAK (8, up), in the verse and in the drops. The other answers, and WHERE it answers tells the
-# parts apart:
-#   verse   nobody answers yet: one thumb shows DUM TSCHAK, the other comes in with the chords (10)
-#   drop A  before the snare, on 4: the growl. The first one (17, 33) is two links up. The wub (18-19) goes out and in, sideways.
-#           In 20 the thumbs swap
-#   drop B  after the snare, on 12: the note that leads to the next kick, down and up; the second time out and in
-#   last    on 4 again, and in every second bar (45, 49, 51) on 12 too: a cut on every beat. The thumbs swap in 48, half way. The fill
-#           (51) is the four big hits of the drums, left and right in turn
-#   slam    first kick of the three drops: both thumbs from the top. The snare follows, alone
-#   builds  one cut, then two, then three (13-15: one, two, two). In 31 and 43 both thumbs sweep up on the one, where the drums stop, and
-#           wait up there for the slam while the synth rises
-# Doubles: the first kick, the slams, the brass (open), the sweeps, the end. Arrows up and down, sideways where the thumb has a long time.
-# Rests: 12, 13, the end of 15, 23, 28, 31, 35, 40, 43, 52, 53. Bar 23 (35) keeps the kick on 10, the one that leads to drop B.
-
-drum   = 0 D00, 8 U01
-slam   = 0 D02, 8 U01
-sweep  = 0 U00
-
-# intro: the tune, one note for each thumb
- 1 | -                      | 4 D01
- 2 | 0 D02                  | 8 U01
- 3 | 0 U01                  | -
-# the first kick; the tune says the same thing twice: 0 8 | 0
- 4 | 0 D00, 8 U02           | 0 D00
- 5 | 0 D01                  | -
- 6 | 8 U01                  | 0 U02
- 7 | -                      | 0 D01
-# verse: left = drums; then the right thumb comes in with the chords
- 8 | drum                   | -
- 9 | drum                   | -
-10 | 0 D00                  | 8 U01
-11 | 12 O01                 | 0 D11, 8 U01
-12 | -                      | 0 D00
-13 | 0 D00                  | -
-# build; both thumbs end high...
-14 | -                      | 0 U01, 8 D01
-15 | 0 U01                  | 4 U01
-# ...drop 1 A, the slam: left = drums
-16 | slam                   | 0 D02
-17 | drum                   | 4 U11
-18 | drum                   | 12 O11
-19 | drum                   | 4 I01
-# right = drums
-20 | 4 D11                  | drum
-21 | 4 U01                  | drum
-22 | 0 DO01, 12 U02         | 0 DO01, 8 U01
-23 | -                      | 0 D00, 10 U01
-# drop 1 B: left = drums
-24 | drum                   | 12 D11
-25 | drum                   | 12 U02
-26 | drum                   | 12 D11
-27 | drum                   | 12 U02
-# build
-28 | 0 D01                  | -
-29 | 8 O11                  | 0 D02
-30 | 4 I01                  | 0 U01, 8 D01
-31 | sweep                  | sweep
-# drop 2 A
-32 | slam                   | 0 D02
-33 | drum                   | 4 U11
-34 | 0 DO01, 8 U01          | 0 DO01, 12 U02
-35 | 0 D00, 10 U01          | -
-# drop 2 B: right = drums
-36 | 12 O11                 | drum
-37 | 12 I01                 | drum
-38 | 12 O11                 | drum
-39 | 12 I01                 | drum
-40 | -                      | 0 D01
-41 | 0 D02                  | 8 O11
-42 | 0 U01, 8 D01           | 4 I01
-43 | sweep                  | sweep
-# last drop: right = drums, left = growl and voice
-44 | 0 D02                  | slam
-45 | 4 U11, 12 D02          | drum
-46 | 4 U11                  | drum
-47 | 4 O11                  | drum
-# the parts swap
-48 | drum                   | 4 D11
-49 | drum                   | 4 U01, 12 D02
-50 | drum                   | 4 U11
-51 | drum                   | 4 D11, 12 U01
-# the last kick, the piano, the end
-52 | 0 D00                  | -
-53 | 0 U02                  | -
-54 | 0 D02                  | 0 D02, 8 U01
-55 | 0 U01, 8 D01           | 8 D01
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/dubstep.txt (and the song sheet stands there): change it there, not here
+# ear: swell - the song has the same slow pulse, kick 0 and snare 8, from bar 4 to the end: what changes is the weight, not the number of beats that a beginner can follow
+# ear: again - the record comes back after 12 bars (33-43 = 21-31) and after 16 (44 = 32, 45 = 33), and this count looks back 1, 2, 4 and 8 bars only; inside a phrase the question and the answer have two rhythms of their own
+ 1 | -                                          | 8 D01
+ 2 | 0 D01                                      | 8 U02
+ 3 | 8 U02                                      | -
+ 4 | 0 D01                                      | 0 D01, 8 U02
+ 5 | 0 U01                                      | 8 D01
+ 6 | 0 D00                                      | 8 U02
+ 7 | 0 U01                                      | 8 D01
+ 8 | 0 D00                                      | 8 U02
+ 9 | 0 U01                                      | 8 D01
+10 | -                                          | 8 U02
+11 | 0 D00                                      | 8 D01
+12 | 0 U01                                      | 8 U02
+13 | 0 D01, 8 U02                               | 0 D01
+14 | 8 D01                                      | 4 U02
+15 | 4 U02                                      | 0 D01, 8 U02
+16 | 0 D01, 8 U02                               | 0 D01
+17 | 0 D01, 8 U01                               | 4 U01
+18 | 8 D00                                      | 0 D00
+19 | 8 U01                                      | 0 U01
+20 | 8 D00                                      | 0 D00
+21 | 4 U01                                      | 0 UI01
+22 | 0 D01                                      | 0 D11, 8 U02
+23 | 0 UI02                                     | 4 D01
+24 | 0 D01, 12 U02                              | 8 U01
+25 | 8 D01                                      | 0 D01
+26 | 8 U01                                      | 0 U02, 12 D01
+27 | 0 D00, 8 U01                               | 4 U02
+28 | 0 D01                                      | 0 D01, 8 U01
+29 | 4 U02                                      | 0 D00, 8 U01
+30 | 0 D01                                      | 8 D00
+31 | 0 U01                                      | 4 U01
+32 | 0 D00, 8 U01                               | 0 D00
+33 | 0 D00, 8 U01                               | 4 U01
+34 | 0 D01, 8 U02                               | 0 D01
+35 | 4 D01                                      | 0 U02
+36 | 8 U01                                      | 0 D01, 12 U02
+37 | 0 D01                                      | 8 D01
+38 | 0 U02, 12 D01                              | 8 U01
+39 | 4 U02                                      | 0 D00, 8 U01
+40 | 0 DO01, 8 U01                              | 0 DO01
+41 | 0 D00, 8 U01                               | 4 U02
+42 | 8 D00                                      | 0 D01
+43 | 4 U01                                      | 0 U01
+44 | 0 D01, 8 U02                               | 0 D00
+45 | 0 D01, 8 U02                               | 4 U01
+46 | 8 D01                                      | 0 D00
+47 | 8 U01                                      | 0 U01
+48 | 0 D00                                      | 0 D01, 8 U02
+49 | 4 U01                                      | 0 D01, 8 U02
+50 | 0 D00                                      | 8 D01
+51 | 0 U01                                      | 4 U01
+52 | 0 D01, 8 U02                               | 0 D01
+53 | 0 D01, 8 U02                               | 4 U02
+54 | 0 D01                                      | 0 D01, 8 U02
+55 | 0 U02, 8 D01                               | 8 D01

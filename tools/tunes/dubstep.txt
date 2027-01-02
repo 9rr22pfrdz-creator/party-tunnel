@@ -1,0 +1,63 @@
+# Gravity Bloom: what one would hum, written down by eye from the separate tracks laid on the finished song (constant-Q pictures over the 16ths), 2 January 2027.
+# tools/tune.py takes this instead of the machine's ear: the kick and the snare push every synth down and the machine read the way back as strokes one 16th late,
+# and it had no growl at all, which is the tune of the drops. The growl is written with its brightness as pitch: closed E4, open B4.
+# The idea of the song: in the calm parts a high note on every beat and a low B between; in the drops a growl that opens (0, 2, 4), the snare, a voice that answers.
+# bar | step:note-length ...      bar = bar: the same notes.      Octave as in the picture: the shape counts, not the octave.
+# 33 45 49: the voice is struck on 0, 2.67, 4, 6.67 (thirds of a beat, slow attack: full at 3.0 and 7.0); 46:8-47:8 and 50:8-51:0: thirds too, written on the 16th where
+# each one is at full strength (4, then 5.33 = 6, 6.67 = 7). 7:9.33 and 7:10.67 are thirds with a sharp attack: they have no 16th and are left out.
+0 | 0:G5-2 2:F#4-2 4:G5-2 6:B4-2 8:B5-2 10:B4-2 12:G5-2 14:F#5-2
+1 | 0:B5-2 2:B4-2 4:F#5-2 6:B4-2 8:B5-2 10:B4-2 12:D5-4
+2 | 0:B5-2 2:F#4-2 4:F#5-2 6:B4-2 8:B5-2 10:B4-2 12:F#5-2 14:E5-2
+3 | 0:C5-2 2:B4-2 4:C6-2 6:C6-2 8:C6-8
+4 | 0:E4-2 2:E4-2 4:B4-4 8:B5-2 10:B4-2 12:G5-2 14:A5 15:A5
+5 | 0:B5-2 2:D6-2 4:D6-4 8:B5-2 10:B4-2 12:A5-2 14:A5-2
+6 | 0:A5-2 2:A5-2 4:A5-2 6:G5-2 8:A5-2 10:B5-2 12:G5-2 14:F#5-2
+7 | 0:E5-2 2:C5-2 4:E5-2 6:E5-2 8:E5-4 12:E5-2 14:E5-2
+8 | 0:E4-8 8:E5-6 14:C5-2
+9 | 0:E4-8 8:F#5-6 14:D5-2
+10 | 0:E4-8 8:G5-2 10:G5-2 12:G5-2 14:G5-2
+11 | 0:A5-2 2:A5-2 4:A5-2 6:A5-2 8:B5-2 10:B5-2 12:B5-2 14:D5-2
+12 | 0:E4-8 8:B5-6 14:A5-2
+13 | 0:E4-8 8:D6-8
+14 | 0:E5-2 2:B5-2 4:E5-2 6:B5-2 8:B5-2 10:E5-2 12:B5-2 14:B5-2
+15 | 0:E5-2 2:E5-2 4:E5-2 6:B5-2 8:B5-2 10:B5-2 12:E4 13:E4 14:E4 15:E4
+16 | 0:E4-2 2:E4-2 4:B4-4 8:B5-6 14:A5-2
+17 | 0:A5-4 4:A5-4 8:D6-4 12:F#5-2 14:E5-2
+18 | 0:E4-2 2:E4-2 4:B4-4 8:C6-2 10:C6-2 12:C6-2 14:C6-2
+19 | 0:C6-2 2:C6-2 4:C6-2 6:C6-2 8:C6-4 12:A5-2 14:B5-2
+20 = 16
+21 | 0:A5-4 4:A5-4 8:D6-4 12:A5-2 14:E5-2
+22 | 0:E5-6 6:G5-2 8:E5-2 10:E5-2 12:B5-2 14:E5-2
+23 | 0:A5-2 2:E5-2 4:B5-2 6:E5-2 8:A5-2 10:E5-2 12:G5-2 14:E5-2
+24 | 0:B4-3 3:E5-3 6:G5-2 8:B5-2 10:F#5-2 12:G5-2 14:A5-2
+25 | 0:B5-2 2:F#5-2 4:G5-2 6:A5-2 8:B5-2 10:F#5-2 12:G5-2 14:A5-2
+26 = 25
+27 | 0:C6-2 2:B5-2 4:A5-2 6:B5-2 8:C6-2 10:B5-2 12:A5-2 14:B5-2
+28 | 0:B5-2 2:E5-2 4:G5-2 6:A5-2 8:B5-2 10:F#5-2 12:G5-2 14:A5-2
+29 = 25
+30 = 25
+31 | 0:E4 1:E4 2:E4 3:E4 4:C5-2 6:C5-2 8:C6-2 10:C6-2 12:C6-2 14:B5-2
+32 | 0:E4-2 2:E4-2 4:B4-4 8:G5-8
+33 | 0:F#5-3 3:F#5 4:F#5-3 7:F#5 8:D6-4 12:A5-2 14:E5-2
+34 = 22
+35 = 23
+36 = 24
+37 = 25
+38 = 25
+39 = 27
+40 = 28
+41 = 25
+42 = 25
+43 = 31
+44 = 32
+45 | 0:F#5-3 3:F#5 4:F#5-3 7:F#5 8:D6-4 12:B5-4
+46 | 0:E4-2 2:E4-2 4:B4-4 8:E5-3 11:E5 12:E5-2 14:E5-2
+47 | 0:E5-2 2:E5 3:E5 4:E5-2 6:E5-2 8:E5-4 12:A5-4
+48 = 32
+49 = 45
+50 | 0:E4-8 8:E5-3 11:E5 12:E5-2 14:E5-2
+51 | 0:E4-4 4:B4-4 8:A5-2 10:A5-2 12:A5-2 14:A5-2
+52 | 0:E5-4 4:G5-2 6:B4-2 8:B5-2 10:B4-2 12:G5-2 14:F#5-2
+53 | 0:G4-2 2:B4-2 4:F#5-2 6:B4-2 8:B5-2 10:B4-2 12:D5-2 14:E5-2
+54 | 0:G5-8 8:E5-8
+55 | 0:E5-8 8:E5-8
