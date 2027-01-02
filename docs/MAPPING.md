@@ -378,6 +378,8 @@ The hit code accepts any arrow within 67.5° as soon as its window opens. If B s
 A real swipe is longer than the arrow. An inward stroke that ends on an inner lane also reaches the other thumb's inner lane, one row up or down included, while that note's window is already open. So the search never puts there a note whose arrow (± 45°) agrees with the stroke before `windowEarly` + 0.10 s (**0.34 / 0.32 / 0.30 / 0.265 s**), and avoids the same with one lane more in between. The validator swipes from 75 px before to 95 px after the slot at 1300 px/s, against both hit circles of the game (slot and flying note), on 844 × 390, 390 × 844 and 667 × 375: a note cut > 0.10 s early that way is a W. [M: 78 → 13 notes in the 24 charts that longer and faster strokes could steal]
 
 ### 4.4 The speed of the blocks, song by song (research of 1 January 2027; in the game since 1.11.0)
+
+*Since 1.16.0 (ladder of six):* in a slow song the "usual" number of notes is the aim at that tempo (`aim_sps`), not the one of the table: before, a song at 104 BPM had few notes, so its blocks came slow twice over, and Expert+ was as slow as Expert (1.6 s in sight). Now 1.45 s there, 1.1 on Insane.
 Asked by the client: in Beat Saber songs of the same difficulty do not run at the same speed; what decides it, and should some of ours run slower. Trial to choose by hand: `docs/prototipi/velocita/` (also `consiglio.mjs`, `suoni.py`).
 
 - **Two separate things.** The speed of the blocks (ours: `leadTime`, the seconds a block stays in sight) is not the number of notes. Slower blocks do not make room for more notes: that is set by the thumbs (§2). They put the same notes closer

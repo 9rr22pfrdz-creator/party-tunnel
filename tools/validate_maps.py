@@ -253,7 +253,8 @@ def lead_of(level, bpm, times, base=None, ladder=1):
     songs come faster. Their averages are log(time) ~ -0.25 log(notes/s) - 0.15 log(BPM); here twice as much, which is how far single maps go."""
     base = LEAD_BASE2.get(level) if ladder > 1 and level in LEAD_BASE2 else (base or read_config_leadtimes())[level]
     nps = len(times) / max(1.0, max(times) - min(times))
-    k = ((LEAD_NPS2 if ladder > 1 else LEAD_NPS)[level] / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
+    usual = LEAD_NPS2[level] * aim_sps(level, bpm) / rules_of(level, 2)['sps'] if ladder > 1 else LEAD_NPS[level]      # a slow song has fewer, by tempo
+    k = (usual / nps) ** 0.5 * (LEAD_BPM / bpm) ** 0.3
     return round(base * min(1.22, max(0.88, k)) / 0.05) * 5 / 100
 
 

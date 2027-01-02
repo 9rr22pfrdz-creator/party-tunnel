@@ -73,7 +73,8 @@ for (const c of charts) {
   test(`chart: ${c.file} all cut by the bot, no overlapping windows`, () => {
     const map = loadJSON(c.file);
     eq(map.song, c.song, 'song id'); eq(chartDifficulty(map), c.diff, 'difficulty id');
-    ok(map.leadTime >= 0.85 * DIFFICULTY[c.diff].leadTime && map.leadTime <= 1.24 * DIFFICULTY[c.diff].leadTime, `leadTime ${map.leadTime} near the one of the level`);
+    const mid = map.ladder > 1 && c.diff === 'expertplus' ? 1.3 : DIFFICULTY[c.diff].leadTime;       // LEAD_BASE2 in tools/validate_maps.py
+    ok(map.leadTime >= 0.85 * mid && map.leadTime <= 1.24 * mid, `leadTime ${map.leadTime} near the one of the level`);
     chartChecks(map, c.diff, DIFFICULTY[c.diff].windowEarly);
   });
 }
