@@ -1,0 +1,155 @@
+# Midnight Cowbell (phonk, 130 BPM, 48 bars, a 16th = 0.115 s, bar line right). Tune by hand in tools/tunes/phonk1.txt.
+# THE COWBELL 3 6 10 14, D D D# C, the same in every drop bar: one thumb. THE KICK 0 4 8 12, claps 4 12: the other thumb. Together 0 3 4 6 8 10 12 14: this figure is the song.
+# From 20 the drums add the ghost on 2: the gallop 2 3 4.
+#
+#  2-7    the pad and the bell alone, 0 3 6 9 12 14 | 0 3 6 10 12 14.   8-11 verse, the kick under it; 11 drum fill
+#  12-19  DROP 1; 15 stops on the 10, from 19:06 the drums are silent and the bell goes on.   20-23 fuller, with the gallop
+#  24-27  no drums: the bell; 26 blows on the beat, 27 run up, a hole.   28-39 DROP 2, the same, both thumbs on the claps; 36-39 THE PEAK
+#  40-43  as 24-27.   44-47 last drop; last stroke 47:14, both straight down
+# Easy = kick 0 8.  Medium adds the bell on 6 and 14: 0 6 8 14, twice the same half bar.  Hard has the whole bell.
+# doubles: keep
+# ladder: 3
+
+[all]
+@ 1-7,24-27,40-43 | V | V
+@ 8-11 | M | M
+@ 12-19 | W | W
+@ 20-23,44-48 | VW | VW
+@ 28-35 | VM | VM
+@ 36-39 | WM | WM
+
+[insane]
+# ear: runs - the 3 of the bell and the kick on 4: the pair begins with the bell; from 20 the gallop 2 3 4 begins on the 8th
+# ear: again - every four bars the last one stops short (11 15 19 23 27 31 35 39 43) and every eight the drums change; inside, the bars are equal
+# ear: swell - the drops are of one loudness from 12 to 39; the calm bars (2-7, 24-27, 40-43) have half the cuts
+2 | 0 6 10 14
+3 | 0 3 6 10 12 14
+4 | 0+ 3 6 9 12 14
+5 | 0+ 3 6 10 12 14
+6 | 0+ 3 6 9 12+ 14
+7 | 0 3 6 8 10 12+
+8,10 | 0+ 3 4 6 8 9 12+ 14
+9 | 0+ 3 4 6 8 10 12+ 14
+11 | 0 3 4 8 12+
+12 | 0+:D 3 4+ 6 8 10 12+ 14
+13,14,16,17,18 | 0+ 3 4+ 6 8 10 12+ 14
+15,31 | 0+ 3 4+ 6 8 10+
+19,35 | 0+ 3 4+ 6 10 12 14
+20 | 0+:D 2 3 4+ 6 8+ 10 12+ 14
+21,22 | 0+ 2 3 4+ 6 8+ 10 12+ 14
+23,39 | 0+ 2 3 4+ 6 8 10+ 12+
+24,40 | 0+ 3 6 10 14
+25,41 | 0+ 3 6 10 12
+26,42 | 0+ 2 4+ 6 8+ 10 12+ 14
+27,43 | 0 2 4 6 8 10 12+
+28 | 0+:D 3 4+ 6+ 8 10+ 12+ 14
+29,30,32,33,34 | 0+ 3 4+ 6+ 8 10+ 12+ 14
+36,44 | 0+:D 2 3 4+ 6+ 8+ 10+ 12+ 14
+37,38,45,46 | 0+ 2 3 4+ 6+ 8+ 10+ 12+ 14
+47 | 0+ 2 3 4+ 6 8+ 10 14+:D
+
+[expertplus]
+# ear: runs - the 3 of the bell and the kick on 4: the pair begins with the bell; from 20 the gallop 2 3 4 begins on the 8th
+# ear: again - every four bars the last one stops short (11 15 19 23 27 31 35 39 43) and every eight the drums change; inside, the bars are equal
+# ear: swell - the drops are of one loudness from 12 to 39; the calm bars (2-7, 24-27, 40-43) have half the cuts
+2 | 0 6 10 14
+3 | 0 3 6 10 12
+4 | 0+ 3 6 9 12 14
+5 | 0 3 6 10 14
+6 | 0 3 6 9 12 14
+7 | 0 3 6 8 12+
+8,10 | 0+ 3 6 8 9 12 14
+9 | 0+ 3 6 8 10 12 14
+11 | 0 4 8 12+
+12 | 0+:D 3 4 6 8 10 12+ 14
+13,14,17,18 | 0 3 4 6 8 10 12+ 14
+15,31 | 0 3 4 6 8 10+
+16 | 0+ 3 4 6 8 10 12+ 14
+19,35 | 0+ 3 4 6 10 12
+20 | 0+:D 2 3 4 6 8 10 12+ 14
+21,22 | 0+ 2 3 4 6 8 10 12+ 14
+23 | 0 2 3 4 6 8 10 12+
+24,25,40,41 | 0+ 3 6 10
+26,42 | 0+ 4 8+ 12 14
+27,43 | 0 2 4 6 8 12+
+28 | 0+:D 3 4+ 6 8 10 12+ 14
+29,30,32,33,34 | 0+ 3 4+ 6 8 10 12+ 14
+36,44 | 0+:D 2 3 4+ 6 8+ 10 12+ 14
+37,38,45,46 | 0+ 2 3 4+ 6 8+ 10 12+ 14
+39 | 0+ 2 3 4 6 8 10 12+
+47 | 0+ 2 3 4 6 8 10 14+:D
+
+[expert]
+# ear: runs - the 3 of the bell and the kick on 4: the pair begins with the bell; from 20 the gallop 2 3 4 begins on the 8th
+2 | 0 6 10
+3 | 0 3 6 10 12
+4,6 | 0 3 6 9 12
+5 | 0 3 6 10 14
+7 | 0 3 6 8
+8,10 | 0 3 6 8 12 14
+9 | 0 3 6 8 10 14
+11 | 0 4 8 12+
+12,20,28,36,44 | 0+:D 3 4 6 8 10 12+ 14
+13,14,17,18,29,30,33,34 | 0 3 4 6 8 10 12+ 14
+15,31 | 0 3 4 6 8 10+
+16,21,22,32,37,38,45,46 | 0+ 3 4 6 8 10 12+ 14
+19,35 | 0 3 4 6 10
+23,39 | 0 3 4 6 8 12+
+24,40 | 0+ 3 6 10
+25,41 | 0 3 6 10
+26,42 | 0 4 8 12 14
+27,43 | 0 4 6 8
+47 | 0 3 4 6 8 10 14+:D
+
+[hard]
+# ear: beat - the cowbell is the song and only falls between the beats, 3 6 10 14
+2,25,41 | 0 6 10
+3,5,19,35 | 0 3 6 10
+4,6 | 0 3 6 9 12
+7 | 0 3 6
+8,9,10 | 0 3 6 8 14
+11,27,43 | 0 4 8
+12,28 | 0+:D 3 6 8 10 14
+13,14,17,18,29,30,33,34 | 0 3 6 8 10 14
+15,31 | 0 3 6 10+
+16,32 | 0+ 3 6 8 10 14
+20,36,44 | 0+:D 3 6 8 10 12 14
+21,22,37,38,45,46 | 0 3 6 8 10 12 14
+23,39 | 0 3 6 8 12+
+24,40 | 0+ 6 10
+26,42 | 0 4 8 12
+47 | 0 3 6 8 10 14+:D
+
+[normal]
+# ear: pace - kick and bell: 0 6 8 14, twice the same half bar; each thumb waits half a bar, the two of them together six steps and then two
+# ear: beat - the cowbell is the song and only falls between the beats, 3 6 10 14
+# ear: tune - two of its four cuts are the bell, on 6 and 14, the other two the kick that carries it
+# ear: again - every four bars the last one stops short (11 15 19 23 27 31 35 39 43) and every eight the drums change; inside, the bars are equal
+# ear: hook - the 3 and the 10 of the bell would bring a third stroke into half a bar; Medium has the 6 and the 14, always
+2,7,19,25,35,41 | 0 6
+3,5,15,31 | 0 6 10
+4,6 | 0 6 12
+8,9,10,13,14,17,18,29,30,33,34 | 0 6 8 14
+11 | 0 8
+12,28 | 0+:D 6 8 14
+16,32 | 0+ 6 8 14
+20,36,44 | 0+:D 6 8 12 14
+21,22,37,38,45,46 | 0 6 8 12 14
+23,39 | 0 6 8
+24,40 | 0+ 6 10
+26,42 | 0 4 8 12
+27,43 | 0 4
+47 | 0 6 8 14+:D
+
+[easy]
+# ear: pace - kick and bell: 0 6 8 14, twice the same half bar; each thumb waits half a bar, the two of them together six steps and then two
+# ear: tune - Easy keeps the kick, 0 8; it has the bell where it is alone (2-6, 24-25, 40-41) and at the end of every phrase, on 6
+# ear: hook - the bell is off the beat in every drop bar; Easy stays on the kick and takes it at the end of every phrase
+2,11,27,43 | 0
+3,4,5,6,7,15,19,23,25,31,35,39,41 | 0 6
+8,9,10,13,14,17,18,26,29,30,33,34,42 | 0 8
+12,16,28,32 | 0+ 8
+20,36,44 | 0+ 8 12
+21,22,37,38,45,46 | 0 8 12
+24,40 | 0+ 10
+47 | 0 8 14+:D

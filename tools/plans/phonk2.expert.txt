@@ -1,0 +1,64 @@
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/phonk2.txt (and the song sheet stands there): change it there, not here
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+# ear: swell - the drops are of one loudness from 8 to 39; the calm bars (2-3, 12-13, 28-30, 40-42) have half the cuts
+# ear: runs - the 3 of the cowbell and the kick on 4: the pair begins with the bell; with the ghosts on 2 3 4 the run begins on the 8th
+@ L V | R V
+ 2 | 0 10 | 6
+ 3 | 3 8 | 0 6
+ 4 | 0 6 12 | 0 4 10
+ 5 | 4 10 | 0 6 12
+ 6 | 0 6 12 | 4 10 14
+ 7 | 0 4 8 12 | 0 4 8 12
+@ L W | R W
+ 8 | 0 3 6 10 | 0 4 8 12
+ 9 | 0 4 8 12 | 3 6 10 14
+10 | 0 4 8 12 | 3 6 10
+11 | 0 4 8 12 | 3 6 12
+@ L V | R V
+12 | 0 8 | 0 3 6 12
+13 | 0 6 14 | 3 8
+14 | 4 8 14 | 0 6 12
+15 | 4 8 | 0 6 10
+@ L VM | R VM
+16 | 0 3 6 10 12 | 0 4 8 12
+17 | 3 6 10 14 | 0 4 8 12
+18 | 3 6 10 12 | 0 4 8 12
+19 | 3 6 10 14 | 0 4 8 12
+20 | 3 6 10 14 | 0 4 8 12
+21 | 3 6 10 14 | 0 4 8 12
+22 | 3 6 12 | 0 4 8 12
+23 | 0 4 8 12 | 2 6 10 12
+@ L VW | R VW
+24 | 0 4 8 12 | 0 3 6 10 12 14
+25 | 0 3 6 10 14 | 0 4 8 12
+26 | 3 6 10 12 14 | 0 4 8 12
+27 | 3 6 12 | 0 4 8 12
+@ L V | R V
+28 | 0 3 10 | 0 6
+29 | 3 10 | 0 6
+30 | 3 10 | 0 6
+@ L W | R W
+31 | 0 4 8 12 | 0 2 6 10 14
+32 | 0 4 8 12 | 3 6 10 14
+33 | 0 4 8 12 | 3 6 10 14
+34 | 0 4 8 12 | 3 6 12
+35 | 2 6 10 12 | 0 4 8 12
+@ L WM | R WM
+36 | 0 3 6 10 12 14 | 0 4 8 12
+37 | 0 4 8 12 | 0 3 6 10 14
+38 | 0 4 8 12 | 3 6 10 12 14
+39 | 0 4 8 12 | 3 6 10 12
+@ L V | R V
+40 | 0 6 | 3 10
+41 | 0 6 | 3 10
+42 | 0 6 | 3 10
+@ L W | R W
+43 | 0 2 6 8 10 14 | 0 4 8 12
+@ L VW | R VW
+44 | 0 4 8 12 | 0 3 6 10 12 14
+45 | 0 3 6 10 14 | 0 4 8 12
+46 | 3 6 10 12 14 | 0 4 8 12
+47 | 0 4 8 12 | 0 3 6 10
+48 | 0 | 0

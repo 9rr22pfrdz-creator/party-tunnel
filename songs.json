@@ -718,35 +718,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/phonk1.easy.json",
-          "noteCount": 130,
-          "level": 2
+          "noteCount": 106,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/phonk1.normal.json",
-          "noteCount": 190,
+          "noteCount": 171,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/phonk1.hard.json",
-          "noteCount": 268,
+          "noteCount": 247,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/phonk1.expert.json",
-          "noteCount": 374,
+          "noteCount": 328,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/phonk1.expertplus.json",
-          "noteCount": 495,
+          "noteCount": 384,
+          "level": 11
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/phonk1.insane.json",
+          "noteCount": 457,
           "level": 13
         }
       ]
@@ -774,35 +781,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/phonk2.easy.json",
-          "noteCount": 133,
-          "level": 2
+          "noteCount": 106,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/phonk2.normal.json",
-          "noteCount": 193,
+          "noteCount": 174,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/phonk2.hard.json",
-          "noteCount": 274,
+          "noteCount": 250,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/phonk2.expert.json",
-          "noteCount": 362,
+          "noteCount": 332,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/phonk2.expertplus.json",
-          "noteCount": 518,
+          "noteCount": 398,
+          "level": 12
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/phonk2.insane.json",
+          "noteCount": 456,
           "level": 13
         }
       ]

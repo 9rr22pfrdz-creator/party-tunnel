@@ -1,108 +1,51 @@
-# Drift Phonk 2, Difficile. Read from the separate tracks and checked on the audio (steps = 16ths of the bar, 0-15).
-# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
-#   kick     0 4 8 12, always the same. It ducks everything else: the music swells back one 16th later. So in
-#            analysis/parts the strokes on 1 5 9 13 (bass, lead) are NOT hits, only the swell; the tune is where the kick is not
-#            in the way (bars 12-13): the same riff on 0 3 6 8 10 12 14
-#   hook     cowbell, two bars, a question and an answer:   B . . B . . F#^ . D . D . D . D .
-#                                                           C# . . C# . . C# . E^ . E . C# . D C#      (the tumble, 14 15)
-#   claps    3 6 10 12 14 in bars 8-19; from bar 20 a real snare on 4 and 12 comes in, in 24-27 also ghost notes on 2 3
-#   2-7      F# F# G / C# C# C# D over the pad, then snares 0 3 4 6 8 10 12 14 without kick, with a roll in 32nds on the last
-#            two 16ths of 4 and 6; bar 7 = three triplets of claps, one per beat, a big clap on 12 and a silence
-#   8-11 drop 1 | 12-15 the kick stops, the hook alone on the guitar; 14 = one long roll on B, twice as fast in the first beat
-#            of 15; then chords in 8ths, B down to G
-#   16-22 drop 2 | 23 one kick, then claps in 8ths | 24-27 its fullest part
-#   28-30 no drums: long chords on 0 3 6 10, C# E F#
-#   31 the kick is back, the loudest bar, and the F# chord answers it from between the beats: 2 6 10 14
-#   32-34, 35, 36-39 = 20-22, 23, 24-27 | 40-42 breakdown again | 43 = 31, 44-47 last drop | 48 the final hit
-# The audio of 21-32 returns as 33-44: same rhythm of cuts, the thumbs swapped, and the hook drawn the other way round.
-#
-# How it is played
-#   one thumb is the drums, the other sings the hook as a LOOP, not up and down in place: flat for the note that repeats, up on
-#   the high F# (ask) and on the high E (tell), and one swipe through two cubes for the tumble D-C# that closes the answer.
-#   The D on 14 of the question is left out on purpose, always: the question stays open, only the answer closes with 14.
-#   askx tellx = the same loop turned inside out
-#   The drums grow by layers: 0 8 (drop 1), + 12 (16), + the snare on 4 (20), all of them, with a double cube on the snare (24).
-#   From 20 on the drum thumb has all four beats; it rests on 12 where the tumble comes (21 25 33 37 45), so the tumble is
-#   alone at the end, and in the bar before something new (22 34 the claps, 47 the last note), which ends with an empty beat.
-#   Before drop 1 there is no kick: after the hit on 4:0 the thumbs play 4 6 12 of the snare and leave the one empty; the
-#   triplets of 7 bring it back, one sweep on every beat.
-#   Parts: kick left in drop 1, right in 16-22, the CLAP bar passes them over: both thumbs clap out-in-out (23); the second time
-#   (35) the claps run in 8ths from thumb to thumb. 31 and 43: kick and chord answer each other in 8ths, thumb against thumb.
-#   Figures used for one thing only: sweep of three = a roll of the drums (4 6 7 14 15); both thumbs down from the top row = a
-#   drop opens, slanting (8 16 24 36), straight where the kick comes back (31 43); one up one down on the one = the drums stop
-#   (28 40); kick and hook together on the one = the last two answers (45 47); both down and low = the last note.
-# No thumb ever cuts the same way twice in a row.
-
-ask    = 3 O01, 6 UI02, 10 DO11
-tell   = 3 U11, 6 D01, 10 UO02, 14 DI01
-end    = 3 U11, 6 D01, 10 UO02
-askx   = 3 I01, 6 UO02, 10 DI01
-tellx  = 3 U11, 6 D01, 10 UI02, 14 DO11
-endx   = 3 U11, 6 D01, 10 UI02
-half   = 0 D00, 8 U01
-halfs  = 0 DI00, 8 UO01
-three  = 0 D00, 4 UO01, 8 DI00
-threex = 0 D00, 4 UI01, 8 DO00
-four   = 0 D00, 4 U01, 8 D00, 12 U01
-fours  = 0 D00, 4 UO01, 8 DI00, 12 UO01
-fouru  = 0 U01, 4 D00, 8 U01, 12 D00
-peak   = 0 U01, 4 D00, 8 U01, 12 D01
-clap   = 4 O01, 8 I01, 12 O01
-clapx  = 4 I01, 8 O01, 12 I01
-
-# intro: the tune of the pad
- 2 | 0 D01, 10 U02          | 6 D01
- 3 | 3 D00, 8 U01           | 0 U00, 6 D00
-# snares, no kick: right = snare on 4 and 12, left = the stroke on 6 and the roll; 7 = one sweep per triplet, both on the last clap
- 4 | 0 D01, 6 U01, 14 D02 | 4 U01, 12 D01
- 5 | 6 U01                  | 4 U01, 12 D01
- 6 | 6 D01, 14 U00        | 4 U01, 12 D01
- 7 | 4 D02, 12 U01        | 0 U00, 8 D02, 12 U11
-# drop 1: left = kick, right = hook
- 8 | 0 DI02, 8 U01          | 0 DI02, ask
- 9 | half                   | tell
-10 | halfs                  | ask
-11 | halfs                  | tell
-# the kick stops: the thumbs share the hook, then the roll (one sweep per beat, until the first beat of 15) and the chords coming down
-12 | 0 D00, 6 UO02, 10 DI01 | 3 O01, 8 DI01
-13 | 3 O01, 8 UI02          | 0 UO01, 6 I01, 10 DO01
-14 | 4 D02, 12 U00      | 0 U00, 8 D02
-15 | 4 D02, 8 U01           | 0 U00, 6 D02, 10 U01
-# drop 2: right = kick, left = hook; from 20 the snare
-16 | 0 DI02, ask            | 0 DI02, 8 U01, 12 D00
-17 | tell                   | 0 U01, 8 D00
-18 | ask                    | 0 UO01, 8 DI00, 12 UO01
-19 | tell                   | halfs
-20 | ask                    | four
-21 | tell                   | three
-22 | ask                    | 0 U01, 4 D00, 8 UI01
-# the clap bar: the left thumb takes the kick
-23 | 0 UI01, clap           | clap
-24 | 0 DI02, 4 UO01, 8 D00, 12 U01 | 0 DI02, ask
-25 | three                  | tell
-26 | peak                   | ask
-27 | fouru                  | end
-# the drums stop: slow chords, flat on C#, up on E and F#
-28 | 0 U01, 10 DI01         | 0 D01, 6 UO02
-29 | 3 O01, 10 UI02         | 0 DI01, 6 O01
-30 | 3 DO01, 10 UI02        | 0 DI01, 6 UO02
-# drop 3: the kick is back, all four beats on the left thumb, the chord between them on the right
-31 | 0 D02, 4 U01, 8 D00, 12 U01 | 0 D02, 6 U11, 10 D01, 14 UO02
-32 | fours                  | askx
-33 | three                  | tellx
-34 | 0 UO01, 4 D00, 8 UO01  | askx
-35 | 2 I01, 6 O01, 10 I01   | 0 UO01, clapx
-36 | 0 DO02, askx           | 0 DO02, 4 UI01, 8 D00, 12 U01
-37 | tellx                  | threex
-38 | askx                   | peak
-39 | endx                   | fouru
-40 | 0 D01, 6 UI02          | 0 U01, 10 DO01
-41 | 0 DO01, 6 I01          | 3 I01, 10 UO02
-42 | 0 DO01, 6 UI02         | 3 DI01, 10 UO02
-# last drop: right = kick, now with the snare to the end; in the answers kick and hook fall together on the one
-43 | 0 D02, 6 U11, 10 D01, 14 UO02 | 0 D02, 4 U01, 8 D00, 12 U01
-44 | askx                   | four
-45 | 0 U11, 3 DI01, 6 O11, 10 UI02, 14 DO11 | three
-46 | askx                   | fouru
-47 | 0 U11, 3 DI01, 6 O11, 10 UI02 | 0 U01, 4 D00, 8 U01
-48 | 0 D00                  | 0 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/phonk2.txt (and the song sheet stands there): change it there, not here
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+ 2 | 0 D10, 10 U12                              | 6 D10
+ 3 | 6 D00                                      | 0 U01, 8 D00
+ 4 | 0 U02, 4 D10, 10 U01                       | 0 U02, 12 D10
+ 5 | 0 D00, 6 U12                               | 4 U01, 12 D00
+ 6 | 0 D10, 6 U02                               | 4 U01, 12 D10
+ 7 | 0 D00, 8 U01                               | 4 U12
+ 8 | 0 D10, 6 UO01, 10 D00                      | 0 D00, 3 UO01, 8 DI10, 12 UO02
+ 9 | 0 U02, 6 DI10, 10 UO01                     | 3 D10, 8 UO01, 14 D00
+10 | 0 DI10, 6 UO02, 10 D00                     | 3 U02, 8 DI10, 12 UO01
+11 | 0 U01, 6 DI10, 12 UO01                     | 3 DI10, 8 UO02
+12 | 0 D10, 8 U02                               | 0 D00, 6 U01, 12 D10
+13 | 0 D00, 8 U01                               | 6 U12, 14 D00
+14 | 0 D10, 8 U12                               | 4 U01, 12 D10
+15 | 0 D00, 8 U01                               | 4 U12
+16 | 0 D10, 6 U02, 10 D00                       | 0 D00, 3 U01, 8 D10, 12 U02
+17 | 3 U10, 8 D00, 14 U01                       | 0 D00, 6 U01, 10 D10
+18 | 3 D10, 8 U02, 12 D00                       | 0 U00, 6 D10, 10 U02
+19 | 3 U10, 8 D00, 14 U01                       | 0 D00, 6 U01, 10 D10
+20 | 3 D10, 8 U02, 12 D00                       | 0 U00, 6 D10, 10 U02
+21 | 3 U10, 8 D00, 14 U01                       | 0 D00, 6 U01, 10 D10
+22 | 3 D10, 8 U12                               | 0 U02, 6 D00
+23 | 4 D00, 8 U01                               | 0 U01, 6 D10, 12 U02
+24 | 0 D10, 6 U02, 10 D00, 14 U01               | 0 D00, 3 U01, 8 DI10, 12 UO01
+25 | 3 D10, 8 U02, 12 D00                       | 0 D10, 6 U02, 10 D00, 14 U01
+26 | 0 U01, 6 DI10, 10 UO01, 14 D10             | 3 D10, 8 U02, 12 D00
+27 | 3 U02, 8 D00, 12 U01                       | 0 U01, 6 D10, 12 UO01
+28 | 0 D10, 6 U12                               | 0 D00, 10 U01
+29 | 0 D00, 10 U01                              | 6 D10
+30 | 0 D10, 10 U02                              | 6 U12
+31 | 0 D00, 6 UO01, 10 DI10, 14 UO02            | 0 D10, 4 UO01, 8 D00, 12 U02
+32 | 6 D00, 10 U01                              | 0 D10, 3 UO01, 8 DI10, 12 UO02
+33 | 0 D10, 6 UO01, 10 D00                      | 0 D00, 3 U01, 8 D10, 14 UO01
+34 | 0 UO02, 6 DI10                             | 3 DI10, 8 UO02
+35 | 0 UO01, 6 D00, 12 U02                      | 4 DI10, 8 UO01
+36 | 0 D10, 3 UO01, 8 D00, 12 UO02              | 0 D00, 6 U02, 10 DI10, 14 UO01
+37 | 0 DI10, 6 UO01, 10 D00, 14 U01             | 3 D10, 8 UO02, 12 DI10
+38 | 3 D10, 8 UO02, 12 DI10                     | 0 UO01, 6 DI10, 10 UO02, 14 D00
+39 | 0 UO01, 6 D00, 12 U02                      | 3 UO01, 8 DI10, 12 UO02
+40 | 0 D10, 10 U01                              | 0 D00, 6 U01
+41 | 6 D00                                      | 0 D10, 10 U02
+42 | 6 U12                                      | 0 D10, 10 U01
+43 | 0 D10, 4 UO01, 8 D00, 12 U01               | 0 D00, 6 UO02, 10 DI10, 14 UO01
+44 | 0 D10, 6 U02, 10 D00, 14 U01               | 3 D10, 8 U02, 12 DI10
+45 | 3 D10, 8 U02, 12 DI10                      | 0 UO01, 6 D10, 10 U02, 14 D00
+46 | 0 UO01, 6 D00, 10 U02, 14 D10              | 3 U01, 8 D10, 12 U02
+47 | 3 U01, 6 DI10, 10 UO01                     | 0 D00, 8 U01
+48 | 0 D00                                      | 0 D10

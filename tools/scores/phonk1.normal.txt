@@ -1,85 +1,54 @@
-# Midnight Cowbell, Medio: the Difficile with things taken away (every hit exists there).
-# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
-# The riff is 3 6 10 14: re re RE# do, over a kick on 0 4 8 12. The layers come in one after the other:
-#   layer 1 (12-15, 28-31)  0 6 10 14, the same strokes in every bar: one thumb DUM (down) and RE# (up, on top),
-#                           the other re (up) and do (down)
-#   layer 2 (16-19, 32-35)  + the first re, 3: now the whole riff. One thumb DUM re, the other re RE# do. Three strokes in a
-#                           bar turn that thumb round every time (B, A, B): the arrows change, the rhythm does not.
-#                           19, 35: the drums stop, one sweep upwards, then silence before the impact
-#   peak    (20-23, 36-39)  the drums at full: all four kicks under RE# do, then 0 8 under re RE# do
-#   last drop (44-47)       both together: four kicks, the whole riff, four kicks, the end
-# Second drop: thumbs swapped, the melody diagonal in layer 2, RE# doubled in 37 (one up, one down) and 39 (up+up).
-# Verse: one thumb on the kick, the other on two notes of the riff.
-# The gesture to remember: both thumbs up, then both down (11 -> drop, 39 -> 40, and the last two hits of the song).
-
-deep   = 0 D00
-lift   = 0 U01
-beat   = 0 D00, 10 U02
-beatd  = 0 DI00, 10 UO02
-kick2  = 0 D00, 6 U11
-kick28 = 0 D00, 8 U01
-kick4  = 0 D00, 4 U01, 8 D00, 12 U01
-sweep  = 0 D00, 8 U01
-re_do  = 6 U11, 14 D00
-re_dod = 6 UO11, 14 DI00
-hookA  = 3 U11, 10 D02, 14 U01
-hookB  = 3 D11, 10 U02, 14 D01
-hookAd = 3 UO11, 10 DI02, 14 UO01
-hookBd = 3 DI11, 10 UO02, 14 DI01
-high   = 6 U11, 10 D02, 14 U01
-RE_do  = 10 U02, 14 D01
-RE_doA = 10 D02, 14 U01
-
-# the pad
- 2 | 0 D01, 12 U01         | 6 D01
- 3 | 6 D01                 | 0 U01
-# the cowbell alone, the thumbs take turns: 3 6 12 (bar 4 opens on the drum hit that ends the roll)
- 4 | 6 U01                 | 0 D01, 12 U02
- 5 | 3 D11, 12 U02         | 6 D01
- 6 | 6 D01                 | 3 U11, 12 D02
- 7 | 3 U11                 | 6 U11
-# verse: the kick marks the one
- 8 | deep                  | 0 D00, re_do
- 9 | lift                  | re_do
-10 | deep                  | re_do
-11 | 0 U01, 8 D00, 12 U01  | 12 U01
-# drop 1: left = kick
-12 | beat                  | 0 D00, re_do
-13 | beat                  | re_do
-14 | beatd                 | re_dod
-15 | beat                  | 6 U11
-16 | kick2                 | hookB
-17 | kick2                 | hookA
-18 | kick2                 | hookB
-19 | sweep                 | 6 U11
-20 | kick4                 | 0 D00, RE_do
-21 | kick28                | high
-22 | kick4                 | RE_doA
-23 | kick28                | 6 D11, 10 U02
-# the drums stop: slow diagonals, both thumbs open, then close; in 26 the kick is back
-24 | 0 DO01, 6 UI01        | 0 DO01, 10 UI01
-25 | 6 DO01                | 10 DO01
-26 | 0 I01, 4 DO00         | 0 I01, 10 DO01
-27 | 4 U01                 | 8 U01
-# drop 2: right = kick
-28 | 0 D00, re_do          | beat
-29 | re_dod                | beatd
-30 | re_do                 | beat
-31 | 6 U11                 | beat
-32 | hookBd                | kick2
-33 | hookAd                | kick2
-34 | hookBd                | kick2
-35 | 6 U11                 | sweep
-36 | 0 D00, RE_do          | kick4
-37 | high                  | beat
-38 | RE_doA                | kick4
-39 | 6 D11, 10 U02         | beat
-40 | 0 DO01, 10 UI01       | 0 DO01, 6 UI01
-41 | 10 DO01               | 6 DO01
-42 | 0 I01, 10 DO01        | 0 I01, 4 DO00
-43 | 8 U01               | 4 U01
-# last drop: the parts go back home
-44 | kick4                 | 0 D00, RE_do
-45 | kick2                 | hookA
-46 | kick4                 | RE_doA
-47 | beat, 14 D01          | 6 D11, 10 U02, 14 D01
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/phonk1.txt (and the song sheet stands there): change it there, not here
+# ear: pace - kick and bell: 0 6 8 14, twice the same half bar; each thumb waits half a bar, the two of them together six steps and then two
+# ear: beat - the cowbell is the song and only falls between the beats, 3 6 10 14
+# ear: tune - two of its four cuts are the bell, on 6 and 14, the other two the kick that carries it
+# ear: again - every four bars the last one stops short (11 15 19 23 27 31 35 39 43) and every eight the drums change; inside, the bars are equal
+# ear: hook - the 3 and the 10 of the bell would bring a third stroke into half a bar; Medium has the 6 and the 14, always
+ 2 | 0 D10                                      | 6 D10
+ 3 | 0 U01, 10 D00                              | 6 U12
+ 4 | 6 U02                                      | 0 D00, 12 U01
+ 5 | 0 D10, 10 U01                              | 6 D10
+ 6 | 6 D00                                      | 0 U10, 12 D00
+ 7 | 0 U12                                      | 6 U01
+ 8 | 6 D10, 14 UO01                             | 0 D10, 8 U00
+ 9 | 6 D00, 14 U01                              | 0 D10, 8 U10
+10 | 6 D10, 14 UO01                             | 0 D00, 8 U00
+11 | -                                          | 0 D10, 8 U01
+12 | 0 D00, 6 U02, 14 DI10                      | 0 D10, 8 UO01
+13 | 6 UO01, 14 D10                             | 0 D00, 8 U10
+14 | 6 UO01, 14 D00                             | 0 D00, 8 U01
+15 | 6 U12                                      | 0 DI10, 10 UO02
+16 | 0 DI10, 6 UO01, 14 DI10                    | 8 D10
+17 | 6 UO02, 14 D10                             | 0 UO01, 8 DI10
+18 | 6 UO01, 14 DI10                            | 0 UO01, 8 DI10
+19 | 6 UO02                                     | 0 UO02
+20 | 0 D00, 6 U01, 12 D10                       | 0 D10, 8 U01, 14 D00
+21 | 0 UO01, 8 D00, 14 U01                      | 6 U02, 12 D10
+22 | 6 D10, 12 U10                              | 0 UO01, 8 D00, 14 U01
+23 | 0 D00, 8 U01                               | 6 D10
+24 | 0 D10, 10 U12                              | 6 U12
+25 | 6 D00                                      | 0 D00
+26 | 4 U01, 12 D10                              | 0 U01, 8 D10
+27 | 4 U12                                      | 0 U12
+28 | 0 D10, 8 U01                               | 0 D00, 6 U02, 14 D10
+29 | 0 D00, 8 U10                               | 6 U01, 14 D10
+30 | 0 D00, 8 U01                               | 6 U01, 14 D00
+31 | 0 D10, 10 U02                              | 6 U12
+32 | 8 D10                                      | 0 D10, 6 UO01, 14 D00
+33 | 0 U01, 8 D00                               | 6 U01, 14 D10
+34 | 0 U01, 8 D10                               | 6 U00, 14 D10
+35 | 0 U02                                      | 6 U02
+36 | 0 D10, 8 U01, 14 D00                       | 0 D00, 6 U01, 12 D10
+37 | 6 U02, 12 D10                              | 0 UO01, 8 D00, 14 U01
+38 | 0 UO01, 8 D00, 14 U01                      | 6 D10, 12 U10
+39 | 6 D10                                      | 0 D00, 8 U01
+40 | 6 U12                                      | 0 D10, 10 U12
+41 | 0 D00                                      | 6 D00
+42 | 0 U01, 8 D10                               | 4 U01, 12 D10
+43 | 0 U12                                      | 4 U12
+44 | 0 D00, 6 U01, 12 D10                       | 0 D10, 8 U01, 14 D00
+45 | 0 UO01, 8 D00, 14 U01                      | 6 U02, 12 D10
+46 | 6 D10, 12 U10                              | 0 UO01, 8 D00, 14 U01
+47 | 0 D00, 8 U01, 14 D10                       | 6 D10, 14 U00

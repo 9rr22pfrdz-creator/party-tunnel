@@ -1,0 +1,187 @@
+# Ghost Drift (drift phonk, 130 BPM, 49 bars, a 16th = 0.115 s, bar line right). Tune by hand in tools/tunes/phonk2.txt.
+# THE HOOK, two bars of cowbell: ask 0 3 6 8 10 12 (14) | tell 0 3 6 8 10 12 14 15, the tumble 14 15 falls on the next one. KICK 0 4 8 12; snare 4 12 from bar 20.
+#
+#  2-3    the pad.   4-6 snares without kick, 2 3 4 | 6 | 10 12 14.   7 three blows and a big clap, then nothing
+#  8-11   DROP 1.   12-15 the kick stops: the hook on the guitar, 14 a roll, 15 chords coming down
+#  16-22  DROP 2, both thumbs on 8 and 12, from 20 on the snare.   23 clap bar in 8ths.   24-27 ghosts on 2 3: the fullest part
+#  28-30  no drums, slow chords 0 3 6 10.   31 the kick is back, the chord answers from between the beats 2 6 10 14
+#  32-39  as 20-27, a little more: THE PEAK 36-39.   40-43 as 28-31.   44-47 last drop; 48:00 the last stroke, both straight down
+# Easy = kick 0 8.  Medium = 0 6 8 12 | 0 6 8 14: the kick, the high note of the ask, the tumble.  The end of a phrase (11 22 27 34 39) stops short.
+# doubles: keep
+# ladder: 3
+
+[all]
+@ 1-7,12-15,28-30,40-42 | V | V
+@ 8-11,31-35,43 | W | W
+@ 16-23 | VM | VM
+@ 24-27,44-48 | VW | VW
+@ 36-39 | WM | WM
+
+[insane]
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+# ear: swell - the drops are of one loudness from 8 to 39; the calm bars (2-3, 12-13, 28-30, 40-42) have half the cuts
+# ear: runs - the 3 of the cowbell and the kick on 4: the pair begins with the bell; with the ghosts on 2 3 4 the run begins on the 8th
+2 | 0 6 10
+3 | 0 3 6 8 12
+4 | 0+ 2 3 4 6 10 12 14
+5 | 0 2 3 4 6 8 10 12+ 14
+6 | 0+ 2 3 4 6 8 9 10 12+ 14
+7 | 0+ 4+ 8+ 12+
+8 | 0+:D 3 4 6 8+ 10 12+
+9 | 0+ 3 4 6 8+ 10 12 14 15
+10,22,34 | 0 3 4+ 6 8+ 10 12+
+11 | 0+ 3 4 6 8+ 12+
+12 | 0+ 3 6 8 10 12
+13 | 0 3 6 8 10 12 14
+14 | 0 2 4 6 8 10 12 14
+15 | 0 2 4 6 8 10+
+16 | 0+:D 3 4+ 6 8+ 10 12+ 14
+17,19,21,33 | 0+ 3 4+ 6 8+ 10 12+ 14 15
+18 | 0 3 4+ 6 8+ 10 12+ 14
+20,32 | 0 3 4+ 6+ 8+ 10 12+ 14
+23 | 0+ 2 4+ 6 8+ 10 12+
+24 | 0+:D 2 3 4+ 6 8+ 10 12+ 14
+25 | 0+ 2 3 4+ 6 8+ 10 12+ 14 15
+26 | 0 2 3 4+ 6+ 8+ 10 12+ 14
+27,39 | 0+ 2 3 4+ 6 8+ 10 12+
+28,40 | 0+ 3 6 10 12
+29,41 | 0+ 3 6 10 12+
+30,42 | 0+ 3 6 10+ 12+
+31,43 | 0+:D 2 3 4 6 7 8 10 11 12 14+
+35 | 0+ 2 4+ 6 8+ 10+ 12+
+36 | 0+:D 2 3 4+ 6+ 8+ 10 12+ 14
+37 | 0+ 2 3 4+ 6+ 8+ 10 12+ 14 15
+38 | 0 2 3 4+ 6+ 8+ 10+ 12+ 14
+44 | 0+ 3 4+ 6+ 8+ 10+ 12+ 14
+45 | 0+ 3 4+ 6 8+ 10+ 12+ 14 15
+46 | 0 3 4+ 6+ 8+ 10+ 12+ 14
+47 | 0+ 3 4+ 6 8+ 10 12+
+48 | 0+:D
+
+[expertplus]
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+# ear: swell - the drops are of one loudness from 8 to 39; the calm bars (2-3, 12-13, 28-30, 40-42) have half the cuts
+# ear: runs - the 3 of the cowbell and the kick on 4: the pair begins with the bell; with the ghosts on 2 3 4 the run begins on the 8th
+2 | 0 6 10
+3 | 0 3 6 8 12
+4 | 0+ 3 4 6 10 12 14
+5 | 0 3 4 6 10 12 14
+6 | 0 2 3 4 6 10 12 14
+7 | 0+ 4+ 8+ 12+
+8 | 0+:D 3 4 6 8 10 12+
+9 | 0 3 4 6 8 10 12 14 15
+10 | 0 3 4 6 8 10 12+
+11 | 0 3 4 6 8 12+
+12 | 0+ 3 6 8 10 12
+13 | 0 3 6 8 12 14
+14 | 0 2 4 6 8 10 12 14
+15 | 0 4 6 8 10+
+16 | 0+:D 3 4 6 8+ 10 12+ 14
+17,19 | 0+ 3 4 6 8+ 10 12 14 15
+18 | 0 3 4 6 8+ 10 12+ 14
+20,32 | 0 3 4+ 6 8 10 12+ 14
+21,33 | 0+ 3 4+ 6 8 10 12 14 15
+22,34 | 0 3 4+ 6 8 10 12+
+23,35 | 0+ 2 4 6 8+ 10 12+
+24 | 0+:D 2 3 4 6 8+ 10 12+ 14
+25 | 0+ 2 3 4 6 8 10 12+ 14 15
+26 | 0 2 3 4+ 6 8 10 12+ 14
+27,39 | 0+ 2 3 4 6 8 10 12+
+28,29,40,41 | 0+ 3 6 10
+30,42 | 0+ 3 6 10+
+31,43 | 0+:D 2 4 6 8 10 12 14+
+36 | 0+:D 2 3 4+ 6 8+ 10 12+ 14
+37 | 0+ 2 3 4+ 6 8 10 12+ 14 15
+38 | 0 2 3 4+ 6 8+ 10 12+ 14
+44 | 0+ 3 4+ 6 8+ 10 12+ 14
+45 | 0+ 3 4+ 6 8+ 10 12+ 14 15
+46 | 0 3 4+ 6 8+ 10 12+ 14
+47 | 0+ 3 4 6 8+ 10 12+
+48 | 0+:D
+
+[expert]
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+# ear: swell - the drops are of one loudness from 8 to 39; the calm bars (2-3, 12-13, 28-30, 40-42) have half the cuts
+# ear: runs - the 3 of the cowbell and the kick on 4: the pair begins with the bell; with the ghosts on 2 3 4 the run begins on the 8th
+2 | 0 6 10
+3 | 0 3 6 8
+4 | 0+ 4 6 10 12
+5 | 0 4 6 10 12
+6 | 0 4 6 10 12 14
+7 | 0+ 4+ 8+ 12+
+8 | 0+:D 3 4 6 8 10 12
+9,17,19,21,33 | 0 3 4 6 8 10 12 14
+10 | 0 3 4 6 8 10 12
+11,22,27,34 | 0 3 4 6 8 12+
+12 | 0+ 3 6 8 12
+13 | 0 3 6 8 14
+14 | 0 4 6 8 12 14
+15 | 0 4 6 8 10+
+16 | 0+:D 3 4 6 8 10 12+
+18,39 | 0 3 4 6 8 10 12+
+20,26,32,38,46 | 0 3 4 6 8 10 12+ 14
+23,35 | 0 2 4 6 8 10 12+
+24,36 | 0+:D 3 4 6 8 10 12+ 14
+25,37,45 | 0+ 3 4 6 8 10 12 14
+28,40 | 0+ 3 6 10
+29,30,41,42 | 0 3 6 10
+31,43 | 0+:D 2 4 6 8 10 12 14
+44 | 0+ 3 4 6 8 10 12+ 14
+47 | 0+ 3 4 6 8 10 12
+48 | 0+:D
+
+[hard]
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+2,29,30,41,42 | 0 6 10
+3 | 0 6 8
+4 | 0+ 4 10 12
+5,6 | 0 4 6 12
+7,15 | 0 4 8
+8,16 | 0+:D 3 6 8 10 12
+9,17,19,21,33 | 0 3 6 8 10 14
+10,18,20,32 | 0 3 6 8 10 12
+11,27,39 | 0 3 6 8 12+
+12 | 0+ 6 8 12
+13 | 0 6 8 14
+14 | 0 4 8 12
+22,34 | 0 3 6 8
+23,35 | 0 4 6 8 12
+24,36 | 0+:D 3 6 8 10 12 14
+25,26,37,38,44,45,46 | 0 3 6 8 10 12 14
+28,40 | 0+ 6 10
+31,43 | 0+:D 4 6 8 10 12 14
+47 | 0 3 6 8 10
+48 | 0+:D
+
+[normal]
+# ear: pace - kick, the high note of the ask, kick, clap: 0 6 8 12 | 0 6 8 14, the same two bars all along; each thumb waits at least half a beat more
+# ear: again - ask and tell are two different bars, the ghosts come and go every four, and the last tell of each phrase stops short (11 15 22 27 34 39 47)
+2,29,30,41,42 | 0 6
+3,13,15 | 0 8
+4 | 0+ 4 12
+5,6 | 0 4 12
+7,23,35 | 0 4 8
+8,16 | 0+:D 6 8 12
+9,17,19,21,33 | 0 6 8 14
+10,18,20,32 | 0 6 8 12
+11,22,27,34,39,47 | 0 6 8
+12 | 0+ 6 12
+14 | 0 4 8 12
+24,36 | 0+:D 6 8 12 14
+25,26,37,38,44,45,46 | 0 6 8 12 14
+28,40 | 0+ 6 10
+31,43 | 0+:D 4 8 12
+48 | 0+:D
+
+[easy]
+2,11,22,27,29,34,39,41 | 0 6
+3,9,10,13,14,17,18,19,20,21,23,32,33,35,47 | 0 8
+4 | 0+ 12
+5,6 | 4 12
+7,15,30,42 | 0
+8,16,31,43 | 0+ 8
+12 | 0+
+24,36 | 0+ 8 12
+25,26,37,38,44,45,46 | 0 8 12
+28,40 | 0+ 10
+48 | 0+:D

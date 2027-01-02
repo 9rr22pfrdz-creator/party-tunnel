@@ -206,7 +206,7 @@ def strikes(song):
     for band in (f > 0, (f > 250) & (f < 4000), f > 4000):
         r = D[:, band].sum(1)
         i = [int(round(t * SR / 110)) - 2 for t in P]
-        v = np.array([r[max(0, k - 5):k + 6].max() if k + 6 < len(r) else 0 for k in i])
+        v = np.array([r[max(0, k - 5):k + 6].max() if 0 < k + 6 < len(r) else 0 for k in i])
         out.append(v / np.quantile(v, .97))
     os.makedirs(TMP, exist_ok=True)
     np.save(path, np.array(out))

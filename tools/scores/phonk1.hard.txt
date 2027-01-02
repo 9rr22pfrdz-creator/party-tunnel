@@ -1,74 +1,50 @@
-# Midnight Cowbell, Difficile. Read from the separate tracks of the song:
-#   kick     steps 0 4 8 12, always                                        -> one thumb, straight up and down, low
-#   cowbell  steps 3 6 10 14: re re RE# do, the same in every drop bar     -> the other thumb: high note up, low note down
-# The two thumbs swap parts in the second drop. The kick comes in little by little: 1, 2, then 4 beats per bar.
-# No thumb ever cuts the same way twice in a row. The doubles take the arrow each thumb needs next: down+down, one up
-# one down, opening (24, 40), closing (26, 42). A bar with an odd number of strokes turns a thumb round for the next one.
-
-kick1  = 0 D00
-kick2  = 0 D00, 8 U01
-kick2s = 0 DI00, 8 UO01
-kick4  = 0 D00, 4 U01, 8 D00, 12 U01
-kick4s = 0 D00, 4 UO01, 8 DI10, 12 UO01
-turn   = 0 U01, 8 D00, 12 U01
-riff   = 3 U01, 6 D11, 10 U02, 14 D00
-riffs  = 3 UO01, 6 DI11, 10 UO02, 14 DI10
-after  = 3 U11, 6 D01, 10 U02, 14 D00
-close  = 3 U01, 6 D11, 10 U02
-sweep  = 3 U11, 6 D01, 10 U00
-wave   = 3 UO01, 6 DI11, 10 O02, 14 I00
-kick4c = 0 D00, 4 U01, 8 D00, 12 U01
-
-# intro: the pad
- 2 | 0 D01, 12 U01         | 6 D01
- 3 | 6 D01                 | 0 U01, 10 D01
-# the cowbell alone: both thumbs play it, one note each
- 4 | 0 U01, 6 D01, 12 U02  | 3 U01, 9 D01, 14 U00
- 5 | 6 D01, 12 U02         | 3 D01, 10 U02, 14 D00
- 6 | 6 D01, 12 U02         | 3 U01, 9 D01, 14 U00
- 7 | 6 D01                 | 3 D01, 10 U00
-# verse: the kick marks the one
- 8 | 0 U01                 | 0 D01, 3 U11, 6 D01, 9 U02, 14 D00
- 9 | 0 D01                 | riff
-10 | 0 U01                 | 3 UO01, 6 DI11, 9 U02, 14 D00
-11 | 0 D01, 4 U01          | 3 U01, 8 D01, 12 U01
-# drop 1: left = kick, right = cowbell
-12 | 0 D01, 8 U01          | 0 D01, after
-13 | kick2                 | riff
-14 | kick2s                | riffs
-15 | kick1                 | close
-16 | turn                  | 0 D01, after
-17 | kick2                 | wave
-18 | kick2s                | 3 UO01, 6 D11, 10 U02, 14 D00
-19 | kick2                 | sweep
-20 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, after
-21 | kick4c                | riffs
-22 | kick4s                | wave
-23 | kick2                 | 3 UO01, 6 D11, 10 U02
-# the drums stop: the thumbs share the melody again
-24 | 0 DO01, 6 UI01, 14 D00 | 0 DO01, 3 UI11, 10 DO02
-25 | 6 UO01                | 3 UI01, 10 DO02
-26 | 0 I01, 4 DO01         | 0 I01, 6 DO01, 10 U02
-27 | 8 U00               | 4 D01, 10 U01
-# drop 2: right = kick, left = cowbell
-28 | 0 D01, after          | 0 D01, 8 U01
-29 | riff                  | kick2
-30 | riffs                 | kick2s
-31 | close                 | kick1
-32 | 0 D01, after          | turn
-33 | wave                  | kick2
-34 | 3 UO01, 6 D11, 10 U02, 14 D00 | kick2s
-35 | sweep                 | kick2
-36 | 0 D01, after          | 0 D01, 4 U01, 8 D00, 12 U01
-37 | riffs                 | kick4c
-38 | wave                  | kick4s
-39 | 3 UO01, 6 D11, 10 U02 | kick2
-40 | 0 DO01, 3 UI11, 10 DO02 | 0 DO01, 6 UI01, 14 D00
-41 | 3 UI01, 10 DO02       | 6 UO01
-42 | 0 I01, 6 DO01, 10 U02 | 0 I01, 4 DO01
-43 | 4 D01, 10 U01         | 8 U00
-# last drop: the parts go back home, all four kicks
-44 | 0 D01, 4 U01, 8 D00, 12 U01 | 0 D01, after
-45 | kick4c                | riffs
-46 | kick4s                | 3 UO01, 6 D11, 10 U02, 14 D00
-47 | 0 D00, 4 U01, 14 D01  | 3 U01, 6 D11, 10 U02, 14 D01
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/phonk1.txt (and the song sheet stands there): change it there, not here
+# ear: beat - the cowbell is the song and only falls between the beats, 3 6 10 14
+ 2 | 0 D10, 10 U12                              | 6 D10
+ 3 | 3 D00, 10 U01                              | 0 U01, 6 D00
+ 4 | 3 D10, 9 U02                               | 0 U02, 6 D10, 12 U12
+ 5 | 0 D00, 6 U12                               | 3 D00, 10 U01
+ 6 | 0 D10, 6 U01, 12 D00                       | 3 D10, 9 U02
+ 7 | 3 U02                                      | 0 D00, 6 U01
+ 8 | 0 DI10, 6 UO01, 14 D10                     | 3 D10, 8 U12
+ 9 | 3 U02, 8 D00, 14 U01                       | 0 DO01, 6 U02
+10 | 3 D10, 8 U12                               | 0 DI10, 6 UO01, 14 D10
+11 | 0 D00, 8 U01                               | 4 U12
+12 | 0 D10, 6 UO02, 10 D00                      | 0 D00, 3 UO01, 8 DI10, 14 UO02
+13 | 0 UO01, 6 DI10, 10 UO02                    | 3 D10, 8 UO01, 14 DI10
+14 | 0 D00, 6 U01, 10 D10                       | 3 UO02, 8 D00, 14 UO01
+15 | 0 UO01, 6 DI10, 10 UO02                    | 3 DI10, 10 UO02
+16 | 6 D00, 10 UO01                             | 0 D10, 3 UO01, 8 DI10, 14 UO02
+17 | 0 DI10, 6 UO02, 10 D10                     | 3 D10, 8 UO01, 14 DI10
+18 | 0 UO01, 6 D00, 10 U02                      | 3 UO02, 8 DI10, 14 UO01
+19 | 0 DI10, 6 UO01                             | 3 D00, 10 U01
+20 | 0 D00, 3 U01, 8 D10, 12 U02                | 0 D10, 6 U02, 10 D00, 14 U01
+21 | 0 DI10, 6 UO01, 10 D00, 14 U01             | 3 D10, 8 U02, 12 D00
+22 | 3 D10, 8 U02, 12 D00                       | 0 U01, 6 DI10, 10 UO01, 14 D10
+23 | 0 U01, 6 DI10, 12 UO01                     | 3 U02, 8 D00, 12 U01
+24 | 0 D10, 10 U12                              | 0 D10, 6 U12
+25 | 6 D00                                      | 0 D00, 10 U02
+26 | 4 U02, 12 D10                              | 0 D10, 8 U12
+27 | 4 U12                                      | 0 D00, 8 U01
+28 | 0 D00, 3 U01, 8 D10, 14 U02                | 0 D10, 6 U02, 10 D00
+29 | 3 D00, 8 U01, 14 D10                       | 0 U01, 6 D10, 10 U02
+30 | 3 U02, 8 D00, 14 U01                       | 0 D00, 6 U01, 10 D10
+31 | 3 D10, 10 U02                              | 0 UO01, 6 DI10, 10 UO02
+32 | 0 D00, 3 U01, 8 D10, 14 U02                | 6 D00, 10 U01
+33 | 3 D00, 8 U01, 14 D10                       | 0 D10, 6 U02, 10 D00
+34 | 3 U02, 8 D00, 14 U01                       | 0 U01, 6 D10, 10 U02
+35 | 3 D10, 10 U02                              | 0 DI10, 6 UO01
+36 | 0 D10, 6 UO01, 10 D00, 14 U01              | 0 D00, 3 U01, 8 D10, 12 U02
+37 | 3 D10, 8 U02, 12 D00                       | 0 DI10, 6 UO01, 10 D00, 14 U01
+38 | 0 U01, 6 DI10, 10 UO01, 14 D10             | 3 D10, 8 U02, 12 D00
+39 | 3 U02, 8 D00, 12 U01                       | 0 U01, 6 DI10, 12 UO01
+40 | 0 D10, 6 U12                               | 0 D10, 10 U12
+41 | 0 D00, 10 U02                              | 6 D00
+42 | 0 D10, 8 U12                               | 4 U02, 12 D10
+43 | 0 D00, 8 U01                               | 4 U12
+44 | 0 D10, 6 UO01, 10 D00, 14 U01              | 0 D00, 3 U01, 8 D10, 12 U02
+45 | 3 D10, 8 U02, 12 D00                       | 0 DI10, 6 UO01, 10 D00, 14 U01
+46 | 0 U01, 6 D10, 10 U02, 14 D00               | 3 D10, 8 U02, 12 D00
+47 | 3 U01, 8 D10, 14 UO01                      | 0 U10, 6 D00, 10 U01, 14 D10

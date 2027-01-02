@@ -1,69 +1,52 @@
-# Midnight Cowbell, Facile: the Medio with things taken away (every hit exists there), only 8ths, at least a beat between hits.
-# One swipe = one cube since 1.2.0 (docs/MAPPING.md §3.8): where this text says sweep, chain, links or two cubes, there is now one cut.
-#   layer 1 (12-15, 28-31)  0 6 10, the Medio without its do: one thumb DUM (down) and RE# (up, on top), the other re
-#   layer 2 (16-19, 32-35)  the cowbell alone, 6 10 14: re (up) and do (down) by one thumb, always the same; RE# by the other,
-#                           up, then out and back in. 19, 35: the drums stop, one sweep upwards, silence, the impact
-#   peak    (20-23, 36-39)  the drums: 0 8 12, then a cut on every kick, left right left right; every second bar 0 6 10 again
-#   last drop (44-47)       the peak once more, with the end of the Medio: both thumbs up, then both down
-# Verse: one thumb on the kick, the other on re. Doubles only where a part begins, and at the end.
-# Arrows up and down; sideways only where the thumb has a long time to turn: cowbell alone, RE# in 17-18 and 33-34, breakdown.
-# Second drop: thumbs swapped.
-
-kick   = 0 D00, 6 U11
-beat   = 0 D00, 10 U02
-kick28 = 0 D00, 8 U01
-re_do  = 6 U01, 14 D00
-
-# the pad
- 2 | 0 D01                 | 6 D01
- 3 | 0 U01                 | 6 U01
-# the cowbell alone: one note each
- 4 | 0 D01, 12 U02         | 6 D01
- 5 | 12 D02                | 6 O01
- 6 | 12 U02                | 6 I01
- 7 | -                     | 6 U01
-# verse
- 8 | 0 D00                 | 6 D11
- 9 | 0 U01                 | 6 U11
-10 | 0 D00                 | 6 D11
-11 | 0 U01                 | 8 U01
-# drop 1: left = kick
-12 | beat                  | 0 D00, 6 U11
-13 | beat                  | 6 D11
-14 | beat                  | 6 U11
-15 | kick                  | -
-16 | beat                  | 0 D00, re_do
-17 | 10 O02                | re_do
-18 | 10 I02                | re_do
-19 | -                     | 8 U01
-20 | kick28                | 0 D00, 12 U01
-21 | beat                  | 6 D11
-22 | kick28                | 4 U01, 12 D01
-23 | beat                  | 6 U11
-# the drums stop
-24 | 0 DO01                | 0 DO01, 10 I01
-25 | 6 I01                 | -
-26 | 0 O01                 | 0 O01, 10 I01
-27 | 4 U01                 | 8 U01
-# drop 2: right = kick
-28 | 0 D00, 6 U11          | beat
-29 | 6 D11                 | beat
-30 | 6 U11                 | beat
-31 | -                     | kick
-32 | 0 D00, re_do          | beat
-33 | re_do                 | 10 O02
-34 | re_do                 | 10 I02
-35 | 8 U01               | -
-36 | 0 D00, 12 U01         | kick28
-37 | 6 D11                 | beat
-38 | 4 U01, 12 D01         | kick28
-39 | 6 U11                 | beat
-40 | 0 DO01, 10 I01        | 0 DO01
-41 | -                     | 6 I01
-42 | 0 O01, 10 I01         | 0 O01
-43 | 8 U01               | 4 U01
-# last drop: the parts go back home
-44 | kick28                | 0 D00, 12 U01
-45 | beat                  | 6 D11
-46 | kick28                | 4 U01, 12 D01
-47 | 0 D00, 6 U01, 14 D01  | 6 U01, 14 D01
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/phonk1.txt (and the song sheet stands there): change it there, not here
+# ear: pace - kick and bell: 0 6 8 14, twice the same half bar; each thumb waits half a bar, the two of them together six steps and then two
+# ear: tune - Easy keeps the kick, 0 8; it has the bell where it is alone (2-6, 24-25, 40-41) and at the end of every phrase, on 6
+# ear: hook - the bell is off the beat in every drop bar; Easy stays on the kick and takes it at the end of every phrase
+ 2 | 0 D10                                      | -
+ 3 | 6 U01                                      | 0 D10
+ 4 | 6 D00                                      | 0 U01
+ 5 | 6 U01                                      | 0 D10
+ 6 | 0 D10                                      | 6 U12
+ 7 | 6 U01                                      | 0 D00
+ 8 | 0 D10                                      | 8 U10
+ 9 | 8 U10                                      | 0 D10
+10 | 0 D00                                      | 8 U12
+11 | 0 U01                                      | -
+12 | 0 D10                                      | 0 D00, 8 U01
+13 | 8 UO01                                     | 0 D10, 8 UO01
+14 | 0 D00                                      | 8 D00
+15 | 0 U10                                      | 6 U01
+16 | 0 D00, 8 U01                               | 0 D10
+17 | 0 D10                                      | 8 U10
+18 | 8 U10                                      | 0 D00
+19 | 0 D00                                      | 6 U01
+20 | 8 U01                                      | 0 D10, 12 U10
+21 | 0 D10, 12 U10                              | 8 D00
+22 | 8 D00                                      | 0 U12, 12 D10
+23 | 0 U12                                      | 6 U01
+24 | 0 D10, 10 U01                              | 0 D00
+25 | 6 D00                                      | 0 U12
+26 | 8 U12                                      | 0 D10
+27 | -                                          | 0 U01
+28 | 0 D10                                      | 0 D00, 8 U01
+29 | 8 U10                                      | 0 D10
+30 | 0 D00                                      | 8 U10
+31 | 6 U01                                      | 0 D00
+32 | 0 D10                                      | 8 U00
+33 | 8 U00                                      | 0 D10
+34 | 0 D10                                      | 8 U10
+35 | 6 U01                                      | 0 D00
+36 | 0 D10, 12 U10                              | 8 U01
+37 | 8 D00                                      | 0 D10, 12 U10
+38 | 0 U12, 12 D10                              | 8 D00
+39 | 6 U01                                      | 0 U12
+40 | 0 D00                                      | 0 D10, 10 U01
+41 | 0 U12                                      | 6 D00
+42 | 0 D10                                      | 8 U12
+43 | 0 U01                                      | -
+44 | 0 D00, 8 U10                               | 0 D10, 12 U10
+45 | 0 D10, 12 U12                              | 8 D00
+46 | 8 D00                                      | 0 U01, 12 D10
+47 | 0 U01, 14 D10                              | 8 U10, 14 D00
