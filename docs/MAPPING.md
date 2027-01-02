@@ -404,6 +404,25 @@ The client on 2 January 2027, after Gravity Bloom: «abbastanza piacevole, bella
 - A `+` in a row is a wish: `tools/hands.py` may give the double up where the cuts between two doubles are odd. With the line `# doubles: keep` in the song sheet (new songs: always) the three top levels give up last of all the doubles on the first and third beat. Read the count "doubles" of `table.py` and the movement, not the row.
 - Before a stroke of both thumbs leave two free 16ths: a roll that runs to step 15 cannot be followed by a double.
 
+**The other fourteen, since 1.22.0** (12-25 loved maps of each genre, same counting; cuts a second, Easy · Medium · Hard · Expert · Expert+, and Insane in brackets) [M]:
+
+| genre | loved, middle map | ours |
+|---|---|---|
+| house | 1.2 · 1.8 · 2.7 · 3.55 · 4.7 | Stampede 1.2 · 2.1 · 2.9 · 3.8 · 4.3 (4.8) · Rubber City 1.2 · 2.35 · 3.1 · 4.1 · 5.0 (5.8) · Marimba Moon 1.2 · 2.05 · 2.9 · 3.6 · 4.5 (5.2) |
+| trance | 1.5 · 2.2 · 3.05 · 4.0 · 5.2 | Acid Euphoria 1.3 · 2.1 · 3.1 · 3.9 · 4.8 (5.7) · Amber Coast 1.3 · 2.3 · 3.1 · 3.9 · 4.8 (5.5) |
+| hardstyle | 1.1 · 1.7 · 2.95 · 4.2 · 5.0 | Iron Sunrise 1.35 · 2.35 · 3.1 · 3.9 · 4.6 (5.4) |
+| happy hardcore | 1.9 · 2.6 · 3.6 · 4.55 · 5.5 | Sugar Rocket 1.3 · 2.2 · 3.2 · 4.0 · 5.0 (6.1) · Paper Comet 1.2 · 2.15 · 3.0 · 3.8 · 4.8 (5.7) |
+| phonk, hip hop | 1.1 · 2.0 · 2.9 · 4.3 · 4.9 | Midnight Cowbell 1.25 · 2.0 · 2.9 · 3.9 · 4.5 (5.4) · Ghost Drift 1.25 · 2.1 · 3.0 · 3.9 · 4.7 (5.4) · Lost Cartridge 1.4 · 2.0 · 2.8 · 3.45 · 4.2 (4.9) |
+| disco, funk | 1.1 · 1.7 · 2.7 · 3.6 · 4.7 | Mirrorball Fever 1.2 · 2.1 · 2.9 · 3.6 · 4.6 (5.2) |
+| latin | 1.9 · 2.5 · 3.6 · 4.2 · 4.85 | Tropic Voltage 1.2 · 2.15 · 2.8 · 3.6 · 4.2 (4.8) |
+
+What these taught, besides the rules above:
+- **Medium: one bar the whole figure, the next only its beats.** Rubber City, Mirrorball Fever (question = the floor `0 4 8 12`, answer = the chords `0 3 6 10`): it is played in time and the hook is still there.
+- **Easy is one steady figure per part**, kick `0 8` or snares `4 12`, `0 4 8 12` in the last drop; it goes off the beat only where the tune is alone (the guitar of Amber Coast) or where a phrase ends on its loudest stroke (Marimba Moon, 10).
+- **Songs that swing or go in threes: `# clock: real` in the song sheet** (Stampede, Lost Cartridge). `tools/hands.py` then measures the gaps in seconds, not in steps; thirds of a beat in a bar of three are not a run of 16ths (`check_runs`).
+- **A double needs both thumbs**: two free 16ths before it and after it. A bar that ends on 15 is followed by a single stroke; if the first beat of the next part must be a double, the bar ends on 14 or before.
+- A part that comes back after 16 bars with the same rhythm is charted alike by the search and fails `repeat`: change one or two strokes the second time, more often the fuller way.
+
 **How well a rhythm that comes back brings its gesture back** [M]: in loved maps 62 % of the bars have a rhythm already heard, and of those about 28 % of the cubes and 45 % of the arrows are the same, straight or mirrored. Ours 29-54 %: enough, no need to copy every bar.
 
 **Write with `tools/rows.py`**: all six levels of a bar on one line, `16: 0+ 2 4+ 8 / 0+ 4 8 / …`, so that one sees at once what each level takes away.

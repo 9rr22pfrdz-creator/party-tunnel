@@ -99,7 +99,7 @@ export function practiceTests({ ok, eq, near }) {
         const drill = createDrill({ map, difficulty: 'hard', from: edges[12], to: edges[20], speed });
         const { s, end } = playRound(drill);
         eq(s.hits, s.total, `all cut at ${speed} %`); eq(s.rate, speed / 100); near(end, edges[20], 0.2, 'no wait at the end');
-        near(drill.leadIn, Math.max(0.75 * DIFFICULTY.hard.leadTime, 1.8 * speed / 100), 1e-9);
+        near(drill.leadIn, Math.max(0.75 * map.leadTime, 1.8 * speed / 100), 1e-9);      // the song's own speed (MAPPING 4.4)
       }
     }],
     ['practice: thumbs are judged in real time, windows in song time', () => {
