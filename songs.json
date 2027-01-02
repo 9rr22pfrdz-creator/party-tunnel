@@ -172,42 +172,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/synthwave.easy.json",
-          "noteCount": 122,
+          "noteCount": 109,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/synthwave.normal.json",
-          "noteCount": 216,
-          "level": 4
+          "noteCount": 178,
+          "level": 3
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/synthwave.hard.json",
-          "noteCount": 314,
-          "level": 8
+          "noteCount": 242,
+          "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/synthwave.expert.json",
-          "noteCount": 388,
-          "level": 10
+          "noteCount": 314,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/synthwave.expertplus.json",
-          "noteCount": 456,
-          "level": 11
+          "noteCount": 368,
+          "level": 10
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/synthwave.insane.json",
-          "noteCount": 506,
+          "noteCount": 456,
           "level": 12
         }
       ]
@@ -1187,43 +1187,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/cybermetal.easy.json",
-          "noteCount": 180,
+          "noteCount": 165,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/cybermetal.normal.json",
-          "noteCount": 298,
+          "noteCount": 267,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/cybermetal.hard.json",
-          "noteCount": 472,
+          "noteCount": 414,
           "level": 8
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/cybermetal.expert.json",
-          "noteCount": 606,
+          "noteCount": 506,
           "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/cybermetal.expertplus.json",
-          "noteCount": 802,
-          "level": 13
+          "noteCount": 642,
+          "level": 12
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/cybermetal.insane.json",
-          "noteCount": 916,
-          "level": 14
+          "noteCount": 792,
+          "level": 13
         }
       ]
     }

@@ -1,418 +1,284 @@
-# Chrome Riot (cyber metal, 162.9 BPM, 85 bars, bar 0 at 0.84 s with the pick-up in song_edits). The bar line is right: kicks 0 4 8 12, snares (claps) 4 12, every part
-# and every climb starts on 0. The tune is written by hand in tools/tunes/cybermetal.txt (the machine's ear had taken hats and bass 16ths for it).
+# Chrome Riot (cyber metal, 162.9 BPM, 85 bars, bar 0 at 0.84 s with the pick-up in song_edits). The bar line is right: kicks 0 4 8 12, snares 4 12.
+# The tune is written by hand in tools/tunes/cybermetal.txt (the machine's ear had taken hats and bass 16ths for it).
 #
-# The idea: a riff OFF the beat over four equal kicks. Question `4 7 10 14`, answer `2 6 10 14`; bass and open hats on 2 6 10 14 in every full part (the "piston").
-# So one thumb is the drums (0 4 8 12), the other the riff; on Easy and Medium one bar plays the beat and the next the riff, always in the same place.
+# The idea: a riff OFF the beat over four equal kicks, question and answer over two bars. One line for both thumbs: kicks and riff hand over to each other.
+# On Easy the snares 4 12 and, every second bar, a note of the riff (4 10 or 2 10).
 #
-#  bars    leader, its steps, drums                                                            figure (Hard)            how strong (1-5)
-#  0-7     intro: thin guitar 2 6 10 14, then 4 7 10 14 | 2 6 10 14; blows of the drums alone    2 6 10 14 | 4 7 10 14    1, 2 from the kick on 4:00
-#          at 1:14 2:02 2:14 3:02, kick from 4:00. 7 = the tape stutters: 1 2 . 4 . . 7 . 9 10
-#  8-15    A: guitar riff 4 7 (9) 10 14; 4 is also the snare, 9-10 one chord struck twice        0 4 7 10 12 14           3
-#          11 held chord, no riff. 15 snares and kicks in turn, roll 12-15
-#  16-23   theme: strings 0 A#, 6 F high, 12 D# | 2 C 6 C 10 C# 14 G#, three times               0 4 6 8 12 | 2 6 10 12 14   3
-#          22-23 no tune: kicks 2-3, 8-9-10 round the snares; 23:00 empty, cut off on 23:10
-#  24-31   lead: synth 10 14 | 2 6 10 14 over claps on all four beats; 27:06 long and high       0 4 8 10 14 | 2 4 6 10 12 14   3
-#          30 gallop 0-1-2 on each beat, no tune. 31 stutter without drums: 0 1 2 . 7 . 9 10
-#  32-37   B: riff in two groups, 5 7 8 | 11 13 14; in 33 37 only the first; 35 chords on 0 8    0 4 7 8 12 14            4
-#  38-39   climb: snare and strings every 6 steps, 0 6 12 | 2 8, each one higher (also 66-67)    0D 6D 12D | 2D 8D 12     4
-#  40-47   solo: guitar in runs of 8ths 4 6 8 10 12 14 that end on a long bent note              0 4 6 8 10 12 14 | 0 4 6 8 12   3
-#          47:00 empty, then kicks 2-3, 6-7, roll 12-15
-#  48-51   bass alone on 2 6 10 14 (10 the strongest), snares 4 12; 51 gallop, big stop on 12    0 4 8 10 12              2
-#  52-58   break: chords 10 12 14 | 0 (up, down, up, down), claps 4 12; kicks again from 56      0 10 12 14, then + 4 8   1-2
-#  59      stutter as in 7, then the fill 12-15
-#  60-67   C: the piston with all guitars, high chord on 10; 63 snares 4 8 12; climb 66-67       0D 4 6 8 10 12 | 0 2 4 6 8 10 12   4
-#  68-71   stop: last blow of the band 68:00; guitar chops 0 4 8 alone, drums 14 | 2 6           0D 4 8 14D | 2D 6D 10 12  2
-#          70-71 again; 71:12-15 a chord played backwards, in 16ths, into the drop
-#  72-79   LAST DROP, the peak: strings 4 6 10 14 | 2 6 10 14 over the whole kit                 0D 4 6 8 10 12 14 | 0 2 4 6 10 12 14   5
-#          77:00 empty. 79 a stroke on every 16th
-#  80-83   end: riff A over the full beat, 83 snares on 0 4 8 12                                 as A                     4
-#  84:00   the last stroke (after it only the guitar dies away): both thumbs, both down, on every level
+#  0-7    intro: thin guitar; kick from 4:00. 7 = the tape stutters 1 2 4 7 9 10 (also 31, 59)
+#  8-15   A: riff 4 7 10 14 over the snares. 11 held chord: breath. 15 roll
+#  16-23  theme: 0 6 12 | 2 6 10 14, three times. 22-23 kicks round the snares, cut off on 23:10
+#  24-31  lead: 10 14 | 2 6 10 14 over claps. 27:06 long and high. 30 gallop
+#  32-37  B: 4 7 8 12 (5 and 11 from Expert+). 33 37 end early; 35 two chords 0 8
+#  38-39  climb in sixes, 0 6 12 | 2 8 (also 66-67)
+#  40-47  solo: 8ths 4 6 8 10 12 14, every second bar ends on the long note
+#  48-51  bass alone 2 6 10 14: half strength. 51 big stop on 12
+#  52-58  break: chords 10 12 14 | 0; kicks back from 56
+#  60-67  C: 4 6 10 12 | 2 4 6 10 12. 63 snares
+#  68-71  stop: blows alone 68:0 4 8 14 | 2 6, and NOTHING after 71:06 (Insane: the chord played backwards)
+#  72-79  LAST DROP, THE PEAK: 0 4 6 8 10 14 | 2 4 6 10 12 14; 77:00 empty; 79 the run
+#  80-83  end: A again, fuller      84:00  the last stroke, both thumbs down on every level
 #
-# The levels. Insane: both thumbs in 8ths, doubles on snares and riff, 5 7-8 9-10 11-12-13 and the gallops whole; the densest bars are 72-79. Expert+: the same
-# rhythm with fewer doubles. Expert: 8ths, and the pairs 7-8, 11-12 of the riff always in that spot. Hard: 8ths + the 7. Medium: bar of riff, bar of beat.
-# Easy: in A, C and the end the two snares 4 12 by two thumbs in turn, always (the loudest strokes there; Medium has the riff in some of those places: known exceptions);
-# the theme, the lead and the last drop play the tune, also off the beat; kicks 0 8 in bars 4-6 and 56-58.
-# At this speed a thumb in 8ths travels one lane at most: the large movements stand where a thumb has a beat of time.
+# What grows: A is riff and snares; C has a double on the first kick and the riff on 6 10; the last drop has both bars full and doubles on the riff.
+# doubles: keep
+# ladder: 3
 
 [all]
-@ 0-84 | V 01-02 | V 01-02
+@ 0-7,22-23,38-39,59,68-71 | V | V
+@ 8-15,32-37,52-58,72-79 | W | W
+@ 16-21 | VM | VM
+@ 24-31,48-51 | M | M
+@ 40-47,60-67,80-84 | VW | VW
 
 [insane]
-@ 0-1 | V 01-02 | V 01-02
-@ 2-6 | V 01-02 | W 01-02
-@ 7,59 | V 00-01 | V 00-01
-@ 8-15,80-83 | V 00-01 | W 11-02
-@ 16-23 | W 01-02 | W 01-11
-@ 24-31 | V 00-01 | M 11-02
-@ 32-37 | M 00-01 | W 01-11
-@ 38-39,66-67 | W 01-02 | W 01-02
-@ 40-47 | M 00-01 | W 00-11
-@ 48-51 | V 00-01 | W 01-02
-@ 52-58 | M 11-01 | M 01-02
-@ 60-65 | W 00-11 | V 00-01
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 11-02 | W 00-11
-0 | 14 | -
-1 | 6 12 14 | 2 10 14
-2 | 0 2 4 8 14 | 2 7 10 14
-3 | 0 2 4 10 12 14 | 2 4 10 12
-4 | 0 4 8 12 | 0 4 7 10 14
-5 | 0 4 8 12 | 2 6 10 12 14
-6 | 0 4 8 12 | 0 2 4 7 10 14
-7,59 | 0 2 4 7 10 12 | 1 4 7 9 12
-8 | 0 4 6 8 10 14 | 0 4 7 9 12 14
-9,x10 | 0 4 6 8 10 14 | 2 4 7 9 12 14
-x11 | 0 4 8 12 | 2 4 6 10 12
-12 | 0 4 6 8 10 12 14 | 0 4 7 9 12 14
-13,x14,x80,81,82 | 0 4 6 8 10 12 14 | 2 4 7 9 12 14
-15 | 0 4 8 12 14 | 0 2 4 6 8 13 15
-16 | 0 4 6 8 12 | 2 6 10 12 14
-18,x20 | 0 4 6 8 12 | 0 2 6 10 12 14
-17,19,x21 | 0 2 6 8 10 14 | 2 4 6 10 12 14
-22 | 0 2 4 8 10 12 | 0 3 6 9 12 14
-23 | 2 4 8 10 14 | 3 6 10 12 15
-24,26,x28 | 0 4 8 10 12 14 | 2 6 10 14
-25,x29 | 0 2 4 6 8 10 12 14 | 2 6 10 14
-27 | 0 2 6 8 12 14 | 2 4 6 10 12 14
-x30 | 0 2 4 6 8 10 12 14 | 1 5 9 13
-31 | 0 2 7 10 | 1 7 9
-32,x34,36 | 0 4 8 10 12 14 | 0 2 5 7 11 13
-33 | 0 4 8 10 12 14 | 2 5 7 10 12 14
-37 | 0 4 8 10 12 | 2 5 7 10 12
-x35 | 0 4 8 12 | 0 2 4 6 8 10 12 14
-38,66 | 0 2 6 8 12 14 | 0 4 6 10 12
-39 | 0 2 6 8 10 12 14 | 2 4 8 11 13 15
-40,44,41,x43,x46 | 0 4 8 12 | 4 6 8 10 12 14
-x42,45 | 0 4 8 12 | 2 4 6 8 10 12 14
-47 | 2 4 6 8 10 12 14 | 3 7 9 11 13 15
-48,49,50 | 0 4 8 10 12 | 2 4 6 10 14
-51 | 0 2 5 8 10 12 | 1 4 6 9 12
-52,x53,54,x55 | 0 4 10 12 14 | 0 10 12 14
-56,x57 | 0 4 8 10 12 14 | 0 6 10 12 14
-58 | 0 4 8 10 12 14 | 0 2 6 10 12 14
-60,x62,64 | 0 2 4 8 10 12 | 0 4 6 10 12 14
-61 | 0 4 8 10 12 | 0 2 4 6 8 12 14
-65 | 0 4 8 10 12 | 0 2 4 6 8 12
-63 | 0 2 5 8 11 14 | 1 4 6 8 10 12
-67 | 0 2 6 8 11 14 | 2 4 8 10 12
-68,x70 | 0 4 14 | 0 8 14
-69 | 2 6 10 14 | 2 6 12
-x71 | 2 6 12 14 | 2 6 13
-72 | 0 4 6 8 10 12 14 | 0 4 6 10 12 14
-73,75 | 0 2 4 6 8 10 14 | 2 4 6 8 10 12 14
-74,x76,x78 | 0 4 6 8 10 12 14 | 2 4 6 10 12 14
-x77 | 2 4 6 8 10 14 | 2 4 6 8 10 12 14
-x79 | 0 2 4 6 8 10 12 14 | 1 3 5 7 9 11 13 15
-83 | 0 4 8 10? 12 | 0 2 4 6? 8 12
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: last - after the blow on 84:00 nothing is struck again: what follows at 0.19 s is the chord of bass and guitar that rings on
+0 | 14
+1 | 2 6 10 12 14
+2 | 0 2 4 7 10 14
+3 | 2+ 4+ 6 10 12+
+4,6 | 0+ 4 7 8 10 12 14
+5 | 0 2 4 6 8 10 12 14
+7 | 1 2 4+ 7+ 9 10+
+8 | 0+:D 2 4+ 6 7 8 10 12+ 14
+9,13 | 0 2 4+ 6 7 8 10 12+ 14
+10,12,14 | 0+ 2 4+ 6 7 8 10 12+ 14
+11 | 0+ 4+ 8 10 12+
+15 | 0+ 2 4 6 8 10 12 13 14
+16 | 0+:D 4+ 6 8 10 12+ 14
+17,19,21 | 0 2+ 4 6+ 8 10+ 12 14
+18,20 | 0+ 4+ 6 8 10 12+ 14
+22 | 0 2 3 4+ 8 9 10 12+ 14
+23 | 2 3 4+ 6 8 10+
+24,26,28 | 0+ 4+ 6 8 10+ 12 14
+25,27,29 | 0 2+ 4 6+ 8 10+ 12 14+
+30,79 | 0 1 2 4 5 6 8 9 10 12 13 14
+31 | 0 1 2 7+ 9 10+
+32,34,36 | 0+ 4 5 7 8 11 12 13 14
+33,37 | 0+ 4 5 7 8+ 10 12+
+35 | 0+ 4 6 8+ 10 12 14
+38,66 | 0+ 2 4 6+ 8 10 12+ 14
+39,67 | 0 2+ 4 6 8+ 10 12 13 14
+40,42,44,46 | 0+ 2 4+ 6 8 10 12+ 14
+41,43,45 | 0+ 4+ 6 8 10 12 14
+47 | 2 3 4+ 6 7 8 10 12 13 14 15
+48,49,50 | 0 4+ 6 8 10+ 12 14
+51 | 0 1 2 4+ 5 6 8 9 10 12+
+52,53,54,55 | 0+ 4 10+ 12 14
+56,57 | 0+ 4 8 10+ 12 14
+58 | 0+ 2 4 6 8 10+ 12 14
+59 | 1 2 4+ 7+ 9 10 12 13 14
+60,61,62,64,65 | 0+ 2 4+ 6 8 10+ 12 14
+63 | 0 2 4+ 6 8+ 12+ 14
+68 | 0+:D 4 8 14+
+69 | 2+ 6+ 10 12 14
+70 | 0+ 4 8 14+
+71 | 2+ 6+ 12 13 14
+72 | 0+:D 2 4+ 6 8 10+ 12 14+
+73,75 | 0+ 2 4+ 6 8+ 10 12+ 14+
+74,76,78 | 0+ 2 4+ 6 8 10+ 12 14+
+77 | 2 4+ 6 8 10+ 12 14+
+80,81,82 | 0+ 4+ 6 7 8 10 12+ 14
+83 | 0+ 2 4+ 6 8+ 12+
+84 | 0+:D
 
 [expertplus]
-# ear: swell - four kicks a bar at one loudness from bar 4 to 83: only intro, break and stop are calm, and there the blows that stand alone are all cut
-# ear: last - after the blow on 84:00 nothing is struck again: the drums fall silent at once, what follows at 0.19 s is the bass and guitar chord that rings on
-@ 0-1 | V 01-02 | V 01-02
-@ 2-6 | V 01-02 | W 01-02
-@ 7,59 | V 00-01 | V 00-01
-@ 8-15,80-83 | W 01-11 | M 11-01
-@ 16-23 | V 01-02 | W 01-11
-@ 24-31 | V 00-01 | M 11-02
-@ 32-37 | M 01-11 | W 11-01
-@ 38-39,66-67 | V 01-02 | V 01-02
-@ 40-47 | M 00-01 | W 01-11
-@ 48-51 | M 00-01 | W 01-02
-@ 52-58 | M 11-01 | M 11-01
-@ 60-65 | M 11-01 | M 01-11
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 01-11 | W 01-11
-0 | 14 | -
-1 | 6 14 | 2 10 12 14
-2 | 0 4 8 14 | 2 7 10 14
-3 | 2 4 10 12 | 2 4 10 12
-4 | 0 4 8 12 | 0 7 10 14
-5 | 4 8 12 | 2 6 10 14
-6 | 0 4 8 12 | 2 7 10 14
-7,59 | 0 2 4 7 10 12 | 1 4 7 9
-8,12 | 0 4 6 8 10 14 | 0 4 7 9 12 14
-9,x10,x14,x80,81,82 | 0 4 6 8 10 14 | 4 7 9 12 14
-x11 | 0 4 8 12 | 4 6 10 12
-13 | 0 4 6 8 10 14 | 4:UO 7 9 12 14
-15 | 0 4 8 12 14 | 0 2 6 13 15
-16 | 0 4 6 8 12 | 6 10 12
-18,x20 | 0 4 6 8 12 | 0 6 10 12
-17,19,x21 | 0 2 6 8 10 14 | 2 4 6 10 12
-22 | 0 2 4 8 10 12 | 3 6 9 14
-23 | 2 4 8 10 14 | 3 6 10
-24,26,x28 | 0 4 8 12 14 | 6 10 14
-25,x29,27 | 0 4 6 8 10 12 14 | 2 6 10 14
-x30 | 0 2 4 6 8 10 12 14 | 1 9
-31 | 0 2 7 | 1 7 10
-32,x34,36 | 0 4 8 10 12 14 | 0 5 7 11 13
-33 | 0 4 8 10 12 14 | 5 7 10 14
-37 | 0 4 8 10 12 | 5 7 12
-x35 | 0 4:UO 8 12 | 0 6 8 10 14
-38,66 | 0 2 6 8 12 14 | 0 4 6 10 12
-39 | 0 2 6 8 12 14 | 2 4 8 13 15
-40,x42,44,41,x43,45,x46 | 0 4 8 12 | 4 6 10 12 14
-47 | 2 4 6 8 10 12 14 | 3 7 11 13 15
-48,49,50 | 0 4 8 10 12 | 6 10 14
-51 | 0 2 5 8 10 12 | 1 4 6 9 12
-52,x53,54,x55 | 0 4 10 14 | 0 10 12
-56,x57 | 0 4 8 10 14 | 0 10 12
-58 | 0 4 8 10 14 | 0 2 6 10 12
-60,x62,64 | 0 2 4 8 10 12 | 0 4 6 10 14
-61 | 0 4 8 10 12 | 0 2 4 6 12 14
-65 | 0 4 8 10 12 | 0 2 4 6 12
-63 | 0 2 5 8 12 | 1 4 6 8 10 14
-67 | 0 2 6 8 12 | 2 4 8 10 14
-68,x70 | 0 4 14 | 0 8 14
-69 | 2 6 10 14 | 2 6 12
-x71 | 2 6 12 14 | 2 6 13
-72 | 0 4 6 8 10 12 14 | 0 4 6 10 14
-73,75 | 0 2 4 6 8 10 14 | 2 4 6 10 12 14
-74,x76,x78 | 0 4 6 8 10 12 14 | 2 4 6 10 14
-x77 | 4 6 8 10 14 | 2 4 6 10 12 14
-x79 | 0 2 4 6 8 10 12 14 | 1 5 9 13 15
-83 | 0 4 8 12? | 0 2 6? 8 12
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: last - after the blow on 84:00 nothing is struck again: what follows at 0.19 s is the chord of bass and guitar that rings on
+0 | 14
+1 | 2 6 10 14
+2 | 2 4 7 10 14
+3 | 2+ 4+ 10 12+
+4,6 | 0 4 7 8 10 12 14
+5 | 0 4 6 8 10 12 14
+7 | 1 2 4 7 9 10+
+8 | 0+:D 4 6 7 8 10 12 14
+9,13 | 0 4 6 7 8 10 12 14
+10,12,14 | 0+ 4 6 7 8 10 12 14
+11 | 0+ 4 8 12
+15 | 0+ 4 6 8 12 13 14
+16 | 0+:D 4 6 8 10 12+
+17,19,21,25,27,29 | 0 2 4 6 8 10 12 14
+18,20 | 0+ 4 6 8 10 12+
+22 | 0 2 3 4 8 9 10 12
+23 | 2 3 4 8 10+
+24,26,28,56,57 | 0+ 4 8 10 12 14
+30 | 0 1 2 4 8 9 10 12
+31 | 0 1 2 7 10+
+32,34,36 | 0 4 5 7 8 11 12 14
+33,37 | 0 4 5 7 8 12
+35 | 0+ 4 8+ 12 14
+38,66 | 0+ 4 6+ 10 12+
+39,67 | 2+ 6 8+ 12 13 14
+40,42,44,46 | 0 4+ 6 8 10 12 14
+41,43,45 | 0 4 6 8 12 14
+47 | 2 3 4 6 7 8 12 13 14 15
+48,49,50 | 0 4 8 10+ 12 14
+51 | 0 2 4 6 8 9 10 12+
+52,53,54,55 | 0+ 4 10 12 14
+58 | 0+ 4 6 8 10 12 14
+59 | 1 2 4 7 9 10 12 13 14
+60,62,64 | 0+ 4 6 8 10+ 12 14
+61,73,75 | 0+ 2 4 6 8 10 12+ 14
+63 | 0 4+ 6 8+ 12+
+65 | 0+ 2 4 6 8 10 12+
+68 | 0+:D 4 8 14+
+69 | 2+ 6+ 10 12 14
+70 | 0+ 4 8 14+
+71 | 2+ 6+
+72 | 0+:D 4+ 6 8 10+ 12 14
+74,76,78 | 0+ 4+ 6 8 10+ 12 14
+77 | 2 4+ 6 8 10 12+ 14
+79 | 0 2 4 5 6 8 10 12 13 14
+80,81,82 | 0+ 4 6 7 8 10 12+ 14
+83 | 0+ 4 6 8+ 12+
+84 | 0+:D
 
 [expert]
-# ear: swell - four kicks a bar at one loudness from bar 4 to 83: only intro, break and stop are calm, and there the blows that stand alone are all cut
-# ear: runs - the 16ths here are the pairs of the riffs, 7-8 in A and B and 11-12 in B, always in that spot: they end on the beat instead of starting on an 8th
-@ 1-7,59 | V 01-02 | V 01-02
-@ 8-15,80-83 | V 00-01 | W 01-02
-@ 16-23 | V 01-11 | W 01-02
-@ 24-31 | W 00-01 | M 11-02
-@ 32-37 | V 01-02 | M 00-01
-@ 38-39,66-67 | V 01-02 | V 01-02
-@ 40-47 | V 01-11 | W 01-02
-@ 48-51 | V 00-01 | V 00-01
-@ 52-58 | M 11-12 | M 11-12
-@ 60-65 | V 00-11 | M 00-01
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 00-01 | W 01-12
-0 | 14 | -
-1 | 6 14 | 2 10 12
-2 | 4 10 | 2 7 14
-3 | 2 4 12 | 2 4 10 12
-4,6 | 0 4 8 | 0 7 10 14
-5 | 4 12 | 2 6 10 14
-7,59 | 2 7 10 | 1 4 9
-8,12,x80 | 0 4 8 12 | 0 4 7 10 14
-9,13,33 | 0 4 8 12 | 7 10 14
-x10,x14,81,82 | 0 4 8 12 | 4 7 10 14
-x11 | 0 4 8 12 | 4 10
-15 | 0 4 8 12 14 | 2 6 13
-16,18,x20 | 0 4 8 12 | 0 6
-17,19,x21,25,27,x29 | 0 4 8 12 | 2 6 10 14
-22 | 0 2 4 8 10 12 | 3 9
-23 | 2 4 8 10 14 | 3 10
-24,26,x28 | 0 4 8 12 | 10 14
-x30 | 0 2 4 8 10 12 | 1 9
-31 | 0 7 | 2 7 10
-32 | 0 4 8 12 | 0 7 11 14
-x34,36 | 0 4 8 12 | 7 11 14
-37 | 0 4 8 12 | 4 7 10
-x35 | 0 4 8 12 | 6 8 14
-38,66 | 0 4 6 10 12 | 0 6 12
-39 | 0 2 8 12 14 | 2 6 8 13
-40,x42,44,41,x43,45,x46 | 0 4 8 12 | 6 10 14
-47 | 2 4 6 8 12 | 3 7 10
-48,49,50 | 0 4 8 12 | 10
-51 | 0 2 6 8 10 12 | 1 4 9 12
-52,x53,54,x55 | 0 10 14 | 0 12
-56,x57 | 0 4 8 12 | 0 10 14
-58,60,x62,64 | 0 4 8 12 | 0 6 10 14
-61,65 | 0 4 8 12 | 2 6 10
-63 | 0 2 6 8 12 | 1 4 10
-67 | 0 2 6 8 12 | 2 8 10 14
-68,x70 | 0 4 14 | 0 8 14
-69 | 2 6 10 14 | 2 6 12
-x71 | 2 6 12 | 2 6
-72,74,x76 | 0 4 8 12 14 | 0 4 6 10 12
-73,75 | 0 4 8 12 | 2 4 6 10 12 14
-x78 | 0 4 8 12 14 | 2 4 6 10 12
-x77 | 4 8 12 | 2 4 6 10 12 14
-x79 | 0 2 4 6 8 10 12 14 | 1 9
-83 | 0 4? 8 | 0 8 12?
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: again - fourteen short sections of four to eight bars, each a question and an answer of its own, and some fifteen bars that come once (stutters, climbs, fills, stop)
+# ear: runs - the 16ths here are the pair of the riff, 7-8 in A and B, always in that spot: it ends on the beat instead of starting on an 8th
+0 | 14
+1 | 2 6 10 14
+2 | 2 7 10 14
+3 | 2 4 10 12+
+4,6 | 0 4 7 8 10 14
+5,56,57 | 0 4 8 10 12 14
+7,59 | 2 4 7 10
+8 | 0+:D 4 7 8 10 12 14
+9,10,12,13,14 | 0 4 7 8 10 12 14
+11 | 0 4 8
+15 | 0 4 8 12 14
+16 | 0+:D 4 6 8 12
+17,19,21 | 2 4 6 10 12 14
+18,20 | 0+ 4 6 8 12
+22 | 0 4 8 10 12
+23 | 4 8 10+
+24,26,28,48,49,50 | 0 4 8 10 14
+25,27,29 | 0 2 4 6 10 12 14
+30 | 0 2 4 8 10 12
+31 | 0 2 7 10
+32,34,36 | 0 4 7 8 12 14
+33,37 | 0 4 7 8 12
+35,83 | 0+ 4 8+ 12
+38,66 | 0+ 4 6+ 12+
+39,67 | 2+ 6 8+ 12 14
+40,42,44,46,58 | 0 4 6 8 10 12 14
+41,43,63 | 0 4 6 8 12
+45 | 0 4 6 8
+47 | 2 4 6 8 12 14
+51 | 0 4 6 8 12+
+52,53,54,55 | 0 4 10 12 14
+60,62,64,76 | 0+ 4 6 8 10 12
+61 | 0 2 4 6 8 10 12
+65 | 0 2 4 6 8 10
+68 | 0+:D 4 8 14
+69 | 2 6 10 12 14
+70 | 0+ 4 8 14
+71 | 2 6
+72 | 0+:D 4 6 8 10 12 14
+73,75,79 | 0 2 4 6 8 10 12 14
+74,78 | 0+ 4 6 8 10 12 14
+77 | 2 4 6 8 10 12 14
+80,81,82 | 0+ 4 7 8 10 12 14
+84 | 0+:D
 
 [hard]
-# ear: again - fourteen short sections of four to eight bars, each with a figure of its own over two bars, and some fifteen bars that come once (stutters, climbs, fills, stop)
-@ 1-6 | V 01-02 | V 01-02
-@ 7-15,80-83 | V 00-01 | V 00-01
-@ 16-23 | W 01-12 | W 01-12
-@ 24-31 | V 01-11 | V 01-11
-@ 32-37 | M 00-01 | M 00-01
-@ 38-39,66-67 | V 01-02 | V 01-02
-@ 40-47 | V 01-12 | V 01-12
-@ 48-51 | V 00-01 | V 00-01
-@ 52-58 | M 11-12 | M 11-12
-@ 59-65 | M 00-11 | M 00-11
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 01-12 | W 01-12
-0 | 14 | -
-1 | 6 14 | 2 10
-2 | 7 14 | 2 10
-3 | 4 12 | 2 10
-4 | 4 10 | 0 7 14
-5 | 2 10 | 6 14
-6 | 0 7 14 | 4 10
-7,59 | 4 10 | 2 7
-8,80 | 0 4 10 14 | 0 7 12
-9,10,12,13,14,81,82 | 4 10 14 | 0 7 12
-11 | 4 12 | 0 8
-15,41,43,45 | 4 8 | 0 6 12
-16 | 0 6 12 | 0 4 8
-17,19,21 | 6 12 | 2 10 14
-18,20 | 0 6 12 | 4 8
-22,30 | 0 4 10 | 2 8 12
-23 | 2 8 14 | 4 10
-24,28 | 4 10 | 0 8 14
-25,29 | 2 6 12 | 4 10 14
-26 | 0 8 14 | 4 10
-27,77 | 4 10 14 | 2 6 12
-31 | 0 7 | 2 10
-32 | 0 7 12 | 0 4 8 14
-33 | 0 7 12 | 4 8
-34,36 | 4 8 14 | 0 7 12
-35 | 4 8 12 | 0 8
-37 | 4 8 | 0 7 12
-38,66 | 0 6 12 | 0 6 12
-39 | 2 8 | 2 8 12
-40,76 | 0 6 10 14 | 0 4 8 12
-42,44,46 | 0 6 10 14 | 4 8 12
-47 | 4 8 | 2 6 12
-48,50 | 0 8 12 | 4 10
-49 | 4 10 | 0 8 12
-51 | 2 6 12 | 0 4 8 12
-52,53,54,55 | 10 14 | 0 12
-56,57,58 | 4 10 14 | 0 8 12
-60 | 0 4 8 12 | 0 6 10
-61 | 2 6 10 | 0 4 8 12
-62,64 | 0 6 10 | 0 4 8 12
-63 | 0 4 8 | 2 6 12
-65,79 | 0 4 8 12 | 2 6 10
-67 | 2 8 12 | 2 8
-68,70 | 0 4 14 | 0 8 14
-69 | 2 6 12 | 2 6 10
-71 | 2 6 | 2 6
-72 | 0 4 8 12 | 0 6 10 14
-73 | 0 4 10 14 | 2 6 12
-74,78 | 4 8 12 | 0 6 10 14
-75 | 0 4 10 | 2 6 12
-83 | 4 12 | 0 4 8
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: again - fourteen short sections of four to eight bars, each a question and an answer of its own, and some fifteen bars that come once (stutters, climbs, fills, stop)
+0 | 14
+1 | 2 6 10 14
+2 | 2 7 10 14
+3 | 2 4 10 12
+4,5,6,24,26,28 | 0 4 8 10 14
+7,59 | 2 4 7 10
+8 | 0+:D 4 7 10 12 14
+9,10,12,13,14,80,81,82 | 0 4 7 10 12 14
+11 | 0 4 8
+15,22,30,63,83 | 0 4 8 12
+16 | 0+:D 4 6 12
+17,19,21 | 2 6 10 12 14
+18,20 | 0 4 6 12
+23 | 4 8 10
+25,27,29,73,75,77 | 2 4 6 10 12 14
+31 | 0 2 7 10
+32,34,36 | 0 4 7 8 12
+33,37 | 0 4 7 8
+35 | 0+ 4 8+ 12
+38,66 | 0+ 6+ 12+
+39,67 | 2+ 8+ 12
+40,42,44,46,61 | 0 4 6 8 10 12
+41,43,45 | 0 4 6 8
+47 | 4 6 8 12
+48,49,50 | 0 4 10 14
+51 | 0 4 8 12+
+52,53,54,55 | 0 10 12 14
+56,57 | 0 4 10 12 14
+58 | 0 4 8 10 12 14
+60,62,64 | 0+ 4 6 10 12
+65,76 | 0 4 6 8 10
+68 | 0+:D 4 8 14
+69 | 2 6 10
+70 | 0+ 4 8 14
+71 | 2 6
+72 | 0+:D 4 6 8 10 14
+74,78 | 0 4 6 8 10 14
+79 | 0 2 4 6 8 10 12
+84 | 0+:D
 
 [normal]
-# ear: again - fourteen short sections of four to eight bars, each with a figure of its own over two bars, and some fifteen bars that come once (stutters, climbs, fills, stop)
-@ 1-6 | V 01-02 | V 01-02
-@ 7-15,80-83 | V 00-01 | V 00-01
-@ 16-23 | W 01-02 | W 01-02
-@ 24-31 | V 01-11 | V 01-11
-@ 32-37 | V 00-01 | V 00-01
-@ 38-39,66-67 | V 01-02 | V 01-02
-@ 40-47 | V 01-12 | V 01-12
-@ 48-51 | V 00-01 | V 00-01
-@ 52-58 | V 11-12 | V 11-12
-@ 59-65 | V 00-01 | V 00-01
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 01-12 | W 01-12
-0 | 14 | -
-1 | 14 | 6
-2 | 14 | 2
-3 | 12 | 2
-4,6,80,82 | 4 10 | 0 7 14
-5,17,19,21,27,61,65,69,73 | 2 10 | 6
-7,59 | 2 | 7
-8 | 0 7 14 | 0 4 10
-9,11,13,33,63 | 8 | 4 12
-10,12,14 | 0 7 14 | 4 10
-15 | 8 | 4
-16,38,66 | 0 6 | 0 12
-18,20 | 6 | 0 12
-22,79 | 4 12 | 0 8
-23 | 10 | 4 10
-24,28 | 4 14 | 0 10
-25,29,77 | 6 | 2 10
-26 | 0 10 | 4 14
-30,37,47,81,83 | 4 12 | 8
-31 | 7 | 2
-32 | 0 4 14 | 0 8
-34,36 | 0 8 | 4 14
-35 | 0 8 | 4 8 12
-39,67 | 2 | 8
-40,60,64 | 0 8 | 0 4 12
-41,43,45 | 0 6 | 4 8
-42,44,46,56,57,58 | 0 8 | 4 12
-48,50 | 4 | 0 10
-49 | 0 10 | 4
-51 | 0 8 12 | 4 12
-52 | 0 | 12
-53 | 0 12 | 4
-54 | 12 | 0
-55 | 4 | 0 12
-62 | 0 4 12 | 0 8
-68 | 0 | 0 14
-70 | 14 | 0
-71 | 6 | 2
-72 | 0 4 10 | 0 6 14
-74 | 4 10 | 0 6 14
-75 | 2 | 6
-76 | 0 6 14 | 0 4 10
-78 | 0 6 14 | 4 10
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: again - fourteen short sections of four to eight bars, each a question and an answer of its own, and some fifteen bars that come once (stutters, climbs, fills, stop)
+# ear: pace - one bar plays the kicks and the snares, the next the riff that stands between them: the waits are equal inside each bar, not where the two bars meet
+0 | 14
+1 | 6 14
+2 | 2 14
+3 | 2 12
+4,5,6,24,26,28 | 0 4 8 14
+7,31,59 | 2 7
+8,10,12,14,22,60,62,64,80,82 | 0 4 12
+9,13,81 | 0 4 7 12
+11,37,45,65,83 | 0 4
+15,33,41,43 | 0 4 8
+16 | 0+:D 6 12
+17,19,21,73,77 | 2 6 10 14
+18,20,38,66 | 0 6 12
+23 | 4 10
+25,29 | 2 6 10
+27,69,71,75 | 2 6
+30,32,34,36,40,42,44,46,51,61,63,79 | 0 4 8 12
+35 | 0 8
+39,67 | 2 8
+47 | 4 8 12
+48,49,50,76 | 0 4 10
+52,53,54,55 | 0 10 14
+56,57,58,74,78 | 0 4 10 14
+68 | 0+:D 14
+70 | 0 14
+72 | 0+:D 6 10 14
+84 | 0+:D
 
 [easy]
-# ear: again - fourteen short sections of four to eight bars, each with a figure of its own over two bars, and some fifteen bars that come once (stutters, climbs, fills, stop)
-# ear: pace - one bar plays the kicks, the next the riff that stands between them: the waits are equal inside each bar, not where the two bars meet
-# ear: beat - the theme and the lead of this song are off the beat (2 6 10 14 over four equal kicks): three cuts in four are on the beat, the fourth is the tune, or the song would not be recognised
-# ear: swell - one cut a bar in the break (52-55) looks to a beginner as if the game had stopped: the chord that comes in on 12 is kept every second bar
-@ 1-6 | V 01-02 | V 01-02
-@ 7-15,80-83 | V 00-01 | V 00-01
-@ 16-23 | V 01-02 | V 01-02
-@ 24-31 | V 01-11 | V 01-11
-@ 32-37 | V 00-01 | V 00-01
-@ 38-39,66-67 | V 01-02 | V 01-02
-@ 40-47 | V 01-12 | V 01-12
-@ 48-51 | V 00-01 | V 00-01
-@ 52-58 | V 11-12 | V 11-12
-@ 59-65 | V 00-01 | V 00-01
-@ 68-71 | V 01-02 | V 01-02
-@ 72-79 | W 01-12 | V 01-12
-0 | 14 | -
-1 | 14 | 6
-2 | 14 | 2
-3 | 12 | 2
-4,5,6,56,57,58 | 8 | 0
-7,15,33,37,59 | - | 4
-8 | 0 12 | 0
-9,10,x11,x12,x13,x14,61,62,64,x65 | 12 | 4
-30 | 4 | 12
-47 | 4 | -
-48,49,50 | 10 | 4
-51,80,81,82 | 12 | 4
-16,18,20,38,66 | 0 12 | 6
-17,19,21 | - | 2
-22,34,36,x76 | 0 8 | 4
-23 | - | 10
-24,26,28,43,54 | 0 | -
-25,27,29,69 | 6 | 2 10
-31 | 7 | 2
-32 | 0 8 | 0
-35,41,45,52 | - | 0
-39,67 | 8 | 2
-40,44 | 4 12 | 0 8
-42,46 | 0 8 | 4 12
-53 | 0 | 12
-55 | 12 | 0
-60 | 0 | 0 12
-71,75 | 2 | 6
-63 | 4 | 8
-68 | 0 14 | 0
-70 | 0 | 14
-72 | 0 | 0 8
-73 | 2 10 | 6
-74,78 | 4 | 0 8
-77 | 6 | 2
-79 | 4 12 | 8
-83 | 8 | 4
-84 | 0:D0 | 0:D0
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: again - fourteen short sections of four to eight bars, each a question and an answer of its own, and some fifteen bars that come once (stutters, climbs, fills, stop)
+# ear: pace - one bar plays the kicks and the snares, the next the riff that stands between them: the waits are equal inside each bar, not where the two bars meet
+# ear: beat - the theme, the lead, the break and the last drop of this song are off the beat (2 6 10 14 over four equal kicks): everywhere else Easy plays the snares
+0 | 14
+1 | 6 14
+2 | 2 14
+3 | 2 12
+4,5,6,24,26,28,35,40,41,42,43,44,46 | 0 8
+7,27,31,59,69,71,75 | 2
+8,32,60 | 0 4 12
+9,10,12,13,14,22,30,34,36,47,61,62,64,79,80,81,82 | 4 12
+11,23,33,37,51,63,65,83 | 4
+15,45 | 0
+16 | 0+:D 6 12
+17,19,21,25,29,73,77 | 2 10
+18,20,38,66 | 0 6 12
+39,67 | 2 8
+48,49,50,74,76,78 | 4 10
+52,53,54,55,56,57,58 | 0 10
+68 | 0+:D 14
+70 | 0 14
+72 | 0+:D 10
+84 | 0+:D

@@ -4,11 +4,12 @@ In the maps that people love the line walks from hand to hand, and only now and 
 of sharing it that keeps that, and that lets both thumbs come down together on the doubles."""
 
 
-def share(line, step, free=.2, hand=.2, split=(4.0, 9)):
+def share(line, step, free=.2, hand=.2, split=(4.0, 9), keep=False):
     """line: [(16th from the start, 'two' | 'one', 'L' | 'R' | None, want: 'D' | 'U' | None)] in order; step = seconds of a 16th.
     -> [(16th, 'L' | 'R' | 'LR', reset)]
     Both thumbs can only go the same way on a double when the single cuts since the last one are even, whoever makes them: where they are
     odd, a double without an arrow of its own may be cut by one thumb, or a stroke on a first or third beat by both (free = room it needs).
+    keep: on the three top levels a double on a first or third beat is given up last of all (the line '# doubles: keep' in the song sheet).
     split = (cost of one up and one down, room it needs): none on Easy, four doubles in ten on the top levels of loved maps; on a first beat both come down."""
     START = (None, None, 0, 0, None, 0)                   # last 16th of L, of R, next way of L, of R (0 down), who cut last, how many L more than R
     best = {START: (0.0, ())}
@@ -36,7 +37,7 @@ def share(line, step, free=.2, hand=.2, split=(4.0, 9)):
                         if h == 'LR' and wl == wr == 0 or h == 'L' and wl == 0 or h == 'R' and wr == 0:
                             continue
                         c += 4
-                    c += 1.1 if kind == 'two' and h != 'LR' else 1.5 if kind == 'one' and h == 'LR' else 0
+                    c += (2.6 if keep and split[0] == 0 and k % 8 == 0 else 1.1) if kind == 'two' and h != 'LR' else 1.5 if kind == 'one' and h == 'LR' else 0
                     gap = lambda p: (k - p) * step if p is not None else 9
                     if h == 'LR':
                         if min(gap(l), gap(r)) < max(free, hand):

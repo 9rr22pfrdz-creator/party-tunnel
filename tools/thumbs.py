@@ -282,6 +282,8 @@ def solve(song, level, plan, ladder=1):
                             continue
                         e += FAR * d + (CLOSE if room < .03 else 0) + (1.5 if learnt and room < .045 else 0)
                         far = max(abs(o[0] - lane), abs(o[1] - row))
+                        if ladder > 2 and level == 'expert' and run[k] > 2 and k - 1 in run and run.get(k - 2) == run[k] and (abs(o[0] - lane) + abs(o[1] - row) > 1 or run[k] > 4 and o[0] != lane):
+                            continue
                         if level in V.TOP and run[k] > 8 and run.get(k - 2) == run[k] and abs(o[0] - lane) + abs(o[1] - row) > 1:
                             continue
                         if far >= 2:

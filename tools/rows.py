@@ -24,11 +24,16 @@ def numbers(s):
     return out
 
 
+def halves(path):
+    """The song sheet on top of a table, and the rest."""
+    with open(path, encoding='utf-8') as f:
+        sheet, _, rest = f.read().partition('\n[all]\n')
+    return sheet, rest
+
+
 def read(path):
     """(song sheet, lines of [all], {level: {bar: row}}, {level: [reasons]}) of a table."""
-    with open(path, encoding='utf-8') as f:
-        text = f.read()
-    sheet, rest = text.split('\n[all]\n', 1) if '\n[all]\n' in text else (re.split(r'\n\[\w+\]\n', text)[0], '')
+    sheet, rest = halves(path)
     rows, why, family, level = {l: {} for l in LEVELS}, {l: [] for l in LEVELS}, [], None
     for line in rest.split('\n'):
         line = line.strip()
@@ -60,7 +65,7 @@ def dump(song):
 
 def build(song, src):
     path = os.path.join(ROOT, 'tools', 'tables', song + '.txt')
-    sheet = read(path)[0].rstrip()
+    sheet = halves(path)[0].rstrip()
     if '# ladder: 3' not in sheet:
         sheet = re.sub(r'(?m)^# (ladder|charting):.*\n?', '', sheet).rstrip() + '\n# ladder: 3'
     family, why, rows = [], [], {l: {} for l in LEVELS}

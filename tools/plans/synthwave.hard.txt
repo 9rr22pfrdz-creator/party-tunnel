@@ -1,57 +1,57 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/synthwave.txt (and the song sheet stands there): change it there, not here
-# ear: beat - the tune goes in threes (4-11, 20-27) and the hook stands on 2, 5 and 11: on the beat it would not be this song
-# ear: swell - a bar holds 16 cuts at most at 110 BPM and a double counts once: the full bars are made of doubles; cut by cut 36-39 are the fullest
+# ear: swell - at 110 BPM the song keeps one loudness from bar 12 to 39: the breaths are the ends of the phrases (15 23 27 31 35 39), the fullest bars 36-38, where the doubles are
 # ear: again - phrases of 4 and 8 bars: every cycle ends with a bar of its own (31 35 39 fall, 11 19 27 are fills) and the hook grows from turn to turn
-# ear: lost - the running bass (14-15, 18-19) and the arpeggio and pedal in 16ths (2-10) are what one hears there; they are neither tune nor drum
-@ L V 01-02 | R V 01-02
+# ear: beat - the tune goes in threes (4-11, 20-27) and the hook stands on 2 and 5: on the beat it would not be this song
+@ L V | R V
  1 | 2 10 | 6 14
- 2 | 2 6 10 14 | 4 8 12
- 3 | 2 6 10 13 | 0 4 8 11 14
-@ L V 00-01 | R V 00-01
- 4 | 0 8 13 | 0 15
+ 2 | 2 6 14 | 4 10
+ 3 | 2 6 13 | 4 10
+@ L W | R W
+ 4 | 0 | 0 8 13
  5 | 2 8 14 | 5 11
- 6 | 0 2 8 13 | 0 5 11 15
- 7 | 2 5 11 14 | 8 14
- 8 | 0 5 11 15 | 0 2 8 13
- 9 | 5 11 | 2 8 14
-10 | 0 5 13 | 2 8 11 15
-11 | 0 6 12 | 3 9 12
-@ L W 01-12 | R W 01-12
-12 | 0:V 4:V 6 12:H | 0:V 4:V 8 12:H 14
-13 | 0 4:H 6 12:H | 4:H 8 12:H 14
-14 | 0 4 8 12 | 2 6 10
-15 | 2 6 10 14 | 0 4 8 12
-16 | 0:V 4:V 8 12:H 14 | 0:V 4:V 6 12:H
-17 | 4:H 8 12:H 14 | 0 4:H 6 12:H
-18 | 2 6 10 | 0 4 8 12
-19 | 0 4 8 12 | 2 6 10 14
-@ L V 00-11 | R V 00-11
-20 | 0 3 6 12 | 0 3 9 12 15
-21 | 0 4 9 12 | 3 6 12 14
-22 | 0 6 11 14 | 4 9 12
-23 | 4 9 12 | 0 6 11 14
-24 | 0 3 6 12 | 3 9 12 15
-25 | 0 4 12 | 3 6 9 14
-@ L V 00-02 | R V 00-02
-26 | 0 3 6 9 14 | 0 3 6 11 15
-27 | 2 8 12 | 5 11 14
-@ L M 11-02 | R M 11-02
-28 | 0 2 5 10 | 0 4 8:V 12
-29 | 0 4 8:V 12 | 2 5 10 13
-30 | 0 4 8:V 12 | 2 5 10 13
-31 | 0 5 10 13 | 2 8:V 11
-@ L V 01-12 | R V 01-12
-32 | 0 5 8 12 | 2 8 10 14
-33 | 0 2 4 8 10 14 | 2 5 8 12
-34 | 2 8 10 14 | 0 5 8 12
-35 | 2 4 8 10 | 0 2 5 8 12
-@ L W 00-11 | R W 00-11
-36 | 0:V 2:V 4 8:V 10 14 | 0:V 2:V 5 8:V 12
-37 | 2:V 5 8:V 12 | 0 2:V 4 8:V 10 14
-38 | 0 2:V 4 8:V 10 14 | 2:V 5 8:V 12
-39 | 2:V 4 8:V 10 | 0 2:V 5 8:V 12
-@ L V 01-02 | R V 01-02
-40 | 0 3 9 | 0 6 12
-41 | 2 5 11 15:D | 8 15:D
+ 6 | 5 11 | 0 8 13
+ 7 | 2 8 14 | 5 11
+ 8 | 5 11 | 0 8 13
+ 9 | 2 8 14 | 5 11
+10 | 5 11 | 2 8 13
+@ L V | R V
+11 | 0 6 9 12 | 3 12
+@ L VW | R VW
+12 | 0 6 14 | 0 4 8 12
+13 | 4 8 14 | 0 6 12
+14 | 4 10 | 0 8 12
+15 | 0 4 8 14 | 0 11
+16 | 0 6 14 | 0 4 8 12
+17 | 4 8 14 | 0 6 12
+18 | 4 10 | 0 8 12
+19 | 0 6 12 | 3 8
+@ L M | R M
+20 | 3 9 15 | 0 6 12
+21 | 3 9 | 0 6 12
+22 | 0 6 12 | 4 9 14
+23 | 0 6 12 | 4 9 14
+24 | 0 6 12 | 0 3 9 15
+25 | 0 6 12 | 3 9
+@ L V | R V
+26 | 0 3 6 11 | 0 3 6 14
+27 | 2 8 | 5 11
+@ L W | R W
+28 | 0 2 8 12 | 0 5 10
+29 | 2 8 12 | 0 5 10
+30 | 2 8 12 | 0 5 10
+31 | 2 8 13 | 0 5 10
+@ L WM | R WM
+32 | 2 8 12 | 0 5 10 14
+33 | 0 5 10 14 | 2 8 12
+34 | 2 8 12 | 0 5 8 10 14
+35 | 0 5 10 | 2 8
+@ L VW | R VW
+36 | 0 2 5 10 14 | 0 4 8 12
+37 | 2 5 10 14 | 0 4 8 12
+38 | 2 5 10 14 | 0 4 8 12
+39 | 2 8 13 | 0 5 8 10
+@ L V | R V
+40 | 0 6 | 0 12
+41 | 2 8 15 | 5 11 15

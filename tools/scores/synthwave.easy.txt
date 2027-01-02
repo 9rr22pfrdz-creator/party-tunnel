@@ -1,48 +1,47 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/synthwave.txt (and the song sheet stands there): change it there, not here
-# ear: pace - kick, lead, snare (0 6 12) and G#, D#, snare (2 8 12) wait 6 6 4: the same pulse in every bar of a section
-# ear: swell - a bar holds 16 cuts at most at 110 BPM and a double counts once: the full bars are made of doubles; cut by cut 36-39 are the fullest
-# ear: again - phrases of 4 and 8 bars: every cycle ends with a bar of its own (31 35 39 fall, 11 19 27 are fills) and the hook grows from turn to turn
-# ear: lost - the running bass (14-15, 18-19) and the arpeggio and pedal in 16ths (2-10) are what one hears there; they are neither tune nor drum
- 1 | 4 D01                                      | 12 D01
- 2 | 4 U02                                      | 12 U01
- 3 | 4 D01, 10 U01                              | -
- 4 | 0 D00                                      | 0 D00
- 5 | 0 U01                                      | 8 U01
- 6 | 0 D00                                      | 8 D00
- 7 | 8 U01                                      | 0 U01
- 8 | 8 D00                                      | 0 D00
- 9 | 0 U01                                      | 8 U01
-10 | 0 D00                                      | 8 D00
-11 | 0 U01, 8 D00, 12 U01                       | 12 U01
-12 | 0 D00, 6 U11                               | 0 D00, 12 U11
-13 | 0 D01, 12 U11                              | 6 D01
-14 | 4 D01, 12 U11                              | 0 U11, 8 D01
-15 | 4 DO01, 8 U02                              | 0 U11
-16 | 0 D01, 12 U11                              | 0 D01, 6 U11
-17 | 6 D01                                      | 0 D01, 12 U11
-18 | 0 U11, 8 D01                               | 4 DI01, 12 U11
-19 | 0 U11                                      | 4 D11, 8 U01
-20 | 0 D00, 6 U01                               | 0 D00, 12 U01
-21 | 0 D00, 12 U01                              | 6 D00
-22 | 6 D00                                      | 0 U01, 12 D00
-23 | 0 U01                                      | 6 U01
-24 | 0 D00, 12 U01                              | 6 D00
-25 | 6 D01                                      | 0 U01, 12 D01
-26 | 0 U02, 6 D01                               | 0 U02, 6 D01, 14 UI02
-27 | 8 U02                                      | 2 D01, 12 U02
-28 | 0 D01, 8 U02                               | 0 D01, 12 U02
-29 | 2 D01, 12 U02                              | 8 D01
-30 | 8 D01                                      | 2 U02, 12 D01
-31 | 2 UO02                                     | 8 U02
-32 | 2 D01, 12 U02                              | 8 D01
-33 | 8 D01                                      | 2 U02, 12 D01
-34 | 8 U02                                      | 2 U02, 12 D01
-35 | 2 D01, 12 U02                              | 8 U02
-36 | 0 D01, 12 UO02                             | 0 D01, 8 UO02
-37 | 8 DI01                                     | 2 DI01, 12 UO02
-38 | 2 UO02, 12 DI01                            | 8 DI01
-39 | 8 UO02                                     | 2 UO02
-40 | 0 D01, 6 U02                               | 0 D01, 12 U02
-41 | 2 D01, 8 U02, 15 D01                       | 15 D01
+# ear: swell - at 110 BPM the song keeps one loudness from bar 12 to 39: the breaths are the ends of the phrases (15 23 27 31 35 39), the fullest bars 36-38, where the doubles are
+# ear: pace - the tune goes in threes (4-11, 20-27), the hook is 2 3 3 2, and kick, lead, snare wait 6 6 4: the same pulse in every bar of a section
+# ear: beat - the tune goes in threes (4-11, 20-27) and the hook stands on 2 and 5: on the beat it would not be this song
+ 1 | 6 D10                                      | 14 D00
+ 2 | 6 D10                                      | 14 U01
+ 3 | 6 U12                                      | -
+ 4 | 0 D00                                      | 0 D10
+ 5 | 8 U01                                      | 2 UO01
+ 6 | 8 D10                                      | 0 DI10
+ 7 | 8 UO01                                     | 2 UO01
+ 8 | 8 D10                                      | 0 DI10
+ 9 | 8 UO01                                     | 2 UO02
+10 | 8 D00                                      | 2 D10
+11 | 6 U01                                      | 0 U01
+12 | 0 D10, 12 U10                              | 0 D00, 6 U12
+13 | 6 D00                                      | 0 D10, 12 U01
+14 | 0 U01                                      | 8 D10
+15 | 0 D10, 8 U00                               | 8 U10
+16 | 0 D10, 12 U10                              | 0 D00, 6 U12
+17 | 6 D00                                      | 0 D10, 12 U01
+18 | 0 U01                                      | 8 D10
+19 | 0 D10                                      | 8 U10
+20 | 6 U12                                      | 0 D00, 12 U01
+21 | 0 D00                                      | 6 D10
+22 | 0 U01, 12 D10                              | 6 U12
+23 | 6 U12                                      | 0 D00
+24 | 6 DO01                                     | 0 U01, 12 D10
+25 | 0 U10                                      | 6 U12
+26 | 0 D00, 6 U01, 14 D10                       | 0 D00
+27 | 8 U10                                      | 2 U01
+28 | 0 D00, 12 U01                              | 0 D10, 8 UO01
+29 | 8 D10                                      | 2 DI10, 12 UO01
+30 | 2 UO01, 12 D00                             | 8 D10
+31 | 8 U10                                      | 2 U01
+32 | 8 D10                                      | 2 D00, 12 U12
+33 | 2 UO01, 12 D00                             | 8 D10
+34 | 8 U12                                      | 2 UO01, 12 DI10
+35 | 2 D10, 8 UO01                              | 8 UO01
+36 | 0 D00, 12 U01                              | 0 D10, 8 U01
+37 | 8 D10                                      | 2 D00, 12 U12
+38 | 2 U12, 12 D00                              | 8 D10
+39 | 8 U01                                      | 2 U01
+40 | 0 D10, 12 U10                              | 0 D00, 6 U12
+41 | 15 D00                                     | 2 D10, 8 U01, 15 D00

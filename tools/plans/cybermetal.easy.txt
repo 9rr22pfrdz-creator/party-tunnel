@@ -1,108 +1,107 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/cybermetal.txt (and the song sheet stands there): change it there, not here
-# ear: again - fourteen short sections of four to eight bars, each with a figure of its own over two bars, and some fifteen bars that come once (stutters, climbs, fills, stop)
-# ear: pace - one bar plays the kicks, the next the riff that stands between them: the waits are equal inside each bar, not where the two bars meet
-# ear: beat - the theme and the lead of this song are off the beat (2 6 10 14 over four equal kicks): three cuts in four are on the beat, the fourth is the tune, or the song would not be recognised
-# ear: swell - one cut a bar in the break (52-55) looks to a beginner as if the game had stopped: the chord that comes in on 12 is kept every second bar
-@ L V 01-02 | R V 01-02
+# ear: swell - four kicks a bar at one loudness from bar 4 to 83: the cuts thin out in the intro, in 48-58 and in the stop 68-71, and are fullest in 72-79
+# ear: again - fourteen short sections of four to eight bars, each a question and an answer of its own, and some fifteen bars that come once (stutters, climbs, fills, stop)
+# ear: pace - one bar plays the kicks and the snares, the next the riff that stands between them: the waits are equal inside each bar, not where the two bars meet
+# ear: beat - the theme, the lead, the break and the last drop of this song are off the beat (2 6 10 14 over four equal kicks): everywhere else Easy plays the snares
+@ L V | R V
  0 | 14 | -
  1 | 14 | 6
  2 | 14 | 2
  3 | 12 | 2
  4 | 8 | 0
- 5 | 8 | 0
- 6 | 8 | 0
-@ L V 00-01 | R V 00-01
- 7 | - | 4
- 8 | 0 12 | 0
- 9 | 12 | 4
-10 | 12 | 4
-11 | 4 | 12
+ 5 | 8 | 0 8
+ 6 | 0 | 8
+ 7 | 2 | -
+@ L W | R W
+ 8 | 4 | 0 12
+ 9 | 4 | 12
+10 | 4 | 12
+11 | 4 | -
 12 | 4 | 12
 13 | 4 | 12
 14 | 4 | 12
-15 | - | 4
-@ L V 01-02 | R V 01-02
-16 | 0 12 | 6
-17 | - | 2
+15 | 0 | -
+@ L VM | R VM
+16 | 0 | 0 6 12
+17 | 2 | 10
 18 | 0 12 | 6
-19 | - | 2
-20 | 0 12 | 6
-21 | - | 2
-22 | 0 8 | 4
-23 | - | 10
-@ L V 01-11 | R V 01-11
-24 | 0 | -
-25 | 6 | 2 10
-26 | 0 | -
-27 | 6 | 2 10
-28 | 0 | -
-29 | 6 | 2 10
+19 | 10 | 2
+20 | 6 | 0 12
+21 | 2 | 10
+@ L V | R V
+22 | 12 | 4
+23 | - | 4
+@ L M | R M
+24 | 0 | 8
+25 | 2 | 10
+26 | 0 | 8
+27 | 2 | -
+28 | 0 | 8
+29 | 2 | 10
 30 | 4 | 12
-31 | 7 | 2
-@ L V 00-01 | R V 00-01
-32 | 0 8 | 0
+31 | 2 | -
+@ L W | R W
+32 | 0 12 | 4
 33 | - | 4
-34 | 0 8 | 4
-35 | - | 0
-36 | 0 8 | 4
+34 | 12 | 4
+35 | 8 | 0
+36 | 12 | 4
 37 | - | 4
-@ L V 01-02 | R V 01-02
+@ L V | R V
 38 | 0 12 | 6
 39 | 8 | 2
-@ L V 01-12 | R V 01-12
-40 | 4 12 | 0 8
-41 | - | 0
-42 | 0 8 | 4 12
-43 | 0 | -
-44 | 4 12 | 0 8
+@ L VW | R VW
+40 | 8 | 0
+41 | 8 | 0
+42 | 8 | 0
+43 | 8 | 0
+44 | 8 | 0
 45 | - | 0
-46 | 0 8 | 4 12
-47 | 4 | -
-@ L V 00-01 | R V 00-01
-48 | 10 | 4
-49 | 10 | 4
-50 | 10 | 4
-51 | 12 | 4
-@ L V 11-12 | R V 11-12
-52 | - | 0
-53 | 0 | 12
-54 | 0 | -
-55 | 12 | 0
-56 | 8 | 0
-57 | 8 | 0
-58 | 8 | 0
-@ L V 00-01 | R V 00-01
-59 | - | 4
-60 | 0 | 0 12
-61 | 12 | 4
-62 | 12 | 4
-63 | 4 | 8
-64 | 12 | 4
-65 | 4 | 12
-@ L V 01-02 | R V 01-02
-66 | 0 12 | 6
-67 | 8 | 2
+46 | 0 | 8
+47 | 4 | 12
+@ L M | R M
+48 | 4 | 10
+49 | 4 | 10
+50 | 4 | 10
+51 | 4 | -
+@ L W | R W
+52 | 10 | 0
+53 | 10 | 0
+54 | 10 | 0
+55 | 10 | 0
+56 | 10 | 0
+57 | 10 | 0
+58 | 10 | 0
+@ L V | R V
+59 | - | 2
+@ L VW | R VW
+60 | 4 | 0 12
+61 | 4 | 12
+62 | 4 | 12
+63 | 4 | -
+64 | 4 | 12
+65 | 4 | -
+66 | 6 | 0 12
+67 | 2 | 8
+@ L V | R V
 68 | 0 14 | 0
-69 | 6 | 2 10
-70 | 0 | 14
-71 | 2 | 6
-@ L W 01-12 | R V 01-12
-72 | 0 | 0 8
-73 | 2 10 | 6
-74 | 4 | 0 8
-75 | 2 | 6
-@ L V 01-12 | R W 01-12
-76 | 4 | 0 8
-@ L W 01-12 | R V 01-12
-77 | 6 | 2
-78 | 4 | 0 8
-79 | 4 12 | 8
-@ L V 00-01 | R V 00-01
-80 | 12 | 4
-81 | 12 | 4
-82 | 12 | 4
-83 | 8 | 4
-@ L V 01-02 | R V 01-02
-84 | 0:D0 | 0:D0
+69 | - | 2
+70 | 0 14 | 0
+71 | - | 2
+@ L W | R W
+72 | 0 10 | 0
+73 | 10 | 2
+74 | 10 | 4
+75 | - | 2
+76 | 4 | 10
+77 | 2 | 10
+78 | 4 | 10
+79 | 4 | 12
+@ L VW | R VW
+80 | 4 | 12
+81 | 4 | 12
+82 | 4 | 12
+83 | 4 | -
+84 | 0:D | 0:D

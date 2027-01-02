@@ -390,6 +390,20 @@ The client on 2 January 2027, after Gravity Bloom: «abbastanza piacevole, bella
 
 **In the two songs** (loved of the genre → ours; six levels, cuts a second): drum and bass → Night Circuit 1.4 · 2.1 · 3.0 · 3.9 · 5.3 (Insane 6.6); chiptune → Pixel Rush 1.4 · 2.1 · 3.0 · 3.7 · 4.8 (6.4). Expert+ now travels 1.45 and 1.6 cells, slanted 35 and 33 %, twice in place 13 and 7 %.
 
+**Two more genres, since 1.21.0** (22 metal maps, 12-17 synthwave and electronic maps of 95-125 BPM, same counting) [M]:
+
+| | metal | Chrome Riot | synthwave, about 110 BPM | Neon Horizon |
+|---|---|---|---|---|
+| cuts per second | 2.0 · 2.8 · 3.35 · 4.3 · 5.15 | 1.35 · 2.2 · 3.4 · 4.1 · 5.2 (6.5) | 1.5 · 2.1 · 2.9 · 3.9 · 4.3 | 1.25 · 2.0 · 2.7 · 3.5 · 4.15 (5.1) |
+| densest 4 s, Hard · Expert · Expert+ | 5.3 · 6.6 · 7.9 | 4.8 · 5.8 · 7.3 | 4.3 · 6.0 · 6.6 | 4.0 · 6.0 · 6.3 |
+| cells from cut to cut, Expert+ | 1.7 | 1.45 | 1.7 | 1.8 |
+| slanted, Hard · Expert · Expert+ | 28 · 37 · 43 % | 30 · 28 · 39 % | 16 · 32 · 45 % | 29 · 36 · 44 % |
+
+- **A slow song is hard by width and by groups of 16ths**: a thumb has 0.27 s between two 8ths at 110 BPM, room for a wide slanted move at every cut. Do not fill it up to reach the numbers of a fast one.
+- **A riff off the beat needs the beat beside it on Easy.** Newcomers hear the snares: where the riff stands on 2 6 10 14, let Easy play the snares 4 12 and only the real tune off the beat. `ear.py`, column *beat*: 70 % or more, or say why.
+- A `+` in a row is a wish: `tools/hands.py` may give the double up where the cuts between two doubles are odd. With the line `# doubles: keep` in the song sheet (new songs: always) the three top levels give up last of all the doubles on the first and third beat. Read the count "doubles" of `table.py` and the movement, not the row.
+- Before a stroke of both thumbs leave two free 16ths: a roll that runs to step 15 cannot be followed by a double.
+
 **How well a rhythm that comes back brings its gesture back** [M]: in loved maps 62 % of the bars have a rhythm already heard, and of those about 28 % of the cubes and 45 % of the arrows are the same, straight or mirrored. Ours 29-54 %: enough, no need to copy every bar.
 
 **Write with `tools/rows.py`**: all six levels of a bar on one line, `16: 0+ 2 4+ 8 / 0+ 4 8 / …`, so that one sees at once what each level takes away.

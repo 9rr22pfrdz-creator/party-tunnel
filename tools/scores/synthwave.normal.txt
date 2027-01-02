@@ -1,49 +1,48 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/synthwave.txt (and the song sheet stands there): change it there, not here
-# ear: beat - the tune goes in threes (4-11, 20-27) and the hook stands on 2 and 5: on the beat it would not be this song
-# ear: pace - the same threes end with a longer wait at every bar line, and the hook is 2 3 3 2 2
-# ear: swell - a bar holds 16 cuts at most at 110 BPM and a double counts once: the full bars are made of doubles; cut by cut 36-39 are the fullest
+# ear: swell - at 110 BPM the song keeps one loudness from bar 12 to 39: the breaths are the ends of the phrases (15 23 27 31 35 39), the fullest bars 36-38, where the doubles are
 # ear: again - phrases of 4 and 8 bars: every cycle ends with a bar of its own (31 35 39 fall, 11 19 27 are fills) and the hook grows from turn to turn
-# ear: lost - the running bass (14-15, 18-19) and the arpeggio and pedal in 16ths (2-10) are what one hears there; they are neither tune nor drum
- 1 | 2 D01, 10 U02                              | 6 D01, 14 U02
- 2 | 2 D01, 10 U02                              | 6 D01, 14 U02
- 3 | 4 D01, 10 U01                              | 7 D01, 13 U01
- 4 | 0 D00                                      | 0 D00, 8 U01
- 5 | 0 U01, 5 D00, 11 U01                       | 2 D00, 8 U01
- 6 | 0 D00, 8 U01                               | 0 D00, 5 U01, 11 D00
- 7 | 2 D00, 8 U01                               | 0 U01, 5 D00, 11 U01
- 8 | 0 D00, 5 U01, 11 D00                       | 0 D00, 8 U01
- 9 | 2 U01, 8 D00                               | 0 D00, 5 U01, 11 D00
-10 | 2 UO01, 8 D00                              | 5 U01, 11 DI00
-11 | 0 U01, 6 D00, 12 U01                       | 3 U01, 9 D00, 12 U01
-12 | 0 D01, 4 UO02, 8 DI01, 14 UO02             | 0 D01, 6 UO02, 12 I01
-13 | 4 DI01, 8 UO02, 14 DI01                    | 0 UO02, 6 DI01, 12 O11
-14 | 4 UO02, 10 DI01                            | 0 DI01, 8 UO02, 12 DI01
-15 | 0 UO02, 4 DI01, 8 UO02                     | 6 UO02
-16 | 0 D01, 6 UO02, 12 I01                      | 0 D01, 4 UO02, 8 DI01, 14 UO02
-17 | 0 UO02, 6 DI01, 12 O11                     | 4 DI01, 8 UO02, 14 DI01
-18 | 0 DI01, 8 UO02, 12 DI01                    | 4 UO02, 10 DI01
-19 | 2 UO02, 6 DI01, 12 UO01                    | 0 UO02, 4 DI01, 8 UO11
-20 | 0 D00, 3 U01, 9 D00                        | 0 D00, 6 U01, 12 D00
-21 | 0 U11, 6 D10, 12 U11                       | 3 U11, 9 D10
-22 | 6 D00, 12 U01                              | 0 U11, 9 D00
-23 | 0 D00, 9 U01, 14 D00                       | 6 U01, 12 D00
-24 | 3 U11, 9 D10                               | 0 U11, 6 D10, 12 U11
-25 | 0 U11, 6 D10, 12 U11                       | 3 D10, 9 U11
-26 | 0 D01, 3 U02, 6 D01                        | 0 D01, 3 U02, 6 D01, 14 U02
-27 | 2 U02                                      | 8 D01, 12 U02
-28 | 0 D11, 5 UI01, 12 DO11                     | 0 D01, 8 UI01
-29 | 2 UI01, 8 DO11                             | 0 DO11, 5 UI01, 12 DO11
-30 | 0 UI01, 5 DO11, 12 UI01                    | 2 UI01, 8 DO11
-31 | 2 DO11, 8 UI01                             | 0 UI01, 5 DO11, 10 UI01
-32 | 0 D01, 5 U11, 10 D01                       | 2 D01, 8 U11, 12 D01
-33 | 0 U11, 5 D01, 10 U11                       | 2 U11, 8 D01, 12 U11
-34 | 0 D01, 5 U11, 10 D01                       | 2 D01, 8 U11, 12 D01
-35 | 0 U11, 5 D01, 10 U11                       | 2 U11, 8 D01, 12 U11
-36 | 0 D11, 5 UI02, 8 DO01, 12 UI02             | 0 D01, 10 UI02, 14 DO11
-37 | 0 DO11, 5 UI02, 10 DO11, 14 UI02           | 2 UI02, 8 DO11, 12 UI02
-38 | 2 DO01, 8 UI02, 12 DO01                    | 0 DO11, 5 UI02, 10 DO11, 14 UI02
-39 | 0 UI02, 5 DO11, 10 UI02                    | 2 DO11, 8 UI02
-40 | 0 D01, 6 U02                               | 0 D01, 12 U02
-41 | 2 D01, 8 U02, 15 D01                       | 5 D01, 11 U02, 15 D01
+# ear: pace - the tune goes in threes (4-11, 20-27), the hook is 2 3 3 2, and kick, lead, snare wait 6 6 4: the same pulse in every bar of a section
+# ear: beat - the tune goes in threes (4-11, 20-27) and the hook stands on 2 and 5: on the beat it would not be this song
+ 1 | 2 D10, 10 U01                              | 6 D10, 14 U01
+ 2 | 2 D10, 10 U02                              | 6 D00, 14 U02
+ 3 | 2 D00, 10 U10                              | 6 D10, 13 U10
+ 4 | 0 D10, 8 UO01                              | 0 D00
+ 5 | 5 DI10, 11 UO02                            | 2 U01, 8 DI10
+ 6 | 5 D10, 11 UO01                             | 0 UO01, 8 DI10
+ 7 | 2 DI10, 8 UO02                             | 5 UO02
+ 8 | 0 D10, 8 UO01                              | 0 D00, 5 U01, 11 D10
+ 9 | 5 DI10, 11 UO02                            | 2 UO01, 8 DI10
+10 | 5 DI10, 11 UO01                            | 2 UO01, 8 DI10
+11 | 3 D10, 9 U01                               | 0 U10, 6 D00, 12 U01
+12 | 0 D00, 6 U12, 14 D10                       | 0 D10, 12 U10
+13 | 6 UO01, 14 D00                             | 0 D00, 12 U01
+14 | 4 U01, 12 D10                              | 0 D10, 8 U12
+15 | 4 U10                                      | 0 D00, 8 U01
+16 | 0 D00, 6 U12, 14 D10                       | 0 D10, 12 U10
+17 | 6 UO01, 14 D00                             | 0 D00, 12 U01
+18 | 4 U01, 12 D10                              | 0 D10, 8 U12
+19 | 8 U12                                      | 0 D00, 12 U10
+20 | 0 DO01, 3 U02, 9 D00                       | 0 DO01, 6 U02, 12 D10
+21 | 0 U01, 6 D10                               | 3 UO01, 9 D00
+22 | 0 U12, 9 DO01                              | 6 U01, 12 D10
+23 | 0 U10, 9 D00                               | 6 U12
+24 | 0 U01, 6 D10, 12 U12                       | 3 DO01, 9 U02
+25 | 3 DO01, 9 U02                              | 0 D00, 6 U01
+26 | 0 D00, 3 U10, 6 D00                        | 0 D10, 3 U00, 6 D10, 14 U10
+27 | 5 U01                                      | 2 D00, 8 U01
+28 | 0 D10, 5 UO01, 12 DI10                     | 0 D10, 8 UO01
+29 | 5 UO02, 12 D10                             | 2 DI10, 8 UO02
+30 | 5 UO01, 12 D00                             | 2 DI10, 8 UO01
+31 | 5 U01                                      | 2 D00, 8 U01
+32 | 0 DI10, 5 UO01, 12 DI10                    | 2 D10, 8 UO01
+33 | 2 UO02, 8 D10                              | 0 DI10, 5 UO01, 12 DI10
+34 | 0 UO01, 5 DI10, 12 UO02                    | 2 UO02, 8 D10
+35 | 2 D00, 8 U01                               | 5 U01
+36 | 0 D10, 10 U10                              | 0 D00, 5 U00, 8 DI10, 12 UO01
+37 | 0 D00, 5 U01, 10 D10                       | 2 D10, 8 U10, 12 D00
+38 | 0 U10, 5 D00, 10 U01                       | 2 U01, 8 D10, 12 U12
+39 | 2 D10, 8 U12                               | 5 D00, 8 U01
+40 | 0 D00, 6 U01                               | 0 D10, 12 U10
+41 | 2 D10, 8 U10, 15 D00                       | 5 D00, 11 U01, 15 D10
