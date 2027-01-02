@@ -1,404 +1,334 @@
-# Acid Euphoria (psytrance, 143.6 BPM, 85 bars, one step = 0.1044 s). Bar line right: kick and phrases start on step 0.
-# THE ENGINE: kick on 0 4 8 12 (bars 0-27, 32-51 and 60-83; none in the break and in the build), bass on the three 16ths behind it (held notes in 44-47, 52-53, 56-58). It is one
-#   rolling carpet, never cut note by note as a tune. Clap on 4 12 only in 32-43 and 68-83; open hats on 2 6 10 14 in 24-43 and 68-83.
-# THE TUNE walks in THREES and across the bar line (2 5 8 11 14 | 1 4 7 10 13, or 0 3 6 9 12 15 | 2 5 8 11 14): the machine could not read it, it is written by
-#   hand in tools/tunes/psytrance.txt. Who leads is the tune; the other thumb has kick and 8ths.
-# SECTIONS and their figure
-#   1-5    intro: the theme far away, in threes                          Insane: 8ths, kick and off-beat, over the threes
-#   6-9    a drone over kick and bass: the calmest bars with a kick      8ths, a little roll 12-15 in 7 and 9
-#   10-11  one long glide down                                           pairs that fall; 11 stops before the staircase
-#   12-15  the filter opens                                              staircase, fuller every bar, ends in a run of 16ths
-#   16-17  first drop: bass and kick alone                               doubles on the kicks, 17:14 is the stab that calls the tune
-#   18-23  acid tune in threes, one octave up at 20-21                   one thumb the 8ths, the other the threes as zigzag; 23 a run
-#   24-27  gallop on one note, stab on 27:14                             gallop
-#   28-31  break without kick: the hook bare, 2 5 8 11 14                the hook, both thumbs in turn; the thinnest bars
-#   32-39  second drop: acid riff in real 16ths, its 11 long and loud    run 0-9, both thumbs on 11, tail on 14 (15)
-#   40-43  the riff thins out, the note moves on 0 2 5 8 10 13           8ths, doubles where the note moves
-#   44-47  held bass, tune in threes                                     every cut of the tune a double
-#   48-51  verse, chords off the beat                                    8ths, doubles on the chords
-#   52-59  build: chords change on 0 6 10/12                             doubles on the changes; 59 three blows 0 6 12, then NOTHING till 60
-#   60-71  the great theme, three times the same four bars               threes | threes | 16 notes in 16ths | run, hole, stab on 14
-#   72-75  the theme alone, light                                        threes; 75 a run that lifts
-#   76-81  finale, question and answer                                   76 78 80 run and stab on 15 | 77 79 81 wall of seven doubles in 8ths
-#   82-83  the theme for the last time, last gallop                      last stroke 83:12 (139.9 s) with both thumbs straight down. Bar 84 is a tail: empty
-# PEAK: 60-71 and 76-81, one as full as the other; 28-31, 44-47 and 72-74 are the valleys.
-# DOWN THE LEVELS: Expert+ keeps every figure and loses the carpet; Expert is tune and 8ths; Hard is the tune, its threes shared out between the thumbs (3 3 2 3 in 32-39), and the
-#   kick on the 8ths; Medium is kick with the notes of the tune that stand out; Easy two or three cuts a bar, kick 0 and 8 or the tune where the kick is missing.
-# Known exceptions of "each level inside the one above": the kick 0 of 77 79 81 is only on Easy (from Medium up the stab on 15 stands one 16th before it); Easy 1:8 and 83:4, Hard 17:12 are kicks.
+# Acid Euphoria (psytrance, 143.6 BPM, 85 bars, a 16th = 0.104 s, bar line right). Tune by hand in tools/tunes/psytrance.txt.
+# THE ENGINE: kick 0 4 8 12 and the bass on the three 16ths behind it: one rolling carpet, never cut note by note. Clap 4 12 in 32-43 and 68-83.
+# THE TUNE walks in THREES across the bar line: 0 3 6 9 12 15 | 2 5 8 11 14, or 1 4 7 10 13. Tune and kick share the thumbs.
+#
+#  1-5    intro: the theme far away.   6-11 drone over kick and bass: the calmest bars with a kick; 10 a glide
+#  12-15  the filter opens: a staircase, fuller every bar.   16-17 first drop, kick and bass; 17:14 the stab
+#  18-23  acid tune in threes, 0 4 7 10 13 | 0 3 6 9 11 14; 23 a run.   24-27 gallop 2 3 4 | 10 11 12, stab on 27:14
+#  28-31  break, no kick: the theme bare, 2 5 8 11 14: the thinnest bars
+#  32-39  second drop: acid riff 0 2 3 4 6 7 8, its 11 long and loud (both thumbs); 39 stops
+#  40-43  the riff thins out.   44-47 held bass, tune in threes: valley.   48-51 verse, chords 4 10 14 | 0 6 8 14
+#  52-59  build: chords change on 0 6 10; 59 three blows 0 6 12, then NOTHING
+#  60-71  THE GREAT THEME, THE PEAK, three times the same four bars: threes | threes | 8ths and 16ths | run, hole, stab on 14
+#         what grows: first time 62 in pairs; second the run of 66 whole; third doubles in 68-69 and 70 the longest run of the song
+#  72-75  the theme alone, light.   76-81 finale: run and stab on 15 | wall of 8ths with the claps on both thumbs
+#  82-83  the theme for the last time; last stroke 83:12, both thumbs straight down
+# Easy = kick 0 8, and the tune where the kick is missing or the tune is the song (18-22, 28-31, 46, 60-72).
+# doubles: keep
+# ladder: 3
 
 [all]
-@ 0-99 | V 01-02 | V 01-02
-@ 6-9,12-14 | V 00-01 | M 11-02
-@ 10-11 | W 01-02 | W 01-02
-@ 16-17 | W 01-02 | W 01-02
-@ 18-22 | V 00-01 | M 11-02
-@ 24-27 | V 00-01 | W 01-02
-@ 28-31 | V 11-02 | V 11-02
-@ 32-39 | V 00-01 | W 01-11
-@ 40-43 | V 00-01 | M 11-02
-@ 44-47 | M 11-02 | M 11-02
-@ 48-51 | V 00-01 | V 11-02
-@ 52-57 | M 11-02 | V 11-02
-@ 60-61,64-65,68-69 | V 00-01 | W 01-02
-@ 62-63,66-67,70-71 | W 01-02 | V 00-01
-@ 72-74 | V 01-02 | M 11-02
-@ 76-81 | W 01-02 | W 01-02
-@ 82 | V 00-01 | W 01-02
+@ 1-5,28-31,44-47,72-75 | V | V
+@ 6-17,24-27,40-43,52-59 | W | W
+@ 18-23,48-51 | M | M
+@ 32-39,76-83 | VW | VW
+@ 60-71 | WM | WM
 
 [insane]
-# ear: lost - the bass strikes on all three 16ths behind every kick: a loud stroke of the engine that stands neither in the tune row nor in the drums
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-@ 1-5 | V 01-02 | V 01-02
-@ 6-9,12-14 | V 00-01 | M 11-01
-@ 10-11 | W 01-02 | W 01-02
-@ 15,23,75 | V 01-02 | W 01-11
-@ 16-17 | W 01-02 | W 01-02
-@ 18-22 | V 00-01 | M 11-01
-@ 24-27 | M 11-01 | W 01-11
-@ 28-31 | V 00-01 | M 11-01
-@ 32-39 | W 01-11 | V 01-02
-@ 40-43 | W 01-11 | M 11-01
-@ 44-47 | W 01-02 | W 01-02
-@ 48-51 | V 00-01 | W 01-11
-@ 52-57 | M 11-01 | M 11-01
-@ 58-59 | V 01-02 | V 01-02
-@ 60-61,64-65,68-69 | M 11-01 | W 01-11
-@ 62-63,66-67,70-71 | V 01-02 | W 01-11
-@ 72-74 | V 00-01 | M 11-01
-@ 76,78,80 | W 01-11 | W 01-11
-@ 77,79,81 | V 00-01 | V 00-01
-@ 82-83 | M 11-01 | W 01-11
-1 | 8 | 4 12
-2 | 0 4 8 12 | 2 5 8 11 14
-3 | 0 4 8 12 | 1 7 10 12
-x4 | 0 4 8 12 | 1 4 7 10 13
-5 | 3 6 9 | 0 4 8 12
-6 | 0 4 8 12 | 2 6 10 14
-7 | 0 4 8 12 14 | 2 6 10 13 15
-8 | 0 4 8 12 | 2 6 10 14
-9 | 0 4 8 12 14 | 2 6 10 13 15
-10 | 0 2 8 10 | 4 6 12 14
-11 | 0 2 8 10 | 4 6 12
-x12 | 0 4 7 10 14 | 2 6 8 12 15
-x13 | 0 3 6 8 11 14 | 2 4 7 10 12 15
-x14 | 0 3 6 8 11 14 | 2 4 7 10 12 15
-x15,23,75 | 0 2 4 6 8 10 12 | 1 3 5 7 9 11
-16 | 0 4 6 8 12 14 | 0 2 4 8 10 12
-17 | 0 4 6 8 12 14 | 0 2 4 8 10 14
-18,x20,22 | 0 2 4 6 8 10 12 14 | 1 4 7 10 13
-19,x21 | 0 2 4 6 8 10 12 14 | 0 3 6 9 11 13
-24,26 | 0 3 6 8 11 14 | 0 2 4 7 10 12 15
-25 | 0 2 6 8 11 14 | 2 4 7 10 12
-x27 | 2 4 6 8 11 14 | 0 2 7 10 14
-28 | 8 12 | 2 5 8 11 14
-29,x30 | 4 8 12 | 2 5 8 11 14
-x31 | 4 8 | 2 5 11
-32 | 0 2 4 7 11 14 | 0 3 6 8 11 15
-33 | 0 2 4 6 8 11 14 | 1 3 5 7 9 11 14
-34 | 0 2 4 6 8 11 14 | 1 3 5 7 9 11 15
-35 | 0 2 4 6 8 11 14 | 1 3 5 7 9 11 14
-x36 | 0 2 4 6 8 11 14 | 0 3 5 7 9 11 15
-x37 | 0 2 4 6 8 11 14 | 1 3 5 7 9 11 14
-x38 | 0 2 4 6 8 11 14 | 1 3 5 7 9 11 15
-x39 | 0 2 4 6 8 11 | 1 3 5 7 9 11
-40 | 0 2 4 6 8 10 12 14 | 0 2 5 8 10 13
-41 | 0 2 4 6 8 10 12 14 | 0 3 6 9 12
-x42 | 0 2 4 6 8 10 12 14 | 2 4 8 10 14
-x43 | 0 2 4 6 8 10 12 | 0 3 6 8 10
-44 | 0 5 8 11 14 | 0 5 8 11 14
-45 | 1 4 7 10 13 | 1 4 7 10 13
-46 | 0 3 6 9 12 15 | 0 3 6 9 12 15
-47 | 2 5 8 11 14 | 2 5 8 11 14
-48 | 0 2 4 6 8 10 12 14 | 1 4 7 10 14
-49,x50 | 0 2 4 6 8 10 12 14 | 2 6 10 14
-x51 | 0 2 4 8 10 12 | 2 4 6 9 11
-52 | 0 4 6 10 12 14 | 0 2 6 8 10 14
-53 | 0 3 6 8 12 14 | 0 2 4 8 10 12
-54 | 0 4 7 10 12 | 2 4 6 8 10 14
-x55 | 0 2 4 6 9 11 | 0 6 8 10 12
-56 | 0 3 6 8 10 14 | 0 2 4 6 10 12 14
-57 | 0 3 5 8 10 12 | 0 2 4 6 8 12 14
-58 | 0 2 4 6 8 10 12 14 | 1 3 5 7 10 13
-59 | 0 2 4 6 9 12 | 0 3 6 8 10 12
-60,x64,68 | 0 2 4 6 8 10 12 14 | 0 3 6 9 12 15
-61,x65,69,82 | 0 2 4 6 8 10 12 14 | 2 5 8 11 14
-62,x66,70 | 0 2 4 6 8 10 12 14 | 1 3 5 7 9 11 13 15
-63,x67,71 | 0 2 4 6 8 10 14 | 1 3 5 7 9 14
-72 | 0 4 6 8 12 14 | 3 6 9 12 15
-73 | 0 4 6 8 12 | 2 5 8 11 14
-74 | 0 4 6 10 12 | 2 4 8 12 14
-76 | 0 2 4 6 8 10 12 15 | 0 3 5 7 9 11 13 15
-77,79,81 | 2 4 6 8 10 12 14 | 2 4 6 8 10 12 14
-78 | 0 2 4 6 8 10 12 15 | 0 3 5 7 9 11 13 15
-80 | 0 2 4 6 8 10 12 15 | 0 3 5 7 9 11 13 15
-83 | 0 2 4 6 10 12:D | 1 3 5 8 12:D
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
+1 | 4 8 12
+2 | 0 2 5 8 11 14
+3 | 1 4 7 10 12+
+4 | 1 4+ 7 10 13
+5 | 0 3 6 8 12
+6,8 | 0 4 6 8 12 14
+7,9 | 0 4 6 8 10 12 14
+10,12,74 | 0 2 4 6 8 10 12 14
+11,43 | 0 2 4 6 8 10 12
+13 | 0 2 4+ 6 8 10 12+ 14
+14 | 0 2 4+ 6 7 8 10 12+ 14
+15 | 0+ 2 4 6 8 9 10 11 12
+16 | 0+:D 2 4+ 6 8+ 10 12+ 14
+17 | 0+ 2 4+ 6 8+ 10 14+
+18,20,22 | 0+ 2 4+ 6 7 8 10+ 12 13
+19,21 | 0+ 3 4 6+ 8 9 11+ 14
+23 | 0+ 2 3 4 6 7 8 10 11 12
+24 | 0+:D 2 3 4 6 8+ 10 11 12 14
+25 | 0 2+ 4 6 8 10 11 12 14
+26 | 0+ 2 3 4 6 8+ 10 11 12 14
+27 | 0 2 4 6 8 14+
+28,29,30,47 | 2+ 5 8+ 11 14
+31 | 2 5 8+ 11
+32 | 0+:D 2 3 4 6 7 8 11+ 14+
+33,35,37 | 0 1 2 3 4 6 7 8 11+ 14
+34,36,38 | 0+ 2 3 4 6 7 8 11+ 14+
+39 | 0 2 3 4 6 7 8 11+
+40 | 0+:D 2 4 5 8+ 10 12 13
+41 | 0 2 4 6 8 10 12+ 14
+42 | 0 2+ 4 8+ 10 14+
+44 | 0+ 5 8+ 11 14+
+45 | 1 4+ 7 10+ 13
+46 | 0+ 3 6+ 9 12+ 15
+48 | 0 2 4+ 7 10+ 12 14
+49,50 | 0+ 2 4 6+ 8 10 12 14+
+51 | 0 2 4 6+ 8 10 12
+52 | 0+:D 2 4 6 8 10+ 12 14
+53 | 0 4 6 8+ 10 12 14
+54 | 0 2 4+ 8 10+ 14
+55 | 0+ 4 6+ 8 10 12
+56 | 0+ 2 4 6+ 8 10+ 12 14
+57 | 0+ 2 4 6 8+ 10 12+ 14
+58 | 0 2 3 4 6 7 8 10+ 12 14
+59 | 0+ 2 4 6+ 8 12+
+60 | 0+:D 3 4 6+ 8 9 12+ 15
+61 | 0 2+ 5 6 8+ 11 12 14
+62 | 0+ 2 3 4 6 7 8 10 11 12 14
+63,67 | 0+ 2 3 4 6 7 8 10 14+
+64 | 0+ 2 3 4 6+ 8 9 12+ 15
+65 | 0 2+ 4 5 6 8+ 11 12 14
+66 | 0+ 2 3 4 5 6 7 8 10 11 12 14
+68 | 0+ 2 3 4 6+ 8 9 10 12+ 15
+69 | 0 2+ 4 5 6 8+ 10 11 12 14
+70 | 0+ 2 3 4 5 6 7 8 10 11 12 13 14 15
+71 | 0+ 2 3 4 5 6 7 8 10 14+
+72 | 0+ 3 6 9 12+ 15
+73 | 2+ 5 8 11 14
+75 | 0 2 4 6 8 9 10 11 12
+76 | 0+:D 2 3 4 6 7 8 10 11 12 15+
+77,79,81 | 2+ 4+ 6 8+ 10 12+ 14
+78,80 | 0+ 2 3 4 6 7 8 10 11 12 15+
+82 | 0 2+ 5 8+ 11 14
+83 | 1 4 5 8 12+:D
 
 [expertplus]
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: lost - the bass strikes on all three 16ths behind every kick: a loud stroke of the engine that stands neither in the tune row nor in the drums
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: only 28-31, 44-47 and 72-74 are calm in the music, and there the cuts are thinner too
-@ 1-5 | V 01-02 | V 01-02
-@ 6-9,12-14 | V 00-01 | M 11-01
-@ 10-11 | W 01-02 | W 01-02
-@ 15,23,75 | V 01-02 | W 01-11
-@ 16-17 | W 01-02 | W 01-02
-@ 18-22 | V 00-01 | M 11-01
-@ 24-27 | M 11-01 | W 01-11
-@ 28-31 | V 00-01 | M 11-01
-@ 32-39 | W 01-11 | V 01-02
-@ 40-43 | W 01-11 | M 11-01
-@ 44-47 | W 01-02 | W 01-02
-@ 48-51 | V 01-02 | W 01-11
-@ 52-57 | M 11-01 | M 11-01
-@ 58-59 | V 01-02 | V 01-02
-@ 60-61,64-65,68-69 | M 11-01 | W 01-11
-@ 62-63,66-67,70-71 | V 01-02 | W 01-11
-@ 72-74 | V 00-01 | M 11-01
-@ 76,78,80 | W 01-11 | W 01-11
-@ 77,79,81 | V 00-01 | V 00-01
-@ 82-83 | M 11-01 | W 01-11
-x1 | 4 12 | 8
-2 | 0 4 12 | 2 5 8 11 14
-3 | 0 8 12 | 1 4 7 10 12
-x4 | 0 4 8 12 | 1 4 7 10 13
-x5 | 4 8 12 | 0 3 6
-6,8,x12-13 | 0 4 8 12 | 2 6 10 14
-7,9 | 0 4 8 12 14 | 2 6 10 15
-10 | 0 2 8 10 | 4 6 12 14
-11 | 0 2 8 10 | 4 6 12
-14 | 2 6 8 12 15 | 0 4 7 10 14
-x15,75 | 0 4 8 10 12 | 2 6 9 11
-16 | 0 2 4 6 8 12 14 | 0 8 10 12
-17 | 0 4 6 8 12 14 | 0 2 8 10 14
-18,x20,22 | 0 2 4 6 8 12 14 | 1 4 7 10 13
-19,x21 | 0 4 6 8 10 12 14 | 0 3 6 9 11 13
-x23 | 2 4 7 10 12 | 0 3 6 8 11
-x24,x26 | 0 2 4 8 11 14 | 0 3 6 10 12 15
-x25 | 0 2 6 10 12 | 2 4 8 11 14
-27 | 2 4 8 14 | 0 6 10 14
-x28 | 2 5 8 11 14 | 12
-29 | 2 4 12 | 2 5 8 11 14
-x30 | 4 12 | 2 5 8 11 14
-31 | 2 5 8 11 | 4
-32 | 0 2 4 7 11 14 | 0 3 6 8 11
-33 | 0 3 6 8 11 14 | 2 4 7 11 14
-34,x38 | 0 2 4 7 11 14 | 1 3 6 8 11 15
-35 | 0 2 4 7 11 14 | 1 3 6 8 11 14
-36 | 0 3 6 8 11 14 | 0 2 4 7 11
-37 | 0 2 4 7 11 14 | 3 6 8 11 14
-x39 | 0 2 4 7 11 | 1 3 6 8 11
-40 | 0 4 6 8 12 14 | 0 2 5 8 10 13
-41 | 0 2 4 6 8 10 12 14 | 0 6 12
-x42 | 0 2 6 8 12 14 | 2 4 8 10 14
-x43 | 0 2 4 8 10 12 | 0 6
-44 | 0 5 8 14 | 0 8 11 14
-45 | 1 4 10 | 4 7 10 13
-46 | 0 3 6 12 15 | 0 6 9 12
-47 | 2 8 11 14:U01 | 2 5 8 14
-48 | 0 4 6 8 10 12 | 2 7 14
-49 | 0 2 4 8 10 12 | 6 10 14
-x50 | 0 2 4 8 10 12 | 2 6 10 14
-x51 | 0 4 6 8 10 12 | 2 6 9 11
-52 | 0 4 6 12 14 | 0 2 8 10 14
-53 | 0 4 8 10 12 | 2 6 8 12 14
-54 | 0 4 6 10 12 | 2 4 8 10 14
-x55 | 0 4 6 10 12 | 0 2 6 8 11
-x56 | 0 4 6 10 12 14 | 0 2 6 8 10 14
-x57 | 0 2 4 8 10 12 | 0 3 6 12 14
-58 | 0 2 4 7 10 12 14 | 1 3 6 8 10 13
-x59 | 0 4 6 8 10 12 | 0 2 6 12
-60,x64,68 | 0 2 4 8 10 12 14 | 0 3 6 9 12 15
-61,x65,69,82 | 0 2 4 6 8 10 12 | 2 5 8 11 14
-62,x66,70 | 0 2 4 6 8 10 12 14 | 0 3 5 7 11 13 15
-63,x67,71 | 0 2 4 6 8 10 14 | 3 5 7 9 14
-x72 | 0 3 6 9 12 15 | 4 8
-73 | 0 4 8 | 2 5 11 14
-74 | 0 4 6 10 12 | 2 8 14
-76,78,80 | 0 2 4 6 8 11 15 | 0 3 5 7 10 12 15
-77,x79,81 | 2 4 6 8 10 12 14 | 2 4 8 12 14
-83 | 0 2 4 12:D | 1 5 8 12:D
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+1 | 4 8 12
+2 | 0 5 8 11 14
+3 | 1 4 7 10 12+
+4 | 1 4 7 10 13
+5 | 0 3 6 8 12
+6,8 | 0 4 8 12 14
+7,9 | 0 4 6 8 12 14
+10,11 | 0 2 4 8 10 12
+12 | 0 2 4 6 8 12 14
+13 | 0 2 4 6 8 10 12 14
+14 | 0 2 4+ 6 8 10 12+ 14
+15,75 | 0 2 4 6 8 9 10 11 12
+16 | 0+:D 2 4 6 8+ 10 12 14
+17 | 0+ 2 4 6 8 10 14+
+18,20,22 | 0+ 4+ 7 8 10+ 12 13
+19,21 | 0+ 3 6+ 8 9 11+ 14
+23 | 0+ 2 4 6 7 8 10 12
+24 | 0+:D 2 3 4 6 8 10 11 12 14
+25 | 0 2 4 6 8 11 12 14
+26 | 0+ 2 3 4 6 8 10 11 12 14
+27 | 0 2 4 6 8 14+
+28,29,30,73 | 2 5 8 11 14
+31 | 2 5 8 11
+32 | 0+:D 2 3 4 6 7 8 11+ 14
+33,35,37 | 0 2 3 4 6 8 11+ 14
+34,36,38 | 0 2 3 4 6 7 8 11+ 14
+39 | 0 2 3 4 6 8 11+
+40 | 0+:D 2 5 8+ 10 13
+41,74 | 0 4 6 8 10 12 14
+42 | 0 2 4 8+ 10 14
+43 | 0 4 6 8 10 12
+44 | 0+ 5 8+ 11 14
+45 | 1 4+ 7 10 13
+46 | 0+ 3 6 9 12 15
+47 | 2 5 8+ 11 14
+48 | 0 4+ 7 10+ 12 14
+49,50 | 0+ 4 6+ 8 10 14
+51 | 0 2 4 6 8 10
+52 | 0+:D 4 6 10+ 12 14
+53 | 0 4 8+ 12 14
+54 | 0 4+ 8 10+ 14
+55 | 0+ 4 6+ 10 12
+56 | 0+ 2 4 6 10+ 12 14
+57 | 0 2 4 6 8+ 10 12 14
+58 | 0 2 4 6 8 10+ 12 14
+59 | 0+ 4 6+ 12+
+60 | 0+:D 3 6+ 8 9 12+ 15
+61 | 0 2+ 5 8+ 11 14
+62,66 | 0 2 3 4 6 8 10 11 12 14
+63,67,71 | 0 2 3 4 6 7 8 14+
+64 | 0+ 3 4 6+ 8 9 12+ 15
+65 | 0 2+ 5 6 8+ 11 14
+68 | 0+ 2 3 4 6+ 8 9 12+ 15
+69 | 0 2+ 4 5 8+ 11 12 14
+70 | 0 2 3 4 6 7 8 10 11 12 14
+72 | 0 3 6 9 12+ 15
+76 | 0+:D 2 3 4 6 7 8 11 12 15+
+77,79,81 | 2+ 4 6 8+ 10 12+ 14
+78,80 | 0+ 2 3 4 6 7 8 11 12 15+
+82 | 2+ 5 8+ 11 14
+83 | 1 5 8 12+:D
 
 [expert]
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: lost - the bass strikes on all three 16ths behind every kick: a loud stroke of the engine that stands neither in the tune row nor in the drums
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-x1 | 4 12 | 8
-x2 | 2 8 14 | 0 5 11
-x3 | 4 10 12 | 1 7 12
-x4,x45 | 4 10 | 1 7 13
-x5 | 0 6 12 | 3 8
-6-7,x8-9,12 | 0 4 8 12 | 6 14
-10-11 | 0 2 8 10 | 4 12
-13 | 0 4 8 12 | 6 10 14
-14,x42,49,x50,74 | 0 4 8 12 | 2 6 10 14
-15 | 0 4 8 11 | 2 6 10 12
-x16 | 0 2 4 8 12 | 0 6 8 10 14
-17 | 0 4 8 14 | 0 2 6 10 14
-18 | 0 4 8 12 | 1 7 10 13
-19,x21 | 0 4 8 12 14 | 0 3 6 9 11
-x20,22 | 0 4 8 12 | 1 4 7 10 13
-x23 | 2 4 7 10 12 | 0 3 6 8
-x24,26 | 0 2 4 8 10 12 | 0 3 6 11 14
-x25 | 0 2 4 8 12 | 2 6 11 14
-27 | 0 4 8 14 | 2 6 14
-x28,29-30,x47 | 2 8 14 | 5 11
-x31 | 2 8 | 5 8 11
-32 | 0 2 4 7 11 14 | 0 3 6 8 11
-x33-34,36-38 | 0 3 6 8 11 | 2 4 7 11 14
-x35 | 0 3 6 8 11 14 | 2 4 7 11
-39 | 0:V0 3:V0 6:V0 8:V0 11 | 2 4 7 11
-40 | 0 4 8 12 | 0 2 5 8 10 13
-41 | 0 4 8 12 14 | 0 6 10 12
-43 | 4 8 12 | 0 2 6 10
-x44 | 0 8 14 | 0 5 11
-x46 | 0 6 12 | 3 9 15
-48 | 0 7 12 | 4 10 14
-x51 | 4 8 | 0 2 6 10
-x52 | 0 4 10 14 | 0 6 12
-x53 | 4 8 12 | 0 6 8 14
-x54 | 0 4 10 14 | 4 8 10
-55 | 0 4 6 10 | 0 6 12
-x56 | 0 4 12 | 0 2 6 10 14
-x57 | 0 4 8 10 14 | 2 6 8 12
-58 | 0 4 8 10 14 | 2 6 10 12
-x59 | 0 4 6 8 10 12 | 0 2 6 12
-60,x64,68 | 0 4 8 12 | 0 3 6 9 12 15
-61,x65,69,82 | 0 4 8 12 | 2 5 8 11 14
-62,70 | 2 4 7 10 12 | 0 3 6 8 11 14
-63,x67,71 | 0 3 6 8 10 14 | 2 4 7 14
-66 | 0 3 6 8 11 14 | 2 4 7 10 12
-72 | 0 3 9 12 | 6 12 15
-x73 | 5 8 14 | 2 11
-75 | 0 4 8 | 2 6 10
-x76,78,80 | 0 4 8 12 15 | 0 3 6 11 15
-77,79,x81 | 2 4 8 12 14 | 2 4 6 10 12
-83 | 1 8 12 | 5 12
+# ear: runs - no run of 16ths here, only pairs: a note of the tune and the 8th just behind it (3 4 in the riff, 7 8 in 18-22), and the tune strikes first
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+1 | 4 8 12
+2 | 0 5 8 11 14
+3 | 1 4 7 12+
+4,45 | 1 4 7 10 13
+5 | 0 3 6 12
+6,8 | 0 4 8 12 14
+7,9,43 | 0 4 6 8 12
+10 | 0 2 4 8 10 12
+11 | 0 2 4 8 12
+12,41,74 | 0 4 6 8 12 14
+13 | 0 4 6 8 10 12 14
+14,62,66 | 0 2 4 6 8 10 12 14
+15,23 | 0 2 4 6 8 10 12
+16 | 0+:D 4 6 8+ 12 14
+17 | 0+ 4 6 8 10 14+
+18,20,22 | 0+ 4 7 8 10 12 13
+19,21 | 0+ 3 6 8 9 11 14
+24 | 0+:D 4 6 8 12 14
+25 | 0 2 4 6 8 12 14
+26 | 0+ 4 6 8 12 14
+27 | 0 4 6 8 14+
+28,29,30,47,73,82 | 2 5 8 11 14
+31 | 2 5 8 11
+32 | 0+:D 3 4 6 8 11+ 14
+33,35,37 | 0 3 4 6 8 11+
+34,36,38 | 0 3 4 6 8 11+ 14
+39 | 0 3 4 6 8 11
+40 | 0+:D 2 5 8 10 13
+42 | 0 2 4 8 10 14
+44 | 0+ 5 8 11 14
+46,72 | 0 3 6 9 12 15
+48 | 0 4 7 10 14
+49,50 | 0 4 6 8 10 14
+51 | 0 4 6 8 10
+52 | 0+:D 4 6 10 14
+53 | 0 4 8+ 12 14
+54 | 0 4 8 10+ 14
+55 | 0+ 4 6 10 12
+56 | 0+ 4 6 10 12 14
+57 | 0 4 6 8+ 12 14
+58 | 0 2 4 6 8 10+ 14
+59 | 0+ 6+ 12+
+60 | 0+:D 3 6 9 12+ 15
+61,65 | 0 2 5 8+ 11 14
+63,67,71 | 0 2 4 6 8 14+
+64 | 0+ 3 6 8 9 12+ 15
+68 | 0+ 3 4 6 8 9 12+ 15
+69 | 0 2+ 5 8+ 11 14
+70 | 0 2 3 4 6 8 10 11 12 14
+75 | 0 2 4 6 8 10
+76 | 0+:D 4 6 8 11 12 15
+77,79 | 2 4 6 8 10 12+ 14
+78,80 | 0+ 4 6 8 11 12 15
+81 | 2 4 6 8 10 12+
+83 | 1 5 8 12+:D
 
 [hard]
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: lost - the bass strikes on all three 16ths behind every kick: a loud stroke of the engine that stands neither in the tune row nor in the drums
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: only 28-31, 44-47 and 72-74 are calm in the music, and there the cuts are thinner too
-# ear: runs - no run of 16ths here, only 13 pairs: a note of the tune and the 8th just behind it (3 4 in the riff, 7 8 in 18-22), and the tune strikes first
-@ 28-31 | M 11-02 | V 11-02
-@ 62-63,66-67,70-71 | V 00-01 | W 01-02
-x1 | 4 12 | 8
-2 | 0 8 14 | 5 11
-x3 | 4 12 | 7 12
-4,45 | 4 10 | 1 7 13
-5 | 0 12 | 6
-6,10-11 | 4 12 | 0 8
-x7,9,x12,13,25,x74 | 0 6 12 | 4 8
-8 | 0 8 | 4 12
-14 | 4 8 12 | 0 6 10 14
-15 | 0 4 8 12 | 2 6 10
-x16,x24,x26 | 0 4 8 14 | 0 6 12
-17 | 0 6 12 | 4 8 14
-18,20,22 | 0 4 8 13 | 4 7 10
-x19,x21 | 0 6 9 14 | 3 8 11
-x23 | 0 4 8 | 2 6 10
-27 | 0 4 8 14 | 2 6 14
-x28,29,x30,47,73 | 2 8 14 | 5 11
-31 | 2 8 | 5
-32,34,x36,x38 | 0 4 8 | 0 3 6 11 14
-33,35,x37,x39 | 0 4 8 | 3 6 11
-40 | 0 8 13 | 0 5 10
-41 | 4 8 14 | 0 6 12
-x42 | 0 4 10 | 2 8 14
-43 | 4 8 12 | 0 6 10
-44 | 0 8 14 | 0 5 11
-46,72 | 0 6 12 | 3 9 15
-48 | 4 10 | 0 7 14
-49-50 | 0 6 10 | 2 8 14
-51,75 | 0 4 8 | 2 6
-x52,x56 | 0 4 10 | 0 6 14
-x53,x57 | 0 8 12 | 4 8 14
-54,58 | 4 10 | 0 10
-55 | 0 6 12 | 0 6 10
-59 | 0 6 12 | 0 6 12
-60 | 0 6 12 15 | 0 3 9 15
-61,65,69 | 2 8 14 | 2 5 11
-x62,x66,x70 | 0 4 8 12 | 2 6 10 14
-x63,x67,x71 | 0 4 8 14 | 2 6 10
-64,68 | 0 6 12 15 | 3 9 15
-x76 | 0 4 8 15 | 0 6 12 15
-77,79,81 | 4 8 12 | 2 6 10 14
-78,80 | 0 6 12 15 | 4 8 15
-x82 | 2 8 14 | 0 5 11
-x83 | 5 8 12 | 1 12
+# ear: pace - the tune goes 2 5 8 | 14 and 0 4 7 10 13, waits of 3 and 6 mixed with the 4 of the kick, always the same ones in each section
+# ear: runs - no run of 16ths here, only pairs: a note of the tune and the 8th just behind it (3 4 in the riff, 7 8 in 18-22), and the tune strikes first
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+1 | 4 8 12
+2 | 0 5 8 14
+3 | 4 7 12+
+4,45 | 1 4 7 10
+5 | 0 6 12
+6,7,8,10,12,53 | 0 4 8 12
+9,11,43 | 0 4 8
+13,25,41,74 | 0 4 6 8 12
+14 | 0 4 6 8 10 12
+15,23 | 0 4 6 8 10
+16,24 | 0+:D 4 6 8 12 14
+17,63,67,71 | 0 4 6 8 14
+18,20,22 | 0 4 7 8 10 13
+19,21 | 0 3 6 9 11 14
+26,62,66 | 0 4 6 8 12 14
+27 | 0 4 8 14+
+28,29,30,61,65,73,82 | 2 5 8 11 14
+31,47 | 2 5 8
+32 | 0+:D 3 4 8 11 14
+33,35,37 | 0 3 4 8 11
+34,36,38 | 0 3 4 8 11 14
+39 | 0 3 4 8
+40 | 0+:D 5 8 10 13
+42 | 0 2 4 8 14
+44 | 0+ 5 8 14
+46 | 0 3 6 9 12
+48 | 0 4 7 10 14
+49,50 | 0 6 8 10 14
+51,75 | 0 4 6 8
+52 | 0+:D 4 6 10 14
+54 | 0 4 10+
+55 | 0+ 6 10 12
+56 | 0+ 4 6 10 14
+57 | 0 4 8 12 14
+58 | 0 4 6 10+
+59 | 0+ 6+ 12+
+60 | 0+:D 3 6 9 12 15
+64 | 0+ 3 6 9 12 15
+68 | 0+ 3 6 9 12+ 15
+69 | 2+ 5 8 11 14
+70 | 0 4 6 8 10 12 14
+72 | 0 3 6 9 12 15
+76 | 0+:D 4 6 8 12 15
+77,79 | 2 4 6 8 12 14
+78,80 | 0+ 4 6 8 12 15
+81 | 2 4 6 8
+83 | 1 5 8 12+:D
 
 [normal]
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: pace - the tune goes 2 5 8 | 14 and 0 4 7 10 13, waits of 3 and 6 mixed with the 4 of the kick, always the same ones in each section
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: only 28-31, 44-47 and 72-74 are calm in the music, and there the cuts are thinner too
-@ 10-11,16-17,24-27,76-81 | V 01-02 | V 01-02
-1 | 4 | 12
-2 | 0 14 | 8
-x3 | 4 12 | 12
-4,45 | 4 | 10
-5,46,72 | 0 12 | 6
-x6,7,x8,9,x10,11,x12,13,x39,75 | 0 8 | 4
-x14,25,x26 | 0 6 12 | 4 8
-x15,x23,62,66,70 | 4 8 | 0 6
-16 | 0 4 12 | 0 8
-x17,x63,x67,71 | 0 8 | 4 14
-18,x20,22 | 4 10 | 0 7 13
-19,x21 | 0 6 | 3 9
-24 | 0 4 8 | 0 6 12
-x27 | 4 8 14 | 0 6 14
-x28,29,x30,42,47,73 | 8 | 2 14
-x31 | 2 8 | 5
-32 | 0 4 11 | 0 8
-x33-38 | 0 8 | 4 11
-x40 | 0 8 | 0 5 13
-41 | 4 12 | 0 8
-43,74 | 0 8 | 4 12
-44 | 0 8 | 0 14
-48 | 4 14 | 10
-x49-50 | 0 8 | 6 14
-x51 | 0 8 | 6
-52,56 | 0 6 14 | 0 10
-x53,x57 | 4 12 | 8
-54,58 | 0 10 | 4 10
-55 | 0 6 | 0 6
-59 | 0 6 12 | 0 6 12
-x60 | 0 12 | 0 6 15
-x61,x65,x69 | 2 8 | 5 14
-x64,x68 | 0 12 | 6 15
-x76 | 0 4 12 | 0 8 15
-x77,79,x81 | 4 8 | 6 12
-78 | 4 12 | 0 8 15
-80 | 0 8 15 | 4 12
-x82 | 2 8 14 | 5 11
-83 | 1 8 12 | 5 12
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+1,53,57,77,79 | 4 8 12
+2 | 0 8 14
+3 | 4 12+
+4,45 | 4 10
+5 | 0 6
+6,7,8,9,10,12,15,23,39,43,63,67,71,75 | 0 4 8
+11 | 0 8
+13,14,25,26,41,62,66,70,74 | 0 4 8 12
+16,24,76 | 0+:D 4 8 12
+17,27 | 0 4 8 14
+18,20,22 | 0 4 7 10
+19,21 | 0 3 6 9
+28,29,30,61,65,69,82 | 2 5 8 14
+31 | 2 5 8
+32 | 0+:D 4 8 11
+33,34,35,36,37,38 | 0 4 8 11
+40 | 0+:D 5 8 13
+42,73 | 2 8 14
+44 | 0+ 8 14
+46,72 | 0 6 12
+47 | 2 8
+48 | 4 10 14
+49,50 | 0 6 8 14
+51 | 0 6 8
+52 | 0+:D 6 10 14
+54,58 | 0 4 10
+55 | 0+ 6
+56 | 0 6 10 14
+59 | 0+ 6+ 12+
+60 | 0+:D 6 12
+64,68 | 0+ 6 12
+78,80 | 0+ 4 8 12
+81 | 4 8
+83 | 5 8 12+:D
 
 [easy]
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - two cuts a bar is the least a beginner needs to feel the game going on, and four at most can be followed: little room between calm and full
-@ 1-27 | V 01-02 | V 01-02
-@ 28-31 | M 11-02 | M 11-02
-@ 44-47 | W 11-02 | W 11-02
-@ 32-43,48-58 | V 00-01 | V 00-01
-@ 60-71 | V 01-02 | V 11-02
-@ 72-75 | V 00-01 | V 00-01
-@ 76-82 | V 01-02 | V 01-02
-1 | 8 | -
-2,34,38,43,49-51,74,78 | 8 | 0
-x3,83 | 4 12 | 12
-4,45,x48,x54,x58 | 4 | 10
-5,x19,21,x55 | 0 | 6
-6-8,10-13,17,25-27,36,80 | 0 | 8
-9,63,71 | 0 | 4
-14,33,x35,37,67,77,x79,81 | 0 8 | 4
-15 | 0 | -
-x16,x24,x32,x40,x44,x76 | 0 8 | 0
-18,x20,22 | 0 10 | 4
-23,39,75 | 4 | 0
-x28-30,42,47,73 | 8 | 2
-31 | 2 | -
-41 | 0 12 | 8
-46,64,72 | 0 12 | 6
-52,56 | 0 14 | 0 6
-53,57 | 12 | 4
-59 | 0 6 | 0 6
-60,68 | 0 12 | 0 6
-61,65,69,82 | 8 | 2 14
-62,66,70 | 4 | 8
+# ear: pace - the tune goes 2 5 8 | 14 and 0 4 7 10 13, waits of 3 and 6 mixed with the 4 of the kick, always the same ones in each section
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+1 | 8
+2,6,7,8,10,12,13,17,25,26,27,33,34,35,36,37,38,41,49,50,62,66,74 | 0 8
+3 | 4 12+
+4,45,81 | 4
+5,9,11,39,43,51 | 0
+14,70 | 0 4 8
+15,23,63,67,71,75 | 0 4
+16,24,32,40,44,76,78,80 | 0+ 8
+18,20,22 | 0 4 10
+19,21,55,56 | 0 6
+28,29,30,42,47,61,65,69,73 | 2 8
+31 | 2
+46,64,72 | 0 6 12
+48,54,58 | 4 10
+52,59 | 0+ 6
+53,57,77,79 | 4 12
+60,68 | 0+ 6 12
+82 | 2 8 14
+83 | 5 12+:D

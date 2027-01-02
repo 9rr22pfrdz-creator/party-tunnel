@@ -1068,43 +1068,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/psytrance.easy.json",
-          "noteCount": 200,
+          "noteCount": 178,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/psytrance.normal.json",
-          "noteCount": 324,
+          "noteCount": 294,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/psytrance.hard.json",
-          "noteCount": 496,
+          "noteCount": 422,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/psytrance.expert.json",
-          "noteCount": 670,
-          "level": 10
+          "noteCount": 542,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/psytrance.expertplus.json",
-          "noteCount": 854,
-          "level": 13
+          "noteCount": 666,
+          "level": 12
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/psytrance.insane.json",
-          "noteCount": 988,
-          "level": 15
+          "noteCount": 780,
+          "level": 13
         }
       ]
     },
@@ -1131,35 +1131,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/hardstyle.easy.json",
-          "noteCount": 204,
-          "level": 1
+          "noteCount": 182,
+          "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/hardstyle.normal.json",
-          "noteCount": 324,
-          "level": 4
+          "noteCount": 318,
+          "level": 5
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/hardstyle.hard.json",
-          "noteCount": 445,
+          "noteCount": 422,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/hardstyle.expert.json",
-          "noteCount": 557,
-          "level": 9
+          "noteCount": 532,
+          "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/hardstyle.expertplus.json",
-          "noteCount": 775,
+          "noteCount": 622,
+          "level": 11
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/hardstyle.insane.json",
+          "noteCount": 729,
           "level": 12
         }
       ]

@@ -1,89 +1,89 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/psytrance.txt (and the song sheet stands there): change it there, not here
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: pace - the tune goes 2 5 8 | 14 and 0 4 7 10 13, waits of 3 and 6 mixed with the 4 of the kick, always the same ones in each section
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: only 28-31, 44-47 and 72-74 are calm in the music, and there the cuts are thinner too
- 1 | 4 D01                                      | 12 D01
- 2 | 0 U02, 14 D01                              | 8 U02
- 3 | 12 U02                                     | 4 D01, 12 U02
- 4 | 4 D01                                      | 10 D01
- 5 | 0 U02, 12 D01                              | 6 U01
- 6 | 4 UI11                                     | 0 D00, 8 U01
- 7 | 0 D00, 8 U01                               | 4 DO11
- 8 | 4 DO11                                     | 0 U01, 8 D01
- 9 | 0 U01, 8 D01                               | 4 UI02
-10 | 4 U02                                      | 0 D01, 8 U02
-11 | 0 D01, 8 U02                               | 4 D01
-12 | 4 DO11                                     | 0 U01, 8 D00
-13 | 0 U01, 8 D00                               | 4 UI01
-14 | 4 UI01, 8 DO11                             | 0 D00, 6 U01, 12 D01
-15 | 0 U02, 6 D01                               | 4 U02, 8 D01
-16 | 0 U02, 4 D01, 12 U02                       | 0 U02, 8 D01
-17 | 4 D01, 14 U02                              | 0 U02, 8 D01
-18 | 4 D01, 10 U01                              | 0 UI02, 7 DO11, 13 UI02
-19 | 0 D00, 6 U01                               | 3 DO11, 9 UI01
-20 | 0 DO11, 7 UI02, 13 DO11                    | 4 D00, 10 U01
-21 | 3 UI02, 9 DO11                             | 0 D00, 6 U01
-22 | 4 U01, 10 D01                              | 0 DO11, 7 UI02, 13 DO11
-23 | 0 U02, 6 D01                               | 4 U02, 8 D01
-24 | 0 U02, 4 D01, 8 U02                        | 0 U02, 6 D01, 12 U02
-25 | 0 D01, 6 U02, 12 D01                       | 4 D01, 8 U02
-26 | 4 U02, 8 D01                               | 0 D01, 6 U02, 12 D01
-27 | 0 U02, 6 D01, 14 U02                       | 4 U02, 8 D01, 14 U02
-28 | 2 D01, 14 U02                              | 8 D11
-29 | 8 D11                                      | 2 U02, 14 D01
-30 | 2 U02, 14 D11                              | 8 U02
-31 | 5 U01                                      | 2 D11, 8 U02
-32 | 0 DI00, 4 U01, 11 D00                      | 0 DI01, 8 UO01
-33 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-34 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-35 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-36 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-37 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-38 | 4 UO11, 11 DI01                            | 0 D00, 8 U01
-39 | 4 UO11                                     | 0 D00, 8 U01
-40 | 0 D01, 5 UI02, 13 DO11                     | 0 D00, 8 U01
-41 | 4 U01, 12 D00                              | 0 DO11, 8 UI02
-42 | 8 U01                                      | 2 DO11, 14 UI02
-43 | 0 D00, 8 U01                               | 4 DO11, 12 UI02
-44 | 0 DO11, 8 UI02                             | 0 DO01, 14 UI02
-45 | 4 DO11                                     | 10 DO11
-46 | 0 UI02, 12 DO11                            | 6 UI02
-47 | 8 UI02                                     | 2 DO11, 14 UI02
-48 | 4 D01, 14 U01                              | 10 D11
-49 | 6 D11, 14 U02                              | 0 U01, 8 D00
-50 | 6 D11, 14 U02                              | 0 U01, 8 D00
-51 | 6 D11                                      | 0 U01, 8 D01
-52 | 0 U02, 6 DO11, 14 UI02                     | 0 U02, 10 D11
-53 | 8 D11                                      | 4 UI02, 12 DO11
-54 | 0 UI02, 10 D11                             | 4 U02, 10 D01
-55 | 0 U02, 6 D11                               | 0 U02, 6 D01
-56 | 0 U02, 6 DO11, 14 UI02                     | 0 U02, 10 D11
-57 | 8 D11                                      | 4 UI02, 12 DO11
-58 | 0 U02, 10 D01                              | 4 U02, 10 D01
-59 | 0 U02, 6 D01, 12 U02                       | 0 U02, 6 D01, 12 U02
-60 | 0 D01, 6 UO02, 15 DI01                     | 0 D01, 12 U01
-61 | 5 UO02, 14 DI01                            | 2 D00, 8 U01
-62 | 4 UO02, 8 DI01                             | 0 D00, 6 U01
-63 | 4 U02, 14 D01                              | 0 DI00, 8 UO01
-64 | 6 UO02, 15 DI01                            | 0 D00, 12 U01
-65 | 5 UO02, 14 DI01                            | 2 D00, 8 U01
-66 | 4 UO02, 8 DI01                             | 0 D00, 6 U01
-67 | 4 U02, 14 D01                              | 0 DI00, 8 UO01
-68 | 6 UO02, 15 DI01                            | 0 D00, 12 U01
-69 | 5 UO02, 14 DI01                            | 2 D00, 8 U01
-70 | 4 UO02, 8 DI01                             | 0 D00, 6 U01
-71 | 0 UO02, 8 DI01                             | 4 D00, 14 U01
-72 | 0 U02, 12 D01                              | 6 DO11
-73 | 8 U02                                      | 2 UI02, 14 DO11
-74 | 0 D01, 8 U02                               | 4 UI02, 12 DO11
-75 | 0 D01, 8 U02                               | 4 U02
-76 | 0 D01, 8 U02, 15 D01                       | 0 D01, 4 U02, 12 D01
-77 | 6 U02, 12 D01                              | 4 U02, 8 D01
-78 | 4 U02, 12 D01                              | 0 U02, 8 D01, 15 U02
-79 | 4 U02, 8 D01                               | 6 D01, 12 U02
-80 | 0 U02, 8 D01, 15 U02                       | 4 D01, 12 U02
-81 | 6 D01, 12 U02                              | 4 D01, 8 U02
-82 | 5 DI01, 11 UO02                            | 2 D01, 8 U01, 14 D00
-83 | 1 D01, 8 U02, 12 D01                       | 5 U01, 12 D01
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+ 1 | 4 D10, 12 U10                              | 8 D10
+ 2 | 8 D00                                      | 0 U01, 14 D00
+ 3 | 4 U01, 12 D10                              | 12 U02
+ 4 | 4 U12                                      | 10 D10
+ 5 | 0 D10                                      | 6 U01
+ 6 | 4 UO01                                     | 0 DI10, 8 UO01
+ 7 | 0 DI10, 8 UO01                             | 4 DI10
+ 8 | 4 DI10                                     | 0 UO02, 8 D10
+ 9 | 0 UO02, 8 D10                              | 4 UO01
+10 | 4 UO01                                     | 0 DI10, 8 UO02
+11 | 0 DI10                                     | 8 D10
+12 | 0 UO02, 8 D10                              | 4 UO01
+13 | 4 UO01, 12 DI10                            | 0 DI10, 8 UO02
+14 | 4 UO01, 12 DI10                            | 0 DI10, 8 UO01
+15 | 4 UO02                                     | 0 DI10, 8 UO02
+16 | 0 D00, 4 U01, 12 DI10                      | 0 D10, 8 UO01
+17 | 4 UO01, 14 D10                             | 0 DI10, 8 UO02
+18 | 4 U10, 10 D00                              | 0 D00, 7 U01
+19 | 3 U01, 9 D10                               | 0 D10, 6 U12
+20 | 4 U10, 10 D00                              | 0 D00, 7 U01
+21 | 3 U01, 9 D10                               | 0 D10, 6 U12
+22 | 4 U10, 10 D00                              | 0 D00, 7 U01
+23 | 4 U02                                      | 0 DI10, 8 UO02
+24 | 0 D10, 8 UO01                              | 0 D00, 4 U01, 12 DI10
+25 | 0 DI10, 8 UO02                             | 4 UO01, 12 DI10
+26 | 0 DI10, 8 UO01                             | 4 UO02, 12 DI10
+27 | 0 D10, 8 U10                               | 4 UO01, 14 D00
+28 | 2 D00, 8 U01                               | 5 U02, 14 D10
+29 | 2 D10, 8 U01                               | 5 U01, 14 D00
+30 | 2 D00, 8 U02                               | 5 U02, 14 D10
+31 | 2 D10, 8 U01                               | 5 U10
+32 | 0 D00, 8 U10                               | 0 D00, 4 U01, 11 D10
+33 | 0 D10, 8 U01                               | 4 U10, 11 D00
+34 | 0 D00, 8 U02                               | 4 U00, 11 D10
+35 | 0 D10, 8 U01                               | 4 U10, 11 D00
+36 | 0 D00, 8 U02                               | 4 U01, 11 D10
+37 | 0 D10, 8 U01                               | 4 U10, 11 D00
+38 | 0 D00, 8 U02                               | 4 U01, 11 D10
+39 | 0 DI10, 8 UO01                             | 4 U02
+40 | 0 D00, 5 U01, 13 D10                       | 0 D10, 8 UO01
+41 | 4 UO01, 12 DI10                            | 0 DI10, 8 UO02
+42 | 8 UO02                                     | 2 D10, 14 UO01
+43 | 0 DI10, 8 UO01                             | 4 DI10
+44 | 0 D10, 14 U12                              | 0 U02, 8 D00
+45 | 10 D00                                     | 4 U01
+46 | 6 U01                                      | 0 D10, 12 U12
+47 | 2 D10                                      | 8 D00
+48 | 4 U12, 14 DO01                             | 10 U01
+49 | 6 U02, 14 D00                              | 0 D10, 8 U00
+50 | 6 U01, 14 D10                              | 0 D10, 8 U01
+51 | 6 U10                                      | 0 D00, 8 U02
+52 | 0 D00, 6 U01, 14 DI10                      | 0 D10, 10 UO01
+53 | 8 UO01                                     | 4 DI10, 12 UO01
+54 | 0 DI10, 10 UO02                            | 4 DI10
+55 | 6 D10                                      | 0 UO02
+56 | 6 UO01, 14 DI10                            | 0 D10, 10 UO01
+57 | 8 UO01                                     | 4 DI10, 12 UO01
+58 | 0 DI10, 10 UO02                            | 4 DI10
+59 | 6 D10, 12 U10                              | 0 UO02, 6 D00, 12 U01
+60 | 0 D00, 6 U01                               | 0 D10, 12 UO01
+61 | 2 D10, 8 UO01                              | 5 DI10, 14 UO02
+62 | 0 DI10, 8 UO02                             | 4 D10, 12 UO01
+63 | 0 DI10, 8 UO01                             | 4 DI10
+64 | 6 D00                                      | 0 UO02, 12 D10
+65 | 2 U10, 8 D10                               | 5 UO01, 14 DI10
+66 | 0 UO01, 8 DI10                             | 4 UO02, 12 D10
+67 | 0 UO02, 8 D10                              | 4 UO01
+68 | 6 UO01                                     | 0 DI10, 12 UO02
+69 | 2 DI10, 8 UO02                             | 5 D10, 14 UO01
+70 | 0 D10, 8 UO01                              | 4 DI10, 12 UO02
+71 | 0 DI10, 8 UO02                             | 4 D00
+72 | 6 D10                                      | 0 U01, 12 D10
+73 | 2 U10, 14 D00                              | 8 U10
+74 | 4 U01, 12 D10                              | 0 D00, 8 U01
+75 | 4 U10                                      | 0 D10, 8 U02
+76 | 0 D00, 4 U01, 12 D10                       | 0 D00, 8 U01
+77 | 8 UO01                                     | 4 DI10, 12 UO01
+78 | 0 D00, 4 U01, 12 D10                       | 0 D00, 8 U01
+79 | 8 UO01                                     | 4 DI10, 12 UO01
+80 | 0 D00, 8 U01                               | 4 D10, 12 U10
+81 | 4 D10                                      | 8 D00
+82 | 2 U10, 8 D00                               | 5 U01, 14 D10
+83 | 5 U01, 12 D10                              | 8 U10, 12 D00

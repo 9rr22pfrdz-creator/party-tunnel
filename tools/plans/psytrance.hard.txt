@@ -1,136 +1,104 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/psytrance.txt (and the song sheet stands there): change it there, not here
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every second or third bar, a fill or a stab closes each four, and the theme of 60-71 grows from turn to turn
 # ear: lost - the bass strikes on all three 16ths behind every kick: a loud stroke of the engine that stands neither in the tune row nor in the drums
-# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
-# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: only 28-31, 44-47 and 72-74 are calm in the music, and there the cuts are thinner too
-# ear: runs - no run of 16ths here, only 13 pairs: a note of the tune and the 8th just behind it (3 4 in the riff, 7 8 in 18-22), and the tune strikes first
-@ L V 01-02 | R V 01-02
- 1 | 8 | 4 12
- 2 | 0 8 14 | 5 11
+# ear: pace - the tune goes 2 5 8 | 14 and 0 4 7 10 13, waits of 3 and 6 mixed with the 4 of the kick, always the same ones in each section
+# ear: runs - no run of 16ths here, only pairs: a note of the tune and the 8th just behind it (3 4 in the riff, 7 8 in 18-22), and the tune strikes first
+# ear: swell - the kick runs on in 71 of the 83 bars and the build without it is loud: 1-11, 28-31, 44-47 and 72-74 are the calm of the music, and there the cuts are thinner too
+@ L V | R V
+ 1 | 4 12 | 8
+ 2 | 5 14 | 0 8
  3 | 7 12 | 4 12
- 4 | 4 10 | 1 7 13
+ 4 | 1 7 | 4 10
  5 | 0 12 | 6
-@ L V 00-01 | R M 11-02
+@ L W | R W
  6 | 4 12 | 0 8
-@ L M 11-02 | R V 00-01
- 7 | 4 8 | 0 6 12
-@ L V 00-01 | R M 11-02
- 8 | 0 8 | 4 12
- 9 | 0 6 12 | 4 8
-@ L W 01-02 | R W 01-02
+ 7 | 4 12 | 0 8
+ 8 | 4 12 | 0 8
+ 9 | 4 | 0 8
 10 | 4 12 | 0 8
-11 | 4 12 | 0 8
-@ L M 11-02 | R V 00-01
-12 | 4 8 | 0 6 12
-@ L V 00-01 | R M 11-02
+11 | 4 | 0 8
+12 | 0 8 | 4 12
 13 | 0 6 12 | 4 8
-14 | 4 8 12 | 0 6 10 14
-@ L V 01-02 | R V 01-02
-15 | 0 4 8 12 | 2 6 10
-@ L W 01-02 | R W 01-02
-16 | 0 6 12 | 0 4 8 14
-17 | 0 6 12 | 4 8 14
-@ L V 00-01 | R M 11-02
-18 | 0 4 8 13 | 4 7 10
-@ L M 11-02 | R V 00-01
-19 | 3 8 11 | 0 6 9 14
-@ L V 00-01 | R M 11-02
-20 | 0 4 8 13 | 4 7 10
-@ L M 11-02 | R V 00-01
-21 | 3 8 11 | 0 6 9 14
-@ L V 00-01 | R M 11-02
-22 | 0 4 8 13 | 4 7 10
-@ L V 01-02 | R V 01-02
-23 | 2 6 10 | 0 4 8
-@ L W 01-02 | R V 00-01
-24 | 0 6 12 | 0 4 8 14
-@ L V 00-01 | R W 01-02
-25 | 0 6 12 | 4 8
-@ L W 01-02 | R V 00-01
-26 | 0 6 12 | 0 4 8 14
-@ L V 00-01 | R W 01-02
-27 | 0 4 8 14 | 2 6 14
-@ L V 11-02 | R M 11-02
-28 | 5 11 | 2 8 14
-@ L M 11-02 | R V 11-02
-29 | 2 8 14 | 5 11
-@ L V 11-02 | R M 11-02
-30 | 5 11 | 2 8 14
-@ L M 11-02 | R V 11-02
-31 | 2 8 | 5
-@ L V 00-01 | R W 01-11
-32 | 0 4 8 | 0 3 6 11 14
-33 | 0 4 8 | 3 6 11
-34 | 0 4 8 | 0 3 6 11 14
-35 | 0 4 8 | 3 6 11
-@ L W 01-11 | R V 00-01
-36 | 0 3 6 11 14 | 0 4 8
-37 | 3 6 11 | 0 4 8
-38 | 0 3 6 11 14 | 0 4 8
-39 | 3 6 11 | 0 4 8
-@ L V 00-01 | R M 11-02
-40 | 0 8 13 | 0 5 10
-41 | 4 8 14 | 0 6 12
-@ L M 11-02 | R V 00-01
-42 | 2 8 14 | 0 4 10
-@ L V 00-01 | R M 11-02
-43 | 4 8 12 | 0 6 10
-@ L M 11-02 | R M 11-02
-44 | 0 8 14 | 0 5 11
-45 | 4 10 | 1 7 13
-46 | 0 6 12 | 3 9 15
-47 | 2 8 14 | 5 11
-@ L V 00-01 | R V 11-02
+14 | 4 8 12 | 0 6 10
+15 | 4 8 | 0 6 10
+16 | 0 4 8 14 | 0 6 12
+17 | 4 8 | 0 6 14
+@ L M | R M
+18 | 0 7 10 | 4 8 13
+19 | 0 6 11 | 3 9 14
+20 | 0 7 10 | 4 8 13
+21 | 0 6 11 | 3 9 14
+22 | 0 7 10 | 4 8 13
+23 | 0 6 10 | 0 4 8
+@ L W | R W
+24 | 0 4 8 14 | 0 6 12
+25 | 4 8 | 0 6 12
+26 | 0 6 12 | 4 8 14
+27 | 0 8 | 4 14
+@ L V | R V
+28 | 2 8 14 | 5 11
+29 | 5 11 | 2 8 14
+30 | 2 8 14 | 5 11
+31 | 5 | 2 8
+@ L VW | R VW
+32 | 0 3 8 14 | 0 4 11
+33 | 3 8 | 0 4 11
+34 | 0 4 11 | 3 8 14
+35 | 0 4 11 | 3 8
+36 | 3 8 14 | 0 4 11
+37 | 3 8 | 0 4 11
+38 | 0 4 11 | 3 8 14
+39 | 0 4 | 3 8
+@ L W | R W
+40 | 0 5 10 | 0 8 13
+41 | 0 6 12 | 4 8
+42 | 2 8 | 0 4 14
+43 | 0 8 | 4 8
+@ L V | R V
+44 | 0 5 14 | 0 8
+45 | 4 10 | 1 7
+46 | 3 9 | 0 6 12
+47 | 2 8 | 5
+@ L M | R M
 48 | 4 10 | 0 7 14
-49 | 0 6 10 | 2 8 14
-50 | 0 6 10 | 2 8 14
-51 | 0 4 8 | 2 6
-@ L V 11-02 | R M 11-02
-52 | 0 6 14 | 0 4 10
-53 | 4 8 14 | 0 8 12
-@ L M 11-02 | R V 11-02
+49 | 0 8 14 | 6 10
+50 | 6 10 | 0 8 14
+51 | 0 6 | 4 8
+@ L W | R W
+52 | 0 4 10 14 | 0 6
+53 | 4 12 | 0 8
 54 | 4 10 | 0 10
-55 | 0 6 12 | 0 6 10
-@ L V 11-02 | R M 11-02
-56 | 0 6 14 | 0 4 10
-57 | 4 8 14 | 0 8 12
-@ L V 01-02 | R V 01-02
-58 | 4 10 | 0 10
+55 | 0 10 | 0 6 12
+56 | 0 6 | 4 10 14
+57 | 0 8 14 | 4 12
+58 | 4 10 | 0 6 10
 59 | 0 6 12 | 0 6 12
-@ L V 00-01 | R W 01-02
-60 | 0 6 12 15 | 0 3 9 15
-61 | 2 8 14 | 2 5 11
-@ L W 01-02 | R V 00-01
-62 | 2 6 10 14 | 0 4 8 12
-63 | 2 6 10 | 0 4 8 14
-@ L V 00-01 | R W 01-02
-64 | 0 6 12 15 | 3 9 15
-65 | 2 8 14 | 2 5 11
-@ L W 01-02 | R V 00-01
-66 | 2 6 10 14 | 0 4 8 12
-67 | 2 6 10 | 0 4 8 14
-@ L V 00-01 | R W 01-02
-68 | 0 6 12 15 | 3 9 15
-69 | 2 8 14 | 2 5 11
-@ L W 01-02 | R V 00-01
-70 | 2 6 10 14 | 0 4 8 12
-71 | 2 6 10 | 0 4 8 14
-@ L V 01-02 | R M 11-02
+@ L WM | R WM
+60 | 0 3 9 15 | 0 6 12
+61 | 5 11 | 2 8 14
+62 | 0 6 12 | 4 8 14
+63 | 0 6 14 | 4 8
+64 | 3 9 15 | 0 6 12
+65 | 5 11 | 2 8 14
+66 | 0 6 12 | 4 8 14
+67 | 0 6 14 | 4 8
+68 | 3 9 15 | 0 6 12
+69 | 5 11 | 2 8 14
+70 | 0 6 10 14 | 4 8 12
+71 | 4 8 | 0 6 14
+@ L V | R V
 72 | 0 6 12 | 3 9 15
 73 | 2 8 14 | 5 11
-@ L M 11-02 | R V 01-02
 74 | 4 8 | 0 6 12
-@ L V 01-02 | R V 01-02
-75 | 0 4 8 | 2 6
-@ L W 01-02 | R W 01-02
-76 | 0 6 12 15 | 0 4 8 15
-77 | 4 8 12 | 2 6 10 14
-78 | 0 6 12 15 | 4 8 15
-79 | 4 8 12 | 2 6 10 14
-80 | 0 6 12 15 | 4 8 15
-81 | 4 8 12 | 2 6 10 14
-@ L W 01-02 | R V 00-01
-82 | 0 5 11 | 2 8 14
-@ L V 01-02 | R V 01-02
-83 | 1 12 | 5 8 12
+75 | 0 6 | 4 8
+@ L VW | R VW
+76 | 0 4 8 15 | 0 6 12
+77 | 4 8 14 | 2 6 12
+78 | 4 8 15 | 0 6 12
+79 | 4 8 14 | 2 6 12
+80 | 4 8 15 | 0 6 12
+81 | 4 8 | 2 6
+82 | 5 11 | 2 8 14
+83 | 1 8 12 | 5 8 12

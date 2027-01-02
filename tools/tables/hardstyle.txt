@@ -1,0 +1,214 @@
+# Iron Sunrise (euphoric hardstyle, 152 BPM, 89 bars, a 16th = 0.099 s, bar line right). Tune by hand in tools/tunes/hardstyle.txt. Every attack measured on the separate tracks.
+# THE KICK: 0 4 8 12; the swell after each kick is its tail, no stroke. Light hats on 6 and 14. 14 15 0 = three kicks in a row at the end of B.
+# THE TUNE, a form of four bars: A 0 4 6 8 12 14 | B 0 2 4 6 8, held, pick-up 14 15 | C 0 4 6 8 12 14 | D 0 2 4 6 8 12 14 climbs, or E 0 2 4 6 8 and the big snare on 12.
+#   Sixteen bars A B C D A B C E A B C D A B C E, three times: 13-28, 37-52, 71-86. The notes off the beat (6 14) are heard best.
+#
+#  1-7    intro, line alone: 2:00 the first real beat.   8-10 claps, roll: every 8th, 16ths only at the top
+#  11-12  bare kicks and the call 10 12 14.   13-28 tune, first time; 27-28 claps instead of the kick
+#  29-32  arpeggio, after the boom of 29:00 a hole: it breathes.   33-35 kick back, 35 the roll; 36 three bare blows and the call
+#  37-52  DROP 1.   53-60 the tune alone, no drums.   61-64 brass: held, then three blows with both thumbs
+#  65-68  long notes 0 6 8 14, then faster and faster.   69-70 as 11-12, held back
+#  71-82  LAST DROP, THE PEAK.   83-86 no kick: claps and tune strike together.   87:00 the last stroke, both straight down
+#
+# What grows: first time the tune with doubles on 0 8; drop 1 adds 2 in B and D and the double on 12; last drop adds 14 15 and doubles on 4.
+# Easy = kick 0 8, A with 4, the snare of E on 12.  Medium = the kick, from drop 1 on also the 6 of the tune.
+# doubles: keep
+# ladder: 3
+
+[all]
+@ 1-12,33-36,61-70 | V | V
+@ 13-28 | W | W
+@ 29-32,53-60,83-87 | M | M
+@ 37-52 | VW | VW
+@ 71-82 | WM | WM
+
+[insane]
+# ear: swell - three times the same sixteen bars of one loudness, with a break, a build and the brass between them: those are thinned to one to eight cuts a bar, the calls before the drops as well
+# ear: last - after the chord of 87:00 nothing is struck again: what follows at 0.58 s is its tail
+1 | 8
+2 | 0 4 8 12
+3 | 0 8 10 11 12 14
+4 | 0 4 6 7 8 12 13 14
+5 | 0 2 4 6 8 12 14
+6 | 0+ 4 6 8 10 12
+7 | 0+ 14
+8,30,32 | 0 2 4 6 8 10 12 14
+9 | 0 2 4 6 8 9 10 11 12 13 14 15
+10 | 0 1 2 3 4 5 6 8
+11,69 | 0+:D 4 8+ 12
+12,70 | 0+ 4 8 10 12+ 14
+13 | 0+:D 4 6 8+ 12+ 14
+14,18,22,26 | 0+ 2 4 6 8+ 14 15
+15,19,23,27 | 0 4+ 6 8+ 12 14
+16,24 | 0+ 2 4 6 8+ 12+ 14
+17,21,25 | 0+ 4 6 8+ 12+ 14
+20,28 | 0+ 2 4 6 8+ 12+
+29 | 0+:D 8 12 14
+31 | 0 2 4 6 8
+33 | 0 1 2 3 4 6 8+ 10 12 14
+34 | 0+ 2 4 6 8 9 10 11 12 14
+35 | 0 2 3 4 5 6 7 8 9 10 11 12
+36 | 0+ 4+ 8+ 10 12 14
+37,71 | 0+:D 4+ 6 8+ 12+ 14
+38,42,46,50,72,76,80,84 | 0+ 2 4+ 6 8+ 12 14 15
+39,41,43,45,47,49,51,73,77,81,85 | 0+ 4+ 6 8+ 12+ 14
+40,48 | 0+ 2 4+ 6 8+ 12+ 14
+44,52,78 | 0+ 2 4+ 6 8+ 12+
+53 | 0+:D 14
+54 | 0 4 6 8 14 15
+55 | 0 4 6 8+ 12
+56 | 0+ 12 14
+57,66 | 0+ 4 6 8+ 12 14
+58 | 0 2 4 6 8 14 15
+59 | 0 4 6 8+ 12+
+60 | 0+ 2 4 6 8 12+
+61,63,87 | 0+:D
+62,64 | 0+ 4+ 8+ 12+ 14+
+65 | 0+ 4 6 8+ 14
+67 | 0 2 3 4 6 7 8 10 11 12 14 15
+68 | 0 1 2 3 4 5 6 7 8 9 10 11
+74,82 | 0+ 2 4+ 6 8+ 12+ 14+
+75,79,83 | 0+ 4+ 6 8+ 12+ 14+
+86 | 0+ 2 4+ 6 8+
+
+[expertplus]
+# ear: swell - three times the same sixteen bars of one loudness, with a break, a build and the brass between them: those are thinned to one to eight cuts a bar, the calls before the drops as well
+# ear: last - after the chord of 87:00 nothing is struck again: what follows at 0.58 s is its tail
+1 | 8
+2 | 0 4 8 12
+3 | 0 8 10 12 14
+4,8,57,66 | 0 4 6 8 12 14
+5,30 | 0 2 4 6 8 12
+6 | 0 4 6 8 10 12
+7 | 0+
+9,32,33,34 | 0 2 4 6 8 10 12 14
+10,31 | 0 2 4 6 8
+11,69 | 0+:D 4 8 12
+12,70 | 0 4 8 10 12 14
+13 | 0+:D 4 6 8+ 12 14
+14,18,22,26 | 0 2 4 6 8+ 14 15
+15,19,23,27 | 0 4 6 8+ 12 14
+16,24 | 0 2 4 6 8+ 12+ 14
+17,21,25 | 0+ 4 6 8+ 12 14
+20,28,60 | 0 2 4 6 8 12+
+29 | 0+:D 8 12 14
+35 | 0 2 4 6 8 10 11 12
+36 | 0+ 4 8 10 12 14
+37 | 0+:D 4 6 8+ 12+ 14
+38,42,46,50,72,76,80,84 | 0+ 2 4 6 8+ 14 15
+39,43,47,51 | 0 4 6 8+ 12+ 14
+40,48 | 0+ 2 4 6 8+ 12+ 14
+41,45,49 | 0+ 4 6 8+ 12+ 14
+44,52 | 0+ 2 4 6 8+ 12+
+53 | 0+:D 14
+54 | 0 4 6 8 14 15
+55,59 | 0 4 6 8 12
+56 | 0 12 14
+58 | 0 2 4 6 8 14
+61,63,87 | 0+:D
+62,64 | 0+ 4+ 8+ 12 14
+65 | 0 4 6 8 14
+67 | 0 3 4 7 8 11 12
+68 | 0 2 4 6 8 9 10 11
+71 | 0+:D 4+ 6 8+ 12+ 14
+73,75,77,79,81,83,85 | 0+ 4+ 6 8+ 12+ 14
+74,82 | 0+ 2 4+ 6 8+ 12+ 14
+78 | 0+ 2 4+ 6 8+ 12+
+86 | 0+ 2 4 6 8+
+
+[expert]
+# ear: swell - three times the same sixteen bars of one loudness, with a break, a build and the brass between them: those are thinned to one to eight cuts a bar, the calls before the drops as well
+1 | 8
+2 | 0 4 8 12
+3 | 0 8 10 12 14
+4,33,57 | 0 4 6 8 12 14
+5 | 0 4 6 8
+6,12,70 | 0 4 8 10 12
+7 | 0+
+8 | 0 4 8 12 14
+9,32,36 | 0 4 8 10 12 14
+10 | 0 2 4 8
+11,69 | 0+:D 4 8 12
+13 | 0+:D 4 6 8 12 14
+14,18,22,26 | 0 2 4 6 8 14
+15,19,23,27,30,55,59 | 0 4 6 8 12
+16,24,34 | 0 2 4 6 8 12 14
+17,21,25 | 0+ 4 6 8 12 14
+20,28,44,52,60 | 0 2 4 6 8 12+
+29 | 0+:D 8 12
+31 | 0 4 8
+35,68 | 0 2 4 6 8 10
+37 | 0+:D 4 6 8+ 12 14
+38,42,46,50 | 0 2 4 6 8+ 14
+39,43,47,51 | 0 4 6 8+ 12 14
+40,48 | 0 2 4 6 8+ 12 14
+41,45,49 | 0+ 4 6 8+ 12 14
+53 | 0+:D 14
+54 | 0 4 6 8 14
+56 | 0 12 14
+58,86 | 0 2 4 6 8
+61,63,87 | 0+:D
+62,64 | 0+ 4+ 8+ 12
+65,66 | 0 6 8 14
+67 | 0 4 7 8 11 12
+71 | 0+:D 4 6 8+ 12+ 14
+72,76,80,84 | 0+ 2 4 6 8+ 14 15
+73,75,77,79,81,83,85 | 0+ 4 6 8+ 12+ 14
+74,82 | 0 2 4+ 6 8+ 12+ 14
+78 | 0+ 2 4 6 8+ 12+
+
+[hard]
+1 | 8
+2,4,6,8,9,12,30,32,33,36,55,59,67,70 | 0 4 8 12
+3 | 0 8 12
+5,10,31 | 0 4 8
+7 | 0+
+11,69 | 0+:D 4 8 12
+13 | 0+:D 4 6 8 12
+14,18,22,26,35,54,58 | 0 4 6 8
+15,17,19,21,23,25,27,34,39,43,47,51,57,60 | 0 4 6 8 12
+16,24 | 0 2 4 6 8 12
+20,28 | 0 4 6 8 12+
+29 | 0+:D 8 12
+37,71 | 0+:D 4 6 8 12 14
+38,42,46,50,68,76,84,86 | 0 2 4 6 8
+40,48,74,82 | 0 2 4 6 8 12 14
+41,45,49,73,75,77,79,81,83,85 | 0 4 6 8 12 14
+44,52,78 | 0 2 4 6 8 12+
+53 | 0+:D 14
+56 | 0 12 14
+61,63,87 | 0+:D
+62,64 | 0+ 4+ 8+ 12
+65,66 | 0 6 8 14
+72,80 | 0 2 4 6 8 14
+
+[normal]
+1 | 8
+2,6,32,55,59,60 | 0 8 12
+3,5,8,30,31,65,66 | 0 8
+4,10,12,14,18,22,26,33,35,36,54,58,68,70,86 | 0 4 8
+7 | 0+
+9,15,16,17,19,21,23,24,25,27,34,39,40,43,47,48,51,57,62,64,67,74,82 | 0 4 8 12
+11,13,69 | 0+:D 4 8 12
+20,28 | 0 8 12+
+29 | 0+:D 8
+37,71 | 0+:D 4 6 8 12
+38,42,46,50,72,76,80,84 | 0 4 6 8
+41,45,49,73,75,77,79,81,83,85 | 0 4 6 8 12
+44,52,78 | 0 4 8 12+
+53 | 0+:D 14
+56 | 0 12
+61,63,87 | 0+:D
+
+[easy]
+1 | 8
+2,3,4,5,6,8,9,14,15,17,18,19,21,22,23,25,26,27,30,32,33,34,36,38,39,42,43,46,47,50,51,54,55,57,58,59,65,67,72,76,80,84 | 0 8
+7,29,53,61,63 | 0+
+10,12,31,66,70,86 | 0
+11,13,37,69 | 0+ 8
+16,24,41,45,49,62,64,68,73,75,77,79,81,83,85 | 0 4 8
+20,28,44,52,56,60,78 | 0 12
+35 | 0 4
+40,48,74,82 | 0 8 12
+71 | 0+ 4 8
+87 | 0+:D

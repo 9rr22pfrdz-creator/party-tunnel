@@ -1,130 +1,90 @@
-# charting: 2
-# Iron Sunrise (euphoric hardstyle, 152 BPM), Facile: the notes of the tune that fall on the beat. The song is described at the top of the hard score.
-# One line, hand after hand, one cut at a time. Every hit exists in the Medio.
-#
-# Every cut is on the beat. Two waits only, and rests: two beats, the pulse of the whole chart, and one beat, for the hook and the three blows.
-# THE HOOK: five beats in a row, "F F F F | D", then the C, which rings. The player has the first line of the tune under the thumbs. Every line of
-# four bars begins with it, in tune 1 and in both drops, always with the same four strokes: down down, up up. Then the tune goes on two beats apart.
-# The last bar of a line leads back into the hook: in tune 1 it is G A (0 8), and at the end of eight bars G and the big snare (0 12). In the drops every
-# line ends on 0 12: three beats of air, then the D of the climb or the snare on 12 throws the thumbs into the hook, one row of six on the beat.
-#   1-10   intro   two beats apart; 7 = the long G, both thumbs up; 9 the claps, sideways
-#   11-12  kick    the kicks, a rest, then the D of the call on 12, which leads into the first hook
-#   13-28  tune 1  the hook in 13 17 21 25; from 21 on the other thumb begins
-#   29-32  arp     a hit, two bars of pendulum, sideways, out and in, a hit
-#   33-36  build   two beats apart, then three beats and a pause, twice, 35 36: the three bare blows of 36 are all cut
-#   37-52  drop 1  the hook in 37 41 45 49
-#   53-60  break   the tune alone, two beats apart, no hook: it is missed, so that it comes back new; 60 ends on the big snare
-#   61-65  brass   a hit and silence, then three blows on the beat, twice; 65 the last hit
-#   66-70          long notes two beats apart; 68 three beats; 69-70 the kick is back, 70 two beats apart straight into the drop
-#   71-86  drop 2  the hook in 71 75 79 83; new, where the kick is gone and claps strike with the tune: a second row of four in 85, A A C F
-#   87             both down
-# After a double the second note of the hook is left out (37 71): the thumbs need the room.
-# F is high, D and C in the middle, A and G low; sideways on held notes and on the pendulum.
-# Doubles, 8, all where a part starts: 7 63 up, 11 37 69 71 87 down, 65 one up and one down. 61 is a single: the snare of 60:12 is too near.
-# Rest: three beats or more in 7 12 20 28 29 32, at the end of every line of the drops, and in 53 56 60 61 63 65.
-# Not played on purpose: the call off the beat (A on 10, E on 14, in 12 36 70), alone after a silence it sounds out of time; the lone C on 53:14, the same.
-# Hits per bar: intro 1.8, tune 1 2.5, arp 1.5, build 2.5, drop 1 2.4, break 1.9, last drop 2.6.
-# Warnings kept. Queue 12:12: the D or the snare and the five beats of the hook, one row of blocks on the beat. Density jump 82:12: the last rest, then
-# the hook. Start density: four cuts, two beats apart. Accents: the doubles mark where a part starts, and a soft part has a soft start.
-# ear: tune - all the cuts of the tune bars stand on a stroke of the sheet in the hard score or on the big snare; the table of the tools is full of swells
-# ear: hook - 41 % of the strokes of that sheet are cut, half of them are off the beat; the table takes swells for strong notes
-
-# intro
- 1 | 8 D01                | -
- 2 | 8 U01                | 0 D01
- 3 | 8 D00                | 0 U01
- 4 | 8 U01                | 0 D02
- 5 | 8 O01                | 0 U02
- 6 | 8 D01                | 0 D01
- 7 | 0 U02                | 0 U02
- 8 | 8 D00                | 0 D00
- 9 | 8 O01                | 0 O01
-10 | 8 U01                | 0 U01
-# kick alone, the call
-11 | 0 D02, 12 U01        | 0 D02, 8 U01
-12 | -                    | 0 D00, 12 U01
-# tune 1
-13 | 0 D02, 8 U02         | 4 D02, 12 U02
-14 | 0 D01                | 8 D01
-15 | 0 U10                | 8 O01
-16 | 0 O10                | 8 U01
-17 | 0 D02, 8 U02         | 4 D02, 12 U02
-18 | 0 D01                | 8 D01
-19 | 0 U10                | 8 O01
-20 | 0 D10, 12 U01        | -
-# an octave higher, the other thumb first
-21 | 4 D02, 12 U02        | 0 D02, 8 U02
-22 | 8 D01                | 0 D01
-23 | 8 O02                | 0 U11
-24 | 8 U02                | 0 O11
-25 | 4 D02, 12 U02        | 0 D02, 8 U02
-26 | 8 D01                | 0 D01
-27 | 8 O01                | 0 U10
-28 | -                    | 0 D10, 12 U01
-# pendulum
-29 | 0 D02                | -
-30 | 8 O01                | 0 O01
-31 | 8 I01                | 0 I01
-32 | -                    | 0 O01
-# build, the call
-33 | 8 D00                | 0 D00
-34 | 8 U01                | 0 U01
-35 | 4 D01                | 0 D01, 8 U01
-36 | 4 U01                | 0 D01, 8 U02
-# drop 1
-37 | 0 D02, 12 U02        | 0 D02, 8 U02
-38 | 8 D01                | 0 D01
-39 | 8 O01                | 0 U10
-40 | 12 U01               | 0 O11
-41 | 4 D02, 12 U02        | 0 D02, 8 U02
-42 | 8 D01                | 0 D01
-43 | 8 O01                | 0 U10
-44 | -                    | 0 D10, 12 U01
-45 | 0 D02, 8 U02         | 4 D02, 12 U02
-46 | 0 D01                | 8 D01
-47 | 0 U11                | 8 O02
-48 | 0 O11                | 12 U01
-49 | 0 D02, 8 U02         | 4 D02, 12 U02
-50 | 0 D01                | 8 D01
-51 | 0 U10                | 8 O01
-52 | 0 D10, 12 U01        | -
-# the tune alone
-53 | -                    | 0 D02
-54 | 0 D01                | 8 O01
-55 | 0 U10                | 8 I01
-56 | 0 D10                | 12 U01
-57 | 0 U02                | 8 D02
-58 | 0 D01                | 8 O01
-59 | 0 O01                | 8 I01
-60 | 0 U10                | 12 U01
-# brass
-61 | 0 D02                | -
-62 | 0 U01, 8 D01         | 4 D01
-63 | 0 U02                | 0 U02
-64 | 0 D01, 8 U01         | 4 D01
-# long notes
-65 | 0 D02                | 0 U02
-66 | 0 O01                | 8 O01
-67 | 0 U00                | 8 D00
-68 | 0 D00, 8 U01         | 4 U01
-# the kick comes back, the call
-69 | 0 D02, 12 U01        | 0 D02, 8 U01
-70 | -                    | 0 D00, 8 U01
-# last drop
-71 | 0 D02, 12 U02        | 0 D02, 8 U02
-72 | 8 D01                | 0 D01
-73 | 8 O01                | 0 U10
-74 | -                    | 0 D10, 12 U01
-75 | 0 D02, 8 U02         | 4 D02, 12 U02
-76 | 0 D01                | 8 D01
-77 | 0 U10                | 8 O01
-78 | 0 D10, 12 U01        | -
-79 | 4 D02, 12 U02        | 0 D02, 8 U02
-80 | 8 D01                | 0 D01
-81 | 8 O02                | 0 U11
-82 | 12 U01               | 0 O11
-83 | 4 D02, 12 U02        | 0 D02, 8 U02
-84 | -                    | 0 D01, 8 U01
-85 | 4 D00, 12 U01        | 0 D00, 8 U01
-86 | -                    | 0 D00, 8 U01
-87 | 0 D00                | 0 D00
+# charting: 3
+# ladder: 3
+# the rhythm comes from tools/tables/hardstyle.txt (and the song sheet stands there): change it there, not here
+ 1 | 8 D10                                      | -
+ 2 | 8 U01                                      | 0 D10
+ 3 | 8 D00                                      | 0 U01
+ 4 | 8 U01                                      | 0 D10
+ 5 | 8 D10                                      | 0 U01
+ 6 | 8 U01                                      | 0 D00
+ 7 | -                                          | 0 U12
+ 8 | 0 D00                                      | 8 D10
+ 9 | 0 U12                                      | 8 U10
+10 | 0 D10                                      | -
+11 | 8 U10                                      | 0 D00
+12 | -                                          | 0 U01
+13 | 0 D00                                      | 8 DI10
+14 | 0 U01                                      | 8 UO01
+15 | 0 D10                                      | 8 DI10
+16 | 0 UO01, 8 DI10                             | 4 UO02
+17 | 8 UO02                                     | 0 D10
+18 | 8 D10                                      | 0 UO01
+19 | 8 UO01                                     | 0 D00
+20 | -                                          | 0 U12, 12 D10
+21 | 0 D00                                      | 8 UO01
+22 | 0 U01                                      | 8 DI10
+23 | 0 D10                                      | 8 UO02
+24 | 0 UO01, 8 DI10                             | 4 D10
+25 | 8 UO02                                     | 0 UO01
+26 | 8 D10                                      | 0 DI10
+27 | 8 UO01                                     | 0 UO01
+28 | -                                          | 0 D00, 12 U12
+29 | 0 D00                                      | -
+30 | 0 U01                                      | 8 D10
+31 | 0 D10                                      | -
+32 | 0 U01                                      | 8 U01
+33 | 0 D00                                      | 8 D00
+34 | 0 U00                                      | 8 U01
+35 | 0 D10                                      | 4 D10
+36 | 0 U10                                      | 8 U10
+37 | 0 D00                                      | 8 D00
+38 | 0 U12                                      | 8 U12
+39 | 0 D10                                      | 8 D10
+40 | 0 U01, 12 D00                              | 8 U01
+41 | 4 U12                                      | 0 D00, 8 U12
+42 | 0 D10                                      | 8 D10
+43 | 0 U01                                      | 8 UO01
+44 | 0 D00, 12 U10                              | -
+45 | 4 D10                                      | 0 D00, 8 U10
+46 | 8 UO01                                     | 0 D10
+47 | 8 D10                                      | 0 U01
+48 | 8 U01                                      | 0 D00, 12 U01
+49 | 0 D00, 8 U10                               | 4 D10
+50 | 8 D10                                      | 0 U10
+51 | 8 UO01                                     | 0 D00
+52 | -                                          | 0 U01, 12 D10
+53 | 0 D00                                      | -
+54 | 8 U01                                      | 0 U10
+55 | 8 D10                                      | 0 D00
+56 | -                                          | 0 U01, 12 D10
+57 | 0 U12                                      | 8 U12
+58 | 0 DO01                                     | 8 DO01
+59 | 0 U10                                      | 8 U10
+60 | 0 D00, 12 U01                              | -
+61 | -                                          | 0 D00
+62 | 0 D10, 8 U12                               | 4 U01
+63 | -                                          | 0 D10
+64 | 0 D10, 8 U10                               | 4 U01
+65 | 8 D00                                      | 0 D10
+66 | -                                          | 0 U12
+67 | 0 U01                                      | 8 D00
+68 | 0 D10, 8 U10                               | 4 U01
+69 | 8 D00                                      | 0 D10
+70 | -                                          | 0 U12
+71 | 4 U01                                      | 0 D10, 8 U10
+72 | 0 D10                                      | 8 D00
+73 | 0 U10, 8 D00                               | 4 U01
+74 | 8 U01                                      | 0 D10, 12 UO01
+75 | 0 D10, 8 UO01                              | 4 DI10
+76 | 8 D00                                      | 0 UO02
+77 | 4 U12                                      | 0 D10, 8 UO01
+78 | 0 D10, 12 UO01                             | -
+79 | 4 DI10                                     | 0 D10, 8 UO01
+80 | 0 UO02                                     | 8 D00
+81 | 0 D10, 8 UO01                              | 4 U12
+82 | 8 D00                                      | 0 D10, 12 UO01
+83 | 0 U01, 8 D10                               | 4 D00
+84 | 8 U10                                      | 0 UO02
+85 | 4 D00                                      | 0 D10, 8 U01
+86 | 0 U12                                      | -
+87 | 0 D10                                      | 0 D00
