@@ -1,6 +1,7 @@
 # charting: 3
 # ladder: 3
 # the rhythm comes from tools/tables/drumandbass.txt (and the song sheet stands there): change it there, not here
+# ear: again - the phrase is eight bars long and comes back whole: 18 26 50 58 and 19 27 51 59 are the same hook, 32 34 36 38 40 42 the same bar; inside the phrase every pair of bars is a question and an answer
 # ear: swell - two thirds of the song are drop at one constant loudness: the breaths are the ends of the phrases (23 31 39 43 53) and the starts of the rolls (12-13 44-45 60-61), the peak is 54-55
  2 | 0 D00, 8 U02, 14 D10                       | 4 D10, 12 U02
  3 | 8 UO01, 14 D00                             | 2 D00, 12 U01
