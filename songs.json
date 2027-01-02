@@ -1068,36 +1068,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/psytrance.easy.json",
-          "noteCount": 223,
+          "noteCount": 200,
           "level": 2
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/psytrance.normal.json",
-          "noteCount": 326,
+          "noteCount": 324,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/psytrance.hard.json",
-          "noteCount": 449,
+          "noteCount": 496,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/psytrance.expert.json",
-          "noteCount": 580,
-          "level": 9
+          "noteCount": 670,
+          "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/psytrance.expertplus.json",
-          "noteCount": 813,
+          "noteCount": 854,
           "level": 13
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/psytrance.insane.json",
+          "noteCount": 988,
+          "level": 15
         }
       ]
     },

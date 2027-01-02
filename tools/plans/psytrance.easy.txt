@@ -1,0 +1,97 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/psytrance.txt (and the song sheet stands there): change it there, not here
+# ear: again - the tune walks in threes across the bar line: its strokes stand in the same places only every third bar, and a fill or a stab closes each four
+# ear: swell - two cuts a bar is the least a beginner needs to feel the game going on, and four at most can be followed: little room between calm and full
+@ L V 01-02 | R V 01-02
+ 1 | 8 | -
+ 2 | 8 | 0
+ 3 | 12 | 4 12
+ 4 | 4 | 10
+ 5 | 0 | 6
+ 6 | 0 | 8
+ 7 | 0 | 8
+ 8 | 0 | 8
+ 9 | 0 | 4
+10 | 0 | 8
+11 | 0 | 8
+12 | 0 | 8
+13 | 0 | 8
+14 | 0 8 | 4
+15 | 0 | -
+16 | 0 | 0 8
+17 | 0 | 8
+18 | 0 10 | 4
+19 | 6 | 0
+20 | 4 | 0 10
+21 | 0 | 6
+22 | 0 10 | 4
+23 | 4 | 0
+24 | 0 | 0 8
+25 | 0 | 8
+26 | 0 | 8
+27 | 0 | 8
+@ L M 11-02 | R M 11-02
+28 | 2 | 8
+29 | 2 | 8
+30 | 2 | 8
+31 | 2 | -
+@ L V 00-01 | R V 00-01
+32 | 0 | 0 8
+33 | 0 8 | 4
+34 | 8 | 0
+35 | 4 | 0 8
+36 | 0 | 8
+37 | 0 8 | 4
+38 | 8 | 0
+39 | 4 | 0
+40 | 0 | 0 8
+41 | 0 12 | 8
+42 | 8 | 2
+43 | 8 | 0
+@ L W 11-02 | R W 11-02
+44 | 0 | 0 8
+45 | 4 | 10
+46 | 0 12 | 6
+47 | 8 | 2
+@ L V 00-01 | R V 00-01
+48 | 10 | 4
+49 | 8 | 0
+50 | 8 | 0
+51 | 8 | 0
+52 | 0 14 | 0 6
+53 | 12 | 4
+54 | 10 | 4
+55 | 6 | 0
+56 | 0 14 | 0 6
+57 | 12 | 4
+58 | 10 | 4
+@ L V 01-02 | R V 01-02
+59 | 0 6 | 0 6
+@ L V 01-02 | R V 11-02
+60 | 0 12 | 0 6
+61 | 8 | 2 14
+62 | 4 | 8
+63 | 0 | 4
+64 | 0 12 | 6
+65 | 8 | 2 14
+66 | 4 | 8
+67 | 0 8 | 4
+68 | 0 12 | 0 6
+69 | 8 | 2 14
+70 | 4 | 8
+71 | 0 | 4
+@ L V 00-01 | R V 00-01
+72 | 0 12 | 6
+73 | 8 | 2
+74 | 8 | 0
+75 | 4 | 0
+@ L V 01-02 | R V 01-02
+76 | 0 | 0 8
+77 | 0 8 | 4
+78 | 8 | 0
+79 | 4 | 0 8
+80 | 0 | 8
+81 | 0 8 | 4
+82 | 8 | 2 14
+83 | 4 12 | 12

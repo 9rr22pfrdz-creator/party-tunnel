@@ -1,0 +1,73 @@
+# Acid Euphoria: the line one would hum, written down by eye from the song without drums and bass (constant-Q picture over the 16ths, bar by bar), 2 January 2027.
+# tools/tune.py takes this instead of the machine's ear: an acid line that slides and a bass on every 16th filled its row with strokes that are not there.
+# THE LAW OF THE SONG: the tune steps every THREE 16ths and goes on so across the bar line (2 5 8 11 14 | 1 4 7 10 13, or 0 3 6 9 12 15 | 2 5 8 11 14).
+# NOT written: the gallop on one C (24-27, 62-63, 66-67, 70-71, 74-81: bass and synth on the three 16ths between the kicks, a carpet), the drones 6-9, 12-16,
+# the hammered 16ths of 52-59 (there the tune is the change of chord). 10-11 is one long glide without strokes: four points of it, for the height only.
+# bar | step:note-length ...      bar = bar: the same notes.      Octaves raised so that they can be read.
+0 | 1:C5 2:G5-3 5:G#5-3 8:G5-3 11:D5-3 14:G5-2
+1 | 0:D#5-3 3:D5-3 6:D5-2
+2 | 2:D#5-3 5:D#5-3 8:D#5-3 11:D#5-3 14:D#5-3
+3 | 1:D5-3 4:D#5-3 7:D5-3 10:D#5-3 13:D5-2
+4 | 1:D#5-3 4:D#5-3 7:D#5-3 10:D#5-3 13:D#5-3
+5 | 0:D5-3 3:D5-3 6:D5-3
+10 | 0:G5-4 4:F5-4 8:E5-4 12:D5-4
+11 | 0:C5-4 4:B4-4 8:A4-2 10:G#4-4
+17 | 14:C#6-2
+18 | 1:G5-3 4:G5-3 7:G#5-3 10:G#5-3 13:G5-3
+19 | 0:G5-3 3:G5-3 6:G5-2 9:C5 10:C5 11:C#5-2 13:C#5 14:D5-2
+20 | 1:A5-3 4:A5-3 7:A#5-3 10:B5-3 13:C6-3
+21 | 0:B5-3 3:C6-3 6:C#6-3 9:A5 10:C6 11:A5 13:C6 14:D6-2
+22 = 18
+23 | 1:C5 2:D#5 3:C5 5:D#5 6:D#5 7:D#5 9:D5 10:D5 11:D5 13:C#5 14:C#5 15:C5
+24 | 15:G#5
+25 | 2:G#5-3 5:F5-2
+26 | 15:G5
+27 | 2:G5-3 5:F5-2 14:G#5-2
+28 | 2:D#5-3 5:D5-3 8:D#5-3 11:D5-3 14:G#5-3
+29 | 2:G5-3 5:D5-3 8:D#5-3 11:D#5-3 14:C5-2
+30 = 28
+31 | 2:G5-3 5:D5-3 8:D#5-3 11:D5-3 14:C5-2
+32 | 1:C5 2:C5 3:G5-2 5:C5 6:C5 7:C5 8:D#5 9:G5 10:E5 11:D6-2 13:C5 14:C5 15:C5
+33 | 1:C5 2:C5 3:G5-2 5:C5 6:C5 7:C5 8:D#5 9:G5 10:E5 11:D6-2 13:C5 14:G5-2
+34 = 32
+35 = 33
+36 = 32
+37 = 33
+38 = 32
+39 = 33
+40 | 2:D#5-3 5:D#5-3 8:D#5-2 10:G#5-3 13:G5-3
+41 | 0:D#5-6 6:G#5-6 12:D5-2 14:D#5 15:G5
+42 | 2:G5-2 4:D#5-4 8:G5-2 10:D#5-4 14:G5-2
+43 | 0:D#5-6 6:D#5-4 10:G5-4 14:D5-2
+44 | 2:D#5-3 5:D5-3 8:D#5-3 11:D5-3 14:D#5-3
+45 | 1:D5-3 4:D#5-3 7:D5-3 10:D#5-3 13:D5-3
+46 | 0:D#5-3 3:C5-3 6:D#5-3 9:C5-3 12:D#5-3 15:C5-3
+47 | 2:D#5-3 5:C5-3 8:D#5-3 11:D5-3 14:D#5-3
+48 | 1:D5-3 4:D#5-3 7:D5-3 10:D#5-4 14:D5-4
+49 | 2:C5-4 6:D#5-4 10:D5-4 14:C5-4
+50 | 2:D#5-4 6:D5-4 10:C5-4 14:D#5-4
+51 | 2:D5-4 6:C5-4 10:D#5-4 14:D5-2
+52 | 0:G5-6 6:G#5-4 10:F5-4 14:G#5-3
+53 | 1:D#5-7 8:D5-4 12:C5-4
+54 | 4:C6-6 10:C6-6
+55 | 0:C6-6 6:C6-4
+56 = 52
+57 = 53
+58 | 10:C6-6
+59 | 0:C6-6 6:C6-6 12:C6-4
+60 | 0:G5-3 3:G5-3 6:G#5-3 9:G#5-3 12:F5-3 15:G#5-3
+61 | 2:D#5-3 5:D#5-3 8:D5-3 11:D5-3 14:C5-2
+63 | 14:C6-2
+64 = 60
+65 = 61
+67 = 63
+68 = 60
+69 = 61
+71 = 63
+72 = 60
+73 = 61
+76 | 15:C6
+78 = 76
+80 = 76
+82 | 2:D#5-3 5:D5-3 8:D#5-3 11:D5-3 14:C5-3
+83 | 1:D5-4 5:D5-3 8:D#5-3 11:D5-2
