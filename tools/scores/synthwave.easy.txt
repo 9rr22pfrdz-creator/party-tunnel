@@ -1,74 +1,48 @@
-# Synthwave, Facile: the Medio with things taken away, only 8ths, at most one quick pair in a bar. Every hit exists there but the
-# snare on 4 of bars 28-31, which is in the Difficile (the Medio cuts the E on 5 instead, and that is not an 8th).
-# One thumb keeps the beat, up and down; the other plays the tune, sometimes sideways. In the drops there is one quick pair in a
-# bar, one thumb after the other, and its place tells the parts apart:
-#   drop (12-19)     0 6-8: the kick on 0 and 8 and, just before the 8, the long note, high E up, low B at the bottom. Under the
-#                    held C# (14 15 18) a cut on every beat, left right. The second time the snare on 12 joins and the cuts slant
-#   swap (20-25)     0 4-6 12: right = kick and snare, left = the tune; 24-25 without the 4: the threes at half speed, 0 6 12
-#   drop 2 (28-31)   0 4 8-10: DUM, tack, DUM-da, the end of the hook (D#-E). Left down, right up, left up, right down
-#   (32-35)          0-2 8 12: DUM-da, DUM, tack, the start of the hook (G#), thumbs swapped, the tune sideways
-#   (36-39)          the same rhythm, thumbs swapped again, up and down. 38 leaves out the 12, a breath; in 39 both thumbs are on
-#                    the 12, and then on the last drum hit
-# The gesture to remember: both up, then both down: 11 -> the drop, 26 -> 28 (the right thumb fills the silence), 39 -> 40.
-# Verse 1: left = the ends of the riff (E on 2, B on 14), right = the note on 8 of every bar. Verse 2: the pulse on 0 8, right,
-# then left (10), and the first E of the riff. Doubles only on section starts, on the last hit before a stop, at the end.
-# The snare on 4 is always a cut up. The diagonals belong to the second phrase of the drop (16-18), call the last drop (27) and
-# close the drums (39 40).
-# Warnings kept: accents = the doubles stand on section starts. queue 17:06 = the bars where the snare joins: single notes, left
-# and right in turn.
-
-# the arpeggio: the high E up on top, the low notes at the bottom
- 1 | 2 U02                 | 12 D01
- 2 | 2 D02                 | 14 U00
- 3 | 10 U01                | -
-# verse 1
- 4 | 0 D00                 | 0 D00, 8 U01
- 5 | 2 U02, 14 D10         | 8 O11
- 6 | -                     | 8 I01
- 7 | 2 U02                 | 8 U01
-# verse 2: the pulse goes from the right thumb to the left
-kick2  = 0 D00, 8 U01
- 8 | 0 D00                 | kick2
- 9 | 2 U02                 | kick2
-10 | kick2                 | -
-11 | 6 D00, 12 U01         | 0 D01, 12 U01
-# drop 1: left = kick, right = the long note, then the snare
-kick2s = 0 DI00, 8 UO01
-12 | kick2                 | 0 D00, 6 U01
-13 | kick2                 | 6 D10
-14 | kick2                 | 4 U11, 12 D11
-15 | kick2                 | 4 U11
-16 | 0 D00, 8 UO01         | 0 D00, 6 U01, 12 DI01
-17 | kick2s                | 6 UO00, 12 DI01
-18 | kick2s                | 4 UO01, 12 DI01
-19 | 0 D00, 12 U01         | 6 U02
-# the parts swap: right = beat, left = the tune
-dumtack = 0 D00, 4 U01
-20 | 0 D00, 6 U01, 12 D01  | dumtack
-21 | 6 O11, 12 I01         | dumtack
-22 | 6 O11, 12 I01         | dumtack
-23 | 6 O11                 | dumtack
-24 | 6 I01                 | 0 D00, 12 U01
-25 | 6 D01                 | 0 D00, 12 U01
-# the stop, the call of the drums
-26 | 6 U01                 | 0 D00, 6 U01, 14 D11
-27 | -                     | 12 UO01
-# drop 2: left = kick, right = snare and the end of the hook
-tackda = 4 U11, 10 D02
-28 | 0 D00, 8 U01          | 0 D00, tackda
-29 | kick2                 | tackda
-30 | kick2                 | tackda
-31 | kick2                 | 4 U11
-# left = the start of the hook and the snare, right = kick
-32 | 2 O02, 12 I01         | kick2
-33 | 2 O02, 12 I01         | kick2
-34 | 2 O02, 12 I01         | kick2
-35 | 2 O02                 | kick2
-# the other way round
-36 | kick2                 | 2 D02, 12 U11
-37 | kick2                 | 2 D02, 12 U11
-38 | kick2                 | 2 D02
-39 | 0 DO00, 12 UI01       | 2 U02, 8 DO00, 12 UI01
-# the last drum hit; the last three notes of the riff
-40 | 0 DO00                | 0 DO00
-41 | 8 U01, 15 D00         | 2 U01, 15 D00
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/synthwave.txt (and the song sheet stands there): change it there, not here
+# ear: pace - kick, lead, snare (0 6 12) and G#, D#, snare (2 8 12) wait 6 6 4: the same pulse in every bar of a section
+# ear: swell - a bar holds 16 cuts at most at 110 BPM and a double counts once: the full bars are made of doubles; cut by cut 36-39 are the fullest
+# ear: again - phrases of 4 and 8 bars: every cycle ends with a bar of its own (31 35 39 fall, 11 19 27 are fills) and the hook grows from turn to turn
+# ear: lost - the running bass (14-15, 18-19) and the arpeggio and pedal in 16ths (2-10) are what one hears there; they are neither tune nor drum
+ 1 | 4 D01                                      | 12 D01
+ 2 | 4 U02                                      | 12 U01
+ 3 | 4 D01, 10 U01                              | -
+ 4 | 0 D00                                      | 0 D00
+ 5 | 0 U01                                      | 8 U01
+ 6 | 0 D00                                      | 8 D00
+ 7 | 8 U01                                      | 0 U01
+ 8 | 8 D00                                      | 0 D00
+ 9 | 0 U01                                      | 8 U01
+10 | 0 D00                                      | 8 D00
+11 | 0 U01, 8 D00, 12 U01                       | 12 U01
+12 | 0 D00, 6 U11                               | 0 D00, 12 U11
+13 | 0 D01, 12 U11                              | 6 D01
+14 | 4 D01, 12 U11                              | 0 U11, 8 D01
+15 | 4 DO01, 8 U02                              | 0 U11
+16 | 0 D01, 12 U11                              | 0 D01, 6 U11
+17 | 6 D01                                      | 0 D01, 12 U11
+18 | 0 U11, 8 D01                               | 4 DI01, 12 U11
+19 | 0 U11                                      | 4 D11, 8 U01
+20 | 0 D00, 6 U01                               | 0 D00, 12 U01
+21 | 0 D00, 12 U01                              | 6 D00
+22 | 6 D00                                      | 0 U01, 12 D00
+23 | 0 U01                                      | 6 U01
+24 | 0 D00, 12 U01                              | 6 D00
+25 | 6 D01                                      | 0 U01, 12 D01
+26 | 0 U02, 6 D01                               | 0 U02, 6 D01, 14 UI02
+27 | 8 U02                                      | 2 D01, 12 U02
+28 | 0 D01, 8 U02                               | 0 D01, 12 U02
+29 | 2 D01, 12 U02                              | 8 D01
+30 | 8 D01                                      | 2 U02, 12 D01
+31 | 2 UO02                                     | 8 U02
+32 | 2 D01, 12 U02                              | 8 D01
+33 | 8 D01                                      | 2 U02, 12 D01
+34 | 8 U02                                      | 2 U02, 12 D01
+35 | 2 D01, 12 U02                              | 8 U02
+36 | 0 D01, 12 UO02                             | 0 D01, 8 UO02
+37 | 8 DI01                                     | 2 DI01, 12 UO02
+38 | 2 UO02, 12 DI01                            | 8 DI01
+39 | 8 UO02                                     | 2 UO02
+40 | 0 D01, 6 U02                               | 0 D01, 12 U02
+41 | 2 D01, 8 U02, 15 D01                       | 15 D01

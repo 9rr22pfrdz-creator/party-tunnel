@@ -172,35 +172,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/synthwave.easy.json",
-          "noteCount": 136,
-          "level": 2
+          "noteCount": 122,
+          "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/synthwave.normal.json",
-          "noteCount": 194,
+          "noteCount": 216,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/synthwave.hard.json",
-          "noteCount": 281,
-          "level": 7
+          "noteCount": 314,
+          "level": 8
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/synthwave.expert.json",
-          "noteCount": 349,
-          "level": 9
+          "noteCount": 388,
+          "level": 10
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/synthwave.expertplus.json",
-          "noteCount": 495,
+          "noteCount": 456,
+          "level": 11
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/synthwave.insane.json",
+          "noteCount": 506,
           "level": 12
         }
       ]

@@ -1,0 +1,42 @@
+# Neon Horizon: the tune, written by hand on 2 January 2027. An arpeggio on C sharp fills every 16th of this song, so the machine's ear took the bed for the tune.
+# From constant-Q pictures of the synth, bass and drum tracks over the 16ths, and from the rise of each pitch on every 16th. Octave as in the picture: the shape counts.
+# Leader: 0-3 the top of the arpeggio | 4-10 low riff over the C sharp pedal (2 bars; in the bars between, the pedal's own accents) | 11 drums alone | 12-18 long notes |
+# 19 quick run | 20-25 repeated note in threes | 26 three stabs, then the riff | 27 riff | 28-39 hook in threes, every fourth bar falls | 40 fade of the pedal | 41 the riff, last note 41:15.
+# bar | step:note-length ...      bar = bar: the same notes
+0 | 2:E5-2 4:D#5-2 6:E5-4 10:D#5-2 12:D#5-2 14:B4-4
+1 | 2:E5-2 4:D#5-2 6:E5-4 10:D#5-2 12:B4-2 14:B4-4
+2 = 0
+3 | 2:E5-2 4:D#5-2 6:E5-4
+4 | 0:C#4-4 13:D#4-2 15:E4-3
+5 | 2:E4-3 5:E4-3 8:D#4-3 11:D#4-3 14:B3-2
+6 | 0:C#4-2 2:C#4-3 5:C#4-3 8:C#5-3 11:C#5-2 13:D#4-2 15:E4-3
+7 | 2:E4-3 5:E4-3 8:F#4-3 11:D#4-2 13:B3-3
+8 | 2:C#4-3 5:C#4-3 8:C#4-3 11:C#4-2 13:D#4-2 15:E4-3
+9 = 5
+10 | 2:C#4-3 5:C#4-3 8:C#4-3 11:C#4-2 13:D#4-2
+12 | 6:E5-8 14:D#5-8
+13 | 6:B4-8 14:C#5-16
+16 | 6:E5-8 14:F#5-8
+17 | 6:D#5-6 12:B4-2 14:C#5-16
+19 | 0:E5 1:C#5 2:E5 3:G#5-2 5:E5 6:D#5 7:C#5-2 9:D#5 10:C#5 11:B4-2 13:C#5 14:B4 15:C#5
+20 | 3:E5-3 6:E5-3 9:E5-3 15:E5-4
+21 | 3:D#5-3 6:D#5-3 9:D#5-3 12:D#5-2 14:B4 15:C#5-7
+22 | 6:E5-3 9:E5-2 11:D#5-3 14:B4 15:C#5-7
+23 = 22
+24 = 20
+25 = 21
+26 | 0:C#5-3 3:C#5-3 6:C#5-3 11:D#4-3 14:B3 15:C#4-3
+27 | 2:C#4-3 5:F4-3 8:C#4-3 11:D#5-3 14:B4 15:C#5-3
+28 | 2:G#5-3 5:E5-3 8:D#5-2 10:E5 11:B4-3
+29 = 28
+30 = 28
+31 | 2:A5-3 5:G#5-3 8:F#5-2 10:E5 11:D#5-2 13:B4 14:E5 15:D#5-3
+32 = 28
+33 = 28
+34 = 28
+35 = 31
+36 = 28
+37 = 28
+38 = 28
+39 = 31
+41 | 2:C#4-3 5:E4-3 8:D#4-3 11:D#4-3 14:B3 15:C#4-6

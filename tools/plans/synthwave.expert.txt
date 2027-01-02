@@ -1,0 +1,57 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/synthwave.txt (and the song sheet stands there): change it there, not here
+# ear: pace - groups of 16ths and then an 8th of room, the gallop of this bass and of the hook (4 5 . 8 . 10 11)
+# ear: swell - a bar holds 16 cuts at most at 110 BPM and a double counts once: the full bars are made of doubles; cut by cut 36-39 are the fullest
+# ear: again - phrases of 4 and 8 bars: every cycle ends with a bar of its own (31 35 39 fall, 11 19 27 are fills) and the hook grows from turn to turn
+# ear: lost - the running bass (14-15, 18-19) and the arpeggio and pedal in 16ths (2-10) are what one hears there; they are neither tune nor drum
+@ L V 01-02 | R V 01-02
+ 1 | 2 10 | 6 14
+ 2 | 2 4 10 12 | 3 6 11 14
+ 3 | 2 4 6 8 11 14 | 3 7 10 13
+@ L V 00-01 | R V 00-01
+ 4 | 0 8 13 | 0 10 15
+ 5 | 0 4 8 11 14 | 2 5 10
+ 6 | 0 5 10 13 | 0 2 8 11 15
+ 7 | 2 8 11 14 | 5 10 14
+ 8 | 0 2 8 11 15 | 0 5 10 13
+ 9 | 2 5 10 | 0 4 8 11 14
+10 | 0 8 11 15 | 2 5 10 13
+11 | 2 5 8 12 | 0 3 6 9 12
+@ L W 01-11 | R W 01-11
+12 | 0:V 4:V 6 9 12:H | 0:V 4:V 8 10 12:H 14
+13 | 0 4:H 9 12:H 14 | 4:H 6 8 10 12:H
+14 | 2 4 7 10 12 | 0 3 6 8:V 11 14
+15 | 0:V 4 7 10 12 | 2 6 8:V 11 14
+16 | 0:V 4:V 8 10 12:H 14 | 0:V 4:V 6 9 12:H
+17 | 4:H 6 8 10 12:H | 0 4:H 9 12:H 14
+18 | 0 3 6 8:V 11 14 | 2 4 7 10 12
+19 | 2 6 8:V 11 14 | 0:V 4 7 10 12
+@ L M 01-02 | R M 01-02
+20 | 0:V 3:V 6:V 9 12:V | 0:V 3:V 6:V 10 12:V 15
+21 | 0 4 6:V 9 12:V 14 | 3 6:V 10 12:V 15
+22 | 0 6:V 9 14 | 4 6:V 11 15
+23 | 0 4 6:V 11 14 | 6:V 9 12:V 15
+24 | 0 3:V 6:V 9 12:V | 3:V 6:V 10 12:V 15
+25 | 0 4 6:V 9 12:V | 3 6:V 10 14
+@ L V 00-02 | R V 00-02
+26 | 0 3 6 9 14 | 0 3 6 11 15
+27 | 2 5 8 11 14 | 4 10 12
+@ L M 11-01 | R M 11-01
+28 | 0 2 4 8:H 10 12 | 0 2 5 8:H 11 13
+29 | 0 4 8:H 11 13 | 2 5 8:H 10 12
+30 | 2 5 8:H 10 12 | 0 4 8:H 11 13
+31 | 0 4 8:H 10 13 | 2 5 8:H 11 14
+@ L W 01-02 | R W 01-02
+32 | 0 4 8:V 10 13 | 2 5 8:V 11
+33 | 2 4 8:V 11 14 | 0 2 5 8:V 10 12
+34 | 2 5 8:V 11 | 0 4 8:V 10 13
+35 | 2 4 8:V 10 12 | 0 2 5 8:V 11 13
+@ L M 10-11 | R M 10-11
+36 | 0:V 2:V 4 8:V 10 12 | 0:V 2:V 5 8:V 11 14
+37 | 0 2:V 5 8:V 11 14 | 0 2:V 4 8:V 10 12
+38 | 0 2:V 5 8:V 11 14 | 0 2:V 4 8:V 10 12
+39 | 0 2:V 4 8:V 10 12 | 0 2:V 5 8:V 11 13
+@ L V 01-02 | R V 01-02
+40 | 0 3 9 | 0 6 12
+41 | 2 5 11 15:D | 8 15:D
