@@ -1,50 +1,52 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/lostcartridge.txt (and the song sheet stands there): change it there, not here
-# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
- 1 | 0 D01, 8 U02                               | 4 D01
- 2 | 4 D01, 10 U02                              | 0 U02, 8 D01
- 3 | 8 D01                                      | 0 U02
- 4 | 4 U01                                      | 0 D01, 8 U01
- 5 | 0 D00                                      | 8 D00
- 6 | 0 U01, 8 D00                               | 4 U01
- 7 | 8 U01                                      | 0 D00
- 8 | 4 D01                                      | 0 U01, 8 D01
- 9 | 0 U02                                      | 8 U02
-10 | 0 D01, 8 U02                               | 4 D01
-11 | 0 D01, 8 U02                               | 0 U02
-12 | 0 D01                                      | 0 D01, 8 U02
-13 | 0 U02, 8 D01                               | 4 D01
-14 | 0 U02, 8 D01                               | 0 U02
-15 | 4 U02                                      | 0 D01, 8 U02
-16 | 0 D01, 8 UO01                              | 4 D01
-17 | 8 D00                                      | 0 U02
-18 | 4 U01                                      | 0 D01, 8 UO01
-19 | 0 D00, 12 U01                              | 8 D01
-20 | 4 D01, 10 U02                              | 0 U02, 8 D01
-21 | 4 D01                                      | 0 U02, 8 D01
-22 | 0 U02, 8 D01                               | 4 U02, 10 D01
-23 | 0 U02                                      | 8 U01
-24 | 0 D01, 8 U01                               | 4 DI00
-25 | 8 D00                                      | 0 UO01
-26 | 4 U01                                      | 0 DI00, 8 UO01
-27 | 0 D00, 8 U01                               | 4 DI00
-28 | 0 D11, 6 U12                               | 0 U01, 12 D11
-29 | 0 D11, 12 U12                              | 6 U12
-30 | 6 D11                                      | 0 D11, 12 U12
-31 | 0 U02                                      | 8 D11
-32 | 0 DI01, 8 UO02                             | 0 UI02, 12 D01
-33 | 0 DI01, 8 UO02                             | 4 U02, 12 D01
-34 | 0 DI01, 8 UO02                             | 4 U02, 12 D01
-35 | 0 DI01, 12 UO01                            | 4 U02
-36 | 4 D00                                      | 0 D01, 8 U01
-37 | 0 U01, 8 D00                               | 4 D00
-38 | 4 U01                                      | 0 U01, 8 D00
-39 | 0 D00, 8 U01                               | 4 U01
-40 | 4 D01, 10 U02                              | 0 D01, 8 U02
-41 | 8 D01                                      | 0 D01
-42 | 4 U02, 10 D01                              | 0 U02, 8 D01
-43 | 4 U02, 12 D01                              | 0 U02, 8 D01
-44 | 4 U01                                      | 0 U01, 8 D00
-45 | 0 D00, 8 U01                               | 4 U01
+# ear: hook - the hook lives between the beats, 2 6 10-11 13: each level takes what its pace allows, from Easy up in 20-22 and 42
+# ear: pace - 0 4 8 and the hole on 12, every bar: two short waits and a long one
+# ear: swell - a groove of one loudness from 4 to 45; the calm bars (3 7 11 23, 28-31, 40-41) have four to seven cuts, the peaks (32-34, 42-43) nine to fourteen
+ 1 | 0 D10, 8 U01                               | 4 D00
+ 2 | 4 D00                                      | 0 U01, 8 D10
+ 3 | 0 U12                                      | 8 U10
+ 4 | 0 D10, 8 UO01                              | 4 D00
+ 5 | 0 D10, 8 UO01                              | 4 U12
+ 6 | 4 D00                                      | 0 D10, 8 UO01
+ 7 | 8 U10                                      | 0 D00
+ 8 | 0 D10, 8 UO01                              | 4 U01
+ 9 | 4 D00                                      | 0 D10, 8 UO01
+10 | 4 U01                                      | 0 D10, 8 UO01
+11 | 0 D10, 8 U10                               | 0 D00
+12 | 0 D00                                      | 8 UO02
+13 | 4 U12                                      | 0 D10, 8 UO01
+14 | 0 D10, 8 UO01                              | 4 D00
+15 | 4 DI10                                     | 0 U01, 8 D10
+16 | 0 UO01                                     | 8 UO01
+17 | 0 D10, 8 U10                               | 4 DI10
+18 | 0 D00                                      | 8 UO01
+19 | 4 U01                                      | 0 D10, 8 U10
+20 | 0 D10, 8 U10                               | 4 D00, 10 U01
+21 | 0 D00, 8 U12                               | 4 D10, 10 U00
+22 | 0 D10, 8 U10                               | 4 D00, 10 U01
+23 | 0 D00                                      | 8 D10
+24 | 4 U01                                      | 0 U10, 8 D00
+25 | 0 D10, 8 U12                               | 4 U01
+26 | 4 D00                                      | 0 D10, 8 U10
+27 | 4 U01                                      | 0 D00, 8 U12
+28 | 0 D10, 12 U10                              | -
+29 | -                                          | 0 D10, 12 U10
+30 | 0 D00, 12 U12                              | -
+31 | 8 D10                                      | 0 D00
+32 | 0 U10, 12 D00                              | 8 U01
+33 | 4 U01, 12 D10                              | 0 D10, 8 U00
+34 | 4 U01, 12 D10                              | 0 D10, 8 U10
+35 | 4 U10                                      | 0 D00, 12 U01
+36 | 0 D00, 8 U12                               | -
+37 | -                                          | 0 D10, 8 U12
+38 | 0 D10, 8 UO01                              | 4 D00
+39 | 0 D10, 8 U01                               | 4 U01
+40 | 0 D00, 10 UO02                             | 0 D10, 8 UO01
+41 | -                                          | 0 D10, 8 U12
+42 | 0 DI10, 8 UO01                             | 4 D00, 10 U01
+43 | 0 D10, 8 U01                               | 4 DI10
+44 | 0 D10, 8 U01                               | 4 U12
+45 | -                                          | 0 D10, 8 U10
 46 | 0 D00                                      | 0 D00
