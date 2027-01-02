@@ -1,0 +1,109 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/electrohouse.txt (and the song sheet stands there): change it there, not here
+# ear: pace - bars 24-76 are in three: the even waits of one and two thirds are written 1 2 3 4 in the steps of the table, so an even gallop looks uneven
+# ear: runs - runs of thirds begin on the kick or on the third before it, which is step 3, 7, 11 or 15 of the table; the straight runs (6-8, 22-23) begin on the 8th
+# ear: again - the bar of the music begins on step 8, so every blow and chord tune marks two bars of the table as new, and there are fifteen of them; the figures themselves come back every second bar
+# ear: last - 76:04 is the last stroke: at 139.56 s only a soft piano note sounds under the crash, and at 139.70 s the crash is cut off, which is no stroke
+# ear: swell - only 50-53 is really calm and it is thinned to four cuts; build, drop and melody follow without a pause, and a bar of three has room for ten to twelve cuts where a straight one has sixteen
+@ L V 01-02 | R V 01-02
+ 1 | 4 12 | 8
+ 2 | 4 8 12 | 0 10 14
+ 3 | 0 4 8 12 15 | 2 6 10 14
+ 4 | 2 4 8 10 14 | 0 4 8 12
+@ L W 01-02 | R V 00-01
+ 5 | 2 6 10 14 | 0 4 8 12
+ 6 | 2 6 10 14 | 0 4 8 12
+ 7 | 1 4 6 10 14 | 0 2 5 8 12
+@ L W 01-02 | R V 01-02
+ 8 | 1:0 3:0 8 10 14 | 0:0 2:0 4:0 8 12 15
+ 9 | 0 4 8 12 15 | 2 6 10 14
+10 | 2 4 8 10 14 | 0 8 12 15
+11 | 0 4 8 12 14 | 2 6 10 15
+12 | 0 4 8 10 14 | 4 8 12 15
+13 | 0 4 8 12 15 | 2 6 10 14
+14 | 2 4 8 10 14 | 0 8 12 15
+15 | 0 4 8 12 15 | 2 6 10 14
+@ L V 01-02 | R M 01-11
+16 | 2 4 8 10 14 | 4 8 12 15
+17 | 0 4 6 10 14 | 2 4 8 12 15
+18 | 0 4 8 10 14 | 2 4 8 12 15
+19 | 0 4 6 10 14 | 2 4 8 12 15
+@ L W 01-02 | R V 00-01
+20 | 0 4 8 10 14 | 2 4 8 12
+21 | 2 8 12 | 0 4 10 14
+@ L V 00-01 | R W 01-02
+22 | 0 4 8 12 | 2 6 10 14
+@ L W 01-02 | R V 00-01
+23 | 0 2 8 12 | 1 4 8 12
+@ L V 01-02 | R W 01-11
+24 | 0 4 8 12 | 0 4 8 11 15
+25 | 0 4 8 12 | 3 7 11 15
+26 | 0 4 8 12 | 3 8 11 15
+27 | 0 4 8 13 | 3 7 11 15
+28 | 0 4 8 11 15 | 4 8 12
+@ L W 01-11 | R V 01-02
+29 | 3 7 11 15 | 0 4 8 12
+30 | 3 8 11 15 | 0 4 8 12
+31 | 3 7 11 15 | 0 4 8 13
+@ L V 01-02 | R M 01-11
+32 | 4 8 12 | 0 4 8 11 15
+@ L M 01-11 | R V 01-02
+33 | 0 4 8 12 | 4 7 11 15
+34 | 0 4 8 12 | 4 7 11 15
+35 | 0 4 8 13 | 4 7 11 15
+@ L W 01-02 | R V 00-01
+36 | 0 4 8 12 | 4 8 15
+37 | 0 4 8 12 | 3 7 11 15
+38 | 0 4 8 12 | 3 7 11 15:0
+39 | 0:0 3:0 8 11 15 | 1:0 4:0 9 12
+40 | 4 8 12 | 0 4 8
+41 | 4 8:0 11:0 13:0 | 0 9:0 12:0 15:0
+@ L W 01-11 | R V 01-02
+42 | 0:0 4 8 12 15 | 4 8 12
+@ L V 01-02 | R W 01-11
+43 | 3 7 11 15:0 | 0 4 8 12
+@ L W 01-11 | R V 01-02
+44 | 1:0 4:0 12 15 | 0:0 3:0 8 12
+@ L V 01-02 | R W 01-11
+45 | 3 7 11 15 | 0 4 8 12
+@ L W 01-11 | R V 01-02
+46 | 4 8 12 15 | 0 4 8 12
+@ L V 01-02 | R W 01-11
+47 | 3 7 11 15:0 | 0 4 8 12
+@ L W 01-11 | R V 01-02
+48 | 1:0 4:0 12 15 | 0:0 3:0 8 12
+@ L V 01-02 | R W 01-11
+49 | 3 7 11 15 | 0 4 8 13
+@ L V 00-01 | R W 01-02
+50 | 4 8 12 | 0 4 8
+51 | 4 12 | 0 8
+52 | 4 8 | 0 7 12
+53 | 0 8 | 12
+54 | 0 12 | 8 15
+55 | 0 7 12 | 4 8 15
+56 | 0 7 11 15 | 4 8 12
+57 | 3 7 12 | 0 4 8 15
+@ L M 01-02 | R V 01-02
+58 | 0 4 8 12 | 4 8 15
+59 | 0 4 8 12 | 3 7 11 15
+60 | 0 5 8 12 | 4 7 15
+61 | 0 4 8 12 | 3 7 11 15
+62 | 0 4 8 12 | 4 8 15
+63 | 0 4 8 12 | 3 7 11 15
+64 | 0 5 8 12 | 4 7 11 15
+65 | 0 4 8 12 | 3 7 11 15:0
+@ L V 01-02 | R V 01-02
+66 | 0:0 3:0 8 12 | 1:0 4:0 8 12
+67 | 0 4 8 11 15 | 0 4 9 12
+@ L M 01-11 | R W 01-11
+68 | 4 8 12 | 0 4 8 11 15
+@ L W 01-11 | R M 01-11
+69 | 0 4 8 12 | 3 7 11 15
+70 | 0 4 8 12 | 3 8 11 15
+71 | 0 4 8 13 | 3 7 11 15
+72 | 0 4:0 8 12 | 4:0 8 11 15
+73 | 0 4 8 12 | 3 7 11 15
+74 | 0 4 8 12 | 3 8 11 15
+75 | 0 4 8 15 | 3 7 11 13
+76 | 4:D0 | 0 4:D0

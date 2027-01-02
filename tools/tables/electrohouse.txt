@@ -1,0 +1,344 @@
+# STAMPEDE (electrohouse): the six levels in one table. Written anew from the top level down, 2 January 2027; tune by hand in tools/tunes/electrohouse.txt.
+# 131.4 BPM on average (128 -> 135), A minor, 78 bars. Bars 0-23 straight sixteenths, bars 24-76 in three: a beat has the steps 0 1 3 (its thirds), step 2 is empty.
+# A third lasts .154 s in bar 24, .150 in bar 57, .148 from bar 58: one thumb can take two thirds in a row only before bar 58.
+# THE BAR OF THE MUSIC BEGINS ON STEP 8 (drops, chord changes, phrases); the blow that ends every phrase (crash, bass falls) is on step 4, its last beat. Read "bar n" as n:08-(n+1):07.
+# Drops: 8:08, 24:08, 42:08, 68:08. Blows: 4:04 12:04 16:04 20:04 24:04 28:04 32:04 36:04 40:04 46:04 50:04 58:04 62:04 68:04 72:04. Last stroke 76:04 (139.26 s), both thumbs straight down.
+# SIGNATURE from Medium up: on the blow both thumbs go UP (the crowd jumps), a beat of air, on the drop both go DOWN (the stampede lands). Only 40:04 goes down on Medium and Insane.
+# It hangs on the number of cuts: each thumb has an odd number of cuts between one blow and the next. Add or take one cut for EACH thumb and every double after it turns over; add or take two for each and nothing turns.
+#
+# SECTIONS (bars of the music) | leader | what it does | force
+#  1-3    synth riff 2 6 7 10 14 15 over kick and clap: first cuts on the beat, one thumb each | 2
+#  4-7    first build, brass and snare in 8ths, 16ths from 6:06; five chord stabs 8:00-04 | 3, rising
+#  8-15   DROP 1, straight: kick 0 4 8 12, riff 2 6 7 | 10 14 15, every second bar the turn C B C A#; 15 chords without kick | 4
+#  16-19  the same with brass and a clap on beats 2 and 4 of the music | 4
+#  20-23  second build (8ths, 16ths from 22:08), then three stabs alone 23:08 23:12 24:00 and the blow | 3
+#  24-31  DROP 2, the gallop: kick and two thirds after it on one note, slide A to E in the second bar; 27 and 31 chord tune C C C C E | D C | 5
+#  32-35  chord stabs 3 4 7 11 12 15 on the gallop, clap on 4 and 12; 35 chord tune | 4
+#  36-41  third build: bass and drums strike the gallop together, thirds from 38:08; stop 40:08: four stabs, the riff alone | 3
+#  42-49  DROP 3: two notes on A, two on C; answer B B B C C B in 44 and 48; 49 chord tune, drums out | 5
+#  50-57  break: keyboard, C on the beat and B on the last third; pluck and bass join from 54:08 and climb to G | 1, then 2
+#  58-65  THE SUNG MELODY, clap and bass strike with it: A A G | A G A B | C C C D | E E D C | D D C | D C D E | C C C B | A; second time thirds of the snare from 64:08 | 3
+#  66-67  stop: four chords alone, run-up in thirds | 3
+#  68-75  LAST DROP = the gallop twice, faster; 71 and 75 chord tune | 5
+#
+# FIGURES (steps of the music's bar; D = both thumbs, da = one)
+#  straight drop    Insane 0D 2D 4D 6 7 8 10 12D 14 15, answered by the turn 0 2D 4D 6 7 8 10 12D 14 (one thumb up, one down); Expert+ the same with single cuts; Expert the 8ths and the pair 6 7;
+#                   Hard one thumb on the kick, the other on the riff (2 6 10 14); Medium the kick, in the turn 8 10 12; Easy 0 8 (12)
+#  stomp            Insane 0D 3 4D 7 8D 11 12D 15: both thumbs on every kick, one thumb da before it, the other thumb the next da. 24 26 28 30 32-34 36 37 and the riff of 42-48
+#  gallop           Hard and Expert 0 3 4 7 8 11 12 15: one thumb the four kicks, the other the third before each. Second bar without 15: the slide falls and the hands wait
+#  run of thirds    Insane and Expert+ 0 1 3 4 5 7 8 9 11 12, thumbs in turn: second bar of the gallop, builds, whole last drop
+#  chord tune       27 31 35 49 71 75: 0 3 5 7 8 and the blow 12, always the same figure (Medium 0 3 5 8, in 71 only 0 3 and a breath; Easy 0 and the blow)
+#  stabs            Hard 0 4D 7 8 12D 15: both on the clap
+#  melody           58-63 exactly its rhythm on the three top levels: one thumb on the beats, the other on the notes between; Medium its beats
+# PEAK: the gallop, 24 and 68. Bars of three have 12 places at most and strokes on 10: from bar 58 a double wants both thirds beside it free, so the last drop carries seven to eleven cuts a bar on Insane, the straight first drop ten to fourteen.
+# In the last drop the weight is in the movement instead: both thumbs zigzag there and nowhere else with three cuts a beat.
+# The only steps of the analysis without a stroke under them that are cut: 44:01 (second B of the answer, in the synth) and 67:08 (chord stab, bass and synth, no drums).
+# NOT strokes: the swell of bass and synth after each kick (1 5 9 13 before bar 24), step 2 after bar 24, kick digits after the blows, 50:09-51:15 and 58:09-59:03 (sub bass ringing).
+
+[all]
+# ear: last - 76:04 is the last stroke: at 139.56 s only a soft piano note sounds under the crash, and at 139.70 s the crash is cut off, which is no stroke
+# ear: swell - only 50-53 is really calm and it is thinned to four cuts; build, drop and melody follow without a pause, and a bar of three has room for ten to twelve cuts where a straight one has sixteen
+
+
+[insane]
+# ear: pace - bars 24-76 are in three: the even waits of one and two thirds are written 1 2 3 4 in the steps of the table, so an even gallop looks uneven
+# ear: runs - runs of thirds begin on the kick or on the third before it, which is step 3, 7, 11 or 15 of the table; the straight runs (6-8, 22-23) begin on the 8th
+# ear: again - the bar of the music begins on step 8, so every blow and chord tune marks two bars of the table as new, and there are fifteen of them; the figures themselves come back every second bar
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7,20-23,36-41,64-66 | V 00-01 | V 00-01
+@ 8-15 | W 01-11 | M 11-01
+@ 16-19 | M 11-01 | W 01-11
+@ 24-31 | W 01-11 | V 01-02
+@ 32-35 | V 00-01 | V 00-01
+@ 42-49 | V 01-02 | M 11-01
+@ 50-57 | V 01-02 | W 01-11
+@ 58-63 | M 11-01 | V 01-02
+@ 67 | V 01-02 | V 01-02
+@ 68-76 | W 01-11 | M 11-01
+1 | 4 12 | 8
+2 | 4 10 12 14 | 0 8 10 12 15
+3,11,19 | 0 4 6 8 12 14 | 2 4 7 10 12 15
+4,20 | 0 4 8 10 12 | 2 4 8 10 14
+5,21 | 0 2 4 8 10 12 | 0 2 6 8 10 14
+6 | 0 2 4 7 9 11 13 15 | 0 2 6 8 10 12 14
+7 | 1 3 5 7 9 11 13 | 0 2 4 6 8 10 12 14
+8 | 0 2 4 6 8 10 12 14 | 1 3 8 10 12 15
+9 | 0 4 6 8 10 12 14 | 2 4 7 10 12 15
+10 | 0 4 6 8 10 12 14 | 2 4 8 10 12 15
+12 | 0 4 8 10 12 14 | 2 4 8 10 12 15
+13,17 | 0 4 6 8 10 12 15 | 2 4 7 10 12 14
+14,18 | 2 4 6 8 10 12 14 | 0 2 4 6 8 10 12 15
+15 | 0 4 6 10 12 14 | 2 4 8 10 12 15
+16 | 1 4 8 10 12 14 | 2 4 8 10 12 15
+22 | 0 2 4 6 9 11 13 15 | 0 2 4 8 10 12 14
+23 | 1 3 5 8 12 | 0 2 4 6 8 12
+24 | 0 4 8 12 15 | 0 4 8 11 12
+25,29,38 | 0 4 7 9 12 15 | 0 3 4 8 11 13
+26,30 | 1 4 8 12 15 | 0 3 8 11 12
+27,31 | 0 4 7 8 11 13 | 0 3 4 8 12 15
+28,32 | 0 4 8 12 15 | 3 4 8 11 12
+33,34,37 | 0 4 7 8 12 15 | 0 3 4 8 11 12
+35 | 0 4 7 8 12 15 | 0 3 4 8 11 13
+36 | 4 8 12 15 | 0 3 4 8 11 12
+39 | 1 4 7 9 12 15 | 0 3 5 8 11 13
+40 | 1 4 8 12 | 0 4 8 12
+41,67 | 0 4 8 11 13 | 0 4 9 12 15
+42 | 0 4 8 12 | 3 4 8 12 15
+43,x45,47 | 0 3 4 8 12 15 | 0 4 7 8 11 12
+44,48 | 1 4 7 12 15 | 0 3 5 8 12
+46 | 0 3 4 8 12 | 0 4 8 12 15
+49 | 0 4 7 11 13 | 0 3 4 8 12 15
+50 | 0 4 8 12 | 3 4 8 15
+51,x59,x61,x63 | 0 4 8 12 | 3 7 11 15
+52 | 0 4 8 | 3 7 12
+53 | 0 8 | 4 12
+54 | 0 8 11 15 | 4 8 12
+55 | 3 7 11 12 15 | 0 4 8 12
+56 | 3 4 7 11 12 15 | 0 4 8 12
+57 | 3 4 7 8 11 12 | 0 4 8 12 15
+58 | 0 4 8 12 15 | 4 8 12
+60 | 4 7 12 15 | 0 5 8 12
+62 | 4 8 12 15 | 0 4 8 12
+64 | 4 7 9 12 15 | 0 5 8 11 13
+65,x69,x73 | 1 4 8 11 13 | 0 3 7 9 12 15
+66 | 0 3 8 12 | 1 4 8 12
+68 | 0 4 8 11 13 | 1 4 8 12 15
+70,74 | 1 4 8 12 15 | 0 3 8 11 13
+71 | 1 4 8 12 15 | 0 3 7 11 13
+72 | 4 8 11 13 | 0 4 8 12 15
+75 | 3 7 11 15 | 0 4 8 13
+76 | 4:D0 | 0 4:D0
+
+[expertplus]
+# ear: pace - bars 24-76 are in three: the even waits of one and two thirds are written 1 2 3 4 in the steps of the table, so an even gallop looks uneven
+# ear: runs - runs of thirds begin on the kick or on the third before it, which is step 3, 7, 11 or 15 of the table; the straight runs (6-8, 22-23) begin on the 8th
+# ear: again - the bar of the music begins on step 8, so every blow and chord tune marks two bars of the table as new, and there are fifteen of them; the figures themselves come back every second bar
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7,20-23,36-41,64-66 | V 00-01 | V 00-01
+@ 8-15 | W 01-11 | M 11-01
+@ 16-19 | M 11-01 | W 01-11
+@ 24-31 | W 01-11 | V 01-02
+@ 32-35 | V 00-01 | V 00-01
+@ 42-49 | V 01-02 | M 11-01
+@ 50-57 | V 01-02 | W 01-11
+@ 58-63 | M 11-01 | V 01-02
+@ 67 | V 01-02 | V 01-02
+@ 68-76 | W 01-11 | M 11-01
+1 | 4 12 | 8
+2 | 4 10 14 | 0 8 12 15
+3 | 0 4 6 10 14 | 2 4 8 12 15
+4,20 | 0 4 8 10 12 | 2 4 8 10 14
+5,21 | 0 4 8 10 12 | 2 6 8 10 14
+6 | 0 4 8 12 | 2 6 10 14
+7 | 0:0 2:0 4:0 6:0 8:0 10:0 12:0 14:0 | 1:0 3:0 5:0 7:0 9:0 11:0 13:0
+8 | 1 3 8 10 14 | 0 2 4 8 12 15
+9,11,13 | 0 4 7 10 14 | 2 6 8 12 15
+10,12,14,18 | 0 4 8 10 14 | 2 4 8 12 15
+15 | 0 4 8 12 15 | 2 6 10 14
+16 | 2 4 8 10 14 | 4 8 12 15
+17,19 | 0 4 6 8 10 12 14 | 2 4 7 12 15
+22 | 0 4 8 12 14 | 2 6 10
+23 | 1 3 5 8 12 | 0 2 4 8 12
+24 | 0 4 8 11 15 | 0 4 8 12
+25,29 | 1 4 8:0 11:0 13:0 | 0 3 7:0 9:0 12:0 15:0
+26,30 | 0:0 3:0 8 11 15 | 1:0 4:0 8 12
+27,31 | 1 4 8 11 13 | 0 3 7:00 8:00 15
+28 | 0 4 8 11 15 | 4 8 12
+32,x36 | 0 4 8 12 | 4 8 11 15
+33,34 | 0 4 8 12 | 3:00 4:00 7 11:00 12:00 15
+35 | 0 4 8 11 15 | 3:00 4:00 7:00 8:00 13
+37,55,56,57,59,61,63 | 3 7 11 15 | 0 4 8 12
+38 | 3 7:0 9:0 12:0 15:0 | 0 4 8:0 11:0 13:0
+39 | 1:0 4:0 7:0 9:0 12:0 15:0 | 0:0 3:0 8:0 11:0 13:0
+40 | 1:0 4 8 12 | 0:0 4 8
+41 | 4 8 11 13 | 0 4 9 12 15
+42 | 0 4 8 12 | 3:00 4:00 8 12 15
+43,47 | 0 3:00 4:00 8 11:00 12:00 | 4 7:00 8:00 12 15
+44,48 | 0 3 5 8 12 | 1 4 7 12 15:00
+45 | 0 3:00 4:00 8 12 | 0:00 4 7 11:00 12:00 15
+46,x58,x62 | 0 4 8 12 | 4 8 12 15
+49 | 0 3:00 4:00 8 12 15 | 0:00 4 7 11 13
+50 | 4 8 12 | 0 4 8 15
+51 | 0 7 12 | 4 8 15
+52 | 0 7 12 | 4 8
+53 | 4 12 | 0 8
+54 | 4 11 15 | 0 8 12
+60 | 4 7 12 15 | 0 5 8 12
+64 | 4:0 7:0 9:0 12:0 15:0 | 0 5:0 8:0 11:0 13:0
+65 | 1:0 4:0 8:0 11:0 13:0 | 0:0 3:0 7:0 9:0 12:0 15:0
+66 | 0:0 3:0 8 12 | 1:0 4:0 8 12
+67 | 0 4 8 11 13 | 0 4 9 12 15
+68 | 0 4 8 11 15 | 1 4 8 12
+69,73 | 3 7 9 12 15 | 0 4 8 11
+70,74 | 1 4 8 11 15 | 0 3 8 12
+71 | 3 7 11 15 | 0 4 8 13
+72 | 4:0 8 11 15 | 0 4:0 8 12
+75 | 3 7 11 13 | 0 4 8 15
+76 | 0 4:D0 | 4:D0
+
+[expert]
+# ear: pace - bars 24-76 are in three: the even waits of one and two thirds are written 1 2 3 4 in the steps of the table, so an even gallop looks uneven
+# ear: runs - runs of thirds begin on the kick or on the third before it, which is step 3, 7, 11 or 15 of the table; the straight runs (6-8, 22-23) begin on the 8th
+# ear: again - the bar of the music begins on step 8, so every blow and chord tune marks two bars of the table as new, and there are fifteen of them; the figures themselves come back every second bar
+@ 1-4,66-67 | V 01-02 | V 01-02
+@ 5-7,20-23,36-41 | W 01-02 | V 00-01
+@ 8-15 | W 01-02 | V 01-02
+@ 16-19 | V 01-02 | M 01-11
+@ 24-31 | V 01-02 | W 01-11
+@ 32-35 | M 01-11 | V 01-02
+@ 42-49 | W 01-11 | V 01-02
+@ 50-57 | V 00-01 | W 01-02
+@ 58-65 | M 01-02 | V 01-02
+@ 68-76 | W 01-11 | M 01-11
+1 | 4 12 | 8
+2 | 4 8 12 | 0 10 14
+3,9,13,15 | 0 4 8 12 15 | 2 6 10 14
+4 | 2 4 8 10 14 | 0 4 8 12
+5,6,x22 | 2 6 10 14 | 0 4 8 12
+7 | 1 4 6 10 14 | 0 2 5 8 12
+8 | 1:0 3:0 8 10 14 | 0:0 2:0 4:0 8 12 15
+10,14 | 2 4 8 10 14 | 0 8 12 15
+11 | 0 4 8 12 14 | 2 6 10 15
+12 | 0 4 8 10 14 | 4 8 12 15
+16 | 2 4 8 10 14 | 4 8 12 15
+17,19 | 0 4 6 10 14 | 2 4 8 12 15
+18 | 0 4 8 10 14 | 2 4 8 12 15
+20 | 0 4 8 10 14 | 2 4 8 12
+21 | 2 8 12 | 0 4 10 14
+23 | 0 2 8 12 | 1 4 8 12
+24 | 0 4 8 12 | 0 4 8 11 15
+25,x29,37,x45,59,61,63,69,73 | 0 4 8 12 | 3 7 11 15
+26,x30,70,74 | 0 4 8 12 | 3 8 11 15
+27,x31,x49,71 | 0 4 8 13 | 3 7 11 15
+28,x32,x68 | 0 4 8 11 15 | 4 8 12
+33,34 | 0 4 8 12 | 4 7 11 15
+35 | 0 4 8 13 | 4 7 11 15
+36,58,62 | 0 4 8 12 | 4 8 15
+38,x43,x47,65 | 0 4 8 12 | 3 7 11 15:0
+39 | 0:0 3:0 8 11 15 | 1:0 4:0 9 12
+40,50 | 4 8 12 | 0 4 8
+41 | 4 8:0 11:0 13:0 | 0 9:0 12:0 15:0
+42 | 0:0 4 8 12 15 | 4 8 12
+44,48 | 1:0 4:0 12 15 | 0:0 3:0 8 12
+46 | 4 8 12 15 | 0 4 8 12
+51 | 4 12 | 0 8
+52 | 4 8 | 0 7 12
+53 | 0 8 | 12
+54 | 0 12 | 8 15
+55 | 0 7 12 | 4 8 15
+56 | 0 7 11 15 | 4 8 12
+57 | 3 7 12 | 0 4 8 15
+60 | 0 5 8 12 | 4 7 15
+64 | 0 5 8 12 | 4 7 11 15
+66 | 0:0 3:0 8 12 | 1:0 4:0 8 12
+67 | 0 4 8 11 15 | 0 4 9 12
+72 | 0 4:0 8 12 | 4:0 8 11 15
+75 | 0 4 8 15 | 3 7 11 13
+76 | 4:D0 | 0 4:D0
+
+[hard]
+# ear: pace - bars 24-76 are in three: the even waits of one and two thirds are written 1 2 3 4 in the steps of the table, so an even gallop looks uneven
+# ear: runs - runs of thirds begin on the kick or on the third before it, which is step 3, 7, 11 or 15 of the table; the straight runs (6-8, 22-23) begin on the 8th
+# ear: again - the bar of the music begins on step 8, so every blow and chord tune marks two bars of the table as new, and there are fifteen of them; the figures themselves come back every second bar
+@ 1-3,66-67 | V 01-02 | V 01-02
+@ 4-7,20-23,36-41 | V 00-01 | V 00-01
+@ 8-15 | W 01-02 | V 00-01
+@ 16-19 | V 00-01 | M 01-02
+@ 24-31 | V 01-02 | W 01-02
+@ 32-35 | M 01-02 | V 01-02
+@ 42-49 | W 01-02 | V 00-01
+@ 50-57 | V 00-01 | W 01-02
+@ 58-65 | M 01-02 | V 01-02
+@ 68-76 | W 01-02 | M 01-02
+1 | 4 12 | 8
+2 | 4 12 | 0 8 14
+3 | 0 6 12 | 4 8
+4,40,50 | 4 8 12 | 0 4 8
+5 | 4 10 14 | 0 8 12
+6,7,x9,x11,x13,x17,x19,x22 | 2 6 10 14 | 0 4 8 12
+8 | 2 8 12 | 0 4 8 14
+10,18 | 0 4 8 12 | 2 10 14
+12 | 0 4 8 12 | 4 8 14
+14 | 0 4 10 14 | 2 8 12
+15 | 2 6 10 | 0 4 8 12
+16 | 4 8 12 | 4 8 14
+20,36 | 0 4 8 12 | 4 8
+21,51 | 4 12 | 0 8
+23 | 0 4 8 12 | 2 8 12
+24 | 0 4 8 12 | 0 4 8 11 15
+25,29,69,73 | 0 4 8 12 | 3 7 11 15
+26,30,70,74 | 0 4 11 15 | 3 8 12
+27,31,71,75 | 3 7 11 | 0 4 8 13
+28,68,72 | 4 8 12 | 0 4 8 11 15
+32,42 | 4 8 12 | 0 4 8 12 15
+33,34 | 0 4 8 12 | 4 7 12 15
+35 | 0 4 8 13 | 4 11
+37,41 | 4 11 15 | 0 8 12
+38,61,x65 | 4 8 12 | 0 7 11 15
+39 | 0 4 12 | 3 8
+43,45,47 | 0 4 8 12 | 7 11 15
+44 | 0 4 8 12 | 3 15
+46 | 0 4 8 12 | 4 8 12 15
+48 | 0 4 15 | 3 8 12
+49 | 8 13 | 0 4 11
+52 | 4 | 0 8
+53 | 0 | 8
+54 | 0 8 | 12
+55 | 0 8 15 | 4 12
+56,60,x63,x64 | 4 8 15 | 0 7 12
+57 | 4 8 | 0 7 12
+58,62 | 0 4 8 12 | 4 8 15
+59 | 0 4 8 15 | 7 12
+66 | 3 8 12 | 0 4 8 12
+67 | 0 4 8 15 | 0 4 12
+76 | 0 4:D0 | 4:D0
+
+[normal]
+@ 1-3,66-67 | V 01-02 | V 01-02
+@ 4-7,20-23,36-41 | V 00-01 | V 00-01
+@ 8-15 | W 01-02 | V 00-01
+@ 16-19 | V 00-01 | M 01-02
+@ 24-31 | V 01-02 | W 01-02
+@ 32-35 | M 01-02 | V 01-02
+@ 42-49 | W 01-02 | V 00-01
+@ 50-57 | V 00-01 | V 01-02
+@ 58-65 | M 01-02 | V 01-02
+@ 68-76 | W 01-02 | M 01-02
+1 | 4 | 8
+2,3,5,x6,21,38,x45,51,x61,x64,66 | 0 12 | 8
+4,20 | 4 8 | 4 8
+7,37,x52,x53,x54,x56 | 0 | 8
+8 | 0 8 12 | 4 8
+9,11,13,17,19,22,23,26,30,x34,39,41,43,44,x47,x48,55,57,59,60,63,x65,67,x69,x70,x73 | 4 12 | 0 8
+10,18 | 0 4 12 | 2 8
+12,16,62 | 4 8 12 | 4 8
+14 | 0 4 8 12 | 2 8
+15 | 4 8 12 | 0 10
+24,x28,36,50 | 4 8 | 0 4 8
+25,29,74 | 0 4 12 | 8
+27,31,x35,x49,75 | 4 11 | 0 8 13
+32 | 0 4 8 12 | 4 8
+33 | 4 8 | 0 4 12
+40,42,58 | 4 8 12 | 0 4 8
+46,72 | 4 8 12 | 4 8 12
+68 | 4 8 12 | 0 4 8 12
+71 | 0 4 11 | 8
+76 | 0 4:D0 | 4:D0
+
+[easy]
+@ 1-7,20-23,36-41,64-67 | V 01-02 | V 01-02
+@ 8-15,24-31 | V 00-01 | V 00-01
+@ 16-19,32-35 | V 01-02 | V 00-01
+@ 42-49 | V 00-01 | V 01-02
+@ 50-57 | V 00-01 | V 00-01
+@ 58-63 | V 01-02 | W 01-02
+@ 68-76 | W 01-02 | V 01-02
+1,12,16,20,x28,x32,x36,x46,x50,x58,x62,72 | 4 | 8
+2,3,5,x7,9,13,17,21,x25,x29,x33,x37,x38,43,x45,x47,x51,x52,x53,x54,56,x61,64,69,73 | 0 | 8
+4 | 4 | 4
+6,x23,x66 | 0 12 | 8
+8,42 | 8 | 0 8
+10,x11,14,x15,18,x19,22,24,x26,27,x30,31,x34,35,41,44,x48,49,x55,57,x59,60,x63,67,x68,70,x71,74,x75 | 0 8 | 4
+39,x65 | 8 | 4 12
+40 | 0 8 | 4 12
+76 | 4:D0 | 4:D0
