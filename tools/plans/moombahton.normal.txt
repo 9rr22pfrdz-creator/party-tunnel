@@ -1,0 +1,75 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/moombahton.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the dembow goes 3-3-2 (0 3 6 8 11 14)
+# ear: beat - the dembow goes 3-3-2, two strokes of three are off the beat
+# ear: again - each section has a figure of its own of one bar, and a closing bar every four
+# ear: swell - the dembow beats at the same strength in 39 bars of 52: a calm bar has fewer doubles and smaller moves more than fewer strokes
+@ L V 01-02 | R V 01-02
+ 1 | 0 8 | 4 12
+ 2 | 0 6 12 | 3 8
+ 3 | 8 | 0 12
+ 4 | 0 8 | 0 4 12
+ 5 | 0 12 | 8
+@ L V 00-01 | R V 00-01
+ 6 | 0 8 | 0 3 6 12
+ 7 | 0 8 | 3 6 12
+ 8 | 0 8 | 3 6 12
+ 9 | 0 8 | 3 6 12
+@ L M 11-02 | R V 01-02
+10 | 0 8 | 6 14
+11 | 0 8 | 6 14
+12 | 0 8 | 6 14
+13 | 0 12 | 8
+@ L V 00-01 | R W 01-02
+14 | 0 4 8 12 | 0 6 14
+15 | 0 4 8 12 | 6 14
+16 | 0 4 8 12 | 6 14
+17 | 0 4 8 12 | 6
+@ L W 01-02 | R V 00-01
+18 | 0 3 6 11 14 | 0 8
+19 | 3 6 11 14 | 0 8
+20 | 3 6 11 14 | 0 8
+21 | 6 | 0 12
+@ L V 01-02 | R M 11-02
+22 | 0 8 | 2 6 10 14
+23 | 0 8 | 2 6 10 14
+24 | 0 8 | 2 6 10 14
+25 | 0 10 | 2 6
+@ L V 01-02 | R W 00-01
+26 | 0 4 12 | 0 6 10 14
+27 | 0 4 12 | 6 10 14
+28 | 0 4 12 | 6 10 14
+29 | 0 4 8 | 6 12
+@ L V 11-02 | R V 11-02
+30 | 0 3 11 | 0 8
+31 | 3 | 0 8
+32 | 3 11 | 0 8
+33 | 3 | 0 8
+@ L V 01-02 | R M 11-02
+34 | 0 6 12 | 3 10
+35 | 0 6 12 | 3 10
+36 | 0 6 12 | 3 10
+37 | 0 8 12 | 6
+@ L V 01-02 | R V 01-02
+38 | 0 4 12 | 0 8
+39 | 0 12 | 8
+@ L V 00-01 | R W 01-02
+40 | 0 4 8 12 | 0 6 10 14
+41 | 0 4 8 12 | 2 6 10 14
+42 | 0 4 8 12 | 2 6 10 14
+43 | 0 8 | 6 12
+@ L W 01-02 | R W 01-02
+44 | 0 8 | 0 3 6 11 14
+45 | 0 8 | 3 6 11 14
+46 | 0 8 | 3 6 11 14
+47 | 0 4 8 12 | 6
+@ L V 00-01 | R V 01-02
+48 | 0 8 14 | 0 3 6 12
+@ L V 01-02 | R V 00-01
+49 | 3 6 12 | 0 8 14
+@ L V 00-01 | R V 01-02
+50 | 0 8 14 | 3 6 12
+51 | 6 | 0 8
+@ L V 01-02 | R V 01-02
+52 | 0:D0 | 0:D0

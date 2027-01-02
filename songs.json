@@ -109,35 +109,42 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/moombahton.easy.json",
-          "noteCount": 175,
+          "noteCount": 160,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/moombahton.normal.json",
-          "noteCount": 268,
+          "noteCount": 266,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/moombahton.hard.json",
-          "noteCount": 372,
-          "level": 6
+          "noteCount": 412,
+          "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/moombahton.expert.json",
-          "noteCount": 459,
-          "level": 8
+          "noteCount": 484,
+          "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/moombahton.expertplus.json",
-          "noteCount": 593,
+          "noteCount": 546,
+          "level": 10
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/moombahton.insane.json",
+          "noteCount": 602,
           "level": 11
         }
       ]

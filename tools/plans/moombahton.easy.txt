@@ -1,0 +1,72 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/moombahton.txt (and the song sheet stands there): change it there, not here
+# ear: tune - the hook keeps its 0 and 6 and ends on the kick at 12: its last note on 14 would stand one 8th before the next beat, too close for a beginner
+# ear: pace - the accent of the song falls on the 6, after the second beat: figures 0 6 12 and 0 6 14, always the same inside a section
+# ear: beat - the hook lands on 6 and 14, off the beat: it is what one hums
+# ear: swell - the dembow beats at the same strength in 39 bars of 52: a calm bar has fewer doubles and smaller moves more than fewer strokes
+@ L V 01-02 | R V 01-02
+ 1 | 0 | 8
+ 2 | 0 12 | 8
+ 3 | 8 | 0 12
+ 4 | 0 8 | 0 12
+ 5 | 0 | 8
+@ L V 00-01 | R V 00-01
+ 6 | 0 12 | 0 6
+ 7 | 8 | 0
+ 8 | 0 12 | 0 6
+ 9 | 8 | 0
+@ L V 11-12 | R V 11-12
+10 | 0 | 0 6
+11 | 0 | 6
+12 | 0 | 6
+13 | 0 12 | 8
+@ L V 01-02 | R V 01-02
+14 | 0 8 | 0 4 12
+15 | 0 8 | 4 12
+16 | 0 8 | 4 12
+17 | 0 12 | 6
+@ L V 01-02 | R V 00-01
+18 | 0 12 | 0 6
+19 | 6 | 0 12
+20 | 0 12 | 6
+21 | 6 | 0
+@ L V 11-02 | R V 01-02
+22 | 0 10 | 0 6
+23 | 6 | 0 10
+24 | 0 10 | 6
+25 | 6 | 0
+@ L V 00-01 | R V 00-01
+26 | 0 12 | 0 4
+27 | 4 | 0 12
+28 | 0 12 | 4
+29 | 8 | 0
+@ L V 11-12 | R V 11-12
+30 | 0 | 0 8
+31 | 0 | 8
+32 | 0 | 8
+33 | 0 | 8
+@ L V 01-02 | R V 10-11
+34 | 0 12 | 6
+35 | 6 | 0 12
+36 | 0 12 | 6
+37 | 8 | 0
+@ L V 01-02 | R V 01-02
+38 | 0 8 | 0 12
+39 | - | 0 8
+@ L V 00-01 | R V 01-02
+40 | 0 8 | 0 4 12
+41 | 0 8 | 4 12
+42 | 0 8 | 4 12
+43 | 0 12 | 6
+44 | 0 6 | 0 12
+45 | 0 12 | 6
+46 | 6 | 0 12
+47 | 0 | 8
+@ L V 00-01 | R V 00-01
+48 | 0 8 | 0 6 12
+49 | 0 8 | 6 12
+50 | 0 8 | 6 12
+51 | 0 8 | 6
+@ L V 01-02 | R V 01-02
+52 | 0:D0 | 0:D0
