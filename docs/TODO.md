@@ -31,7 +31,11 @@ Si perde più facilmente che in una canzone normale ma non al primo errore; ogni
     Prova: **Pixel Rush** rifatta su tutti e cinque i livelli, online dalla 1.13.0, riletta da due lettori indipendenti. Aspetta il suo parere. Poi le altre 16, e un ripasso dei livelli alti di Iron Sunrise e Mirrorball Fever.
   - **Sei livelli, prova su Pixel Rush** (online dalla 1.14.0). Il cliente, 1 gennaio 2027: regole nuove approvate («molto meglio a livello di ritmo»), ma tutti i livelli «un pochino troppo semplici»; vuole un livello sopra Esperto+ e una sfida vera anche per i più bravi del mondo.
     Nuovo **Insane** (nome provvisorio) e Medio, Difficile, Esperto, Esperto+ più pieni; Facile fermo. Tagli al secondo: Medio 2,0 → 2,4, Difficile 3,2 → 3,7, Esperto 3,9 → 4,9, Esperto+ 5,0 → 6,5, Insane 7,7. Regole: `MAPPING.md` §3.14, `CHARTING.md` passi 3 e 3b.
-    **Da decidere con lui**: se la difficoltà è giusta; i nomi («Esperto+» viene da Beat Saber: proposta Facile, Medio, Difficile, Esperto, Maestro, Insane; «Impossible» sconsigliato); come si apre Insane (proposta: finendo Esperto+ di quella canzone; nella prova è aperto a tutti). Solo dopo il suo sì le altre canzoni, una volta sola, già con sei livelli.
+    **Approvato dal cliente la sera del 1 gennaio 2027** («ok, ci siamo… procediamo pure con le altre»), con il suo consiglio di metodo: prima il livello più difficile con tutte le note, poi gli altri togliendo.
+  - **Le altre 18 canzoni su sei livelli, in corso** (un autore per canzone con `CHARTING.md`, poi una rilettura). Ordine: Heavy Traffic, Night Circuit, Chrome Riot, Lost Cartridge, Gravity Bloom, Tropic Voltage, Neon Horizon, Stampede, Rubber City, Acid Euphoria, Marimba Moon, Midnight Cowbell, Amber Coast, Ghost Drift, Sugar Rocket, Paper Comet, Iron Sunrise, Mirrorball Fever.
+    **Fatte**: Pixel Rush (1.14.0); Heavy Traffic, Night Circuit, Chrome Riot (1.15.0).
+    Nessuna è stata ancora provata da una persona: solo giocatori simulati. In queste il giocatore simulato medio prende il 90-92 % su Esperto+ (bersaglio 75-90): un filo morbido.
+  - **Da decidere con lui**: se la difficoltà è giusta canzone per canzone; i nomi («Esperto+» viene da Beat Saber: proposta Facile, Medio, Difficile, Esperto, Maestro, Insane; «Impossible» sconsigliato); come si apre Insane (proposta: finendo Esperto+ di quella canzone; ora è aperto a tutti).
   - Non letto: Reddit (bloccato da qui). I sottotitoli dei 23 video-guida sono stati letti con il suo permesso.
 
 ## Aspetto nuovo: stile «Flash», nel gioco online dalla 1.8.0 (29 dicembre 2026)
