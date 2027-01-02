@@ -5,6 +5,7 @@
 # ear: again - ten parts of two to four bars, each with its own figure, and the last bar of each goes its own way (3 7 11 15 18-19 23 27 31 35 39)
 # ear: swell - a groove of one loudness from 4 to 45; the calm bars (3 7 11 23, 28-31, 40-41) have four to seven cuts, the peaks (32-34, 42-43) nine to fourteen
 # ear: runs - it swings: the pairs 3>4, 7>8 and 11>12 start on the weak 16th and fall on the beat
+# ear: hook - the hook lives between the beats, 2 6 10-11 13: each level takes what its pace allows, from Easy up in 20-22 and 42
 @ L V | R V
  1 | 0 8 | 4 12
  2 | 0 4 8 11 | 2 6 10 13

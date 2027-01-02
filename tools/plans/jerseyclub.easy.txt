@@ -1,6 +1,8 @@
 # charting: 3
 # ladder: 3
 # the rhythm comes from tools/tables/jerseyclub.txt (and the song sheet stands there): change it there, not here
+# ear: hook - Easy keeps the beat, 0 8 under one bounce and 4 12 under the other; of the stabs it has those on the beat
+# ear: swell - Easy is one steady step from 1 to 65, with a hole before each part; in the peak it goes to 0 4 8
 @ L V | R V
  1 | 4 | 12
  2 | 4 | 12

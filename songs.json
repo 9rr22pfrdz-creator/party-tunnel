@@ -109,43 +109,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/moombahton.easy.json",
-          "noteCount": 160,
+          "noteCount": 138,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/moombahton.normal.json",
-          "noteCount": 266,
+          "noteCount": 254,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/moombahton.hard.json",
-          "noteCount": 412,
-          "level": 7
+          "noteCount": 332,
+          "level": 6
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/moombahton.expert.json",
-          "noteCount": 484,
+          "noteCount": 430,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/moombahton.expertplus.json",
-          "noteCount": 546,
-          "level": 10
+          "noteCount": 500,
+          "level": 11
         },
         {
           "id": "insane",
           "label": "Insane",
           "map": "maps/moombahton.insane.json",
-          "noteCount": 602,
-          "level": 11
+          "noteCount": 564,
+          "level": 12
         }
       ]
     },
@@ -291,36 +291,43 @@
           "id": "easy",
           "label": "Facile",
           "map": "maps/afrohouse.easy.json",
-          "noteCount": 148,
+          "noteCount": 118,
           "level": 1
         },
         {
           "id": "normal",
           "label": "Medio",
           "map": "maps/afrohouse.normal.json",
-          "noteCount": 228,
+          "noteCount": 210,
           "level": 4
         },
         {
           "id": "hard",
           "label": "Difficile",
           "map": "maps/afrohouse.hard.json",
-          "noteCount": 333,
+          "noteCount": 294,
           "level": 7
         },
         {
           "id": "expert",
           "label": "Esperto",
           "map": "maps/afrohouse.expert.json",
-          "noteCount": 433,
+          "noteCount": 370,
           "level": 9
         },
         {
           "id": "expertplus",
           "label": "Esperto+",
           "map": "maps/afrohouse.expertplus.json",
-          "noteCount": 605,
-          "level": 13
+          "noteCount": 462,
+          "level": 11
+        },
+        {
+          "id": "insane",
+          "label": "Insane",
+          "map": "maps/afrohouse.insane.json",
+          "noteCount": 530,
+          "level": 12
         }
       ]
     },

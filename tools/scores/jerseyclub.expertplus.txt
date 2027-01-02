@@ -1,6 +1,8 @@
 # charting: 3
 # ladder: 3
 # the rhythm comes from tools/tables/jerseyclub.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the bounce itself, 0 4 8 11 14 and 0 4 7 10 12: waits of 4, 3 and 2, the same in every bar; a regular step would be another song
+# ear: runs - the kicks 7 and 11 come one 16th before the 8 and the 12, and the stab 3 before the hey on 4: the pairs start there
  1 | 4 D10, 12 U12                              | 8 D10
  2 | 4 D00, 8 U02, 12 DI10                      | 0 U12, 7 D00, 10 U02
  3 | 4 UO01, 8 D00, 12 U02                      | 0 D10, 7 UO01, 10 DI10

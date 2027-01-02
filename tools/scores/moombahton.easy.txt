@@ -1,59 +1,57 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/moombahton.txt (and the song sheet stands there): change it there, not here
-# ear: tune - the hook keeps its 0 and 6 and ends on the kick at 12: its last note on 14 would stand one 8th before the next beat, too close for a beginner
-# ear: pace - the accent of the song falls on the 6, after the second beat: figures 0 6 12 and 0 6 14, always the same inside a section
-# ear: beat - the hook lands on 6 and 14, off the beat: it is what one hums
-# ear: swell - the dembow beats at the same strength in 39 bars of 52: a calm bar has fewer doubles and smaller moves more than fewer strokes
- 1 | 0 D01                                      | 8 D01
- 2 | 0 U02, 12 D01                              | 8 U02
- 3 | 8 U02                                      | 0 D01, 12 U02
- 4 | 0 D01, 8 U02                               | 0 D01, 12 U02
- 5 | 0 D01                                      | 8 D01
- 6 | 0 U01, 12 D00                              | 0 U01, 6 D00
- 7 | 8 U01                                      | 0 U01
- 8 | 0 D00, 12 U01                              | 0 D00, 6 U01
- 9 | 8 D00                                      | 0 D00
-10 | 0 U11                                      | 0 U01, 6 D11
-11 | 0 D11                                      | 6 U12
-12 | 0 U12                                      | 6 D11
-13 | 0 D11, 12 U02                              | 8 U02
-14 | 0 D01, 8 U02                               | 0 D01, 4 U02, 12 D01
-15 | 0 D01, 8 U02                               | 4 UO02, 12 D01
-16 | 0 D01, 8 UO02                              | 4 U02, 12 D01
-17 | 0 D01, 12 U02                              | 6 U02
-18 | 0 D01, 12 U02                              | 0 D01, 6 U01
-19 | 6 D01                                      | 0 D00, 12 U01
-20 | 0 U02, 12 D01                              | 6 D00
-21 | 6 U02                                      | 0 U01
-22 | 0 D11, 10 U02                              | 0 D01, 6 U02
-23 | 6 D11                                      | 0 D01, 10 U02
-24 | 0 U02, 10 D11                              | 6 D01
-25 | 6 U01                                      | 0 U01
-26 | 0 D00, 12 U01                              | 0 D00, 4 U01
-27 | 4 D00                                      | 0 D00, 12 U01
-28 | 0 U01, 12 D00                              | 4 D00
-29 | 8 U01                                      | 0 U01
-30 | 0 D11                                      | 0 D01, 8 UI02
-31 | 0 U02                                      | 8 D11
-32 | 0 D01                                      | 8 U12
-33 | 0 U02                                      | 8 D11
-34 | 0 DI01, 12 U02                             | 6 U11
-35 | 6 D01                                      | 0 D10, 12 U11
-36 | 0 U02, 12 D01                              | 6 D10
-37 | 8 U02                                      | 0 U11
-38 | 0 D01, 8 U02                               | 0 D01, 12 U02
-39 | -                                          | 0 D01, 8 U02
-40 | 0 D01, 8 U01                               | 0 D01, 4 U02, 12 D01
-41 | 0 D00, 8 U01                               | 4 U02, 12 D01
-42 | 0 D00, 8 U01                               | 4 U02, 12 D01
-43 | 0 D00, 12 U01                              | 6 U02
-44 | 0 D00, 6 U01                               | 0 D01, 12 UO02
-45 | 0 D00, 12 U01                              | 6 D01
-46 | 6 DI00                                     | 0 U02, 12 D01
-47 | 0 U01                                      | 8 U01
-48 | 0 D00, 8 U01                               | 0 D00, 6 U01, 12 D00
-49 | 0 D00, 8 U01                               | 6 U01, 12 D00
-50 | 0 D00, 8 U01                               | 6 U01, 12 D00
-51 | 0 D00, 8 U01                               | 6 U01
-52 | 0 D01                                      | 0 D01
+# ear: tune - the tune lives between the beats, ta-TAA . TAA: Easy keeps the steady beat under it, 0 8, and in the drops 0 4 8 12
+# ear: hook - the tune lives between the beats, ta-TAA . TAA: Easy keeps the steady beat under it, 0 8, and in the drops 0 4 8 12
+ 1 | 0 D10                                      | 8 D10
+ 2 | 0 U10                                      | 8 U10
+ 3 | 0 D00, 8 U01                               | -
+ 4 | 0 D10                                      | 0 D00, 8 U01
+ 5 | 8 UO01                                     | 0 DI10, 8 UO01
+ 6 | 0 D00, 8 U01                               | 0 D10
+ 7 | 0 D10                                      | 8 U10
+ 8 | 8 U10                                      | 0 D00
+ 9 | 0 D00                                      | 8 U01
+10 | 8 U00                                      | 0 D10
+11 | 0 D10                                      | 8 U01
+12 | 8 U01                                      | 0 D10
+13 | -                                          | 0 U12
+14 | 0 D00, 4 U10, 12 D10                       | 0 D00, 8 U01
+15 | 4 U01, 12 D00                              | 0 D10, 8 U10
+16 | 4 U01, 12 D10                              | 0 D00, 8 U00
+17 | 4 U10                                      | 0 D10, 8 U10
+18 | 0 D00                                      | 0 D00, 8 U01
+19 | 8 U01                                      | 0 D10
+20 | 0 D10                                      | 8 UO01
+21 | 0 U12                                      | -
+22 | 0 D00                                      | 0 D00, 8 U01
+23 | 8 U01                                      | 0 D10
+24 | 0 D10                                      | 8 U01
+25 | 8 U10                                      | 0 D10
+26 | 0 D00, 8 U01                               | 4 U10, 12 D00
+27 | 0 D10, 8 UO01                              | 4 U01, 12 D10
+28 | 0 D00, 8 U01                               | 4 U10, 12 D00
+29 | 0 D10                                      | 8 U00
+30 | 8 U00                                      | 0 D10
+31 | 0 D10                                      | 8 U01
+32 | 8 U01                                      | 0 D00
+33 | 0 D10                                      | 8 U01
+34 | 8 UO01                                     | 0 D10
+35 | 0 D10                                      | 8 UO01
+36 | 8 UO01                                     | 0 D10
+37 | 0 D00                                      | 8 UO01
+38 | 8 U01                                      | 0 D10
+39 | 0 D10                                      | 8 U01
+40 | 4 UO01, 12 D10                             | 0 D00, 8 U00
+41 | 4 UO01, 12 DI10                            | 0 D10, 8 U10
+42 | 4 UO01, 12 D10                             | 0 D00, 8 U01
+43 | 4 U10                                      | 0 D10, 8 U10
+44 | 0 D00, 8 U01                               | 0 D00
+45 | 0 D10                                      | 8 UO01
+46 | 8 UO01                                     | 0 D10
+47 | 0 D10, 8 U10                               | 4 U10
+48 | 0 D00, 8 U01                               | 0 D00, 4 U01, 12 D10
+49 | 0 D10, 8 U10                               | 4 UO01, 12 DI10
+50 | 0 D00, 8 U01                               | 4 UO01, 12 D10
+51 | 0 D10, 8 U10                               | 4 U10
+52 | 0 D00                                      | 0 D00

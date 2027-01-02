@@ -1,0 +1,306 @@
+# THE SHEET BELOW IS THE ONE OF THE OLD CHARTS: its facts about the music were measured, its choices of cuts are old. Write your own on top.
+# Mirrorball Fever (nudisco), Difficile. Read from the ten separate tracks and checked on the sound (attacks, pitches, bars that come back).
+# charting: 2
+#
+# SONG SHEET. Steps are 16ths, 0-15; bars count from 0. Q = question bar (even), A = answer bar (odd).
+# bars   | leader                     | its steps                                | what the drums do                     | intensity | the moment to remember
+#  1- 5  | claps, then the chords     | claps 4 12; Q 3 6 14, A 0 3 5 7 13       | the loop behind a filter, clap ahead  | 2 | 5, the first answer in full
+#  6- 7  | claps                      | 4 8 12                                   | the filter closes                     | 1 | 7:12 both hands clap, then a beat of silence
+#  8-13  | chords over the floor      | Q 3 7 10, A 0 3 6 10 13                  | kick 0 4 8 12, clap 4 12, hats off    | 4 | 8:0
+# 14-15  | claps, one stab            | 4 8 12, 15:9                             | no kick, the clap almost alone        | 2 | 15:9 the stab, 15:12 hands that clap
+# 16-21  | chords + two high notes    | Q 3 7 10 14-15, A 0 3 6 10 13            | floor                                 | 4 | la-si-do sharp, 14-15-0, from Q into A
+# 22-23  | claps, one stab            | 4 8 12, 23:9                             | no kick                               | 2 | 22, three claps with both hands
+# 24-29  | the same, third time       | as 16-21                                 | floor                                 | 5 | 29, the fullest bar
+# 30-31  | held chord, the kick       | 0 4 8 12; 31: 9 and 15                   | kick, the chord swells after each one | 3 | 31:9
+# 32-34  | all together               | 3 6 9 14                                 | kick alone                            | 3, 3, 4 | it grows bar by bar
+# 35     | the kick                   | 0 2 4 6 8 10, clap 12                    | the kick runs, then a beat of silence | 4 | the run
+# 36-41  | chords, pulled in          | Q 3 7 9 11 14-15, A 0 3 5 7 10 13        | floor, slap of the bass on 9          | 5 | 36:0, and the run 3 5 7 in every answer
+# 42-43  | held chord, claps          | 42: 9 13; 43: 4 8 12                     | floor, then the clap                  | 2 | 43:4 hands that clap
+# 44-45  | the question, last time    | 0 3 7 10 15, 45:3                        | nothing                               | 2 | 45:3
+# THE HOOK   Q  . . . 3 . . . 7 . . 10 . . . . .    A  0 . . 3 . . 6 . . . 10 . . 13 . .
+#   last drop  Q  . . . 3 . . . 7 . 9 . 11 . . . .    A  0 . . 3 . 5 . 7 . . 10 . . 13 . .
+#   Measured on the finished song (tonal part only, 180-2500 Hz): the strongest strokes are 3 and 7 and 10 of the question,
+#   3 and 6 and 13 of the answer, 3 5 7 13 in the last drop. 0 of the answer is the do sharp where la-si lands; the kick covers it.
+#   In the questions of the last drop (36, 38, 40) the third chord moves: 9 is the slap of the bass, the loudest stroke of the bar,
+#   11 the bright chord of guitar and keyboard. 10 is only its soft start: a cut there and none on 11 feels early.
+#   The row 'tune' of the tables does not see this: it gives 1-4 to 0, 10 and 13 of the answers and 9 to the far softer 14-15.
+#   That is why `tune` and `lost` of tools/ear.py read low here.
+# KEY MOMENTS   8:0 · 15:9 · 16:0 · 24:0 · 31:9 · 32 (new figure) · 36:0 · 40:0 (the thumbs swap) · 45:3
+# LAST STROKE   45:3, off the 8ths, a chord on its own; the echo on 45:6-7 is faint.
+#
+# More on the instruments:
+#   drums    four kicks on the floor, clap on 4 and 12, hats on 2 6 10 14. Never a fill: the only change is bar 35, where the kick
+#            doubles its speed up to the clap on 12; then the bass alone, 13 and 15, calls the last drop. Bar 7 ends in the same
+#            way. Those two notes stay free: one empty beat before a drop.
+#   chords   keyboard + synth + guitar. Q: 3 (G) 7 (Bm, higher) 10 (Em, wide). A: 0 (A) 3 (A) 6 (Bm/D, higher) 9-10 (Bm, down low,
+#            with the slap of the bass) 13 (A); in 5, 9, 13, 21, 29 and 41 also 15 (up again); 11, 17, 19, 25 and 27 close on 13
+#   bass     2 5 6 7 13 15 | 2 3 5 6 9 10 13 15, in the holes of the chords. In the last drop it slaps on 9 in the question too
+#
+# WHO PLAYS. One thumb is the floor, the other the chords, for a whole drop; they swap at every drop and at bar 40.
+#   Question   the floor has all four beats, 0 4 8 12, the chords 3 7 10 (14): each stab falls one 16th before a beat and pulls it,
+#              ta-dum, ta-dum, then the steady row 8 10 12 14 runs into the answer. Bar 8 leaves out the 4, after the double.
+#   Answer     the riff alone, with the one kick its hole needs: 0 3 6 (8) 10 13. Waits 3 3 2 2 3 3: no pair of 16ths, a row.
+#   Last drop  the question has the chord on 11, one 16th before the clap: 7-8, 11-12, the ta-dum goes on to the end of the bar. The 4
+#              stays free in all three, two pairs of 16ths in a bar are the most for this level; so does the 9, between 8 and 11.
+#              The answer runs from hand to hand, 0 3 5 7 9 (10) 13; 41 is the whole of it, up to 15.
+# 7 and 6 are cut up on top, 10 and 11 down low. Floor: down on the kick, up on the clap. It goes up and down in place (drop 1), in a
+# circle, down on the outer lane and up on the inner one (drop 2), slanted (drop 3).
+# Drops 1 and 4 open with both thumbs down; 2 and 3 like a bow, one thumb up and out, the other down and out.
+# Hands that clap: in the breaks and in bar 43 both thumbs close on the clap; after it, one empty beat, the drop opens.
+# ear: pace - in the question each stab falls one 16th before or after a beat (3-4, 7-8): the waits 3 1 3 1 are the riff itself
+# ear: tune - the floor thumb has four beats in every question, and the table rates 0, 10 and 13 of the answer far below what is heard
+# --- the floor: question (even bars) and answer (odd bars)
+# --- the chords: ask (even bars), tell (odd bars), close (the answer without 0 and 15). d = in diagonal arcs;
+# ask+ ends with the two high notes, and then the answer starts on 3, because the thumb has just played them
+# intro: left claps, right finds the chords; 3 and 5 = the answer as the last drop will have it, 4 = a row of 8ths
+# the filter closes: three claps from hand to hand, then the hands open one by one and clap together
+# drop 1: left = floor, right = chords
+# break: every clap; together, then one hand at a time, the stab on 9, together
+# drop 2: right = floor, left = chords, now with the two high notes
+# second break, fuller: close, open, close
+# drop 3: left = floor again, slanted
+# held chord that swells after every kick: one long cut for each kick, one hand after the other; 31 the two stabs, 9 and 15
+# verse: the kick on 0 and 12 and the stabs 3 6 9 make one even row, then the stab on 14: in place, then across, then from the top;
+# 34 leaves 12 free, so the last and loudest stab stands alone
+# build: the kick runs, the hands climb after it
+# last drop: right = floor and the slap of the bass, left = chords; a double at the start of every question
+# held chord, then the last clap
+# the question of the drop once more, and both thumbs close it
+
+[all]
+@ 0-99 | V 01-02 | V 01-02
+
+[expertplus]
+1 | 4 12 | 8
+2 | 4 8 12 | 0 3 6 10 14
+3 | 0 4 8 12 | 3 5 7 10 13
+4 | 0 4 8 12 | 0 3 6 10 14
+5 | 0 4 6 8 12 14 | 3 5 7 10 13 15
+6 | 0 8 10 12 | 2 4 6 12 14
+7 | 2 4 10 12 | 4 6 8 10 12
+8 | 0 2 4 6 8 12 | 0 3 5 7 10 13
+9 | 0 2 4 6 8 12 | 0 3 6 10 13 15
+10 | 0 2 4 6 8 12 | 3 5 7 10 13
+11 | 0 2 4 6 8 12 | 0 3 6 10 13
+12 | 0 2 4 6 8 12 | 0 3 5 7 10 13
+13 | 0 2 4 6 8 10 12 14 | 0 3 6 10 13 15
+14 | 4 6 8 12 | 4 12 14
+15 | 0 2 4 6 9 12 | 2 4 9 12
+16 | 0 3 5 7 10 13 15 | 0 2 4 6 8 10 12 14
+17 | 3 6 9 13 15 | 0 2 4 6 8 10 12 14
+18 | 3 5 7 10 13 15 | 0 2 4 6 8 10 12 14
+19 | 3 6 10 13 | 0 2 4 6 10 12
+20 | 0 3 5 7 10 13 | 0 2 4 6 8 10 12 14
+21 | 0 3 6 9 11 13 15 | 0 2 4 6 8 10 12 14
+22 | 4 6 8 10 12 | 4 8 12 14
+23 | 2 4 9 12 | 0 2 4 6 9 12
+24 | 0 2 4 6 8 10 12 14 | 0 3 5 7 10 13 15
+25 | 0 2 4 6 8 10 12 14 | 3 6 9 13 15
+26 | 0 2 4 6 8 10 12 14 | 3 5 7 10 13 15
+27 | 0 2 4 6 10 12 | 3 6 10 13
+28 | 0 2 4 6 8 10 12 14 | 0 3 5 7 10 13 15
+29 | 0 2 4 6 8 10 12 14 | 3 6 9 11 13 15
+30 | 0 2 8 10 | 4 6 12 14
+31 | 0 2 8 12 | 4 6 9 15
+32 | 0 4 6 8 12 14 | 3 6 9 14
+33 | 0 4 6 8 12 14 | 3 6 9 14
+34 | 0 4 6 8 12 14 | 0 3 6 9 14
+35 | 0 2 4 6 8 10 12 | 0 2 4 6 8 10 12
+36 | 0 3 5 7 9 11 13 15 | 0 2 4 6 8 10 12 14
+37 | 3 5 7 9 11 13 15 | 0 2 4 6 8 10 12 14
+38 | 3 5 7 9 11 13 15 | 0 2 4 6 8 12 14
+39 | 3 5 7 9 14 | 0 2 4 6 8 13
+40 | 0 2 4 6 8 12 14 | 0 3 5 7 9 11 13 15
+41 | 0 2 4 6 8 11 13 15 | 3 5 7 9 12 14
+42 | 4 6 9 12 14 | 0 4 8 10 13
+43 | 4 8 12 | 2 4 6 8 10 12 15
+44 | 0 2 4 6 10 15 | 3 7 10 15
+45 | 3 | 3
+
+[expert]
+1 | 4 12 | 8
+2 | 4 12 | 0 6 8 14
+3 | 4 12 | 3 5 7 10 13
+4 | 4 8 12 | 6 10 14
+5 | 0 4 12 | 3 5 7 10 13 15
+6 | 4 6 12 14 | 8 10
+7 | 4 10 12 | 8 12
+8 | 0 4 8 12 | 0 3 5 7 10
+9 | 0 4 8 12 | 0 3 6 10 13 15
+10 | 0 4 8 12 | 3 5 7 10
+11 | 0 4 8 12 | 0 3 6 10 13
+12 | 0 4 8 12 | 0 3 5 7 10
+13 | 0 4 8 12 14 | 0 3 6 10 13 15
+14 | 4 8 14 | 4 12
+15 | 4 12 | 6 9 12
+16 | 0 3 7 10 15 | 0 4 8 12 14
+17 | 3 6 10 13 | 0 4 8 12 14
+18 | 3 7 10 15 | 0 4 8 12 14
+19 | 3 6 10 13 | 0 4 12
+20 | 0 3 5 7 10 | 0 4 8 12
+21 | 0 3 6 10 13 15 | 0 4 8 12 14
+22 | 4 8 12 14 | 4 8 12
+23 | 6 9 12 | 4 12
+24 | 0 4 8 12 14 | 0 3 7 10 15
+25 | 0 4 8 12 14 | 3 6 10 13
+26 | 0 4 8 12 14 | 0 3 5 7 10 15
+27 | 0 4 12 | 3 6 10 13
+28 | 0 4 8 12 14 | 0 3 5 7 10 15
+29 | 0 4 8 10 12 14 | 3 6 9 13 15
+30 | 0 8 | 4 12
+31 | 0 | 4 9 15
+32 | 0 12 | 3 6 9 14
+33 | 0 4 8 12 | 3 6 9 14
+34 | 0 4 8 12 | 3 6 9 14
+35 | 0 2 4 6 8 10 | 0 4 8 12
+36 | 0 3 5 7 11 15 | 0 4 8 12 14
+37 | 3 5 7 9 13 | 0 4 8 12
+38 | 3 5 7 11 15 | 0 4 8 12 14
+39 | 3 5 7 9 | 0 4 8 13
+40 | 0 4 8 12 14 | 0 3 5 7 11 15
+41 | 0 4 8 12 14 | 3 5 7 9 13 15
+42 | 0 9 12 | 4 8 13
+43 | 4 8 | 4 10 12 15
+44 | 0 4 10 15 | 3 7 10 15
+45 | 3 | 3
+
+[hard]
+1 | 4 12 | 8
+2 | 4 12 | 0 8
+3 | 5 13 | 3 7 10
+4 | 4 8 12 | 6 10 14
+5 | 0 5 13 | 3 7 10 15
+6 | 4 12 | 8
+7 | 8 12 | 4 12
+8 | 0 3 8 12 | 0 7 10
+9 | 8 13 | 0 3 6 10 15
+10 | 0 4 8 12 | 3 7 10
+11 | 0 8 | 0 3 6 10 13
+12 | 0 4 8 12 | 3 7 10
+13 | 0 4 8 13 | 0 3 6 10 15
+14 | 4 12 | 4 8
+15 | 12 | 4 9 12
+16 | 0 3 7 10 14 | 0 4 8 12
+17 | 3 6 10 13 | 0 8
+18 | 3 7 10 14 | 0 4 8 12
+19 | 3 6 10 13 | 0 8
+20 | 3 7 10 | 0 4 8 12
+21 | 0 3 6 10 15 | 0 4 8 13
+22 | 4 8 12 | 4 8 12
+23 | 4 12 | 9 12
+24 | 0 4 8 12 | 0 3 7 10 14
+25 | 0 8 | 3 6 10 13
+26 | 0 4 8 12 | 3 7 10 14
+27 | 0 8 | 3 6 10 13
+28 | 0 4 8 12 | 3 7 10 14
+29 | 0 4 8 13 | 3 6 10 15
+30 | 0 8 | 4 12
+31 | 0 9 | 4 15
+32 | 0 6 12 | 3 9 14
+33 | 0 6 12 | 3 9 14
+34 | 0 6 | 3 9 14
+35 | 0 4 8 12 | 2 6 10
+36 | 0 7 11 14 | 0 3 8 12
+37 | 3 7 10 | 0 5 9 13
+38 | 0 3 7 11 14 | 0 8 12
+39 | 3 7 | 0 5 10 13
+40 | 0 3 8 12 | 0 7 11 14
+41 | 0 5 9 13 | 3 7 10 15
+42 | 0 9 | 4 13
+43 | 4 8 | 4 12
+44 | 0 7 | 0 3 10 15
+45 | 3 | 3
+
+[normal]
+1 | 4 | 12
+2 | 0 8 | 4 12
+3 | 4 | 12
+4 | 0 8 | 4 12
+5 | 3 7 | 0 5 12
+6 | 8 | 4 12
+7 | 4 | 4
+8 | 0 4 12 | 0 8
+9 | 3 10 | 0 6 13
+10 | 0 8 | 4 12
+11 | 0 6 13 | 3 10
+12 | 4 12 | 0 8
+13 | 3 10 15 | 0 6 13
+14 | 4 | 4 12
+15 | 4 | 9
+16 | 0 8 14 | 0 4 12
+17 | 3 10 | 0 6 13
+18 | 0 8 14 | 4 12
+19 | 3 | 0 6
+20 | 0 8 | 4 12
+21 | 0 6 13 | 3 10 15
+22 | 4 12 | 4 12
+23 | 4 9 | -
+24 | 0 4 12 | 0 8 14
+25 | 0 6 13 | 3 10
+26 | 4 12 | 0 8 14
+27 | 0 6 | 3
+28 | 4 12 | 0 8 14
+29 | 0 6 13 | 3 10
+30 | 4 12 | 0 8
+31 | 4 | 0 9
+32 | 0 6 | 3 9 14
+33 | 0 6 | 3 9 14
+34 | 0 6 | 3 9 14
+35 | 0 8 12 | 4 10
+36 | 0 8 14 | 0 4 12
+37 | 3 7 13 | 0 5 10
+38 | 4 12 | 0 8 14
+39 | 0 5 | 3 7
+40 | 0 4 12 | 0 8 14
+41 | 0 5 10 | 3 7 13
+42 | 0 9 | 4
+43 | 4 8 | 4 12
+44 | 0 7 | 0 3 10 15
+45 | 3 | 3
+
+[easy]
+1 | 4 | 12
+2 | 4 | 12
+3 | 4 | 12
+4 | 0 8 | 4 12
+5 | 4 | 12
+6 | 4 | 12
+7 | 4 | 4
+8 | 0 12 | 0 8
+9 | 3 | 0 6
+10 | 4 12 | 0 8
+11 | 3 | 0 6
+12 | 4 12 | 0 8
+13 | 3 | 0 6
+14 | 4 12 | 4
+15 | - | 4
+16 | 0 8 | 0 12
+17 | 0 6 | 3
+18 | 0 8 | 4 12
+19 | 0 6 | 3
+20 | 0 8 | 4 12
+21 | 0 6 | 3
+22 | 4 12 | 4 12
+23 | 4 | 4
+24 | 0 12 | 0 8
+25 | 3 | 0 6
+26 | 4 12 | 0 8
+27 | 3 | 0 6
+28 | 4 12 | 0 8
+29 | 3 | 0 6
+30 | 8 | 0
+31 | 9 | 0
+32 | 8 | 0
+33 | 4 12 | 0 8
+34 | 4 | 0 8
+35 | 4 | 0 8
+36 | 0 8 | 0 12
+37 | 0 8 | 4 12
+38 | 0 8 | 4 12
+39 | 0 7 | 3
+40 | 0 12 | 0 8
+41 | 4 12 | 0 8
+42 | 9 | 0
+43 | 4 | 4
+44 | 0 7 | 0 10
+45 | 3 | 3

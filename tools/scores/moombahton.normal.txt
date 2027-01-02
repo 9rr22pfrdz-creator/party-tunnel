@@ -1,59 +1,58 @@
 # charting: 3
-# ladder: 2
+# ladder: 3
 # the rhythm comes from tools/tables/moombahton.txt (and the song sheet stands there): change it there, not here
-# ear: pace - the dembow goes 3-3-2 (0 3 6 8 11 14)
-# ear: beat - the dembow goes 3-3-2, two strokes of three are off the beat
-# ear: again - each section has a figure of its own of one bar, and a closing bar every four
-# ear: swell - the dembow beats at the same strength in 39 bars of 52: a calm bar has fewer doubles and smaller moves more than fewer strokes
- 1 | 0 D01, 8 U02                               | 4 D01, 12 U02
- 2 | 0 D01, 6 U02, 12 D01                       | 3 D01, 8 U02
- 3 | 8 U02                                      | 0 D01, 12 U02
- 4 | 0 D01, 8 U02                               | 0 D01, 4 U02, 12 D01
- 5 | 0 D01, 12 U01                              | 8 U01
- 6 | 0 D00, 8 U01                               | 0 D00, 3 U01, 6 D00, 12 U01
- 7 | 0 D00, 8 U01                               | 3 D00, 6 U01, 12 D00
- 8 | 0 D00, 8 U01                               | 3 U01, 6 D00, 12 U01
- 9 | 0 D00, 8 U01                               | 3 D00, 6 U01, 12 D00
-10 | 0 DO11, 8 UI02                             | 6 UO01, 14 D01
-11 | 0 DO11, 8 UI02                             | 6 U02, 14 D01
-12 | 0 DO11, 8 UI02                             | 6 U02, 14 D01
-13 | 0 DO11, 12 UI02                            | 8 U02
-14 | 0 D01, 4 U01, 8 D00, 12 U01                | 0 D01, 6 UO02, 14 DI01
-15 | 0 D00, 4 U01, 8 D00, 12 U01                | 6 UO02, 14 DI01
-16 | 0 D00, 4 U01, 8 D00, 12 U01                | 6 UO02, 14 DI01
-17 | 0 D00, 4 U01, 8 D00, 12 U01                | 6 UO02
-18 | 0 DI01, 3 UO02, 6 DI01, 11 UO02, 14 DI01   | 0 DI01, 8 U01
-19 | 3 UO02, 6 DI01, 11 UO02, 14 DI01           | 0 D00, 8 U01
-20 | 3 UO02, 6 DI01, 11 UO02, 14 DI01           | 0 D00, 8 U01
-21 | 6 UO02                                     | 0 D00, 12 U01
-22 | 0 D01, 8 U02                               | 2 DO11, 6 UI02, 10 DO11, 14 UI02
-23 | 0 D01, 8 U02                               | 2 DO11, 6 UI02, 10 DO11, 14 UI02
-24 | 0 D01, 8 U02                               | 2 DO11, 6 UI02, 10 DO11, 14 UI02
-25 | 0 D01, 10 U02                              | 2 DO11, 6 UI01
-26 | 0 D01, 4 U02, 12 D01                       | 0 D00, 6 UO01, 10 DI00, 14 UO01
-27 | 0 U02, 4 D01, 12 U02                       | 6 DI00, 10 UO01, 14 DI00
-28 | 0 D01, 4 U02, 12 D01                       | 6 UO01, 10 DI00, 14 UO01
-29 | 0 U02, 4 D01, 8 U02                        | 6 DI00, 12 UO01
-30 | 0 D01, 3 UI02, 11 D11                      | 0 D11, 8 U02
-31 | 3 U02                                      | 0 D11, 8 U02
-32 | 3 D11, 11 U02                              | 0 D11, 8 U02
-33 | 3 D01                                      | 0 D11, 8 U02
-34 | 0 U02, 6 D01, 12 U02                       | 3 DO11, 10 UI02
-35 | 0 D01, 6 U02, 12 D01                       | 3 DO11, 10 UI02
-36 | 0 U02, 6 D01, 12 U02                       | 3 DO11, 10 UI02
-37 | 0 D01, 8 U02, 12 D01                       | 6 DO11
-38 | 0 U02, 4 D01, 12 U02                       | 0 U02, 8 D01
-39 | 0 D01, 12 U02                              | 8 U02
-40 | 0 DI01, 4 U01, 8 D00, 12 U01               | 0 DI01, 6 UO02, 10 DI01, 14 UO02
-41 | 0 D00, 4 U01, 8 D00, 12 U01                | 2 DI01, 6 UO02, 10 DI01, 14 UO02
-42 | 0 D00, 4 U01, 8 D00, 12 U01                | 2 DI01, 6 UO02, 10 DI01, 14 UO02
-43 | 0 D00, 8 U01                               | 6 DI01, 12 UO02
-44 | 0 DI01, 8 UO02                             | 0 DI01, 3 UO02, 6 DI01, 11 UO02, 14 DI01
-45 | 0 DI01, 8 UO02                             | 3 UO02, 6 DI01, 11 UO02, 14 DI01
-46 | 0 DI01, 8 UO02                             | 3 UO02, 6 DI01, 11 UO02, 14 DI01
-47 | 0 DI01, 4 UO02, 8 DI01, 12 UO02            | 6 UO02
-48 | 0 D01, 8 U01, 14 D00                       | 0 D01, 3 U02, 6 D01, 12 U01
-49 | 3 U01, 6 D00, 12 U01                       | 0 D00, 8 U01, 14 D00
-50 | 0 D00, 8 U01, 14 D00                       | 3 U01, 6 D00, 12 U01
-51 | 6 U01                                      | 0 D01, 8 U02
-52 | 0 D01                                      | 0 D01
+# ear: pace - the dembow, 0 3 6 8 11 14: waits of 3 3 2 3 3 2, the same in every bar; it is the dance itself
+# ear: again - parts of four bars, each on its own figure, and the fourth stops short (5 9 13 17 21 25 29 33 37 39 43 47 51)
+# ear: swell - the slowest song: one loudness from 6 to 51, and a drop cannot hold more than 0.145 s a step; the calm bars (1 3 13, 29-33, 39) have two to four cuts, the peak seven
+ 1 | 0 D00, 8 U01                               | 4 D10, 12 U01
+ 2 | 0 D10, 6 U10, 12 D00                       | 3 D00, 8 U12
+ 3 | 8 U01                                      | 0 D10, 12 U02
+ 4 | 0 D10, 4 UO01, 12 DI10                     | 0 D00, 8 UO01
+ 5 | 4 UO01                                     | 0 DI10, 8 UO02
+ 6 | 0 D00, 3 U01, 8 D10                        | 0 D10, 6 UO01, 12 DI10
+ 7 | 0 UO01, 6 DI10, 12 UO02                    | 3 UO02, 8 D10
+ 8 | 3 D10, 8 UO01                              | 0 UO01, 6 DI10, 12 UO02
+ 9 | 0 DI10, 6 UO02                             | 3 DI10, 8 UO01
+10 | 6 D00, 14 U01                              | 0 D10, 8 U01
+11 | 6 D10, 14 U01                              | 0 D00, 8 U02
+12 | 6 D00, 14 U02                              | 0 D10, 8 U01
+13 | -                                          | 0 D10, 8 U12
+14 | 0 D10, 4 U10, 8 D00, 12 U01                | 0 D00, 6 U01, 14 D10
+15 | 0 D10, 6 U10, 12 D00                       | 4 U10, 8 D00, 14 U01
+16 | 0 U01, 6 D10, 12 U10                       | 4 D10, 8 U10, 14 D00
+17 | 0 D00, 6 U01                               | 4 U01, 8 D10
+18 | 0 D10, 3 UO01, 8 DI10, 14 UO02             | 0 U02, 6 DI10, 11 UO01
+19 | 3 D10, 8 UO01, 14 DI10                     | 0 DI10, 6 UO02, 11 D00
+20 | 3 UO02, 8 D10, 14 UO01                     | 0 U01, 6 D10, 11 UO01
+21 | 3 DI10, 8 UO02                             | 0 DI10, 6 UO02
+22 | 0 D10, 3 UO01, 8 DI10, 14 UO02             | 0 D00, 6 U01, 11 D10
+23 | 3 D10, 8 UO01, 14 DI10                     | 0 U10, 6 D00, 11 U01
+24 | 3 UO01, 8 D00, 14 U01                      | 0 D10, 6 UO01, 11 D00
+25 | 3 DI10, 8 UO02                             | 0 U01, 6 D10
+26 | 0 D10, 6 U12, 14 DO01                      | 0 D00, 4 U01, 8 D10, 12 U10
+27 | 4 U02, 8 D10, 14 U01                       | 0 D00, 6 U01, 12 D10
+28 | 4 D00, 8 U10, 14 D10                       | 0 U10, 6 D00, 12 U01
+29 | 4 UO01                                     | 0 DI10, 8 UO02
+30 | 0 D00, 6 U01                               | 0 D10, 8 U01
+31 | 0 D10, 8 U10                               | 6 D00
+32 | 0 D00, 8 U12                               | 6 U12
+33 | -                                          | 0 D10, 8 U01
+34 | 0 D10, 6 UO01, 10 DI10                     | 0 D00, 8 UO01, 12 DI10
+35 | 0 UO01, 8 DI10, 12 UO02                    | 6 UO02, 10 D10
+36 | 6 D10, 10 UO01                             | 0 UO01, 8 DI10, 12 UO02
+37 | 0 D00, 8 U10                               | 6 D00
+38 | 0 D10, 8 U01                               | 4 U01, 12 D10
+39 | 0 D00, 8 U12                               | 4 U12
+40 | 0 D10, 6 UO01, 12 DI10                     | 0 D00, 4 UO01, 8 DI10, 14 UO02
+41 | 0 UO02, 6 D00, 12 U01                      | 4 D10, 8 UO01, 14 DI10
+42 | 0 DI10, 6 UO01, 12 DI10                    | 4 UO02, 8 D10, 14 UO01
+43 | 0 UO02, 6 D00                              | 4 DI10, 8 UO02
+44 | 0 U01, 6 D10, 11 U10                       | 0 D00, 3 U01, 8 D10, 14 U10
+45 | 0 D00, 6 U01, 11 D10                       | 3 D00, 8 U01, 14 D10
+46 | 0 U10, 6 D00, 11 U01                       | 3 U02, 8 D00, 14 U01
+47 | 0 D10, 6 U12                               | 4 DI10, 8 UO02
+48 | 0 D00, 4 UO01, 8 DI10, 14 UO02             | 0 D10, 6 UO01, 12 DI10
+49 | 4 D10, 8 UO01, 14 DI10                     | 0 UO02, 6 D00, 12 U01
+50 | 4 U02, 8 D00, 14 U01                       | 0 D10, 6 U10, 12 D00
+51 | 4 DI10, 8 UO02                             | 0 UO01, 6 I10
+52 | 0 D10                                      | 0 D00
