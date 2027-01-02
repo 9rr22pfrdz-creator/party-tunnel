@@ -1,0 +1,54 @@
+# Lost Cartridge: the tune, written down by eye from the separate tracks (constant-Q picture of everything but drums and bass over the swung 16ths, the
+# bass apart, strokes checked on the rise of the spectrum), 2 January 2027. tools/tune.py takes this instead of the machine's ear: the machine gave the same
+# weight to the pedal notes (F#5, B4, one on every free 16th) and to the line above them, and heard nothing in 19, 24-27, 39 and 44-45, where growl, chords and walk-up lead.
+# Written: the line on top, the chord on the off-beat 8th when it is the top, the growl where it leads (24-26, 38, 44-45, one octave up), the walk-ups, the stabs.
+# Not written: the pedal notes between two notes of the line, held notes that come back after a kick, the tail of a glide.
+# THE THEME (1-2, 20-22, 40, 42): F# . F . F# . G . F# F# . F# A# C# | B  = 2 4 6 8 10-11 (hole) 13-14-15 | 0
+# bar | step:note-length ...      bar = bar: the same notes.
+0 | 2:F#5-2 4:F5 6:F#5-2 8:G5-2 10:F#5 11:F#5 13:F#5 14:A#4 15:C#5
+1 | 0:B4-2 2:F#5-2 4:F5 6:F#5-2 9:B5-2 11:C#6-2
+2 | 0:B4-2 2:F#5-2 4:F5 6:F#5-2 8:G5-2 10:F#5 11:F#5 13:F#5 14:C#5 15:D5
+3 | 0:D5-2 2:D5-2 5:E5 6:D5 7:C#5 8:F#4-3 12:F#4 13:G#4 14:A4 15:A#4
+4 | 0:B4-2 2:F#5-3 5:B5-3 8:A#5-3 11:A#5-2 14:A5-2
+5 | 2:A5-2 4:G#5-2 6:F#5-2 8:G5-2 10:G5 11:F#5-2 13:C#5-3
+6 | 2:F#5-3 5:B5-3 8:A#5-3 11:A#5-2 14:A5-2
+7 | 2:A5-2 4:G#5-2 6:F#5-2 8:G5-2 10:G5 11:F#5-2
+8 | 2:D5-2 4:D5-2 6:D5-2 8:F5 9:D5 10:D5 11:E5-2 13:D5-3
+9 = 8
+10 | 2:A5-2 4:C6-2 6:A5-2 8:B5-2 10:A5 11:A5-2 13:G#5-2 15:F#5
+11 | 0:G5-4 4:G5-2 6:G5-2 8:F#5-2 10:F#4 11:F#4 12:F#4 13:G#4 14:A4 15:A#4
+12 | 0:B5-2 2:B5-2 4:C#6-2 6:B5 7:F#5 8:C6-2 10:G5 11:E5-3 14:G5 15:F#5
+13 | 0:A5 1:A5 2:A5-2 4:B5-2 6:A5-2 8:G#5-2 10:A#5 11:G#5-3 14:C#5-2
+14 = 12
+15 | 0:A5 1:A5 2:A5-2 4:B5-2 6:A5 7:G#5-2 10:C#5 11:C#5-2 13:D#5 14:E5 15:F5
+16 | 0:F#5-2 2:F#5-2 4:A#5 5:B5-3 8:A#5-3 11:B5-2 13:F#5 14:A#5 15:F#5
+17 | 0:A5 1:A5 2:F#5-2 4:A5-3 8:G#5-3 11:G#5-2 13:G#5-2 15:G#5
+18 | 0:D5-2 2:B4 3:D#5 4:D5-2 6:B4 7:D#5 8:D5-4 12:G5-4
+19 | 0:C#6-2 2:C#6-2 4:C#6-2 6:C#6-2 8:C#6-2 10:C#6-2 12:C#6-3
+20 | 2:F#5-2 4:F5-2 6:F#5-2 8:G5-2 10:F#5 11:F#5-2 13:F#5 14:A#4 15:C#5
+21 | 0:B4-2 2:F#5-2 4:F5-2 6:F#5-2 8:A#5 9:B5-2 11:C#6-2 13:F#5 14:A#4 15:D5
+22 | 0:B4-2 2:F#5-2 4:F5-2 6:F#5-2 8:G5-2 10:F#5 11:F#5-2 13:F#5 14:A#4 15:C#5
+23 | 0:D5-5 5:E5 6:D5 7:C#5-3 10:C#5 11:F#4-2 14:A#4-2
+24 | 3:B3-2 5:B3-2 7:B3 8:C#5 9:B3 11:G#5 13:B3-2 15:B3
+25 | 1:B3-2 3:B3-2 5:B3-2 7:B3 8:D5-3 11:C#6-2 13:F#5 14:A#4-2
+26 | 3:B3-2 5:B3-2 7:B3 8:C#5 9:B3 11:G#5 13:B3-2 15:B3
+27 | 0:G5-2 2:G5-2 4:G5-2 6:G5-2 8:F#5-2 10:F#4 11:F#4 12:F#4 13:G#4 14:A4 15:A#4
+28 | 0:B4-4 5:B4 6:B5 7:B4-2 9:B4 10:B5 11:B4-2 13:B4 14:B5 15:B4
+29 | 1:B4 2:B5 3:B4-2 5:B4 6:B5 7:B4 8:B5 9:B4 10:B5 11:B4 12:F5 13:E5 14:D5 15:C#5
+30 = 28
+31 | 1:B4 2:B5 3:B4-2 5:B4 6:B5 7:B4 8:F#4-2 10:F#4-2 12:F#4-2 14:F#4-2
+32 | 2:F#5-3 5:B5 6:F#5 7:B5-2 9:B5 10:F#5 11:A5-2 13:B5-2 15:F#5
+33 | 1:B5 2:F#5 3:B5-2 5:B5 6:F#5 7:B5-2 9:E5 10:D6 11:E5-2 13:A5 14:C#5 15:A5
+34 | 2:B5-3 5:B5 6:F#5 7:B5-2 9:B5 10:F#5 11:A5-2 13:B5-2 15:F#5
+35 | 2:D6-3 5:D6 6:D6 7:D6 8:C#6-2 10:F#5-3 14:C#5-2
+36 | 2:B5 3:F#5-2 5:B5-2 7:B5 8:A#5 9:F#5-2 11:A#5-2 13:B5 14:A#5 15:B5
+37 | 1:B5 2:B5 3:B5-2 5:B5 6:B5 7:B5 8:C#6-3 11:C#6-2 13:B5 14:D6 15:B5
+38 | 0:D#5-2 2:B5 3:D#5-2 5:D#5 6:B5 7:D#5 8:A#5 9:D#5 10:F#5 11:A#5-2 13:D#5 14:A#5 15:D#5
+39 = 27
+40 | 2:F#5-2 4:F5-2 6:F#5-2 8:G5-2 10:F#5 11:F#5-2 13:F#5 14:F5 15:C#5
+41 | 0:B4-2 2:F#5-2 4:F5-2 6:F#5-2 8:G5-4 12:C#5-2
+42 | 2:F#5-2 4:F5-2 6:F#5-2 8:G5-2 10:F#5 11:F#5-2 13:F#5 14:F5 15:C#5
+43 | 1:F#5 2:D5 3:F#5-2 5:F#5 6:D5 7:F#5 8:F5 9:F#5 10:D5 11:F#5-3 14:A#5-2
+44 | 0:F#5-2 2:A5-2 4:D#5-2 6:A5 7:D#5-3 10:A5 11:D#5-3 14:A5 15:D#5
+45 | 0:D#5-2 2:A5 3:D#5-3 6:A5 7:D#5-3 10:A5-2 12:C#5 13:C5 14:C#5 15:D5
+46 | 0:C#5-4

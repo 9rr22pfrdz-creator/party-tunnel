@@ -1,0 +1,367 @@
+# Lost Cartridge (glitch hop with 8-bit sounds, 113 BPM, B minor). Bars 0-45 and the last stroke on 46:0 (97.81 s), cut dead. Bar line right: kick on 0.
+# IT SWINGS (docs/MAPPING.md 3.13): even to odd step 0.156 s, odd to even 0.110 s, an 8th 0.265 s, a beat 0.531 s. So a pair 3>4, 7>8 is the quick one.
+# One thumb cannot go faster than 8ths: 16 cuts a bar are the physical end, and the song is the softest of its levels for that reason.
+# The tune is written by hand (tools/tunes/lostcartridge.txt): the lead wanders between the Synth, Vocals and Keyboard tracks and the machine lost it.
+#
+# DRUMS   groove kick 0 8, snare 4 12, hats 2 6 10 14; odd bars a kick more on 13; fills 7 23 35 43 on 11 12 13. Break kit (28-31, 36-38) kick 0 6 10,
+#         snare 4 12. Kick trains in 8ths: 19, 27, 39. Chord stabs on 2 6 10 14 nearly everywhere.
+# TUNE    the hook: F# 2, F 4, F# 6, G 8, F# 10 11, a hole on 12, F# 13, A# 14, C# 15, B on the next 0. In 0-2, 20-22, 40, 42.
+#         "Ten-eleven, hole, thirteen" is what one remembers: the hole stays empty on every level, and only Insane fills it, in the last drop.
+#
+#   1-3    hook     far away. Four single beats to begin with (the rule of the start), then the hook. Hard 0 2 4 6 8 10-11 13. 3 = stop and walk-up
+#   4-7    push     the bass pushes into the beat: Insane 2-3-4 6-7-8 10-11-12 14-15-0, Hard 0 4 7-8 11-12 14 | 0 4 7-8 10-11 13. Kick one thumb, snare the other
+#   8-10   lead     short bass, the lead on 2 6 8 10-11 13: the hook again in other notes. 11 = held chord (wait), then the walk-up 10-14
+#   12-15  drop 1   question and answer. Question 0D 4-5-6 8D 10 12-13-14: the snare and the bass that answers it, twice. Answer: chords in 8ths,
+#                   doubles on the top levels. Hard 0D 4-5 8D 10 12-13 | 0 2 4 6 8 10 12 14
+#   16-17  push     again, fuller (13 and 15 too). 18 stutters 3>4, 7>8 and freezes on 8. 19 = the first kick train, all doubles on Insane and Expert+
+#   20-22  hook     in clear, one thumb on the drums, the other on the tune; from Easy up (0 4 8 10). 23 = long D, then E D C# on 5 6 7
+#   24-26  growl    one thumb is the growl, on every odd step from 3 to 15, the other the beat: the two never meet. Hard 0 4 7-8 10 12 15. 27 = train
+#   28-31  break    calm. 0D 4-5-6 10 12-13-14: the chip notes in two octaves over the break kit, one thumb sideways. Hard 0 4 6 10 12 14, Easy 0 6 12.
+#                   31 = stabs 8 10 12 14, all doubles on Insane
+#   32-34  drop 2   the longest run: 0D 2D 4-5-6 ... -14, chords in one thumb and the lead in the other (5 7 9 11 13). Hard 8ths to 12, then 13.
+#                   35 = the run breaks off on 6, two blows on 10 and 12
+#   36-37  threes   the kit in 8ths in one thumb, the high notes in threes in the other, 2 5 8 11 14. Hard 0 2 4 6 8 11-12 14. 38 = growl against clean
+#                   stabs, 39 = train and the fullest walk-up
+#   40-41  empty    one kick and the hook alone; 41 = the impacts 0 8 12 (on 12 the held bass covers the kick, it is there)
+#   42-43  THE PEAK the hook with everything, the hole on 12 filled on Insane; 43 = a run on every 16th up to 14
+#   44-45  closing  push figure once more, two blows on 10, climb 12-13-14 into 46:0, both thumbs straight down on every level
+#
+# Leader: tune 2-3, 8-10, 20-23, 40-43; drums with the bass 4-7, 12-19, 44-45; growl 24-26, 38; kit 28-30, 36-37; chords and lead 32-35.
+# The thumbs: as a rule drums in one hand, tune in the other, exchanged from phrase to phrase (x); each section has a movement of its own (@).
+# The kick trains 19 27 39 have one sideways thumb against a vertical one on the two top levels: same thing, same gesture, three times.
+# Levels: Expert+ = Insane without the 8ths that fill the holes and a third of the doubles. Expert = the same figure, 16ths in twos, threes and fours.
+# Hard = one thumb on the beats 0 4 8 12, the other on the notes between (2 6 10-11 13 or 7 11 14). Medium = beats + one or two 8ths of the hook.
+# Easy = the beats, thumb after thumb (two beats in a row need two thumbs at this speed), the hook 0 4 8 10, the break 0 6 12.
+# Left out on purpose: walk-ups stop on 14 (the 15 of 11 27 39), so the landing on 0 can be a double; snare 12 in the hook bars (its hole);
+# 2 of 29 (all levels) and 8 of 28-30 (from Expert down): the break must breathe; on Hard the 6 of 5 and 7 (the push has 7-8 there).
+# Measured: the strongest 8ths of the song are those of the train in 19. Bar 1 leaves out 2 6 13 on purpose: four calm cuts to find the beat.
+
+[insane]
+# ear: again - a new riff every four bars, and the bar that closes each group (3 11 18 19 23 27 31 35 38 39 41 43 45) is a stop, a train or a fill that comes once
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1 | V 01-02 | V 01-02
+@ 2-3 | V 01-02 | W 01-12
+@ 4-7 | V 00-01 | W 00-11
+@ 8-11 | V 00-02 | M 11-01
+@ 12-15 | M 11-02 | V 00-02
+@ 16-18 | W 00-11 | V 00-02
+@ 19 | V 00-02 | H 01-11
+@ 20-23 | V 00-02 | M 11-02
+@ 24-26 | W 01-11 | V 00-02
+@ 27 | V 00-02 | H 01-11
+@ 28-31 | V 01-02 | H 01-11
+@ 32-35 | W 01-11 | M 11-01
+@ 36-38 | V 00-01 | W 11-01
+@ 39 | H 01-11 | V 00-02
+@ 40-41 | V 01-02 | H 01-11
+@ 42-43 | M 11-01 | W 01-11
+@ 44-46 | V 00-01 | W 00-11
+1 | 0 8 | 4 12
+2 | 0 4 8 11 14 | 0 2 4 6 8 10 13 15
+3 | 0 4 7 12 14 | 2 6 8 13
+4,x6 | 0 3 6 8 11 14 | 0 2 4 7 10 12 15
+5,x7 | 0 3 5 7 10 12 14 | 2 4 6 8 11 13
+8,9,x10 | 0 4 6 8 10 12 14 | 0 2 4 6 8 11 13
+11 | 0 4 7 10 12 14 | 0 6 8 11 13
+12,x14 | 0 2 5 8 11 13 | 0 2 4 6 8 10 12 14
+13,x15 | 0 2 4 6 8 11 14 | 0 2 4 6 8 10 12 14
+16 | 0 3 6 8 11 13 15 | 0 2 4 7 10 12 14
+x17 | 0 3 6 8 11 13 15 | 2 4 7 10 12 14
+18 | 0 3 6 8 12 | 2 4 7 12 14
+19 | 0 2 4 6 8 10 12 | 0 2 4 6 8 10 12
+20 | 0 2 4 6 8 11 14 | 0 2 4 6 8 10 13 15
+21 | 0 2 4 6 8 10 13 15 | 2 4 6 8 11 14
+x22 | 0 2 4 6 8 10 13 15 | 2 4 6 8 11 14
+23 | 0 5 7 10 12 14 | 2 4 6 8 11 13
+24,26 | 0 3 5 7 9 11 13 15 | 0 4 6 8 10 12 14
+25 | 1 3 5 7 11 13 | 0 2 4 6 8 11 13
+27 | 2 4 6 8 10 12 14 | 0 2 4 6 8 11 13
+28,30 | 0 4 6 8 10 12 14 | 0 5 10 13
+29 | 0 4 6 8 10 12 14 | 0 5 10 13
+31 | 0 2 4 6 8 10 12 14 | 0 5 8 10 12 14
+32,33,x34 | 0 2 4 6 8 10 12 14 | 0 2 5 7 9 11 13
+35 | 0 2 5 10 12 | 0 2 4 6 10 12 14
+36,x37 | 0 2 4 6 8 10 12 14 | 0 2 5 8 11 14
+38 | 0 3 5 7 9 13 | 0 2 4 6 8 10 12 14
+39 | 0 2 4 6 8 10 12 14 | 0 2 4 6 8 11 13
+40 | 0 4 6 8 10 13 15 | 0 4 6 8 11 14
+41 | 4 6 8 12 | 0 4 6 8 12
+42 | 0 2 4 6 8 11 13 15 | 0 2 4 6 8 10 12 14
+43 | 1 3 5 7 9 11 13 | 0 2 4 6 8 10 12 14
+44 | 0 4 7 10 12 15 | 0 4 6 8 11 14
+45 | 2 4 7 10 12 14 | 0 3 6 8 10 13
+46 | 0:D0 | 0:D0
+
+[expertplus]
+# ear: again - a new riff every four bars, and the bar that closes each group (3 11 18 19 23 27 31 35 38 39 41 43 45) is a stop, a train or a fill that comes once
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1 | V 01-02 | V 01-02
+@ 2-3 | V 01-02 | W 01-12
+@ 4-7 | V 00-01 | W 00-11
+@ 8-11 | V 00-02 | M 11-01
+@ 12-15 | M 11-02 | V 00-02
+@ 16-18 | W 00-11 | V 00-02
+@ 19 | V 00-02 | H 01-11
+@ 20-23 | V 00-02 | M 11-02
+@ 24-26 | W 01-11 | V 00-02
+@ 27 | V 00-02 | H 01-11
+@ 28-31 | V 01-02 | H 01-11
+@ 32-35 | W 01-11 | M 11-01
+@ 36-38 | V 00-01 | W 11-01
+@ 39 | H 01-11 | V 00-02
+@ 40-41 | V 01-02 | H 01-11
+@ 42-43 | M 11-01 | W 01-11
+@ 44-46 | V 00-01 | W 00-11
+1 | 0 8 | 4 12
+2 | 0 4 8 11 14 | 0 2 4 6 10 13 15
+3 | 0 4 7 12 14 | 2 6 8 13
+4,6 | 0 3 6 8 11 14 | 0 2 4 7 10 12
+x5,x7 | 0 3 6 8 11 13 | 2 4 7 10 12
+8,9,x10 | 0 4 8 10 12 | 0 2 4 6 8 11 13
+11 | 0 6 10 12 14 | 0 4 8 11 13
+12,x14 | 0 5 8 13 | 0 2 4 6 8 10 12 14
+13,x15 | 0 4 8 11 14 | 0 2 4 6 8 10 12
+16 | 0 3 6 8 11 14 | 0 2 4 7 10 12 15
+17 | 0 3 6 8 11 14 | 2 4 7 10 12 15
+18 | 0 3 6 8 12 | 2 4 7 12 14
+19 | 0 2 4 6 8 10 12 | 0 2 4 6 8 10 12
+20 | 0 4 8 11 14 | 0 2 4 6 8 10 13 15
+21 | 0 2 4 6 8 10 13 15 | 4 8 11 14
+x22 | 0 2 4 6 8 10 13 15 | 4 8 11 14
+23 | 0 5 8 11 13 | 4 6 10 12
+24,26 | 0 3 5 7 9 11 13 15 | 0 4 8 10 12
+25 | 1 3 5 7 11 13 | 0 2 4 8 11 13
+27 | 2 4 8 10 12 14 | 0 4 6 8 11 13
+28-30 | 0 4 6 8 12 14 | 0 5 10 13
+31 | 0 2 4 6 10 12 14 | 0 5 8 10 12 14
+32,33,x34 | 0 2 4 6 8 10 12 14 | 0 5 7 11 13
+35 | 0 5 10 12 | 0 2 4 6 10 12 14
+36,x37 | 0 4 6 8 10 12 14 | 0 2 5 8 11 14
+38 | 0 3 7 9 13 | 0 2 4 6 8 10 12 14
+39 | 0 2 4 8 10 12 14 | 0 4 6 8 11 13
+40 | 0 4 6 10 13 15 | 0 4 8 11 14
+41 | 4 8 12 | 0 6 8 12
+42 | 0 2 4 8 11 14 | 0 2 4 6 8 10 13 15
+43 | 0 2 4 6 8 11 13 | 1 3 5 7 10 12 14
+44 | 0 4 7 10 12 | 0 4 6 8 11 14
+45 | 2 4 7 10 12 14 | 0 3 6 8 10 13
+46 | 0:D0 | 0:D0
+
+[expert]
+# ear: pace - the song pushes, 3>4 7>8 and 8 11 14: waits of 3 and 1 between the even ones, always in the same places
+# ear: again - a new riff every four bars, and the bar that closes each group (3 11 18 19 23 27 31 35 38 39 41 43 45) is a stop, a train or a fill that comes once
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7 | V 00-01 | W 01-11
+@ 8-11 | V 01-02 | M 01-02
+@ 12-15 | M 11-01 | V 00-01
+@ 16-19 | W 01-11 | V 01-02
+@ 20-23 | V 01-02 | M 11-01
+@ 24-27 | W 01-11 | V 00-01
+@ 28-31 | V 01-02 | W 01-02
+@ 32-35 | W 01-11 | M 01-02
+@ 36-39 | V 00-01 | W 01-11
+@ 40-41 | V 01-02 | V 01-02
+@ 42-43 | M 11-01 | W 01-02
+@ 44-46 | V 00-01 | W 01-11
+1 | 0 8 | 4 12
+2 | 0 4 8 11 14 | 2 6 10 13
+3 | 0 6 12 14 | 4 8 13
+4,x6 | 0 3 7 10 12 | 0 4 8 11 14
+5,x7 | 0 4 8 11 | 3 7 10 13
+8,9,x10 | 0 4 8 11 | 2 4 6 10 13
+11 | 0 4 8 12 14 | 0 6 10 13
+12,x14 | 0 5 8 13 | 0 4 6 8 10 12
+13,x15 | 0 4 8 12 | 0 2 6 8 10 14
+16,x17 | 0 3 7 10 12 | 0 4 8 11 14
+18 | 0 3 7 12 | 0 4 8 12
+19 | 0 4 8 12 | 0 2 6 8 10 12
+20 | 0 4 8 11 14 | 0 2 6 8 10 13
+21 | 2 6 8 10 13 | 0 4 8 11 14
+22 | 0 4 8 11 14 | 0 2 6 8 10 13
+23 | 0 5 8 12 | 4 6 11
+24,26 | 0 5 7 11 13 15 | 0 4 8 10 12
+25 | 3 5 7 11 13 | 0 4 8 11
+27 | 2 6 10 13 | 0 4 8 12 14
+28,30 | 0 4 6 12 14 | 0 5 10 13
+29 | 4 6 12 14 | 0 5 10 13
+31 | 4 6 10 12 | 0 5 8 10 12 14
+32,33,x34 | 0 4 6 8 12 | 0 2 5 10 13
+35 | 0 5 12 | 0 2 4 6 10 12
+36,x37 | 0 4 6 10 12 | 0 2 5 8 11 14
+38 | 0 3 7 12 | 0 2 4 6 8 10 14
+39 | 0 4 8 10 13 | 0 2 6 8 12 14
+40 | 0 6 10 13 | 0 4 8 11 14
+41 | 4 8 12 | 0 6 8 12
+42 | 0 4 8 11 14 | 0 2 4 6 8 10 13
+43 | 0 4 6 10 12 14 | 0 2 5 8 11 14
+44 | 0 4 8 11 | 0 6 10 12 14
+45 | 0 4 8 10 14 | 2 6 10 12
+46 | 0:D0 | 0:D0
+
+[hard]
+# ear: again - a new riff every four bars, and the bar that closes each group (3 11 18 19 23 27 31 35 38 39 41 43 45) is a stop, a train or a fill that comes once
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7 | V 00-01 | W 00-01
+@ 8-11 | V 01-02 | M 01-02
+@ 12-15 | M 11-02 | V 00-01
+@ 16-19 | V 00-01 | W 01-02
+@ 20-23 | V 01-02 | M 11-02
+@ 24-27 | W 00-01 | V 00-01
+@ 28-31 | V 01-02 | H 01-11
+@ 32-35 | W 01-11 | V 01-02
+@ 36-39 | V 00-01 | W 01-11
+@ 40-41 | V 01-02 | V 01-02
+@ 42-43 | M 11-02 | V 01-02
+@ 44-46 | V 00-01 | W 00-01
+1 | 4 12 | 0 8
+2 | 2 6 10 13 | 0 4 8 11
+3 | 4 8 14 | 0 6 12
+4 | 4 8 12 | 0 7 11 14
+5,7 | 4 8 11 | 0 7 10 13
+6 | 0 7 11 14 | 4 8 12
+8-10 | 0 4 8 11 | 2 6 10 13
+11 | 0 4 8 12 | 0 6 10 14
+12 | 0 5 8 12 | 0 4 8 10 13
+13,15 | 0 4 8 12 | 2 6 10 14
+14 | 0 5 8 12 | 4 8 10 13
+16 | 0 7 11 14 | 4 8 12
+17 | 4 8 12 | 0 7 11 14
+18 | 0 7 12 | 4 8
+19 | 2 6 8 10 | 0 4 8 12
+20 | 0 4 8 11 | 2 6 10 13
+21 | 0 4 8 10 13 | 2 6:UI01 8 11
+22 | 2 6 10 13 | 0 4 8 11
+23 | 4 8 12 | 0 6 11
+24 | 4 8 12 | 0 7 10 15
+25 | 0 7 11 | 4 8 13
+26 | 0 7 10 15 | 0 4 8 12
+27 | 2 6 8 12 | 0 4 8 10 14
+28-30 | 0 6 12 | 4 10 14
+31 | 0 6 10 14 | 4 8 12
+32 | 0 2 6 10 13 | 0 4 8 12
+33,34 | 2 6 10 13 | 0 4 8 12
+35 | 2 6 12 | 0 4 10 12
+36,37 | 0 4 8 12 | 2 6 11 14
+38 | 0 4 8 12 | 2 6 10 14
+39 | 2 6 10 14 | 0 4 8 12
+40 | 4 8 11 | 0 6 10 13
+41 | 0 6 8 12 | 4 8 12
+42 | 0 4 8 10 13 | 0 6 8 11
+43 | 2 6 10 14 | 0 4 8 12
+44 | 4 8 12 | 0 6 10 14
+45 | 0 4 8 12 | 2 6 10 14
+46 | 0:D0 | 0:D0
+
+[normal]
+# ear: pace - the song pushes, 3>4 7>8 and 8 11 14: waits of 3 and 1 between the even ones, always in the same places
+# ear: again - a new riff every four bars, and the bar that closes each group (3 11 18 19 23 27 31 35 38 39 41 43 45) is a stop, a train or a fill that comes once
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7 | V 00-01 | W 00-01
+@ 8-11 | V 01-02 | M 01-02
+@ 12-15 | V 01-02 | V 01-02
+@ 16-19 | V 00-01 | W 00-01
+@ 20-23 | V 01-02 | M 01-02
+@ 24-27 | V 00-01 | V 00-01
+@ 28-31 | V 01-02 | W 01-02
+@ 32-35 | W 01-02 | V 01-02
+@ 36-39 | V 00-01 | W 01-11
+@ 40-41 | V 01-02 | V 01-02
+@ 42-43 | M 01-02 | V 01-02
+@ 44-46 | V 00-01 | V 00-01
+1 | 4 12 | 0 8
+2 | 4 8 13 | 0 6 10
+3 | 8 | 0 12
+4 | 0 8 14 | 4 11
+5 | 4 11 | 0 8
+6 | 4 11 | 0 8 14
+7 | 0 8 | 4 11
+8,10 | 0 6 11 | 4 8
+9 | 4 8 | 0 6 11
+11 | 8 12 | 0 10
+12-15 | 0 4 10 | 0 8 12
+16 | 0 4 11 | 0 8 14
+17 | 0 8 14 | 4 11
+18 | 4 | 0 8
+19 | 0 6 12 | 4 8 12
+20-22 | 0 6 10 | 4 8 13
+23 | 0 8 | 6 12
+24 | 0 4 12 | 0 8
+25 | 4 11 | 0 8
+26 | 0 8 | 0 4 12
+27 | 0 4 8 | 2 6 12
+28 | 0 4 12 | 0 6 14
+29 | 0 6 14 | 4 12
+30 | 4 12 | 0 6 14
+31 | 0 6 12 | 4 8 12
+32,34 | 0 6 10 | 0 4 8 12
+33 | 0 6 10 | 4 8 12
+35 | 0 6 12 | 4 12
+36,37 | 4 8 14 | 0 6 11
+38 | 4 8 | 0 6 12
+39 | 0 6 12 | 4 8
+40 | 0 6 10 | 0 4 8 13
+41 | 0 12 | 8 12
+42 | 0 4 8 13 | 0 6 10
+43,44 | 0 4 8 | 0 6 12
+45 | 0 6 10 | 4 8
+46 | 0:D0 | 0:D0
+
+[easy]
+# ear: swell - the break 28-31 is as loud as what is around it, and the two truly calm bars, 40-41, share their group of four with the peak 42-43, so the count by fours levels them out
+@ 1-3 | V 01-02 | V 01-02
+@ 4-7 | V 00-01 | V 00-01
+@ 8-11 | V 01-02 | V 01-02
+@ 12-15 | V 01-02 | V 11-12
+@ 16-19 | V 00-01 | V 00-01
+@ 20-23 | V 01-02 | V 01-02
+@ 24-27 | V 00-01 | W 00-01
+@ 28-31 | V 11-12 | V 11-12
+@ 32-35 | W 01-02 | V 01-02
+@ 36-39 | V 00-01 | V 00-01
+@ 40-43 | V 01-02 | V 01-02
+@ 44-46 | V 00-01 | V 00-01
+1 | 0 8 | 4
+2 | 4 10 | 0 8
+3 | 8 | 0
+4 | 4 | 0 8
+5 | 0 | 8
+6 | 0 8 | 4
+7 | 8 | 0
+8 | 4 | 0 8
+9 | 0 | 8
+10 | 0 8 | 4
+11 | 0 8 | 0
+12 | 0 | 0 8
+13 | 0 8 | 4
+14 | 0 8 | 0
+15 | 4 | 0 8
+16 | 0 8 | 4
+17 | 8 | 0
+18 | 4 | 0 8
+19 | 0 12 | 8
+20 | 4 10 | 0 8
+21 | 4 | 0 8
+22 | 0 8 | 4 10
+23 | 0 | 8
+24 | 0 8 | 4
+25 | 8 | 0
+26 | 4 | 0 8
+27 | 0 8 | 4
+28 | 0 6 | 0 12
+29 | 0 12 | 6
+30 | 6 | 0 12
+31 | 0 | 8
+32 | 0 8 | 0 12
+33,34 | 0 8 | 4 12
+35 | 0 12 | 4
+36,38 | 4 | 0 8
+37,39 | 0 8 | 4
+40,42 | 4 10 | 0 8
+41 | 8 | 0
+43 | 4 12 | 0 8
+44 | 4 | 0 8
+45 | 0 8 | 4
+46 | 0:D0 | 0:D0
