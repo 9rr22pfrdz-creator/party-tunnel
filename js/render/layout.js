@@ -20,8 +20,12 @@ export const PAST_COMPRESS = 1.1; // m: notes past the hit plane ease out toward
 export const NEAR = 0.05;
 export const FAR = 220;
 
-// Far notes get a non-physical size boost so the arrow is readable early.
-const BOOST = 0.5;                // extra scale at full distance
+// Phone upright: how far above the grid the corridor ends (share of the height). High, so that the cubes that follow stand
+// above the first ones and not behind them (1.18.0; it was 0.13). Sideways the grid already leaves no more room.
+const RISE = 0.25;
+
+// Far notes get a non-physical size boost so the arrow is readable early; a small one, or they cover each other.
+const BOOST = 0.2;                // extra scale at full distance
 const BOOST_U0 = 0.035, BOOST_U1 = 0.6; // ramp (fraction of SPAWN_DIST)
 
 /** Drawn z for a physical note z: identity in front of the plane, eased once past it. */
@@ -73,7 +77,7 @@ export function fitGrid(w, h, insets) {
     Hpx = 2 * rs + b;
     if (Hpx > availH * 0.9) { const k = availH * 0.9 / Hpx; ls *= k; rs *= k; b *= k; Hpx *= k; }
     gc = clamp(0.665 * h, Math.max(topSafe, h * 0.5) + Hpx / 2, botSafe - Hpx / 2);
-    cy = Math.max(topSafe + 0.05 * h, gc - Hpx / 2 - 0.13 * h); // corridor above the grid
+    cy = Math.max(topSafe + 0.05 * h, gc - Hpx / 2 - RISE * h); // corridor above the grid
   }
   return { w, h, portrait, ls, rs, b, gc, cy, unit: Math.min(w, h), tall: h, insets: { top: insTop, bottom: insBot } };
 }

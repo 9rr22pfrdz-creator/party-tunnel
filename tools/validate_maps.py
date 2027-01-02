@@ -283,7 +283,7 @@ def camera_constants():
     if 'const' not in _LAYOUT:
         lay, cfg = _js('render', 'layout.js'), _js('config.js')
         c = {k: _num(lay, k, 'layout.js') for k in
-             ('CAM_DIST', 'NOTE_SIZE', 'GRID_FLOOR_GAP', 'PAST_COMPRESS', 'BOOST', 'BOOST_U0', 'BOOST_U1')}
+             ('CAM_DIST', 'NOTE_SIZE', 'GRID_FLOOR_GAP', 'PAST_COMPRESS', 'RISE', 'BOOST', 'BOOST_U0', 'BOOST_U1')}
         c['SPAWN_DIST'] = _num(cfg, 'SPAWN_DIST', 'config.js')
         c['HIT_Z'] = _num(cfg, 'HIT_Z', 'config.js')
         try:
@@ -328,7 +328,7 @@ def screen_layout(w=844, h=390, top=58, bottom=0):
             k = avail * 0.9 / Hpx
             ls, rs, b, Hpx = ls * k, rs * k, b * k, Hpx * k
         gc = clamp(0.665 * h, max(top_safe, h * 0.5) + Hpx / 2, bot_safe - Hpx / 2)
-        cy = max(top_safe + 0.05 * h, gc - Hpx / 2 - 0.13 * h)
+        cy = max(top_safe + 0.05 * h, gc - Hpx / 2 - c['RISE'] * h)
     f = b * c['CAM_DIST'] / c['NOTE_SIZE']
     ls_w, rs_w = ls * c['NOTE_SIZE'] / b, rs * c['NOTE_SIZE'] / b
     row0 = c['GRID_FLOOR_GAP'] + c['NOTE_SIZE'] / 2
