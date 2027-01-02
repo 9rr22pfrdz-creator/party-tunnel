@@ -1,0 +1,75 @@
+# Rubber City: what one hums over the bounce, bar by bar, written by hand on 2 January 2027 from constant-Q pictures of the separate tracks over the 16ths and from
+# the attack of every 16th in each of them. tools/tune.py takes this instead of the machine's ear: it read the pad that swells back after each kick as strokes
+# (steps 1, 9 and 15 of nearly every bar) and lost the voice. The kick, which is the star of the song, is not in this file: 0 4 8 11 14 (J) or 0 4 7 10 12 (E).
+# Who sings: 0-5 stabs and a "hey" on 4 | 6 one held chord | 7 stutter | 8-11 "hey" on 4 12, a squeak that goes up on 2 6 10 | 12-22 stabs 3 6 10 and the "hey" on 4 12 (with a
+# stab under it on 12) | 23 long chord struck 0 4 8 | 24-27 a voice chopped on every 8th, stabs 6 8 14 | 28-30 the same voice, stabs 3 6 8 14 | 31 voice, scream on 12 |
+# 32-39 stabs 3 6 10 12, voice 0 4 8 12, one high B on 14 | 40-43 chords and a small tune | 44-63 = 24-43 (44 without stab on 6) | 64-65 voice 0 4 10 12, one stab on 8.
+# bar | step:note-length ...      bar = bar: the same notes.
+0 | 4:G#5-2 6:F#5-2 8:C#5-4 13:F5-3
+1 | 3:F#5 4:G#5-2 6:F#5-2 8:C#5-4
+2 | 3:F#5 4:G#5-2 6:F#5-2 8:D5-5 13:F5-3
+3 | 3:F#5-2 6:F5-2 8:B4-5 13:F#5-3
+4 | 3:F#5 4:G#5-2 6:A#5-2 8:F5-4 12:G#5-2 14:F5-2
+5 | 3:F#5 4:G#5-2 6:F5-2 8:C#5-4 14:E5-2
+6 | 0:A#5-16
+7 | 0:C#5 1:F5 2:A#5-2 4:A#5 5:C#5 6:C#6-2 8:A#5-2 10:C#6-2 12:C6-4
+8 | 2:C#6-2 4:G#5-2 6:C#6-2 10:C#6-2 12:G#5-2
+9 = 8
+10 = 8
+11 | 2:C#6-2 4:G#5-2 6:C#6-2 10:F5-2 12:F5-3
+12 | 3:F#5 4:G#5-2 6:A#5-4 12:F5-3
+13 | 3:F5 4:G#5-2 6:C#6-3 10:A#5-2 12:F5-3
+14 | 3:F#5 4:G#5-2 6:A#5-4 10:F5-2 12:F5-3
+15 | 3:F5 4:G#5-2 6:C#6-3 10:A#5-2 12:C6-3
+16 | 3:D#5 4:G#5-2 6:A#5-4 12:F5-2
+17 | 3:F5 4:G#5-2 6:A#5-3 10:A#5-2 12:F5-2 14:F#5-2
+18 | 3:D#5 4:G#5-2 6:A#5-4 10:F5-2 12:F5-2
+19 | 3:F5 4:G#5-2 6:C#6-3 10:C#6-2 12:F5-2 14:B5-2
+20 = 16
+21 | 3:F5 4:G#5-2 6:A#5-3 10:F5-2 12:F5-2 14:F#5-2
+22 = 18
+23 | 0:C#5-4 4:F5-4 8:C#5-4 14:G#5-2
+24 | 0:G#5-2 2:G#5-2 4:C6-2 6:A#5-2 8:G#5-2 10:G#5-2 12:C6-2 14:C#6-2
+25 = 24
+26 = 24
+27 = 24
+28 | 0:G#5-2 2:G#5 3:F#5 4:C6-2 6:A#5-2 8:F5-2 10:G#5-2 12:C6-2 14:C#6-2
+29 = 28
+30 | 0:G#5-2 2:G#5 3:A#5 4:C6-2 6:A#5-2 8:G#5-2 10:G#5-2 12:C6-2 14:C#6-2
+31 | 0:G#5-2 2:G#5-2 4:G#5-2 6:A#5-2 8:G#5-2 10:A#5-2 12:C6-3
+32 | 0:G#5-2 3:F#5 4:G#5-2 6:A#5-2 8:G#5-2 10:F5-2 12:F5-2 14:B5-2
+33 | 0:G#5-2 3:F5 4:G#5-2 6:C#6-2 8:G#5-2 10:F5-2 12:F5-2 14:B5-2
+34 = 32
+35 | 0:G#5-2 3:F5 4:G#5-2 6:C#6-2 8:G#5-2 10:B5-2 12:F5-3
+36 = 32
+37 = 33
+38 = 32
+39 = 35
+40 | 0:C#6-4 4:A#5-4 8:G#5-4 12:A#5-4
+41 | 0:C#6-2 2:B5-2 4:A#5-2 6:F#5-2 8:A#5-2 10:B5-2 12:A#5-2 14:B5-2
+42 | 0:C#6-4 4:A#5-2 6:F#5-2 8:G#5-4 12:F#5-4
+43 | 0:C#6-6 6:F#5-2 8:C#6-4 12:A#5-4
+44 | 0:G#5-4 4:C6-3 8:G#5-2 10:G#5-2 12:C6-2 14:C#6-2
+45 = 25
+46 = 26
+47 = 27
+48 = 28
+49 = 29
+50 = 30
+51 = 31
+52 = 32
+53 = 33
+54 = 34
+55 = 35
+56 = 36
+57 = 37
+58 = 38
+59 = 39
+60 = 40
+61 = 41
+62 = 42
+63 = 43
+64 | 0:G#5-3 4:C6-3 8:C#6-2 10:G#5-2 12:C6-3
+65 | 0:G#5-3 4:C6-3 8:C#6-2 10:G#5-2 12:C6-3
+66 | 0:G#5-3 4:C6-3 8:G#5-3 12:C6-3
+67 | 0:C#5-4 4:F5-4 8:G#5-4 12:C#6-2

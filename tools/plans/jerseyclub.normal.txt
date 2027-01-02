@@ -1,0 +1,89 @@
+# charting: 3
+# ladder: 2
+# the rhythm comes from tools/tables/jerseyclub.txt (and the song sheet stands there): change it there, not here
+# ear: pace - the bounce goes 4 4 3 3 2 (0 4 8 11 14) and the answer 4 2: waits that are never equal but always the same ones
+# ear: lost - the kicks 11 and 7 of the bounce stand between the 8ths: they are the rhythm this song is known for
+# ear: again - the bounce comes back every second bar, the bar between has an answer of its own in each section of four bars
+@ L V 01-02 | R V 01-02
+ 1 | 4 12 | 8
+ 2 | 4 | 0 12
+ 3 | 0 12 | 4
+ 4 | 4 | 0 12
+ 5 | 0 12 | 4
+ 6 | 8 | 0 12
+ 7 | 0 4 10 | 2 8 12
+@ L V 00-01 | R V 01-02
+ 8 | 0 4 11 | 0 8 14
+ 9 | 0 12 | 4
+10 | 4 11 | 0 8 14
+11 | 0 12 | 4 12
+@ L V 00-01 | R V 00-01
+12 | 0 8 14 | 4 11
+13 | 4 10 | 0 6
+14 | 4 11 | 0 8 14
+15 | 0 6 | 4 10
+@ L W 01-02 | R V 00-01
+16 | 0 4 11 | 0 8 14
+17 | 0 6 | 4 14
+18 | 0 8 14 | 4 11
+@ L V 00-01 | R W 01-02
+19 | 4 14 | 0 6
+20 | 4 11 | 0 8 14
+21 | 0 6 | 4 14
+22 | 0 8 | 4 11
+@ L V 01-02 | R V 01-02
+23 | 0 4 12 | 0 8 12
+@ L V 00-01 | R V 01-02
+24 | 0 4 10 | 0 7 12
+25 | 0 12 | 4
+26 | 4 10 | 0 7 12
+27 | 0 12 | 4
+28 | 3 12 | 0 6
+29 | 3 12 | 0 6
+30 | 8 | 0 12
+31 | 0 | 8
+@ L V 00-01 | R W 01-02
+32 | 0 4 11 | 0 8 14
+33 | 0 6 | 3 8
+34 | 0 8 14 | 4 11
+@ L W 01-02 | R V 00-01
+35 | 3 8 | 0 6
+@ L V 00-01 | R W 01-02
+36 | 4 11 | 0 8 14
+37 | 0 6 12 | 3 8
+38 | 4 11 | 0 8 14
+39 | 0 6 | 3 8
+@ L V 01-02 | R V 01-02
+40 | 0 8 | 0
+41 | 8 | 0 12
+42 | 0 8 | 0
+43 | 8 | 0 12
+@ L V 01-02 | R V 00-01
+44 | 0 7 12 | 0 4 10
+45 | 4 | 0 12
+46 | 0 7 12 | 4 10
+47 | 4 | 0 12
+48 | 0 6 | 3 12
+49 | 0 6 | 3 12
+50 | 0 12 | 8
+51 | 8 | 0
+@ L W 01-02 | R W 01-02
+52 | 0 8 14 | 0 4 11
+53 | 3 8 | 0 6
+54 | 4 11 | 0 8 14
+55 | 0 6 | 3 8
+56 | 0 8 14 | 4 11
+57 | 3 8 | 0 6 12
+58 | 0 8 14 | 4 11
+59 | 3 8 | 0 6
+@ L V 01-02 | R V 01-02
+60 | 0 | 0 8
+61 | 0 12 | 8
+62 | 0 | 0 8
+63 | 0 12 | 8
+@ L V 00-01 | R V 01-02
+64 | 0 4 10 | 0 7 12
+65 | 0 7 12 | 4 10
+@ L V 01-02 | R V 01-02
+66 | 4 12 | 0 8
+67 | 4 12 | 0 8 12

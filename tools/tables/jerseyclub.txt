@@ -1,0 +1,388 @@
+# Rubber City (jersey club, 142 BPM, 69 bars, a 16th = 0.106 s). Bar line right, kick on 0. One rhythm carries the song, the bounce of the kick:
+#   J = `0 4 8 11 14` (8-22, 32-39, 52-59)   and the same one beat later   E = `0 4 7 10 12` (0-5, 24-29, 44-49, 64-65).
+# Around it: "hey" + clap on 4 12, a stab of the synth, a squeak that glides up, chopped voices. From 44 on the record plays 24-43 again (stems: bar 44:08 = 24:08).
+# The row `tune` of the machine was wrong (the pad swells back after each kick and was read as strokes on 1 9 15, the voice was lost): written by hand in
+# tools/tunes/jerseyclub.txt (stabs, voice, squeak, lead; the kick is not in it).
+#
+# Sections, what answers the bounce, where it is heard:
+#   1-3   intro    E; hey on 4; stabs 1: 3 6 8 | 2: 3 6 8 13 | 3: 3 6 8 13
+#   4-5   build    thin kick, claps 4 7 10 12, stabs 3 6 8 14        6 snare roll      7 stutter 0 1 2, 4 5 6, 8 10 and clap 12, then silence
+#   8-11  C        J with heys on 4 12, squeak 2 6 10: doubles on the beat 0 4 8 and on the last kick 14
+#   12-15 D1       J with stabs 3 6 10 12 (not 10 in 12): runs 2 3 4 and 10 11 12, both halves of the bar alike; 15:12 everything stops, scream
+#   16-22 D2       J with the two loudest strokes of the song, stab 6 and kick 14: both thumbs there; 17 19 21 end on a lead note (14)
+#   23    stop     chord and snare 0 4 8, cut 12, one lead note 14
+#   24-27 E        E with a chopped voice on every 8th, stabs 6 8 14     28-29 F  claps and stabs 3 6 8 14     30 snare roll, accents 0 6 8 12 14     31 kicks 0 4 8, scream 12
+#   32-39 G        J with stabs 3 6 10 12, hey 4, voice 0 8: the flam 3-4. Nothing sounds on 2 here: nine strokes a bar, all there is
+#   40-43 break    no drums, chords 0 8 and a tune in quarters and 8ths: 0 4 8 12 | 0 2 4 6 8 10 12 14 | 0 4 6 8 12 | 0 6 8 12
+#   44-63          24-43 again, thumbs exchanged (44 lighter: no voice on 2 and 6)
+#   64-65 E without voice on the 8ths   66 fill 0 3 4 7 8 10 12 15   67 chord and snare 0 4 8, **12 = last stroke**, both thumbs straight down; 68 is only tail
+#
+# Who cuts what (upper three levels): one thumb keeps the bounce, the other cuts heys, stabs and voice; they exchange every two bars and in the second pass.
+# The figure of each level (both thumbs, 2 = both together):
+#            C                     D1                    D2                    E                     G
+#   Insane   2.x. 2.x. 2.xx x.2.   2.xx x.2. 2.xx x.2.   2... 2.2. 2..x x.2.   2.x. 2.xx x.2. 2.2.   2..x x.2. 2.xx x.2.
+#   Expert+  2... 2... 2.xx x.x.   2..x x.2. 2.xx x.x.   2... 2.2. 2..x x.2.   2.x. x.xx x.x. 2.2.   2..x x.2. 2..x x.2.
+#   Expert   2... 2... x..x x.x.   2... x.x. 2.xx x.x.   2... x.x. x..x x.x.   2... 2.xx x.x. x.x.   2..x x.2. x..x x.x.
+#   Hard     x... 2... x..x x.x.   x... x.x. x..x ..x.   x... x.x. x.xx ..x.   2... x..x ..x. x...   x..x x.x. x..x ..x.
+#   Medium   one bar the whole bounce, the next bar what answers it: heys 0 4 12 | 0 4 6 10 | 0 4 6 14 | 0 4 12 | 0 3 6 8
+#   Easy     one bar the kicks of the bounce that fall on the beat (0 4 8), the next its answer: heys 4 12 | 0 4 | the loud stab 0 6 | heys 4 12 | 0 8
+# Insane stays at 7.0 a second (aim 7.7): a bar has nine or ten different strokes and they are cut, but for the stab on 3 in 16-22 (under the kick) and the ghost 66:15.
+# Peak: 52-58, all nine strokes and both thumbs in zigzag. Calm: 1-7, 40-43, 60-63.
+# `ear: last`: nothing strikes after 67:12.
+
+[all]
+@ 1-7,23,40-43,60-63,66-67 | V 01-02 | V 01-02
+@ 8-9,64 | V 00-01 | M 11-02
+@ 10-11,65 | M 11-02 | V 00-01
+@ 12-13,18-19 | V 01-02 | W 01-02
+@ 14-17,20-22 | W 01-02 | V 01-02
+@ 24-25,28-31,46-47 | W 01-02 | V 00-01
+@ 26-27,44-45,48-51 | V 00-01 | W 01-02
+@ 32-33,36-37 | V 00-01 | W 11-02
+@ 34-35,38-39 | W 11-02 | V 00-01
+@ 52-53,56-57 | W 11-02 | W 01-02
+@ 54-55,58-59 | W 01-02 | W 11-02
+
+[insane]
+@ 1-7,66-67 | V 01-02 | V 01-02
+@ 8-9,34-35,38-39 | V 00-01 | M 11-01
+@ 10-11,32-33,36-37 | M 11-01 | V 00-01
+@ 12-13,28-31 | V 01-02 | W 01-11
+@ 14-15,48-51 | W 01-11 | V 01-02
+@ 16-17,20-22 | W 01-11 | V 00-01
+@ 18-19 | V 00-01 | W 01-11
+@ 23 | V 00-01 | V 00-01
+@ 24-25,46-47,65 | W 11-01 | V 00-01
+@ 26-27,44-45,64 | V 00-01 | W 11-01
+@ 40-43,60-63 | V 11-02 | V 11-02
+@ 52-53,56-57 | W 01-11 | M 11-01
+@ 54-55,58-59 | M 11-01 | W 01-11
+1 | 4 12 | 8
+2 | 3 6 8 13 | 0 4 7 10 12
+3 | 0 3 6 8 13 | 0 4 7 10 12
+4 | 0 4 7 10 12 | 0 3 6 8 12 14
+5 | 0 4 7 10 12 14 | 0 3 6 8 14
+6 | 0 3 6 8 11 14 | 2 4 7 10 12 15
+7 | 0 2 5 8 10 12 | 1 4 6 8 10 12
+8,9,x10,x11 | 0 4 8 11 14 | 0 2 4 6 8 10 12 14
+12,13,x14 | 0 3 6 8 11 14 | 0 2 4 6 8 10 12 14
+15 | 0 3 6 8 10 12 | 0 4 6 8 10 12
+16,x18 | 0 4 6 8 11 14 | 0 4 6 8 12 14
+17,x19 | 0 4 6 8 11 14 | 0 2 4 6 8 10 12 14
+20,22 | 0 4 6 8 11 14 | 0 4 6 8 12 14
+21 | 0 4 6 8 11 14 | 0 2 4 6 8 10 12 14
+23 | 0 4 8 12 | 0 4 8 14
+24,25,x26,x27 | 0 2 4 6 8 10 12 14 | 0 4 7 10 12 14
+28,29 | 0 2 4 8 10 12 14 | 0 3 6 12 14
+30 | 0 2 4 6 8 10 12 14 | 1 3 5 7 9 11 13
+31 | 0 2 4 6 8 12 | 0 4 8 10 12
+32,33,x34,x35 | 0 4 6 8 11 14 | 0 3 6 8 10 12 14
+36,37,x38,x39 | 0 4 6 8 11 14 | 0 3 6 8 10 12 14
+40 | 0 8 12 | 0 4 8
+41 | 0 4 6 8 12 | 0 2 8 10 14
+42 | 0 4 8 | 0 6 12
+43 | 0 8 12 | 0 6 12
+44 | 0 4 7 10 12 14 | 0 4 8 10 12 14
+45,x46,x47 | 0 4 7 10 12 14 | 0 2 4 6 8 10 12 14
+48,49 | 0 3 6 12 14 | 0 2 4 8 10 12 14
+50 | 1 3 5 7 9 11 13 | 0 2 4 6 8 10 12 14
+51 | 0 4 8 10 12 | 0 2 4 6 8 12
+52,53,x54,x55 | 0 3 6 8 10 12 14 | 0 4 6 8 11 14
+56,57,x58,x59 | 0 3 6 8 10 12 14 | 0 4 6 8 11 14
+60 | 0 4 8 | 0 8 12
+61 | 0 2 8 10 14 | 0 4 6 8 12
+62 | 0 6 8 | 0 4 8 12
+63 | 0 6 8 12 | 0 8 12
+64,x65 | 0 4 7 10 12 | 0 4 8 10 12
+66 | 0 4 8 10 12 | 0 3 7 10 12
+67 | 0 4 12 | 0 8 12
+
+[expertplus]
+@ 1-7,66-67 | V 01-02 | V 01-02
+@ 8-9,34-35,38-39 | V 00-01 | M 11-01
+@ 10-11,32-33,36-37 | M 11-01 | V 00-01
+@ 12-13,28-31 | V 01-02 | W 01-11
+@ 14-15,48-51 | W 01-11 | V 01-02
+@ 16-17,20-22 | W 01-11 | V 00-01
+@ 18-19 | V 00-01 | W 01-11
+@ 23 | V 00-01 | V 00-01
+@ 24-25,46-47,65 | W 11-01 | V 00-01
+@ 26-27,44-45,64 | V 00-01 | W 11-01
+@ 40-43,60-63 | V 11-02 | V 11-02
+@ 52-53,56-57 | W 01-11 | M 11-01
+@ 54-55,58-59 | M 11-01 | W 01-11
+# ear: runs - the bounce itself has its fourth kick on 11, and the flam of the stab is 3-4: these pairs start between the 8ths because the record does
+1 | 4 12 | 8
+2 | 4 7 10 | 0 6 8 12
+3 | 3 6 8 12 | 0 4 7 10
+4,5 | 0 4 7 10 12 | 3 6 8 14
+6 | 0 4 8 11 14 | 3 7 10 12 15
+7 | 0 2 5 8 10 12 | 1 4 6 8 10 12
+8,x10 | 0 4 8 11 14 | 0 4 8 10 12
+9,x11 | 0 4 6 8 11 14 | 0 2 6 8 10 12
+12,13,x14 | 0 4 6 8 11 14 | 0 3 6 8 10 12
+15 | 0 3 6 8 10 12 | 0 4 6 8 10 12
+16,x18 | 0 4 6 8 11 14 | 0 4 6 8 12 14
+17,x19 | 0 4 6 8 11 14 | 0 4 6 8 10 12
+20,22 | 0 4 6 8 11 14 | 0 4 6 8 12 14
+21 | 0 4 6 8 11 14 | 0 4 6 8 10 12
+23 | 0 4 8 12 | 0 4 8 14
+24,25,x26,x27 | 0 2 6 8 12 14 | 0 4 7 10 12 14
+28,29 | 0 2 4 8 12 | 0 3 6 10 14
+30 | 2 4 7 10 12 14 | 0 3 6 8 11 13
+31 | 0 2 6 10 | 0 4 8 12
+32,x34 | 0 4 6 8 11 14 | 0 3 6 8 12 14
+33,x35 | 0 4 6 8 11 14 | 0 3 6 8 10 12
+36,x38 | 0 4 6 8 11 14 | 0 3 6 8 12 14
+37,x39 | 0 4 6 8 11 14 | 0 3 6 8 10 12
+40 | 0 8 12 | 0 4
+41 | 0 6 12 | 0 4 8 14
+42 | 0 4 8 | 0 6 12
+43 | 0 8 12 | 0 6 12
+44 | 0 4 7 10 12 14 | 0 4 8 10 12 14
+45,x46,x47 | 0 4 7 10 12 14 | 0 2 6 8 12 14
+48,49 | 0 3 6 10 14 | 0 2 4 8 12
+50 | 0 3 6 8 11 13 | 2 4 7 10 12 14
+51 | 0 4 8 12 | 0 2 6 10
+52,x54 | 0 3 6 8 12 14 | 0 4 6 8 11 14
+53,x55 | 0 3 6 8 10 12 | 0 4 6 8 11 14
+56,x58 | 0 3 6 8 12 14 | 0 4 6 8 11 14
+57,x59 | 0 3 6 8 10 12 | 0 4 6 8 11 14
+60 | 0 4 | 0 8 12
+61 | 0 4 8 14 | 0 6 12
+62 | 0 6 12 | 0 4 8
+63 | 0 6 12 | 0 8 12
+64 | 0 4 7 10 | 0 4 8 12
+65 | 0 4 8 10 12 | 0 4 7 10 12
+66 | 0 4 8 10 12 | 0 3 7 10 12
+67 | 0 4 12 | 0 8 12
+
+[expert]
+# ear: pace - the bounce goes 4 4 3 3 2: its waits are never equal, and they are the same ones in every bar
+# ear: runs - the bounce itself has its fourth kick on 11, and the flam of the stab is 3-4: these pairs start between the 8ths because the record does
+# ear: swell - the bounce beats at one loudness in 45 bars of 67: only intro, break and end are calm, and there the cuts are little more than half of a full bar
+1 | 4 12 | 8
+2 | 4 10 | 0 7 12
+3 | 0 7 10 | 4 8 12
+4,5 | 0 6 8 12 | 4 7 10 14
+6 | 0 4 8 12 | 3 7 11 15
+7 | 0 2 5 8 12 | 1 4 6 10 12
+8,x10 | 0 4 8 11 | 0 4 12 14
+9 | 0 4 8 11 14 | 0 2 6 10 12
+11 | 0 6 8 10 12 | 0 4 8 11 14
+12 | 0 4 8 11 | 0 6 8 14
+13,x14 | 0 4 8 11 14 | 0 6 8 10 12
+15 | 0 6 8 10 | 0 4 8 12
+16 | 0 4 6 8 11 | 0 4 6 12 14
+17,x19 | 0 4 8 11 14 | 0 4 6 10 12
+18 | 0 6 12 14 | 0 4 8 11
+20,22 | 0 4 8 11 | 0 6 12 14
+21 | 0 4 8 11 14 | 0 4 6 10 12
+23 | 0 4 8 12 | 0 4 8 14
+24,x26 | 0 4 6 8 14 | 0 4 7 10 12
+25,x27 | 6 8 14 | 0 4 7 10 12
+28,29 | 0 4 8 12 | 3 6 10 14
+30 | 0 4 8 12 | 3 6 11 14
+31 | 0 2 6 10 | 0 4 8 12
+32,x34 | 0 4 6 8 11 | 0 3 6 12 14
+33 | 0 4 8 11 14 | 3 6 12
+35 | 0 3 6 10 12 | 0 4 8 11 14
+36,x38 | 0 4 6 8 11 | 0 3 6 12 14
+37 | 0 4 8 11 14 | 3 6 12
+39 | 0 3 6 10 12 | 0 4 8 11 14
+40 | 0 8 12 | 0 4
+41 | 0 4 12 | 8 14
+42 | 0 4 8 | 0 6 12
+43 | 0 8 12 | 0 6 12
+44 | 0 4 7 10 12 | 0 4 8 12 14
+45,x47 | 0 4 7 10 12 | 6 8 14
+46 | 0 4 6 8 14 | 0 4 7 10 12
+48,49 | 3 6 10 14 | 0 4 8 12
+50 | 3 6 11 14 | 0 4 8 12
+51 | 0 4 8 12 | 0 2 6 10
+52,x54 | 0 3 6 12 14 | 0 4 6 8 11
+53,x55 | 0 3 6 10 12 | 0 4 8 11 14
+56,x58 | 0 3 6 12 14 | 0 4 6 8 11
+57,x59 | 0 3 6 10 12 | 0 4 8 11 14
+60 | 0 4 | 0 8 12
+61 | 8 14 | 0 4 12
+62 | 0 6 12 | 0 4 8
+63 | 0 6 12 | 0 8 12
+64,x65 | 0 4 7 10 | 0 4 8 12
+66 | 0 4 8 12 | 0 3 7 10
+67 | 0 4 12 | 0 8 12
+
+[hard]
+@ 1-7,23,40-43,60-63,66-67 | V 00-02 | V 00-02
+@ 8-11,24-31,64-65 | V 00-01 | M 11-02
+@ 12-19 | W 01-02 | V 00-01
+@ 20-22 | V 00-01 | W 01-02
+@ 32-35,56-59 | V 00-01 | W 11-02
+@ 36-39,52-55 | W 11-02 | V 00-01
+@ 44-51 | M 11-02 | V 00-01
+# ear: pace - the bounce goes 4 4 3 3 2: its waits are never equal, and they are the same ones in every bar
+# ear: runs - at this level the only 16ths are the kick on 11 and the flam 3-4: both end on an 8th instead of starting on one
+# ear: lost - the kicks 11 and 7 of the bounce stand between the 8ths: they are the rhythm this song is known for
+1 | 4 12 | 8
+2,x3,4,x5 | 4 10 | 0 7 12
+6 | 0 4 8 12 | 7 11
+7 | 0 4 8 12 | 2 6 10
+8 | 0 4 8 11 14 | 0 4 12
+9,11 | 4 8 11 14 | 0 6 12
+10 | 4 8 11 14 | 0 4 12
+12,14 | 6 14 | 0 4 8 11
+13 | 6 10 14 | 0 4 8 11
+15 | 6 10 | 0 4 8 12
+16 | 0 4 8 11 | 0 6 14
+17 | 0 4 8 11 | 6 10 14
+18 | 0 4 8 11 | 6 14
+19 | 0 4 8 11 14 | 6 10
+20,21,22 | 6 14 | 0 4 8 11
+23 | 4 8 12 | 0 4 8 12
+24,x25,26,x27 | 0 4 10 | 0 7 12
+28,29 | 0 6 12 | 3 8 14
+30 | 0 6 12 | 3 8 14
+31 | 0 4 8 | 2 6 12
+32 | 0 4 8 11 | 0 3 6 14
+33,34 | 0 4 8 11 | 3 6 14
+35 | 0 4 8 11 | 3 6 10 14
+36,37,38 | 0 3 6 12 | 4 8 11 14
+39 | 0 3 6 10 | 4 8 11 14
+40 | 0 8 | 4 12
+41 | 0 8 14 | 4 12
+42 | 6 | 0 8
+43 | 0 8 | 6 12
+44,x45,46,x47 | 0 7 12 | 0 4 10
+48,49 | 3 8 14 | 0 6 12
+50 | 3 8 14 | 0 6 12
+51 | 2 6 12 | 0 4 8
+52 | 0 3 6 14 | 0 4 8 11
+53,54 | 3 6 14 | 0 4 8 11
+55 | 3 6 10 14 | 0 4 8 11
+56,57,58 | 4 8 11 14 | 0 3 6 12
+59 | 4 8 11 14 | 0 3 6 10
+60 | 4 12 | 0 8
+61 | 4 12 | 0 8 14
+62 | 0 8 | 6
+63 | 6 12 | 0 8
+64,x65 | 0 4 10 | 0 7 12
+66 | 0 4 8 12 | 0 3 7 10
+67 | 0 4 12 | 0 8 12
+
+[normal]
+@ 1-7,23,40-43,60-63,66-67 | V 01-02 | V 01-02
+@ 8-11,24-31,64-65 | V 00-01 | V 01-02
+@ 12-15 | V 00-01 | V 00-01
+@ 16-19 | W 01-02 | V 00-01
+@ 20-22,32-39 | V 00-01 | W 01-02
+@ 44-51 | V 01-02 | V 00-01
+@ 52-59 | W 01-02 | W 01-02
+# ear: pace - the bounce goes 4 4 3 3 2 (0 4 8 11 14) and the answer 4 2: waits that are never equal but always the same ones
+# ear: lost - the kicks 11 and 7 of the bounce stand between the 8ths: they are the rhythm this song is known for
+# ear: again - the bounce comes back every second bar, the bar between has an answer of its own in each section of four bars
+1 | 4 12 | 8
+2,x3,4,x5 | 4 | 0 12
+6 | 8 | 0 12
+7 | 0 4 10 | 2 8 12
+8 | 0 4 11 | 0 8 14
+9 | 0 12 | 4
+10 | 4 11 | 0 8 14
+11 | 0 12 | 4 12
+12,x14 | 0 8 14 | 4 11
+13,x15 | 4 10 | 0 6
+16 | 0 4 11 | 0 8 14
+17,x19 | 0 6 | 4 14
+18 | 0 8 14 | 4 11
+20 | 4 11 | 0 8 14
+21 | 0 6 | 4 14
+22 | 0 8 | 4 11
+23 | 0 4 12 | 0 8 12
+24 | 0 4 10 | 0 7 12
+25,27 | 0 12 | 4
+26 | 4 10 | 0 7 12
+28,29 | 3 12 | 0 6
+30 | 8 | 0 12
+31 | 0 | 8
+32 | 0 4 11 | 0 8 14
+33,x35 | 0 6 | 3 8
+34 | 0 8 14 | 4 11
+36,38 | 4 11 | 0 8 14
+37 | 0 6 12 | 3 8
+39 | 0 6 | 3 8
+40,42 | 0 8 | 0
+41,43 | 8 | 0 12
+44 | 0 7 12 | 0 4 10
+45,47 | 4 | 0 12
+46 | 0 7 12 | 4 10
+48,49 | 0 6 | 3 12
+50 | 0 12 | 8
+51 | 8 | 0
+52 | 0 8 14 | 0 4 11
+53,x55 | 3 8 | 0 6
+54 | 4 11 | 0 8 14
+56,58 | 0 8 14 | 4 11
+57 | 3 8 | 0 6 12
+59 | 3 8 | 0 6
+60,62 | 0 | 0 8
+61,63 | 0 12 | 8
+64 | 0 4 10 | 0 7 12
+65 | 0 7 12 | 4 10
+66 | 4 12 | 0 8
+67 | 4 12 | 0 8 12
+
+[easy]
+@ 1-7,23,26-31,40-43,46-51,60-63,66-67 | V 01-02 | V 01-02
+@ 8-11,32-39,52-59,64-65 | V 00-01 | V 00-01
+@ 12-15 | V 00-01 | V 01-02
+@ 16-22 | V 01-02 | V 00-01
+@ 24-25,44-45 | W 01-02 | W 01-02
+# ear: pace - one bar three kicks (4 4 8), the next its answer (8 8): two slow pulses that take turns, both on the beat
+# ear: swell - two or three cuts a bar from start to end: fewer look like a game that stopped, more are too close for a beginner
+1,2,3 | 4 | 12
+4 | 0 12 | 4
+5 | 4 | 0
+6 | 8 | 0
+7 | 4 | 0 8
+8 | 0 8 | 0
+9,x11 | 12 | 4
+10 | 4 | 0 8
+12,x14 | 0 8 | 4
+13,x15 | 4 | 0
+16 | 0 | 0 8
+17,x19 | 6 | 0
+18 | 4 | 0 8
+20,x22 | 0 8 | 4
+21 | 6 | 0
+23 | 0 | 8
+24 | 0 | 0 12
+25,x27 | 4 | 12
+26 | 0 12 | 4
+28,29 | 6 | 0
+30 | 8 | 0
+31 | 8 | 0
+32 | 0 8 | 0
+33 | 8 | 0
+34 | 0 8 | 4
+35 | 6 | 0
+36,x38 | 4 | 0 8
+37 | 0 | 8
+39 | 6 | 0
+40,41,42,43 | 8 | 0
+44 | 0 12 | 0
+45,x47 | 12 | 4
+46 | 4 | 0 12
+48,49 | 0 | 6
+50 | 0 | 8
+51 | 0 | 8
+52 | 0 | 0 8
+53 | 0 | 8
+54 | 4 | 0 8
+55 | 0 | 6
+56,x58 | 0 8 | 4
+57 | 8 | 0
+59 | 0 | 6
+60,61,62,63 | 0 | 8
+64 | 0 | 0 12
+65 | 4 | 12
+66 | 0 8 | 4
+67 | 4 12 | 0 12
